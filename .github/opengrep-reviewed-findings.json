@@ -457,7 +457,7 @@
     },
     {
       "path": "tools/verify_ookla_quarter.py",
-      "sha256": "733ed1611da02669902fa1dfe11bdcad07113ab558777dea0a45eb9f580ed7a4"
+      "sha256": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df"
     },
     {
       "path": "tools/verify_python_wheels.py",

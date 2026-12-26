@@ -18,7 +18,8 @@ measurement, table or derived record enters Git or the retained artifact.
 - **Fixed.** Use the same publisher and quarter with the fixed object key
   under the [published naming convention](https://github.com/teamookla/ookla-open-data/blob/71a1575a5bd5d9d805307ba01d43fe032098c102/README.md).
   Record the public S3 version identifier. Fetch that immutable version
-  and require an equal checksum, length and version. The mobile schema,
+  and require an equal checksum, length and version. Reject fixed bytes
+  identical to the known mobile file regardless of version. The mobile schema,
   release and geographical qualification do not apply to the fixed layer.
 
 ## Rights and safety
@@ -26,8 +27,8 @@ measurement, table or derived record enters Git or the retained artifact.
 The [reader](../tools/verify_ookla_quarter.py) first checks the exact
 publisher declaration against the Track 01 documentation digest and
 records the bytes and digest of the current [legal code](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en).
-A title check only confirms the requested document bears the expected
-licence name. It cannot verify full legal equivalence. Neither check
+The reader looks for the licence name in the text. This check cannot
+verify full legal equivalence. Neither check
 replaces the historical terms bundle. Keep `terms_exact` and
 `source_exact` false for the combined intake. Preserve the historical
 licence for Speedtest by Ookla Global Fixed and Mobile Network Performance
@@ -44,9 +45,9 @@ mobile importer or a shutdown study through this check.
 ## Verification and withdrawal
 
 Run `make verify VERIFY_PROFILES=contracts` for the offline tests. They
-cover a synthetic success and sixteen failures including changed terms,
-altered and truncated objects, missing versions, timeout and a refused
-request. Public access is confined to a manual dispatch of the existing
+cover a synthetic success and eighteen failures including changed terms,
+the same file in both roles with matching or distinct versions, altered
+and truncated objects, missing versions, timeout and a refused request. Public access is confined to a manual dispatch of the existing
 preflight on main. Choose `ookla-2025q1`. The job has read-only contents
 permission and no credential for publication. No user URL, redirect,
 account or paid endpoint is accepted.

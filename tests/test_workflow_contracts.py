@@ -412,7 +412,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         identity = {"run_id": "fixture"}
         tests = ("ok", "bad_document", "bad_terms", "bad_mobile", "version", "fixed_drift", "partial",
                  "unversioned", "invalid_version", "short", "oversize", "encoded", "timeout",
-                 "mobile_edition", "bad_magic", "short_fixed", "network_status")
+                 "mobile_edition", "bad_magic", "short_fixed", "network_status", "same_payload", "same_payload_version")
         for case in tests:
             with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
@@ -430,6 +430,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                         body = body[:5] + b"?" * (len(body) - 9) + body[-4:]
                     if case == "timeout" and position == 2:
                         raise TimeoutError("a private error must be omitted")
+                    if case in {"same_payload", "same_payload_version"} and position in (3, 4):
+                        body = mobile
                     if case == "bad_magic" and position == 3:
                         body = b"nope" + body[4:]
                     if case == "short_fixed" and position == 3:
@@ -443,6 +445,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                     if position >= 2:
                         version = reader.MOBILE_VERSION if position == 2 else "fixed.version-1"
                         reply.headers["x-amz-version-id"] = version
+                    if case == "same_payload_version" and position in (3, 4):
+                        reply.headers["x-amz-version-id"] = reader.MOBILE_VERSION
                     if case == "mobile_edition" and position == 2:
                         reply.headers["x-amz-version-id"] = "mobile.edition"
                     if case == "version" and position == 4:

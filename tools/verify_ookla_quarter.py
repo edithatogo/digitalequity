@@ -131,7 +131,9 @@ def observe(receipt, identity):
     fixed = attempt("fixed_current", FIXED)
     if fixed:
         url = FIXED + "?versionId=" + checks["fixed_current"]["version_id"]
-        fixed = attempt("fixed_pinned", url) and checks["fixed_pinned"] == checks["fixed_current"]
+        fixed = (attempt("fixed_pinned", url)
+                 and checks["fixed_pinned"] == checks["fixed_current"]
+                 and checks["fixed_pinned"]["sha256"] != MOBILE[1])
     if not (mobile and fixed):
         save("object_observation_failed")
         return 1

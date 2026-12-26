@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "e5a88e14e9a23d6a6a8497f82f64a2cc9f70be83ea614025a3e21b709ee8f436",
+    ".github/opengrep-reviewed-findings.json": "2fc2319aef0fac2b3f5fb3e8bd957c3e548310d208cddc2ea6c7596fcbfc6a4e",
     ".github/workflows/publish-hf.yml": "07939c8c434a907883247db2600516ae7c954662f28ca8984bb9ebe18f963a1a",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "e9ae2588788249d0386ebf0c1e6eae74e077d4300853d46e193dc8489464386d",
@@ -39,7 +39,7 @@
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
     "tests/test_study01_support.py": "c6a235add620107d9ff550c57160cc7fcbfd9d94d9b9efd81a9eef9890a36de3",
     "tests/test_temporal_graph.py": "f372534a00159261daf51df73771bbab3c2348c4fdfb0679ce06967f0e0dc60c",
-    "tests/test_workflow_contracts.py": "d41d440573d31129b8841599418d0f4c6c1e665d1b6b3bd4fde2324d0533e17b",
+    "tests/test_workflow_contracts.py": "48447139f538b6730ffd8d22adb6d73115cc43ec4bf69fe15323995aeaf5b837",
     "tests/verify_track20_dapane_discount_interop.py": "e16ffe98290fa76f0c5532bb4829c707a7e81f8dbb4b9536c560e3e1b0eea7ad",
     "tests/verify_track20_voiage_evppi_interop.py": "f189d0f2c19b2b4f22dc729f82cbdfdce11fe2655c49b78c2fb8736fbbde740d",
     "tests/verify_track21_adii_tabular.py": "dc70aa7e68815daa60a014487b3aaf7997b2f1a56cb0974085cd7bd89e065d2a",
@@ -54,7 +54,7 @@
     "tools/temporal_graph.py": "85940f7a97499a4661a9671e20349dc4be9f850deeac3a0c81381401a080f7b2",
     "tools/verify.py": "41297eb6290b5c21122f2ee5fbf2a82b5a05c525b98483fb0e159629ed42a088",
     "tools/verify_archive_packet.py": "912bb85c449babd253f5a0e8c8c1d52543861a7cd464baceeffae3df3eb0914c",
-    "tools/verify_ookla_quarter.py": "733ed1611da02669902fa1dfe11bdcad07113ab558777dea0a45eb9f580ed7a4",
+    "tools/verify_ookla_quarter.py": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df",
     "tools/verify_python_wheels.py": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a",
     "uv.lock": "c05e9ad80aad3c3a2434558aebc28730f8c21ebbf09a6685dce420ded836429c"
   },
