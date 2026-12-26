@@ -428,6 +428,10 @@
       "sha256": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe"
     },
     {
+      "path": "tools/study02_access.py",
+      "sha256": "924acb2ec4578291d71b4027311b27beed4ca33f0cee3f91e356de919f61a8b4"
+    },
+    {
       "path": "tools/study_calendar.py",
       "sha256": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4"
     },
@@ -453,7 +457,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "41297eb6290b5c21122f2ee5fbf2a82b5a05c525b98483fb0e159629ed42a088"
+      "sha256": "078337b5514e2177132532df22b0fbcd1890382c51a631a446336a71527129ac"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
