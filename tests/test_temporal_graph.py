@@ -17,6 +17,48 @@ class TemporalGraphTests(unittest.TestCase):
         self.doc = strict_json(graph.FIXTURE / "network.json")
         self.source = strict_json(graph.INVENTORY)["sources"][0]["receipt"]
 
+    def test_receiving_chronology_and_adjudication_precede_retrieval(self):
+        import temporal_routes as routes
+
+        path = routes.RECEIPT.with_name("pr2-route-decision.json")
+        self.assertEqual(sha256(path), "6b6475be31b91b24efcbf2cd1dcb4c218b18926ecea4ffb304d92f705c4e5069")
+        evidence = strict_json(path)
+        self.assertEqual(evidence["access_comparison"]["cells_sha256"], routes.CELLS_SHA256)
+        self.assertEqual(evidence["files"], strict_json(routes.RECEIPT)["files"])
+        self.assertEqual(len(evidence["required_check_runs"]), 11)
+        self.assertTrue(all(j["conclusion"] == "success" for j in evidence["required_check_runs"]))
+        self.assertEqual([j for j in evidence["required_check_runs"] if j["completed_at"] > evidence["merged_at"]],
+                         evidence["checks_after_merge"])
+        self.assertEqual([j["name"] for j in evidence["checks_after_merge"]], ["evidence"])
+        self.assertEqual({j["name"] for j in evidence["earlier_review"]["failed_checks"]}, {"evidence", "privacy"})
+        directory = graph.ROOT / "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/retrieval"
+        self.assertEqual(sha256(directory / "adjudication.json"),
+                         "ebe220bcb975ad16f347c10cb394bdfdfbaaae5a085f97fb279ddb0f6f5663f1")
+        data = strict_json(directory / "adjudication.json")
+        self.assertEqual(data["inventory_sha256"], sha256(graph.INVENTORY))
+        for name, digest in data["files"].items():
+            self.assertEqual(sha256(directory / name), digest)
+        self.assertEqual(data["common"]["source_sha256"], self.source["sha256"])
+        self.assertEqual(data["common"]["terms_sha256"], self.source["terms_sha256"])
+        self.assertEqual(data["common"]["licence"], self.source["licence_name"])
+        self.assertEqual(data["common"]["source_release_id"], self.source["source_release_id"])
+        ids = [f"{n:02d}" for n in range(1, 33)]
+        queries = (directory / "queries.txt").read_text().splitlines()
+        answers = [line.split() for line in (directory / "answers.txt").read_text().splitlines()]
+        self.assertEqual([q.split()[0] for q in queries], ids)
+        self.assertEqual([a[0] for a in answers], ids)
+        self.assertEqual(sum(a[1] == "declined" for a in answers), 6)
+        observed = {e["id"] for e in self.doc["edges"]}
+        for _, verdict, *edges in answers:
+            self.assertTrue(edges)
+            if edges != ["-"]:
+                self.assertNotEqual(verdict, "declined")
+                self.assertEqual(edges, sorted(set(edges)))
+                self.assertTrue(set(edges) <= observed)
+        self.assertEqual(sum(len(a) - 2 for a in answers if a[2] != "-"), 121)
+        self.assertEqual(len({r["run_id"] for r in data["reviews"]}), 3)
+        self.assertTrue(all(r["disposition"] == "pass" for r in data["reviews"]))
+
     def test_two_route_types_at_both_clocks_and_power_settings(self):
         import temporal_routes as routes
 
