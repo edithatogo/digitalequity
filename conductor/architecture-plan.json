@@ -3036,7 +3036,7 @@
       "id": "TRACK-21-PR-1",
       "track_id": "TRACK-21",
       "title": "Unified pyproject.toml + uv.lock and Track 15 hash-pin admission",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-15-PR-4"
       ],
