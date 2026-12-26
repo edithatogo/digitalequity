@@ -133,7 +133,8 @@ class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
             with self.subTest(geo=geo):
                 rows = fitted(geo)
                 self.assertEqual(rows[0].get("geography_type"), geo)
-                pop = {"epistemic_class": "modelled_scenario", "households": rows, "sa3_codes": ["A"]}
+                pop = {"epistemic_class": "modelled_scenario", "households": rows, "sa3_codes": ["A"],
+                       "synthetic": True, "total_synthetic_households": 3}
                 for receipt in (None, {}, {"receipt_id": "test", "signed_by": " "}):
                     result = kp.build_cascade_twin(pop, care_governance_receipt=receipt)
                     held = geo in ("ILOC", "IARE")
@@ -277,6 +278,77 @@ class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             kp.generate_fnq_population(sa3_codes=("",))
 
+    def test_cascade_allocation_excludes_empty_rows_but_keeps_their_care_hold(self):
+        pop = kp.generate_fnq_population(sa3_codes=("A",), households_per_sa3={"A": 1})
+        populated, = [r for r in pop["households"] if r["household_count"]]
+        empty = next(r for r in pop["households"] if not r["household_count"])
+        empty["geography_type"] = "IARE"
+        full = kp.build_cascade_twin(pop)
+        sparse = kp.build_cascade_twin({**pop, "households": [populated]})
+        self.assertEqual(full["agent_count"], 1)
+        self.assertEqual(full["resource_events"], sparse["resource_events"])
+        self.assertEqual(full["cascade"], sparse["cascade"])
+        self.assertEqual(full["care_strata_count"], 1)
+        self.assertTrue(full["public_promotion_hold"])
+        self.assertTrue(all(row["care_hold"] for row in full["strategy_matrix"]))
+
+    def test_cascade_refuses_inconsistent_household_frames(self):
+        pop = kp.generate_fnq_population(sa3_codes=("A",))
+        first, *rest = pop["households"]
+        for bad in [
+            {**pop, "households": [first, first, *rest]},
+            {**pop, "total_synthetic_households": 1234},
+            {key: value for key, value in pop.items() if key != "total_synthetic_households"},
+            {**pop, "synthetic": False}, {**pop, "synthetic": 1},
+            {**pop, "sa3_codes": ["B"]}, {**pop, "sa3_codes": ["A", "A"]},
+            {**pop, "sa3_codes": ["A", "B"]},
+            *({**pop, "households": [{**first, "household_count": n}, *rest]}
+              for n in (-1, None, True, "2", 1.5)),
+        ]:
+            with self.subTest(index=len(bad["households"])), self.assertRaises(ValueError):
+                kp.build_cascade_twin(bad)
+
+    def test_cascade_uses_declared_stages_and_household_quantities(self):
+        # Force one weighted row through all eight stages. The empty row
+        # must have no resource footprint even when every trigger fires.
+        pop = kp.generate_fnq_population(sa3_codes=("A",))
+        first, second = pop["households"][:2]
+        pop["households"] = [{**first, "household_count": 7}, {**second, "household_count": 0}]
+        pop["total_synthetic_households"] = 7
+        with mock.patch.object(kp, "_deterministic_bool", return_value=True), \
+                mock.patch.object(kp, "_deterministic_fraction", return_value=Fraction(1, 2)):
+            result = kp.build_cascade_twin(pop)
+        self.assertEqual(result["cascade"]["stage_counts"], dict.fromkeys(kp.CASCADE_STAGES, 7))
+        self.assertEqual(result["resource_event_count"], 4)
+        self.assertEqual([(e["usage_type"], e["quantity"], e["unit"]) for e in result["resource_events"]], [
+            ("residential_power_outage", "259", "household_ticks"),
+            ("mnhp_battery_depletion", "126", "household_ticks"),
+            ("aeromedical_retrieval_delay", "175", "household_ticks"),
+            ("emergency_department_presentation", "7", "presentation"),
+        ])
+        for row in result["resource_events"]:
+            self.assertEqual(row["household_count"], 7)
+            self.assertEqual(row["household_id"], first["household_id"])
+
+    def test_cascade_stage_accounting_has_consistent_totals(self):
+        for n in (1, 50, 500):
+            for seed in (0, 932, 20231213):
+                bundle = kp.run_twin_pipeline(sa3_codes=("A",), households_per_sa3={"A": n}, seed=seed)
+                stages = bundle["cascade"]["stage_counts"]
+                self.assertEqual(set(stages), set(kp.CASCADE_STAGES))
+                self.assertTrue(all(0 <= count <= n for count in stages.values()))
+                events = bundle["resource_events"]
+                self.assertEqual(len(events), len({e["usage_id"] for e in events}))
+                self.assertTrue(all(int(e["quantity"]) > 0 for e in events))
+                for label, stage in (("residential_power_outage", "power_loss"),
+                                     ("mnhp_battery_depletion", "mnhp_battery_depletion"),
+                                     ("aeromedical_retrieval_delay", "retrieval_delay"),
+                                     ("emergency_department_presentation", "ed_surge")):
+                    total = sum(e["household_count"] for e in events if e["usage_type"] == label)
+                    self.assertEqual(total, stages[stage])
+                self.assertLessEqual(stages["ed_surge"], stages["retrieval_delay"])
+                self.assertLessEqual(stages["mnhp_battery_depletion"], stages["power_loss"])
+
     def test_build_cascade_twin_stages_and_guardrails(self) -> None:
         pop = kp.generate_fnq_population(seed=20231213)
         bundle = kp.build_cascade_twin(pop, seed=20231213)
@@ -356,6 +428,12 @@ class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
         self.assertIsNone(ledger["standalone_mchs_dependency"])
         self.assertEqual(ledger["dapane_provider_revision"], kp.DAPANE_PINNED_REVISION)
         self.assertEqual(ledger["event_count"], bundle["resource_event_count"])
+        self.assertEqual(ledger["quotes"], [])
+        self.assertEqual(ledger["pricing_status"], "unpriced")
+        self.assertIs(ledger["publication_authorised"], False)
+        self.assertEqual(ledger["run_id"], bundle["run_id"])
+        self.assertEqual([u["quantity"] for u in ledger["usage"]],
+                         [ev["quantity"] for ev in bundle["resource_events"]])
         for usage in ledger["usage"]:
             self.assertEqual(usage["epistemic_class"], "modelled_scenario")
             for alloc in ledger["allocations"]:
@@ -368,10 +446,97 @@ class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
         self.assertEqual(table["slice_id"], kp.SLICE_ID)
         self.assertEqual(table["epistemic_class"], "modelled_scenario")
         self.assertEqual(table["voiage_provider_revision"], kp.VOIAGE_PINNED_REVISION)
-        self.assertEqual(len(table["voh_subgroups"]), bundle["strategy_matrix_count"])
+        self.assertEqual(len(table["voh_subgroups"]), 5)
+        self.assertEqual(len(set(table["strategy_names"])), len(table["strategy_names"]))
+        self.assertEqual(sum(g["population"] for g in table["voh_subgroups"]), 2500)
+        self.assertIsNone(table["dcea_baseline_health"])
+        self.assertIs(table["publication_authorised"], False)
         self.assertEqual(
             len(table["dcea_strategy_outcomes"]), bundle["strategy_matrix_count"]
         )
+
+    def test_downstream_area_staging_refuses_care_and_changed_snapshots(self):
+        for export in (kp.build_dapane_usage_ledger, kp.build_voiage_strategy_table):
+            for geo in ("ILOC", "IARE", "SA1", "MESH_BLOCK"):
+                pop = kp.generate_fnq_population(sa3_codes=("A",))
+                pop["households"][0]["geography_type"] = geo
+                for receipt in (None, {"receipt_id": "example", "signed_by": "fixture"}):
+                    bundle = kp.finalize_bundle(kp.build_cascade_twin(pop, care_governance_receipt=receipt))
+                    with self.subTest(geo=geo, export=export), self.assertRaises(ValueError):
+                        export(bundle)
+            bundle = kp.run_twin_pipeline()
+            bundle["resource_events"][0]["quantity"] = "300000"
+            with self.subTest(export=export), self.assertRaises(ValueError):
+                export(bundle)
+            with self.subTest(rebound=export), self.assertRaises(ValueError):
+                export(kp.finalize_bundle(bundle))
+            fresh = kp.run_twin_pipeline(care_governance_receipt={"receipt_id": "ok", "signed_by": "fixture"})
+            self.assertEqual(export(fresh)["run_id"], fresh["run_id"])
+            fresh["strategy_matrix"][0]["affected_households"] = 5000
+            with self.subTest(edited=export), self.assertRaises(ValueError):
+                export(kp.finalize_bundle(fresh))
+
+    def test_population_is_isolated_from_exports_and_callers(self):
+        pop = kp.generate_fnq_population(sa3_codes=("A",))
+        original = kp.finalize_bundle(kp.build_cascade_twin(pop))
+        table = kp.build_voiage_strategy_table(original)
+        pop["households"][0]["geography_type"] = "IARE"
+        pop["sa3_codes"].append("B")
+        self.assertNotIn("geography_type", original["population"]["households"][0])
+        self.assertEqual(original["population"]["sa3_codes"], ["A"])
+        self.assertEqual(kp.build_voiage_strategy_table(original), table)
+        original["population"]["households"][0]["geography_type"] = "ILOC"
+        self.assertNotIn("population", table)
+        table["dcea_strata"][0]["population"] = 7
+        self.assertEqual(table["voh_subgroups"][0]["population"], 500)
+
+    def test_no_contradictory_population_or_household_metadata(self):
+        for seed in (True, None, 42.5):
+            with self.subTest(seed=seed), self.assertRaises(ValueError):
+                kp.generate_fnq_population(seed=seed)
+        cases = {"geography_type": "ILOC", "public_promotion_hold": True,
+                 "publication_authorised": True, "analytical_admission": True,
+                 "country_code": "XX", "care_hold": True, "data_origin": "real",
+                 "populate_pinned_revision": "0" * 40, "populate_version": "unknown",
+                 "method": "unrecognised", "seed": True}
+        for key, value in cases.items():
+            pop = kp.generate_fnq_population(sa3_codes=("A",))
+            with self.subTest(at="population", key=key), self.assertRaises(ValueError):
+                kp.build_cascade_twin({**pop, key: value})
+            # Per-row geography is a declared input and handled by the CARE checks.
+            if key != "geography_type":
+                pop["households"][0][key] = value
+                with self.subTest(at="row", key=key), self.assertRaises(ValueError):
+                    kp.build_cascade_twin(pop)
+        for field in ("geography_type", "public_promotion_hold", "country_code"):
+            pop = kp.generate_fnq_population(sa3_codes=("A",))
+            pop["households"][0]["dimensions"][field] = "IARE"
+            with self.subTest(at="dimensions", field=field), self.assertRaises(ValueError):
+                kp.build_cascade_twin(pop)
+
+    def test_duplicated_ipf_geography_cannot_override_scope(self):
+        seed = [{"geography_type": "ILOC", "sa3_code": "A"}]
+        fitted = kp.ipf_synthesize(seed, [self.margin("geography_type", ILOC=1)],
+                                   ["geography_type"], 1)
+        pop = {"sa3_codes": ["A"], "epistemic_class": "modelled_scenario",
+               "synthetic": True, "total_synthetic_households": 1, "households": fitted}
+        self.assertTrue(kp.build_cascade_twin(pop)["public_promotion_hold"])
+        del fitted[0]["geography_type"]
+        with self.assertRaises(ValueError):
+            kp.build_cascade_twin(pop)
+        fitted[0]["geography_type"] = "SA3"
+        with self.assertRaises(ValueError):
+            kp.build_cascade_twin(pop)
+
+    def test_twin_identity_includes_household_and_governance_state(self):
+        first = kp.run_twin_pipeline(sa3_codes=("A",))
+        small = kp.run_twin_pipeline(sa3_codes=("A",), households_per_sa3={"A": 1})
+        self.assertNotEqual(first["run_id"], small["run_id"])
+        self.assertEqual({e["run_id"] for e in first["resource_events"]}, {first["run_id"]})
+        before = first["deterministic_replay_sha256"]
+        self.assertEqual(kp.finalize_bundle(first)["deterministic_replay_sha256"], before)
+        first["population"]["households"][0]["geography_type"] = "IARE"
+        self.assertNotEqual(kp.finalize_bundle(first)["deterministic_replay_sha256"], before)
 
     def test_offline_cli_zero_network_symlink(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
