@@ -74,6 +74,9 @@ passing interop parity receipt verified).
   and the local sensitivity routine. Retain empty smoothness sets when
   the pre-periods contradict the proposed restriction. This comparison
   leaves confidence set equivalence and Manski provider support open.
+  - [~] Check the [bounded treatment assumptions](../../../docs/manski-support.md)
+    and missingness ranges against an independent four-mean enumeration.
+    Preserve incompatible sets, protected inputs and the Stage A gate.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.

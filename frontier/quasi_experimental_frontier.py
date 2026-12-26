@@ -32,6 +32,7 @@ Epistemic & governance guardrails:
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 import hashlib
 import json
@@ -111,8 +112,19 @@ def _strict_json_loads(raw: bytes) -> Any:
     def _no_nonfinite(token: str) -> None:
         raise ValueError(f"non-finite JSON constant rejected: {token}")
 
+    def decimal_number(token: str) -> float:
+        # A tiny contradiction must survive parsing as well as calculation.
+        value = float(token)
+        require(math.isfinite(value), "JSON number outside the numeric range")
+        try:
+            require(Decimal(str(value)) == Decimal(token), "JSON number loses decimal precision")
+        except InvalidOperation as exc:
+            raise ValueError("JSON number outside the decimal range") from exc
+        return value
+
     return json.loads(
         raw.decode("utf-8"),
+        parse_float=decimal_number,
         object_pairs_hook=_no_dups,
         parse_constant=_no_nonfinite,
     )
@@ -398,6 +410,33 @@ def assess_3g_shutdown_feasibility(
     }
 
 
+def _bound_input(value: Any, name: str) -> float:
+    """Keep the integer asserted in JSON through both the float and decimal conversion."""
+    try:
+        result = _finite_float(value, name)
+    except OverflowError as exc:
+        raise ValueError(f"{name} outside the numeric range") from exc
+    if isinstance(value, int):
+        require(result == value and Fraction(str(result)) == value, f"{name} loses integer precision")
+    return result
+
+
+def _bound_float(value: Fraction) -> float:
+    """Convert only at the reporting boundary, retaining the sign of small effects."""
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise ValueError("unrepresentable sensitivity result") from exc
+    require(number != 0.0 or not value, "sensitivity result underflow")
+    return number
+
+
+def _bound_interval(left: Fraction, right: Fraction) -> list[float]:
+    interval = [_bound_float(left), _bound_float(right)]
+    require(left == right or interval[0] < interval[1], "interval narrower than reporting precision")
+    return interval
+
+
 def compute_honest_did_bounds(
     pre_estimates: list[float],
     post_estimate: float,
@@ -445,21 +484,21 @@ def compute_honest_did_bounds(
         isinstance(pre_estimates, (list, tuple)) and bool(pre_estimates),
         "pre_estimates must be non-empty",
     )
-    pre_vals = [_finite_float(v, "pre_estimate") for v in pre_estimates]
-    post_val = _finite_float(post_estimate, "post_estimate")
-    se = _finite_float(se_post, "se_post")
+    pre_vals = [_bound_input(v, "pre_estimate") for v in pre_estimates]
+    post_val = _bound_input(post_estimate, "post_estimate")
+    se = _bound_input(se_post, "se_post")
     require(se > 0.0, "se_post must be > 0")
     se_pre_val: float | None = None
     if se_pre is not None:
-        se_pre_val = _finite_float(se_pre, "se_pre")
+        se_pre_val = _bound_input(se_pre, "se_pre")
         require(se_pre_val >= 0.0, "se_pre must be >= 0")
     h = _positive_int(post_horizon, "post_horizon", 1)
-    a = _finite_float(alpha, "alpha")
+    a = _bound_input(alpha, "alpha")
     require(0.0 < a < 0.5, "alpha must lie in (0, 0.5)")
     require(
         isinstance(m_grid, (list, tuple)) and bool(m_grid), "m_grid must be non-empty"
     )
-    ms = sorted({_finite_float(m, "m_grid item") for m in m_grid})
+    ms = sorted({_bound_input(m, "m_grid item") for m in m_grid})
     require(ms[0] >= 0.0, "all m_grid values must be >= 0")
 
     # JSON numbers have already passed the finite-float input checks. Keep their
@@ -467,14 +506,6 @@ def compute_honest_did_bounds(
     # particular, adjacent user grid values can straddle a non-float curvature.
     def decimal(value: float) -> Fraction:
         return Fraction(str(value))
-
-    def output(value: Fraction) -> float:
-        try:
-            number = float(value)
-        except OverflowError as exc:
-            raise ValueError("unrepresentable sensitivity result") from exc
-        require(number != 0.0 or not value, "sensitivity result underflow")
-        return number
 
     def replay_limit(limit: Fraction) -> float:
         # Converting a lower bound to the nearest float can round *below* it.
@@ -533,15 +564,18 @@ def compute_honest_did_bounds(
         ci_lb, ci_ub = center - width, center + width
         pre_compatible = not smooth or restriction >= curvature
         allow_interval = pre_compatible or bool(se_pre_used)
+        bias, ci_bias = _bound_float(max_bias), _bound_float(max_bias_ci)
+        left, right = _bound_interval(lb, ub) if pre_compatible else (None, None)
+        ci_left, ci_right = _bound_interval(ci_lb, ci_ub) if allow_interval else (None, None)
         rows.append(
             {
                 "m": m,
-                "max_bias": float(max_bias),
-                "max_bias_ci": float(max_bias_ci),
-                "identified_set_lb": output(lb) if pre_compatible else None,
-                "identified_set_ub": output(ub) if pre_compatible else None,
-                "ci_lb": output(ci_lb) if allow_interval else None,
-                "ci_ub": output(ci_ub) if allow_interval else None,
+                "max_bias": bias,
+                "max_bias_ci": ci_bias,
+                "identified_set_lb": left,
+                "identified_set_ub": right,
+                "ci_lb": ci_left,
+                "ci_ub": ci_right,
                 "excludes_zero_id_set": not lb <= 0 <= ub if pre_compatible else None,
                 "excludes_zero_ci": not ci_lb <= 0 <= ci_ub if allow_interval else None,
                 "pre_trend_compatible_plug_in": pre_compatible,
@@ -568,23 +602,23 @@ def compute_honest_did_bounds(
         "method": method,
         "inference_mode": inference_mode,
         "post_estimate": post_val,
-        "adjusted_point_estimate": output(center),
-        "linear_extrapolated_bias": output(linear_extrapolated_bias),
-        "terminal_pre_slope": output(terminal_pre_slope),
+        "adjusted_point_estimate": _bound_float(center),
+        "linear_extrapolated_bias": _bound_float(linear_extrapolated_bias),
+        "terminal_pre_slope": _bound_float(terminal_pre_slope),
         "se_post": se,
-        "se_pre_used": output(se_pre_used),
+        "se_pre_used": _bound_float(se_pre_used),
         "se_pre_assumed_equal_to_se_post": se_pre_val is None,
-        "se_effective": output(se_effective),
+        "se_effective": _bound_float(se_effective),
         "alpha": a,
-        "z_critical": output(z),
-        "z_post_simultaneous": output(z_post_sim),
-        "z_pre_bonferroni": output(z_pre_bonf),
+        "z_critical": _bound_float(z),
+        "z_post_simultaneous": _bound_float(z_post_sim),
+        "z_pre_bonferroni": _bound_float(z_pre_bonf),
         "post_horizon": h,
-        "bias_scale": output(bias_scale),
-        "ci_bias_scale": output(ci_bias_scale),
+        "bias_scale": _bound_float(bias_scale),
+        "ci_bias_scale": _bound_float(ci_bias_scale),
         "max_abs_pre_estimate": max(map(abs, pre_vals)),
-        "max_abs_pre_first_diff": output(max_step),
-        "max_abs_pre_first_diff_upper": output(max_step_upper),
+        "max_abs_pre_first_diff": _bound_float(max_step),
+        "max_abs_pre_first_diff_upper": _bound_float(max_step_upper),
         "max_abs_pre_second_diff": replay_limit(curvature),
         "breakdown_m_identified_set": breakdown_m_id,
         "breakdown_m_robust_ci": breakdown_m_ci,
@@ -612,13 +646,13 @@ def compute_manski_bounds(
     assume_mts: bool = False,
 ) -> dict[str, Any]:
     """Compute worst-case Manski ATE bounds with suppression widening and MTR/MTS."""
-    y1_obs = _finite_float(y_treated_obs, "y_treated_obs")
-    y0_obs = _finite_float(y_control_obs, "y_control_obs")
-    p = _finite_float(treated_share, "treated_share")
-    lo = _finite_float(y_min, "y_min")
-    hi = _finite_float(y_max, "y_max")
-    miss1 = _finite_float(p_missing_treated, "p_missing_treated")
-    miss0 = _finite_float(p_missing_control, "p_missing_control")
+    y1_obs = _bound_input(y_treated_obs, "y_treated_obs")
+    y0_obs = _bound_input(y_control_obs, "y_control_obs")
+    p = _bound_input(treated_share, "treated_share")
+    lo = _bound_input(y_min, "y_min")
+    hi = _bound_input(y_max, "y_max")
+    miss1 = _bound_input(p_missing_treated, "p_missing_treated")
+    miss0 = _bound_input(p_missing_control, "p_missing_control")
 
     require(lo < hi, "y_min must be < y_max")
     require(0.0 < p < 1.0, "treated_share must lie in (0, 1)")
@@ -627,60 +661,50 @@ def compute_manski_bounds(
     require(lo <= y1_obs <= hi, "y_treated_obs must lie in [y_min, y_max]")
     require(lo <= y0_obs <= hi, "y_control_obs must lie in [y_min, y_max]")
     require(
-        assume_mtr is None or assume_mtr in ALLOWED_MTR_DIRECTIONS,
+        assume_mtr is None or (isinstance(assume_mtr, str) and assume_mtr in ALLOWED_MTR_DIRECTIONS),
         f"assume_mtr must be None or one of {sorted(ALLOWED_MTR_DIRECTIONS)}",
     )
     require(isinstance(assume_mts, bool), "assume_mts must be a bool")
 
-    # Observed-arm bounds accounting for missingness/suppression shares.
-    e_y1_d1_lb = (1.0 - miss1) * y1_obs + miss1 * lo
-    e_y1_d1_ub = (1.0 - miss1) * y1_obs + miss1 * hi
-    e_y0_d0_lb = (1.0 - miss0) * y0_obs + miss0 * lo
-    e_y0_d0_ub = (1.0 - miss0) * y0_obs + miss0 * hi
+    # Use the decimal input values throughout. Near an empty set, an
+    # additive tolerance or a rounded mean can reverse feasibility.
+    y1, y0, share, lower, upper, missing1, missing0 = (
+        Fraction(str(v)) for v in (y1_obs, y0_obs, p, lo, hi, miss1, miss0)
+    )
+    a_min = (1 - missing1) * y1 + missing1 * lower
+    a_max = (1 - missing1) * y1 + missing1 * upper
+    b_min = (1 - missing0) * y0 + missing0 * lower
+    b_max = (1 - missing0) * y0 + missing0 * upper
 
-    # No-assumption Manski bounds for E[Y(1)] - E[Y(0)].
-    e_y1_lb = p * e_y1_d1_lb + (1.0 - p) * lo
-    e_y1_ub = p * e_y1_d1_ub + (1.0 - p) * hi
-    e_y0_lb = (1.0 - p) * e_y0_d0_lb + p * lo
-    e_y0_ub = (1.0 - p) * e_y0_d0_ub + p * hi
-
-    worst_lb = e_y1_lb - e_y0_ub
-    worst_ub = e_y1_ub - e_y0_lb
+    # Within each arm, the counterfactual mean can reach either endpoint.
+    worst_lb = share * (a_min - upper) + (1 - share) * (lower - b_max)
+    worst_ub = share * (a_max - lower) + (1 - share) * (upper - b_min)
     lb, ub = worst_lb, worst_ub
-    assumptions_applied: list[str] = ["bounded_outcome"]
-
+    assumptions_applied = ["bounded_outcome"]
     if assume_mts:
-        # Monotone Treatment Selection: E[Y(d)|D=1] >= E[Y(d)|D=0].
-        e_y1_ub = p * e_y1_d1_ub + (1.0 - p) * e_y1_d1_ub
-        e_y0_lb = (1.0 - p) * e_y0_d0_lb + p * e_y0_d0_lb
-        lb = max(lb, e_y1_lb - e_y0_ub)
-        ub = min(ub, e_y1_ub - e_y0_lb)
+        # E[Y(d)|D=1] >= E[Y(d)|D=0] for both treatments. The upper
+        # bound is attained by equal conditional means across arms.
+        ub = min(ub, a_max - b_min)
         assumptions_applied.append("monotone_treatment_selection")
-
     if assume_mtr == "nonnegative":
-        lb = max(lb, 0.0)
+        lb = max(lb, Fraction(0))
         assumptions_applied.append("monotone_treatment_response_nonnegative")
     elif assume_mtr == "nonpositive":
-        ub = min(ub, 0.0)
+        ub = min(ub, Fraction(0))
         assumptions_applied.append("monotone_treatment_response_nonpositive")
-
-    require(lb <= ub + 1e-12, "assumptions are mutually incompatible (lb > ub)")
-    lb = min(lb, ub)
+    require(lb <= ub, "assumptions are mutually incompatible (lb > ub)")
 
     return {
         "schema_version": SCHEMA_VERSION,
         "analysis_type": "manski_partial_id_bounds",
         "epistemic_class": "partial_id_bound",
-        "treated_share": round(p, 6),
-        "outcome_support": [round(lo, 6), round(hi, 6)],
-        "missingness_shares": {
-            "treated": round(miss1, 6),
-            "control": round(miss0, 6),
-        },
-        "worst_case_bounds": [round(worst_lb, 6), round(worst_ub, 6)],
-        "worst_case_width": round(worst_ub - worst_lb, 6),
-        "tightened_bounds": [round(lb, 6), round(ub, 6)],
-        "tightened_width": round(ub - lb, 6),
+        "treated_share": p,
+        "outcome_support": [lo, hi],
+        "missingness_shares": {"treated": miss1, "control": miss0},
+        "worst_case_bounds": _bound_interval(worst_lb, worst_ub),
+        "worst_case_width": _bound_float(worst_ub - worst_lb),
+        "tightened_bounds": _bound_interval(lb, ub),
+        "tightened_width": _bound_float(ub - lb),
         "assumptions_applied": assumptions_applied,
         "suppressed_coerced_to_zero": False,
         **_base_holds(),
@@ -1375,16 +1399,12 @@ def run_frontier_bundle(
         post_horizon=hd.get("post_horizon", 1),
         alpha=hd.get("alpha", 0.05),
     )
-    mk = bundle["manski"]
-    manski = compute_manski_bounds(
-        mk["y_treated_obs"],
-        mk["y_control_obs"],
-        treated_share=mk["treated_share"],
-        y_min=mk["y_min"],
-        y_max=mk["y_max"],
-        p_missing_treated=mk.get("p_missing_treated", 0.0),
-        p_missing_control=mk.get("p_missing_control", 0.0),
-    )
+    mk = bundle.get("manski")
+    required = {"y_treated_obs", "y_control_obs", "treated_share", "y_min", "y_max"}
+    optional = {"p_missing_treated", "p_missing_control", "assume_mtr", "assume_mts"}
+    require(isinstance(mk, dict) and required <= mk.keys() <= required | optional,
+            "missing or unexpected Manski parameters")
+    manski = compute_manski_bounds(**mk)
     mars_fit = fit_mars_digital_cliff(bundle["mars_rows"])
     model_spec = export_mars_model_spec(mars_fit)
     payload = {
