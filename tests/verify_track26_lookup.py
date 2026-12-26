@@ -30,13 +30,13 @@ def load_sql(folder, duckdb):
     import pyarrow.parquet as pq
     rows = graph.duck_rows(duckdb, folder, SQL.read_text())
     metadata = pq.read_table(folder / "edges.parquet", columns=["id", "relation", "target"]).to_pylist()
-    return search.make_index(rows, metadata)
+    return rows, metadata
 
 
 def load_walk(folder, duckdb):
     import pyarrow.parquet as pq
     nodes, edges = [pq.read_table(folder / (kind + ".parquet")).to_pylist() for kind in ("nodes", "edges")]
-    return search.make_index(routes.walk(nodes, edges), edges)
+    return routes.walk(nodes, edges), edges
 
 
 def measured(folder, duckdb, prompts, offset):
@@ -47,9 +47,8 @@ def measured(folder, duckdb, prompts, offset):
     captures = {}
     for cycle in range(5):
         for method in order(cycle + offset):
-            begin = perf_counter_ns()
-            index = loaders[method](folder, duckdb)
-            builds[method].append(perf_counter_ns() - begin)
+            index, elapsed = search.make_index(lambda: loaders[method](folder, duckdb))
+            builds[method].append(elapsed)
             require(index == indexes.setdefault(method, index), "index changed between builds")
             results = [search.answer(index, prompt) for prompt in prompts]
             require(results == captures.setdefault(method, results), "results changed between builds")

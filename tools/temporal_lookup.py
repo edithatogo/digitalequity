@@ -4,6 +4,7 @@ from hashlib import sha256 as hash_bytes
 from itertools import product
 import json
 from statistics import median
+from time import perf_counter_ns
 
 from source_readiness import sha256, strict_json
 from temporal_graph import FIXTURE, ROOT, no_symlink_components, pinned_source, require
@@ -46,23 +47,29 @@ def protocol():
     return header, prompts
 
 
-def make_index(rows, edges):
+def make_index(load):
+    """Time loading and assembly. Fail closed before returning any unverified index."""
+    source = provenance()
+    begin = perf_counter_ns()
+    rows, edges = load()
     ordered = sorted(rows, key=routes.key)
-    require(digest(ordered) == routes.CELLS_SHA256, "unverified routes")
     links = [e for e in edges if e["relation"] == "requires_power"]
     power = {e["id"]: e["target"] for e in links}
-    source = provenance()
-    expected = {e["id"]: e["target"] for e in strict_json(FIXTURE / "network.json")["edges"]
-                if e["relation"] == "requires_power"}
-    require(len(links) == 5 and power == expected,
-            "incomplete power inventory")
     paths = {}
     for row in ordered:
         ids = row["path"].split(">") if row["path"] else []
-        if ids and row["mode"] == "digital":
-            require(all(k in power for k in ids[-2:]), "missing power tie")
         paths[" ".join(routes.key(row))] = (row["status"], ids)
-    return {"paths": paths, "power": power, "lineage": source}
+    index = {"paths": paths, "power": power, "lineage": source}
+    elapsed = perf_counter_ns() - begin
+
+    require(digest(ordered) == routes.CELLS_SHA256, "unverified routes")
+    expected = {e["id"]: e["target"] for e in strict_json(FIXTURE / "network.json")["edges"]
+                if e["relation"] == "requires_power"}
+    require(len(links) == 5 and power == expected, "incomplete power inventory")
+    for row in ordered:
+        if row["path"] and row["mode"] == "digital":
+            require(all(k in power for k in row["path"].split(">")[-2:]), "missing power tie")
+    return index, elapsed
 
 
 def provenance():
@@ -143,15 +150,19 @@ def grade(actual, expected):
 
     predicted, truth = citations(actual), citations(expected)
     matches = len(predicted & truth)
-    answered = sum(a["answer"] != "declined" for a, _ in valid)
-    return dict(queries=len(pairs), correct_answers=sum(a["answer"] == b["answer"] for a, b in pairs),
-                exact_edge_sets=sum(a["edges"] == b["edges"] for a, b in pairs),
-                complete_lineage=sum(a.get("lineage") == b.get("lineage") for a, b in pairs),
-                valid=len(valid), answered=answered, refusals=len(refusals),
+    retrieved = [(a, b) for a, b in valid if a["answer"] != "declined"]
+    lineage_rules = sum(("lineage" in a) == ("lineage" in b)
+                        and a.get("lineage") == b.get("lineage") for a, b in pairs)
+    return dict(queries=len(pairs), exact_responses=sum(a == b for a, b in pairs),
+                correct_answers=sum(a["answer"] == b["answer"] for a, b in retrieved),
+                exact_edge_sets=sum(a["edges"] == b["edges"] for a, b in retrieved),
+                complete_lineage=sum(a.get("lineage") == b["lineage"] for a, b in retrieved),
+                lineage_rules_met=lineage_rules,
+                valid=len(valid), answered=len(retrieved), refusals=len(refusals),
                 correct_refusals=sum(a == b for a, b in refusals), expected_pairs=len(truth),
                 returned_pairs=len(predicted), matched_pairs=matches,
                 precision=matches / len(predicted) if predicted else 0., recall=matches / len(truth),
-                coverage=answered / len(valid), passed=actual == expected)
+                coverage=len(retrieved) / len(valid), passed=actual == expected)
 
 
 def timing(times):

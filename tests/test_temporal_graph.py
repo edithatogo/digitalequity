@@ -65,14 +65,15 @@ class TemporalGraphTests(unittest.TestCase):
 
         nodes, edges = graph.project(self.doc, self.source)
         rows = routes.walk(nodes, edges)
-        index = lookup.make_index(rows[::-1], edges)
+        index, _ = lookup.make_index(lambda: (rows[::-1], edges))
         header, queries = lookup.protocol()
         answers = [lookup.answer(index, query) for query in queries]
         key = lookup.answer_key(header)
         self.assertEqual(answers, key)
         self.assertEqual([lookup.answer(index, q) for q in reversed(queries)], answers[::-1])
         self.assertEqual(lookup.grade(answers, key), {
-            "queries": 32, "correct_answers": 32, "exact_edge_sets": 32, "complete_lineage": 32,
+            "queries": 32, "exact_responses": 32, "correct_answers": 26,
+            "exact_edge_sets": 26, "complete_lineage": 26, "lineage_rules_met": 32,
             "valid": 26, "answered": 26, "refusals": 6, "correct_refusals": 6,
             "expected_pairs": 121, "returned_pairs": 121, "matched_pairs": 121,
             "precision": 1., "recall": 1., "coverage": 1., "passed": True})
@@ -83,12 +84,12 @@ class TemporalGraphTests(unittest.TestCase):
             self.assertEqual(lookup.answer(index, bad), {"answer": "declined", "edges": []})
         for changed in (rows[1:], rows + rows[:1], [dict(rows[0], path="")]+rows[1:]):
             with self.assertRaises(ValueError):
-                lookup.make_index(changed, edges)
+                lookup.make_index(lambda: (changed, edges))
         with self.assertRaises(ValueError):
-            lookup.make_index(rows, [e for e in edges if e["id"] != "power-main"])
+            lookup.make_index(lambda: (rows, [e for e in edges if e["id"] != "power-main"]))
         with self.assertRaises(ValueError):
-            lookup.make_index(rows, [dict(e, target="power:south") if e["id"] == "power-main"
-                                     else e for e in edges])
+            lookup.make_index(lambda: (rows, [dict(e, target="power:south") if e["id"] == "power-main"
+                                              else e for e in edges]))
         self.assertNotIn("lineage", lookup.answer(index, "lineage terms"))
 
     def test_scores_distinguish_citations_lineage_and_refused_questions(self):
@@ -119,6 +120,64 @@ class TemporalGraphTests(unittest.TestCase):
         self.assertEqual(lookup.decision([{"sql": False, "walk": True}] * 2), "select_traversal")
         self.assertEqual(lookup.decision([{"sql": False, "walk": True}, {"sql": True, "walk": True}]), "defer")
         self.assertEqual(lookup.decision([{"sql": False, "walk": False}] * 2), "defer")
+
+    def test_refusing_valid_questions_is_never_retrieval_success(self):
+        import temporal_lookup as lookup
+
+        header, _ = lookup.protocol()
+        key = lookup.answer_key(header)
+        report = lookup.grade([{"answer": "declined", "edges": []} for _ in key], key)
+        self.assertEqual(report["correct_answers"], 0)
+        self.assertEqual(report["answered"], 0)
+        self.assertEqual(report["coverage"], 0)
+        self.assertEqual(report["complete_lineage"], 0)
+        self.assertEqual(report["exact_edge_sets"], 0)
+        self.assertEqual(report["lineage_rules_met"], 6)
+        self.assertEqual(report["correct_refusals"], 6)
+        self.assertEqual(report["exact_responses"], 6)
+        self.assertFalse(report["passed"])
+
+    def test_declines_require_absence_of_lineage_even_if_value_is_null(self):
+        import temporal_lookup as lookup
+
+        header, _ = lookup.protocol()
+        key = lookup.answer_key(header)
+        replies = copy.deepcopy(key)
+        next(row for row in replies if row["answer"] == "declined")["lineage"] = None
+        report = lookup.grade(replies, key)
+        self.assertEqual(report["lineage_rules_met"], 31)
+        self.assertEqual(report["exact_responses"], 31)
+        self.assertEqual(report["correct_refusals"], 5)
+        self.assertEqual(report["complete_lineage"], 26)
+        self.assertFalse(report["passed"])
+
+    def test_build_clock_counts_loading_and_indexing_without_shared_integrity_checks(self):
+        import temporal_lookup as lookup
+        import temporal_routes as routes
+        from unittest.mock import patch
+
+        nodes, edges = graph.project(self.doc, self.source)
+        rows = routes.walk(nodes, edges)
+        events = []
+
+        def instrument(name, function):
+            def call(*args):
+                events.append(name)
+                return function(*args)
+            return call
+
+        ticks = iter([100, 140])
+        with (patch.object(lookup, "perf_counter_ns", instrument("clock", ticks.__next__)),
+              patch.object(lookup, "provenance", instrument("provenance", lookup.provenance)),
+              patch.object(lookup, "digest", instrument("routes", lookup.digest)),
+              patch.object(lookup, "strict_json", instrument("inventory", lookup.strict_json)),
+              patch.object(routes, "key", instrument("path", routes.key))):
+            index, duration = lookup.make_index(instrument("load", lambda: (rows, edges)))
+        self.assertEqual(len(index["paths"]), 64)
+        self.assertEqual(duration, 40)
+        self.assertEqual(events[:3], ["provenance", "clock", "load"])
+        self.assertEqual(events[-3:], ["clock", "routes", "inventory"])
+        self.assertEqual(set(events[3:-3]), {"path"})
 
     def test_timing_failures_require_remeasurement_before_a_recommendation(self):
         import temporal_lookup as lookup

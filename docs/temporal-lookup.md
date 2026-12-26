@@ -53,8 +53,9 @@ inferred.
 
 On two initial local invocations, both variants answered all 26 valid
 queries, declined the six other requests and returned exactly 121 of
-121 citation pairs without additions. All 32 responses matched the
-provenance rule and exact edge sets. The 21,727 input bytes produced
+121 citation pairs without additions. All 26 retrieved answers had
+the exact edge sets and full provenance. All six refusals omitted
+the provenance field and returned no edges. The 21,727 input bytes produced
 a 6,215-byte index measured as canonical JSON. Each variant used 62
 nonblank method-specific lines under the driver's counting rule.
 These counts describe the implementation size only.
@@ -67,12 +68,20 @@ These counts describe the implementation size only.
 
 Times are rounded up to a tenth. The SQL path starts a new DuckDB CLI
 and checks the executable on every build. Traversal runs in the existing
-Python process. Both check the indexed paths and power ties as they build
-their index. The common projection rebuild, preflight, scoring and setup
-are excluded. Repeated file access can use the operating system cache.
+Python process. A review found that earlier timings included shared
+integrity checks. Both variants now verify the source before timing and
+check the indexed paths and power ties after the clock stops. The common
+projection rebuild, scoring and setup are excluded. Repeated file access
+can use the operating system cache.
 Warm times describe the shared lookup after construction. Neither set
 of timings isolates engine performance. No estimate of staff effort,
 compute rental, infrastructure or maintenance costs follows.
+
+The first scoring review found that the previous correct-answer count
+included six refusals. A system that declined every question now scores
+zero correct answers, zero coverage and six correct refusals. The
+lineage check also distinguishes a missing field from a null value.
+The exact-response count includes valid answers and refusals.
 
 The first timing refusal test showed that slow SQL could trigger a
 traversal recommendation. After correction, any timing breach defers
