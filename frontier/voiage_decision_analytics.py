@@ -1,12 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Offline voiage-compatible decision analytics for TRACK-17-PR-2.
+"""Offline Australian policy scenarios through the locked Voiage provider.
 
-Implements scenario-tagged Value of Information (EVPI/EVPPI/EVSI/ENBS "Blocker
-Bounty" over unmet TRACK-07..13 evidence gates), Value of Perspective across
-Australian payers (State HHS healthcare, Commonwealth health+telecom fiscal,
-societal), exact finite Value of Heterogeneity decomposition across Australian
-SA3/MMM/IRSD strata, and Atkinson/Kolm Distributional Cost-Effectiveness
-Analysis (DCEA) across the five Australian digital-health policy levers.
+Voiage supplies cross-fitted EVPPI, finite heterogeneity decomposition
+and Atkinson/Kolm distributional comparisons. Keep heuristic study
+benefits separate from unavailable formal EVSI and ENBS. The Australian
+payer comparison and the disclosure decision remain local.
 
 Epistemic guardrails:
 - Every output is explicitly tagged ``epistemic_class = "modelled_scenario"``.
@@ -20,9 +18,11 @@ Epistemic guardrails:
 from __future__ import annotations
 
 import argparse
+from functools import partial
 import hashlib
 import json
 import math
+import os
 import random
 import re
 import sys
@@ -31,7 +31,12 @@ from typing import Any
 from collections.abc import Callable
 
 SCHEMA_VERSION = "0.1"
-VOIAGE_PINNED_REVISION = "6a785b8facc79b81cd4ba2edfad0624f15703e95"
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from frontier import voiage_provider as native
+
+PAYER_REFERENCE = "6a785b8facc79b81cd4ba2edfad0624f15703e95"
+VOIAGE_PINNED_REVISION = native.PIN
 DAPANE_PINNED_REVISION = "1be40cbb801e3ce589ea06f138e09b5736688f0b"
 VOP_CONTRACT_VERSION = "1.1.0"
 
@@ -232,99 +237,26 @@ def _annuity_factor(time_horizon: float, discount_rate: float) -> float:
     require(0.0 <= rate <= 1.0, "discount_rate must lie in [0, 1]")
     if rate == 0.0:
         return horizon
-    return (1.0 - (1.0 + rate) ** (-horizon)) / rate
+    duration = horizon * math.log1p(rate)
+    # Subnormal products can lose a fractional period in both implementations.
+    require(duration >= sys.float_info.min, "discount and horizon exceed available precision")
+    return -math.expm1(-duration) / rate
 
 
-def _solve_linear_system(a: list[list[float]], b: list[float]) -> list[float]:
-    """Solve dense square linear system A x = b via Gaussian elimination with partial pivoting."""
-    n = len(b)
-    aug = [list(a[i]) + [b[i]] for i in range(n)]
-    for col in range(n):
-        pivot_row = max(range(col, n), key=lambda r: abs(aug[r][col]))
-        pivot_val = aug[pivot_row][col]
-        require(abs(pivot_val) > 1e-15, "singular regression normal equations")
-        if pivot_row != col:
-            aug[col], aug[pivot_row] = aug[pivot_row], aug[col]
-        inv_pivot = 1.0 / aug[col][col]
-        for c in range(col, n + 1):
-            aug[col][c] *= inv_pivot
-        for r in range(n):
-            if r == col:
-                continue
-            factor = aug[r][col]
-            if factor == 0.0:
-                continue
-            for c in range(col, n + 1):
-                aug[r][c] -= factor * aug[col][c]
-    return [aug[i][n] for i in range(n)]
+def _installed():
+    """The user opts into a preinstalled, read-only provider checkout."""
+    folder = os.environ.get("DHE_VOIAGE_ROOT")
+    require(folder and Path(folder).is_absolute(), "set DHE_VOIAGE_ROOT to the qualified Voiage checkout")
+    return native.evaluator(Path(folder))
 
 
-def _cross_fitted_blocker_bounty_predictions(
-    nb_matrix: list[list[float]],
-    param_columns: list[list[float]],
-    *,
-    ridge: float = 1e-6,
-    n_folds: int = 5,
-) -> tuple[list[float], list[list[float]]]:
-    """Deterministic interleaved K-fold cross-fitted polynomial ridge matching ``voiage``."""
-    n_samples = len(nb_matrix)
-    n_strategies = len(nb_matrix[0])
-    n_params = len(param_columns)
-    n_features = 1 + 2 * n_params + (n_params * (n_params - 1)) // 2
-    min_train = n_samples - math.ceil(n_samples / n_folds)
-    min_required = max(10, 2 * n_features)
-    require(
-        min_train >= min_required,
-        f"insufficient samples ({n_samples}) for {n_params} gate parameter(s) across {n_folds} folds",
-    )
-
-    def _design(rows: list[int], means: list[float], stds: list[float]) -> list[list[float]]:
-        out: list[list[float]] = []
-        for s in rows:
-            z = [(param_columns[i][s] - means[i]) / stds[i] for i in range(n_params)]
-            feat = [1.0] + z + [zi * zi for zi in z]
-            feat.extend(z[i] * z[j] for i in range(n_params) for j in range(i + 1, n_params))
-            out.append(feat)
-        return out
-
-    oof_fitted_nb: list[list[float]] = [[0.0] * n_strategies for _ in range(n_samples)]
-    oos_chosen_nb: list[float] = [0.0] * n_samples
-    for fold in range(n_folds):
-        train_idx = [s for s in range(n_samples) if s % n_folds != fold]
-        val_idx = [s for s in range(n_samples) if s % n_folds == fold]
-        means = [math.fsum(param_columns[i][s] for s in train_idx) / len(train_idx) for i in range(n_params)]
-        stds = []
-        for i in range(n_params):
-            var = math.fsum((param_columns[i][s] - means[i]) ** 2 for s in train_idx) / len(train_idx)
-            sd = math.sqrt(var)
-            stds.append(sd if sd > 1e-18 else 1.0)
-        d_train = _design(train_idx, means, stds)
-        d_val = _design(val_idx, means, stds)
-        p = n_features
-        xtx = [[0.0 for _ in range(p)] for _ in range(p)]
-        for row in d_train:
-            for i in range(p):
-                ri = row[i]
-                for j in range(i, p):
-                    xtx[i][j] += ri * row[j]
-        for i in range(p):
-            for j in range(i):
-                xtx[i][j] = xtx[j][i]
-            if i > 0:
-                xtx[i][i] += ridge
-        betas = [
-            _solve_linear_system(
-                xtx,
-                [math.fsum(d_train[r][i] * nb_matrix[train_idx[r]][d] for r in range(len(train_idx))) for i in range(p)],
-            )
-            for d in range(n_strategies)
-        ]
-        for r, s in enumerate(val_idx):
-            pred_val = [math.fsum(d_val[r][i] * betas[d][i] for i in range(p)) for d in range(n_strategies)]
-            oof_fitted_nb[s] = pred_val
-            chosen = max(range(n_strategies), key=lambda d: pred_val[d])
-            oos_chosen_nb[s] = nb_matrix[s][chosen]
-    return oos_chosen_nb, oof_fitted_nb
+def _captures(gates):
+    """A capture assumption has a separate meaning from variance reduction."""
+    raw = os.environ.get("DHE_VOIAGE_CAPTURE_FRACTION")
+    require(raw is not None, "declare DHE_VOIAGE_CAPTURE_FRACTION for the synthetic planning heuristic")
+    fraction = _finite_number(float(raw), "EVPPI capture fraction")
+    require(0 <= fraction <= 1, "EVPPI capture fraction outside [0, 1]")
+    return {gate["gate_id"]: fraction for gate in gates}
 
 
 def compute_evpi(
@@ -527,9 +459,9 @@ def compute_blocker_bounty(
     evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     capture_fractions: dict[str, float] | None = None,
 ) -> dict[str, Any]:
-    """Use explicit Voiage EVPPI or the retained offline scenario reference."""
-    require((evaluator is None) == (capture_fractions is None),
-            "Voiage EVPPI requires both evaluator and explicit capture fractions")
+    """Use cross-fitted Voiage estimates with a separately declared capture assumption."""
+    require(evaluator is None or capture_fractions is not None,
+            "an explicit evaluator requires explicit capture fractions")
     require(
         isinstance(strategy_names, list) and bool(strategy_names),
         "strategy_names required",
@@ -573,16 +505,12 @@ def compute_blocker_bounty(
     horizon = _finite_number(time_horizon_years, "time_horizon_years")
     dr = _finite_number(discount_rate, "discount_rate")
     annuity = _annuity_factor(horizon, dr)
-    scale = pop * annuity
 
     strategy_means = [
         math.fsum(cleaned_nb[s][d] for s in range(n_samples)) / n_samples
         for d in range(n_strategies)
     ]
-    current_opt_idx = max(range(n_strategies), key=lambda d: strategy_means[d])
-    max_expected = strategy_means[current_opt_idx]
     evpi_per_decision = compute_evpi(cleaned_nb)
-    evpi_population = evpi_per_decision * scale
 
     require(
         isinstance(gate_definitions, list) and bool(gate_definitions),
@@ -623,6 +551,10 @@ def compute_blocker_bounty(
                 f"gate {gid} references unknown parameter {pname!r}",
             )
 
+        width = len(param_names)
+        features = 1 + 2 * width + width * (width - 1) // 2
+        require(n_samples - math.ceil(n_samples / 5) >= max(10, 2 * features),
+                "insufficient samples for the five training folds")
         study_cost = _finite_number(
             gate.get("study_cost_aud", 0.0), f"study_cost_aud[{gid}]"
         )
@@ -642,98 +574,17 @@ def compute_blocker_bounty(
             "study_cost_aud": study_cost, "sample_variance_reduction": var_red,
         })
 
-    if evaluator is not None:
-        return _voiage_evppi_view(
-            evaluator=evaluator, capture_fractions=capture_fractions,
-            nb_matrix=cleaned_nb, strategy_names=strategy_names,
-            parameter_samples=cleaned_params, gates=validated_gates,
-            population=pop, time_horizon_years=horizon, discount_rate=dr,
-            annuity=annuity, strategy_means=strategy_means, evpi_reference=evpi_per_decision,
-        )
-
-    rows: list[dict[str, Any]] = []
-    for gate in validated_gates:
-        gid, track_id, param_names = gate["gate_id"], gate["track_id"], gate["parameters"]
-        study_cost, var_red = gate["study_cost_aud"], gate["sample_variance_reduction"]
-        # Out-of-fold cross-fitted E[NB_d | x_gate] matching upstream voiage
-        oos_chosen_nb, fitted_nb = _cross_fitted_blocker_bounty_predictions(
-            cleaned_nb, [cleaned_params[p] for p in param_names]
-        )
-        evppi_raw = (math.fsum(oos_chosen_nb) / n_samples) - max_expected
-        evppi_per_decision = min(evpi_per_decision, max(0.0, evppi_raw))
-        evppi_population = evppi_per_decision * scale
-
-        # Posterior-mean shrinkage for bounded sample information:
-        # E[NB_d | y] = (1 - shrink) * E[NB_d] + shrink * E[NB_d | x], shrink = sqrt(var_red)
-        # Because max is convex, Jensen's inequality guarantees 0 <= EVSI <= EVPPI <= EVPI.
-        shrink = math.sqrt(var_red)
-        shrunk_max_sum = 0.0
-        for s in range(n_samples):
-            shrunk_row = [
-                (1.0 - shrink) * strategy_means[d] + shrink * fitted_nb[s][d]
-                for d in range(n_strategies)
-            ]
-            shrunk_max_sum += max(shrunk_row)
-        evsi_raw = (shrunk_max_sum / n_samples) - max_expected
-        evsi_per_decision = min(evppi_per_decision, max(0.0, evsi_raw))
-        evsi_population = evsi_per_decision * scale
-        enbs_aud = evsi_population - study_cost
-        bcr = (evsi_population / study_cost) if study_cost > 0.0 else None
-
-        rows.append(
-            {
-                "gate_id": gid,
-                "track_id": track_id,
-                "parameters": param_names,
-                "description": str(gate.get("description", "")),
-                "evppi_per_decision_aud": round(evppi_per_decision, 6),
-                "evppi_population_aud": round(evppi_population, 2),
-                "evppi_share_of_evpi": round(
-                    (evppi_per_decision / evpi_per_decision)
-                    if evpi_per_decision > 0.0
-                    else 0.0,
-                    6,
-                ),
-                "sample_variance_reduction": var_red,
-                "evsi_per_decision_aud": round(evsi_per_decision, 6),
-                "evsi_population_aud": round(evsi_population, 2),
-                "study_cost_aud": round(study_cost, 2),
-                "enbs_aud": round(enbs_aud, 2),
-                "benefit_cost_ratio": round(bcr, 4) if bcr is not None else None,
-                "positive_enbs": enbs_aud > 0.0,
-                "empirical_gate_resolved": False,
-                "epistemic_class": "modelled_scenario",
-            }
-        )
-
-    rows.sort(
-        key=lambda item: (
-            -item["evppi_population_aud"],
-            -item["enbs_aud"],
-            item["gate_id"],
-        )
+    if capture_fractions is None:
+        capture_fractions = _captures(validated_gates)
+    if evaluator is None:
+        evaluator = partial(_installed(), "evppi")
+    return _voiage_evppi_view(
+        evaluator=evaluator, capture_fractions=capture_fractions,
+        nb_matrix=cleaned_nb, strategy_names=strategy_names,
+        parameter_samples=cleaned_params, gates=validated_gates,
+        population=pop, time_horizon_years=horizon, discount_rate=dr,
+        annuity=annuity, strategy_means=strategy_means, evpi_reference=evpi_per_decision,
     )
-    for rank, item in enumerate(rows, start=1):
-        item["bounty_rank"] = rank
-
-    return {
-        "analysis_type": "blocker_bounty_voi",
-        "n_samples": n_samples,
-        "strategy_names": list(strategy_names),
-        "current_optimal_strategy": strategy_names[current_opt_idx],
-        "expected_net_benefit_by_strategy": {
-            strategy_names[d]: round(strategy_means[d], 6) for d in range(n_strategies)
-        },
-        "population": pop,
-        "time_horizon_years": horizon,
-        "discount_rate": dr,
-        "annuity_factor": round(annuity, 8),
-        "evpi_per_decision_aud": round(evpi_per_decision, 6),
-        "evpi_population_aud": round(evpi_population, 2),
-        "blocker_bounty_table": rows,
-        "top_blocker_gate_id": rows[0]["gate_id"],
-        **EPISTEMIC_GUARDRAILS,
-    }
 
 
 def compute_value_of_perspective(
@@ -978,8 +829,18 @@ def compute_value_of_perspective(
         "tie_policy": tie_policy,
         "ties_detected": ties_detected,
         "directional_regret_rows": directional_regret_rows,
-        **EPISTEMIC_GUARDRAILS,
+        **{key: value for key, value in EPISTEMIC_GUARDRAILS.items() if key != "voiage_pinned_revision"},
+        "provider": "local_reference",
+        "reference_revision": PAYER_REFERENCE,
     }
+
+
+def _care_governed(group: dict[str, Any]) -> bool:
+    geography = group.get("geography_type", "SA3")
+    flag = group.get("first_nations_stratum", False)
+    require(isinstance(geography, str) and geography.strip() and isinstance(flag, bool),
+            "invalid CARE geography or First Nations flag")
+    return geography.strip().upper() in CARE_GEOGRAPHY_TYPES or flag
 
 
 def compute_value_of_heterogeneity(
@@ -991,9 +852,8 @@ def compute_value_of_heterogeneity(
     evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     specification: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Consume explicit finite Voiage results or use the retained offline reference."""
-    require((evaluator is None) == (specification is None),
-            "finite VOH requires both an evaluator and its explicit specification")
+    """Consume an explicit finite, experimental heterogeneity contract."""
+    require(specification is not None, "finite VOH needs a complete specification")
     require(
         direction in {"maximize", "minimize"},
         "direction must be 'maximize' or 'minimize'",
@@ -1022,10 +882,7 @@ def compute_value_of_heterogeneity(
             f"eligible_action_ids required for {gid}",
         )
         eligible[gid] = sorted({str(a) for a in acts})
-        geo_type = str(g.get("geography_type", "SA3")).upper()
-        if geo_type in CARE_GEOGRAPHY_TYPES or bool(
-            g.get("first_nations_stratum", False)
-        ):
+        if _care_governed(g):
             care_flagged.append(gid)
 
     total_w = math.fsum(weights.values())
@@ -1071,191 +928,128 @@ def compute_value_of_heterogeneity(
         )
         return _finite_number(table[gid][aid], f"value[{st['state_id']}][{gid}][{aid}]")
 
-    execution = None
-    if evaluator is not None:
-        require(isinstance(specification, dict)
-                and specification.get("schema_version") == "1.0.0"
-                and specification.get("analysis_type") == "heterogeneity_value_decomposition"
-                and specification.get("method_maturity") == "experimental"
-                and isinstance(specification.get("objective"), dict)
-                and specification["objective"].get("direction") == direction
-                and "sample_information" in specification
-                and specification["sample_information"] is None,
-                "explicit finite VOH specification required; sample information is not qualified")
-        expected_groups = [
-            {"subgroup_id": gid, "label": str(g.get("label", gid)),
-             "weight": weights[gid], "eligible_action_ids": eligible[gid]}
-            for g in groups for gid in [str(g["subgroup_id"])]
-        ]
-        expected_states = [
-            {"state_id": sid, "probability": probs[sid],
-             "subgroup_action_values": {gid: {aid: _val(st, gid, aid) for aid in aids}
-                                         for gid, aids in eligible.items()}}
-            for st in ordered_states for sid in [str(st["state_id"])]
-        ]
-        supplied_groups = specification.get("subgroups")
-        supplied_states = specification.get("states")
-        supplied_actions = specification.get("actions")
-        require(all(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
-                    for rows in (supplied_groups, supplied_states, supplied_actions)),
-                "VOH specification requires group, state and action inventories")
-        try:
-            canonical_groups = sorted(
-                [{**g, "eligible_action_ids": sorted(g["eligible_action_ids"])} for g in supplied_groups],
-                key=lambda g: g["subgroup_id"],
-            )
-            require(canonical_groups == expected_groups
-                    and sorted(supplied_states, key=lambda st: st["state_id"]) == expected_states
-                    and sorted(a["action_id"] for a in supplied_actions)
-                        == sorted({a for aids in eligible.values() for a in aids}),
-                    "VOH specification differs from consumer inputs")
-        except (KeyError, TypeError) as exc:
-            raise ValueError("invalid VOH specification inventory") from exc
-
-        input_sha = hashlib.sha256(json.dumps(
-            specification, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False,
-        ).encode("utf-8")).hexdigest()
-        report = evaluator(specification)
-        require(isinstance(report, dict), "Voiage VOH report must be an object")
-        assurance = report["assurance"]
-        require(report["schema_version"] == "1.0.0"
-                and report["analysis_type"] == "heterogeneity_value_decomposition_result"
-                and report["analysis_id"] == specification["analysis_id"]
-                and report["objective"] == specification["objective"]
-                and report["method_maturity"] == "experimental"
-                and report["sample_information"] is None
-                and assurance["input_contract"] == specification
-                and assurance["input_sha256"] == input_sha
-                and assurance["estimator"] == "exact_enumeration"
-                and assurance["candidate_space_complete"] is True
-                and assurance["identity_verified"] is True
-                and assurance["states_evaluated"] == len(probs)
-                and assurance["subgroups_evaluated"] == len(weights)
-                and assurance["common_actions_evaluated"] == len(common_actions),
-                "Voiage VOH report does not match its finite specification")
-
-        def same(left, right):
-            return math.isclose(left, right, rel_tol=1e-12, abs_tol=1e-10)
-
-        def number(row, key):
-            return _finite_number(row[key], f"provider {key}")
-
-        fvd, pi = report["four_value_decomposition"], report["perfect_information"]
-        c0, cf, p0, pf = (number(fvd, key) for key in ("c0", "cf", "p0", "pf"))
-        static_voh, dynamic_voh = (number(fvd, key) for key in ("static_value", "dynamic_value"))
-        evpi_common, evpi_stratified = (number(pi, key) for key in
-                                       ("population_common_evpi", "subgroup_policy_evpi"))
-        require(all(same(observed, _gain(new, old)) and observed >= -1e-10
-                    for observed, new, old in ((static_voh, cf, c0), (dynamic_voh, pf, p0),
-                                               (evpi_common, p0, c0), (evpi_stratified, pf, cf)))
-                and same(number(fvd, "identity_residual"), 0.0),
-                "Voiage VOH decomposition identity mismatch")
-        static_voh, dynamic_voh, evpi_common, evpi_stratified = (
-            max(0.0, value) for value in (static_voh, dynamic_voh, evpi_common, evpi_stratified)
+    require(isinstance(specification, dict)
+            and specification.get("schema_version") == "1.0.0"
+            and specification.get("analysis_type") == "heterogeneity_value_decomposition"
+            and specification.get("method_maturity") == "experimental"
+            and isinstance(specification.get("objective"), dict)
+            and specification["objective"].get("direction") == direction
+            and "sample_information" in specification
+            and specification["sample_information"] is None,
+            "explicit finite VOH specification required; sample information is not qualified")
+    expected_groups = [
+        {"subgroup_id": gid, "label": str(g.get("label", gid)),
+         "weight": weights[gid], "eligible_action_ids": eligible[gid]}
+        for g in groups for gid in [str(g["subgroup_id"])]
+    ]
+    expected_states = [
+        {"state_id": sid, "probability": probs[sid],
+         "subgroup_action_values": {gid: {aid: _val(st, gid, aid) for aid in aids}
+                                     for gid, aids in eligible.items()}}
+        for st in ordered_states for sid in [str(st["state_id"])]
+    ]
+    supplied_groups = specification.get("subgroups")
+    supplied_states = specification.get("states")
+    supplied_actions = specification.get("actions")
+    require(all(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
+                for rows in (supplied_groups, supplied_states, supplied_actions)),
+            "VOH specification requires group, state and action inventories")
+    try:
+        canonical_groups = sorted(
+            [{**g, "eligible_action_ids": sorted(g["eligible_action_ids"])} for g in supplied_groups],
+            key=lambda g: g["subgroup_id"],
         )
-        common = report["policy_audit"]["current_population_common"]
-        common_values = {key: _finite_number(value, "provider common action value")
-                         for key, value in common["action_values"].items()}
-        selected_common = common["selected_action_id"]
-        require(set(common_values) == set(common_actions)
-                and selected_common == _selected(common_values) and same(c0, _best(common_values)),
-                "Voiage VOH common policy mismatch")
-        native_rows = {row["subgroup_id"]: row for row in report["subgroup_results"]}
-        require(len(native_rows) == len(report["subgroup_results"]) == len(groups)
-                and set(native_rows) == set(weights), "Voiage VOH subgroup inventory mismatch")
-        subgroup_rows = []
-        for g in groups:
-            gid = str(g["subgroup_id"])
-            row = native_rows[gid]
-            current, perfect, evpi = (number(row, key) for key in
-                                     ("current_value", "perfect_information_value", "evpi"))
-            action_values = {key: _finite_number(value, "provider subgroup action value")
-                             for key, value in row["current_action_values"].items()}
-            selected = row["selected_current_action_id"]
-            require(row["label"] == str(g.get("label", gid))
-                    and same(number(row, "weight"), weights[gid])
-                    and set(action_values) == set(eligible[gid])
-                    and selected == _selected(action_values)
-                    and same(current, _best(action_values))
-                    and same(evpi, _gain(perfect, current)) and evpi >= -1e-10,
-                    "Voiage VOH subgroup policy mismatch")
-            subgroup_rows.append({
-                "subgroup_id": gid, "label": str(g.get("label", gid)),
-                "geography_type": str(g.get("geography_type", "SA3")), "weight": weights[gid],
-                "selected_current_action_id": selected, "current_value": current,
-                "perfect_information_value": perfect, "evpi": max(0.0, evpi),
-                "care_governed_stratum": gid in care_flagged,
-            })
-        require(same(cf, math.fsum(row["weight"] * row["current_value"] for row in subgroup_rows))
-                and same(pf, math.fsum(row["weight"] * row["perfect_information_value"]
-                                      for row in subgroup_rows)),
-                "Voiage VOH subgroup decomposition mismatch")
-        execution = {"mode": "explicit_voiage_evaluator", "method_maturity": "experimental",
-                     "analysis_id": report["analysis_id"], "input_sha256": input_sha,
-                     "sample_information_qualified": False}
-    else:
-        current_group_values: dict[str, dict[str, float]] = {}
-        for gid, aids in eligible.items():
-            current_group_values[gid] = {
-                aid: math.fsum(
-                    probs[str(st["state_id"])] * _val(st, gid, aid) for st in ordered_states
-                )
-                for aid in aids
-            }
-        current_common_values = {
-            aid: math.fsum(weights[gid] * current_group_values[gid][aid] for gid in weights)
-            for aid in common_actions
-        }
-        c0 = _best(current_common_values)
-        cf = math.fsum(weights[gid] * _best(current_group_values[gid]) for gid in weights)
+        require(canonical_groups == expected_groups
+                and sorted(supplied_states, key=lambda st: st["state_id"]) == expected_states
+                and sorted(a["action_id"] for a in supplied_actions)
+                    == sorted({a for aids in eligible.values() for a in aids}),
+                "VOH specification differs from consumer inputs")
+    except (KeyError, TypeError) as exc:
+        raise ValueError("invalid VOH specification inventory") from exc
 
-        perfect_common_by_state: dict[str, dict[str, float]] = {}
-        perfect_group_values: dict[str, dict[str, float]] = {gid: {} for gid in weights}
-        for st in ordered_states:
-            sid = str(st["state_id"])
-            perfect_common_by_state[sid] = {
-                aid: math.fsum(weights[gid] * _val(st, gid, aid) for gid in weights)
-                for aid in common_actions
-            }
-            for gid, aids in eligible.items():
-                perfect_group_values[gid][sid] = _best(
-                    {aid: _val(st, gid, aid) for aid in aids}
-                )
+    input_sha = hashlib.sha256(json.dumps(
+        specification, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False,
+    ).encode("utf-8")).hexdigest()
+    if evaluator is None:
+        evaluator = partial(_installed(), "voh")
+    report = evaluator(specification)
+    require(isinstance(report, dict), "Voiage VOH report must be an object")
+    assurance = report["assurance"]
+    require(report["schema_version"] == "1.0.0"
+            and report["analysis_type"] == "heterogeneity_value_decomposition_result"
+            and report["analysis_id"] == specification["analysis_id"]
+            and report["objective"] == specification["objective"]
+            and report["method_maturity"] == "experimental"
+            and report["sample_information"] is None
+            and assurance["input_contract"] == specification
+            and assurance["input_sha256"] == input_sha
+            and assurance["estimator"] == "exact_enumeration"
+            and assurance["candidate_space_complete"] is True
+            and assurance["identity_verified"] is True
+            and assurance["states_evaluated"] == len(probs)
+            and assurance["subgroups_evaluated"] == len(weights)
+            and assurance["common_actions_evaluated"] == len(common_actions),
+            "Voiage VOH report does not match its finite specification")
 
-        p0 = math.fsum(
-            probs[sid] * _best(vals) for sid, vals in perfect_common_by_state.items()
-        )
-        pf = math.fsum(
-            weights[gid] * math.fsum(probs[sid] * sval for sid, sval in svals.items())
-            for gid, svals in perfect_group_values.items()
-        )
+    def same(left, right):
+        return math.isclose(left, right, rel_tol=1e-12, abs_tol=1e-10)
 
-        static_voh = max(0.0, _gain(cf, c0))
-        dynamic_voh = max(0.0, _gain(pf, p0))
-        evpi_common = max(0.0, _gain(p0, c0))
-        evpi_stratified = max(0.0, _gain(pf, cf))
+    def number(row, key):
+        return _finite_number(row[key], f"provider {key}")
 
-        subgroup_rows: list[dict[str, Any]] = []
-        for g in groups:
-            gid = str(g["subgroup_id"])
-            curr_val = _best(current_group_values[gid])
-            perf_val = math.fsum(
-                probs[sid] * sval for sid, sval in perfect_group_values[gid].items()
-            )
-            subgroup_rows.append(
-                {
-                    "subgroup_id": gid,
-                    "label": str(g.get("label", gid)),
-                    "geography_type": str(g.get("geography_type", "SA3")),
-                    "weight": weights[gid],
-                    "selected_current_action_id": _selected(current_group_values[gid]),
-                    "current_value": curr_val,
-                    "perfect_information_value": perf_val,
-                    "evpi": max(0.0, _gain(perf_val, curr_val)),
-                    "care_governed_stratum": gid in care_flagged,
-                }
-            )
-        selected_common = _selected(current_common_values)
+    fvd, pi = report["four_value_decomposition"], report["perfect_information"]
+    c0, cf, p0, pf = (number(fvd, key) for key in ("c0", "cf", "p0", "pf"))
+    static_voh, dynamic_voh = (number(fvd, key) for key in ("static_value", "dynamic_value"))
+    evpi_common, evpi_stratified = (number(pi, key) for key in
+                                   ("population_common_evpi", "subgroup_policy_evpi"))
+    require(all(same(observed, _gain(new, old)) and observed >= -1e-10
+                for observed, new, old in ((static_voh, cf, c0), (dynamic_voh, pf, p0),
+                                           (evpi_common, p0, c0), (evpi_stratified, pf, cf)))
+            and same(number(fvd, "identity_residual"), 0.0),
+            "Voiage VOH decomposition identity mismatch")
+    static_voh, dynamic_voh, evpi_common, evpi_stratified = (
+        max(0.0, value) for value in (static_voh, dynamic_voh, evpi_common, evpi_stratified)
+    )
+    common = report["policy_audit"]["current_population_common"]
+    common_values = {key: _finite_number(value, "provider common action value")
+                     for key, value in common["action_values"].items()}
+    selected_common = common["selected_action_id"]
+    require(set(common_values) == set(common_actions)
+            and selected_common == _selected(common_values) and same(c0, _best(common_values)),
+            "Voiage VOH common policy mismatch")
+    native_rows = {row["subgroup_id"]: row for row in report["subgroup_results"]}
+    require(len(native_rows) == len(report["subgroup_results"]) == len(groups)
+            and set(native_rows) == set(weights), "Voiage VOH subgroup inventory mismatch")
+    subgroup_rows = []
+    for g in groups:
+        gid = str(g["subgroup_id"])
+        row = native_rows[gid]
+        current, perfect, evpi = (number(row, key) for key in
+                                 ("current_value", "perfect_information_value", "evpi"))
+        action_values = {key: _finite_number(value, "provider subgroup action value")
+                         for key, value in row["current_action_values"].items()}
+        selected = row["selected_current_action_id"]
+        require(row["label"] == str(g.get("label", gid))
+                and same(number(row, "weight"), weights[gid])
+                and set(action_values) == set(eligible[gid])
+                and selected == _selected(action_values)
+                and same(current, _best(action_values))
+                and same(evpi, _gain(perfect, current)) and evpi >= -1e-10,
+                "Voiage VOH subgroup policy mismatch")
+        subgroup_rows.append({
+            "subgroup_id": gid, "label": str(g.get("label", gid)),
+            "geography_type": g.get("geography_type", "SA3").strip().upper(), "weight": weights[gid],
+            "selected_current_action_id": selected, "current_value": current,
+            "perfect_information_value": perfect, "evpi": max(0.0, evpi),
+            "care_governed_stratum": gid in care_flagged,
+        })
+    require(same(cf, math.fsum(row["weight"] * row["current_value"] for row in subgroup_rows))
+            and same(pf, math.fsum(row["weight"] * row["perfect_information_value"]
+                                  for row in subgroup_rows)),
+            "Voiage VOH subgroup decomposition mismatch")
+    execution = {"mode": "explicit_voiage_evaluator", "method_maturity": "experimental",
+                 "analysis_id": report["analysis_id"], "input_sha256": input_sha,
+                 "sample_information_qualified": False}
 
     receipt_id = (
         care_governance_receipt.get("receipt_id")
@@ -1285,7 +1079,7 @@ def compute_value_of_heterogeneity(
         "direction": direction,
         "common_action_ids": common_actions,
         "selected_population_common_action": selected_common,
-        **({"voiage_execution": execution} if execution is not None else {}),
+        "voiage_execution": execution,
         "values": {
             "C0": c0,
             "Cf": cf,
@@ -1308,44 +1102,6 @@ def compute_value_of_heterogeneity(
     }
 
 
-def _atkinson_edeh(values: list[float], weights: list[float], epsilon: float) -> float:
-    """Compute Atkinson Equally Distributed Equivalent Health (EDEH) for epsilon >= 0."""
-    eps = _finite_number(epsilon, "atkinson_epsilon")
-    require(eps >= 0.0, "Atkinson epsilon must be non-negative")
-    if eps == 0.0:
-        return math.fsum(w * v for w, v in zip(weights, values, strict=True))
-    require(
-        all(v > 0.0 for v in values),
-        "Atkinson EDEH with epsilon > 0 requires strictly positive subgroup health/benefit values",
-    )
-    if math.isclose(eps, 1.0, rel_tol=0.0, abs_tol=1e-12):
-        log_mean = math.fsum(
-            w * math.log(v) for w, v in zip(weights, values, strict=True)
-        )
-        return math.exp(log_mean)
-    one_minus_eps = 1.0 - eps
-    # Scale by max value to prevent overflow/underflow for large epsilon
-    scale = max(values)
-    powered = math.fsum(
-        w * ((v / scale) ** one_minus_eps) for w, v in zip(weights, values, strict=True)
-    )
-    return scale * (powered ** (1.0 / one_minus_eps))
-
-
-def _kolm_edeh(values: list[float], weights: list[float], alpha: float) -> float:
-    """Compute Kolm Equally Distributed Equivalent Health (EDEH) with log-sum-exp stability."""
-    a = _finite_number(alpha, "kolm_alpha")
-    require(a >= 0.0, "Kolm alpha must be non-negative")
-    if a == 0.0:
-        return math.fsum(w * v for w, v in zip(weights, values, strict=True))
-    exponents = [-a * v for v in values]
-    max_exp = max(exponents)
-    weighted_sum = math.fsum(
-        w * math.exp(e - max_exp) for w, e in zip(weights, exponents, strict=True)
-    )
-    return -(max_exp + math.log(weighted_sum)) / a
-
-
 def _equity_efficiency_quadrant(
     delta_mean: float, delta_equity: float, tol: float = 1e-12
 ) -> str:
@@ -1359,7 +1115,7 @@ def _equity_efficiency_quadrant(
 
 
 def _voiage_dcea_metrics(
-    evaluator: Callable[[dict[str, Any]], dict[str, Any]],
+    reports: list[dict[str, Any]],
     *,
     baseline: list[float],
     intervention: list[float],
@@ -1374,8 +1130,7 @@ def _voiage_dcea_metrics(
     implicit import, installation, or fallback. Only the positive-health
     domain supported by the upstream paired method is admitted.
     """
-    require(all(v > 0 for v in baseline + intervention), "Voiage DCEA requires positive health")
-    require(all(v >= 0 for v in epsilons + alphas), "inequality aversion must be non-negative")
+    require(len(reports) == max(len(epsilons), len(alphas)), "incomplete Voiage DCEA reports")
     atk, kolm = [], []
 
     def same(left, right):
@@ -1383,11 +1138,7 @@ def _voiage_dcea_metrics(
 
     for i in range(max(len(epsilons), len(alphas))):
         eps, alpha = epsilons[min(i, len(epsilons) - 1)], alphas[min(i, len(alphas) - 1)]
-        report = evaluator({
-            "baseline_health": baseline, "intervention_health": intervention,
-            "group_weights": weights, "group_labels": labels,
-            "atkinson_epsilon": eps, "kolm_alpha": alpha,
-        })
+        report = reports[i]
         require(isinstance(report, dict), "Voiage DCEA report must be an object")
         returned_weights = report["group_weights"]
         require(
@@ -1437,7 +1188,7 @@ def compute_dcea_atkinson_kolm(
     kolm_alphas: list[float] | None = None,
     evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Run the AU DCEA view with an explicit upstream evaluator or the offline reference."""
+    """Translate the native Atkinson and Kolm grid into Australian policy comparisons."""
     require(
         isinstance(strata, list) and len(strata) >= 2,
         "at least two equity strata required",
@@ -1447,6 +1198,8 @@ def compute_dcea_atkinson_kolm(
     raw_weights: list[float] = []
     for item in strata:
         require(isinstance(item, dict), "stratum entry must be an object")
+        # This provider has no separate approval channel for protected equity strata.
+        require(not _care_governed(item), "CARE hold on protected DCEA strata")
         sid = str(item.get("stratum_id", "")).strip()
         require(
             bool(sid) and sid not in stratum_ids, f"unique stratum_id required: {sid!r}"
@@ -1490,6 +1243,7 @@ def compute_dcea_atkinson_kolm(
     strategy_summaries: list[dict[str, Any]] = []
     classifications: list[dict[str, Any]] = []
 
+    prepared = {}
     for sname, raw_vals in strategy_outcomes.items():
         require(
             isinstance(sname, str) and bool(sname.strip()),
@@ -1500,84 +1254,49 @@ def compute_dcea_atkinson_kolm(
             f"strategy {sname!r} outcomes length must match strata",
         )
         vals = [_finite_number(v, f"outcome[{sname}]") for v in raw_vals]
+        require(all(v > 0 for v in vals + base), "Voiage DCEA requires strictly positive health")
+        prepared[sname] = vals
+    require(all(v >= 0 for v in epsilons + alphas), "inequality aversion must be non-negative")
+    width = max(len(epsilons), len(alphas))
+    grid = [
+        {"baseline_health": base, "intervention_health": values, "group_weights": weights,
+         "group_labels": stratum_ids, "atkinson_epsilon": epsilons[min(i, len(epsilons)-1)],
+         "kolm_alpha": alphas[min(i, len(alphas)-1)]}
+        for values in prepared.values() for i in range(width)
+    ]
+    if evaluator is None:
+        reply = _installed()("dcea_grid", {"grid": grid})
+        reports = native.verified_grid(grid, reply)
+    else:
+        reports = [evaluator(query) for query in grid]
+
+    for offset, (sname, vals) in enumerate(prepared.items()):
         mean_val = math.fsum(w * v for w, v in zip(weights, vals, strict=True))
         delta_mean = mean_val - base_mean
-        native_atk, native_kolm = (
-            _voiage_dcea_metrics(
-                evaluator, baseline=base, intervention=vals, labels=stratum_ids,
-                weights=weights, epsilons=epsilons, alphas=alphas,
-            )
-            if evaluator is not None else ([], [])
+        native_atk, native_kolm = _voiage_dcea_metrics(
+            reports[offset*width:(offset+1)*width], baseline=base, intervention=vals, labels=stratum_ids,
+            weights=weights, epsilons=epsilons, alphas=alphas,
         )
 
-        atk_points: list[dict[str, Any]] = []
-        for index, eps in enumerate(epsilons):
-            if evaluator is None:
-                base_edeh = _atkinson_edeh(base, weights, eps)
-                strategy_edeh = _atkinson_edeh(vals, weights, eps)
-                delta_edeh = strategy_edeh - base_edeh
-                delta_equity = delta_edeh - delta_mean
-            else:
-                native = native_atk[index]
-                base_edeh = native["baseline_edeh"]
-                strategy_edeh = native["strategy_edeh"]
-                delta_edeh = native["delta_edeh"]
-                delta_equity = native["delta_equity"]
-            row = {
-                "strategy": sname,
-                "family": "atkinson",
-                "aversion_parameter": eps,
-                "baseline_edeh": round(base_edeh, 6),
-                "strategy_edeh": round(strategy_edeh, 6),
-                "delta_mean_nhb": round(delta_mean, 6),
-                "delta_edeh": round(delta_edeh, 6),
-                "delta_equity_impact": round(delta_equity, 6),
-                "quadrant": _equity_efficiency_quadrant(delta_mean, delta_equity),
-                "epistemic_class": "modelled_scenario",
-            }
-            if evaluator is not None:
-                classifications.append({
-                    "strategy": sname, "family": "atkinson", "aversion_parameter": eps,
-                    "upstream_quadrant": native["upstream_quadrant"],
-                    "local_quadrant": row["quadrant"],
+        for family, grid_values, metrics, rows in (
+                ("atkinson", epsilons, native_atk, atkinson_rows), ("kolm", alphas, native_kolm, kolm_rows)):
+            for aversion, pair in zip(grid_values, metrics, strict=True):
+                quadrant = _equity_efficiency_quadrant(delta_mean, pair["delta_equity"])
+                rows.append({
+                    "strategy": sname, "family": family, "aversion_parameter": aversion,
+                    "baseline_edeh": round(pair["baseline_edeh"], 6),
+                    "strategy_edeh": pair["strategy_edeh"],
+                    "delta_mean_nhb": round(delta_mean, 6),
+                    "delta_edeh": round(pair["delta_edeh"], 6),
+                    "delta_equity_impact": round(pair["delta_equity"], 6),
+                    "quadrant": quadrant, "epistemic_class": "modelled_scenario",
                 })
-            atk_points.append(row)
-            atkinson_rows.append(row)
-
-        kolm_points: list[dict[str, Any]] = []
-        for index, alpha in enumerate(alphas):
-            if evaluator is None:
-                base_edeh = _kolm_edeh(base, weights, alpha)
-                strategy_edeh = _kolm_edeh(vals, weights, alpha)
-                delta_edeh = strategy_edeh - base_edeh
-                delta_equity = delta_edeh - delta_mean
-            else:
-                native = native_kolm[index]
-                base_edeh = native["baseline_edeh"]
-                strategy_edeh = native["strategy_edeh"]
-                delta_edeh = native["delta_edeh"]
-                delta_equity = native["delta_equity"]
-            row = {
-                "strategy": sname,
-                "family": "kolm",
-                "aversion_parameter": alpha,
-                "baseline_edeh": round(base_edeh, 6),
-                "strategy_edeh": round(strategy_edeh, 6),
-                "delta_mean_nhb": round(delta_mean, 6),
-                "delta_edeh": round(delta_edeh, 6),
-                "delta_equity_impact": round(delta_equity, 6),
-                "quadrant": _equity_efficiency_quadrant(delta_mean, delta_equity),
-                "epistemic_class": "modelled_scenario",
-            }
-            if evaluator is not None:
                 classifications.append({
-                    "strategy": sname, "family": "kolm", "aversion_parameter": alpha,
-                    "upstream_quadrant": native["upstream_quadrant"],
-                    "local_quadrant": row["quadrant"],
+                    "strategy": sname, "family": family, "aversion_parameter": aversion,
+                    "upstream_quadrant": pair["upstream_quadrant"], "local_quadrant": quadrant,
                 })
-            kolm_points.append(row)
-            kolm_rows.append(row)
-
+        atk_points = atkinson_rows[-len(epsilons):]
+        kolm_points = kolm_rows[-len(alphas):]
         atk_max = max(atk_points, key=lambda r: r["aversion_parameter"])
         kolm_max = max(kolm_points, key=lambda r: r["aversion_parameter"])
         strategy_summaries.append(
@@ -1607,6 +1326,10 @@ def compute_dcea_atkinson_kolm(
         for alpha in alphas
     }
 
+    # Resolve exact ties by strategy name. Round only the display fields.
+    for row in atkinson_rows + kolm_rows:
+        row["strategy_edeh"] = round(row["strategy_edeh"], 6)
+
     return {
         "analysis_type": "dcea_atkinson_kolm",
         "strata": [
@@ -1626,10 +1349,8 @@ def compute_dcea_atkinson_kolm(
         "kolm_plane": kolm_rows,
         "optimal_strategy_by_atkinson_epsilon": best_by_atkinson,
         "optimal_strategy_by_kolm_alpha": best_by_kolm,
-        **({"voiage_execution": {
-            "mode": "explicit_voiage_evaluator",
-            "upstream_classifications": classifications,
-        }} if evaluator is not None else {}),
+        "voiage_execution": {"mode": "explicit_voiage_evaluator",
+                             "upstream_classifications": classifications},
         **EPISTEMIC_GUARDRAILS,
     }
 
@@ -1833,7 +1554,7 @@ def build_default_au_scenario(
         "digital_health_equity_supports": [63.25, 67.25, 70.75, 74.55],
     }
 
-    return {
+    scenario = {
         "scenario_id": "au-public-data-frontier-scenario-v1",
         "seed": seed,
         "n_samples": n_samples,
@@ -1852,12 +1573,29 @@ def build_default_au_scenario(
         "dcea_baseline_health": dcea_baseline,
         "dcea_strategy_outcomes": dcea_outcomes,
     }
+    scenario["voh_specification"] = _synthetic_voh_specification(scenario)
+    return scenario
+
+
+TABLE_NAMES = ("blocker_bounty", "vop_directional_regret", "voh_subgroups", "dcea_equity_efficiency_plane")
+
+
+def _fresh_output(path: Path) -> Path:
+    path = path.parent.resolve() / path.name
+    require(path.name not in {"", ".."} and not path.is_symlink() and not path.exists(),
+            f"refusing existing output: {path}")
+    for parent in path.parents:
+        if parent.exists() or parent.is_symlink():
+            require(parent.is_dir(), f"invalid output directory: {parent}")
+            break
+    return path
 
 
 def _validate_parquet_targets(
     parquet_dir: Path, tables: dict[str, list[dict[str, Any]]]
 ) -> list[tuple[str, Path, list[dict[str, Any]]]]:
     """Validate table identifiers and output path containment before any export."""
+    require(not parquet_dir.is_symlink(), "refusing symlink Parquet directory")
     resolved_root = parquet_dir.resolve()
     plan: list[tuple[str, Path, list[dict[str, Any]]]] = []
     for table_id, rows in sorted(tables.items()):
@@ -1866,12 +1604,8 @@ def _validate_parquet_targets(
             and SAFE_TABLE_ID_RE.fullmatch(table_id) is not None,
             f"unsafe parquet table identifier: {table_id!r}",
         )
-        dest = (resolved_root / f"{table_id}.parquet").resolve()
-        require(
-            dest.is_relative_to(resolved_root),
-            f"parquet destination escapes output directory: {table_id!r}",
-        )
-        require(not dest.is_symlink(), f"refusing symlink parquet destination: {dest}")
+        dest = _fresh_output(resolved_root / f"{table_id}.parquet")
+        require(dest.parent == resolved_root, f"invalid parquet destination: {table_id!r}")
         plan.append((table_id, dest, rows))
     return plan
 
@@ -1889,22 +1623,28 @@ def write_optional_parquet(
 
     parquet_dir.mkdir(parents=True, exist_ok=True)
     written: list[str] = []
-    for _table_id, dest, rows in plan:
+    for table_id, dest, rows in plan:
         table = pa.Table.from_pylist(rows)
         metadata = dict(table.schema.metadata or {})
         metadata.update(
             {
                 b"digitalequity.slice_id": b"TRACK-17-PR-2",
                 b"digitalequity.epistemic_class": b"modelled_scenario",
-                b"digitalequity.voiage_revision": VOIAGE_PINNED_REVISION.encode(
-                    "utf-8"
-                ),
+                b"digitalequity.publication_authorised": b"false",
+                b"digitalequity.scientific_admission": b"false",
+                b"digitalequity.track_11_economic_status": b"not_estimable",
                 b"digitalequity.track_11_causal_status": b"not_estimable",
             }
         )
+        if table_id == "vop_directional_regret":
+            metadata[b"digitalequity.reference_revision"] = PAYER_REFERENCE.encode()
+        else:
+            metadata[b"digitalequity.voiage_revision"] = VOIAGE_PINNED_REVISION.encode()
         if extra_metadata:
+            require(not metadata.keys() & extra_metadata.keys(), "conflicting table metadata")
             metadata.update(extra_metadata)
-        pq.write_table(table.replace_schema_metadata(metadata), dest)
+        with dest.open("xb") as stream:
+            pq.write_table(table.replace_schema_metadata(metadata), stream)
         written.append(str(dest))
     return written
 
@@ -1920,8 +1660,19 @@ def run_decision_analytics_bundle(
     evppi_capture_fractions: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Execute the full TRACK-17-PR-2 Blocker-Bounty, VOP, VOH, and DCEA bundle."""
-    require(parquet_dir is None or (evppi_evaluator is None and evppi_capture_fractions is None),
-            "native EVPPI Parquet reporting is not qualified")
+    require((evppi_evaluator is None) == (evppi_capture_fractions is None),
+            "an injected gate evaluator and its capture assumptions must be supplied together")
+    require((voh_evaluator is None) == (voh_specification is None),
+            "an injected finite evaluator and specification must be supplied together")
+    require(parquet_dir is None or (evppi_evaluator is None and voh_evaluator is None and dcea_evaluator is None),
+            "Parquet output requires all installed evaluators")
+    if voh_evaluator is None:
+        voh_specification = scenario.get("voh_specification")
+        require(isinstance(voh_specification, dict), "a finite VOH specification is required")
+    if evppi_evaluator is None:
+        evppi_capture_fractions = scenario.get("evppi_capture_fractions")
+        if evppi_capture_fractions is None:
+            evppi_capture_fractions = _captures(scenario["gate_definitions"])
     bounty = compute_blocker_bounty(
         nb_matrix=scenario["nb_2d"],
         strategy_names=scenario["strategy_names"],
@@ -1965,6 +1716,9 @@ def run_decision_analytics_bundle(
                     "gate_id": r["gate_id"],
                     "track_id": r["track_id"],
                     "evppi_population_aud": r["evppi_population_aud"],
+                    "expected_evppi_capture_fraction": r["expected_evppi_capture_fraction"],
+                    "heuristic_study_value_population_aud": r["heuristic_study_value_population_aud"],
+                    "heuristic_enbs_aud": r["heuristic_enbs_aud"],
                     "evsi_population_aud": r["evsi_population_aud"],
                     "study_cost_aud": r["study_cost_aud"],
                     "enbs_aud": r["enbs_aud"],
@@ -1976,6 +1730,7 @@ def run_decision_analytics_bundle(
             "voh_subgroups": voh["subgroups"],
             "dcea_equity_efficiency_plane": dcea["atkinson_plane"] + dcea["kolm_plane"],
         }
+        require(tuple(tables) == TABLE_NAMES, "Parquet inventory differs from output plan")
         care_meta = {
             b"digitalequity.care_first_nations_strata_present": (
                 b"true"
@@ -2005,6 +1760,7 @@ def run_decision_analytics_bundle(
         "value_of_heterogeneity": voh,
         "dcea_atkinson_kolm": dcea,
         "parquet_outputs": parquet_files,
+        "scientific_admission": False, "publication_authorised": False,
         **EPISTEMIC_GUARDRAILS,
     }
     digest_bytes = json.dumps(
@@ -2047,11 +1803,7 @@ def _synthetic_voh_specification(scenario):
 
 
 def run_voiage_scenario(root: Path, capture_fraction: float) -> dict[str, Any]:
-    """Explicit opt-in for all three reviewed methods on the fixed synthetic fixture."""
-    if not __package__:
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from frontier import voiage_provider as native
-
+    """Record individual exchanges for the fixed synthetic fixture."""
     fraction = _finite_number(capture_fraction, "EVPPI capture fraction")
     require(0 <= fraction <= 1, "EVPPI capture fraction outside [0, 1]")
     scenario = build_default_au_scenario()
@@ -2072,8 +1824,6 @@ def run_voiage_scenario(root: Path, capture_fraction: float) -> dict[str, Any]:
         voh_specification=_synthetic_voh_specification(scenario),
         dcea_evaluator=lambda req: evaluate("dcea", req),
     )
-    # The existing reference view carries a historical pin. Identify the actual provider
-    # for the three methods and distinguish the local Australian payer comparison.
     # Five strategies and five paired inequality-aversion settings require 25 calls.
     require(tuple(row["method"] for row in exchanges) == ("evppi", "voh") + ("dcea",) * 25,
             "incomplete Voiage execution")
@@ -2083,9 +1833,6 @@ def run_voiage_scenario(root: Path, capture_fraction: float) -> dict[str, Any]:
         require(report[name]["voiage_execution"]["mode"] == "explicit_voiage_evaluator",
                 "missing explicit Voiage result")
         report[name]["voiage_pinned_revision"] = native.PIN
-    vop = report["value_of_perspective"]
-    vop["provider"] = "local_reference"
-    vop["reference_revision"] = vop.pop("voiage_pinned_revision")
     report.update(
         voiage_execution={"runtime": dict(native.RUNTIME), "methods": list(native.METHODS),
                           "exchanges": exchanges,
@@ -2131,6 +1878,14 @@ def main(argv: list[str] | None = None) -> int:
                         help="explicit heuristic capture share for every evidence gate")
     args = parser.parse_args(argv)
     try:
+        if args.output is not None:
+            args.output = _fresh_output(args.output)
+        if args.parquet_dir is not None:
+            files = _validate_parquet_targets(args.parquet_dir, {name: [] for name in TABLE_NAMES})
+            if args.output is not None:
+                for _, path, _ in files:
+                    require(not (path.is_relative_to(args.output) or args.output.is_relative_to(path)),
+                            "JSON and Parquet output paths overlap")
         direct = args.voiage_root is not None
         require(direct == (args.evppi_capture_fraction is not None),
                 "supply --voiage-root and --evppi-capture-fraction together")
@@ -2149,7 +1904,7 @@ def main(argv: list[str] | None = None) -> int:
         encoded = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
         if args.output is not None:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            with args.output.open("x" if direct else "w", encoding="utf-8") as output:
+            with args.output.open("x", encoding="utf-8") as output:
                 output.write(encoded)
         else:
             sys.stdout.write(encoded)

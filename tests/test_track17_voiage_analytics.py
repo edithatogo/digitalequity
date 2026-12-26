@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,200 @@ from frontier import voiage_decision_analytics as vda
 
 
 class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
+    def test_subnormal_discount_scale_is_rejected_before_calling_the_provider(self):
+        x = [-1.0] * 10 + [1.0] * 10
+        draws = [[0.0, v] for v in x]
+        for rate, years in ((math.ulp(0.0), 0.5), (math.ulp(0.0), 1.5), (0.05, math.ulp(0.0))):
+            with self.subTest(rate=rate, years=years):
+                with self.assertRaisesRegex(ValueError, "precision"):
+                    vda.compute_evpi(draws, population=100, time_horizon=years, discount_rate=rate)
+                with patch.object(vda, "_installed") as provider, self.assertRaisesRegex(ValueError, "precision"):
+                    vda.compute_blocker_bounty(
+                        nb_matrix=draws, strategy_names=["A", "B"], parameter_samples={"x": x},
+                        gate_definitions=[{"gate_id": "x", "track_id": "local", "parameter": "x"}],
+                        population=100, time_horizon_years=years, discount_rate=rate, capture_fractions={"x": 0.25})
+                provider.assert_not_called()
+        for rate in (0.0, sys.float_info.min, 1e-100, 1e-20):
+            self.assertAlmostEqual(vda.compute_evpi(draws, population=100, time_horizon=1.5, discount_rate=rate), 75)
+
+    def test_near_zero_population_discount_matches_individual_payments(self):
+        from decimal import Decimal
+        x = [-1.0] * 10 + [1.0] * 10
+        draws = [[0.0, v] for v in x]
+        for rate in (0.0, 1e-17, 1e-12, 0.05):
+            with self.subTest(rate=rate):
+                discount = Decimal(1) + Decimal(str(rate))
+                target = float(sum(Decimal(50) / discount**year for year in range(1, 11)))
+                actual = vda.compute_evpi(draws, population=100, time_horizon=10, discount_rate=rate)
+                self.assertAlmostEqual(actual, target, places=11)
+                report = vda.compute_blocker_bounty(
+                    nb_matrix=draws, strategy_names=["A", "B"], parameter_samples={"x": x},
+                    gate_definitions=[{"gate_id": "x", "parameter": "x", "track_id": "test"}],
+                    population=100, time_horizon_years=10, discount_rate=rate, capture_fractions={"x": 0.25},
+                )
+                self.assertEqual(report["evpi_population_aud"], round(target, 2))
+
+    def test_strategy_choice_precedes_edeh_rounding(self):
+        for change, expected in ((4e-7, "A"), (0.0, "Z")):
+            with self.subTest(change=change):
+                report = vda.compute_dcea_atkinson_kolm(
+                    strata=[{"stratum_id": s, "population_share": 0.5} for s in ("low", "high")],
+                    baseline_health=[9.0] * 2, strategy_outcomes={"A": [10 + change] * 2, "Z": [10.0] * 2},
+                    atkinson_epsilons=[0.0], kolm_alphas=[0.0],
+                )
+                for family, param in (("atkinson", "epsilon"), ("kolm", "alpha")):
+                    self.assertEqual([r["strategy_edeh"] for r in report[family + "_plane"]], [10.0] * 2)
+                    self.assertEqual(report[f"optimal_strategy_by_{family}_{param}"]["0.0"], expected)
+
+    def test_protected_equity_support_cannot_lose_its_hold(self):
+        for marker in ({"first_nations_stratum": True}, {"geography_type": "IARE"}, {"geography_type": " iLoc "}):
+            with self.subTest(marker=marker), tempfile.TemporaryDirectory() as tmp:
+                sample = vda.build_default_au_scenario(n_samples=64)
+                sample["dcea_strata"][0].update(marker)
+                with self.assertRaisesRegex(ValueError, "CARE"):
+                    vda.run_decision_analytics_bundle(sample, parquet_dir=Path(tmp))
+                self.assertEqual(list(Path(tmp).iterdir()), [])
+                with self.assertRaisesRegex(ValueError, "CARE"):
+                    vda.compute_dcea_atkinson_kolm(
+                        strata=sample["dcea_strata"], baseline_health=sample["dcea_baseline_health"],
+                        strategy_outcomes=sample["dcea_strategy_outcomes"])
+        sample = vda.build_default_au_scenario(n_samples=64)
+        sample["voh_subgroups"][0]["geography_type"] = " iAre "
+        result = vda.compute_value_of_heterogeneity(
+            subgroups=sample["voh_subgroups"], states=sample["voh_states"],
+            specification=sample["voh_specification"])
+        self.assertTrue(result["care_safeguards"]["public_promotion_hold"])
+        self.assertEqual(result["care_safeguards"]["flagged_subgroup_ids"],
+                         [sample["voh_subgroups"][0]["subgroup_id"]])
+
+    def test_cli_checks_all_destinations_before_calculation(self):
+        for case in ("existing", "same", "nested", "ancestor", "alias", "late", "symlink", "dangling"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                directory = root / "tables"
+                directory.mkdir()
+                table = directory / "vop_directional_regret.parquet"
+                output = root / "report.json"
+                if case == "existing":
+                    output.write_bytes(b"original")
+                elif case == "same":
+                    output = table
+                elif case == "nested":
+                    output = table / "report.json"
+                elif case == "ancestor":
+                    directory = output / "tables"
+                elif case == "alias":
+                    (root / "alias").symlink_to(directory, target_is_directory=True)
+                    output = root / "alias" / table.name
+                elif case == "late":
+                    table.write_bytes(b"original")
+                elif case == "symlink":
+                    table.symlink_to(root / "other")
+                else:
+                    output.symlink_to(root / "other")
+
+                def contents():
+                    return {str(p): p.read_bytes() if p.is_file() else None for p in root.rglob("*")}
+
+                before = contents()
+                with patch.object(vda, "run_decision_analytics_bundle", return_value={}) as calculate, patch("sys.stderr"):
+                    with self.assertRaises(SystemExit) as failure:
+                        vda.main(["--offline", "--default-au-scenario",
+                                  "--parquet-dir", str(directory), "--output", str(output)])
+                    self.assertEqual(failure.exception.code, 2)
+                    calculate.assert_not_called()
+                self.assertEqual(contents(), before)
+
+    def test_batch_declines_existing_table_before_first_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            old = folder / "z.parquet"
+            old.write_bytes(b"earlier table")
+            with self.assertRaisesRegex(ValueError, "existing"):
+                vda.write_optional_parquet(folder, {"a": [{"x": 1}], "z": [{"x": 2}]})
+            self.assertEqual(old.read_bytes(), b"earlier table")
+            self.assertFalse((folder / "a.parquet").exists())
+
+    def test_batched_distributional_results_bind_every_setting_in_order(self):
+        from frontier import voiage_provider as native
+
+        grid = [{"aversion": 0}, {"aversion": 1}]
+        entries = [dict(runtime=native.RUNTIME, method="dcea", input_sha256=native.digest(item),
+                        result={"example": i}) for i, item in enumerate(grid)]
+        self.assertEqual(native.verified_grid(grid, {"grid": entries}), [row["result"] for row in entries])
+        for invalid in (entries[::-1], entries[:1], entries + entries[:1], entries[:1] * 2,
+                        [entries[0], {**entries[1], "runtime": {}}],
+                        [entries[0], {**entries[1], "method": "voh"}], None):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                native.verified_grid(grid, {"grid": invalid})
+        with self.assertRaises(ValueError):
+            native.verified_grid([], {"grid": []})
+
+    def test_custom_scenario_needs_explicit_heterogeneity_metadata(self):
+        sample = vda.build_default_au_scenario(n_samples=64)
+        del sample["voh_specification"]
+        with patch.object(vda, "_installed") as provider, self.assertRaisesRegex(ValueError, "specification"):
+            vda.run_decision_analytics_bundle(sample)
+        provider.assert_not_called()
+
+    def test_batched_run_and_parquet_preserve_the_empirical_and_publication_holds(self):
+        import pyarrow.parquet as pq
+
+        sample = vda.build_default_au_scenario(n_samples=64)
+        sample["voh_subgroups"][0]["geography_type"] = "IARE"
+        sample["evppi_capture_fractions"] = {g["gate_id"]: 0.125 for g in sample["gate_definitions"]}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            result = vda.run_decision_analytics_bundle(sample, parquet_dir=folder)
+            self.assertIs(result["scientific_admission"], False)
+            self.assertIs(result["publication_authorised"], False)
+            tables = {Path(p).stem: pq.read_table(p) for p in result["parquet_outputs"]}
+            self.assertEqual(set(tables), {"blocker_bounty", "voh_subgroups", "vop_directional_regret",
+                                           "dcea_equity_efficiency_plane"})
+            for name, table in tables.items():
+                meta = table.schema.metadata
+                for key, value in (("epistemic_class", b"modelled_scenario"),
+                                   ("care_public_promotion_hold", b"true"),
+                                   ("publication_authorised", b"false"), ("scientific_admission", b"false"),
+                                   ("track_11_causal_status", b"not_estimable"),
+                                   ("track_11_economic_status", b"not_estimable")):
+                    self.assertEqual(meta[("digitalequity." + key).encode()], value)
+                if name == "vop_directional_regret":
+                    self.assertEqual(meta[b"digitalequity.reference_revision"], vda.PAYER_REFERENCE.encode())
+                    self.assertNotIn(b"digitalequity.voiage_revision", meta)
+                else:
+                    self.assertEqual(meta[b"digitalequity.voiage_revision"], vda.native.PIN.encode())
+            self.assertEqual(tables["dcea_equity_efficiency_plane"].num_rows, 50)
+            self.assertTrue(any(r["care_public_promotion_hold"] for r in tables["voh_subgroups"].to_pylist()))
+            self.assertEqual(tables["blocker_bounty"].num_rows, 8)
+            for row in tables["blocker_bounty"].to_pylist():
+                self.assertIsNone(row["evsi_population_aud"])
+                self.assertIsNone(row["enbs_aud"])
+                self.assertEqual(row["expected_evppi_capture_fraction"], 0.125)
+                self.assertIsInstance(row["heuristic_enbs_aud"], float)
+
+    def test_no_implicit_algorithms_and_no_unspecified_capture(self):
+        from frontier import voiage_provider
+        sample = vda.build_default_au_scenario(n_samples=64)
+        with patch.dict(os.environ, {}, clear=True):
+            for call in (
+                lambda: vda.run_decision_analytics_bundle(sample),
+                lambda: vda.compute_dcea_atkinson_kolm(
+                    strata=sample["dcea_strata"], baseline_health=sample["dcea_baseline_health"],
+                    strategy_outcomes=sample["dcea_strategy_outcomes"]),
+                lambda: vda.compute_value_of_heterogeneity(
+                    subgroups=sample["voh_subgroups"], states=sample["voh_states"]),
+            ):
+                with self.subTest(call=call), self.assertRaises(ValueError):
+                    call()
+        with patch.object(voiage_provider, "evaluator") as external:
+            for invalid in ("", "nan", "inf", "-0.1", "1.01", "No"):
+                with patch.dict(os.environ, {"DHE_VOIAGE_CAPTURE_FRACTION": invalid}), self.assertRaises(ValueError):
+                    vda.run_decision_analytics_bundle(sample)
+            external.assert_not_called()
+        for method in ("_cross_fitted_blocker_bounty_predictions", "_atkinson_edeh", "_kolm_edeh"):
+            self.assertFalse(hasattr(vda, method))
+
     def test_direct_provider_only_accepts_a_bounded_request_with_a_named_fraction(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "report.json"
@@ -111,8 +306,8 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
             self.assertEqual(len(request["gate_definitions"]), 8)
             raise ValueError("provider failed")
 
-        with patch.object(native, "evaluator", return_value=refuse), patch.object(
-                vda, "_cross_fitted_blocker_bounty_predictions", side_effect=AssertionError("fallback")):
+        self.assertFalse(hasattr(vda, "_cross_fitted_blocker_bounty_predictions"))
+        with patch.object(native, "evaluator", return_value=refuse):
             with self.assertRaisesRegex(ValueError, "provider failed"):
                 vda.run_voiage_scenario(Path("."), 0.25)
 
@@ -176,18 +371,17 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
         for i, row in enumerate(rows):
             self.assertEqual(row["epistemic_class"], "modelled_scenario")
             self.assertFalse(row["empirical_gate_resolved"])
-            self.assertGreaterEqual(row["evsi_per_decision_aud"], 0.0)
-            self.assertLessEqual(
-                row["evsi_per_decision_aud"], row["evppi_per_decision_aud"] + 1e-9
-            )
-            self.assertLessEqual(
-                row["evppi_per_decision_aud"], bounty["evpi_per_decision_aud"] + 1e-9
-            )
-            self.assertAlmostEqual(
-                row["enbs_aud"],
-                row["evsi_population_aud"] - row["study_cost_aud"],
-                places=1,
-            )
+            self.assertIsNone(row["evsi_per_decision_aud"])
+            self.assertIsNone(row["evsi_population_aud"])
+            self.assertIsNone(row["enbs_aud"])
+            self.assertIsNone(row["sample_variance_reduction"])
+            self.assertFalse(bounty["voiage_execution"]["formal_evsi_qualified"])
+            self.assertGreaterEqual(row["evppi_per_decision_aud"], 0)
+            self.assertLessEqual(row["evppi_per_decision_aud"], bounty["evpi_per_decision_aud"] + 1e-9)
+            self.assertAlmostEqual(row["heuristic_study_value_population_aud"],
+                                   row["expected_evppi_capture_fraction"] * row["evppi_population_aud"], delta=0.011)
+            self.assertAlmostEqual(row["heuristic_enbs_aud"],
+                                   row["heuristic_study_value_population_aud"] - row["study_cost_aud"], delta=0.011)
             if i > 0:
                 self.assertGreaterEqual(
                     rows[i - 1]["evppi_population_aud"], row["evppi_population_aud"]
@@ -254,6 +448,9 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
             ],
             reference_perspective="state_hhs_healthcare",
         )
+        self.assertEqual(res["provider"], "local_reference")
+        self.assertEqual(res["reference_revision"], vda.PAYER_REFERENCE)
+        self.assertNotIn("voiage_pinned_revision", res)
         self.assertEqual(res["optimal_strategy_names"], ["A", "B"])
         self.assertAlmostEqual(res["regret_matrix"][0][0], 0.0, places=9)
         self.assertAlmostEqual(res["regret_matrix"][1][1], 0.0, places=9)
@@ -276,6 +473,7 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
     def test_value_of_heterogeneity_decomposition_and_care_hold(self) -> None:
         scenario = vda.build_default_au_scenario(n_samples=64)
         voh = vda.compute_value_of_heterogeneity(
+            specification=scenario["voh_specification"],
             subgroups=scenario["voh_subgroups"],
             states=scenario["voh_states"],
         )
@@ -295,6 +493,7 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
         care_subgroups = [dict(g) for g in scenario["voh_subgroups"]]
         care_subgroups[-1]["geography_type"] = "ILOC"
         voh_care_hold = vda.compute_value_of_heterogeneity(
+            specification=scenario["voh_specification"],
             subgroups=care_subgroups,
             states=scenario["voh_states"],
         )
@@ -305,6 +504,7 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
 
         # Null receipt fields must NOT clear the CARE promotion hold
         voh_null_receipt = vda.compute_value_of_heterogeneity(
+            specification=scenario["voh_specification"],
             subgroups=care_subgroups,
             states=scenario["voh_states"],
             care_governance_receipt={"receipt_id": None, "signed_by": None},
@@ -320,6 +520,7 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
         self.assertFalse(iloc_row["care_governance_receipt_supplied"])
 
         voh_care_cleared = vda.compute_value_of_heterogeneity(
+            specification=scenario["voh_specification"],
             subgroups=care_subgroups,
             states=scenario["voh_states"],
             care_governance_receipt={

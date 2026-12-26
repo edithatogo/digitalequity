@@ -22,18 +22,22 @@ passing interop parity receipt verified).
     funding, real discounting and allocating the shared cost ledger.
     Preserve the Australian payer view, an explicit independent control
     and exact conservation checks. Keep source, comparison and release holds.
-  The DCEA, heterogeneity and cross-fitted
-  EVPPI increments retain opt-in execution. Figure 3 now needs to preserve
-  provider gate ranks and show missing formal ENBS even when heuristic
-  benefits are supplied. Require synthetic refusal cases, repeat SVG/PDF
-  hashes and hosted provider parity. Retain scenario and redistribution
-  holds. Roll back the renderer and its receiving assertions together.
+  The standard bundle requires the provider for distributional analysis,
+  finite heterogeneity and cross-fitted EVPPI. Check Figure 3 gate ranks,
+  missing formal ENBS, repeat SVG and PDF hashes, refusal cases and
+  hosted provider parity. Keep scenario and redistribution holds.
+  Roll back the renderer and its receiving assertions together.
   - [~] Run the [default Australian scenario](../../../docs/voiage-runtime.md)
     from the CLI against the reviewed Voiage environment. Require an
     explicit capture fraction, checked replies to all 27 requests
     across three methods and no fallback on failure. Retain scenario and
     redistribution holds. Preserve the offline reference until
     retirement is separately verified.
+  - [~] Retire the local DCEA, finite heterogeneity and cross-fitted
+    gate algorithms after the [Stage A check](../../verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json).
+    Retain the Australian payer view and CARE gate locally. Use the
+    pinned provider in the figure, scenario and CLI callers. Separate
+    heuristic capture assumptions from missing formal EVSI and ENBS.
   Rewire callers to consume `dapane` and
   `voiage` directly; retire duplicated mirror logic while preserving thin AU
   payer/SA3 config and zero standalone `mchs` dependency.

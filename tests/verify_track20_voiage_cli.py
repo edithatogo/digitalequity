@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from frontier import voiage_decision_analytics as au, voiage_provider as native
 
-STAGE = ROOT / "conductor/verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json"
+sys.path.insert(0, str(ROOT / "tests"))
+import verify_track20_voiage_evppi_interop as checks
+
+STAGE = checks.STAGE
 
 
 DIRECT = r"""
@@ -90,8 +93,7 @@ def validate_response(raw, reference, direct):
     for row, source in zip(gates["blocker_bounty_table"], direct_gates, strict=True):
         au.require(row["gate_id"] == source["gate_id"] and row["empirical_gate_resolved"] is False,
                    "gate identity or hold mismatch")
-        # Compute from the unrounded provider amount. Rounding the amount first
-        # changes the result at the last displayed digit for several gates.
+        # Use the unrounded amount so only the final display conversion can round it.
         benefit = 0.25 * source["evppi_population"]
         net = benefit - row["study_cost_aud"]
         row.update(expected_evppi_capture_fraction=0.25, evsi_population_aud=None,
@@ -179,18 +181,19 @@ def verify(root):
                "--voiage-root", str(root), "--evppi-capture-fraction", "0.25"]
     first, second = [subprocess.check_output(command, timeout=240) for _ in range(2)]
     au.require(first == second, "non-repeatable CLI response")
-    reference = au.run_decision_analytics_bundle(au.build_default_au_scenario())
+    reference = checks.qualified_reference().run_decision_analytics_bundle(au.build_default_au_scenario())
     direct = direct_exchanges(root)
     checksum, exchanges = validate_response(first, reference, direct)
     rejected = check_resealed_changes(first, reference, direct)
     return dict(resealed_changes_rejected=rejected, dcea_classifications=50, zero_aversion_pairs=10,
                 status="passed_synthetic_cli_only", runtime=dict(native.RUNTIME), consumer_python="3.15.1",
                 provider_revision=native.PIN, bundle_sha256=checksum,
+                comparator_revision=checks.QUALIFIED_REVISION, comparator_sha256=checks.QUALIFIED_SHA256,
                 response_sha256=hashlib.sha256(first).hexdigest(), exchanges_sha256=native.digest(exchanges),
                 runs=2, direct_exchanges_checked=27, evppi_gates=8, finite_voh=True, paired_dcea_calls=25, payer_comparison="local_reference",
                 formal_evsi_qualified=False, scientific_admission=False, publication_authorised=False,
                 source_sha256={str(path.relative_to(ROOT)): native.file_digest(path)
-                               for path in (Path(au.__file__), Path(native.__file__), Path(__file__).resolve(), STAGE)})
+                               for path in (Path(au.__file__), Path(native.__file__), Path(__file__).resolve(), Path(checks.__file__), STAGE)})
 
 
 if __name__ == "__main__":
