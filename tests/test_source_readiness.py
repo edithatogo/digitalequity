@@ -221,6 +221,8 @@ class ArchiveCoverageTests(unittest.TestCase):
         self.assertEqual(len(self.ids), 150)
         self.assertEqual(len(set(self.ids)), len(self.ids))
         self.assertCountEqual([key for values in sources.values() for key in values], self.ids)
+        self.assertEqual(doc["historical_register_revision"],
+                         "db4fb8547dce83e033433ede532fad63f35903f0")
         historical = "".join(key + "\n" for key in self.ids[:130]).encode()
         self.assertEqual(hashlib.sha256(historical).hexdigest(),
                          "afd69af62a52771671f10431b2830149f5c1e1148c446ad568b278b49fee2a02")
@@ -229,6 +231,15 @@ class ArchiveCoverageTests(unittest.TestCase):
         for flag in ("publication_authorised", "scientific_admission_granted",
                      "restricted_archive_inspected"):
             self.assertIs(doc[flag], False)
+
+    def test_restricted_components_survive_public_checks(self):
+        dispositions = self.inventory["reference_disposition"]
+        for key in ("CURATED_AIHW_QSPATIAL_IDENTITY", "CURATED_CAIRNS_EMERGENCY_CAPABILITY",
+                    "SA_MBS_ITEM_STATE", "BITRE_HEAVY_SPEEDS", "AUDIT_NONALIGNMENT_CSV"):
+            with self.subTest(source=key):
+                self.assertIn(key, dispositions["restricted"])
+        self.assertEqual(self.inventory["original_objects"]["AUDIT_NONALIGNMENT_CSV"][1],
+                         "pending")
 
     def test_real_batch_acknowledges_every_adapter_family(self):
         from track16_batch import ADAPTERS

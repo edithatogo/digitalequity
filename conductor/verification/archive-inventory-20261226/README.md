@@ -18,18 +18,25 @@ covers these editions only. It cannot establish what other archives contain.
 | --- | ---: | --- |
 | Original read back | 0 | No reviewed original has a complete public transfer and readback receipt here. |
 | Published derivative | 4 | A verified release contains a derived product. Its original needs separate review. |
-| Restricted | 40 | Access, licence conditions, third-party rights or research governance need separate handling. |
-| Metadata only | 34 | Only a reference, catalogue or supporting material counts toward public preservation. |
-| Missing readback | 41 | A release, sample or local preparation still lacks a verified public copy. |
+| Restricted | 48 | Access, licence conditions, third-party rights or research governance need separate handling. |
+| Metadata only | 30 | Only a reference, catalogue or supporting material counts toward public preservation. |
+| Missing readback | 37 | A release, sample or local preparation still lacks a verified public copy. |
 | Inapplicable | 31 | Supporting method, standard, policy, schema, software or terms reference. |
 
-Apply the classes in that order, except that supporting references are
-set aside first. Restricted includes non-commercial, share-alike and
-licensed derivatives where reuse conditions need review. A missing
-readback grants no rights. Prior local acquisition and technical validation
-stand independently. For example, the September audit file passed a
-structural check, but its Hub metadata cannot recover its rows. Keep the
-named location, survey-frame and timing limits in the owning reviews.
+Set aside supporting references first. Then use the first applicable
+class above. Restricted includes non-commercial and share-alike conditions,
+local-only evidence and conditional derivatives. The two curated hospital
+mappings preserve the underlying alias and no-derivatives conditions.
+BITRE speeds retain separate OpenStreetMap ODbL terms. The MBS item file
+has conflicting openness metadata and restricted linked schedules.
+It cannot substitute for the telehealth extract. The two audit references
+share the same conditional CSV. The general ADII and PHIDU geography
+references retain their own non-commercial conditions.
+
+Neither metadata nor missing readback grants rights. Some of these
+references require a per-resource terms check before selecting a file.
+Existing technical reviews and their limits on location, survey frame and
+timing stand independently.
 
 ## Three public releases
 
@@ -47,17 +54,19 @@ archive was accessed for this review.
 ## Original objects and recovery priorities
 
 Each `original_objects` entry gives the register ID, packet status,
-byte count and SHA-256. The source URL, exact edition, credits, terms
-evidence and outstanding conditions stay in the pinned packets. The
+byte count and SHA-256. The packets retain URLs, editions, outstanding
+conditions, and credits and terms evidence where recorded. Missing
+attribution and rights evidence must be resolved before transfer. The
 12 separate supporting objects use the packet's IDs and digests.
 Neither packet records a successful transfer.
 
 1. Restore the two original AIHW health ZIPs and their terms, then verify
    the ABS SA3 workbook and applicable terms. Both AIHW archives and both
    terms requests returned 403. The two December 26 ABS runs returned 503.
-   A previous matching workbook had different terms bytes.
+   Verify the workbook and terms independently on recovery.
 2. Recover the exact September mobile CSV after two timeouts. Keep the
-   approved edition and destination conditional on independent readback.
+   edition and destination conditional. Even a successful recovery leaves
+   redistribution on hold until publisher-specific permission is verified.
    For the three boundary archives and counts workbook, check embedded
    exceptions and source-specific redistribution terms before transfer.
 3. Check both MBSP editions, both PHIDU releases and the AIHW mortality
@@ -78,7 +87,15 @@ causal estimates unavailable.
 
 ## Verification and update
 
-Run the existing `test_source_readiness` suite in the contracts profile.
+Run `make verify VERIFY_PROFILES=continuation` from the repository root.
+For the focused check, verify the local interpreter and run the same suite
+as the intake workflow.
+
+```sh
+test "$(.venv/bin/python --version)" = "Python 3.15.1" &&
+  .venv/bin/python -I -B -m unittest discover -s tests -p 'test_source_readiness.py'
+```
+
 It checks the 150-ID partition, historical prefix, eight evidence hashes,
 all 17 original identities, 12 supporting objects, three public revisions,
 five failed checks and 14 required adapter mappings without fetching data.
