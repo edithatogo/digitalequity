@@ -96,6 +96,27 @@ class MaintenanceProfileTests(unittest.TestCase):
                 self.assertIn("set -euo pipefail", check)
                 self.assertIn("bash tests/interop/record_parity.sh", check)
 
+    def test_dapane_migration_keeps_an_independent_benchmark(self):
+        wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        for path in ("frontier/track11_pr2a_audit.py", "tests/test_track17_dapane_pr2a.py"):
+            self.assertIn(path, flow["on"]["pull_request"]["paths"])
+        steps = flow["jobs"]["discount-parity"]["steps"]
+        old, = [s for s in steps if s.get("with", {}).get("path") == ".reference-dapane"]
+        self.assertEqual(old["with"]["ref"], "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e")
+        self.assertEqual(old["with"]["persist-credentials"], "false")
+        compare, = [s for s in steps if "verify_track20_dapane_discount_interop" in s.get("run", "")]
+        build, = [s for s in steps if "build --locked -p dapane-cli" in s.get("run", "")]
+        self.assertGreater(steps.index(compare), max(steps.index(old), steps.index(build)))
+        self.assertNotIn("if", compare)
+        self.assertNotIn("continue-on-error", compare)
+        script = compare["run"]
+        self.assertIn('export DHE_DAPANE_ROOT="$PWD/.provider-dapane"', script)
+        self.assertIn('export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"', script)
+        self.assertIn('sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane"', script)
+        self.assertLess(script.index("export DHE_DAPANE_BINARY_SHA256="),
+                        script.index("python -I -B tests/test_track17_dapane_pr2a.py"))
+
     def test_bounds_use_the_merged_release_and_one_worker_environment(self):
         path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         spec = yaml.load(path.read_text(), Loader=WorkflowLoader)

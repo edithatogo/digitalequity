@@ -77,5 +77,9 @@ protocols. Its [feasibility record](./portfolio/feasibility.json) binds
 the candidate rules, prerequisites and open evidence requirements.
 No study has permission to estimate empirical causal or economic results.
 
+- [~] Exercise [Study 02 classification arithmetic](../../../docs/study02-feasibility.md)
+  on invented month counts and score ranks only. Check common and
+  available pairs, sensitivity, missing weights and full-frame bounds.
+  Keep the boundary, operating service, journey and connectivity holds.
 - [~] Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
