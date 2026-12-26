@@ -618,6 +618,73 @@ def ingest_acma_uomo_json(raw: bytes) -> tuple[list[dict[str, Any]], dict[str, A
     return rows, summary
 
 
+GCP_MANIFEST_SHA256 = "94ecca12c4905a60e2a6740e379f511d95dc35b6960f29d3b577af812175b13d"
+
+
+def verify_gcp_entry(manifest_sha: str) -> None:
+    # Only the shared batch imports this adapter as a package. Check before
+    # reading either input. The pin covers the sole entry, rights and scope.
+    require(bool(__package__), "GCP requires the shared batch on trusted main")
+    from tools.verify_archive_packet import require_manual_main
+
+    require_manual_main()
+    require(manifest_sha == GCP_MANIFEST_SHA256, "unreviewed GCP manifest")
+
+
+def gcp_sa2(raw: bytes, code: str, name: str):
+    """Select one complete 2021 QLD SA2, never interpolate missing cells."""
+    import zipfile
+
+    def select(archive, table, fields):
+        member = ("2021 Census GCP Statistical Area 2 for QLD/"
+                  f"2021Census_{table}_QLD_SA2.csv")
+        entries = [m for m in archive.infolist() if m.filename == member]
+        require(len(entries) == 1 and 0 < entries[0].file_size <= 32 * 1024 ** 2,
+                "a single bounded GCP member is required per table")
+        with archive.open(entries[0]) as stream, io.TextIOWrapper(
+            stream, encoding="utf-8-sig", newline=""
+        ) as source:
+            rows = csv.reader(source, strict=True)
+            header = next(rows, [])
+            require(len(header) == len(set(header))
+                    and {"SA2_CODE_2021", *fields}.issubset(header),
+                    "ambiguous or incomplete GCP header")
+            key = header.index("SA2_CODE_2021")
+            selected = [r for r in rows if len(r) > key and r[key] == code]
+        require(len(selected) == 1 and len(selected[0]) == len(header),
+                "missing, duplicated or malformed GCP key")
+        values = [selected[0][header.index(field)] for field in fields]
+        require(all(re.fullmatch(r"[0-9]+", v) for v in values),
+                "GCP selection needs observed integer counts")
+        return [int(v) for v in values]
+
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            total, *older = select(archive, "G01", (
+                "Tot_P_P", "Age_65_74_yr_P", "Age_75_84_yr_P", "Age_85ov_P",
+            ))
+            assistance, = select(archive, "G18", ("P_Tot_Need_for_assistance",))
+    except (zipfile.BadZipFile, csv.Error) as error:
+        raise ValueError("invalid GCP source") from error
+
+    # Delegate validation and shares to the existing barrier mapping. Its
+    # denominator for both shares is G01 usual residents, never ERP.
+    row = {
+        "census_vintage": "2021", "population_basis": "census_2021_usual_resident",
+        "geography_type": "SA2", "geography_code": code, "geography_name": name,
+        "state": "QLD", "usual_residents_2021": total, "age_65_plus_persons": sum(older),
+        "assnp_core_need_persons": assistance, "dwellings_total_2021": "",
+        "vehd_zero_dwellings": "", "engp_low_english_persons": "",
+        "strd_separate_house": "", "strd_semi_detached": "", "strd_flat_apartment": "",
+        "strd_other_improvised": "",
+    }
+    buf = io.StringIO(newline="")
+    writer = csv.DictWriter(buf, fieldnames=list(row))
+    writer.writeheader()
+    writer.writerow(row)
+    return ingest_abs_census_barriers_csv(buf.getvalue().encode("utf-8"))
+
+
 def ingest_abs_census_barriers_csv(
     raw: bytes,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -1029,6 +1096,9 @@ def replay_manifest(
         sid = entry["id"]
         family = entry.get("family")
         require(family in ALLOWED_FAMILIES, f"unsupported source family: {family!r}")
+        is_gcp = family == "abs_census_barriers" and "format" in entry
+        if is_gcp:
+            verify_gcp_entry(manifest_sha)
         licence = entry.get("licence")
         require(
             licence in ALLOWED_LICENCES,
@@ -1053,7 +1123,10 @@ def replay_manifest(
             entry.get("sha256"),
         )
 
-        rows, result = dispatch[family](raw)
+        if is_gcp:
+            rows, result = gcp_sa2(raw, entry["area_codes"][0], "Brinsmead")
+        else:
+            rows, result = dispatch[family](raw)
         if family == "abs_census_barriers":
             non_care_rows = [r for r in rows if not r["care_governed_stratum"]]
             care_held_rows = [r for r in rows if r["care_governed_stratum"]]

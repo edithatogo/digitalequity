@@ -952,6 +952,19 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(upload["if"], "always()")
         self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/track21-silver-evidence/")
         self.assertNotIn("cp -r", script)
+        toggle = workflow["on"]["workflow_dispatch"]["inputs"]["census"]
+        self.assertEqual((toggle["type"], toggle["default"]), ("boolean", "false"))
+        for trigger in ("tests/verify_track21_census.py", "tests/qualify_public_pr3_5.py",
+                        "conductor/protocols/track21-census/**", "tools/verify_archive_packet.py",
+                        "conductor/verification/track-00-source-availability.json"):
+            self.assertIn(trigger, workflow["on"]["pull_request"]["paths"])
+        census, = [s for s in steps if "tests/verify_track21_census.py" in s.get("run", "")]
+        self.assertEqual(census["if"], "github.event_name == 'workflow_dispatch' && inputs.census")
+        self.assertEqual(census["env"], {"RUN_CENSUS": "${{ inputs.census }}"})
+        self.assertEqual(census["run"], "python -I -B tests/verify_track21_census.py")
+        self.assertLess(steps.index(census), steps.index(report))
+        self.assertTrue(any("python -I -B tests/test_track16_broadband_uomo_barriers.py" in
+                            s.get("run", "") and "if" not in s for s in steps))
 
     def test_every_workflow_has_unique_mapping_keys(self):
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
