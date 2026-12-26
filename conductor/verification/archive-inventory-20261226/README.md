@@ -18,8 +18,8 @@ covers these editions only. It cannot establish what other archives contain.
 | --- | ---: | --- |
 | Original read back | 0 | No reviewed original has a complete public transfer and readback receipt here. |
 | Published derivative | 4 | A verified release contains a derived product. Its original needs separate review. |
-| Restricted | 48 | Access, licence conditions, third-party rights or research governance need separate handling. |
-| Metadata only | 30 | Only a reference, catalogue or supporting material counts toward public preservation. |
+| Restricted | 49 | Access, licence conditions, third-party rights or research governance need separate handling. |
+| Metadata only | 29 | Only a reference, catalogue or supporting material counts toward public preservation. |
 | Missing readback | 37 | A release, sample or local preparation still lacks a verified public copy. |
 | Inapplicable | 31 | Supporting method, standard, policy, schema, software or terms reference. |
 
@@ -27,7 +27,9 @@ Set aside supporting references first. Then use the first applicable
 class above. Restricted includes non-commercial and share-alike conditions,
 local-only evidence and conditional derivatives. The two curated hospital
 mappings preserve the underlying alias and no-derivatives conditions.
-BITRE speeds retain separate OpenStreetMap ODbL terms. The MBS item file
+BITRE speeds retain separate OpenStreetMap ODbL terms. The optional
+Geofabrik extract remains unacquired and retains the ODbL condition.
+The MBS item file
 has conflicting openness metadata and restricted linked schedules.
 It cannot substitute for the telehealth extract. The two audit references
 share the same conditional CSV. The general ADII and PHIDU geography

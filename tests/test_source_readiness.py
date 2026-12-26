@@ -241,6 +241,17 @@ class ArchiveCoverageTests(unittest.TestCase):
         self.assertEqual(self.inventory["original_objects"]["AUDIT_NONALIGNMENT_CSV"][1],
                          "pending")
 
+    def test_shared_licence_conditions_survive_even_before_acquisition(self):
+        # A consistency check for these exact labels in this dated register.
+        # The packet and human-reviewed source terms still govern each asset.
+        groups = self.inventory["reference_disposition"]
+        labels = ("odbl", "open database license", "open database licence", "by-nc", "by-nd", "by-sa")
+        for row in strict_json(self.root / "sources.json")["sources"]:
+            if any(label in row["license"].casefold() for label in labels):
+                with self.subTest(source=row["id"]):
+                    self.assertIn(row["id"], groups["restricted"] + groups["published_derivative"])
+        self.assertIn("OSM_AU_EXTRACT", groups["restricted"])
+
     def test_real_batch_acknowledges_every_adapter_family(self):
         from track16_batch import ADAPTERS
 
