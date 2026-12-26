@@ -1,0 +1,159 @@
+{
+  "schema_version": "0.1.0",
+  "work_package": "TRACK-26-PR-1",
+  "scope": "Temporal access graph in Silver from one invented network only.",
+  "pr": 170,
+  "reviewed_head": "3222241e68070c5e51c60402374f813a99c7c82b",
+  "base_commit": "d0811cdef7b26a8231a43f665e02d54245976cfa",
+  "main_commit": "01d2de21f58525a7eb8f5a284325924b9693aee3",
+  "git_tree": "99b4ebc2e2e53ae4edc719618bbe9fdb5faecfa4",
+  "merged_at": "2026-12-26T11:56:14Z",
+  "merge_state_at_review": "CLEAN",
+  "open_review_threads_at_reception": 0,
+  "required_check_runs": [
+    {
+      "name": "contracts",
+      "job": 160599479004,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:53:32Z"
+    },
+    {
+      "name": "continuation-contracts",
+      "job": 160599479818,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:51:38Z"
+    },
+    {
+      "name": "estimator",
+      "job": 160599478641,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:51:38Z"
+    },
+    {
+      "name": "source-contract",
+      "job": 160599479547,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:51:14Z"
+    },
+    {
+      "name": "rust-advisory / advisory-audit",
+      "job": 160599479948,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:51:09Z"
+    },
+    {
+      "name": "policy",
+      "job": 160599481183,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:51:05Z"
+    },
+    {
+      "name": "lock-inventory",
+      "job": 160599481166,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:51:09Z"
+    },
+    {
+      "name": "privacy",
+      "job": 160599480815,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:51:17Z"
+    },
+    {
+      "name": "coverage",
+      "job": 160599481089,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:53:13Z"
+    },
+    {
+      "name": "mutation",
+      "job": 160599481125,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:51:09Z"
+    },
+    {
+      "name": "evidence",
+      "job": 160600289406,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:53:30Z"
+    }
+  ],
+  "local_checks": 113,
+  "local_receipt_sha256": "1ec928015b9c8a426d4448a7bd453779c8f47cd2d396e07f6da9deb715ca2138",
+  "accepted_files_sha256": {
+    "fixtures/temporal-graph/inventory.json": "ce0b107af53af57670ecdf2415f40bbdf897ccf309fb1ef53d55aae3c941b761",
+    "fixtures/temporal-graph/terms.txt": "e008f44acde518e05018185ad554bef94a40847fe373772554f4f92761e9dc4d",
+    "fixtures/temporal-graph/network.json": "eb97c212e18b7f6463d65ec7549d27aa2c777570112cfcf5638049ec044d239d",
+    "tools/temporal_graph.py": "85940f7a97499a4661a9671e20349dc4be9f850deeac3a0c81381401a080f7b2",
+    "tests/test_temporal_graph.py": "578fcdc39b2ca850e7393323e88ca0669e27779687c259b04ca52dac404b6975",
+    "tests/verify_track26_projection.py": "595cf84baade7aa6dcda76cb2d5f498f1f7693353ed0408deebc06ea640c2ffb",
+    "docs/temporal-graph.md": "7a9dede15ecbf2e9f6144e169e2ce818bb1d2a6317e31961c7d6f03cc4e0df5b",
+    ".github/workflows/track21-silver-qualification.yml": "cd00a0201ca90106ac36ce796f39c8469588ef38141033edea8b218301aadcbf"
+  },
+  "publication_authorised": false,
+  "raw_redistribution_authorised": false,
+  "care_approval": false,
+  "scientific_admission": false,
+  "external_outreach": false,
+  "decision": "accepted_synthetic_projection_only",
+  "review_date_utc": "2026-12-26",
+  "earlier_findings": "Expanded the workflow to cover changes to the three helpers. Rechecked the revised candidate on #169. No dissent.",
+  "panels": [
+    {
+      "run_id": "/root/methods_review/graph-final-20261226T114758Z",
+      "scope": "Methods",
+      "evidence": "Matched all 39 fixture rows, both Parquet digests and six probes of half-open validity, cross-zone links, power constraints and missingness.",
+      "disposition": "pass"
+    },
+    {
+      "run_id": "/root/evidence_review/TRACK-26-PR-1-EG-20261226-44",
+      "scope": "Evidence and governance",
+      "evidence": "Verified source, terms, triggers, read-only workflow and immutable input. Rejected 72 alterations. Eight checks and two replays passed.",
+      "disposition": "pass"
+    },
+    {
+      "run_id": "/root/repro_review/20261226T114820Z",
+      "scope": "Reproducibility and integration",
+      "evidence": "Matched the receipt under UTC and Brisbane time, rejected 39 altered records and three invalid invocations, checked 46 pins and trigger coverage.",
+      "disposition": "pass"
+    }
+  ],
+  "integrator": "Confirmed 162 focused tests, complete local verification, exact received tree, all required checks and both hosted table digests. The two binaries differ. Only the source revision differs in the manifests.",
+  "hosted_check": {
+    "run": 51943595625,
+    "job": 160599478237,
+    "artifact": 17910900792,
+    "archive_sha256": "95d71998ab753b5e9307271ba07d844ebe379bc3ef9eedd4bc9bbc4178ace18b",
+    "member": "graph-synthetic.json",
+    "sha256": "752efdc18c580682062a8c6640595233bdd1665e653e90f1c58a66b305f95f8d",
+    "revision": "71bc2ee2af742660fd38fd1e80c7776b62d3da46",
+    "manifest_sha256": "270e8f93ddaafd4168ed7b04f2fae7392dc67812e1526f6f76f4676e814a9d07",
+    "replays": 2
+  },
+  "local_projection": {
+    "sha256": "fcfd695d0635ac3164425dffb8936ea8c3ba5f2f4ab4f144c4e1d71eb45dcef0",
+    "manifest_sha256": "40893c587f277ce00589855069ccf8829d0bb534e86fb5331ff3b60c4a57f3b3",
+    "replays": 2
+  },
+  "files": {
+    "nodes.parquet": {
+      "rows": 15,
+      "sha256": "fd37f227c1a64e7ec30cc6440261984cfe0e5870fb260be12a42db3718a45b7b"
+    },
+    "edges.parquet": {
+      "rows": 24,
+      "sha256": "9e093b30ecce5f4702849bde53269f6dfd4cc3149411555a34a08011223f65b8"
+    }
+  }
+}

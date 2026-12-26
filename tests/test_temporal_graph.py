@@ -17,6 +17,55 @@ class TemporalGraphTests(unittest.TestCase):
         self.doc = strict_json(graph.FIXTURE / "network.json")
         self.source = strict_json(graph.INVENTORY)["sources"][0]["receipt"]
 
+    def test_two_route_types_at_both_clocks_and_power_settings(self):
+        import access_routes as routes
+
+        # Left to right: road local, road regional, digital local, digital regional.
+        # + = available, - = no path, x = blocked, ? = unknown, s = suppressed.
+        expected = {
+            ("start", "reference"): ("++++", "+-+-", "-+?-", "?s+-"),
+            ("start", "north_off"): ("++x+", "+-x-", "-+x-", "?sx-"),
+            ("change", "reference"): ("x+++", "x-+-", "-+?-", "xs+-"),
+            ("change", "north_off"): ("x+x+", "x-x-", "-+x-", "xsx-"),
+        }
+        nodes, edges = graph.project(self.doc, self.source)
+        rows = routes.walk(nodes, edges)
+        self.assertEqual(rows, routes.walk(nodes[::-1], edges[::-1]))
+        self.assertEqual(len(rows), 64)
+        self.assertEqual(routes.patterns(rows), expected)
+        self.assertEqual(len({routes.key(row) for row in rows}), 64)
+        self.assertEqual(sum(r["status"] == "suppressed" for r in rows), 4)
+        # Relay uses southern power, but its shared exchange uses northern power.
+        pulse, = [r for r in rows if routes.key(r) == (
+            "change", "north_off", "area:d", "digital", "clinic:local")]
+        self.assertEqual(pulse["status"], "blocked")
+        self.assertEqual(pulse["path"], "d-relay>haul-relay>session-main>power-relay>power-main")
+        self.assertEqual(routes.reconcile(rows, rows)["compared_cells"], 64)
+        for field in ("status", "path", "area"):
+            candidate = [*rows]
+            candidate[0] = {**candidate[0], field: "changed"}
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                routes.reconcile(rows, candidate)
+        edited = [{**r, "path": r["path"].replace("power-main", "power-relay")} for r in rows]
+        with self.assertRaises(ValueError):
+            routes.reconcile(edited, edited)
+        for other in (rows[1:], rows + rows[:1], rows[:-1] + rows[:1]):
+            with self.assertRaises(ValueError):
+                routes.reconcile(other, other)
+
+    def test_missing_or_duplicate_power_is_not_free_connectivity(self):
+        import access_routes as routes
+
+        nodes, edges = graph.project(self.doc, self.source)
+        tie, = [e for e in edges if e["id"] == "power-main"]
+        for inconsistent in ([e for e in edges if e is not tie], edges + [tie]):
+            with self.assertRaises(ValueError):
+                routes.walk(nodes, inconsistent)
+        clipped = copy.deepcopy(nodes)
+        clipped[0]["valid_to"] = clipped[0]["valid_from"]
+        with self.assertRaises(ValueError):
+            routes.walk(clipped, edges)
+
     def test_locked_contract_and_distinct_intervals(self):
         self.assertEqual(sha256(graph.INVENTORY), graph.INVENTORY_SHA256)
         for name, key in (("network.json", "sha256"), ("terms.txt", "terms_sha256")):

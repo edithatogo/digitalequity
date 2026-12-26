@@ -504,6 +504,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("track21-silver-evidence/graph-synthetic.json", projection["run"])
         self.assertNotIn("if", projection)
         for path in ("tools/temporal_graph.py", "fixtures/temporal-graph/**",
+                     "tools/access_routes.py", "tools/access_routes.sql",
+                     "conductor/verification/track-26-20261226/pr1-projection-decision.json",
                      "tools/bootstrap_native_qualification.py", "tools/pin_runtime.py",
                      "tools/qualify_native_suite.py", "tools/verify.py",
                      "tests/test_temporal_graph.py", "tests/verify_track26_projection.py"):

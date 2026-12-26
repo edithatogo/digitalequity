@@ -29,9 +29,11 @@
     "Pre-register evidence questions and independently adjudicated answers. Compare SQL/lexical, traversal, and only justified vector/hybrid variants; measure accuracy/provenance, coverage, precision/recall, latency, cost, maintenance, reproducibility and rights. Adopt simplest passing or defer; no mandatory model or database."
   ],
   "active_slices": [
+    "TRACK-26-PR-2"
+  ],
+  "completed_slices": [
     "TRACK-26-PR-1"
   ],
-  "completed_slices": [],
   "blocked_slices": [],
   "remaining_work": []
 }
