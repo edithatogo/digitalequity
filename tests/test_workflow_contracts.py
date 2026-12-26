@@ -495,7 +495,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
-                                             "adii-fnq", "adii-references"])
+                                             "adii-fnq", "adii-references", "qld-ed-editions"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -531,7 +531,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
-                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references")) + ")")
+                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -569,6 +569,13 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(page["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'adii-references'")
         self.assertEqual(page["run"], "python -I -B tools/verify_adii_references.py")
         self.assertNotIn("env", page)
+        editions = "tools/verify_ed_editions.py"
+        for watched in (editions, "conductor/verification/track22-ed-labels-20261226/decision.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        files, = [s for s in steps if editions in s.get("run", "")]
+        self.assertEqual(files["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'qld-ed-editions'")
+        self.assertEqual(files["run"], "python -I -B tools/verify_ed_editions.py")
+        self.assertNotIn("env", files)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
@@ -1110,6 +1117,148 @@ class MaintenanceProfileTests(unittest.TestCase):
                 else:
                     self.assertEqual(doc["status"], "matched_catalogue_calendar_only")
                     self.assertEqual(doc["calendar"]["event"]["status"], "target_search_empty")
+
+    def test_ed_alternative_editions_bind_four_reviewed_ids_and_no_extra_urls(self):
+        from tools import verify_ed_editions as ed
+
+        refs = ed.reviewed()
+        self.assertEqual(list(refs), ["2022Q4", "2023Q3", "2023Q4", "2024Q1"])
+        self.assertEqual([x["format"] for x in refs.values()], ["XLSX", "CSV", "CSV", "CSV"])
+        self.assertEqual(len({x["id"] for x in refs.values()}), 4)
+        self.assertEqual(len({x["url_sha256"] for x in refs.values()}), 4)
+        from unittest.mock import patch
+        with patch.dict(ed.intake.os.environ, {}, clear=True), self.assertRaises(ValueError):
+            ed.main()
+        with self.assertRaises(ValueError):
+            ed.identify(json.dumps(self.ed_example()).encode())
+
+    def test_ed_observations_check_a_container_or_header_only(self):
+        from io import BytesIO
+        import zipfile
+        from tools import verify_ed_editions as ed
+
+        header = ",".join("column" + str(i) for i in range(15))
+        sample = (header + "\r\n" + "sensitive row").encode()
+        self.assertTrue(ed.shape("CSV", sample))
+        file = BytesIO()
+        with zipfile.ZipFile(file, "w") as z:
+            for member in ("[Content_Types].xml", "xl/workbook.xml", "xl/worksheets/sheet1.xml"):
+                z.writestr(member, "unused")
+        self.assertTrue(ed.shape("XLSX", file.getvalue()))
+        for raw in (b"", b"<html>example</html>", b"PK", b"header\n", b"no,rows\n",
+                    b"1,2,3\n4,5,6\n", header.encode(), b"\0\xff\n"):
+            for kind in ("CSV", "XLSX"):
+                self.assertFalse(ed.shape(kind, raw))
+        self.assertFalse(ed.shape("CSV", file.getvalue()))
+        self.assertFalse(ed.shape("XLSX", sample))
+
+    def test_ed_file_requests_are_fixed_and_transport_is_bounded(self):
+        from tools import verify_ed_editions as ed
+        from unittest.mock import patch
+        target = "https://www.data.qld.gov.au/dataset/example/download/test.csv"
+        with self.assertRaises(ValueError):
+            ed.command("2023Q4", target, Path("out"))
+        ref = {"2023Q4": {"url_sha256": ed.digest(target.encode())}}
+        with patch.object(ed, "reviewed", return_value=ref):
+            for other in (target + "?x", target + "#fragment", target[:-1], None):
+                with self.assertRaises(ValueError):
+                    ed.command("2023Q4", other, Path("out"))
+            with self.assertRaises(ValueError):
+                ed.command("2024Q1", target, Path("out"))
+            cmd = ed.command("2023Q4", target, Path("out"))
+            self.assertEqual(cmd[:2], ["curl", "-q"])
+            self.assertEqual(cmd[-2:], ["--", target])
+            for flag, expected in (("--proto", "=https"), ("--proto-redir", "=https"),
+                                   ("--max-redirs", "1"), ("--max-filesize", str(4 * 1024**2)),
+                                   ("--write-out", "%{http_code}:%{num_redirects}")):
+                self.assertEqual(cmd[cmd.index(flag) + 1], expected)
+            with (patch.dict(ed.intake.os.environ, {}, clear=True),
+                  patch.object(subprocess, "run") as network, self.assertRaises(ValueError)):
+                ed.download("2023Q4", target, Path("out"))
+            network.assert_not_called()
+
+    def test_ed_candidate_objects_require_three_matched_references_and_four_distinct_bodies(self):
+        from dataclasses import replace
+        from io import BytesIO
+        from unittest.mock import patch
+        import zipfile
+        from tools import verify_ed_editions as ed
+
+        doc = self.ed_example()
+        rows = doc["result"]["resources"]
+        for row in rows[:4]:
+            row["url"] = row["url"].replace("ed_hosp_", "example_")
+        rows[0].update(format="XLSX", url=rows[0]["url"].replace(".csv", ".xlsx"))
+        rows[1].update(name="September 2023", url=rows[1]["url"].replace("sep23", "table"))
+        listing = json.dumps(doc).encode()
+        missing, labels = ed.intake.ed_listing(listing)
+        self.assertTrue(all(v is None for v in missing.values()))
+        blobs = [b"terms", b"fields", listing]
+        refs = [replace(row, digest=ed.digest(b), size=len(b))
+                for row, b in zip(ed.intake.ed_references(), blobs, strict=True)]
+        output = BytesIO()
+        with zipfile.ZipFile(output, "w") as z:
+            for name in ("[Content_Types].xml", "xl/workbook.xml", "xl/worksheets/sheet1.xml"):
+                z.writestr(name, "DO-NOT-RETAIN")
+        header = (",".join("name" + str(i) for i in range(15)) + "\nDO-NOT-RETAIN").encode()
+        cases = [output.getvalue(), header+b"1", header+b"2", header+b"3"]
+        targets = list(labels["periods"])
+
+        def run(bad):
+            def support(asset, path):
+                path.write_bytes(b"changed" if asset.name == bad else blobs[refs.index(asset)])
+                return subprocess.CompletedProcess([], 0, b"200:1" if asset.name == "dictionary" else b"200")
+
+            def get(period, url, path):
+                self.assertEqual(ed.checked_link(period, url), url)
+                data = cases[targets.index(period)]
+                summary = b"200:1"
+                if period == "2023Q4":
+                    if bad == "deadline":
+                        raise subprocess.TimeoutExpired("fetch", 1)
+                    if bad == "duplicate":
+                        data = cases[-1]
+                    if bad == "html":
+                        data = b"<html>placeholder</html>"
+                    if bad == "too_big":
+                        data = b"x" * (ed.LIMIT + 1)
+                    if bad == "empty":
+                        data = b""
+                    if bad == "twice":
+                        summary = b"200:2"
+                    if bad == "http":
+                        summary = b"404:0"
+                path.write_bytes(data)
+                return subprocess.CompletedProcess([], 1 if bad == "exit" else 0, summary)
+
+            with (tempfile.TemporaryDirectory() as folder,
+                  patch.object(ed.intake, "ed_references", return_value=refs),
+                  patch.object(ed, "prior", return_value=labels),
+                  patch.object(ed.intake, "fetch", side_effect=support),
+                  patch.object(ed, "download", side_effect=get) as request):
+                root = Path(folder)
+                dest = root / "r.json"
+                code = ed.check(root, dest, {})
+                self.assertEqual(code, int(bool(bad)))
+                result = json.loads(dest.read_bytes())
+                self.assertEqual(list(root.iterdir()), [dest])
+                self.assertFalse(any(x in dest.read_text() for x in ("DO-NOT-RETAIN", "example_", "https://")))
+                for key in ("analytical_admission", "redistribution_authorised", "publication_authorised",
+                            "source_exact", "care_approval", "reference_period_verified"):
+                    self.assertIs(result[key], False)
+                self.assertEqual(result["hub_bytes_uploaded"], 0)
+                total = 0 if bad in {"cc4", "dictionary", "catalogue"} else 4
+                self.assertEqual(request.call_count, total)
+                self.assertEqual(len(result["observations"]), 3 + total)
+                if not bad:
+                    self.assertEqual(result["status"], "four_file_identities_observed_only")
+                    self.assertEqual([x["observed_sha256"] for x in result["observations"][3:]],
+                                     [ed.digest(b) for b in cases])
+
+        for reason in (None, "cc4", "dictionary", "catalogue", "duplicate", "html", "too_big", "empty",
+                       "http", "twice", "exit", "deadline"):
+            with self.subTest(reason=reason):
+                run(reason)
 
     def test_ed_metadata_uses_only_the_three_locked_public_references(self):
         from tools import verify_archive_packet as reader
