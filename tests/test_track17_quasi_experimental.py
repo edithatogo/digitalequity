@@ -36,6 +36,59 @@ EARTH_CONSTRUCTOR_PARAMS = frozenset(
 
 
 class Track17QuasiExperimentalTests(unittest.TestCase):
+    def test_mars_training_uses_withheld_interleaved_points_and_exact_hinges(self):
+        from tests import verify_track20_mars as t
+
+        rows = t.design()
+        self.assertEqual([row["id"] for row in rows], list(range(129)))
+        self.assertEqual([row["x0"] for row in rows], [(i - 64) / 32 for i in range(129)])
+        self.assertEqual(list(t.KNOTS.values()), [-1.1875, -0.625, 0, 0.625, 1.25])
+        for name, knot in t.KNOTS.items():
+            truth = [4 + (3 if r["x0"] > knot else 2) * abs(r["x0"] - knot) for r in rows]
+            self.assertEqual([r[name] for r in rows[::2]], truth[::2])
+            self.assertEqual([r[name] for r in rows[1::2]], [None] * 64)
+            spec = t.local_curve(rows, name)
+            self.assertEqual(spec["cv_metrics"]["n_rows"], 65)
+            self.assertEqual(spec["discovered_knots"], {"x0": [knot]})
+            self.assertEqual(spec["track_11_causal_status"], "not_estimable")
+            self.assertEqual(spec["track_11_economic_status"], "not_estimable")
+            result = t.check_curve(spec, knot, truth)
+            self.assertLessEqual(result["withheld_max_abs_error"], 1e-9)
+            self.assertLessEqual(result["training_max_abs_error"], 1e-9)
+            with self.assertRaises(ValueError):
+                t.check_curve(spec, knot, [truth[0], -1, *truth[2:]])
+            for key, bad in (("basis_terms", []), ("coefficients", [4., 2., 2.]),
+                             ("feature_schema", {"n_features": True, "feature_names": ["x0"]}),
+                             ("spec_version", "1.1"), ("model_type", "x")):
+                with self.subTest(field=key), self.assertRaises(ValueError):
+                    t.check_curve({**spec, key: bad}, knot, truth)
+            for field, change in (("variable_idx", False), ("knot_val", knot + 1),
+                                  ("is_right_hinge", 1), ("variable_name", "other")):
+                bad = json.loads(json.dumps(spec))
+                bad["basis_terms"][1][field] = change
+                with self.subTest(term=field), self.assertRaises(ValueError):
+                    t.check_curve(bad, knot, truth)
+
+    def test_export_may_only_move_fitted_weights_and_scores_by_one_binary64_step(self):
+        from math import inf, nan, nextafter
+        from tests import verify_track20_mars as t
+
+        adjacent = nextafter(1., inf)
+        for key, template in (("coefficients", lambda v: [v]), ("metrics", lambda v: {"rss": v}),
+                              ("basis_terms", lambda v: [{"gcv_score": v, "knot_val": 3.}])):
+            old = {key: template(1.)}
+            self.assertEqual(t.export_steps(old, old), 0)
+            self.assertEqual(t.export_steps(old, {key: template(adjacent)}), 1)
+            for value in (True, 1, None, nextafter(adjacent, inf), nan, inf):
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    t.export_steps(old, {key: template(value)})
+        for left, right in (({"params": {"penalty": 1.}}, {"params": {"penalty": adjacent}}),
+                            ({"basis_terms": [{"knot_val": 1.}]}, {"basis_terms": [{"knot_val": adjacent}]}),
+                            ({"metrics": {"mse": 1.}}, {"metrics": {"rss": 1.}}),
+                            ({"coefficients": [3.]}, {"coefficients": [3., 2.]})):
+            with self.subTest(left=left), self.assertRaises(ValueError):
+                t.export_steps(left, right)
+
     def test_synthetic_transfer_has_an_independent_rational_oracle_and_retains_holds(self):
         from tests import verify_track20_mars as transfer
 

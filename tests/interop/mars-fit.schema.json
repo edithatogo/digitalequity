@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Five synthetic hinge fits on interleaved training rows",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "role",
+    "revision",
+    "rows",
+    "training_rows",
+    "target_names",
+    "medallion_layer",
+    "epistemic_class",
+    "public_promotion_hold",
+    "ipc_sha256",
+    "models_sha256",
+    "request_sha256"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "role": {
+      "enum": [
+        "request",
+        "response"
+      ]
+    },
+    "revision": {
+      "const": "dfc8a8c0139c00a55296e2994e97d1b1a029b202"
+    },
+    "rows": {
+      "const": 129
+    },
+    "training_rows": {
+      "const": 65
+    },
+    "target_names": {
+      "const": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "models_sha256": {},
+    "request_sha256": {}
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  },
+  "if": {
+    "properties": {
+      "role": {
+        "const": "request"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "models_sha256": {
+        "type": "null"
+      },
+      "request_sha256": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "request_sha256": {
+        "$ref": "#/$defs/digest"
+      },
+      "models_sha256": {
+        "$ref": "#/$defs/digest"
+      }
+    }
+  }
+}
