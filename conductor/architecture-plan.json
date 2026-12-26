@@ -3210,7 +3210,7 @@
       "id": "TRACK-25-PR-1",
       "track_id": "TRACK-25",
       "title": "Protocol and novelty/feasibility review",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-10-PR-3",
         "TRACK-14-PR-3"
@@ -3227,14 +3227,14 @@
       "plan_path": "tracks/track_25_research_execution_and_manuscripts_20261223/plan.md",
       "spec_path": "tracks/track_25_research_execution_and_manuscripts_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_25_research_execution_and_manuscripts_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track-25-20261226/pr1-protocol-decision.json",
       "acceptance_note": "Frozen bounded protocol, novelty review and independent feasibility decision."
     },
     {
       "id": "TRACK-25-PR-2",
       "track_id": "TRACK-25",
       "title": "Bounded reproducible analytical snapshot",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-25-PR-1"
       ],

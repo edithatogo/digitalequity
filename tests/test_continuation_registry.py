@@ -1265,6 +1265,9 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/verify.py", "tools/medallion_python.py", "tools/adii_context.py",
             "tests/test_frontier_roadmap.py", "tests/test_prepare_medallion_registration.py",
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
+            "tests/test_study01_support.py", "tools/study01_support.py",
+            "tools/study01_health.py",
+            ".github/workflows/study01-support-replay.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
         self.assertFalse(evppi["independent_review_completed"])
@@ -2283,9 +2286,10 @@ class PublicReceiptTests(unittest.TestCase):
             "a39dbbff9c52421b44a4817ecf0fcba4257f0cd7a9a2f0d14141259dd9090378",
             revision=RECEIVING_BASELINE)
         current_driver = (BASE.parent / "tools/verify.py").read_bytes()
-        # Exactly three additional offline suites. Check the previous driver
+        # Exactly four additional offline suites. Check the previous driver
         # separately before checking the original receiving diff below.
-        extension = b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
+        extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
+                     b'    "test_study01_support.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
         prior = read_historical_source(BASE.parent, "tools/verify.py",
                                        record["current_source_sha256"]["tools/verify.py"], STAGE_B_MAIN)

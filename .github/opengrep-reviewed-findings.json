@@ -416,6 +416,14 @@
       "sha256": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479"
     },
     {
+      "path": "tools/study01_health.py",
+      "sha256": "ea0ceff08034516763e678ff1d7c7e527450d33f3dca3ce753cc3067d1c6fd10"
+    },
+    {
+      "path": "tools/study01_support.py",
+      "sha256": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe"
+    },
+    {
       "path": "tools/study_calendar.py",
       "sha256": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4"
     },
@@ -429,7 +437,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "11df7d085092655ebfcb395c1dff0f29fc7243e3325f94f8b3cdb357d01220b9"
+      "sha256": "d80740ee863d24b0b962c936290f2282e240c5135b8008ffa831f34593e54d39"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",

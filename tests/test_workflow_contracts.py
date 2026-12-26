@@ -129,6 +129,12 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("1bae673dcf47a1b40b3aa14f734bbd7b82c468e5", runs)
         self.assertNotIn("tools/health_descriptive.py", runs)
         self.assertNotIn("tools/health_irsd_overlap.py", runs)
+        self.assertIn("github.repository_id == '1497110892'", job["if"])
+        context, = [s for s in steps if "tools/study01_support.py --offline" in s.get("run", "")]
+        self.assertEqual(context["if"], "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'")
+        self.assertIn('test "$(git rev-parse HEAD)" = "$GITHUB_SHA"', context["run"])
+        self.assertNotIn("curl", context["run"])
+        self.assertIn("tests/test_study01_support.py", runs)
         self.assertNotIn("secrets.", str(workflow))
         upload, = [step for step in steps
                    if step.get("uses", "").startswith("actions/upload-artifact@")]
