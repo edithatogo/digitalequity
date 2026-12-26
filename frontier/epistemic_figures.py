@@ -1681,13 +1681,22 @@ def render_fig3_blocker_bounty_evppi_waterfall(
             0.0 <= evppi_val <= evpi_pop + 1e-6,
             f"evppi_population_aud ({evppi_val}) must lie in [0, evpi_population_aud={evpi_pop}]",
         )
-    ordered = sorted(
-        rows,
-        key=lambda r: (
-            -_finite_float(r.get("evppi_population_aud"), "evppi_population_aud"),
-            str(r.get("gate_id", "")),
-        ),
-    )
+    # The provider ranks raw estimates before rounding. Do not reorder ties in
+    # displayed dollars or substitute the heuristic for a missing formal ENBS.
+    provider = bounty.get("voiage_execution", {}).get("mode") == "explicit_voiage_evaluator"
+    if provider:
+        require(all(type(r.get("bounty_rank")) is int and r["bounty_rank"] == i
+                    for i, r in enumerate(rows, 1))
+                and all(a["evppi_population_aud"] >= b["evppi_population_aud"]
+                        for a, b in zip(rows, rows[1:])), "invalid provider gate order")
+        ordered = rows
+    else:
+        ordered = sorted(rows, key=lambda r: (-r["evppi_population_aud"], str(r.get("gate_id", ""))))
+    benefits = [None if r.get("enbs_aud") is None else _finite_float(r["enbs_aud"], "enbs_aud")
+                for r in ordered]
+    all_missing = all(value is None for value in benefits)
+    if provider and bounty["voiage_execution"].get("formal_evsi_qualified") is False:
+        require(all_missing, "formal ENBS unavailable for this provider")
     input_sha = canonical_sha256(payload)
     canvas = VectorCanvas()
     supp_note = (
@@ -1697,7 +1706,9 @@ def render_fig3_blocker_bounty_evppi_waterfall(
     _draw_provenance_frame(
         canvas,
         title="Figure 3: voiage Blocker-Bounty EVPPI Waterfall (Unmet TRACK-07 to TRACK-13 Gates)",
-        subtitle="Scenario-valued population EVPPI (AUD) and ENBS callouts ranking evidence gates by decision value",
+        subtitle=("Population EVPPI (AUD) by evidence gate. Formal ENBS is unavailable."
+                  if all_missing else
+                  "Scenario-valued population EVPPI (AUD) and ENBS callouts ranking evidence gates by decision value"),
         epistemic_class=epistemic_class,
         input_sha256=input_sha,
         code_sha256=code_sha256,
@@ -1766,7 +1777,8 @@ def render_fig3_blocker_bounty_evppi_waterfall(
     cum_val = 0.0
     for idx, row in enumerate(ordered):
         evppi = _finite_float(row["evppi_population_aud"], "evppi_population_aud")
-        enbs = _finite_float(row.get("enbs_aud", 0.0), "enbs_aud")
+        enbs = benefits[idx]
+        positive = enbs is not None and enbs > 0
         track_id = str(row.get("track_id", "TRACK"))
         gate_id = str(row.get("gate_id", f"gate_{idx + 1}"))
         cy = py0 + idx * row_h + (row_h - bar_h) / 2.0
@@ -1775,7 +1787,7 @@ def render_fig3_blocker_bounty_evppi_waterfall(
         prev_c = min(cum_val, evpi_pop)
         next_c = min(cum_val + evppi, evpi_pop)
         cum_val += evppi
-        if next_c > prev_c:
+        if not all_missing and next_c > prev_c:
             wx0 = px0 + (prev_c / x_max) * pw
             ww = max(1.0, ((next_c - prev_c) / x_max) * pw)
             canvas.rect(
@@ -1789,7 +1801,7 @@ def render_fig3_blocker_bounty_evppi_waterfall(
             )
 
         bar_w = max(2.0, (evppi / x_max) * pw)
-        bar_fill = "#0072B2" if enbs > 0.0 else "#64748B"
+        bar_fill = "#0072B2" if positive else "#64748B"
         canvas.rect(
             px0,
             cy,
@@ -1812,14 +1824,14 @@ def render_fig3_blocker_bounty_evppi_waterfall(
             anchor="end",
         )
         # Right value + ENBS callout
-        enbs_tag = f"ENBS {'+' if enbs >= 0 else ''}${enbs / 1e6:.2f}M"
+        enbs_tag = "ENBS n/a" if enbs is None else f"ENBS {'+' if enbs >= 0 else ''}${enbs / 1e6:.2f}M"
         evppi_tag = f"${evppi / 1e6:.2f}M" if evppi >= 1e5 else f"${evppi / 1e3:.0f}k"
         canvas.text(
             px0 + pw + 8.0,
             cy + bar_h / 2.0 + 3.0,
             f"{evppi_tag} ({enbs_tag})",
             size=7.8,
-            color="#0F5132" if enbs > 0.0 else "#64748B",
+            color="#0F5132" if positive else "#64748B",
         )
 
     # Legend strip at top-left above axis
@@ -1827,7 +1839,8 @@ def render_fig3_blocker_bounty_evppi_waterfall(
         24, top_y - 2, 212, 16, fill="#FEF3C7", stroke="#F59E0B", stroke_width=0.6
     )
     canvas.text(
-        30, top_y + 9, "Amber: waterfall step | Blue: ENBS>0", size=7.8, color="#78350F"
+        30, top_y + 9, ("Ranked EVPPI | ENBS unavailable" if all_missing
+                        else "Amber: waterfall step | Blue: ENBS>0"), size=7.8, color="#78350F"
     )
 
     meta = {
@@ -1841,9 +1854,8 @@ def render_fig3_blocker_bounty_evppi_waterfall(
         "care_safeguards": care,
         "evpi_population_aud": round(evpi_pop, 2),
         "ranked_gate_ids": [str(r["gate_id"]) for r in ordered],
-        "positive_enbs_gate_count": sum(
-            1 for r in ordered if float(r.get("enbs_aud", 0.0)) > 0.0
-        ),
+        "positive_enbs_gate_count": sum(v is not None and v > 0 for v in benefits),
+        "unavailable_enbs_gate_count": benefits.count(None),
         "suppression_summary": {
             "suppressed_gates": 0,
             "empirical_gates_resolved": 0,

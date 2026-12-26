@@ -719,6 +719,14 @@ def verify_evppi_consumer(root):
         row["gate_id"] for row in upstream["blocker_bounty_table"]]
     assert bounty["top_blocker_gate_id"] == upstream["top_blocker_gate_id"]
     assert bounty["voiage_execution"]["formal_evsi_qualified"] is False
+    from frontier import epistemic_figures as figures
+    canvas, metadata = figures.render_fig3_blocker_bounty_evppi_waterfall(
+        {"blocker_bounty": bounty}, code_sha256=figures.module_code_sha256())
+    assert metadata["ranked_gate_ids"] == [r["gate_id"] for r in bounty["blocker_bounty_table"]]
+    assert metadata["positive_enbs_gate_count"] == 0
+    assert metadata["unavailable_enbs_gate_count"] == len(native)
+    assert canvas.to_svg(metadata).count("ENBS n/a") == len(native)
+    assert canvas.to_pdf(metadata).startswith(b"%PDF")
     for row in bounty["blocker_bounty_table"]:
         gid = row["gate_id"]
         assert row["evppi_per_decision_aud"] == legacy[gid]["evppi_per_decision_aud"]

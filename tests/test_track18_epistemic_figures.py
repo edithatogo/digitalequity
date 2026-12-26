@@ -210,6 +210,44 @@ class Track18EpistemicFiguresTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate SA3"):
             ef.compute_lorenz_curve(dup_records, "gp")
 
+    def test_waterfall_preserves_absent_formal_enbs_and_provider_order(self) -> None:
+        rows = [
+            {"gate_id": gate, "track_id": "TRACK-11", "evppi_population_aud": 200000,
+             "enbs_aud": None, "heuristic_enbs_aud": 1230000, "bounty_rank": rank}
+            for rank, gate in enumerate(("z", "a"), 1)
+        ]
+        payload = {"blocker_bounty": {"blocker_bounty_table": rows, "evpi_population_aud": 300000,
+                                     "voiage_execution": {"mode": "explicit_voiage_evaluator",
+                                                          "formal_evsi_qualified": False}}}
+        before = json.dumps(payload)
+        canvas, meta = ef.render_fig3_blocker_bounty_evppi_waterfall(
+            payload, code_sha256=ef.module_code_sha256())
+        self.assertEqual(meta["ranked_gate_ids"], ["z", "a"])
+        self.assertEqual(meta["positive_enbs_gate_count"], 0)
+        self.assertEqual(meta["unavailable_enbs_gate_count"], 2)
+        self.assertEqual(json.dumps(payload), before)
+        svg = canvas.to_svg(meta)
+        self.assertEqual(svg.count("ENBS n/a"), 2)
+        self.assertNotIn("ENBS +$", svg)
+        self.assertNotIn("1.23M", svg)
+        self.assertNotIn("ENBS&gt;0", svg)
+        self.assertTrue(canvas.to_pdf(meta).startswith(b"%PDF"))
+
+    def test_waterfall_mixed_values_and_invalid_enbs(self) -> None:
+        rows = [{"gate_id": str(i), "evppi_population_aud": 100 - i, "enbs_aud": x}
+                for i, x in enumerate([12.5, -1, 0, None, None])]
+        del rows[-1]["enbs_aud"]
+        payload = {"blocker_bounty": {"blocker_bounty_table": rows, "evpi_population_aud": 500}}
+        canvas, meta = ef.render_fig3_blocker_bounty_evppi_waterfall(
+            payload, code_sha256=ef.module_code_sha256())
+        self.assertEqual(meta["positive_enbs_gate_count"], 1)
+        self.assertEqual(meta["unavailable_enbs_gate_count"], 2)
+        self.assertEqual(canvas.to_svg(meta).count("ENBS n/a"), 2)
+        for bad in (True, "missing", float("nan"), float("inf")):
+            rows[0]["enbs_aud"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                ef.render_fig3_blocker_bounty_evppi_waterfall(payload, code_sha256=ef.module_code_sha256())
+
     def test_blocker_bounty_waterfall_and_dcea_plane_invariants(self) -> None:
         bundle = ef.build_default_figures_bundle(n_sa3=60, seed=20261222)
         code_sha = ef.module_code_sha256()
