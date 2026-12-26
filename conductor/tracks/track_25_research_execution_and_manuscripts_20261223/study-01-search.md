@@ -48,7 +48,7 @@ web search remains separate from these counts.
 | [10.1016/j.jocn.2025.111715](https://doi.org/10.1016/j.jocn.2025.111715) | [41172888](https://pubmed.ncbi.nlm.nih.gov/41172888/) | P4 | exclude · outside comparison |
 | [10.1016/j.rmed.2024.107847](https://doi.org/10.1016/j.rmed.2024.107847) | [39490937](https://pubmed.ncbi.nlm.nih.gov/39490937/) | P4 | exclude · outside comparison |
 | [10.1038/s44482-025-00008-0](https://doi.org/10.1038/s44482-025-00008-0) | — | C1 | title · equity policy review in initial screen |
-| [10.1071/ah15106](https://doi.org/10.1071/ah15106) | — | C2 | exclude · outside comparison |
+| [10.1071/ah15106](https://doi.org/10.1071/ah15106) | — | C2 | exclude · sepsis admission trends outside the selected outcome set |
 | [10.1071/py21235](https://doi.org/10.1071/py21235) | [35143741](https://pubmed.ncbi.nlm.nih.gov/35143741/) | P3 | exclude · outside comparison |
 | [10.1080/00049182.2021.1964161](https://doi.org/10.1080/00049182.2021.1964161) | — | C2 | exclude · outside comparison |
 | [10.1080/00918369.2022.2060057](https://doi.org/10.1080/00918369.2022.2060057) | [35452366](https://pubmed.ncbi.nlm.nih.gov/35452366/) | P2 | exclude · outside comparison |
@@ -58,9 +58,9 @@ web search remains separate from these counts.
 | [10.1093/ijpp/riag158](https://doi.org/10.1093/ijpp/riag158) | [43038030](https://pubmed.ncbi.nlm.nih.gov/43038030/) | P1 | exclude · outside comparison |
 | [10.1097/01.ede.0000362265.40079.6c](https://doi.org/10.1097/01.ede.0000362265.40079.6c) | — | C2 | exclude · outside comparison |
 | [10.1111/1747-0080.12603](https://doi.org/10.1111/1747-0080.12603) | [31957210](https://pubmed.ncbi.nlm.nih.gov/31957210/) | P4 | abstract · Australian dietetic access atlas |
-| [10.1111/ajr.12628](https://doi.org/10.1111/ajr.12628) | [32390209](https://pubmed.ncbi.nlm.nih.gov/32390209/) | D, C1 | exclude · outside comparison |
+| [10.1111/ajr.12628](https://doi.org/10.1111/ajr.12628) | [32390209](https://pubmed.ncbi.nlm.nih.gov/32390209/) | D, C1 | exclude · broadband commentary with no abstract for method assessment |
 | [10.1111/ajr.12663](https://doi.org/10.1111/ajr.12663) | — | C1 | exclude · outside comparison |
-| [10.1111/ajr.12816](https://doi.org/10.1111/ajr.12816) | — | C1 | exclude · outside comparison |
+| [10.1111/ajr.12816](https://doi.org/10.1111/ajr.12816) | — | C1 | exclude · regional workforce distribution only, LGA method covered by comparator |
 | [10.1111/ajr.12927](https://doi.org/10.1111/ajr.12927) | — | C1 | exclude · outside comparison |
 | [10.1111/ajr.12961](https://doi.org/10.1111/ajr.12961) | — | C1 | exclude · outside comparison |
 | [10.1111/ajr.70159](https://doi.org/10.1111/ajr.70159) | — | C1 | exclude · outside comparison |

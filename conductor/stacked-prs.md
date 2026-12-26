@@ -249,7 +249,7 @@ require the named accepted bounded receipts. TRACK-24 is not assigned here.
 
 | Slice | Review contract | Prerequisites | Status and acceptance |
 | --- | --- | --- | --- |
-| TRACK-25-PR-1 | Protocol and novelty/feasibility review | TRACK-10-PR-3, TRACK-14-PR-3 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
+| TRACK-25-PR-1 | Protocol and novelty/feasibility review | TRACK-10-PR-3, TRACK-14-PR-3 | in_progress · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
 | TRACK-25-PR-2 | Bounded reproducible analytical snapshot | TRACK-25-PR-1 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
 | TRACK-25-PR-3 | First manuscript and atlas release package | TRACK-25-PR-2 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
 | TRACK-25-PR-4 | Double exclusion and conditional decision portfolio | TRACK-25-PR-1, TRACK-17-PR-2 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
