@@ -305,6 +305,36 @@ class ContinuationRegistryTests(unittest.TestCase):
 class PublicReceiptTests(unittest.TestCase):
     """Bind historical reviews to their Git source and unchanged receipt bytes."""
 
+    def test_queensland_census_intake_does_not_promote_failed_archives(self):
+        root = BASE / "verification/census-preflight-20261226"
+        self.check_current_files(root, {
+            "attempts.json": "f498a55ba3d1fe1fc2557772357c776054a20e0b5168fbf7a233e388c8af45c2",
+        })
+        decision = json.loads((root / "attempts.json").read_bytes())
+        self.assertEqual(decision["slice_id"], "TRACK-21-PR-2")
+        self.assertEqual(decision["verified_edition_count"], 0)
+        for field in ("real_batch_executed", "publication_authorised", "scientific_admission"):
+            self.assertIs(decision[field], False)
+        previous = ""
+        for run, expected in zip(decision["attempts"], (51961969430, 51969925330), strict=True):
+            self.assertEqual((run["run"], run["attempt"], run["trigger"]), (expected, 1, "workflow_dispatch"))
+            self.assertEqual((run["name"], run["conclusion"]), ("source-preflight", "failure"))
+            self.assertGreater(run["run_created_at"], previous)
+            self.assertGreater(run["job_completed_at"], run["run_created_at"])
+            previous = run["job_completed_at"]
+        result = decision["common_result"]
+        self.check_current_files(BASE, {"verification/track-00-source-availability.json":
+                                       result["foundation_sha256"]})
+        self.assertEqual((result["source"], result["status"]), ("abs-gcp-qld", "packet_incomplete_or_changed"))
+        for field in ("source_exact", "terms_exact", "publication_authorised", "analytical_admission"):
+            self.assertIs(result[field], False)
+        self.assertEqual(result["hub_bytes_uploaded"], 0)
+        item, = result["observations"]
+        self.assertEqual((item["id"], item["curl_exit"], item["http_status"]), ("ABS_GCP2021_QLD_SA2", 22, "503"))
+        self.assertIs(item["exact"], False)
+        self.assertNotIn("observed_sha256", item)
+        self.assertNotIn("embedded_terms", item)
+
     def test_recorded_atlas_runs_bind_the_same_synthetic_tiles_and_report_late_checks(self):
         root = BASE / "verification/atlas-execution-20261226"
         self.check_current_files(root, {
@@ -1397,6 +1427,20 @@ class PublicReceiptTests(unittest.TestCase):
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
+            "tests/verify_track21_census.py",
+            "frontier/broadband_uomo_barriers.py",
+            "tests/test_track16_batch.py",
+            "tests/test_track16_broadband_uomo_barriers.py",
+            "conductor/protocols/track21-census/adapter.json",
+            "conductor/protocols/track21-census/batch.json",
+            "tests/qualify_public_pr3_5.py",
+            "tools/verify_adii_dashboard.py",
+            "tools/verify_adii_references.py",
+            "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+            "tools/adii_lga.py",
+            "tests/test_adii_lga.py",
+            "conductor/protocols/track07-adii-2024-lock.json",
+            "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json",
             "tools/verify_ookla_quarter.py",
             "tests/test_track17_dapane_pr2a.py",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
@@ -1404,6 +1448,15 @@ class PublicReceiptTests(unittest.TestCase):
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
+            "tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
+            "tests/interop/diary.rs", "tests/interop/diary.schema.json", "tests/verify_track20_kairos.py",
+            "tests/interop/kairos.rs", "frontier/kairos_populate_fnq_twin.py",
+            "tests/verify_track20_occupancy.py", "tests/interop/occupancy.rs", "tests/interop/occupancy.schema.json",
+            "tests/interop/bounds.schema.json",
+            "tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py", "tests/interop/moderndid.lock",
+            "tests/verify_track20_mars.py", "tests/interop/mars.schema.json", "tests/interop/mars_worker.py",
+            "tests/interop/mars-fit.schema.json",
+            "tests/test_track17_quasi_experimental.py", "frontier/quasi_experimental_frontier.py",
             "tools/study01_health.py",
             "tools/australian-atlas/build_tiles.py", "tools/australian-atlas/verify-tiles.mjs",
             "tools/australian-atlas/package.json", "tools/australian-atlas/package-lock.json",

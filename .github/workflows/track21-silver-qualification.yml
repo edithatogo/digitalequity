@@ -2,6 +2,11 @@ name: Track 21 shared Silver qualification
 
 on:
   workflow_dispatch:
+    inputs:
+      census:
+        description: Verify the reviewed Queensland Census batch in temporary storage
+        type: boolean
+        default: false
   pull_request:
     paths:
       - '.github/workflows/track21-silver-qualification.yml'
@@ -11,6 +16,11 @@ on:
       - 'tests/test_track18_australian_atlas.py'
       - 'tests/verify_track21_tiles.py'
       - 'tools/track16_batch.py'
+      - 'tools/verify_archive_packet.py'
+      - 'tests/verify_track21_census.py'
+      - 'tests/qualify_public_pr3_5.py'
+      - 'conductor/protocols/track21-census/**'
+      - 'conductor/verification/track-00-source-availability.json'
       - 'tools/temporal_graph.py'
       - 'tools/temporal_routes.py'
       - 'tools/temporal_routes.sql'
@@ -157,6 +167,7 @@ jobs:
           git rev-parse HEAD > "$evidence/checkout.txt"
           printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence/run.txt"
           python -I -B -c 'import pyarrow; print(pyarrow.__version__); assert pyarrow.__version__ == "27.0.0"' > "$evidence/pyarrow.txt"
+          python -I -B tests/test_track16_broadband_uomo_barriers.py -v 2>&1 | tee "$evidence/barrier-tests.log"
           python -I -B tests/test_track16_batch.py -v 2>&1 | tee "$evidence/batch-tests.log"
       - name: Execute native support known-answer tests
         run: |
@@ -247,6 +258,11 @@ jobs:
           python -I -B tests/verify_track26_lookup.py --offline --dhe target/debug/dhe \
             --duckdb "$RUNNER_TEMP/graph-reader/duckdb" \
             > "$RUNNER_TEMP/track21-silver-evidence/lookup-synthetic.json"
+      - name: Verify one pinned Census batch only on selected main runs
+        if: github.event_name == 'workflow_dispatch' && inputs.census
+        env:
+          RUN_CENSUS: ${{ inputs.census }}
+        run: python -I -B tests/verify_track21_census.py
       - name: Prepare report reader only on trusted main
         if: github.event_name == 'workflow_dispatch'
         run: |

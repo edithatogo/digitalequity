@@ -28,6 +28,110 @@ def encode(value):
     return json.dumps(value, sort_keys=True).encode()
 
 
+class CensusReadbackTests(unittest.TestCase):
+    """No public files. Compare invented cells with independent expectations."""
+
+    def setUp(self):
+        import verify_track21_census as check
+        from test_track16_broadband_uomo_barriers import CensusArchiveTests
+        from frontier.broadband_uomo_barriers import gcp_sa2
+        self.check = check
+        fixture = CensusArchiveTests()
+        (self.row,), self.summary = gcp_sa2(fixture.archive(), fixture.code, "Sample")
+        self.support = (fixture.code, "Sample")
+        self.oracle = {"usual_residents": 70, "age65plus": 13, "assistance": 0}
+
+    def test_adapter_receipt_cannot_restore_missing_dwelling_context(self):
+        sid = "sample"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "receipt.json"
+
+            def descriptor(summary):
+                path.write_text(json.dumps({"summaries": {sid: summary}}))
+                return self.check.batch.descriptor(path, root)
+
+            original = descriptor(self.summary)
+            self.check.check_summary(root, original, sid)
+            with self.assertRaises(ValueError):
+                self.check.check_summary(root, original, "other")
+            for key, value in (("itu_r_p2109_strd_context_ready", True),
+                               ("itu_r_p2109_strd_context_ready", 0),
+                               ("missing_cells_preserved", 0),
+                               ("erp_denominator_substituted", True),
+                               ("suppressed_coerced_to_zero", True)):
+                changed = descriptor({**self.summary, key: value})
+                for setting in (original, changed):
+                    with self.subTest(change=key, binding=setting), self.assertRaises(ValueError):
+                        self.check.check_summary(root, setting, sid)
+
+    def test_physical_row_and_all_holds(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "invented.parquet"
+            pq.write_table(pa.Table.from_pylist([self.row]), path)
+            self.check.check_rows(pq.read_table(path).to_pylist(), self.oracle, self.support)
+        for key, wrong in (("assnp_core_need_persons", None), ("assnp_share", None),
+                           ("age_65_plus_persons", 12), ("age_65_plus_share", 0.2),
+                           ("strd_flat_apartment", 0), ("vehd_zero_share", 0.0),
+                           ("geography_type", "SA3"), ("geography_code", "399999998"),
+                           ("population_basis", "ERP"), ("census_vintage", "2026"),
+                           ("state", "NSW"), ("geography_name", "Other"),
+                           ("care_public_promotion_hold", True), ("cell_statuses", {})):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                self.check.check_rows([{**self.row, key: wrong}], self.oracle, self.support)
+        with self.assertRaises(ValueError):
+            self.check.check_rows([self.row, self.row], self.oracle, self.support)
+
+    def test_separate_reviewed_pins_and_public_execution_gate(self):
+        from frontier import broadband_uomo_barriers as adapter
+        from tools import verify_archive_packet as intake
+        plan = self.check.PROTOCOL / "batch.json"
+        manifest = self.check.PROTOCOL / "adapter.json"
+        self.assertEqual(hashlib.sha256(plan.read_bytes()).hexdigest(), self.check.BATCH_SHA256)
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                         adapter.GCP_MANIFEST_SHA256)
+        job, = json.loads(plan.read_bytes())["jobs"]
+        self.assertEqual(job["manifest_sha256"], adapter.GCP_MANIFEST_SHA256)
+        self.assertEqual(job["manifest_bytes"], manifest.stat().st_size)
+        source, = json.loads(manifest.read_bytes())["sources"]
+        asset, = intake.foundation("abs-gcp-qld")
+        self.assertEqual((source["source_id"], source["sha256"], source["bytes"],
+                          source["source_url"], source["terms_bytes"], source["terms_sha256"]),
+                         (asset.name, asset.digest, asset.size, asset.url, *asset.embedded_terms))
+        self.assertEqual(source["native_geography"], "SA2:ASGS2021")
+        self.assertEqual(source["area_codes"], ["306011138"])
+        self.assertEqual(source["format"], "gcp_2021_qld_sa2_short")
+        self.assertEqual(source["redistribution_status"], "conditional")
+        self.assertEqual(source["original_retrieved_at"], "2026-12-14T20:39:52.044070Z")
+        self.assertEqual(json.loads(plan.read_bytes())["input_class"], "public_source_candidate")
+        self.assertEqual(hashlib.sha256(self.check.ORACLE.read_bytes()).hexdigest(),
+                         self.check.ORACLE_SHA256)
+        with patch.dict(os.environ, {}, clear=True), patch.object(intake, "fetch") as fetch:
+            with self.assertRaisesRegex(ValueError, "trusted main"):
+                self.check.main()
+            with self.assertRaisesRegex(ValueError, "trusted main"):
+                self.check.control()
+            fetch.assert_not_called()
+
+    def test_no_terms_or_ambiguous_terms(self):
+        import io
+        import zipfile
+        for n in (0, 1, 2):
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w") as z:
+                z.writestr("unrelated", b"xxxx")
+                for i in range(n):
+                    z.writestr(str(i), b"text")
+            terms = (4, hashlib.sha256(b"text").hexdigest())
+            if n == 1:
+                self.assertEqual(self.check.one_terms(buf.getvalue(), terms), b"text")
+            else:
+                with self.assertRaises(ValueError):
+                    self.check.one_terms(buf.getvalue(), terms)
+
+
 class BatchTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
