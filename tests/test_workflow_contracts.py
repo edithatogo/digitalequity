@@ -79,7 +79,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer"]),
             ("kairos-parity", ["kairos-schedules"]),
-            ("cohort-parity", ["cohort"]),
+            ("cohort-parity", ["cohort", "occupancy"]),
             ("mars-parity", ["mars"]),
             ("bounds-parity", ["bounds"]),
         ):
@@ -153,6 +153,55 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("--check-receipt", check)
         self.assertNotIn("uv sync", check)
 
+    def test_weighted_occupancy_runs_offline_and_rejects_unverified_ledgers(self):
+        import runpy
+
+        path = verify.ROOT / "tests/verify_track20_occupancy.py"
+        api = runpy.run_path(str(path))
+        make = api["twin"].run_twin_pipeline
+        original = make(seed=20231213)
+        cells = api["accepted_cells"](original)
+        self.assertEqual(sum(c["household_count"] for c in cells), 2500)
+        self.assertEqual(len(cells), 240)
+        for key, value in (("seed", 0), ("synthetic_demonstration", False),
+                           ("public_promotion_hold", True), ("care_strata_count", 1),
+                           ("resource_events", []), ("publication_authorised", True),
+                           ("deterministic_replay_sha256", "a" * 64)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api["accepted_cells"]({**original, key: value})
+
+        spec = yaml.load((verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml").read_text(),
+                         Loader=WorkflowLoader)
+        for item in ("tests/verify_track20_occupancy.py", "tests/interop/occupancy.rs",
+                     "tests/interop/occupancy.schema.json"):
+            self.assertIn(item, spec["on"]["pull_request"]["paths"])
+        job = spec["jobs"]["cohort-parity"]
+        calls, = [s["run"] for s in job["steps"] if "verify_track20_occupancy.py" in s.get("run", "")]
+        self.assertIn("CARGO_NET_OFFLINE=true", calls)
+        self.assertIn("--provider-root .providers/kairos", calls)
+        self.assertIn('--check-receipt "$RUNNER_TEMP/track20-occupancy.json"', calls)
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate = Path(tmp) / "summary.json"
+            result = api["receipt"]()
+            self.assertEqual(result["scenarios"], 4)
+            self.assertEqual(result["usage_entries"], 1024)
+            self.assertEqual(result["presentation_lines"], 95)
+            self.assertEqual(result["presentations"], 1085)
+            self.assertEqual(result["household_ticks"], {
+                "residential_power_outage": 88595,
+                "mnhp_battery_depletion": 29701,
+                "aeromedical_retrieval_delay": 107159,
+            })
+            for name, bad in (("usage_entries", 0), ("presentation_lines", 1085),
+                              ("presentations", 95), ("household_ticks", {}),
+                              ("provider_revision", ""), ("pricing_status", "valued"),
+                              ("replay_sha256", "0" * 64)):
+                candidate.write_text(json.dumps({**result, name: bad}, indent=2) + "\n")
+                process = subprocess.run([sys.executable, "-I", "-B", str(path), "--check-receipt", str(candidate)],
+                                         capture_output=True)
+                self.assertNotEqual(process.returncode, 0)
+                self.assertIn(b"occupancy receipt mismatch", process.stderr)
+
     def test_kairos_consumes_only_an_unheld_diary_with_exact_native_evidence(self):
         import runpy
 
@@ -217,7 +266,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                      "frontier/kairos_populate_fnq_twin.py", "requirements-outcomes.txt"):
             self.assertIn(name, paths)
         driver = "python -I -B tests/verify_track20_cohort.py"
-        run, = [s["run"] for s in job["steps"] if "--check-receipt" in s.get("run", "")]
+        run, = [s["run"] for s in job["steps"] if driver + " --check-receipt" in s.get("run", "")]
         self.assertIn("CARGO_NET_OFFLINE=true", run)
         self.assertIn(driver + " --provider-root", run)
         self.assertIn(driver + ' --check-receipt "$RUNNER_TEMP/track20-cohort.json"', run)
