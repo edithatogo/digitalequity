@@ -7,6 +7,12 @@ removing run identity. None completed an eligible source packet. The
 [software reviews](./software.json) and [source decisions](./preflights.json)
 preserve that distinction.
 
+Of 82 object checks, 18 matched exactly and 20 returned different bytes.
+Another 22 returned HTTP 503, 12 stopped at HTTP 302 and 10 timed out.
+These counts include repeated checks of the same references. They count
+the final outcome for each registered object, including when the reader
+followed one redirect.
+
 | Source and software review | First and second checks | Result and consequence |
 | --- | --- | --- |
 | Ergon Energy [#181](https://github.com/edithatogo/digitalequity/pull/181) | [First](https://github.com/edithatogo/digitalequity/actions/runs/51971370154) · [Second](https://github.com/edithatogo/digitalequity/actions/runs/51975435641) | All three requests reached their deadlines. No workbook label counts or reliability estimates. |
@@ -33,13 +39,20 @@ text and data licence boundary and excludes logos and script redistribution.
 Eight pull requests passed independent software review on their final heads.
 The software record includes the earlier findings, exact revisions,
 tree identities, panel decisions, local verification hashes and eleven
-required checks per head. The number of successful checks includes
+required checks per head. Seven earlier candidates required changes.
+For [#188](https://github.com/edithatogo/digitalequity/pull/188), 22 ambiguous
+catalogue cases failed initially. A separate review of the next revision
+found a mismatch between the declared count and the list. The final
+revision rejected all nine invalid count examples. These tests used
+invented inputs. The number of successful checks includes
 additional jobs. The later checks list refers only to required jobs.
 
 [#188](https://github.com/edithatogo/digitalequity/pull/188) merged at
 17:20:56 UTC before all eleven required results. Each later passed. A
 separate [Silver job](https://github.com/edithatogo/digitalequity/actions/runs/51981404982/job/160718488758)
-failed during Rust toolchain preparation after merge. Its
+failed after merge. The step 10 log reports that installing Clippy
+encountered a conflict with `bin/cargo-clippy`. The software record
+retains the timestamped error line and the step names. The
 [second attempt](https://github.com/edithatogo/digitalequity/actions/runs/51981404982/job/160722217490)
 passed at 17:33:54 UTC. Preserve both attempts. Do not infer the mechanism
 of an early merge from timing alone.

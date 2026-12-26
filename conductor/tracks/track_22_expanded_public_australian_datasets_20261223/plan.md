@@ -31,8 +31,9 @@ Status: **in_progress** (public-data-first, Australia-only).
   ADII/GSS digital-ability/affordability tables.
   - [!] Recheck the [2024 ADII dashboard](../../../docs/adii-regional-replay.md)
     at its registered Queensland and Far North Queensland support.
-    Two acquisitions matched the script but found changed terms,
-    methods and help. The original chart requests remain on hold.
+    Two acquisitions matched the script. Page digests differed from
+    the lock for terms, methods and help. The chart requests remain
+    on hold.
     Keep these modelled labels separate from the report and GSS.
 - [~] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
   telehealth item groups across target windows (Healthdirect `NHSD_FHIR`

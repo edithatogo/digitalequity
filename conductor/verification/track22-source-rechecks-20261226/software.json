@@ -121,11 +121,13 @@
         "receipt_sha256": "6529fc1f92da6e2bb034627ba2c38c18b0b6b541332565c3165476f56471c281"
       },
       "url": "https://github.com/edithatogo/digitalequity/pull/181",
-      "earlier_candidate": {
-        "revision": "24d500c31e144b1e0e4e0cb0b00bbc4cf1f6cffc",
-        "disposition": "changes_required",
-        "findings": "Phonetic annotations could mask or invent labels. Inline-only and malformed workbooks also exposed reader defects."
-      }
+      "earlier_candidates": [
+        {
+          "revision": "24d500c31e144b1e0e4e0cb0b00bbc4cf1f6cffc",
+          "disposition": "changes_required",
+          "findings": "Phonetic annotations could mask or invent labels. Inline-only and malformed workbooks also exposed reader defects."
+        }
+      ]
     },
     {
       "pr": 186,
@@ -244,11 +246,13 @@
         "receipt_sha256": "869098785206191626506165e27bf315de95274ddd4977a794b7421efa76f84d"
       },
       "url": "https://github.com/edithatogo/digitalequity/pull/186",
-      "earlier_candidate": {
-        "revision": "2b26202eda4ea516b626d551585136eea9d750bf",
-        "disposition": "changes_required",
-        "findings": "A file could change between hashing and parsing. The corrected readers parse the bytes checked."
-      }
+      "earlier_candidates": [
+        {
+          "revision": "2b26202eda4ea516b626d551585136eea9d750bf",
+          "disposition": "changes_required",
+          "findings": "A file could change between hashing and parsing. The corrected readers parse the bytes checked."
+        }
+      ]
     },
     {
       "pr": 188,
@@ -379,11 +383,18 @@
         "receipt_sha256": "a77500c52a77b7e58a726dcfcca11eec01381d6902716599083d861e3cb4ad16"
       },
       "url": "https://github.com/edithatogo/digitalequity/pull/188",
-      "earlier_candidate": {
-        "revision": "74c91bdd6368a9097e8209b8a19de9fea79190b6",
-        "disposition": "changes_required",
-        "findings": "Ambiguous emergency catalogues produced 22 false acceptances before correction."
-      },
+      "earlier_candidates": [
+        {
+          "revision": "74c91bdd6368a9097e8209b8a19de9fea79190b6",
+          "disposition": "changes_required",
+          "findings": "Ambiguous emergency catalogues produced 22 false acceptances before correction."
+        },
+        {
+          "revision": "7c7ad0d64fa2a43e624716a0adbc0f8f8c33fe24",
+          "disposition": "changes_required",
+          "findings": "Methods review ed-20261226T171353Z found that an inconsistent num_resources could conceal duplicate resources. All nine count tests failed before 3f19924 required an exact integer count when declared."
+        }
+      ],
       "additional_silver_history": [
         {
           "run": 51981404982,
@@ -391,7 +402,13 @@
           "job_name": "synthetic-silver",
           "attempt": 1,
           "conclusion": "failure",
-          "job_completed_at": "2026-12-26T17:26:51Z"
+          "job_completed_at": "2026-12-26T17:26:51Z",
+          "step": {
+            "conclusion": "failure",
+            "name": "Build the locked tabular feature and compare synthetic Arrow and Parquet results",
+            "number": 10
+          },
+          "error_line": "2026-12-26T17:26:48.4266144Z error: failed to install component: 'clippy-preview-x86_64-unknown-linux-gnu', detected conflict: 'bin/cargo-clippy'"
         },
         {
           "run": 51981404982,
@@ -399,7 +416,12 @@
           "job_name": "synthetic-silver",
           "attempt": 2,
           "conclusion": "success",
-          "job_completed_at": "2026-12-26T17:33:54Z"
+          "job_completed_at": "2026-12-26T17:33:54Z",
+          "step": {
+            "conclusion": "success",
+            "name": "Build the locked tabular feature and compare synthetic Arrow and Parquet results",
+            "number": 10
+          }
         }
       ]
     },
@@ -638,11 +660,13 @@
         "receipt_sha256": "d980c025e91293d1bc79a7c57de1fac0669d2555656b901a847e8400c02d331a"
       },
       "url": "https://github.com/edithatogo/digitalequity/pull/193",
-      "earlier_candidate": {
-        "revision": "737b35532e8df1ef6442c5fd4c51eacbf96001df",
-        "disposition": "changes_required",
-        "findings": "Earlier-page links, contradictory counts and sub-second boundaries exposed 65 failures."
-      }
+      "earlier_candidates": [
+        {
+          "revision": "737b35532e8df1ef6442c5fd4c51eacbf96001df",
+          "disposition": "changes_required",
+          "findings": "Earlier-page links, contradictory counts and sub-second boundaries exposed 65 failures."
+        }
+      ]
     },
     {
       "pr": 196,
@@ -879,11 +903,13 @@
         "receipt_sha256": "a101f243e0494ccbb7ca51b791874c05d72c4ef2214bb48296116e72c2e5c531"
       },
       "url": "https://github.com/edithatogo/digitalequity/pull/197",
-      "earlier_candidate": {
-        "revision": "1df91dbd16b162c2e0e99d367ac04c1e7dd4f80e",
-        "disposition": "changes_required",
-        "findings": "Contradictory paths, historical aliases, non-text notes and error envelopes passed. The revised preflight refuses them."
-      }
+      "earlier_candidates": [
+        {
+          "revision": "1df91dbd16b162c2e0e99d367ac04c1e7dd4f80e",
+          "disposition": "changes_required",
+          "findings": "Contradictory paths, historical aliases, non-text notes and error envelopes passed. The revised preflight refuses them."
+        }
+      ]
     },
     {
       "pr": 198,
@@ -1002,11 +1028,13 @@
         "receipt_sha256": "a17febc1bc50d37a6a8c0fc8b81442967f34094fa8201fe0140d1fea2e57e37e"
       },
       "url": "https://github.com/edithatogo/digitalequity/pull/198",
-      "earlier_candidate": {
-        "revision": "9c9b1cca2f1ca34db6fbaae358a46d459bc90061",
-        "disposition": "changes_required",
-        "findings": "Second readbacks could reuse linked files. The revised reader checks both independent file sets, rechecks source identities and records the limited licence scope."
-      }
+      "earlier_candidates": [
+        {
+          "revision": "9c9b1cca2f1ca34db6fbaae358a46d459bc90061",
+          "disposition": "changes_required",
+          "findings": "Second readbacks could reuse linked files. The revised reader checks both independent file sets, rechecks source identities and records the limited licence scope."
+        }
+      ]
     }
   ]
 }
