@@ -59,6 +59,99 @@ class TemporalGraphTests(unittest.TestCase):
         self.assertEqual(len({r["run_id"] for r in data["reviews"]}), 3)
         self.assertTrue(all(r["disposition"] == "pass" for r in data["reviews"]))
 
+    def test_lookups_ignore_question_numbers_and_reject_unknown_or_extra_terms(self):
+        import temporal_lookup as lookup
+        import temporal_routes as routes
+
+        nodes, edges = graph.project(self.doc, self.source)
+        rows = routes.walk(nodes, edges)
+        index = lookup.make_index(rows[::-1], edges)
+        header, queries = lookup.protocol()
+        answers = [lookup.answer(index, query) for query in queries]
+        key = lookup.answer_key(header)
+        self.assertEqual(answers, key)
+        self.assertEqual([lookup.answer(index, q) for q in reversed(queries)], answers[::-1])
+        self.assertEqual(lookup.grade(answers, key), {
+            "queries": 32, "correct_answers": 32, "exact_edge_sets": 32, "complete_lineage": 32,
+            "valid": 26, "answered": 26, "refusals": 6, "correct_refusals": 6,
+            "expected_pairs": 121, "returned_pairs": 121, "matched_pairs": 121,
+            "precision": 1., "recall": 1., "coverage": 1., "passed": True})
+        for bad in ("", "01 " + queries[0], queries[1].upper(), queries[2] + " ",
+                    "access  start reference area:a", "lineage\tlicence", "lineage licence\n",
+                    "power start area:d clinic:z", "path start north_off area:a tower clinic:local",
+                    "path north_off start area:a digital clinic:local", "access start actual area:b"):
+            self.assertEqual(lookup.answer(index, bad), {"answer": "declined", "edges": []})
+        for changed in (rows[1:], rows + rows[:1], [dict(rows[0], path="")]+rows[1:]):
+            with self.assertRaises(ValueError):
+                lookup.make_index(changed, edges)
+        with self.assertRaises(ValueError):
+            lookup.make_index(rows, [e for e in edges if e["id"] != "power-main"])
+        with self.assertRaises(ValueError):
+            lookup.make_index(rows, [dict(e, target="power:south") if e["id"] == "power-main"
+                                     else e for e in edges])
+        self.assertNotIn("lineage", lookup.answer(index, "lineage terms"))
+
+    def test_scores_distinguish_citations_lineage_and_refused_questions(self):
+        import temporal_lookup as lookup
+
+        header, _ = lookup.protocol()
+        key = lookup.answer_key(header)
+        for pos, alt in [(0, {"edges": ["a-east"]}), (2, {"answer": "blocked"}),
+                         (9, {"lineage": None}), (25, {"answer": "declined"}),
+                         (27, {"answer": "available"}), (30, {"edges": ["a-east"]})]:
+            got = copy.deepcopy(key)
+            got[pos].update(alt)
+            self.assertFalse(lookup.grade(got, key)["passed"])
+        got = copy.deepcopy(key)
+        got[0]["edges"] = ["a-east", "west", "b-east"]
+        report = lookup.grade(got, key)
+        self.assertEqual(report["matched_pairs"], 120)
+        self.assertEqual(report["returned_pairs"], 122)
+        self.assertAlmostEqual(report["precision"], 120 / 122)
+        self.assertAlmostEqual(report["recall"], 120 / 121)
+        self.assertFalse(report["passed"])
+        with self.assertRaises(ValueError):
+            lookup.grade(key[:-1], key)
+        self.assertEqual(lookup.timing([5, 2, 7, 1, 6]), {"count": 5, "median_ns": 5,
+                                                      "p95_ns": 7, "max_ns": 7})
+        self.assertEqual(lookup.timing(list(range(1, 101)))["p95_ns"], 95)
+        self.assertEqual(lookup.decision([{"sql": True, "walk": True}] * 2), "keep_sql")
+        self.assertEqual(lookup.decision([{"sql": False, "walk": True}] * 2), "select_traversal")
+        self.assertEqual(lookup.decision([{"sql": False, "walk": True}, {"sql": True, "walk": True}]), "defer")
+        self.assertEqual(lookup.decision([{"sql": False, "walk": False}] * 2), "defer")
+
+    def test_timing_failures_require_remeasurement_before_a_recommendation(self):
+        import temporal_lookup as lookup
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        try:
+            import verify_track26_lookup as driver
+        finally:
+            sys.path.pop(0)
+        header, _ = lookup.protocol()
+        key = lookup.answer_key(header)
+
+        def repeat():
+            return [dict(manifest_sha256="one", measurements={method: dict(
+                      answers=copy.deepcopy(key), build=lookup.timing([5_000_000_000] * 5),
+                      warm=lookup.timing([50_000_000] * 3200)) for method in ("sql", "walk")})
+                    for _ in range(2)]
+
+        self.assertEqual(driver.score(repeat(), key)[0], "keep_sql")
+        for slow in ("sql", "walk"):
+            one = repeat()
+            one[0]["measurements"][slow]["build"]["max_ns"] += 1
+            self.assertEqual(driver.score(one, key)[0], "defer")
+            both = repeat()
+            for run in both:
+                run["measurements"][slow]["warm"]["p95_ns"] += 1
+            self.assertEqual(driver.score(both, key)[0], "defer")
+        drift = repeat()
+        drift[1]["measurements"]["walk"]["answers"][0]["answer"] = "blocked"
+        with self.assertRaises(ValueError):
+            driver.score(drift, key)
+        with self.assertRaises(ValueError):
+            driver.score(repeat()[:1], key)
+
     def test_two_route_types_at_both_clocks_and_power_settings(self):
         import temporal_routes as routes
 
