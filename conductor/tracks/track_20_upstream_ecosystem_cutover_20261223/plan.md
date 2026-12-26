@@ -7,6 +7,11 @@ No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
 passing interop parity receipt verified).
 
+- [ ] Verify the track-wide exchange requirement for versioned JSON
+  schemas and Arrow IPC or Parquet at each provider boundary.
+  The six default calculations below cover method agreement and
+  consumer-side tables only.
+
 ## Slice 1 — `TRACK-20-PR-1`: `dapane` & `voiage` Upstream Cutover
 - [x] **Stage A:** Six bounded capabilities qualified with merged, pinned upstream
   providers and verified hosted parity. See the [Slice 1 acceptance receipt](../../verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json).

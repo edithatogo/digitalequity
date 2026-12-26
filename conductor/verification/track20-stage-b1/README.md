@@ -34,7 +34,9 @@ contemporaneous record of the protection decision.
 | [#212](https://github.com/edithatogo/digitalequity/pull/212) Voiage defaults | [run 52027245434](https://github.com/edithatogo/digitalequity/actions/runs/52027245434/job/160864995492) | 114 | 28 |
 
 Each of these three changes has the same Git tree on its reviewed and
-merged commits. Rechecking the retained local receipts includes hashing
+merged commits. Each temporary checkout in the provider jobs also had
+the same tree, with the base and the reviewed head as its two parents.
+Rechecking the retained local receipts includes hashing
 every listed artifact. The machine record identifies the three independent
 reviews per change, all eleven required GitHub Actions checks, the job
 archives and both the report and log hashes. A successful job count
@@ -80,6 +82,12 @@ the numerical limit and the refusal for protected distributional inputs.
 
 ## Limits and rollback
 
+The six routes use native commands or installed providers with JSON
+payloads. Consumer-side Parquet checks cover the exported tables.
+The [wider exchange requirement](../../tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md#must-have)
+for versioned schemas and Arrow IPC or Parquet across repositories
+remains open. These receipts cannot qualify that transport.
+
 All cases remain modelled scenarios. No activity calculator, actual
 payment, health effect, formal value of sample information, economic
 recommendation or commercial redistribution is approved. Preserve
@@ -108,7 +116,7 @@ def blob(ref):
 def commit(ref):
     return subprocess.check_output(["git", "rev-parse", ref], text=True).strip()
 raw = Path("conductor/verification/track20-stage-b1/decision.json").read_bytes()
-assert sha256(raw).hexdigest() == "5a29c264d1855a2da804d423af78d3f0b43cfda04c3a3479e9a7c73534d2869c"
+assert sha256(raw).hexdigest() == "b5a920a01e4834aec2869abb92732f44de5282469f93c88edd4d61975192c0f6"
 d = json.loads(raw)
 a = d["stage_a"]
 f = a["source"]
@@ -126,6 +134,7 @@ for step in (cost, before, after):
     main = s["main_commit"]
     assert commit(main + "^") == s["base_commit"]
     assert commit(main + "^{tree}") == s["git_tree"]
+    assert step["hosted"]["receiving_tree"] == s["git_tree"]
     assert prev < s["merged_at"] and not s["checks_after_merge"]
     jobs = s["required_check_runs"]
     assert len(set(j["name"] for j in jobs)) == len(jobs) == 11

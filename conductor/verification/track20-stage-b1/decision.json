@@ -314,7 +314,8 @@
           "receipt_sha256": "5df551a76dff5ddeefc84310ffe03c9861f4a2b34c11f5079a50b70370ac92b0",
           "log_sha256": "8540e075c9bc81e116ae4d14b4214b0b07b00c63854d3bbfa3e7a52016471e59"
         }
-      }
+      },
+      "receiving_tree": "7d2b81071ef7849f5f3e1b2158d4d2da04877ae1"
     },
     "provider": "1be40cbb801e3ce589ea06f138e09b5736688f0b",
     "lock": "c24bae628a1a5486778e97a296227f4b9eab95797824ffe5b7ea736f8f2dcd9c",
@@ -482,7 +483,8 @@
           "receipt_sha256": "19af5fc26c4bb4642d94ac6151b11f80af629761de195ba50d9a8e6ee9b0b5d6",
           "log_sha256": "8540e075c9bc81e116ae4d14b4214b0b07b00c63854d3bbfa3e7a52016471e59"
         }
-      }
+      },
+      "receiving_tree": "fd7de1086b01cab4dab7c52849dcc781a2cd5dea"
     },
     "cli": {
       "bundle_sha256": "1e197622c94645e0c394b380f321825d47cc69f7df126db8be1471ff19d2cb12",
@@ -635,7 +637,7 @@
         {
           "run_id": "/root/methods_review/vcut-20261226T234612Z",
           "scope": "Methods",
-          "evidence": "Closed prior findings. Matched 163 supported annuities at 405 digits and 29 refusals. Twelve unsupported calls stopped before dispatch. Reproduced 2,048 held-out choices, 625 finite policies, 50 equity comparisons, payer results, four tables and Figure 3.",
+          "evidence": "Closed prior findings. Checked 163 supported annuities against a 405-digit reference within four units in the last place of binary64 and confirmed 29 refusals. Twelve unsupported calls stopped before dispatch. Reproduced 2,048 held-out choices, 625 finite policies, 50 equity comparisons, payer results, four tables and Figure 3.",
           "disposition": "pass"
         },
         {
@@ -687,7 +689,8 @@
           "receipt_sha256": "4219b50aa8d6e812f15c4f81e51989f0c285cffc8a0d38db24eac8535ab95aae",
           "log_sha256": "8540e075c9bc81e116ae4d14b4214b0b07b00c63854d3bbfa3e7a52016471e59"
         }
-      }
+      },
+      "receiving_tree": "c7429fcf4459fac303a863bb9d66975d9ff6c60a"
     },
     "cli": {
       "bundle_sha256": "1e197622c94645e0c394b380f321825d47cc69f7df126db8be1471ff19d2cb12",
