@@ -79,6 +79,9 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer"]),
             ("kairos-parity", ["kairos-schedules"]),
+            ("cohort-parity", ["cohort", "occupancy"]),
+            ("mars-parity", ["mars"]),
+            ("bounds-parity", ["bounds"]),
         ):
             steps = jobs[name]["steps"]
             upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
@@ -106,6 +109,223 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("python -I -B tests/test_track17_voiage_analytics.py -v", command)
         self.assertIn("python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage",
                       command)
+
+    def test_bounds_use_the_merged_release_and_one_worker_environment(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        job = spec["jobs"]["bounds-parity"]
+        self.assertEqual(job["if"], spec["jobs"]["mars-parity"]["if"])
+        self.assertNotIn("permissions", job)
+        self.assertNotIn("secrets.", str(job))
+        provider, = [x["with"] for x in job["steps"]
+                     if x.get("with", {}).get("repository") == "jordandeklerk/moderndid"]
+        self.assertEqual(provider["ref"], "1c2b59220f6ccb8fbae15717136b0599396eacca")
+        self.assertEqual(provider["persist-credentials"], "false")
+        paths = spec["on"]["pull_request"]["paths"]
+        for name in ["tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py",
+                     "tests/interop/bounds.schema.json",
+                     "tests/interop/moderndid.lock", "tests/test_track17_quasi_experimental.py",
+                     "frontier/quasi_experimental_frontier.py"]:
+            self.assertIn(name, paths)
+        provision, = [s["run"] for s in job["steps"] if "uv pip install" in s.get("run", "")]
+        lock = verify.ROOT / "tests/interop/moderndid.lock"
+        self.assertIn(hashlib.sha256(lock.read_bytes()).hexdigest(), provision)
+        self.assertIn("--python 3.14.10", provision)
+        self.assertIn("--only-binary=:all: --require-hashes", provision)
+        check, = [s["run"] for s in job["steps"] if "record_parity.sh" in s.get("run", "")]
+        self.assertIn("python -I -B tests/verify_track20_bounds.py", check)
+        self.assertIn("--check-receipt", check)
+        self.assertNotIn("install", check)
+
+    def test_mars_uses_pinned_isolated_runtime_and_a_synthetic_only_round_trip(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        job = spec["jobs"]["mars-parity"]
+        self.assertEqual(job["if"], spec["jobs"]["cohort-parity"]["if"])
+        self.assertNotIn("permissions", job)
+        self.assertNotIn("secrets.", str(job))
+        steps = job["steps"]
+        provider, = [s["with"] for s in steps if s.get("with", {}).get("repository") == "edithatogo/mars"]
+        self.assertEqual(provider["ref"], "dfc8a8c0139c00a55296e2994e97d1b1a029b202")
+        self.assertEqual(provider["persist-credentials"], "false")
+        paths = spec["on"]["pull_request"]["paths"]
+        for rel in ("tests/verify_track20_mars.py", "tests/interop/mars.schema.json",
+                    "tests/interop/mars_worker.py", "tests/interop/mars-fit.schema.json",
+                    "tests/test_track17_quasi_experimental.py",
+                    "tests/verify_track17_pymars_interop.py", "frontier/quasi_experimental_frontier.py"):
+            self.assertIn(rel, paths)
+        unit, = [s for s in steps if "tests/test_track17_quasi_experimental.py" in s.get("run", "")]
+        self.assertNotIn("if", unit)
+        self.assertNotIn("continue-on-error", unit)
+        self.assertEqual(unit["run"], "python -I -B tests/test_track17_quasi_experimental.py")
+        parity, = [s for s in steps if "record_parity.sh" in s.get("run", "")]
+        self.assertLess(steps.index(unit), steps.index(parity))
+        provision, = [s["run"] for s in steps if "uv sync" in s.get("run", "")]
+        self.assertIn("uv sync --locked --no-dev --no-editable --python 3.14.10", provision)
+        self.assertIn("--require-hashes", provision)
+        check, = [s["run"] for s in steps if "record_parity.sh" in s.get("run", "")]
+        self.assertIn("python -I -B tests/verify_track20_mars.py", check)
+        self.assertIn("--check-receipt", check)
+        self.assertNotIn("uv sync", check)
+
+    def test_weighted_occupancy_runs_offline_and_rejects_unverified_ledgers(self):
+        import runpy
+
+        path = verify.ROOT / "tests/verify_track20_occupancy.py"
+        api = runpy.run_path(str(path))
+        make = api["twin"].run_twin_pipeline
+        original = make(seed=20231213)
+        cells = api["accepted_cells"](original)
+        self.assertEqual(sum(c["household_count"] for c in cells), 2500)
+        self.assertEqual(len(cells), 240)
+        for key, value in (("seed", 0), ("synthetic_demonstration", False),
+                           ("public_promotion_hold", True), ("care_strata_count", 1),
+                           ("resource_events", []), ("publication_authorised", True),
+                           ("deterministic_replay_sha256", "a" * 64)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api["accepted_cells"]({**original, key: value})
+
+        spec = yaml.load((verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml").read_text(),
+                         Loader=WorkflowLoader)
+        for item in ("tests/verify_track20_occupancy.py", "tests/interop/occupancy.rs",
+                     "tests/interop/occupancy.schema.json"):
+            self.assertIn(item, spec["on"]["pull_request"]["paths"])
+        job = spec["jobs"]["cohort-parity"]
+        calls, = [s["run"] for s in job["steps"] if "verify_track20_occupancy.py" in s.get("run", "")]
+        self.assertIn("CARGO_NET_OFFLINE=true", calls)
+        self.assertIn("--provider-root .providers/kairos", calls)
+        self.assertIn('--check-receipt "$RUNNER_TEMP/track20-occupancy.json"', calls)
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate = Path(tmp) / "summary.json"
+            result = api["receipt"]()
+            self.assertEqual(result["scenarios"], 4)
+            self.assertEqual(result["usage_entries"], 1024)
+            self.assertEqual(result["presentation_lines"], 95)
+            self.assertEqual(result["presentations"], 1085)
+            self.assertEqual(result["household_ticks"], {
+                "residential_power_outage": 88595,
+                "mnhp_battery_depletion": 29701,
+                "aeromedical_retrieval_delay": 107159,
+            })
+            for name, bad in (("ledger_sha256", {}), ("native_refusals_per_replay", 0),
+                              ("usage_entries", 0), ("presentation_lines", 1085),
+                              ("presentations", 95), ("household_ticks", {}),
+                              ("provider_revision", ""), ("pricing_status", "valued"),
+                              ("replay_sha256", "0" * 64)):
+                candidate.write_text(json.dumps({**result, name: bad}, indent=2) + "\n")
+                process = subprocess.run([sys.executable, "-I", "-B", str(path), "--check-receipt", str(candidate)],
+                                         capture_output=True)
+                self.assertNotEqual(process.returncode, 0)
+                self.assertIn(b"occupancy receipt mismatch", process.stderr)
+
+    def test_occupancy_rejects_truncated_quantities_and_changed_ledger_claims(self):
+        import runpy
+        from unittest.mock import patch
+
+        driver = runpy.run_path(str(verify.ROOT / "tests/verify_track20_occupancy.py"))
+        twin = driver["twin"]
+        bundle = twin.run_twin_pipeline(seed=1)
+        cells = driver["accepted_cells"](bundle)
+        ledger = twin.build_dapane_usage_ledger(bundle)
+        _, usage, _ = driver["expected_outputs"](bundle, cells)
+        self.assertEqual(len(usage), 246)
+        line, *rest = ledger["usage"]
+        amount = int(line["quantity"])
+        changes = [
+            ("quotes", None), ("quotes", False), ("public_promotion_hold", True),
+            ("publication_authorised", True), ("analytical_admission", True),
+            ("replay_sha256", "0" * 64), ("run_id", "wrong"),
+            ("allocations", []), ("epistemic_class", "observed"),
+            ("track_11_causal_status", "estimated"), ("event_count", 246.0),
+            ("track_11_economic_status", "accepted"), ("icer", 1),
+            ("care_governance_receipt_required_for_first_nations_promotion", False),
+            ("usage", [{**line, "household_count": float(line["household_count"])}, *rest]),
+            ("usage", [{**line, "epistemic_class": "observed"}, *rest]),
+        ]
+        changes.extend(("usage", [{**line, "quantity": q}, *rest]) for q in
+                       (amount + .5, amount, float(amount), f"0{amount}", f"+{amount}", f" {amount}", f"{amount}_0"))
+        for index, (key, value) in enumerate(changes):
+            altered = {**ledger, key: value}
+            with (self.subTest(index=index, key=key),
+                  patch.object(twin, "build_dapane_usage_ledger", return_value=altered),
+                  self.assertRaises(ValueError)):
+                driver["expected_outputs"](bundle, cells)
+
+    def test_kairos_consumes_only_an_unheld_diary_with_exact_native_evidence(self):
+        import runpy
+
+        driver = verify.ROOT / "tests/verify_track20_cohort.py"
+        functions = runpy.run_path(str(driver))
+        project = functions["diary_rows"]
+        for flag in (None, True, 0, 1, "false", [], {}):
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "population hold"):
+                project({"manifest": {"public_promotion_hold": flag}}, {})
+        with self.assertRaisesRegex(ValueError, "population hold"):
+            project({"manifest": {}}, {})
+        with self.assertRaisesRegex(ValueError, "fixture"):
+            project({"manifest": {"public_promotion_hold": False}}, {"slots": []})
+
+        spec = yaml.load((verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml").read_text(),
+                         Loader=WorkflowLoader)
+        body = "\n".join(step.get("run", "") for step in spec["jobs"]["cohort-parity"]["steps"])
+        for name in ("tests/interop/diary.rs", "tests/interop/diary.schema.json"):
+            self.assertIn(name, spec["on"]["pull_request"]["paths"])
+        for phrase in ("kairo-ecs-arrow/polars-native", "--kairos-root .providers/kairos",
+                       "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417  .providers/kairos/Cargo.lock"):
+            self.assertIn(phrase, body)
+        result = functions["receipt"]()
+        self.assertFalse(result["protected_diary_generated"])
+        self.assertEqual(result["kairos"]["revision"], "9cae22be79cd1eb103263bc1796fd174d6974378")
+        self.assertEqual(result["kairos"]["events"], 300)
+        self.assertFalse(result["kairos"]["protected_scheduled"])
+        with tempfile.TemporaryDirectory() as temp:
+            candidate = Path(temp) / "bad.json"
+            for key, value in (("events", 299), ("protected_scheduled", 0), ("replay_sha256", "0" * 64),
+                               ("revision", "f" * 40), ("rustc", "1.100.1")):
+                bad = dict(result, kairos={**result["kairos"], key: value})
+                candidate.write_text(json.dumps(bad, indent=2) + "\n")
+                run = subprocess.run([sys.executable, "-I", "-B", str(driver), "--check-receipt", str(candidate)],
+                                     capture_output=True)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn(b"cohort receipt mismatch", run.stderr)
+
+    def test_household_interop_checks_both_pinned_providers_and_the_complete_receipt(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(spec["permissions"], {"contents": "read"})
+        job = spec["jobs"]["cohort-parity"]
+        self.assertEqual(job["if"], spec["jobs"]["kairos-parity"]["if"])
+        self.assertNotIn("permissions", job)
+        sources = {"edithatogo/populate": "677760ec781889c6d6b6b6cc4a09969dab4b9602",
+                   "edithatogo/Syspop": "1a926b52de175fbb2d93ef0aba8c5693b0475997",
+                   "edithatogo/kairos": "9cae22be79cd1eb103263bc1796fd174d6974378"}
+        pins = {}
+        for step in job["steps"][:-1]:
+            self.assertNotIn("if", step)
+            if step.get("uses", "").startswith("actions/checkout@"):
+                opts = step["with"]
+                self.assertEqual(opts["persist-credentials"], "false")
+                if "repository" in opts:
+                    if opts["repository"] != "edithatogo/kairos":
+                        self.assertEqual(opts["sparse-checkout"], "crates")
+                    pins[opts["repository"]] = opts["ref"]
+        self.assertEqual(pins, sources)
+        paths = spec["on"]["pull_request"]["paths"]
+        for name in ("tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
+                     "frontier/kairos_populate_fnq_twin.py", "requirements-outcomes.txt"):
+            self.assertIn(name, paths)
+        driver = "python -I -B tests/verify_track20_cohort.py"
+        run, = [s["run"] for s in job["steps"] if driver + " --check-receipt" in s.get("run", "")]
+        self.assertIn("CARGO_NET_OFFLINE=true", run)
+        self.assertIn(driver + " --provider-root", run)
+        self.assertIn(driver + ' --check-receipt "$RUNNER_TEMP/track20-cohort.json"', run)
+        with tempfile.TemporaryDirectory() as temp:
+            candidate = Path(temp) / "incomplete.json"
+            candidate.write_text('{"status":"passed","agents":100,"slots":300}')
+            result = subprocess.run([sys.executable, "-I", "-B", str(verify.ROOT / "tests/verify_track20_cohort.py"),
+                                     "--check-receipt", str(candidate)], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b"cohort receipt mismatch", result.stderr)
 
     def test_kairos_step_refuses_success_with_incomplete_or_unbound_receipt(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
@@ -187,7 +407,9 @@ class MaintenanceProfileTests(unittest.TestCase):
         expected = {
             "contracts": {"verification-contracts", "qualified-dhe"},
             "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence",
-                                                  "track20-paignia-evidence", "track20-kairos-evidence"},
+                                                  "track20-paignia-evidence", "track20-kairos-evidence",
+                                                  "track20-cohort-evidence", "track20-mars-evidence",
+                                                  "track20-bounds-evidence"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
             "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
@@ -264,7 +486,9 @@ class MaintenanceProfileTests(unittest.TestCase):
         choice = workflow["on"]["workflow_dispatch"]["inputs"]["source"]
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
-                                             "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin"])
+                                             "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
+                                             "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
+                                             "adii-fnq", "adii-references"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -300,13 +524,44 @@ class MaintenanceProfileTests(unittest.TestCase):
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
-                                     if key != "ookla-2025q1") + ")")
+                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
+        self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
+                      workflow["on"]["pull_request"]["paths"])
+        self.assertIn("conductor/verification/track-09-20261219/ed-activity/source-lock.json",
+                      workflow["on"]["pull_request"]["paths"])
+        for watched in ("tools/mbs_modality_support.py", "tests/test_mbs_modality_support.py",
+                        "tools/health_atlas_readiness.py",
+                        "conductor/verification/track-09-20261219/mbs-modality/source-lock.json",
+                        "tools/jasper_water.py", "tools/dea_water.py", "tests/test_jasper_water.py",
+                        "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json",
+                        "conductor/verification/continuation-20261218/hazards/jasper/protocol.json",
+                        "conductor/verification/continuation-20261218/hazards/jasper/control.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        self.assertIn("tools/carrier_site_editions.py", workflow["on"]["pull_request"]["paths"])
+        for parser in ("tools/intervention_history.py", "tools/acquire_mbsp_inventory.py"):
+            self.assertIn(parser, workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-12-20261219/power/sources.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
         self.assertEqual(step["run"], 'python -I -B tools/verify_archive_packet.py "$GROUP"')
+        dashboard = "tools/verify_adii_dashboard.py"
+        for watched in (dashboard, "tools/adii_lga.py", "tests/test_adii_lga.py",
+                        "conductor/protocols/track07-adii-2024-lock.json",
+                        "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        regional, = [s for s in steps if dashboard in s.get("run", "")]
+        self.assertEqual(regional["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'adii-fnq'")
+        self.assertEqual(regional["run"], "python -I -B tools/verify_adii_dashboard.py")
+        self.assertNotIn("env", regional)
+        references = "tools/verify_adii_references.py"
+        for watched in (references, "conductor/verification/track22-source-rechecks-20261226/preflights.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        page, = [s for s in steps if references in s.get("run", "")]
+        self.assertEqual(page["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'adii-references'")
+        self.assertEqual(page["run"], "python -I -B tools/verify_adii_references.py")
+        self.assertNotIn("env", page)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
@@ -406,6 +661,815 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertNotIn(data, receipt.read_bytes())
                     self.assertNotIn("example.invalid", receipt.read_text())
                     self.assertEqual(list(root.iterdir()), [receipt])
+
+    @staticmethod
+    def medicare_example():
+        from tools import mbs_modality_support as mbs
+
+        package = "c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b"
+        lock = json.loads((mbs.EVIDENCE / "source-lock.json").read_bytes())
+        known = {x["id"]: x for x in lock["sources"]}
+        records = []
+        for period in (*mbs.MONTHS, "2026-H1"):
+            entry = known[period]
+            title = "Jan to Jun 2026" if period == "2026-H1" else f"{mbs.month_name(period)} {period[:4]}"
+            records.append(dict(id=entry["resource_id"], name=title + " - MBS Item Data",
+                                state="active", package_id=package, url=entry["url"], format="CSV",
+                                last_modified=entry["last_modified"], size=entry["bytes"]))
+        windows = {}
+        for n, (month, label) in enumerate((
+                ("2023-11", "November 2023"), ("2023-12", "December 2023"), ("2024-01", "January 2024"),
+                ("2024-09", "September 2024"), ("2024-10", "October 2024"), ("2024-11", "November 2024"))):
+            identity = f"12345678-1111-4111-8111-12345678901{n}"
+            file = label.lower().replace(" ", "-") + "-mbs-item-data.csv"
+            url = f"https://data.gov.au/data/dataset/{package}/resource/{identity}/download/{file}"
+            records.append(dict(id=identity, name=label + " - MBS Item Data", state="active",
+                                package_id=package, format="CSV", url=url, size=7300))
+            windows[month] = identity
+        return dict(success=True, result=dict(id=package, organization=dict(name="servicesaustralia"),
+                    state="active", archived=False, private=False, unpublished=False, isopen=False,
+                    license_title="Creative Commons Attribution 3.0 Australia",
+                    license_url="http://creativecommons.org/licenses/by/3.0/au/",
+                    notes="excludes 61506 to 61649", resources=records, num_resources=len(records))), windows
+
+    def test_medicare_only_selects_reviewed_access_and_catalogue_records(self):
+        from dataclasses import replace
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        path = verify.ROOT / "conductor/verification/track-09-20261219/mbs-modality/source-lock.json"
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), reader.MBS_LOCK)
+        entries = {row["id"]: row for row in json.loads(path.read_bytes())["sources"]}
+        rows = reader.medicare_references()
+        self.assertEqual([r.name for r in rows],
+                         ["cc_au", "landing", "data_terms", "sa_terms", "sa_scope", "catalogue"])
+        for row in rows:
+            entry = entries[row.name]
+            self.assertEqual((row.url, row.size, row.digest), (entry["url"], entry["bytes"], entry["sha256"]))
+            args = reader.command(row, Path("response"))
+            self.assertEqual(args[args.index("--max-redirs") + 1], "0")
+            self.assertFalse(row.url.lower().endswith((".csv", ".xml", ".xlsx")))
+        with (tempfile.TemporaryDirectory() as temp, patch.dict(reader.os.environ, {}, clear=True),
+              patch.object(reader, "fetch") as fetch):
+            root = Path(temp)
+            with self.assertRaises(ValueError):
+                reader.main("sa-mbs-months")
+            for bad in (rows[:-1], rows[1:], rows[::-1], rows + rows[-1:],
+                        [*rows[:-1], replace(rows[-1], digest="0" * 64)]):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt.json", {"source": "sa-mbs-months"}, root)
+            with self.assertRaises(ValueError):
+                reader.observe(rows[0], root, screen="sa-mbs-months")
+            fetch.assert_not_called()
+
+    def test_medicare_catalogue_checks_six_named_months_without_claiming_service_dates(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        def inspect(doc):
+            return reader.medicare_months(json.dumps(doc).encode())
+
+        item, expected = self.medicare_example()
+        self.assertEqual(inspect(item), expected)
+        for mask in range(64):
+            sample = deepcopy(item)
+            obj = sample["result"]
+            allowed = {k: (v if mask & 1 << n else None) for n, (k, v) in enumerate(expected.items())}
+            obj["resources"] = [r for r in obj["resources"] if r["id"] not in expected.values()
+                                or r["id"] in allowed.values()][::-1]
+            obj["num_resources"] = len(obj["resources"])
+            self.assertEqual(inspect(sample), allowed)
+        for key, wrong in (("id", "unknown"), ("organization", {}), ("isopen", True),
+                           ("private", True), ("unpublished", True), ("archived", 0),
+                           ("license_url", "other"), ("license_title", "other"),
+                           ("num_resources", 18), ("num_resources", 19.), ("notes", "")):
+            broken = deepcopy(item)
+            broken["result"][key] = wrong
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                inspect(broken)
+        last = item["result"]["resources"][-1]
+        for n, change in ((0, {"size": 0}), (-1, {"id": "unknown"}), (-1, {"format": "PDF"}),
+                          (-1, {"name": "Other"}), (-1, {"size": True}), (-1, {"size": 0}),
+                          (-1, {"package_id": "other"}), (-1, {"state": "withdrawn"}),
+                          (-1, {"url": last["url"] + "?x=1"}),
+                          (-1, {"url": last["url"].replace("november", "december")}),
+                          (-1, {"url": last["url"].replace("https:", "http:")})):
+            broken = deepcopy(item)
+            broken["result"]["resources"][n].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                inspect(broken)
+        for change in ({}, {"id": "00000000-2111-4111-8111-123456789012"},
+                       {"name": "other", "url": last["url"].replace("november", "%6eovember")}):
+            broken = deepcopy(item)
+            broken["result"]["resources"].append({**last, **change})
+            broken["result"]["num_resources"] += 1
+            with self.assertRaises(ValueError):
+                inspect(broken)
+        for raw in (b"{}", b"[]", b'{"x":1,"x":1}', b'{"x":NaN}', b'{"x":1e400}', b"{"):
+            with self.assertRaises(ValueError):
+                reader.medicare_months(raw)
+
+    def test_medicare_rejects_conflicting_claims_before_mapping(self):
+        from tools import verify_archive_packet as reader
+
+        for at in ("root", "result", "resource"):
+            for key, value in (("error", "failed"), ("errors", ["failed"]),
+                               ("exceededTransferLimit", True), ("exceededTransferLimit", 0),
+                               ("success", False)):
+                doc, _ = self.medicare_example()
+                result = doc["result"]
+                level = {"root": doc, "result": result, "resource": result["resources"][-1]}[at]
+                level[key] = value
+                with self.subTest(at=at, key=key, value=value), self.assertRaises(ValueError):
+                    reader.medicare_months(json.dumps(doc).encode())
+        for note in (["61506 to 61649"], {"61506 to 61649": False}, "includes 61506 to 61649"):
+            doc, _ = self.medicare_example()
+            doc["result"]["notes"] = note
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                reader.medicare_months(json.dumps(doc).encode())
+        for index in (0, 12):
+            for replacement in ({}, {"name": "other"}, {"url": "https://example.invalid/other"}):
+                doc, _ = self.medicare_example()
+                obj = doc["result"]
+                original = obj["resources"][index]
+                other = "00000000-2111-4111-8111-123456789012"
+                extra = dict(original, id=other, url=original["url"].replace(original["id"], other))
+                obj["resources"].append({**extra, **replacement})
+                obj["num_resources"] += 1
+                with self.subTest(index=index, changed=replacement), self.assertRaises(ValueError):
+                    reader.medicare_months(json.dumps(doc).encode())
+        doc, _ = self.medicare_example()
+        first = doc["result"]["resources"][0]
+        first["size"] = float(first["size"])
+        with self.subTest(size=first["size"]), self.assertRaises(ValueError):
+            reader.medicare_months(json.dumps(doc).encode())
+        for alias in ("resource", "re%73ource", "RESOURCE"):
+            doc, _ = self.medicare_example()
+            result = doc["result"]
+            last = result["resources"][-1]
+            url = last["url"].rsplit("/", 1)[0].replace("/resource/", "/" + alias + "/")
+            result["resources"].append(dict(last, id="00000000-2111-4111-8111-123456789012",
+                                             name="unrelated", url=url + "/alternative.csv"))
+            result["num_resources"] += 1
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                reader.medicare_months(json.dumps(doc).encode())
+
+    def test_medicare_catalogue_requires_exact_rights_and_all_reviewed_editions(self):
+        from tools import verify_archive_packet as reader
+        from dataclasses import replace
+        from unittest.mock import patch
+
+        originals = reader.medicare_references()
+        for drift in [None, "ambiguous", "missing", *(r.name for r in originals)]:
+            doc, wanted = self.medicare_example()
+            if drift == "ambiguous":
+                doc["result"]["isopen"] = True
+            if drift == "missing":
+                doc["result"]["resources"].pop()
+                doc["result"]["num_resources"] -= 1
+            bodies = {r.name: b"private fixture" for r in originals}
+            bodies["catalogue"] = json.dumps(doc).encode()
+            rows = [replace(r, size=len(bodies[r.name]), digest=hashlib.sha256(bodies[r.name]).hexdigest())
+                    for r in originals]
+
+            def fetch(asset, path):
+                body = bodies[asset.name]
+                path.write_bytes(body[::-1] if drift == asset.name else body)
+                return subprocess.CompletedProcess([], 0, b"200")
+
+            with (self.subTest(drift=drift), tempfile.TemporaryDirectory() as temp,
+                  patch.object(reader, "medicare_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch) as calls,
+                  patch.object(reader, "medicare_months", wraps=reader.medicare_months) as inspect):
+                root = Path(temp)
+                output = root / "receipt.json"
+                code = reader.check(rows, output, {"source": "sa-mbs-months"}, root)
+                self.assertEqual(code, int(drift is not None))
+                self.assertEqual([call.args[0] for call in calls.call_args_list], rows)
+                self.assertEqual(inspect.call_count, int(drift in (None, "ambiguous", "missing")))
+                self.assertEqual(list(root.iterdir()), [output])
+                result = json.loads(output.read_bytes())
+                for key in ("publication_authorised", "analytical_admission", "source_exact",
+                            "service_dates_identified", "redistribution_authorised"):
+                    self.assertIs(result[key], False)
+                self.assertEqual(result["hub_bytes_uploaded"], 0)
+                self.assertEqual(result["mbs_lock_sha256"], reader.MBS_LOCK)
+                self.assertNotIn("private fixture", output.read_text())
+                self.assertNotIn("https://", output.read_text())
+                if drift in (None, "missing"):
+                    self.assertEqual(result["month_resources"],
+                                     wanted if not drift else {**wanted, "2024-11": None})
+                else:
+                    self.assertIsNone(result["month_resources"])
+
+    def test_jasper_metadata_selection_rejects_any_other_version_or_role(self):
+        from tools import verify_archive_packet as reader
+        from dataclasses import replace
+        from unittest.mock import patch
+
+        p = verify.ROOT / "conductor/verification/continuation-20261218/hazards/jasper"
+        raw = (p / "source-lock.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), reader.JASPER_LOCK)
+        manifest = {s["id"]: s for s in json.loads(raw)["sources"]}
+        rows = reader.jasper_references()
+        self.assertEqual([r.name for r in rows], ["CC_BY_4_TERMS", "DEA_WATER_PRODUCT", "event",
+                                                "comparison", "post", "prior", "extended"])
+        self.assertEqual([r.kind for r in rows], ["terms", "support"] + ["catalogue"] * 5)
+        for row in rows:
+            source = manifest[row.name]
+            self.assertEqual((row.url, row.size, row.digest),
+                             (source["url"], source["bytes"], source["sha256"]))
+            cmd = reader.command(row, Path("screen"))
+            self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "1" if row.kind == "catalogue" else "0")
+            self.assertEqual(cmd[-1], source["url"])
+            self.assertNotIn(".tif", row.url)
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
+              tempfile.TemporaryDirectory() as temp):
+            root = Path(temp)
+            with self.assertRaises(ValueError):
+                reader.main("dea-jasper")
+            for bad in (rows[1:], rows[:-1], rows[::-1], rows + rows[2:3],
+                        [*rows[:2], replace(rows[2], url=rows[3].url), *rows[3:]],
+                        [*rows[:-1], replace(rows[-1], digest="a" * 64)]):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt.json", {"source": "dea-jasper"}, root)
+            fetch.assert_not_called()
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_jasper_handoff_requires_one_of_five_unchanged_searches(self):
+        from dataclasses import replace
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        for row in reader.jasper_references()[2:]:
+            with self.subTest(window=row.name):
+                command = reader.command(row, Path("response"))
+                self.assertEqual(command[-2:], ["--", row.url])
+                for key, value in (("--max-redirs", "1"), ("--proto", "=https"), ("--proto-redir", "=https"),
+                                   ("--write-out", "%{http_code}:%{num_redirects}")):
+                    self.assertEqual(command[command.index(key) + 1], value)
+                for change in ({"url": row.url + "&x=1"}, {"kind": "support"},
+                               {"size": row.size + 1}, {"digest": "f" * 64}):
+                    with self.assertRaises(ValueError):
+                        reader.command(replace(row, **change), Path("response"))
+
+            example = b"invented metadata"
+            sample = replace(row, size=len(example), digest=hashlib.sha256(example).hexdigest())
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                for status, code, body, accept in (
+                    (b"200:0", 0, example, True), (b"200:1", 0, example, True),
+                    (b"200:1", 0, example[::-1], False), (b"206:1", 0, example, False),
+                    (b"200:1", 47, example, False), (b"302:1", 47, example, False),
+                    (b"200:2", 0, example, False), (b"200:01", 0, example, False),
+                    (b"200", 0, example, False), (b"200:1\n", 0, example, False),
+                    (b"200:1:private", 0, example, False),
+                ):
+                    def stub(item, out):
+                        out.write_bytes(body)
+                        return subprocess.CompletedProcess([], code, status)
+                    with self.subTest(role=row.name, status=status), patch.object(reader, "fetch", stub):
+                        observed = reader.observe(sample, root)
+                        self.assertIs(observed["exact"], accept)
+                        if accept:
+                            self.assertEqual(observed["redirects"], int(status[-1:]))
+                        self.assertNotIn("private", json.dumps(observed))
+                        self.assertFalse(list(root.iterdir()))
+
+    def test_jasper_binds_both_selections_and_refuses_same_size_changes(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        relative = Path("conductor/verification/continuation-20261218/hazards/jasper")
+        names = ("source-lock.json", "protocol.json", "control.json")
+        with tempfile.TemporaryDirectory() as folder, patch.object(reader, "ROOT", Path(folder)):
+            target = Path(folder) / relative
+            target.mkdir(parents=True)
+            for item in names:
+                (target / item).write_bytes((verify.ROOT / relative / item).read_bytes())
+            self.assertEqual(len(reader.jasper_references()), 7)
+            for item in names:
+                path = target / item
+                prior = path.read_bytes()
+                path.write_bytes(prior[:-1] + b" ")
+                with self.subTest(name=item), self.assertRaises(ValueError):
+                    reader.jasper_references()
+                path.write_bytes(prior)
+
+    @staticmethod
+    def jasper_responses():
+        def scene(name, stamp):
+            return {"collection": "ga_ls_wo_3", "id": "do not copy " + name,
+                    "properties": {"datetime": stamp, "platform": "landsat-9",
+                                   "landsat:collection_category": "T1", "dea:dataset_maturity": "final",
+                                   "landsat:wrs_path": 95, "landsat:wrs_row": 72}}
+
+        def listings(*items):
+            return {"type": "FeatureCollection", "features": list(items), "links": [],
+                    "numberMatched": len(items), "numberReturned": len(items)}
+
+        other = scene("comparison", "2023-11-10T14:00:00Z")
+        before = scene("control-before", "2023-11-16T14:00:00Z")
+        later = scene("control-later", "2023-12-18T14:00:00Z")
+        return {"event": listings(), "comparison": listings(other), "post": listings(later),
+                "prior": listings(before), "extended": listings(other, before, later)}
+
+    def test_jasper_distinguishes_absence_controls_and_inconsistent_catalogues(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        def encoded(catalogues):
+            return {k: json.dumps(v).encode() for k, v in catalogues.items()}
+
+        sample = self.jasper_responses()
+        result = reader.jasper_calendar(encoded(sample))
+        self.assertEqual(result["event"], {"status": "target_search_empty", "target_found": 0,
+                         "prior_found": 1, "pairs": 0, "excluded": 0, "unpaired": 1})
+        self.assertEqual(result["technical_control"]["pairs"], 1)
+        self.assertEqual(result["wider_catalogue_matched"], 3)
+        for key, change in (
+            ("extended", {"numberMatched": 4}), ("prior", {"numberReturned": True}),
+            ("event", {"error": {"description": "no observations"}}), ("event", {"success": False}),
+            ("event", {"links": [{"rel": ""}]}), ("comparison", {"links": [None]}),
+            ("post", {"links": [{"rel": "next"}]}), ("post", {"links": {}}),
+            ("event", sample["post"]), ("prior", sample["event"]),
+            ("comparison", sample["event"]), ("extended", sample["prior"]),
+            ("extended", {"features": sample["extended"]["features"][:2] * 2,
+                          "numberMatched": 4, "numberReturned": 4}),
+        ):
+            bad = deepcopy(sample)
+            bad[key].update(change)
+            with self.subTest(key=key, change=change), self.assertRaises(ValueError):
+                reader.jasper_calendar(encoded(bad))
+        bodies = encoded(sample)
+        for body in [b"[]", b"{}", b"not JSON", b'{"oops":NaN}', b'{"x":1,"x":2}',
+                     bodies["event"].replace(b'"links":', b'"n":1e400,"links":')]:
+            with self.assertRaises(ValueError):
+                reader.jasper_calendar({**bodies, "event": body})
+        for bad in ({**bodies, "other": b"{}"}, dict(list(bodies.items())[1:])):
+            with self.assertRaises(ValueError):
+                reader.jasper_calendar(bad)
+
+    def test_jasper_refuses_paging_and_boundaries_outside_the_locked_utc_queries(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        def inspect(sample):
+            return reader.jasper_calendar({k: json.dumps(v).encode() for k, v in sample.items()})
+
+        for name in self.jasper_responses():
+            for rel in ("next", "PREV", "previous", " Next ", " prev ", "Previous"):
+                sample = self.jasper_responses()
+                sample[name]["links"].append({"rel": rel, "href": "urn:fixture"})
+                with self.subTest(name=name, rel=rel), self.assertRaises(ValueError):
+                    inspect(sample)
+        for name, end in (("event", "2023-12-18"), ("comparison", "2023-11-16"),
+                          ("post", "2023-12-26"), ("prior", "2023-11-24"),
+                          ("extended", "2023-12-31")):
+            for offset, valid in (("", True), (".000000", True), (".000001", False), (".999", False)):
+                sample = self.jasper_responses()
+                item = deepcopy(sample["post"]["features"][0])
+                item["id"] = "new sample"
+                item["properties"]["datetime"] = end + "T13:59:59" + offset + "Z"
+                for key in {name, "extended"}:
+                    listing = sample[key]
+                    listing["features"].append(item)
+                    listing["numberMatched"] += 1
+                    listing["numberReturned"] += 1
+                with self.subTest(name=name, offset=offset):
+                    if valid:
+                        self.assertEqual(inspect(sample)["wider_catalogue_matched"], 4)
+                    else:
+                        with self.assertRaises(ValueError):
+                            inspect(sample)
+
+    def test_jasper_must_reconcile_declared_stac_context_with_the_full_listing(self):
+        from tools import verify_archive_packet as reader
+
+        def inspect(sample):
+            return reader.jasper_calendar({k: json.dumps(v).encode() for k, v in sample.items()})
+
+        for name in self.jasper_responses():
+            sample = self.jasper_responses()
+            n = len(sample[name]["features"])
+            for context in ({"matched": n}, {"returned": n}, {"matched": n, "returned": n, "limit": 100}):
+                sample[name]["context"] = context
+                self.assertEqual(inspect(sample)["wider_catalogue_matched"], 3)
+            for context in (None, [], {"matched": bool(n)}, {"returned": float(n)}, {"matched": "1"},
+                            {"matched": 40, "returned": n}, {"matched": n, "returned": n + 1}):
+                with self.subTest(name=name, context=context), self.assertRaises(ValueError):
+                    sample[name]["context"] = context
+                    inspect(sample)
+
+    def test_jasper_checks_all_seven_editions_before_reading_catalogue_contents(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        for bad, drift, expected in [(False, None, 0), (True, None, 1)] + [
+                (False, row.name, 1) for row in reader.jasper_references()]:
+            bodies = {k: json.dumps(v).encode() for k, v in self.jasper_responses().items()}
+            bodies.update(CC_BY_4_TERMS=b"legal", DEA_WATER_PRODUCT=b"guide")
+            if bad:
+                bodies["event"] = b"{}"
+            rows = [reader.Asset(row.name, row.kind, row.url, len(bodies[row.name]),
+                                 hashlib.sha256(bodies[row.name]).hexdigest()) for row in reader.jasper_references()]
+
+            def fetch(asset, path):
+                path.write_bytes(bodies[asset.name] + (b"changed" if asset.name == drift else b""))
+                return subprocess.CompletedProcess([], 0, b"200:1" if asset.kind == "catalogue" else b"200")
+
+            with (tempfile.TemporaryDirectory() as temp, patch.object(reader, "jasper_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch) as calls,
+                  patch.object(reader, "jasper_calendar", wraps=reader.jasper_calendar) as inspect):
+                root = Path(temp)
+                output = root / "receipt.json"
+                self.assertEqual(reader.check(rows, output, {"source": "dea-jasper"}, root), expected)
+                self.assertEqual([call.args[0] for call in calls.call_args_list], rows)
+                self.assertEqual(inspect.call_count, int(drift is None))
+                self.assertEqual(list(root.iterdir()), [output])
+                doc = json.loads(output.read_bytes())
+                self.assertEqual(doc["jasper_lock_sha256"], reader.JASPER_LOCK)
+                self.assertEqual(doc["hub_bytes_uploaded"], 0)
+                self.assertEqual(len(doc["observations"]), 7)
+                for key in ("source_exact", "analytical_admission", "publication_authorised",
+                            "redistribution_authorised", "calibration_authorised", "raster_support_verified"):
+                    self.assertIs(doc[key], False)
+                self.assertIsNone(doc["water_change"])
+                for private in ("do not copy", "https://", "features", "landsat-9", "wrs_path"):
+                    self.assertNotIn(private, output.read_text())
+                if expected:
+                    self.assertIsNone(doc["calendar"])
+                    self.assertNotEqual(doc["status"], "matched_catalogue_calendar_only")
+                else:
+                    self.assertEqual(doc["status"], "matched_catalogue_calendar_only")
+                    self.assertEqual(doc["calendar"]["event"]["status"], "target_search_empty")
+
+    def test_ed_metadata_uses_only_the_three_locked_public_references(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        manifest = verify.ROOT / "conductor/verification/track-09-20261219/ed-activity/source-lock.json"
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), reader.ED_LOCK)
+        sources = {row["id"]: row for row in json.loads(manifest.read_bytes())["sources"]}
+        rows = reader.ed_references()
+        self.assertEqual([(r.name, r.kind) for r in rows],
+                         [("cc4", "terms"), ("dictionary", "support"), ("catalogue", "catalogue")])
+        for row in rows:
+            ref = sources[row.name]
+            self.assertEqual((row.url, row.size, row.digest), (ref["url"], ref["bytes"], ref["sha256"]))
+            cmd = reader.command(row, Path("out"))
+            self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "1" if row.name == "dictionary" else "0")
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
+              self.assertRaises(ValueError)):
+            reader.main("qld-ed-quarters")
+        fetch.assert_not_called()
+        with tempfile.TemporaryDirectory() as temp, patch.object(reader, "fetch") as fetch:
+            root = Path(temp)
+            for bad in (rows[:-1], rows[::-1], rows + rows[:1], reader.power(), reader.carrier_years()):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt", {"source": "qld-ed-quarters"}, root)
+            with self.assertRaises(ValueError):
+                reader.observe(rows[1], root, screen="qld-ed-quarters")
+            fetch.assert_not_called()
+
+    def test_ed_dictionary_only_permits_one_verified_https_handoff(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        rows = reader.ed_references()
+        src = rows[1]
+        args = reader.command(src, Path("out"))
+        self.assertEqual(args[-2:], ["--", src.url])
+        self.assertEqual(args[:2], ["curl", "-q"])
+        for key, value in (("--proto", "=https"), ("--proto-redir", "=https"),
+                           ("--max-redirs", "1"), ("--write-out", "%{http_code}:%{num_redirects}")):
+            self.assertEqual(args[args.index(key) + 1], value)
+        self.assertNotIn("--location-trusted", args)
+        self.assertIn("--location", args)
+        self.assertNotIn("--retry-all-errors", args)
+        self.assertNotIn("--insecure", args)
+        body = b"synthetic dictionary"
+        fake = reader.Asset(src.name, src.kind, src.url, len(body), hashlib.sha256(body).hexdigest())
+        with (tempfile.TemporaryDirectory() as temp, patch.object(reader, "ed_references",
+              return_value=[rows[0], fake, rows[2]])):
+            root = Path(temp)
+            for raw, code, changed, accept in (
+                (b"200:0", 0, False, True), (b"200:1", 0, False, True),
+                (b"200:2", 0, False, False), (b"200:1", 0, True, False),
+                (b"302:1", 47, False, False), (b"200:1", 22, False, False),
+                (b"206:1", 0, False, False), (b"000:0", 28, False, False),
+                (b"200", 0, False, False), (b"200:01", 0, False, False),
+                (b"200:1\n", 0, False, False), (b"200:1:private", 0, False, False),
+            ):
+                def response(row, path):
+                    path.write_bytes(body[::-1] if changed else body)
+                    return subprocess.CompletedProcess([], code, raw)
+                with self.subTest(raw=raw, code=code, changed=changed), patch.object(reader, "fetch", response):
+                    result = reader.observe(fake, root)
+                    self.assertEqual(result["exact"], accept)
+                    self.assertNotIn("private", json.dumps(result))
+                    if accept:
+                        self.assertEqual(result["redirects"], int(raw[-1:]))
+                    self.assertFalse(list(root.iterdir()))
+
+    @staticmethod
+    def ed_example():
+        base = "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/"
+        names = ["dec22", "sep23", "dec23", "mar24", "dec25"]
+        resources = []
+        for i, name in enumerate(names, 1):
+            identity = f"00000000-0000-4000-8000-{i:012d}"
+            resources.append({"id": identity, "url": f"{base}{identity}/download/ed_hosp_{name}.csv",
+                              "format": "CSV", "description": "do not copy"})
+        fields = "492bb29f-bc29-4cda-ad2e-a7ea747de079"
+        resources.append({"id": fields, "url": base + fields + "/download/ed_website_descriptions.xlsx"})
+        return {"success": True, "result": {"id": "aa3844e0-1b00-4f7b-be91-ef9fb7592c65",
+                "organization": {"title": "Queensland Health"},
+                "license_url": "https://creativecommons.org/licenses/by/4.0/", "resources": resources}}
+
+    def test_ed_event_quarter_requires_unambiguous_public_resources(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        doc = self.ed_example()
+        rows = doc["result"]["resources"]
+        want = {key: row["id"] for key, row in zip(["2022Q4", "2023Q3", "2023Q4", "2024Q1"], rows[:4],
+                                                   strict=True)}
+        self.assertEqual(reader.ed_quarters(json.dumps(doc).encode()), want)
+        remove = deepcopy(doc)
+        del remove["result"]["resources"][2]
+        self.assertIsNone(reader.ed_quarters(json.dumps(remove).encode())["2023Q4"])
+        for bad in ({"success": False, "result": doc["result"]},
+                    *[{"success": True, "result": {**doc["result"], **change}} for change in (
+                        {"id": "other"}, {"license_url": "other"}, {"organization": {"title": "other"}},
+                        {"resources": rows + rows[:1]}, {"resources": rows[:-1]}, {"resources": [None]}, {"resources": None})]):
+            with self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(bad).encode())
+        for change in ({"id": rows[1]["id"]}, {"format": "HTML"},
+                       {"url": rows[0]["url"].replace("www.data.qld.gov.au", "example.org")},
+                       {"url": rows[0]["url"].replace("dataset/", "dataset/elsewhere/")}):
+            changed = deepcopy(doc)
+            changed["result"]["resources"][0].update(change)
+            with self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(changed).encode())
+
+    def test_ed_declared_resource_count_must_cover_the_exact_list(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        dataset = doc["result"]
+        count = len(dataset["resources"])
+        control = reader.ed_quarters(json.dumps(doc).encode())
+        dataset["num_resources"] = count
+        self.assertEqual(reader.ed_quarters(json.dumps(doc).encode()), control)
+        for value in (count - 1, count + 1, float(count), str(count), True, False, None, {}, []):
+            dataset["num_resources"] = value
+            with self.subTest(count=value), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+
+    def test_ed_refuses_ambiguous_json_and_incomplete_envelopes(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        raw = json.dumps(doc)
+        for key in ("success", "title", "license_url", "resources", "id", "url", "format"):
+            field = json.dumps(key) + ":"
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                reader.ed_quarters(raw.replace(field, field + " null, " + field, 1).encode())
+        for addition in ('"error":{}', '"exceededTransferLimit":true', '"extra":NaN',
+                         '"extra":Infinity', '"extra":1e999'):
+            with self.subTest(addition=addition), self.assertRaises(ValueError):
+                reader.ed_quarters(("{" + addition + "," + raw[1:]).encode())
+
+    def test_ed_refuses_ambiguous_quarter_and_identifier_aliases(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        rows = doc["result"]["resources"]
+        selected = rows[2]
+        name = "ed_hosp_dec23.csv"
+        for alias in (name + "?a=1", name + "#download", name + "/", name.upper(),
+                      "ed%5fhosp_dec23.csv", "ed_hosp_dec23%2Ecsv"):
+            rows.append({**rows[4], "url": rows[4]["url"].replace("ed_hosp_dec25.csv", alias)})
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+            rows.pop()
+        for field, value in (("package_id", "another dataset"), ("state", "deleted")):
+            selected[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+            del selected[field]
+        unique = "abcdef00-0000-4000-8000-000000000002"
+        selected["url"] = selected["url"].replace(selected["id"], unique)
+        selected["id"] = unique
+        self.assertEqual(reader.ed_quarters(json.dumps(doc).encode())["2023Q4"], unique)
+        for other in (unique.upper(), unique.replace("-", ""), "{" + unique + "}"):
+            rows[4]["id"] = other
+            with self.subTest(other=other), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+
+    def test_ed_support_never_fetches_linked_csvs_or_keeps_catalogue_text(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        doc = self.ed_example()
+        missing = self.ed_example()
+        del missing["result"]["resources"][2]
+        for document, drift, expected in ((doc, None, 0), (missing, None, 1), ({}, None, 1),
+                                          (doc, "cc4", 1), (doc, "dictionary", 1), (doc, "catalogue", 1)):
+            bodies = {"cc4": b"deed", "dictionary": b"fields", "catalogue": json.dumps(document).encode()}
+            rows = [reader.Asset(a.name, a.kind, a.url, len(bodies[a.name]),
+                                 hashlib.sha256(bodies[a.name]).hexdigest()) for a in reader.ed_references()]
+
+            def fetch(asset, path):
+                path.write_bytes(bodies[asset.name] + (b"x" if asset.name == drift else b""))
+                return subprocess.CompletedProcess([], 0, b"200:1" if asset.name == "dictionary" else b"200")
+
+            with (tempfile.TemporaryDirectory() as temp, patch.object(reader, "ed_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch) as calls):
+                root = Path(temp)
+                output = root / "receipt.json"
+                result = reader.check(rows, output, {"source": "qld-ed-quarters"}, root)
+                self.assertEqual([call.args[0] for call in calls.call_args_list], rows)
+                self.assertEqual(result, expected)
+                self.assertEqual(list(root.iterdir()), [output])
+                receipt = json.loads(output.read_bytes())
+                self.assertFalse(receipt["source_exact"])
+                self.assertFalse(receipt["analytical_admission"])
+                self.assertFalse(receipt["calibration_authorised"])
+                self.assertFalse(receipt["publication_authorised"])
+                self.assertFalse(receipt["redistribution_authorised"])
+                self.assertEqual(receipt["hub_bytes_uploaded"], 0)
+                self.assertNotIn("do not copy", output.read_text())
+                self.assertNotIn("https://", output.read_text())
+                if drift or not document:
+                    self.assertIsNone(receipt["quarter_resources"])
+                elif result:
+                    self.assertIsNone(receipt["quarter_resources"]["2023Q4"])
+                else:
+                    self.assertEqual(receipt["status"], "quarter_references_matched_only")
+                    self.assertEqual(len(receipt["quarter_resources"]), 4)
+
+    def test_carrier_only_uses_six_exact_january_editions(self):
+        from tools import verify_archive_packet as reader
+        from tools import carrier_site_editions as original
+        from unittest.mock import patch
+
+        manifest = original.BASE / "sources.json"
+        self.assertEqual(reader.CARRIER_SHA, original.LOCK)
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), original.LOCK)
+        entries = json.loads(manifest.read_bytes())["sources"]
+        names = ["rkr.json", "guide.pdf"] + [
+            f"{carrier}-{year}.csv" for carrier in ("Optus", "Telstra") for year in range(2024, 2027)]
+        rows = reader.carrier_years()
+        self.assertEqual([a.name for a in rows], names)
+        self.assertEqual([a.kind for a in rows], ["catalogue", "support"] + ["original"] * 6)
+        for a in rows:
+            item = entries[a.name]
+            self.assertEqual((a.url, a.size, a.digest), (item["url"], item["bytes"], item["sha256"]))
+            self.assertTrue(a.url.startswith("https://data.gov.au/"))
+            command = reader.command(a, Path("body"))
+            self.assertEqual(command[command.index("--max-redirs") + 1], "0")
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
+              self.assertRaises(ValueError)):
+            reader.main("accc-site-years")
+        fetch.assert_not_called()
+        with tempfile.TemporaryDirectory() as temp, patch.object(reader, "fetch") as fetch:
+            root = Path(temp)
+            for bad in (rows[:-1], rows[::-1], rows + rows[:1], reader.power(), reader.select("phidu")):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt", {"source": "accc-site-years"}, root)
+            with self.assertRaises(ValueError):
+                reader.check(rows, root / "receipt", {"source": "aer-ergon-rin"}, root)
+            fetch.assert_not_called()
+
+    def test_carrier_schema_excludes_missing_years_and_unrecognised_flags(self):
+        from tools import verify_archive_packet as reader
+
+        header = ("Year,MNO,Latitude,Longitude,RFNSA ID,Co_funded,Co_contribution_program,Round,"
+                  "UMTS900,LTE700,NR3500\r\n")
+        data = "2024,Optus,-17,146,0123456,,,,Y,Y,\r\n"
+        body = (header + data).encode()
+        self.assertEqual(reader.band_fields(body, "Optus", 2024, 1),
+                         {"rows": 1, "reported_3g_fields": ["UMTS900"]})
+        no_field = body.replace(b"UMTS900", b"LTE2600")
+        self.assertEqual(reader.band_fields(no_field, "Optus", 2024, 1)["reported_3g_fields"], [])
+        for raw in (body.replace(b"2024", b"2025"), body.replace(b"Optus", b"Telstra"),
+                    body.replace(b",Y,Y,", b",N,Y,"), body + data.encode(),
+                    body.replace(b"UMTS900", b"LTE700"), body.replace(b"UMTS900", b"UMTS?")):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                reader.band_fields(raw, "Optus", 2024, 1)
+
+    def test_carrier_schema_rechecks_bytes_before_parsing_and_only_keeps_structure(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        raw = (b"Year,MNO,Latitude,Longitude,RFNSA ID,Co_funded,Co_contribution_program,Round,"
+               b"UMTS900,LTE700\r\n2024,Optus,-17,146,0123456,,,,Y,Y\r\n")
+        rows = reader.carrier_years()
+        first = rows[2]
+        manifest = reader.carrier_manifest()
+        manifest[first.name]["data_rows"] = 1
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for actual, expected in ((raw, raw), (raw + b"bad", raw), (b"bad", b"bad")):
+                asset = reader.Asset(first.name, "original", first.url, len(expected),
+                                     hashlib.sha256(expected).hexdigest())
+
+                def fake(row, path):
+                    path.write_bytes(actual)
+                    return subprocess.CompletedProcess([], 0, b"200")
+
+                with (patch.object(reader, "carrier_years", return_value=rows[:2] + [asset] + rows[3:]),
+                      patch.object(reader, "carrier_manifest", return_value=manifest),
+                      patch.object(reader, "band_fields", wraps=reader.band_fields) as parse,
+                      patch.object(reader, "fetch", side_effect=fake)):
+                    result = reader.observe(asset, root, screen="accc-site-years")
+                    self.assertEqual(parse.call_count, int(actual == expected))
+                    self.assertEqual("schema" in result, actual == raw)
+                    self.assertEqual("error" in result, actual == b"bad")
+                    self.assertNotIn("0123456", json.dumps(result))
+                    self.assertFalse(list(root.iterdir()))
+            for key in ("aer-ergon-rin", "unknown"):
+                with patch.object(reader, "fetch", side_effect=fake) as fail:
+                    with self.assertRaises(ValueError):
+                        reader.observe(first, root, screen=key)
+                    fail.assert_not_called()
+
+    def test_carrier_digest_and_schema_share_the_same_bounded_snapshot(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        raw = (b"Year,MNO,Latitude,Longitude,RFNSA ID,Co_funded,Co_contribution_program,Round,"
+               b"UMTS900,LTE700\r\n2024,Optus,-17,146,0123456,,,,Y,Y\r\n")
+        rows = reader.carrier_years()
+        first = rows[2]
+        asset = reader.Asset(first.name, "original", first.url, len(raw), hashlib.sha256(raw).hexdigest())
+        manifest = reader.carrier_manifest()
+        manifest[first.name]["data_rows"] = 1
+
+        def fake(row, path):
+            path.write_bytes(raw)
+            return subprocess.CompletedProcess([], 0, b"200")
+
+        original_open = Path.open
+        reads = []
+
+        def replace_before_second_open(path, mode="r", *args, **kwargs):
+            if path.name == "response" and mode == "rb":
+                if reads:
+                    with original_open(path, "wb") as handle:
+                        handle.write(raw.replace(b"UMTS900", b"UMTS850"))
+                reads.append(path)
+            return original_open(path, mode, *args, **kwargs)
+
+        with (tempfile.TemporaryDirectory() as temp,
+              patch.object(reader, "carrier_years", return_value=rows[:2] + [asset] + rows[3:]),
+              patch.object(reader, "carrier_manifest", return_value=manifest),
+              patch.object(reader, "fetch", side_effect=fake),
+              patch.object(Path, "open", replace_before_second_open)):
+            result = reader.observe(asset, Path(temp), screen="accc-site-years")
+            self.assertEqual(result["observed_bytes"], len(raw))
+            self.assertEqual(result["observed_sha256"], asset.digest)
+            self.assertEqual(result["schema"]["reported_3g_fields"], ["UMTS900"])
+            self.assertEqual(len(reads), 1)
+            reads.clear()
+            raw += b"x" * 1048577
+            oversized = reader.observe(asset, Path(temp), screen="accc-site-years")
+            self.assertEqual(oversized["error"], "structure_input_too_large")
+            self.assertIs(oversized["exact"], False)
+            self.assertNotIn("schema", oversized)
+
+    def test_carrier_structure_requires_catalogue_and_guide(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        rows = reader.carrier_years()
+        for missing in (None, 0, 1, 4):
+            def observe(item, scratch, *, screen=False):
+                hit = rows.index(item) != missing
+                result = dict(name=item.name, kind=item.kind, exact=hit)
+                if hit and screen:
+                    result["schema"] = {"rows": 123, "reported_3g_fields": []}
+                return result
+            with tempfile.TemporaryDirectory() as tmp, patch.object(reader, "observe", side_effect=observe) as test:
+                root = Path(tmp)
+                output = root / "receipt"
+                code = reader.check(rows, output, {"source": "accc-site-years"}, root)
+                receipt = json.loads(output.read_bytes())
+                self.assertEqual(code, int(missing is not None))
+                self.assertEqual(test.call_count, 8)
+                self.assertEqual(sum("schema" in r for r in receipt["observations"]),
+                                 0 if missing in (0, 1) else 6 - int(missing is not None))
+                self.assertIs(receipt["catalogue_exact"], missing != 0)
+                self.assertEqual(receipt["carrier_manifest_sha256"], reader.CARRIER_SHA)
+                for key in ("terms_exact", "publication_authorised", "analytical_admission",
+                            "service_dates_identified", "reliance_identified", "redistribution_authorised"):
+                    self.assertIs(receipt[key], False)
+                self.assertEqual(receipt["hub_bytes_uploaded"], 0)
+                self.assertEqual(receipt["status"], "annual_schema_matched_only" if code == 0
+                                 else "packet_incomplete_or_changed")
+
 
     def test_ergon_recovery_is_limited_to_the_reviewed_editions(self):
         from tools import verify_archive_packet as reader
@@ -966,6 +2030,19 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(upload["if"], "always()")
         self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/track21-silver-evidence/")
         self.assertNotIn("cp -r", script)
+        toggle = workflow["on"]["workflow_dispatch"]["inputs"]["census"]
+        self.assertEqual((toggle["type"], toggle["default"]), ("boolean", "false"))
+        for trigger in ("tests/verify_track21_census.py", "tests/qualify_public_pr3_5.py",
+                        "conductor/protocols/track21-census/**", "tools/verify_archive_packet.py",
+                        "conductor/verification/track-00-source-availability.json"):
+            self.assertIn(trigger, workflow["on"]["pull_request"]["paths"])
+        census, = [s for s in steps if "tests/verify_track21_census.py" in s.get("run", "")]
+        self.assertEqual(census["if"], "github.event_name == 'workflow_dispatch' && inputs.census")
+        self.assertEqual(census["env"], {"RUN_CENSUS": "${{ inputs.census }}"})
+        self.assertEqual(census["run"], "python -I -B tests/verify_track21_census.py")
+        self.assertLess(steps.index(census), steps.index(report))
+        self.assertTrue(any("python -I -B tests/test_track16_broadband_uomo_barriers.py" in
+                            s.get("run", "") and "if" not in s for s in steps))
 
     def test_every_workflow_has_unique_mapping_keys(self):
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
@@ -976,7 +2053,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         required = {
             "contracts": {"contracts"},
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
-                                                  "kairos-parity"},
+                                                  "kairos-parity", "cohort-parity", "mars-parity", "bounds-parity"},
             "outcomes-estimator": {"estimator"},
             "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},

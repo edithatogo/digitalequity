@@ -142,3 +142,199 @@ objects, changed documents, corrupted workbooks, unused strings and
 missing labels. To withdraw, revert this workflow option, selection,
 reader, tests and current source hashes together. Retain previous
 attempts.
+
+## Carrier annual editions
+
+Track 22 PR 1 can test six dates and carrier combinations against the
+[Track 08 inventory manifest](../conductor/verification/track-08-20261219/carrier-editions/sources.json).
+These are separate ACCC observations made on 31 January 2024, 2025 and
+2026 for Optus and Telstra. The Australian Competition and Consumer
+Commission's [Mobile Infrastructure Report release](https://data.gov.au/data/dataset/accc-mobile-infrastructure-report-data-release)
+catalogue identifies [CC BY 2.5 Australia](https://creativecommons.org/licenses/by/2.5/au/).
+See the [earlier edition review](../conductor/verification/track-08-20261219/carrier-editions/README.md)
+for guide v6, attribution and limits.
+
+Select `accc-site-years` in the manual main preflight. First compare the
+CKAN response and guide, then compare the six CSVs in carrier and year
+order. No redirects. A changed catalogue means the historical identity
+is unverified, even if the licence field happens to agree. Preserve the
+final response status for each object. A timeout or changed edition
+leaves the packet incomplete.
+
+For every structural check, count, hash and parse the same in-memory
+bytes. Bound the read by the locked size plus one MiB and an absolute
+16 MiB ceiling. The rule also covers the existing Queensland Census
+ZIP member and Ergon workbook checks. Other original files still use
+streaming hashes. No response is opened twice.
+
+Run the Track 08 carrier and vintage validation on each exact CSV only
+when both reference documents match. Compare the row count to the locked
+manifest. Return that count and the sorted UMTS and WCDMA field names
+from its header. Check the existing flag vocabulary. Preserve an empty
+field list as an absence of those columns. Neither a blank entry nor a
+missing column establishes the absence of 3G service. The receipt carries
+no coordinates, site identifiers, flag counts, customer data or matches.
+The scope excludes MOCN, programme records, coverage geometry and the
+ACMA technical archive.
+
+The success status `annual_schema_matched_only` requires all eight byte
+comparisons and all six structure checks. `terms_exact` remains false
+because this selection checks the catalogue and guide, without checking
+the legal code. Keep reuse review, redistribution, service dates, 3G
+reliance and Track 11 identification on hold. These annual editions cannot
+establish individual decommissioning dates or pre-shutdown exposure.
+Withdraw the selection, workflow option, focused tests, reader and current
+hashes together if an edition or its interpretation changes.
+
+## Queensland ED quarterly catalogue
+
+Track 22 PR 3 needs dates that include Cyclone Jasper in December 2023.
+The [previous Queensland ED release](../conductor/verification/track-09-20261219/ed-activity/verification.json)
+covers July 2025 to June 2026 only. Select `qld-ed-quarters` on trusted
+main to check whether the earlier source catalogue lists suitable links.
+The [Track 09 lock](../conductor/verification/track-09-20261219/ed-activity/source-lock.json)
+pins exactly three objects for this check. Compare the CC BY 4.0 deed,
+field dictionary and [Queensland Health catalogue](https://www.data.qld.gov.au/api/3/action/package_show?id=emergency-departments-quarterly-data)
+over HTTPS. The deed and catalogue require a direct response.
+[The first attempt](https://github.com/edithatogo/digitalequity/actions/runs/51983328626)
+and [the repeat](https://github.com/edithatogo/digitalequity/actions/runs/51984235501)
+matched both files. The dictionary returned HTTP 302 to each direct
+request, which stopped the check before it could read the catalogue.
+Both attempts remain failures. For that exact dictionary entry only,
+allow one HTTPS redirect from the publisher. Record its count and final
+status without retaining redirect URLs or headers. Require curl success,
+HTTP 200, all 13,361 bytes and the previously reviewed SHA-256 before
+looking at quarter links. Retain attribution to the State of Queensland
+(Queensland Health). The catalogue is read only when all three editions
+match. The workflow never follows links found in it.
+
+Look for one CSV resource for each period in the same dataset. The
+December 2022 quarter is the corresponding quarter one year earlier.
+September 2023 and March 2024 are the adjacent quarters. The December
+2023 quarter includes weeks before and after the cyclone. Even a
+validated quarterly count could not isolate event days.
+
+The check requires the publisher, licence link, dictionary URL and dataset
+identifier to agree. Each of the four expected download paths must contain
+its resource's unique ID. The Track 09 source reader rejects duplicate
+JSON keys, error envelopes and incomplete responses. Also check finite
+numbers, canonical resource IDs, package membership and the active state
+where declared. A declared resource count must be an integer matching the
+complete list, including unrelated entries. Compare decoded path basenames to detect duplicate
+filenames even with case differences, query strings, escapes and fragments.
+The link itself must match the exact expected spelling in the catalogue.
+
+Retain only the four quarter labels and public
+resource IDs alongside the edition checks. A null means no matching
+filename in this catalogue. It does not imply a facility was closed,
+a service was absent or a count was zero. Keep an ambiguous response,
+a changed edition, a missing period or a failed request as a failed run.
+The success status `quarter_references_matched_only` leaves
+`source_exact` false because no quarterly data was retrieved.
+
+Before using a CSV, check the exact edition, rights, reference period,
+facility register, coverage, definitions, suppression and any revisions
+independently. An ED attendance cannot establish an aeromedical retrieval,
+disruption or time to care. Calibration and redistribution stay on hold.
+Revert this workflow option with the parser, checks and live hashes if
+the assumptions change.
+
+## Jasper Landsat catalogue
+
+Select `dea-jasper` on the trusted manual workflow. The
+[primary protocol](../conductor/verification/continuation-20261218/hazards/jasper/protocol.json)
+and [technical control](../conductor/verification/continuation-20261218/hazards/jasper/control.json)
+fix the collection, window and 32-day matching rule. Verify the
+[lock](../conductor/verification/continuation-20261218/hazards/jasper/source-lock.json)
+and the recorded CC BY 4.0 legal code, Geoscience Australia product guide
+and five STAC responses. Match every original size and SHA-256.
+The workflow never follows links inside a catalogue or opens a raster.
+
+The [first](https://github.com/edithatogo/digitalequity/actions/runs/51991052819/job/160749140310)
+and [second](https://github.com/edithatogo/digitalequity/actions/runs/51992578960/job/160754015663)
+manual checks on 26 December returned HTTP 302 for every search.
+Both matched the legal code. The product guide had changed from
+83,450 to 85,153 bytes. Neither attempt verified the catalogue or
+the event calendar. Preserve both failures.
+
+Keep direct HTTPS for the legal code and guide. Only the five
+unmodified STAC requests may take one HTTPS redirect supplied by
+the publisher. Require a successful request and a final HTTP 200.
+Retain the number of redirects without saving headers or destination
+URLs. A different response to the same search remains a different
+edition. Even five matching responses cannot compensate for a changed
+product guide. Without all seven matches, leave the calendar empty.
+
+Only after all seven objects match, require complete, unambiguous
+catalogues. Refuse links to earlier or later pages. Any declared
+STAC context counts must agree with the top-level counts and every
+returned feature. Check each timestamp against the exact locked UTC
+request. Each end time is 13:59:59 UTC. Fractional seconds beyond
+that instant are outside the request even on the same Brisbane day.
+Compare the short searches with the November–December 2023
+search at the same Cairns bounding box in Brisbane time. Check the
+13–18 December event against 11–16 November, then the 19–26 December
+technical control against 17–24 November. Match final Tier 1 Landsat 8
+or 9 observations at the same platform, path and row. The control
+cannot replace the primary period. The receipt retains aggregate scene
+and pair counts. `matched_catalogue_calendar_only` confirms that check.
+An empty event search is a coverage gap. Even a matched pair needs
+independent common-grid and quality checks before a water comparison.
+
+The [original assessment](../conductor/verification/continuation-20261218/hazards/jasper/README.md)
+found an empty event search and no jointly clear cells for any of
+three control pairs. Do not interpret absent imagery as dry weather or
+use catalogue counts to estimate floods, outages or emergency needs.
+Source admission, calibration and redistribution remain on hold.
+Revert the new choice, reader, tests and live bindings together if
+withdrawing this check.
+
+## Medicare processing months
+
+Track 22 PR 2 asks whether the
+[Services Australia Medicare Statistics catalogue](https://data.gov.au/data/dataset/medicare-statistics)
+lists individual MBS item files around Cyclone Jasper and the October
+2024 network closure. The [earlier qualification](../conductor/verification/track-09-20261219/mbs-modality/review.json)
+covers November 2025 to October 2026 only.
+
+Use `sa-mbs-months` in the trusted main preflight. Require the
+[original manifest](../conductor/verification/track-09-20261219/mbs-modality/source-lock.json),
+CC BY 3.0 Australia deed, dataset landing page, Data.gov.au copyright
+notice, Services Australia terms and programme scope, then the catalogue.
+Every request requires direct HTTPS, status 200, exact length and SHA-256.
+Only an exact match across the six objects can trigger inspection.
+Check the registered 12 monthly entries and one overlapping half-year
+entry again using the [Track 09 reader](../tools/mbs_modality_support.py).
+Require text notes containing an exclusion marker and the reviewed
+item range. The interpretation of these exclusions comes from the
+frozen Track 09 review of that exact catalogue. The reader checks
+markers only. It does not interpret new wording.
+The catalogue explicitly names CC BY 3.0 Australia while `isopen` is false.
+Require both fields as reviewed. Keep rights and further use on hold.
+
+Look for individual monthly titles and canonical CSV paths from
+November 2023 to January 2024 and September through November 2024.
+Each window includes one adjacent month on either side. Require a
+unique active resource, matching dataset and resource IDs and positive
+byte count. Never download the links. Preserve the
+Commonwealth of Australia and Services Australia attribution recorded
+in the review. No endorsement is implied.
+
+Each `month_resources` value is the public resource ID or null if
+neither exact naming pattern was found. A missing listing under this
+rule does not establish that data are unavailable elsewhere. Reject
+error and truncation flags, conflicting resource UUIDs in decoded
+paths, and duplicate titles or basenames for the 13 registered
+editions and the six requested months. Compare case-insensitively
+for duplicates and require exact spelling for matches.
+If any reference check fails the mapping stays null. Six matches yield
+`month_references_matched_only`. There is no confirmation of service
+dates, item eligibility, allocation to a State, place of care,
+denominators or suppression. Processing months cannot establish
+exposure. Keep PBS, other item groups and all eligibility and
+interpretation decisions separate.
+
+The preflight emits aggregate status and identities only. No
+clinical data, remote write, redistribution or publication is approved.
+To roll back, remove this selection, the catalogue check and its tests,
+then restore the prior source bindings. Keep earlier receipts.

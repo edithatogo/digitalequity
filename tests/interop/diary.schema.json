@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unheld synthetic diary for the Kairos event log comparison v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "population_sha256",
+    "diary_sha256",
+    "epistemic_class",
+    "medallion_layer",
+    "public_promotion_hold",
+    "ipc_sha256",
+    "agents",
+    "slots",
+    "time_step_minutes",
+    "seed",
+    "output_schema",
+    "publication_authorised"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source": {
+      "const": "syspop.activity_diary.v1"
+    },
+    "population_sha256": {
+      "const": "c22c11c7c3667752078cd2ce6f5ed49dd74481e9bf9ac538a53b9e5e35194c1b"
+    },
+    "diary_sha256": {
+      "const": "ef7a5af1534cd3c411ad73c257cf72edf25e8c0f456659d080ab708dcde31bef"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "medallion_layer": {
+      "const": "silver"
+    },
+    "public_promotion_hold": {
+      "const": false
+    },
+    "ipc_sha256": {
+      "const": "5ae303089d325f56a66f32bd71059bf1a2da6b31dec7c152df84f9470b0cc13c"
+    },
+    "agents": {
+      "const": 100
+    },
+    "slots": {
+      "const": 300
+    },
+    "time_step_minutes": {
+      "const": 60
+    },
+    "seed": {
+      "const": 42
+    },
+    "output_schema": {
+      "const": "kairo_ecs.event_log.v2"
+    },
+    "publication_authorised": {
+      "const": false
+    }
+  }
+}

@@ -61,9 +61,36 @@ passing interop parity receipt verified).
   [Household fitting](../../../docs/household-fitting.md) checks the local
   count margins, convergence and integer allocation before a provider
   comparison. Preserve distinct integerisation policies.
+  - [~] Compare [row and column fitting](../../../docs/cohort-interop.md) against known fractional cells,
+    check the seeded integer totals separately and verify a small
+    synthetic population and diary with the pinned Syspop provider.
+    Keep all generated rows ephemeral and require the protected hold.
+  - [~] Pass the verified, unheld hourly diary through the pinned Kairos
+    scheduler. Compare the entire native v2 Arrow log twice and stop
+    protected records before scheduling. Keep cascade and valuation
+    qualification separate.
+  - [~] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
+    the frozen household examples with native Kairos dispatch and
+    committed resource occupancy. Keep presentations as discrete counts.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
   units and replay for the local example. Provider valuation and policy
   outcomes remain unqualified.
+  Verify the [pinned MARS provider](../../../docs/mars-prediction.md)
+  in its own Python runtime using
+  synthetic inputs, hinge and interaction model specifications, and
+  return predictions through Arrow IPC. Keep the Track 11 holds in the
+  consumer and treat fitting and threshold discovery as separate gates.
+  - [~] Compare five [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
+    with their known knots, each provider export and the 64 withheld
+    points per curve. Keep empirical thresholds, confidence intervals
+    and training equivalence outside this benchmark.
+  Compare the [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with exact enumerations
+  and the local sensitivity routine. Retain empty smoothness sets when
+  the pre-periods contradict the proposed restriction. This comparison
+  leaves confidence set equivalence and Manski provider support open.
+  - [~] Check the [bounded treatment assumptions](../../../docs/manski-support.md)
+    and missingness ranges against an independent four-mean enumeration.
+    Preserve incompatible sets, protected inputs and the Stage A gate.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.

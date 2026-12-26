@@ -33,10 +33,11 @@
   ],
   "active_slices": [
     "TRACK-21-PR-1",
-    "TRACK-21-PR-2",
+    "TRACK-21-PR-2"
+  ],
+  "completed_slices": [
     "TRACK-21-PR-3"
   ],
-  "completed_slices": [],
   "blocked_slices": [],
   "remaining_work": []
 }

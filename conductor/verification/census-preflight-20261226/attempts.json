@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "slice_id": "TRACK-21-PR-2",
+  "scope": "read_only_preflight_only",
+  "disposition": "held_missing_archive_and_embedded_terms",
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 51961969430,
+      "attempt": 1,
+      "job": 160657057067,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "job_completed_at": "2026-12-26T14:35:21Z",
+      "main_commit": "07b8b6c25015e16cc22e4adf88be29c864308441",
+      "run_created_at": "2026-12-26T14:34:43Z",
+      "artifact_id": 17917326680,
+      "archive_sha256": "adfb3d59a16b6c66c9e4fed6ed8cdeaa1a58dc321ea371175d1da483d79066be",
+      "receipt_sha256": "a9e58e96799fe95e5b0efb444a27d79130decc57a156ebea86310ae294a6b833",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "c6d1e100d48ea5a2956b9f4e4b733fc4a4430f5492e29be290b59ea8596bbd07",
+        "tools/verify_archive_packet.py": "4a9357ae99bb5beb012c1814bd65dee5f65ecac856de5b4c739cbb2780a2a08a"
+      },
+      "received_by": 177
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 51969925330,
+      "attempt": 1,
+      "job": 160682254986,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "job_completed_at": "2026-12-26T15:47:39Z",
+      "main_commit": "3718ba895ae2e82a3c4452f662e6a56041290d31",
+      "run_created_at": "2026-12-26T15:42:50Z",
+      "artifact_id": 17920059164,
+      "archive_sha256": "20900a7c44b961c57e0c928ca324cec970f81cbf6064e9fad0375829cc0478f3",
+      "receipt_sha256": "589e282c83cb75a3139f76b206f25a6670b27180f570ee4bdd6878b85df51548",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "c6d1e100d48ea5a2956b9f4e4b733fc4a4430f5492e29be290b59ea8596bbd07",
+        "tools/verify_archive_packet.py": "4a9357ae99bb5beb012c1814bd65dee5f65ecac856de5b4c739cbb2780a2a08a"
+      },
+      "received_by": 180
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "foundation_sha256": "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d",
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "expected_bytes": 12635378,
+        "expected_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+        "http_status": "503",
+        "id": "ABS_GCP2021_QLD_SA2",
+        "kind": "original"
+      }
+    ],
+    "publication_authorised": false,
+    "source": "abs-gcp-qld",
+    "source_exact": false,
+    "status": "packet_incomplete_or_changed",
+    "support_exact": null,
+    "terms_exact": false
+  },
+  "real_batch_executed": false,
+  "verified_edition_count": 0,
+  "publication_authorised": false,
+  "scientific_admission": false
+}

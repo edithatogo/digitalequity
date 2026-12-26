@@ -456,8 +456,16 @@
       "sha256": "41297eb6290b5c21122f2ee5fbf2a82b5a05c525b98483fb0e159629ed42a088"
     },
     {
+      "path": "tools/verify_adii_dashboard.py",
+      "sha256": "05e1cf1182aba1476b3848d43a45d4538cc40251a6fd4c27cae313e7a016e124"
+    },
+    {
+      "path": "tools/verify_adii_references.py",
+      "sha256": "bdd646d04ff53ef8cf84eb602f52016cb20ed3b0b4866c1adb42898e7199ad46"
+    },
+    {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "36f9f3f1a9ddf185a64afd0f88611e46dff3e9f564fbf319ca847f00194e2499"
+      "sha256": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
