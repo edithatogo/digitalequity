@@ -592,6 +592,8 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None,
         outcome.update(curl_exit=response.returncode, http_status=status.decode("ascii"))
         if response.returncode or status != b"200":
             return outcome
+        if not path.is_file():
+            return {**outcome, "error": "missing_response"}
         # Reuse the same bounded bytes for size, digest and any structural check.
         # Large files without a reader can still be hashed incrementally.
         body = None

@@ -73,10 +73,11 @@ def shape(fmt, raw):
     """Shallow container checks. Do not read worksheet cells or parse data rows."""
     if fmt == "CSV":
         header, sep, rest = raw.partition(b"\n")
-        if not sep or not rest.strip() or len(header) > 8192 or b"\x00" in raw:
+        header = header.removesuffix(b"\r")
+        if not sep or not rest.strip() or len(header) > 8192 or b"\r" in header or b"\x00" in raw:
             return False
         try:
-            fields, = csv.reader([header.decode("utf-8-sig").rstrip("\r")], strict=True)
+            fields, = csv.reader([header.decode("utf-8-sig")], strict=True)
         except (csv.Error, ValueError):
             return False
         return len(fields) == 15 and all(f.strip() for f in fields) and len(set(fields)) == 15
@@ -87,7 +88,7 @@ def shape(fmt, raw):
             names = book.namelist()
             return (len(names) == len(set(names)) and "[Content_Types].xml" in names
                     and "xl/workbook.xml" in names and "xl/worksheets/sheet1.xml" in names)
-    except (BadZipFile, ValueError):
+    except (BadZipFile, ValueError, NotImplementedError):
         return False
 
 
@@ -105,6 +106,7 @@ def download(period, url, output):
     intake.require_manual_main()
     return subprocess.run(command(period, url, output), capture_output=True, timeout=53, check=False)
 
+
 def observe(period, url, scratch):
     ref = reviewed()[period]
     result = dict(id=period, kind="candidate", resource_id=ref["id"], format=ref["format"],
@@ -121,6 +123,8 @@ def observe(period, url, scratch):
         result.update(http_status=status[1].decode(), redirects=int(status[2]), curl_exit=response.returncode)
         if response.returncode or status[1] != b"200":
             return result
+        if not path.is_file():
+            return {**result, "error": "missing_response"}
         with path.open("rb") as source:
             raw = source.read(LIMIT + 1)
         if not 0 < len(raw) <= LIMIT:
@@ -145,6 +149,8 @@ def catalogue(row, scratch):
         result["http_status"] = response.stdout.decode()
         if response.returncode or response.stdout != b"200":
             return result, None
+        if not path.is_file():
+            return {**result, "error": "missing_response"}, None
         raw = path.read_bytes()
         result.update(observed_bytes=len(raw), observed_sha256=digest(raw))
         if (len(raw), digest(raw)) != (row.size, row.digest):
@@ -190,8 +196,9 @@ def check(scratch, receipt, identity):
         rows.append(observe(period, url, scratch))
         save("files_pending")
     files = rows[3:]
+    identities = {r["observed_sha256"] for r in files if r["shape_checked"]}
     if (len(files) != 4 or not all(r["shape_checked"] for r in files)
-            or len({r["observed_sha256"] for r in files}) != 4):
+            or len(identities) != 4 or identities.intersection(r["observed_sha256"] for r in rows[:3])):
         save("file_identity_or_format_incomplete")
         return 1
     save("four_file_identities_observed_only")

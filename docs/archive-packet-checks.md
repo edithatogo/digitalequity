@@ -396,17 +396,20 @@ The transfer limit is 4 MiB per file.
 Record HTTP status, transport exit, redirect count, size and digest where
 available. A workbook should have a ZIP directory with distinct names,
 content types, a workbook and a first sheet. Do not open the sheet.
-A CSV should have a single UTF-8 header line of up to 8,192 bytes,
+A CSV should have one UTF-8 header line of up to 8,192 bytes excluding
+one LF or CRLF line ending, no other carriage returns in that header,
 15 distinct nonempty fields and content after it. Do not extract any
 data row. These shallow checks can reject an older format and cannot
 authenticate a file or its schema. Require four different body digests
-and all four format checks to finish the observation. Any mismatch,
-missing response or incomplete set fails the job. Withhold file contents,
-titles, URLs, headers and cells from the receipt.
+outside the three reference digests and all four format checks to finish
+the observation. Keep the transport result if a successful request
+leaves no file. Any mismatch, missing response or incomplete set fails
+the job. Withhold file contents, titles, URLs, headers and cells from
+the receipt.
 
 Even a successful observation leaves `source_exact` false. It establishes
 neither stability across attempts nor dates, attendance, coverage,
 governance or rights for analysis. Reproduce the bytes independently
 before seeking a separate period and schema review. To withdraw this
-option revert the new reader, workflow step, tests and current bindings
-together. Keep the label and exact-link evidence.
+option, revert the new reader, shared missing-file check, workflow
+step, tests and current bindings together. Keep the label and exact-link evidence.

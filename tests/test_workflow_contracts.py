@@ -1152,6 +1152,32 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertFalse(ed.shape("CSV", file.getvalue()))
         self.assertFalse(ed.shape("XLSX", sample))
 
+    def test_ed_csv_counts_bytes_without_the_line_ending(self):
+        from tools import verify_ed_editions as ed
+
+        prefix = b"".join(f"field{i},".encode() for i in range(14))
+        for width in (8191, 8192, 8193):
+            header = prefix.ljust(width, b"x")
+            for ending in (b"\n", b"\r\n"):
+                with self.subTest(width=width, ending=ending):
+                    self.assertEqual(ed.shape("CSV", header + ending + b"other"), width <= 8192)
+        for header in (prefix + b'"line\rbreak"', prefix + b"last\r\r", prefix + b"last\rnew"):
+            with self.subTest(header=header):
+                self.assertFalse(ed.shape("CSV", header + b"\nother"))
+
+    def test_ed_unsupported_workbook_directory_is_a_failed_shape(self):
+        from io import BytesIO
+        import zipfile
+        from tools import verify_ed_editions as ed
+
+        file = BytesIO()
+        with zipfile.ZipFile(file, "w") as z:
+            for member in ("[Content_Types].xml", "xl/workbook.xml", "xl/worksheets/sheet1.xml"):
+                z.writestr(member, "unused")
+        data = bytearray(file.getvalue())
+        data[data.index(b"PK\x01\x02") + 6] = 255
+        self.assertFalse(ed.shape("XLSX", bytes(data)))
+
     def test_ed_file_requests_are_fixed_and_transport_is_bounded(self):
         from tools import verify_ed_editions as ed
         from unittest.mock import patch
@@ -1203,10 +1229,16 @@ class MaintenanceProfileTests(unittest.TestCase):
         header = (",".join("name" + str(i) for i in range(15)) + "\nDO-NOT-RETAIN").encode()
         cases = [output.getvalue(), header+b"1", header+b"2", header+b"3"]
         targets = list(labels["periods"])
+        missing_ids = {"missing_cc4": "cc4", "missing_fields": "dictionary", "missing_listing": "catalogue",
+                       "missing_candidate": "2023Q4"}
 
-        def run(bad):
+        def run(bad, blobs, refs):
+            if bad == "dictionary_copy":
+                blobs[1] = cases[0]
+                refs[1] = replace(refs[1], digest=ed.digest(cases[0]), size=len(cases[0]))
             def support(asset, path):
-                path.write_bytes(b"changed" if asset.name == bad else blobs[refs.index(asset)])
+                if asset.name != missing_ids.get(bad):
+                    path.write_bytes(b"changed" if asset.name == bad else blobs[refs.index(asset)])
                 return subprocess.CompletedProcess([], 0, b"200:1" if asset.name == "dictionary" else b"200")
 
             def get(period, url, path):
@@ -1228,7 +1260,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                         summary = b"200:2"
                     if bad == "http":
                         summary = b"404:0"
-                path.write_bytes(data)
+                if period != missing_ids.get(bad):
+                    path.write_bytes(data)
                 return subprocess.CompletedProcess([], 1 if bad == "exit" else 0, summary)
 
             with (tempfile.TemporaryDirectory() as folder,
@@ -1247,7 +1280,10 @@ class MaintenanceProfileTests(unittest.TestCase):
                             "source_exact", "care_approval", "reference_period_verified"):
                     self.assertIs(result[key], False)
                 self.assertEqual(result["hub_bytes_uploaded"], 0)
-                total = 0 if bad in {"cc4", "dictionary", "catalogue"} else 4
+                if bad in missing_ids:
+                    absent, = [r["id"] for r in result["observations"] if r.get("error") == "missing_response"]
+                    self.assertEqual(absent, missing_ids[bad])
+                total = 0 if missing_ids.get(bad, bad) in {"cc4", "dictionary", "catalogue"} else 4
                 self.assertEqual(request.call_count, total)
                 self.assertEqual(len(result["observations"]), 3 + total)
                 if not bad:
@@ -1256,9 +1292,9 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      [ed.digest(b) for b in cases])
 
         for reason in (None, "cc4", "dictionary", "catalogue", "duplicate", "html", "too_big", "empty",
-                       "http", "twice", "exit", "deadline"):
+                       "http", "twice", "exit", "deadline", *missing_ids, "dictionary_copy"):
             with self.subTest(reason=reason):
-                run(reason)
+                run(reason, blobs.copy(), refs.copy())
 
     def test_ed_metadata_uses_only_the_three_locked_public_references(self):
         from tools import verify_archive_packet as reader
