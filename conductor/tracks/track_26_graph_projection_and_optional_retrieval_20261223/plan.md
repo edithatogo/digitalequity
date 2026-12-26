@@ -1,6 +1,7 @@
 # TRACK-26 — Plan
 
-Status: **in_progress**. Prerequisites are accepted bounded receipts, not whole-track completion. Do not mark completed on specification alone.
+Status: **completed** for the synthetic example. Each slice has its own
+receiving decision. Scientific and release gates remain separate.
 
 ## Slice 1 — `TRACK-26-PR-1`: Minimal temporal graph contracts and projection
 
@@ -35,10 +36,13 @@ Prerequisites: `TRACK-26-PR-2`.
 The [protocol](retrieval/protocol.md) defines the controlled questions,
 independent adjudication and decision rule. The [three reviewers](retrieval/adjudication.json)
 agreed on the [frozen answers](retrieval/answers.txt) before retrieval
-implementation. Retain all 26 valid questions, six refusals and 121
-question and edge pairs. The [local comparison](../../../docs/temporal-lookup.md)
-supports the SQL baseline on this fixture. Check the exact candidate
-against the independent key again in Actions before reception.
+implementation. The [local comparison](../../../docs/temporal-lookup.md)
+and [hosted replay](https://github.com/edithatogo/digitalequity/actions/runs/51974111680)
+agree on all 26 valid questions, six refusals and 121 question and
+edge pairs. The answers, index and table contents matched while the
+Rust binary and source revision differed. Apply the preregistered
+rule and keep fixed SQL and exact words on this fixture. Defer vector
+and hybrid services. See the [decision and limits](../../verification/track-26-20261226/README.md).
 
-- [~] Pre-register evidence questions and independently adjudicated answers. Compare SQL/lexical, traversal, and only justified vector/hybrid variants; measure accuracy/provenance, coverage, precision/recall, latency, cost, maintenance, reproducibility and rights. Adopt simplest passing or defer; no mandatory model or database.
-- [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [x] Pre-register evidence questions and independently adjudicated answers. Compare SQL/lexical, traversal, and only justified vector/hybrid variants; measure accuracy/provenance, coverage, precision/recall, latency, cost, maintenance, reproducibility and rights. Adopt simplest passing or defer; no mandatory model or database.
+- [x] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.

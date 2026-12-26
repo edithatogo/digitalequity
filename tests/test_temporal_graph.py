@@ -17,6 +17,49 @@ class TemporalGraphTests(unittest.TestCase):
         self.doc = strict_json(graph.FIXTURE / "network.json")
         self.source = strict_json(graph.INVENTORY)["sources"][0]["receipt"]
 
+    def test_decision_binds_both_receiving_gates_and_three_equivalent_replays(self):
+        import temporal_lookup as lookup
+
+        path = lookup.ROUTE_DECISION.with_name("pr3-lookup-decision.json")
+        self.assertEqual(sha256(path), "61b03422d9f25b474fa242f04e084c939d7bc63253bdc0e172be055628f521d7")
+        receipt = strict_json(path)
+        self.assertEqual(receipt["decision"], "keep_sql")
+        self.assertTrue(receipt["synthetic"])
+        for key in ("scientific_admission", "publication_authorised", "care_approval",
+                    "production_serving", "raw_redistribution_authorised", "external_outreach"):
+            self.assertIs(receipt[key], False)
+        prereg, comparison = receipt["receiving_decisions"]
+        self.assertEqual(prereg["main_commit"], comparison["base_commit"])
+        self.assertEqual((prereg["pr"], comparison["pr"]), (182, 183))
+        for record in (prereg, comparison):
+            checks = record["required_check_runs"]
+            self.assertEqual(len({j["name"] for j in checks}), 11)
+            self.assertTrue(all(j["app"] == 15368 and j["conclusion"] == "success" for j in checks))
+            self.assertEqual([j["name"] for j in checks if j["completed_at"] > record["merged_at"]],
+                             record["checks_after_merge"])
+            self.assertEqual(record["open_review_threads_at_reception"], 0)
+            self.assertEqual(len({r["run_id"] for r in record["panels"]}), 3)
+            self.assertTrue(all(r["disposition"] == "pass" for r in record["panels"]))
+        for name, checksum in receipt["accepted_files_sha256"].items():
+            if name.startswith(("fixtures/", "tools/", "conductor/", "tests/verify_track26_")):
+                self.assertEqual(sha256(graph.ROOT / name), checksum)
+        self.assertEqual(receipt["hosted_check"]["conclusion"], "success")
+        self.assertEqual(receipt["hosted_check"]["name"], "synthetic-silver")
+        self.assertEqual(receipt["hosted_check"]["trigger"], "pull_request")
+        header, _ = lookup.protocol()
+        answers = lookup.answer_key(header)
+        self.assertEqual(receipt["quality"], lookup.grade(answers, answers))
+        self.assertEqual(receipt["response_sha256"], lookup.digest(answers))
+        self.assertEqual([r["location"] for r in receipt["replays"]], ["local", "local", "hosted"])
+        for replay in receipt["replays"]:
+            self.assertEqual(replay["deterministic_sha256"], receipt["deterministic_sha256"])
+            self.assertEqual(set(replay["times"]), {"sql", "walk"})
+            for metrics in replay["times"].values():
+                self.assertEqual(metrics["builds"], 10)
+                self.assertEqual(metrics["lookups"], 6400)
+                self.assertLessEqual(metrics["max_build_ns"], 5_000_000_000)
+                self.assertLessEqual(metrics["max_warm_p95_ns"], 50_000_000)
+
     def test_receiving_chronology_and_adjudication_precede_retrieval(self):
         import temporal_routes as routes
 
