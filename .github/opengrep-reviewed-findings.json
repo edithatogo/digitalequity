@@ -8,6 +8,10 @@
       "sha256": "3faf49c95e47d9bd08a40afe2efebbd28cad3f93b9cbaea83a09f46044c56f53"
     },
     {
+      "path": "tools/access_routes.py",
+      "sha256": "7644d35b75c1c38e0029b41de95f85d8bbf1f53baf53e6e8f5c58f8ad9458c82"
+    },
+    {
       "path": "tools/acquire_descriptive_sources.py",
       "sha256": "7599a0e61be0e45edff5e9ac5836c736bb4825b97999750ca165d9fd9b18de25"
     },
