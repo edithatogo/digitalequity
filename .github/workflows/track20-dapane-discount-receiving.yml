@@ -258,7 +258,8 @@ jobs:
           test "$(git -C .provider-kairos rev-parse HEAD)" = 9cae22be79cd1eb103263bc1796fd174d6974378
           echo '347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417  .provider-kairos/Cargo.lock' | sha256sum -c -
           rustup toolchain install 1.99.1 --profile minimal
-          cargo fetch --locked --target x86_64-unknown-linux-gnu --manifest-path .provider-kairos/Cargo.toml
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/kairos-provision" CARGO_PROFILE_DEV_DEBUG=0
+          cargo build --locked --lib --jobs 2 -p kairo-ecs-des --manifest-path .provider-kairos/Cargo.toml
       - name: Check exact dispatch order and replay offline
         run: |
           set -euo pipefail
