@@ -74,12 +74,16 @@ class WheelAdmissionTests(unittest.TestCase):
             wheels.wheel_lock(self.cache, self.package)
 
     def test_symlinks_and_additional_files(self):
-        link = self.cache / "link"
-        link.symlink_to(self.file)
+        source = self.directory() / self.file.name
+        self.file.rename(source)
+        self.file.symlink_to(source)
         with self.assertRaisesRegex(ValueError, "unexpected"):
             wheels.wheel_lock(self.cache, self.package)
-        link.unlink()
-        link.write_bytes(b"extra")
+        self.file.unlink()
+        self.file.hardlink_to(source)
+        self.assertEqual(wheels.wheel_lock(self.cache, self.package),
+                         f"a==1 --hash={self.sha}\n")
+        (self.cache / "extra").write_bytes(b"extra")
         with self.assertRaisesRegex(ValueError, "unexpected"):
             wheels.wheel_lock(self.cache, self.package)
 

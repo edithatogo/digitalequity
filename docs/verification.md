@@ -83,8 +83,9 @@ uv export --offline --locked --python "$py" --all-groups --no-emit-project \
 
 On a disconnected target, set `cache` to that external directory. Start
 with a fresh `.venv` created as above. The checker needs only the standard
-library. It rejects missing, unexpected, duplicate, linked or changed wheel
-files. Pip checks platform tags, dependency resolution and hashes again.
+library. It rejects missing, unexpected, duplicate, symbolically linked or
+changed wheel files. Hard links to regular files pass the same byte checks.
+Pip checks platform tags, dependency resolution and hashes again.
 
 ```sh
 set -eu
