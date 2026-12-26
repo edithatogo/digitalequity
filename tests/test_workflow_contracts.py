@@ -349,7 +349,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
-                                             "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months"])
+                                             "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
+                                             "adii-fnq"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -385,7 +386,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
-                                     if key != "ookla-2025q1") + ")")
+                                     if key not in ("ookla-2025q1", "adii-fnq")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -407,6 +408,15 @@ class MaintenanceProfileTests(unittest.TestCase):
                       workflow["on"]["pull_request"]["paths"])
         self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
         self.assertEqual(step["run"], 'python -I -B tools/verify_archive_packet.py "$GROUP"')
+        dashboard = "tools/verify_adii_dashboard.py"
+        for watched in (dashboard, "tools/adii_lga.py", "tests/test_adii_lga.py",
+                        "conductor/protocols/track07-adii-2024-lock.json",
+                        "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        regional, = [s for s in steps if dashboard in s.get("run", "")]
+        self.assertEqual(regional["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'adii-fnq'")
+        self.assertEqual(regional["run"], "python -I -B tools/verify_adii_dashboard.py")
+        self.assertNotIn("env", regional)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])

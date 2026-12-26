@@ -456,6 +456,10 @@
       "sha256": "41297eb6290b5c21122f2ee5fbf2a82b5a05c525b98483fb0e159629ed42a088"
     },
     {
+      "path": "tools/verify_adii_dashboard.py",
+      "sha256": "87ebdeae60224f54570a625c8cd038b5c67129279dcee1872ed21f0b8a200b7d"
+    },
+    {
       "path": "tools/verify_archive_packet.py",
       "sha256": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255"
     },
