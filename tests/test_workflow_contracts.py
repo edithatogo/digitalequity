@@ -227,7 +227,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         self.assertEqual(set(workflow["on"]), {"pull_request", "workflow_dispatch"})
         choice = workflow["on"]["workflow_dispatch"]["inputs"]["source"]
-        self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health"])
+        self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
+                                             "abs-geography", "mbsp", "phidu", "aihw-deaths"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -256,8 +257,15 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(len(recovery), 3)
         self.assertEqual({s["if"] for s in recovery}, {
             "github.event_name == 'workflow_dispatch' && inputs.source == '" + value + "'"
-            for value in choice["options"]
+            for value in choice["options"][:3]
         })
+        driver = "tools/verify_archive_packet.py"
+        self.assertIn(driver, workflow["on"]["pull_request"]["paths"])
+        step, = [s for s in steps if driver in s.get("run", "")]
+        self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
+                         " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]) + ")")
+        self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
+        self.assertEqual(step["run"], 'python -I -B tools/verify_archive_packet.py "$GROUP"')
         for step in recovery:
             run = step["run"]
             for boundary in ("--proto '=https'", "--proto-redir '=https'", "--retry 2",
@@ -269,6 +277,94 @@ class MaintenanceProfileTests(unittest.TestCase):
         upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
         self.assertEqual(upload["if"], "always()")
         self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/hf-source-preflight/")
+
+    def test_remaining_preflight_accounts_for_9_originals_and_their_evidence(self):
+        from tools import verify_archive_packet as reader
+
+        first, second = (json.loads((verify.ROOT / "conductor/protocols" / name).read_bytes())
+                         for name in ("hf-raw-archive-intake-20261223.json",
+                                      "hf-raw-archive-intake-tranche2-20261223.json"))
+        expected = [row for row in first["assets"]
+                    if row["source_id"].startswith(("ABS_ASGS", "ABS_MB_"))] + second["assets"]
+        groups = {key: reader.select(key) for key in reader.GROUPS}
+        self.assertEqual({key: len(rows) for key, rows in groups.items()},
+                         {"abs-geography": 5, "mbsp": 8, "phidu": 4, "aihw-deaths": 5})
+        all_rows = [row for group in groups.values() for row in group]
+        self.assertEqual(len({row.name for row in all_rows}), 22)
+        self.assertCountEqual([row.name for row in all_rows if row.kind == "terms"],
+                              ["ABS_GEO_TERMS", "MBSP_fnq_terms.json", "PHIDU_terms",
+                               "AIHW_terms", "AIHW_definitions_terms"])
+        self.assertCountEqual([row.name for row in all_rows if row.kind == "original"],
+                              [row["source_id"] for row in expected])
+        self.assertCountEqual([row.name for row in all_rows if row.kind != "original"],
+                              [row["id"] for row in second["supporting_evidence"]] + ["ABS_GEO_TERMS"])
+        self.assertFalse({row.name for row in all_rows} & {h["source_id"] for h in second["held_assets"]})
+        geo = verify.ROOT / "conductor/verification/continuation-20261218/sources/track07-geography-national.json"
+        self.assertCountEqual([(row.size, row.digest) for row in groups["abs-geography"]],
+                              [(row["bytes"], row["sha256"]) for row in json.loads(geo.read_bytes())["sources"]])
+        for source in expected:
+            group, = [rows for rows in groups.values()
+                      if source["source_id"] in [row.name for row in rows]]
+            original, = [row for row in group if row.name == source["source_id"]]
+            self.assertEqual((original.url, original.size, original.digest),
+                             (source["source_url"], source["bytes"], source["sha256"]))
+            self.assertIn((source["terms_url"], source["terms_sha256"]),
+                          [(row.url, row.digest) for row in group if row.kind == "terms"])
+        with self.assertRaises(ValueError):
+            reader.select("held_assets")
+
+    def test_preflight_compares_full_bytes_and_preserves_failed_observations(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        data = b"synthetic edition"
+        digest = hashlib.sha256(data).hexdigest()
+        rows = [reader.Asset(kind, kind, "https://example.invalid/test", len(data), digest)
+                for kind in ("original", "terms", "support")]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            receipt = root / "receipt.json"
+            for status in ("passed", "changed", "missing", "timeout", "partial"):
+                attempts = []
+
+                def fake_run(args, **kwargs):
+                    self.assertEqual(args[:2], ["curl", "-q"])
+                    self.assertIn("--max-filesize", args)
+                    self.assertEqual(args[args.index("--proto") + 1], "=https")
+                    self.assertEqual(args[args.index("--proto-redir") + 1], "=https")
+                    path = Path(args[args.index("--output") + 1])
+                    self.assertNotEqual(path.parent, receipt.parent)
+                    attempts.append(path)
+                    if status == "timeout" and len(attempts) == 1:
+                        raise subprocess.TimeoutExpired("curl", 50)
+                    if status == "missing" and len(attempts) == 3:
+                        return subprocess.CompletedProcess(args, 22, b"403")
+                    path.write_bytes(b"X" * len(data) if status == "changed" and len(attempts) == 2 else data)
+                    return subprocess.CompletedProcess(args, 0, b"206" if status == "partial" else b"200")
+
+                with self.subTest(status=status), patch.object(reader.subprocess, "run", side_effect=fake_run):
+                    code = reader.check(rows, receipt, {"source": "fixture"}, root)
+                    result = json.loads(receipt.read_bytes())
+                    self.assertEqual(code, 0 if status == "passed" else 1)
+                    self.assertEqual(len(result["observations"]), 3)
+                    self.assertEqual(result["source_exact"], status not in ("timeout", "partial"))
+                    self.assertEqual(result["terms_exact"], status not in ("changed", "partial"))
+                    self.assertEqual(result["support_exact"], status not in ("missing", "partial"))
+                    self.assertIs(result["publication_authorised"], False)
+                    self.assertIs(result["analytical_admission"], False)
+                    self.assertEqual(result["hub_bytes_uploaded"], 0)
+                    self.assertNotIn(data, receipt.read_bytes())
+                    self.assertNotIn("example.invalid", receipt.read_text())
+                    self.assertEqual(list(root.iterdir()), [receipt])
+
+    def test_manual_packet_check_cannot_start_from_an_ordinary_checkout(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        with patch.dict(reader.os.environ, {}, clear=True), patch.object(reader.subprocess, "run") as call:
+            with self.assertRaises(ValueError):
+                reader.main("abs-geography")
+            call.assert_not_called()
 
     def test_health_preflight_reconciles_each_zip_and_its_own_terms(self):
         from tools import health_descriptive as health
