@@ -8,7 +8,8 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "3736c70da046d6f53755db8ea925b47ee4b747d5c2351bcb52d6ec1bbca96ea5",
+    ".github/opengrep-reviewed-findings.json": "2079201da4b49e7183c2baf372736ca51faa923eee52812f52b400bf2a32c83c",
+    ".github/workflows/publish-hf.yml": "df106bcf228e9f309b5aee108f3b79069d05c6859b51e9f00c6b27b4ad13974c",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "069decab123188d9809c58220bf8588f67d34ac27d89a0f3d836c6e8341fcd6f",
     ".github/workflows/track21-silver-qualification.yml": "e35b39cf666eb60c2d474694138a2de867eb8370508d5e0ba186d1a9de3a957d",
@@ -28,12 +29,12 @@
     "tests/cli_logging.rs": "19d72e140def8133fdd836c0558469899e8590cf2ce80948a77fec756def0b60",
     "tests/interop/record_parity.sh": "6abb27788cbb9d70c0ba776c2fd6373f6fae86810bc04c01084e26d8cb7482ef",
     "tests/test_adii_context.py": "3e2c1ed2f1df41621752a6e368b0a44dbb7002c471b3566cef77f7bf2552cbf3",
-    "tests/test_continuation_registry.py": "9379605ec57bda4f8c39c01131716a02ae957f90897f163162740e3649811b15",
+    "tests/test_continuation_registry.py": "bac8fade4a66d5ce67f9379aa7b3b516ebcec9bf758a5e94e8ccd6afa72b317c",
     "tests/test_frontier_roadmap.py": "4005d1eda758284e0d12c6f4977d5c30d9083442a07d86de05b240d51288cd44",
     "tests/test_prepare_medallion_registration.py": "e670e2338ac9f0e165fd867360475570e4be729697b01dac817f47dc206ac399",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
     "tests/test_study01_support.py": "c6a235add620107d9ff550c57160cc7fcbfd9d94d9b9efd81a9eef9890a36de3",
-    "tests/test_workflow_contracts.py": "79cf48815c003e4746213c9724a5982057bfcd480f8e96360ed879e014a33b05",
+    "tests/test_workflow_contracts.py": "3bb2dfaa2fa46c884d3e2a9c3cc00112b970b5ce2c69e0c8fbaa9b53bc6acba9",
     "tests/verify_track20_dapane_discount_interop.py": "e16ffe98290fa76f0c5532bb4829c707a7e81f8dbb4b9536c560e3e1b0eea7ad",
     "tests/verify_track20_voiage_evppi_interop.py": "f189d0f2c19b2b4f22dc729f82cbdfdce11fe2655c49b78c2fb8736fbbde740d",
     "tests/verify_track21_adii_tabular.py": "dc70aa7e68815daa60a014487b3aaf7997b2f1a56cb0974085cd7bd89e065d2a",
@@ -43,10 +44,11 @@
     "tools/study01_health.py": "ea0ceff08034516763e678ff1d7c7e527450d33f3dca3ce753cc3067d1c6fd10",
     "tools/study01_support.py": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe",
     "tools/verify.py": "fea4c13ead5ff4ca9abb5d875e1eecc9338241c9b4d15985081945d6ac4dfe46",
+    "tools/verify_archive_packet.py": "a04a7937efabd6a14928243a178b4098d4209809102139baca4c72c9034a86d0",
     "tools/verify_python_wheels.py": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a",
     "uv.lock": "c05e9ad80aad3c3a2434558aebc28730f8c21ebbf09a6685dce420ded836429c"
   },
   "scientific_acceptance": false,
   "authorises_release": false,
-  "declared_tool_count": 111
+  "declared_tool_count": 112
 }
