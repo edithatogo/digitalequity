@@ -183,7 +183,7 @@ descriptive work. Optional studies do not hold up Track 14 reporting.
 | TRACK-15-PR-3 | Distribution | TRACK-15-PR-2 | completed; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
 | TRACK-15-PR-4 | Verification harness and CI observation | TRACK-15-PR-2 | completed; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
 | TRACK-15-PR-5 | Cumulative maintenance adoption | TRACK-15-PR-4 | in_progress; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
-| TRACK-15-PR-6 | Medallion catalogue and lineage verification | TRACK-15-PR-4 | in_progress; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md#phase-6--track-15-pr-6--medallion-catalogue) |
+| TRACK-15-PR-6 | Medallion catalogue and lineage verification | TRACK-15-PR-4 | completed; [native reception](./verification/native-reception-20261226/README.md) |
 
 On 20 December 2026 the user prioritised infrastructure and medallion
 completion using existing dependencies. PR-6 extends Track 15 independently

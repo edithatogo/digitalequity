@@ -19,6 +19,12 @@ STAGE_B_MAIN = "aa70411cd404962d5f185320fcf8f179cb4834cc"
 RECEIVING_BASELINE = "d550f352435fca5fd7614a823660be37f7aa496b"
 INFRASTRUCTURE_BASELINE = "742bfb5381011ccde018887455d9490dfbdbe786"
 MAINTENANCE_BASELINE = "4017db5d2aaa30b5b49ec595481f04f6e5656480"
+NATIVE_PLAN_INPUTS = (
+    "conductor/tracks/track_15_repository_standards_20261218/index.md",
+    "conductor/tracks/track_15_repository_standards_20261218/metadata.json",
+    "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+    "docs/medallion.md",
+)
 PRIVACY_ADOPTION_BASELINE = "2c9ec7299cf1c1add4d9ff16bfed2dffd54caaf8"
 PRIVACY_ADOPTION_CATALOGUE_SHA256 = "1ef441741e7bac57a2374ccba25e32329614d90749c7f3535e9262137f3d1e22"
 OPENGREP_REVIEW_URL = "https://github.com/edithatogo/digitalequity/pull/52#issuecomment-7879229377"
@@ -79,9 +85,10 @@ class HistoricalSourceTests(unittest.TestCase):
             "frontier/dapane_adapter.py", "frontier/track11_pr2a_audit.py",
             "frontier/voiage_decision_analytics.py", ".github/opengrep-reviewed-findings.json",
         )
+        self.reviewed_inputs += NATIVE_PLAN_INPUTS
         for name in self.reviewed_inputs:
             path = self.root / name
-            path.parent.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(self.original)
         self.immutable_inputs = (
             "frontier/unrelated.py",
@@ -98,6 +105,8 @@ class HistoricalSourceTests(unittest.TestCase):
             ".markdownlint-cli2.jsonc",
             "requirements-description.txt.backup",
             "config/requirements-description.txt",
+            "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+            "docs/medallion.md.backup",
         )
         for name in self.immutable_inputs:
             path = self.root / name
@@ -295,6 +304,47 @@ class ContinuationRegistryTests(unittest.TestCase):
 
 class PublicReceiptTests(unittest.TestCase):
     """Bind historical reviews to their Git source and unchanged receipt bytes."""
+
+    def test_native_reception_is_bound_to_two_distinct_synthetic_builds(self):
+        plan = json.loads((BASE / "architecture-plan.json").read_bytes())
+        slices = {s["id"]: s for s in plan["pull_request_slices"]}
+        work = slices["TRACK-15-PR-6"]
+        self.assertEqual(work["status"], "completed")
+        self.assertEqual(work["verification"], "verification/native-reception-20261226/README.md")
+        root = (BASE / work["verification"]).parent
+        self.check_current_files(root, {
+            "51930238503.json": "893a61d5a8ece1d30b9fe16db2ca3182c9aca053a2e34c29bdb125d711352231",
+            "51935218267.json": "4f0a41870d016b03376cb5b29f333566937db5624db2df2380de933f66854f29",
+        })
+        seen, binaries = set(), set()
+        for run, revision in (
+            (51930238503, "8e62cc269663fbe7e85503e1be1eac36b981681d"),
+            (51935218267, "ebe056d484742353fbf8e62463c82b663115bc2c"),
+        ):
+            receipt = json.loads((root / f"{run}.json").read_bytes())
+            self.assertEqual((receipt["run_id"], receipt["revision"], receipt["attempt"]),
+                             (run, revision, 1))
+            self.assertEqual((receipt["repository"], receipt["event"], receipt["ref"], receipt["status"]),
+                             ("edithatogo/digitalequity", "workflow_dispatch", "refs/heads/main", "passed"))
+            for flag in ("scientific_admission_granted", "publication_authorised",
+                         "macos_windows_native_execution", "empirical_calibration", "natural_schedule_clearance"):
+                self.assertIs(receipt[flag], False)
+            build = receipt["build"]
+            binaries.add(build["binary_sha256"])
+            self.assertEqual(build["passing_checks"], 29)
+            self.assertEqual(len(build["qualified_receipts"]), 4)
+            linux = receipt["linux_profiles"]
+            self.assertEqual({k: len(v["passing_steps"]) for k, v in linux.items()},
+                             {"routing": 1, "connectivity": 3, "care": 5, "corridor": 4,
+                              "disaster": 4, "indoor": 5, "outcomes": 4})
+            self.assertEqual(sum(v["verified_files"] for v in linux.values()), 139)
+            boundaries = receipt["platform_boundaries"]
+            self.assertEqual({k: v["refusals_verified"] for k, v in boundaries.items()},
+                             {"macos-15-intel": 3, "windows-2025": 3})
+            for job in [build, *linux.values(), *boundaries.values()]:
+                self.assertNotIn(job["artifact_id"], seen)
+                seen.add(job["artifact_id"])
+        self.assertEqual(len(binaries), 2)
 
     def check_files(self, base, bindings):
         self.assertTrue(bindings)
@@ -1261,6 +1311,7 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            *NATIVE_PLAN_INPUTS,
             "tools/historical_source.py", ".github/opengrep-reviewed-findings.json",
             "tools/verify.py", "tools/medallion_python.py", "tools/adii_context.py",
             "tests/test_frontier_roadmap.py", "tests/test_prepare_medallion_registration.py",
@@ -2247,11 +2298,12 @@ class PublicReceiptTests(unittest.TestCase):
         self.check_current_files(BASE.parent, record["preserved_receipts_sha256"])
         registry = "tests/test_continuation_registry.py"
         declaration = ".github/opengrep-reviewed-findings.json"
-        for name in (declaration, "tools/historical_source.py", "tools/verify.py"):
+        evolved = {declaration, "tools/historical_source.py", "tools/verify.py", *NATIVE_PLAN_INPUTS}
+        for name in evolved:
             read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
-            if name not in {registry, declaration, "tools/historical_source.py", "tools/verify.py"}
+            if name != registry and name not in evolved
         })
         read_historical_source(BASE.parent, registry, record["current_source_sha256"][registry],
                                revision="611676922812b9f5286e46ff45c8b6fcb4eeda9c")
