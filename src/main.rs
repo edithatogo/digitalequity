@@ -39,6 +39,16 @@ enum Commands {
     /// Catalogue retained source and run artifacts without relocating them.
     #[command(subcommand)]
     Medallion(MedallionCommand),
+    /// Compute signed gaps for the fixed 2025 report panel using Arrow IPC.
+    #[cfg(feature = "tabular")]
+    AdiiGaps {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long)]
+        expected_sha256: String,
+        #[arg(long)]
+        output: PathBuf,
+    },
     /// Execute a reviewed local job in a new immutable output directory.
     Run {
         #[arg(long)]
@@ -463,6 +473,15 @@ fn execute(cli: Cli) -> Result<Value> {
                     json!({"status":"passed","environment":config.environment(),"offline_enforcement":"kernel seccomp"}),
                 )
             }
+        }
+        #[cfg(feature = "tabular")]
+        Commands::AdiiGaps {
+            input,
+            expected_sha256,
+            output,
+        } => {
+            ensure!(cli.offline, "--offline is required");
+            dhe::tabular::adii::transform(&input, &expected_sha256, &output)
         }
         Commands::Medallion(command) => {
             ensure!(cli.offline, "--offline is required");

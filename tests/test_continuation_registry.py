@@ -1267,6 +1267,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
+            "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",

@@ -371,9 +371,17 @@ class MaintenanceProfileTests(unittest.TestCase):
         steps = job["steps"]
         self.assertEqual(steps[0]["with"]["persist-credentials"], "false")
         self.assertFalse(any("continue-on-error" in step for step in steps))
+        synthetic, = [s for s in steps if "tabular-synthetic.json" in s.get("run", "")]
+        self.assertIn("cargo build --locked --offline --features tabular --bin dhe", synthetic["run"])
+        self.assertIn("tests/verify_track21_adii_tabular.py", synthetic["run"])
+        self.assertNotIn("--report", synthetic["run"])
+        self.assertNotIn("if", synthetic)
         report, = [s for s in steps if "tools/adii_context.py --offline" in s.get("run", "")]
         self.assertEqual(report["if"], "github.event_name == 'workflow_dispatch'")
         script = report["run"]
+        self.assertEqual([s for s in steps if "--report " in s.get("run", "")], [report])
+        self.assertLess(script.index("medallion verify"), script.index("tabular_replay_pending"))
+        self.assertLess(script.index("tabular-report.json"), script.index("verified_ephemeral_catalogue"))
         lock = verify.ROOT / "conductor/protocols/continuation-20261218-source-lock.json"
         item, = [r for r in json.loads(lock.read_bytes())["sources"] if r["id"] == "ADII_2025"]
         for token in (hashlib.sha256(lock.read_bytes()).hexdigest(), item["url"], item["sha256"],
