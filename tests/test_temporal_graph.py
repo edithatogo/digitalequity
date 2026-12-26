@@ -18,7 +18,7 @@ class TemporalGraphTests(unittest.TestCase):
         self.source = strict_json(graph.INVENTORY)["sources"][0]["receipt"]
 
     def test_two_route_types_at_both_clocks_and_power_settings(self):
-        import access_routes as routes
+        import temporal_routes as routes
 
         # Left to right: road local, road regional, digital local, digital regional.
         # + = available, - = no path, x = blocked, ? = unknown, s = suppressed.
@@ -54,7 +54,7 @@ class TemporalGraphTests(unittest.TestCase):
                 routes.reconcile(other, other)
 
     def test_missing_or_duplicate_power_is_not_free_connectivity(self):
-        import access_routes as routes
+        import temporal_routes as routes
 
         nodes, edges = graph.project(self.doc, self.source)
         tie, = [e for e in edges if e["id"] == "power-main"]
