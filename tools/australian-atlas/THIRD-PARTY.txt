@@ -4,6 +4,12 @@ https://github.com/duckdb/duckdb/blob/v1.4.3/LICENSE
 
 Copyright 2018-2025 Stichting DuckDB Foundation
 
+js-sha256 0.11.1 (included in the DuckDB-Wasm browser bundle)
+https://github.com/emn178/js-sha256
+Copyright Chen, Yi-Cyuan 2014-2025
+
+The MIT licence below applies to the components listed above.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.

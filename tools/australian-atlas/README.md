@@ -122,7 +122,8 @@ changes the details. The companion JSON contains invented low-support
 values for the separate inspector test. It never supplies query values.
 
 The browser check covers three viewport widths, keyboard and pointer
-selection, both metrics, a genuine zero, empty denominators, both altered
+selection, the exact area membership and scores for both metrics under
+all five filters, a genuine zero, empty denominators, both altered
 resources and zero external requests. The hosted job adds `build.json`
 and `browser.json` to the two reader and writer reports. Keep the
 compiled kit outside Git and routine artifacts. This internal test uses

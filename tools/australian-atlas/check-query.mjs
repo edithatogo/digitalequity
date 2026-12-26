@@ -70,6 +70,30 @@ try {
   assert.equal(await page.locator("#map [role='button']").count(), 2);
   assert.equal(await page.locator("#rows [aria-pressed='true']").count(), 1);
   assert.match(await page.textContent("#query"), /WHERE status = 'suppressed'/);
+  // Check every status under each metric, including the exact area membership.
+  const subsets = [
+    ["all", ["39901", "39902", "39903", "39904", "39905", "39906"], 2],
+    ["observed", ["39901", "39902"], 2], ["suppressed", ["39903", "39904"], 0],
+    ["unknown", ["39905"], 0], ["low_support", ["39906"], 0],
+  ];
+  let scenarios = 0;
+  for (const [id, average, values] of [["health", "0.285", ["0.00", "0.57"]],
+                                       ["digital", "0.600", ["0.42", "0.78"]]]) {
+    await page.locator("#" + id).click();
+    for (const [filter, expected, n] of subsets) {
+      await page.locator("#filter").selectOption(filter);
+      await page.waitForFunction(() => document.body.dataset.state === "ready");
+      assert.equal(await page.getAttribute("#" + id, "aria-pressed"), "true");
+      assert.equal(await page.textContent("#n"), n + " / " + expected.length);
+      assert.equal(await page.textContent("#mean"), n ? average : "—");
+      const codes = await page.locator("#rows button").evaluateAll(nodes => nodes.map(b => b.dataset.code));
+      assert.deepEqual(codes, expected);
+      const scores = [...values, "Suppressed", "Suppressed", "Unknown", "Low support"];
+      assert.deepEqual(await page.locator("#rows button span").allTextContents(),
+                       codes.map(code => scores[Number(code) - 39901]));
+      scenarios++;
+    }
+  }
   // Test accidental corruption of either embedded resource before any result is shown.
   await page.addInitScript(() => {
     Object.defineProperty(globalThis, "atlasRuntime", {
@@ -91,7 +115,8 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(extra, []);
   console.log(JSON.stringify({status: "passed", origin: mode, engine: "v1.4.3", areas: 6,
-    refusals: 2, remote_requests: extra.length, synthetic: true, publication_authorised: false}));
+    metric_status_cases: scenarios, refusals: 2, remote_requests: extra.length, synthetic: true,
+    publication_authorised: false}));
 } finally {
   await browser.close();
 }
