@@ -32,6 +32,7 @@ Epistemic & governance guardrails:
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -432,7 +433,10 @@ def compute_honest_did_bounds(
       with curvature half-width ``0.5 * h * (h + 1) * M``. Robust CIs propagate
       pre-trend estimation uncertainty conservatively via Cauchy-Schwarz
       (``se_effective = se_post + h * se_pre_used``), remaining valid under
-      arbitrary covariance with the shared reference period.
+      arbitrary covariance with the shared reference period. A smaller
+      M than the observed pre-period curvature gives an empty plug-in set.
+      The conservative interval still accounts for estimation error when
+      pre-trends are noisy. With known pre-trends that interval is empty too.
     """
     require(
         method in ALLOWED_HONEST_METHODS, f"unsupported HonestDiD method: {method!r}"
@@ -458,141 +462,138 @@ def compute_honest_did_bounds(
     ms = sorted({_finite_float(m, "m_grid item") for m in m_grid})
     require(ms[0] >= 0.0, "all m_grid values must be >= 0")
 
+    # JSON numbers have already passed the finite-float input checks. Keep their
+    # round-tripping decimal representations exact through all decisions. In
+    # particular, adjacent user grid values can straddle a non-float curvature.
+    def decimal(value: float) -> Fraction:
+        return Fraction(str(value))
+
+    def output(value: Fraction) -> float:
+        try:
+            number = float(value)
+        except OverflowError as exc:
+            raise ValueError("unrepresentable sensitivity result") from exc
+        require(number != 0.0 or not value, "sensitivity result underflow")
+        return number
+
+    def replay_limit(limit: Fraction) -> float:
+        # Converting a lower bound to the nearest float can round *below* it.
+        # Advance one place only if the decimal readback would fail the test.
+        try:
+            number = float(limit)
+        except OverflowError as exc:
+            raise ValueError("unrepresentable sensitivity threshold") from exc
+        if decimal(number) < limit:
+            number = math.nextafter(number, math.inf)
+        require(math.isfinite(number), "unrepresentable sensitivity threshold")
+        return number
+
     norm = statistics.NormalDist()
-    z = norm.inv_cdf(1.0 - a / 2.0)
-    max_abs_pre = max(abs(v) for v in pre_vals)
-    pre_path = [*pre_vals, 0.0]
-    pre_first_diffs = [pre_path[i + 1] - pre_path[i] for i in range(len(pre_path) - 1)]
-    max_abs_pre_first_diff = max(abs(d) for d in pre_first_diffs)
-    pre_second_diffs = [
-        pre_first_diffs[i + 1] - pre_first_diffs[i]
-        for i in range(len(pre_first_diffs) - 1)
-    ]
-    max_abs_pre_second_diff = max((abs(d2) for d2 in pre_second_diffs), default=0.0)
-    terminal_pre_slope = pre_first_diffs[-1]
+    z = decimal(norm.inv_cdf(1.0 - a / 2.0))
+    pre_path = [decimal(v) for v in pre_vals] + [Fraction(0)]
+    steps = [right - left for left, right in zip(pre_path, pre_path[1:])]
+    max_step = max(map(abs, steps))
+    curvature = max((abs(v - u) for u, v in zip(steps, steps[1:])), default=Fraction(0))
+    terminal_pre_slope = steps[-1]
+    se_pre_used = decimal(se if se_pre_val is None else se_pre_val)
+    post_se = decimal(se)
+    smooth = method == "smoothness"
 
-    if se_pre_val is None:
-        se_pre_used = se
-        se_pre_assumed = True
-    else:
-        se_pre_used = se_pre_val
-        se_pre_assumed = False
-
-    if method == "relative_magnitudes":
-        linear_extrapolated_bias = 0.0
-        center = post_val
-        bias_scale = float(h) * max_abs_pre_first_diff
-        se_effective = se
-        if se_pre_used > 0.0:
-            k_diffs = len(pre_first_diffs)
-            z_post_sim = norm.inv_cdf(1.0 - a / 4.0)
-            z_pre_bonf = norm.inv_cdf(1.0 - a / (4.0 * k_diffs))
-            diff_ses = [
-                se_pre_used if idx == k_diffs - 1 else 2.0 * se_pre_used
-                for idx in range(k_diffs)
-            ]
-            max_abs_pre_first_diff_upper = max(
-                abs(d) + z_pre_bonf * d_se
-                for d, d_se in zip(pre_first_diffs, diff_ses, strict=True)
-            )
-            ci_bias_scale = float(h) * max_abs_pre_first_diff_upper
-            inference_mode = "conservative_bonferroni_simultaneous_bound"
-        else:
-            z_post_sim = z
-            z_pre_bonf = 0.0
-            max_abs_pre_first_diff_upper = max_abs_pre_first_diff
-            ci_bias_scale = bias_scale
-            inference_mode = "conditional_known_pre_trend_bound"
-    else:
-        linear_extrapolated_bias = float(h) * terminal_pre_slope
-        center = post_val - linear_extrapolated_bias
-        bias_scale = 0.5 * h * (h + 1)
-        se_effective = se + h * se_pre_used
-        z_post_sim = z
-        z_pre_bonf = 0.0
-        max_abs_pre_first_diff_upper = max_abs_pre_first_diff
-        ci_bias_scale = bias_scale
+    linear_extrapolated_bias = h * terminal_pre_slope if smooth else Fraction(0)
+    center = decimal(post_val) - linear_extrapolated_bias
+    bias_scale = Fraction(h * (h + 1), 2) if smooth else h * max_step
+    se_effective = post_se + h * se_pre_used if smooth else post_se
+    max_step_upper = max_step
+    ci_bias_scale = bias_scale
+    z_post_sim = z
+    z_pre_bonf = Fraction(0)
+    if smooth:
         inference_mode = "conservative_cauchy_schwarz_union_bound"
+    elif se_pre_used:
+        k = len(steps)
+        z_post_sim = decimal(norm.inv_cdf(1.0 - a / 4.0))
+        z_pre_bonf = decimal(norm.inv_cdf(1.0 - a / (4.0 * k)))
+        max_step_upper = max(
+            abs(step) + z_pre_bonf * se_pre_used * (1 if i == k - 1 else 2)
+            for i, step in enumerate(steps)
+        )
+        ci_bias_scale = h * max_step_upper
+        inference_mode = "conservative_bonferroni_simultaneous_bound"
+    else:
+        inference_mode = "conditional_known_pre_trend_bound"
 
     rows: list[dict[str, Any]] = []
     for m in ms:
-        max_bias = m * bias_scale
-        lb = center - max_bias
-        ub = center + max_bias
-        if method == "relative_magnitudes" and se_pre_used > 0.0:
-            if m == 0.0:
-                max_bias_ci = 0.0
-                ci_lb = center - z * se_effective
-                ci_ub = center + z * se_effective
-            else:
-                max_bias_ci = m * ci_bias_scale
-                ci_lb = center - max_bias_ci - z_post_sim * se_effective
-                ci_ub = center + max_bias_ci + z_post_sim * se_effective
-        else:
-            max_bias_ci = max_bias
-            ci_lb = lb - z * se_effective
-            ci_ub = ub + z * se_effective
-        pre_compatible = (
-            True
-            if method == "relative_magnitudes"
-            else m >= max_abs_pre_second_diff - 1e-12
-        )
+        restriction = decimal(m)
+        max_bias = restriction * bias_scale
+        max_bias_ci = restriction * ci_bias_scale
+        lb, ub = center - max_bias, center + max_bias
+        # M=0 needs no simultaneous pre-trend bound.
+        width = max_bias_ci + (z_post_sim if restriction else z) * se_effective
+        ci_lb, ci_ub = center - width, center + width
+        pre_compatible = not smooth or restriction >= curvature
+        allow_interval = pre_compatible or bool(se_pre_used)
         rows.append(
             {
-                "m": round(m, 6),
-                "max_bias": round(max_bias, 6),
-                "max_bias_ci": round(max_bias_ci, 6),
-                "identified_set_lb": round(lb, 6),
-                "identified_set_ub": round(ub, 6),
-                "ci_lb": round(ci_lb, 6),
-                "ci_ub": round(ci_ub, 6),
-                "excludes_zero_id_set": lb > 0.0 or ub < 0.0,
-                "excludes_zero_ci": ci_lb > 0.0 or ci_ub < 0.0,
+                "m": m,
+                "max_bias": float(max_bias),
+                "max_bias_ci": float(max_bias_ci),
+                "identified_set_lb": output(lb) if pre_compatible else None,
+                "identified_set_ub": output(ub) if pre_compatible else None,
+                "ci_lb": output(ci_lb) if allow_interval else None,
+                "ci_ub": output(ci_ub) if allow_interval else None,
+                "excludes_zero_id_set": not lb <= 0 <= ub if pre_compatible else None,
+                "excludes_zero_ci": not ci_lb <= 0 <= ci_ub if allow_interval else None,
                 "pre_trend_compatible_plug_in": pre_compatible,
             }
         )
 
-    if bias_scale == 0.0:
-        breakdown_m_id = None if center != 0.0 else 0.0
-    else:
-        breakdown_m_id = round(abs(center) / bias_scale, 6)
+    def zero_threshold(scale: Fraction, margin: Fraction, floor: Fraction) -> float | None:
+        distance = abs(center) - margin
+        if distance <= 0:
+            return replay_limit(floor)
+        if not scale:
+            return None
+        return replay_limit(max(floor, distance / scale))
 
-    if ci_bias_scale == 0.0:
-        breakdown_m_ci = None if abs(center) > z_post_sim * se_effective else 0.0
-    else:
-        breakdown_m_ci = round(
-            max(0.0, (abs(center) - z_post_sim * se_effective) / ci_bias_scale), 6
-        )
+    minimum = curvature if smooth else Fraction(0)
+    breakdown_m_id = zero_threshold(bias_scale, Fraction(0), minimum)
+    breakdown_m_ci = zero_threshold(ci_bias_scale, z_post_sim * se_effective,
+                                    Fraction(0) if se_pre_used else minimum)
 
-    max_row = max(rows, key=lambda r: r["m"])
     return {
         "schema_version": SCHEMA_VERSION,
         "analysis_type": "honest_did_sensitivity_bounds",
         "epistemic_class": "partial_id_bound",
         "method": method,
         "inference_mode": inference_mode,
-        "post_estimate": round(post_val, 6),
-        "adjusted_point_estimate": round(center, 6),
-        "linear_extrapolated_bias": round(linear_extrapolated_bias, 6),
-        "terminal_pre_slope": round(terminal_pre_slope, 6),
-        "se_post": round(se, 6),
-        "se_pre_used": round(se_pre_used, 6),
-        "se_pre_assumed_equal_to_se_post": se_pre_assumed,
-        "se_effective": round(se_effective, 6),
+        "post_estimate": post_val,
+        "adjusted_point_estimate": output(center),
+        "linear_extrapolated_bias": output(linear_extrapolated_bias),
+        "terminal_pre_slope": output(terminal_pre_slope),
+        "se_post": se,
+        "se_pre_used": output(se_pre_used),
+        "se_pre_assumed_equal_to_se_post": se_pre_val is None,
+        "se_effective": output(se_effective),
         "alpha": a,
-        "z_critical": round(z, 6),
-        "z_post_simultaneous": round(z_post_sim, 6),
-        "z_pre_bonferroni": round(z_pre_bonf, 6),
+        "z_critical": output(z),
+        "z_post_simultaneous": output(z_post_sim),
+        "z_pre_bonferroni": output(z_pre_bonf),
         "post_horizon": h,
-        "bias_scale": round(bias_scale, 6),
-        "ci_bias_scale": round(ci_bias_scale, 6),
-        "max_abs_pre_estimate": round(max_abs_pre, 6),
-        "max_abs_pre_first_diff": round(max_abs_pre_first_diff, 6),
-        "max_abs_pre_first_diff_upper": round(max_abs_pre_first_diff_upper, 6),
-        "max_abs_pre_second_diff": round(max_abs_pre_second_diff, 6),
+        "bias_scale": output(bias_scale),
+        "ci_bias_scale": output(ci_bias_scale),
+        "max_abs_pre_estimate": max(map(abs, pre_vals)),
+        "max_abs_pre_first_diff": output(max_step),
+        "max_abs_pre_first_diff_upper": output(max_step_upper),
+        "max_abs_pre_second_diff": replay_limit(curvature),
         "breakdown_m_identified_set": breakdown_m_id,
         "breakdown_m_robust_ci": breakdown_m_ci,
-        "max_m_summary": max_row,
+        # Under relative magnitudes the critical value can jump just above
+        # zero. Preserve the infimum and say explicitly when it is open.
+        "breakdown_m_robust_ci_open_at_zero": (
+            breakdown_m_ci == 0.0 and abs(center) > z * se_effective
+        ),
+        "max_m_summary": rows[-1],
         "grid": rows,
         **_base_holds(),
     }
