@@ -437,8 +437,9 @@ def verify_native_valuation_consumers(root, binary):
             assert row.pop("source") == by_id[segment["interval_id"]]["source"]
             assert row.pop("use_id") == row["id"] and row.pop("kind") == "resource_use"
         assert result == expected, name
-        assert sum(call.args[0] == [str(binary), "evaluate-intervals", "-"]
-                   for call in calls.call_args_list if call.args) == 1
+        commands = [call.args[0][1] for call in calls.call_args_list
+                    if call.args and call.args[0][0] == str(binary)]
+        assert commands == ["evaluate-intervals", "evaluate"]
         interval_results.append({"case": name, "segments": len(result["segments"]),
                                  "totals": result["totals"], "execution": receipt})
     for quote_index, field, value in ((1, "valid_from", "2026-02-02"),

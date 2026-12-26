@@ -65,7 +65,18 @@ each line half-even first. The independently rounded display amounts in
 `object_views` need not sum to either rounded total. Reconcile exact
 values against the exact total and cash allocations against the cash total.
 Rounding and segment sums use integer and rational arithmetic, independent
-of the caller's decimal precision.
+of the caller's decimal precision. A calculated amount may have more
+integer digits than an input. The adapter checks the report digest in
+the provider's canonical UTF-8 format.
+
+List only quote IDs that overlap the interval, even when other quotes
+remain in the base request. For an interval spanning two rates the generated
+segment IDs end with `:seg-1` and `:seg-2`. Leave space for these suffixes
+within the 128-byte identifier limit. The adapter repeats the scalar
+valuation before returning either view. An invalid attribution target
+or an unrepresentable segment therefore stops the calculation.
+An optional comparison receives an isolated copy of the ledger. Any
+change to that copy invalidates the comparison.
 
 ## Independent comparison
 

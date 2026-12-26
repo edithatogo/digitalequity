@@ -19,6 +19,7 @@ import os
 import re
 import subprocess
 from collections.abc import Callable
+from copy import deepcopy
 from datetime import date
 from decimal import Decimal
 from fractions import Fraction
@@ -167,6 +168,14 @@ def round_fraction_half_even(value: Fraction, scale: int = 2) -> str:
         return str(quotient)
     units, minor = divmod(abs(quotient), factor)
     return f"{'-' if quotient < 0 else ''}{units}.{minor:0{scale}d}"
+
+
+def _cash(value: str, scale: int) -> Fraction:
+    """Parse fixed-scale nonnegative native output. Products can exceed input limits."""
+    suffix = rf"\.[0-9]{{{scale}}}" if scale else ""
+    require(isinstance(value, str) and re.fullmatch(r"(?:0|[1-9][0-9]*)" + suffix, value),
+            "invalid native cash amount")
+    return Fraction(value)
 
 
 def format_exact_fraction(value: Fraction) -> str:
@@ -334,7 +343,7 @@ def build_dapane_core_request(
             norm_rule["shares"] = norm_shares
             normalized_allocs.append(norm_rule)
         req["allocations"] = normalized_allocs
-    return req
+    return deepcopy(req)
 
 
 def provider_identity(root: Path | None, digest: str | None) -> tuple[Path, str]:
@@ -484,7 +493,7 @@ def evaluate_conserving_ledger(
         if uid in pools:
             pool = pools[uid]
             require(pool["source_line_ids"] == [uid] and parse_exact_fraction(pool["pool_exact"]) == exact
-                    and pool["pool_rounded"] == line["rounded"] and parse_exact_fraction(pool["residual"]) == 0,
+                    and pool["pool_rounded"] == line["rounded"] and _cash(pool["residual"], scale) == 0,
                     "native allocation pool mismatch")
             shares = _index(pool["shares"], "object_id", [s["target_id"] for s in alloc_by_usage[uid]])
             for item in alloc_by_usage[uid]:
@@ -492,12 +501,12 @@ def evaluate_conserving_ledger(
                 share = shares[name]
                 weight = parse_exact_fraction(share["weight"])
                 require(weight == parse_exact_fraction(item["share"]) and
-                        parse_exact_fraction(share["exact_share"]) == weight * Fraction(pool["pool_rounded"]),
+                        parse_exact_fraction(share["exact_share"]) == weight * _cash(pool["pool_rounded"], scale),
                         "native share differs from submitted weight")
-                entries.append((name, weight, parse_exact_fraction(share["rounded"])))
+                entries.append((name, weight, _cash(share["rounded"], scale)))
         else:
-            entries.append((line["attribution_object_id"], Fraction(1), parse_exact_fraction(line["rounded"])))
-        require(sum(cents for _, _, cents in entries) == Fraction(line["rounded"]),
+            entries.append((line["attribution_object_id"], Fraction(1), _cash(line["rounded"], scale)))
+        require(sum(cents for _, _, cents in entries) == _cash(line["rounded"], scale),
                 "native allocated cents do not conserve source line")
         # Preserve the historical AU view on unrounded costs. Display amounts
         # need not add to the provider's line-rounded cash total.
@@ -517,13 +526,16 @@ def evaluate_conserving_ledger(
     totals = report["totals"]
     allocated_total_exact = sum(object_exact.values(), Fraction(0))
     objects = _index(report["object_totals"], "object_id", paid)
-    require(all(parse_exact_fraction(objects[k]["total"]) == v for k, v in paid.items())
-            and parse_exact_fraction(totals["unattributed"]) == 0
-            and parse_exact_fraction(totals["rounded"]) == sum(paid.values())
+    require(all(_cash(objects[k]["total"], scale) == v for k, v in paid.items())
+            and _cash(totals["unattributed"], scale) == 0
+            and _cash(totals["rounded"], scale) == sum(paid.values())
             and parse_exact_fraction(totals["exact"]) == total_exact == allocated_total_exact,
             "native ledger conservation failed")
     if evaluator is not None:
-        check = evaluator(validated)
+        comparison = deepcopy(validated)
+        check = evaluator(comparison)
+        require(_canonical_digest(comparison) == _canonical_digest(validated),
+                "external evaluator changed the submitted ledger")
         require(isinstance(check, dict) and check.get("totals", {}).get("rounded")
                 == round_fraction_half_even(total_exact, scale), "external ledger check disagrees")
 
@@ -631,7 +643,7 @@ def _native_interval_view(
             used.add(seg["line_id"])
             cursor, observed = last, observed + qty
             total += exact
-            rounded_sum += parse_exact_fraction(line["rounded"])
+            rounded_sum += _cash(line["rounded"], scale)
             seg_id = f"{iv['id']}:seg-{index}"
             segments.append({
                 "segment_id": seg_id, "interval_id": iv["id"], "quote_id": seg["quote_id"],
@@ -649,17 +661,26 @@ def _native_interval_view(
             })
         require(cursor == end and observed == quantity, "native interval coverage mismatch")
     require(used == set(lines) and parse_exact_fraction(report["totals"]["exact"]) == total
-            and parse_exact_fraction(report["totals"]["rounded"]) == rounded_sum, "native interval total mismatch")
+            and _cash(report["totals"]["rounded"], scale) == rounded_sum, "native interval total mismatch")
+    # The consumer's segment IDs and attribution targets differ from native IDs.
+    # Validate the actual replay, including the provider's UTF-8 and rational limits.
+    scalar_request = {
+        "schema_version": SCHEMA_VERSION, "run_id": base["run_id"],
+        "knowledge_cutoff": base["knowledge_cutoff"], "policy": base["policy"],
+        "quotes": normalized_quotes, "usage": usage,
+    }
+    scalar = evaluate_conserving_ledger(
+        scalar_request, provider_root=provider_root, provider_binary_sha256=provider_binary_sha256,
+    )
+    require(scalar["totals"]["exact"] == format_exact_fraction(total)
+            and scalar["native_report"]["totals"]["rounded"] == round_fraction_half_even(rounded_sum, scale),
+            "interval scalar replay differs")
     return {
         "profile": DAPANE_INTERVAL_PROFILE, "run_id": base["run_id"], "segments": segments,
         "totals": {"exact": format_exact_fraction(total),
                    "rounded_from_exact": round_fraction_half_even(total, scale),
                    "sum_of_rounded_segments": round_fraction_half_even(rounded_sum, scale), "currency": CURRENCY},
-        "replay_scalar_request": {
-            "schema_version": SCHEMA_VERSION, "run_id": base["run_id"],
-            "knowledge_cutoff": base["knowledge_cutoff"], "policy": base["policy"],
-            "quotes": normalized_quotes, "usage": usage,
-        },
+        "replay_scalar_request": scalar_request,
         "valuation_execution": _valuation_execution(native, provider_binary_sha256),
         **DAPANE_ADAPTER_METADATA,
     }
@@ -682,6 +703,7 @@ def evaluate_interval_schedule(
         interval_request.get("schema_version") == SCHEMA_VERSION,
         "unsupported interval schema_version",
     )
+    interval_request = deepcopy(interval_request)
     base = interval_request.get("request")
     intervals = interval_request.get("intervals")
     require(isinstance(base, dict), "interval request must include base request object")
@@ -756,10 +778,23 @@ def _native_nwau_report(
                 "explicit public source provenance required for native funding")
         return value
 
+    # References may omit redundant fields but must agree if supplied.
+    expected = {"kind": "activity_measure", "basis": "funding", "currency": CURRENCY,
+                "unit": "NWAU", "price_year": quote["price_year"],
+                "pricing_edition": quote["pricing_edition"]}
+
+    def check_context(row):
+        for key, value in expected.items():
+            if key in row:
+                require(type(row[key]) is type(value) and row[key] == value,
+                        f"conflicting NWAU {key}")
+
+    check_context(quote)
     quote_id, target = "nep26-nwau", "supplied-nwau-activity"
     usage = []
     for act in activities:
         require(isinstance(act, dict), "activity entry must be an object")
+        check_context(act)
         aid = act.get("id")
         require(isinstance(aid, str) and bool(aid.strip()), "activity id required")
         usage.append({
@@ -879,8 +914,8 @@ def evaluate_nwau_funding_view(
 
     require(set(native_lines) == seen_ids
             and parse_exact_fraction(native["totals"]["exact"]) == total_funding
-            and parse_exact_fraction(native["totals"]["rounded"]) ==
-            sum(parse_exact_fraction(line["rounded"]) for line in native_lines.values()),
+            and _cash(native["totals"]["rounded"], 2) ==
+            sum(_cash(line["rounded"], 2) for line in native_lines.values()),
             "native funding total mismatch")
 
     views: dict[str, Any] = {
@@ -973,6 +1008,14 @@ def _native_dapane_json(
 def _valuation_execution(report: dict[str, Any], binary_sha256: str) -> dict[str, Any]:
     require(all(isinstance(report.get(key), str) and re.fullmatch("sha256:[0-9a-f]{64}", report[key])
                 for key in ("input_digest", "output_digest")), "native valuation digests required")
+    # The pinned CLI emits sorted UTF-8 JSON with integer and exact-string fields.
+    # Its digest covers all output fields except the digest itself.
+    domain = "interval-output" if report["method_version"] == "dapane-intervals-v0.1.0" else "output"
+    canonical = json.dumps({k: v for k, v in report.items() if k != "output_digest"},
+                           sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    payload = f"dapane:{domain}:{SCHEMA_VERSION}\n{canonical}".encode("utf-8")
+    require(report["output_digest"] == "sha256:" + hashlib.sha256(payload).hexdigest(),
+            "native valuation output digest mismatch")
     return {"mode": "native_dapane_cli", "provider_revision": DAPANE_PINNED_REVISION,
             "provider_binary_sha256": binary_sha256, "input_digest": report["input_digest"],
             "output_digest": report["output_digest"]}
