@@ -476,6 +476,58 @@ class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
             with self.subTest(edited=export), self.assertRaises(ValueError):
                 export(kp.finalize_bundle(fresh))
 
+    def test_population_is_isolated_from_exports_and_callers(self):
+        pop = kp.generate_fnq_population(sa3_codes=("A",))
+        original = kp.finalize_bundle(kp.build_cascade_twin(pop))
+        table = kp.build_voiage_strategy_table(original)
+        pop["households"][0]["geography_type"] = "IARE"
+        pop["sa3_codes"].append("B")
+        self.assertNotIn("geography_type", original["population"]["households"][0])
+        self.assertEqual(original["population"]["sa3_codes"], ["A"])
+        self.assertEqual(kp.build_voiage_strategy_table(original), table)
+        original["population"]["households"][0]["geography_type"] = "ILOC"
+        self.assertNotIn("population", table)
+        table["dcea_strata"][0]["population"] = 7
+        self.assertEqual(table["voh_subgroups"][0]["population"], 500)
+
+    def test_no_contradictory_population_or_household_metadata(self):
+        for seed in (True, None, 42.5):
+            with self.subTest(seed=seed), self.assertRaises(ValueError):
+                kp.generate_fnq_population(seed=seed)
+        cases = {"geography_type": "ILOC", "public_promotion_hold": True,
+                 "publication_authorised": True, "analytical_admission": True,
+                 "country_code": "XX", "care_hold": True, "data_origin": "real",
+                 "populate_pinned_revision": "0" * 40, "populate_version": "unknown",
+                 "method": "unrecognised", "seed": True}
+        for key, value in cases.items():
+            pop = kp.generate_fnq_population(sa3_codes=("A",))
+            with self.subTest(at="population", key=key), self.assertRaises(ValueError):
+                kp.build_cascade_twin({**pop, key: value})
+            # Per-row geography is a declared input and handled by the CARE checks.
+            if key != "geography_type":
+                pop["households"][0][key] = value
+                with self.subTest(at="row", key=key), self.assertRaises(ValueError):
+                    kp.build_cascade_twin(pop)
+        for field in ("geography_type", "public_promotion_hold", "country_code"):
+            pop = kp.generate_fnq_population(sa3_codes=("A",))
+            pop["households"][0]["dimensions"][field] = "IARE"
+            with self.subTest(at="dimensions", field=field), self.assertRaises(ValueError):
+                kp.build_cascade_twin(pop)
+
+    def test_duplicated_ipf_geography_cannot_override_scope(self):
+        seed = [{"geography_type": "ILOC", "sa3_code": "A"}]
+        fitted = kp.ipf_synthesize(seed, [self.margin("geography_type", ILOC=1)],
+                                   ["geography_type"], 1)
+        pop = {"sa3_codes": ["A"], "epistemic_class": "modelled_scenario",
+               "synthetic": True, "total_synthetic_households": 1, "households": fitted}
+        self.assertTrue(kp.build_cascade_twin(pop)["public_promotion_hold"])
+        del fitted[0]["geography_type"]
+        with self.assertRaises(ValueError):
+            kp.build_cascade_twin(pop)
+        fitted[0]["geography_type"] = "SA3"
+        with self.assertRaises(ValueError):
+            kp.build_cascade_twin(pop)
+
     def test_twin_identity_includes_household_and_governance_state(self):
         first = kp.run_twin_pipeline(sa3_codes=("A",))
         small = kp.run_twin_pipeline(sa3_codes=("A",), households_per_sa3={"A": 1})

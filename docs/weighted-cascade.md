@@ -15,6 +15,10 @@ a cell. Splitting a cell or changing its identifier can change the result.
 Validate the complete frame, including synthetic status, declared total,
 unique row identifiers, positive support per area and geography labels.
 Retain empty cells for governance checks and skip them for all events.
+Snapshot inputs at ingestion. Reject extra metadata, conflicting source
+pins, reserved governance dimensions and duplicated geography labels
+that disagree with or lack a matching row label. A minimal fitted frame
+declares its areas, rows, total, synthetic status and evidence class.
 
 For a string key, read the first four bytes of SHA-256 of its UTF-8 text
 as an unsigned big-endian integer and divide by 2³². Prefix each suffix
@@ -43,7 +47,11 @@ number of ledger entries is neither a household total nor a rate.
 
 The usage ledger has no quotes. The strategy draft has one subgroup per
 area and one score per area and lever. Scores are arbitrary deterministic
-draws. There is no baseline health, net benefit or policy ranking.
+draws. The field `affected_households` identifies the full scenario
+population of each area for each alternative. It does not count event
+incidence. The strategy export excludes household records and keeps
+separate copies of its subgroup lists. There is no priced time horizon,
+baseline health, net benefit or policy ranking.
 The provider revisions identify intended integrations only.
 
 The run identifier binds the scenario seed, schema and population. The

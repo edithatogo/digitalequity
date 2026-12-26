@@ -300,6 +300,41 @@ def ipf_synthesize(
     return records
 
 
+_POPULATION_SOURCE = {
+    "method": "populate/ipf",
+    "populate_pinned_revision": POPULATE_PINNED_REVISION,
+    "populate_version": POPULATE_VERSION,
+    "data_origin": "synthetic_abs_datapack_fixtures_not_real_downloads",
+}
+_FRAME_KEYS = {"epistemic_class", "synthetic", "sa3_codes", "households",
+               "total_synthetic_households", "seed", *_POPULATION_SOURCE}
+_CELL_KEYS = {"epistemic_class", "synthetic", "household_id", "sa3_code", "household_count",
+              "geography_type", "sa1_code", "mesh_block_code", "dimensions", "remainder_fraction"}
+
+
+_RESERVED_DIMENSIONS = (_FRAME_KEYS | _CELL_KEYS | _base_holds().keys()
+                        | {"public_promotion_hold", "care_hold", "care_governance_receipt"})
+
+
+def _check_cell_labels(row: dict[str, Any]) -> None:
+    require(row.keys() <= _CELL_KEYS, "unexpected household metadata")
+    dimensions = row.get("dimensions", {})
+    require(isinstance(dimensions, dict), "invalid household dimensions")
+    for key, value in dimensions.items():
+        require(type(key) is str and key and key == key.strip()
+                and type(value) in (str, int) and str(value).strip(), "invalid household category")
+        if key in {"geography_type", "sa3_code", "sa1_code", "mesh_block_code"}:
+            require(key in row and value == row[key], "inconsistent household geography")
+        else:
+            require(key not in _RESERVED_DIMENSIONS, "reserved household category")
+    for key in ("sa1_code", "mesh_block_code"):
+        if key in row:
+            require(type(row[key]) is str and row[key].strip(), "invalid household label")
+    if "remainder_fraction" in row:
+        value = row["remainder_fraction"]
+        require(type(value) in (int, float) and 0 <= value <= 1, "invalid display remainder")
+
+
 def generate_fnq_population(
     *,
     sa3_codes: tuple[str, ...] = FNQ_SA3_CODES,
@@ -318,6 +353,7 @@ def generate_fnq_population(
         and len(set(sa3_codes)) == len(sa3_codes),
         "sa3_codes must be unique non-empty strings",
     )
+    require(type(seed) is int, "expected an integer population seed")
     if households_per_sa3 is None:
         households_per_sa3 = {s: 500 for s in sa3_codes}
     require(
@@ -408,16 +444,13 @@ def generate_fnq_population(
         total_households += sum(r["household_count"] for r in synth)
 
     return {
-        "method": "populate/ipf",
-        "populate_pinned_revision": POPULATE_PINNED_REVISION,
-        "populate_version": POPULATE_VERSION,
+        **_POPULATION_SOURCE,
         "seed": seed,
         "sa3_codes": list(sa3_codes),
         "total_synthetic_households": total_households,
         "households": all_records,
         "epistemic_class": "modelled_scenario",
         "synthetic": True,
-        "data_origin": "synthetic_abs_datapack_fixtures_not_real_downloads",
     }
 
 
@@ -522,6 +555,12 @@ def build_cascade_twin(
         and population.get("epistemic_class") == "modelled_scenario",
         "population must be a modelled_scenario bundle from generate_fnq_population",
     )
+    require(population.keys() <= _FRAME_KEYS, "unexpected population metadata")
+    require(all(k not in population or population[k] == value
+                for k, value in _POPULATION_SOURCE.items()), "inconsistent population source")
+    require("seed" not in population or type(population["seed"]) is int, "invalid population seed")
+    # The caller may reuse or change its own fitted frame after this run.
+    population = deepcopy(population)
     households = population.get("households")
     require(
         isinstance(households, list) and len(households) > 0,
@@ -538,10 +577,12 @@ def build_cascade_twin(
         require(isinstance(row, dict) and row.get("synthetic") is True
                 and row.get("epistemic_class") == "modelled_scenario",
                 "expected synthetic household row")
+        _check_cell_labels(row)
         identifier = row.get("household_id")
         area = row.get("sa3_code")
         count = row.get("household_count")
-        require(type(identifier) is str and identifier.strip() and identifier not in seen,
+        require(type(identifier) is str and identifier and identifier == identifier.strip()
+                and identifier not in seen,
                 "missing or duplicate household identifier")
         require(type(area) is str and area in totals, "undeclared area")
         require(type(count) is int and count >= 0, "invalid household count")
@@ -850,13 +891,11 @@ def build_voiage_strategy_table(bundle: dict[str, Any]) -> dict[str, Any]:
         "strategy_names": list(dict.fromkeys(row["policy_lever"] for row in matrix)),
         "parameter_samples": [],
         "gate_definitions": [],
-        "population": bundle["population"],
-        "time_horizon_years": 1,
         "nb_3d": [],
         "perspectives": [],
         "voh_subgroups": subgroups,
         "voh_states": states,
-        "dcea_strata": subgroups,
+        "dcea_strata": deepcopy(subgroups),
         "dcea_baseline_health": None,
         "dcea_strategy_outcomes": [
             {
