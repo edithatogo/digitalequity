@@ -19,7 +19,10 @@ coreutils and `jq` 1.6 or newer for its
 These checks use
 synthetic data, with no package installation or source download.
 
-Provision dependencies before verification.
+Provision dependencies before verification. The following sequence covers
+the standard profiles. For a repeatable installation that also includes
+hazards and native audit, use the [complete wheelhouse](#complete-python-wheelhouse)
+in place of these three pip commands.
 
 ```sh
 python3.15 -m venv --copies .venv
@@ -50,6 +53,63 @@ make verify PYTHON=.venv/bin/python VERIFY_OUTPUT=/tmp/digitalequity-verificatio
 The output directory must not already exist and must be outside the checkout.
 Symlink destinations and overwriting earlier evidence are refused. Omitting it
 creates a private temporary directory and prints the receipt location.
+
+### Complete Python wheelhouse
+
+Use CPython 3.15.1 for this repository. The five groups in
+[`pyproject.toml`](../pyproject.toml) and [`uv.lock`](../uv.lock) define a
+single installation. The individual requirements remain available for
+limited profiles and historical verification. Every direct version must
+agree. A wheel must match its locked filename, size and SHA-256, and every
+applicable historical hash list. The contracts view specifies versions only.
+Use this procedure for a new environment. Keep an existing working environment
+until its replacement passes.
+
+On the target platform, use the repository interpreter and uv (tested with
+0.13.9). The export is offline. Only the pip download step needs package
+index access. Save the external directory for reuse on the same platform.
+
+```sh
+set -eu
+py=.venv/bin/python
+test "$("$py" --version)" = "Python 3.15.1"
+cache=$(mktemp -d)
+printf '%s\n' "$cache"
+uv export --offline --locked --python "$py" --all-groups --no-emit-project \
+  --no-annotate --no-header > "$cache/all.txt"
+"$py" -I -B -m pip download --only-binary=:all: --no-deps --require-hashes \
+  --dest "$cache/wheels" -r "$cache/all.txt"
+```
+
+On a disconnected target, set `cache` to that external directory. Start
+with a fresh `.venv` created as above. The checker needs only the standard
+library. It rejects missing, unexpected, duplicate, symbolically linked or
+changed wheel files. Hard links to regular files pass the same byte checks.
+Pip checks platform tags, dependency resolution and hashes again.
+
+```sh
+set -eu
+py=.venv/bin/python
+test "$("$py" --version)" = "Python 3.15.1"
+"$py" -I -B tools/verify_python_wheels.py "$cache/wheels" > "$cache/selected.txt"
+"$py" -I -B -m pip --isolated install --no-cache-dir --no-index \
+  --find-links="$cache/wheels" --only-binary=:all: --require-hashes \
+  -r "$cache/selected.txt"
+"$py" -I -B -m pip --isolated check
+```
+
+The Linux x86-64 replay on 26 December 2026 selected 36 distributions,
+including the locked `rpds-py==2026.9.1`. The SHA-256 of `selected.txt` was
+`80cbd754815237dc06b1b93fa9c6630ce4c7f1c497582feee77b97f7b7f05220`.
+Other platforms need their own replay. Keep wheels and local inventories
+outside Git and CI artifacts. The continuation profile checks the five
+views and exercises synthetic failures without downloading or installing.
+
+Build sibling providers only in their own environments. For example, the
+Voiage bridge runs CPython 3.15.2 in a separate process while the consumer
+stays on 3.15.1. Recheck each provider's own version and lock before use.
+To roll back, retain the preceding environment and return to the individual
+profile commands above. Revert the checker, tests and active pins as a unit.
 
 ## Profiles and CI
 
