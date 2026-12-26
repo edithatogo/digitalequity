@@ -25,7 +25,9 @@ processing after acquisition uses local files in GitHub Actions.
 | Physical tables | Read back the two Parquet files with PyArrow 27.0.0, including the exact schema and rows. The catalogue registers CSV references only. |
 | Catalogue | Use the embedded adapter to check the original, the producer files, Gold digests and the Silver projection of the known national output. Build and independently reverify a fresh native snapshot. |
 
-The adapter does not execute any retained program. The publication and
+The new `adii-report/1` adapter never executes retained programs. The
+runner records the installed Poppler version. That version can vary by
+runner image, so both independently retained CSV digests are mandatory. The publication and
 scientific flags remain false. The aggregate receipt records the run,
 commit, original hash, extraction runtime, code, table and catalogue
 digests, and counts. The catalogue contains local paths. Delete it with
