@@ -12,8 +12,11 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import zipfile
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
+FOUNDATION_SHA = "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d"
 LOCKS = {
     "hf-raw-archive-intake-20261223.json": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",
     "hf-raw-archive-intake-tranche2-20261223.json": "bbc06c6563036a36182ed8de7b503a79b245615e9bc77089cdfc0cb674a7613a",
@@ -33,6 +36,39 @@ class Asset:
     url: str
     size: int
     digest: str
+    embedded_terms: tuple[int, str] | None = None
+
+
+def foundation(group: str) -> list[Asset]:
+    raw = (ROOT / "conductor/verification/track-00-source-availability.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != FOUNDATION_SHA:
+        raise ValueError("Track 00 source receipt changed")
+    sources = json.loads(raw)["source_updates"]
+    if group == "abs-gcp-qld":
+        item, = sources["ABS_DATAPACKS"]["qualified_assets"]
+        return [Asset(item["source_id"], "original", item["asset_url"], item["asset_bytes"],
+                      item["asset_sha256"], (item["terms_bytes"], item["terms_sha256"]))]
+    if group == "acma-rrl-docs":
+        docs = {row["file"]: row for row in sources["ACMA_RRL_LICENSE"]["evidence"]}
+        return [Asset(name, kind, docs[name]["url"], docs[name]["bytes"], docs[name]["sha256"])
+                for name, kind in (("rrl-terms.txt", "terms"), ("rrl-format.xlsx", "support"))]
+    raise ValueError("unknown Track 00 source")
+
+
+def embedded_match(path: Path, terms: tuple[int, str]) -> dict:
+    """Only inspect members of the expected size inside an already verified archive."""
+    length, expected = terms
+    result = {"expected_bytes": length, "expected_sha256": expected, "exact": False}
+    try:
+        with zipfile.ZipFile(path) as archive:
+            files = [f for f in archive.infolist() if f.file_size == length and not f.is_dir()]
+            result["candidate_count"] = len(files)
+            matches = sum(hashlib.sha256(archive.read(member)).hexdigest() == expected
+                          for member in files)
+            result.update(matches=matches, exact=matches == 1)
+    except (OSError, EOFError, RuntimeError, zipfile.BadZipFile, zlib.error):
+        result["format_error"] = True
+    return result
 
 
 def select(group: str) -> list[Asset]:
@@ -74,19 +110,28 @@ def select(group: str) -> list[Asset]:
     return result
 
 
+def command(row: Asset, path: Path) -> list[str]:
+    # The largest group has eight objects. Bound each attempt including retries.
+    direct = row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
+    return ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
+            "--location", "--max-redirs", "0" if direct else "3", "--silent", "--fail",
+            "--connect-timeout", "8", "--max-time", "38", "--retry", "2",
+            "--retry-max-time", "42", "--max-filesize", str(row.size + 1048576),
+            "--output", str(path), "--write-out", "%{http_code}", "--", row.url]
+
+
+def fetch(row: Asset, path: Path) -> subprocess.CompletedProcess:
+    require_manual_main()
+    return subprocess.run(command(row, path), capture_output=True, timeout=53, check=False)
+
+
 def observe(row: Asset, scratch: Path) -> dict:
     outcome = {"id": row.name, "kind": row.kind, "expected_bytes": row.size,
                "expected_sha256": row.digest, "exact": False}
     with tempfile.TemporaryDirectory(dir=scratch) as directory:
         path = Path(directory) / "response"
-        # The largest group has eight objects. Bound each attempt including retries.
-        cmd = ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
-               "--location", "--max-redirs", "3", "--silent", "--fail",
-               "--connect-timeout", "8", "--max-time", "38", "--retry", "2",
-               "--retry-max-time", "42", "--max-filesize", str(row.size + 1048576),
-               "--output", str(path), "--write-out", "%{http_code}", "--", row.url]
         try:
-            response = subprocess.run(cmd, capture_output=True, timeout=53, check=False)
+            response = fetch(row, path)
         except subprocess.TimeoutExpired:
             return {**outcome, "error": "deadline"}
         outcome.update(curl_exit=response.returncode, http_status=response.stdout.decode("ascii"))
@@ -95,13 +140,23 @@ def observe(row: Asset, scratch: Path) -> dict:
         with path.open("rb") as stream:
             actual = hashlib.file_digest(stream, "sha256").hexdigest()
         size = path.stat().st_size
-        return {**outcome, "observed_bytes": size, "observed_sha256": actual,
-                "exact": size == row.size and actual == row.digest}
+        exact = size == row.size and actual == row.digest
+        if exact and row.embedded_terms:
+            outcome["embedded_terms"] = embedded_match(path, row.embedded_terms)
+        return {**outcome, "observed_bytes": size, "observed_sha256": actual, "exact": exact}
 
 
 def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> int:
-    if not {"original", "terms"}.issubset({r.kind for r in rows}):
-        raise ValueError("a packet needs source and terms records")
+    group = identity.get("source")
+    if not isinstance(group, str):
+        raise ValueError("a reviewed group is required")
+    documents = group == "acma-rrl-docs"
+    pack = group == "abs-gcp-qld"
+    if documents or pack:
+        if rows != foundation(group):
+            raise ValueError("expected the exact Track 00 selection")
+    elif rows != select(group) or not {"original", "terms"}.issubset({r.kind for r in rows}):
+        raise ValueError("expected the exact intake packet with source and terms")
     results = []
     data = {**identity, "status": "identity_checks_pending", "observations": results,
             "publication_authorised": False, "analytical_admission": False,
@@ -119,9 +174,15 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
     for label, kind in (("source", "original"), ("terms", "terms"), ("support", "support")):
         matches = [r["exact"] for r in results if r["kind"] == kind]
         data[label + "_exact"] = all(matches) if matches else None
-    passed = all(r["exact"] for r in results)
-    data["status"] = ("packet_matched_rights_and_readback_pending" if passed
-                      else "packet_incomplete_or_changed")
+    if pack:
+        data["terms_exact"] = results[0].get("embedded_terms", {}).get("exact", False)
+    if documents:
+        data["source_exact"] = False
+    passed = all(r["exact"] for r in results) and data["terms_exact"] is True
+    data["status"] = "packet_incomplete_or_changed"
+    if passed:
+        data["status"] = ("reference_documents_matched_no_technical_archive" if documents else
+                          "packet_matched_rights_and_readback_pending")
     save()
     return 0 if passed else 1
 
@@ -150,6 +211,9 @@ def trusted_dispatch() -> tuple[Path, Path, dict]:
 
 def main(group: str) -> int:
     root, receipt, identity = trusted_dispatch()
+    if group in ("acma-rrl-docs", "abs-gcp-qld"):
+        return check(foundation(group), receipt, {**identity, "source": group,
+                     "foundation_sha256": FOUNDATION_SHA}, root)
     rows = select(group)
     return check(rows, receipt, {**identity, "source": group, "packets": LOCKS}, root)
 
