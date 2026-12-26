@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Check two pinned Rust providers on invented cells, with no installation or real input."""
+"""Check three pinned Rust providers on invented cells, with no installation or real input."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,9 @@ from unittest.mock import patch
 HERE = Path(__file__).resolve()
 ROOT = HERE.parents[1]
 SCHEMA = HERE.parent / "interop/cohort.schema.json"
-sys.path.insert(0, str(ROOT))
+DIARY_SCHEMA = HERE.parent / "interop/diary.schema.json"
+sys.path[:0] = [str(ROOT), str(HERE.parent)]
+import verify_track20_kairos as kairos
 from frontier import kairos_populate_fnq_twin as twin
 
 PINS = {
@@ -147,7 +149,67 @@ def household_checks(pop):
     return stamp(tested)
 
 
-def exchange(pop, simulator, protected):
+def diary_rows(population, diary):
+    check(population.get("manifest", {}).get("public_promotion_hold") is False, "population hold")
+    check(stamp(population) == "c22c11c7c3667752078cd2ce6f5ed49dd74481e9bf9ac538a53b9e5e35194c1b"
+          and stamp(diary) == "ef7a5af1534cd3c411ad73c257cf72edf25e8c0f456659d080ab708dcde31bef",
+          "expected the verified synthetic fixture only")
+    codes = {"home": 1, "school": 2, "work": 3, "shared_space": 4}
+    return [dict(agent_id=r["agent_id"], step=r["step"], location_code=codes[r["location_kind"]],
+                 location_id=r["location_id"]) for r in diary["slots"]]
+
+
+def compare_events(raw, key, slots):
+    import pyarrow as pa
+
+    expected = pa.schema([
+        ("schema_version", pa.uint16()), ("run_id", pa.large_string()),
+        ("event_id_index", pa.uint64()), ("event_id_gen", pa.uint32()),
+        ("entity_id_index", pa.uint64()), ("entity_id_gen", pa.uint32()),
+        ("time_ticks_hi", pa.uint64()), ("time_ticks_lo", pa.uint64()),
+        ("time_scale", pa.large_string()), ("priority", pa.int32()), ("sequence", pa.uint64()),
+        ("event_kind", pa.large_string()), ("status", pa.large_string()), ("payload_ref", pa.large_string()),
+    ])
+    result = pa.ipc.open_stream(raw).read_all()
+    check(result.schema.equals(expected, check_metadata=True) and result.num_rows == 300, "unexpected log")
+    # All 100 agents are present at tick zero. Each hour ties break in insertion order.
+    events = result.to_pylist()
+    for index, event in enumerate(events):
+        tick, agent = divmod(index, 100)
+        seq = 3 * agent + tick
+        slot = slots[seq]
+        check(event == dict(schema_version=2, run_id=key, event_id_index=seq, event_id_gen=seq,
+                            entity_id_index=agent, entity_id_gen=0, time_ticks_hi=0, time_ticks_lo=tick,
+                            time_scale="ticks", priority=0, sequence=seq, event_kind=f"custom:{slot['location_code']}",
+                            status="dispatched", payload_ref=slot["location_id"]), "dispatched event mismatch")
+    return stamp(events)
+
+
+def schedule_diary(population, diary, binary):
+    import pyarrow as pa
+    from jsonschema import Draft202012Validator
+
+    rows = diary_rows(population, diary)
+    schema = pa.schema([pa.field(k, t, nullable=False) for k, t in (
+        ("agent_id", pa.uint64()), ("step", pa.uint64()), ("location_code", pa.uint32()),
+        ("location_id", pa.string()))])
+    sink = pa.BufferOutputStream()
+    with pa.ipc.new_stream(sink, schema) as writer:
+        writer.write_table(pa.Table.from_pylist(rows, schema=schema))
+    payload = sink.getvalue().to_pybytes()
+    manifest = dict(**TAGS, source="syspop.activity_diary.v1", population_sha256=stamp(population),
+                    diary_sha256=stamp(diary), ipc_sha256=digest(payload), public_promotion_hold=False,
+                    agents=len(population["agents"]), slots=len(rows), time_step_minutes=60, seed=SEED,
+                    output_schema="kairo_ecs.event_log.v2", publication_authorised=False)
+    spec = json.loads(DIARY_SCHEMA.read_bytes())
+    Draft202012Validator.check_schema(spec)
+    Draft202012Validator(spec).validate(manifest)
+    key = stamp(manifest)
+    raw = subprocess.check_output([binary, key], input=payload, env=dict(os.environ, POLARS_MAX_THREADS="1"))
+    return {"manifest_sha256": key, "stream_sha256": digest(raw), "replay_sha256": compare_events(raw, key, rows)}
+
+
+def exchange(pop, simulator, protected, binary):
     import pyarrow as pa
     from jsonschema import Draft202012Validator
 
@@ -214,7 +276,8 @@ def exchange(pop, simulator, protected):
           and info["agent_count"] == 100 and info["seed"] == SEED
           and info["horizon_hours"] == 3 and info["time_step_minutes"] == 60
           and diary["slots"] == expected_slots, "diary mismatch")
-    return {"manifest": key, "held": False, "population": stamp(population), "diary": stamp(diary)}
+    return {"manifest": key, "held": False, "population": stamp(population), "diary": stamp(diary),
+            "events": schedule_diary(population, diary, binary)}
 
 
 def reference_diary(agents):
@@ -229,19 +292,23 @@ def reference_diary(agents):
     return slots
 
 
-def replay(pop, simulator):
-    open_case = exchange(pop, simulator, False)
-    # Exercise the real protected fit and population. Both scheduling paths must remain idle.
-    with (patch.object(sys.modules[__name__], "reference_diary", wraps=reference_diary) as local,
+def replay(pop, simulator, binary):
+    open_case = exchange(pop, simulator, False, binary)
+    events = open_case.pop("events")
+    # Exercise the real protected fit and population. Neither diary nor dispatch may run.
+    module = sys.modules[__name__]
+    with (patch.object(module, "reference_diary", wraps=reference_diary) as local,
+          patch.object(module, "schedule_diary", wraps=schedule_diary) as dispatch,
           patch.object(simulator, "build_activity_diary_json", wraps=simulator.build_activity_diary_json) as native):
-        held = exchange(pop, simulator, True)
+        held = exchange(pop, simulator, True, binary)
         local.assert_not_called()
         native.assert_not_called()
-    return dict(fitting=household_checks(pop), open_case=open_case, protected=held)
+        dispatch.assert_not_called()
+    return dict(fitting=household_checks(pop), open_case=open_case, protected=held), events
 
 
 def receipt():
-    sources = [HERE, SCHEMA, ROOT / "frontier/kairos_populate_fnq_twin.py"]
+    sources = [HERE, SCHEMA, DIARY_SCHEMA, kairos.HERE, kairos.DIARY, ROOT / "frontier/kairos_populate_fnq_twin.py"]
     for path in sources:
         committed = subprocess.check_output(["git", "show", "HEAD:" + str(path.relative_to(ROOT))], cwd=ROOT)
         check(committed == path.read_bytes(), "cohort receipt mismatch with committed driver or inputs")
@@ -252,6 +319,13 @@ def receipt():
         "providers": {k: {"revision": rev, "lock_sha256": lock} for k, (rev, lock) in PINS.items()},
         "rustc": "1.100.1", "pyarrow": "27.0.0", "replays": 2,
         "replay_sha256": "21a5be3511418ae707a2d40728e16640905e8794eb7f21e576b88e79ec44da52",
+        "kairos": {
+            "revision": twin.KAIROS_PINNED_REVISION, "lock_sha256": kairos.LOCK_SHA256, "rustc": "1.99.1",
+            "events": 300, "protected_scheduled": False, "schema": "kairo_ecs.event_log.v2",
+            "manifest_sha256": "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a",
+            "stream_sha256": "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338",
+            "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e",
+        },
         "household_panels": 5, "cells_per_panel": 48, "integerisation_equivalent": False,
         "synthetic_agents": 100, "households": 50, "hourly_slots": 300, "protected_diary_generated": False,
         "epistemic_class": "modelled_scenario", "empirical_status": "not_estimable",
@@ -259,14 +333,21 @@ def receipt():
     }
 
 
-def verify(root):
+def verify(root, scheduler):
+    kairos.checked_provider(scheduler)
     with TemporaryDirectory() as temp:
         pop, simulator = [build(n, root, Path(temp) / n) for n in PINS]
-        first, second = replay(pop, simulator), replay(pop, simulator)
+        binary = kairos.build(scheduler, Path(temp) / "kairos", diary=True)
+        first, events = replay(pop, simulator, binary)
+        second, replayed = replay(pop, simulator, binary)
+    kairos.checked_provider(scheduler)
     for name, pin in PINS.items():
         check_tree(root / name, pin)
     result = receipt()
     check(first == second and stamp(first) == result["replay_sha256"], "provider replay differs")
+    hashes = {key: result["kairos"][key] for key in ("manifest_sha256", "stream_sha256", "replay_sha256")}
+    check(events == replayed == hashes,
+          "unexpected Kairos diary replay")
     return result
 
 
@@ -276,7 +357,10 @@ if __name__ == "__main__":
     mode.add_argument("--provider-root", type=Path)
     mode.add_argument("--check-receipt", type=Path)
     mode.add_argument("--wheel-pins", action="store_true")
+    parser.add_argument("--kairos-root", type=Path)
     args = parser.parse_args()
+    if bool(args.provider_root) != bool(args.kairos_root):
+        parser.error("supply --provider-root and --kairos-root together")
     check(platform.python_version() == "3.15.1", "requires Python 3.15.1")
     if args.check_receipt is not None:
         check(args.check_receipt.read_bytes() == (json.dumps(receipt(), indent=2) + "\n").encode(),
@@ -288,4 +372,4 @@ if __name__ == "__main__":
             version, files = packages[name]
             print(name + "==" + version, *("--hash=" + h for _, h in sorted(files.values())))
     else:
-        print(json.dumps(verify(args.provider_root.resolve()), indent=2))
+        print(json.dumps(verify(args.provider_root.resolve(), args.kairos_root.resolve()), indent=2))
