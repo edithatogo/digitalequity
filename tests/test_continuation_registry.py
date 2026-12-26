@@ -1271,6 +1271,7 @@ class PublicReceiptTests(unittest.TestCase):
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
+            "tests/interop/record_parity.sh",
             "tools/study01_health.py",
             ".github/workflows/study01-support-replay.yml",
         })
