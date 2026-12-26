@@ -308,7 +308,7 @@ class PublicReceiptTests(unittest.TestCase):
     def test_queensland_census_intake_does_not_promote_failed_archives(self):
         root = BASE / "verification/census-preflight-20261226"
         self.check_current_files(root, {
-            "attempts.json": "483daf913a876f3ddf0d0c16721c0aea1b9b730869acbf82819982b5bdce6112",
+            "attempts.json": "f498a55ba3d1fe1fc2557772357c776054a20e0b5168fbf7a233e388c8af45c2",
         })
         decision = json.loads((root / "attempts.json").read_bytes())
         self.assertEqual(decision["slice_id"], "TRACK-21-PR-2")
@@ -319,8 +319,9 @@ class PublicReceiptTests(unittest.TestCase):
         for run, expected in zip(decision["attempts"], (51961969430, 51969925330), strict=True):
             self.assertEqual((run["run"], run["attempt"], run["trigger"]), (expected, 1, "workflow_dispatch"))
             self.assertEqual((run["name"], run["conclusion"]), ("source-preflight", "failure"))
-            self.assertGreater(run["started_at"], previous)
-            previous = run["completed_at"]
+            self.assertGreater(run["run_created_at"], previous)
+            self.assertGreater(run["job_completed_at"], run["run_created_at"])
+            previous = run["job_completed_at"]
         result = decision["common_result"]
         self.check_current_files(BASE, {"verification/track-00-source-availability.json":
                                        result["foundation_sha256"]})

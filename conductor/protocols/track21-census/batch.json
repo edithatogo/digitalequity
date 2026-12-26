@@ -4,9 +4,9 @@
   "input_class": "public_source_candidate",
   "jobs": [
     {
-      "manifest_bytes": 1314,
+      "manifest_bytes": 1376,
       "manifest_path": "adapter.json",
-      "manifest_sha256": "94ecca12c4905a60e2a6740e379f511d95dc35b6960f29d3b577af812175b13d",
+      "manifest_sha256": "00b73582e30b18ba74d91834a4ff6d423da5d7efa04b12cf39b8038b244443bf",
       "slice_id": "TRACK-16-PR-2"
     }
   ],

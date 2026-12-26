@@ -136,7 +136,9 @@ stands independently. The real batch has not run.
 
 Run the read-only `abs-gcp-qld` preflight first. Review its exact source
 and embedded terms matches before selecting `census` in the manual main
-Silver qualification. Ordinary pull requests exercise the invented cases.
+Silver qualification. That prior review is an operator responsibility.
+The new job checks the freshly retrieved inputs independently. Ordinary
+pull requests exercise the invented cases.
 The [readback](../tests/verify_track21_census.py) checks the batch pin before
 acquisition, reuses the existing bounded HTTPS intake and verifies the SHA-256
 and byte count of both inputs again. Missing, changed or ambiguous editions
@@ -161,8 +163,11 @@ fields and their dependent shares missing.
 Compare the physical Parquet row with the three values independently
 checked in the [original Rust qualification](../tests/qualify_public_pr3_5.py).
 The verifier reads the pinned literal without executing that driver.
-Check the support, nulls, shares and holds, then repeat in a fresh output
-directory. Only the stage, run identity, aggregate check counts, digests
+Count parity does not imply share parity. The historical Rust assistance
+share uses the G18 total `P_Tot_Tot`, which can differ from the G01
+population used here. Check the support, nulls, shares and holds. Check
+that the saved adapter receipt marks dwelling-structure context unavailable.
+Repeat in a fresh output directory. Only the stage, run identity, aggregate check counts, digests
 and holds go to `census-gate.json`. Repeating a conversion within a run
 does not replace an independent second acquisition. A verified result is
 a candidate for later catalogue review. No publication, CARE exception,

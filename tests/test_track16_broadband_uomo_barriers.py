@@ -157,6 +157,13 @@ class CensusArchiveTests(unittest.TestCase):
         self.assertIsNone(row["vehd_zero_share"])
         self.assertFalse(row["care_governed_stratum"])
         self.assertEqual(summary["family"], "abs_census_barriers")
+        self.assertIs(summary["itu_r_p2109_strd_context_ready"], False)
+
+    def test_assistance_uses_g01_when_g18_differs(self):
+        (row,), summary = bub.gcp_sa2(
+            self.archive(g18=self.g18.replace(",0,69", ",7,69")), self.code, "Test SA2")
+        self.assertEqual(row["assnp_share"], 0.1)
+        self.assertIs(summary["itu_r_p2109_strd_context_ready"], False)
 
     def test_refuse_duplicate_unknown_and_wrong_support(self):
         for broken in (self.archive(duplicate=True),

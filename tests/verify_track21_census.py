@@ -20,7 +20,7 @@ from tools.edition_bytes import read_edition
 from tools.track16_batch import require
 
 PROTOCOL = ROOT / "conductor/protocols/track21-census"
-BATCH_SHA256 = "373e2317297942f8c9527391dafac411029d25d8b56b8ee226280580a373e743"
+BATCH_SHA256 = "3d69af94b3f7774a0724e0fa56f8b89dd2f92ea414d3e90eceb653e26bdd674a"
 ORACLE = ROOT / "tests/qualify_public_pr3_5.py"
 ORACLE_SHA256 = "81edc8319d925ff281fb50c591a84ad725d5adf71c27c43c22913c71d10f1b6f"
 SUPPORT = ("306011138", "Brinsmead")
@@ -63,6 +63,19 @@ def check_rows(rows, oracle, support):
     }
     require(row == expected and all(type(row[k]) is type(v) for k, v in expected.items()),
             "physical row differs from the prior control or from its support")
+
+
+def check_summary(output, receipt, sid):
+    saved = json.loads(read_edition(output / receipt["path"], receipt["bytes"], receipt["sha256"]))
+    summaries = saved["summaries"]
+    require(set(summaries) == {sid}, "unexpected Census summary")
+    summary = summaries[sid]
+    require(summary["itu_r_p2109_strd_context_ready"] is False
+            and summary["missing_cells_preserved"] == len(UNMAPPED)
+            and summary["unavailable_reasons_distinguished"] is True
+            and summary["erp_denominator_substituted"] is False
+            and summary["suppressed_coerced_to_zero"] is False,
+            "unexpected dwelling context, denominator or missing cells")
 
 
 def one_terms(raw, terms):
@@ -109,6 +122,7 @@ def compare(root, output, item, oracle):
             and table["terms_sha256"] == item.embedded_terms[1]
             and table["classification"] == "silver_candidate"
             and table["care_public_promotion_hold"] is False, "candidate lineage differs")
+    check_summary(output, job["receipt"], table["source_id"])
     raw = read_edition(output / table["path"], table["bytes"], table["sha256"])
     check_rows(pq.read_table(io.BytesIO(raw)).to_pylist(), oracle, SUPPORT)
     return {"batch_receipt_sha256": batch.sha_file(output / "receipt.json"),

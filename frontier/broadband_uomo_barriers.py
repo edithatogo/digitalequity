@@ -618,7 +618,7 @@ def ingest_acma_uomo_json(raw: bytes) -> tuple[list[dict[str, Any]], dict[str, A
     return rows, summary
 
 
-GCP_MANIFEST_SHA256 = "94ecca12c4905a60e2a6740e379f511d95dc35b6960f29d3b577af812175b13d"
+GCP_MANIFEST_SHA256 = "00b73582e30b18ba74d91834a4ff6d423da5d7efa04b12cf39b8038b244443bf"
 
 
 def verify_gcp_entry(manifest_sha: str) -> None:
@@ -682,7 +682,10 @@ def gcp_sa2(raw: bytes, code: str, name: str):
     writer = csv.DictWriter(buf, fieldnames=list(row))
     writer.writeheader()
     writer.writerow(row)
-    return ingest_abs_census_barriers_csv(buf.getvalue().encode("utf-8"))
+    rows, summary = ingest_abs_census_barriers_csv(buf.getvalue().encode("utf-8"))
+    # Neither the structure counts nor their dwelling denominator are mapped.
+    summary["itu_r_p2109_strd_context_ready"] = False
+    return rows, summary
 
 
 def ingest_abs_census_barriers_csv(

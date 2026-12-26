@@ -37,9 +37,33 @@ class CensusReadbackTests(unittest.TestCase):
         from frontier.broadband_uomo_barriers import gcp_sa2
         self.check = check
         fixture = CensusArchiveTests()
-        (self.row,), _ = gcp_sa2(fixture.archive(), fixture.code, "Sample")
+        (self.row,), self.summary = gcp_sa2(fixture.archive(), fixture.code, "Sample")
         self.support = (fixture.code, "Sample")
         self.oracle = {"usual_residents": 70, "age65plus": 13, "assistance": 0}
+
+    def test_adapter_receipt_cannot_restore_missing_dwelling_context(self):
+        sid = "sample"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "receipt.json"
+
+            def descriptor(summary):
+                path.write_text(json.dumps({"summaries": {sid: summary}}))
+                return self.check.batch.descriptor(path, root)
+
+            original = descriptor(self.summary)
+            self.check.check_summary(root, original, sid)
+            with self.assertRaises(ValueError):
+                self.check.check_summary(root, original, "other")
+            for key, value in (("itu_r_p2109_strd_context_ready", True),
+                               ("itu_r_p2109_strd_context_ready", 0),
+                               ("missing_cells_preserved", 0),
+                               ("erp_denominator_substituted", True),
+                               ("suppressed_coerced_to_zero", True)):
+                changed = descriptor({**self.summary, key: value})
+                for setting in (original, changed):
+                    with self.subTest(change=key, binding=setting), self.assertRaises(ValueError):
+                        self.check.check_summary(root, setting, sid)
 
     def test_physical_row_and_all_holds(self):
         import pyarrow as pa
@@ -80,6 +104,7 @@ class CensusReadbackTests(unittest.TestCase):
         self.assertEqual(source["area_codes"], ["306011138"])
         self.assertEqual(source["format"], "gcp_2021_qld_sa2_short")
         self.assertEqual(source["redistribution_status"], "conditional")
+        self.assertEqual(source["original_retrieved_at"], "2026-12-14T20:39:52.044070Z")
         self.assertEqual(json.loads(plan.read_bytes())["input_class"], "public_source_candidate")
         self.assertEqual(hashlib.sha256(self.check.ORACLE.read_bytes()).hexdigest(),
                          self.check.ORACLE_SHA256)
