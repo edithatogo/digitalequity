@@ -470,6 +470,20 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reader.ed_quarters(json.dumps(changed).encode())
 
+    def test_ed_declared_resource_count_must_cover_the_exact_list(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        dataset = doc["result"]
+        count = len(dataset["resources"])
+        control = reader.ed_quarters(json.dumps(doc).encode())
+        dataset["num_resources"] = count
+        self.assertEqual(reader.ed_quarters(json.dumps(doc).encode()), control)
+        for value in (count - 1, count + 1, float(count), str(count), True, False, None, {}, []):
+            dataset["num_resources"] = value
+            with self.subTest(count=value), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+
     def test_ed_refuses_ambiguous_json_and_incomplete_envelopes(self):
         from tools import verify_archive_packet as reader
 

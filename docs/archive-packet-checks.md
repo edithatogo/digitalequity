@@ -210,7 +210,8 @@ identifier to agree. Each of the four expected download paths must contain
 its resource's unique ID. The Track 09 source reader rejects duplicate
 JSON keys, error envelopes and incomplete responses. Also check finite
 numbers, canonical resource IDs, package membership and the active state
-where declared. Compare decoded path basenames to detect duplicate
+where declared. A declared resource count must be an integer matching the
+complete list, including unrelated entries. Compare decoded path basenames to detect duplicate
 filenames even with case differences, query strings, escapes and fragments.
 The link itself must match the exact expected spelling in the catalogue.
 

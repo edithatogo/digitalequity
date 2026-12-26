@@ -78,6 +78,9 @@ def ed_quarters(raw: bytes) -> dict[str, str | None]:
     rows = result.get("resources")
     if not isinstance(rows, list):
         raise ValueError("invalid ED resources")
+    declared = result.get("num_resources", len(rows))
+    if type(declared) is not int or declared != len(rows):
+        raise ValueError("declared ED resource count differs from the listing")
     by_name = {}
     seen = set()
     for row in rows:
