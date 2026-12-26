@@ -13,6 +13,11 @@ Status: **in_progress** (public-data-first, Australia-only).
   agreed on the SHA-256 receipts. Keep both global objects out of
   analytical and publication layers.
 
+- [~] Verify [six January site editions](../../../docs/archive-packet-checks.md#carrier-annual-editions)
+  from Track 08 as an independent schema check for the shutdown study.
+  Do not substitute annual deployment metadata for ACMA technical records,
+  service dates or local 3G reliance.
+
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
 - [x] Reproduce the locked ADII 2025 report at its published geography.
   [Both hosted runs](../../verification/public-replay-20261226/README.md)
@@ -27,5 +32,14 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [~] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
   Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
   Withhold estimates pending source, rights, denominator and readback review.
-- [ ] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
+- [~] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
   public summaries to ground Cyclone Jasper twin calibration.
+  Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
+  for the Jasper quarter and three comparison periods first. Keep
+  attendance estimates and calibration on hold.
+  - [~] Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)
+    against the frozen primary and technical control windows. Keep missing
+    imagery, pixel support, flood extent and calibration distinct.
+  - [~] Recheck the fixed field dictionary after the same HTTP 302
+    on two trusted runs. Allow one HTTPS handoff only for this object.
+    Require the original length and digest before reading the catalogue.

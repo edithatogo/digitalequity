@@ -447,6 +447,41 @@ class PublicReceiptTests(unittest.TestCase):
                 self.assertTrue(path.is_file() and not path.is_symlink())
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
 
+    def test_fnqroc_hosted_qualification_is_only_for_synthetic_software(self):
+        from tools import fnqroc_kmz
+
+        root = BASE / "verification/track-08-20261226"
+        self.check_current_files(root, {"software.json": "2c045cce82c4c6f859a5887eb0d4240195f902d7c52ece951368f0ca50cf3019"})
+        doc = json.loads((root / "software.json").read_bytes())
+        self.assertEqual(doc["work_package"], "TRACK-08-PR-2")
+        self.assertEqual(doc["disposition"], "hosted_software_verified_only")
+        self.assertIs(doc["synthetic"], True)
+        self.assertEqual(doc["python"], "3.15.1")
+        for key in ("original_source_replayed", "independent_original_review", "rights_cleared",
+                    "analytical_admission", "publication_authorised"):
+            self.assertIs(doc[key], False)
+        self.assertEqual((doc["unresolved_identities"], doc["timing_conflicts"]), (13, 5))
+        self.assertEqual((doc["eligible_new_exposures"], doc["new_first_service_intervals"]), (0, 0))
+        pins = doc["source_sha256"]
+        self.check_current_files(BASE.parent, {k: v for k, v in pins.items()
+                                               if k.startswith("conductor/") or "fnqroc_kmz" in k})
+        prior = json.loads((BASE / "verification/track-08-20261221/kmz-tool-qualification.json").read_bytes())
+        self.assertEqual(prior["source_archive_sha256"], fnqroc_kmz.KMZ_SHA)
+        self.assertEqual(prior["kml_member_sha256"], fnqroc_kmz.KML_SHA)
+        self.assertEqual(prior["code_sha256"], pins["tools/fnqroc_kmz.py"])
+        self.assertEqual(prior["test_sha256"], pins["tests/test_fnqroc_kmz.py"])
+        self.assertEqual(len(set(doc["cases"])), 5)
+        self.assertEqual([d["pr"] for d in doc["runs"]], [182, 183])
+        for key in ("run", "job", "archive", "archive_sha256", "checkout", "tree"):
+            self.assertEqual(len({d[key] for d in doc["runs"]}), 2)
+        for run in doc["runs"]:
+            self.assertEqual((run["name"], run["trigger"], run["attempt"], run["conclusion"]),
+                             ("continuation-contracts", "pull_request", 1, "success"))
+            self.assertLess(run["completed_at"], run["merge_utc"])
+            self.assertEqual((run["passed_checks"], run["artifact_count"]), (77, 76))
+            self.assertEqual(run["module"], "continuation/test_operating_observations")
+            self.assertEqual((run["passed_in_module"], run["map_tests_passed"]), (18, 5))
+
     def test_reviewed_public_replays_match_by_edition(self):
         folder = BASE / "verification/followup-20261219"
         packet = json.loads((folder / "replays.json").read_bytes())
@@ -1404,6 +1439,11 @@ class PublicReceiptTests(unittest.TestCase):
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
+            "tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
+            "tests/interop/bounds.schema.json",
+            "tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py", "tests/interop/moderndid.lock",
+            "tests/verify_track20_mars.py", "tests/interop/mars.schema.json", "tests/interop/mars_worker.py",
+            "tests/test_track17_quasi_experimental.py", "frontier/quasi_experimental_frontier.py",
             "tools/study01_health.py",
             "tools/australian-atlas/build_tiles.py", "tools/australian-atlas/verify-tiles.mjs",
             "tools/australian-atlas/package.json", "tools/australian-atlas/package-lock.json",

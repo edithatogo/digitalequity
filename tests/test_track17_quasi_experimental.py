@@ -36,6 +36,60 @@ EARTH_CONSTRUCTOR_PARAMS = frozenset(
 
 
 class Track17QuasiExperimentalTests(unittest.TestCase):
+    def test_synthetic_transfer_has_an_independent_rational_oracle_and_retains_holds(self):
+        from tests import verify_track20_mars as transfer
+
+        rows, cases = transfer.panel()
+        self.assertEqual(len(rows), 115)
+        self.assertEqual(set(cases), {"fitted", "split", "interaction"})
+        self.assertTrue(all(set(r) == set(transfer.FEATURES) for r in rows))
+        for name, spec in cases.items():
+            expected = transfer.oracle(spec, rows)
+            self.assertEqual(len(expected), 115)
+            transfer.compare(qef.predict_mars_model_spec(spec, rows), expected)
+            for i, row in enumerate(rows):
+                x, y = row["drive_time"], row["irsd"]
+                if name == "interaction":
+                    self.assertAlmostEqual(expected[i], 10 + .05 * max(0, x - 40) * max(0, 1000 - y))
+                if name == "split":
+                    self.assertAlmostEqual(expected[i], 4 + max(0, 40 - x) / 2 - max(0, x - 40) / 4)
+            for key, bad in [("track_11_causal_status", "ok"), ("epistemic_class", "observed"),
+                             ("empirical_design_accepted", True), ("icer", 0), ("emails_sent", False),
+                             ("ecological_inference_caveat", False), ("mars_pinned_revision", "x"),
+                             ("coefficients", [1]), ("feature_schema", {"feature_names": ["irsd"]})]:
+                with self.subTest(name=name, key=key), self.assertRaises(ValueError):
+                    transfer.oracle({**spec, key: bad}, rows)
+
+    def test_model_round_trip_rejects_substitution_and_invalid_prediction_vectors(self):
+        from tests import verify_track20_mars as transfer
+
+        rows, cases = transfer.panel()
+        spec = cases["split"]
+        returned = {**{k: spec[k] for k in transfer.PREDICTIVE}, "module_version": None}
+        transfer.check_export(spec, returned)
+        # Keep the complete shape while changing just one predictive value.
+        for key, val in [("coefficients", [4., .5, -.5]), ("basis_terms", []),
+                         ("spec_version", "1.1"), ("feature_schema", None),
+                         ("module_version", "changed"), ("publication_authorised", True)]:
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                transfer.check_export(spec, {**returned, key: val})
+        for key in returned:
+            with self.subTest(missing=key), self.assertRaises(ValueError):
+                transfer.check_export(spec, {k: value for k, value in returned.items() if k != key})
+        for v in ([], [2, 3], [float("nan")], [float("inf")], [True], [None], ["1"], [1.00001]):
+            with self.assertRaises(ValueError):
+                transfer.compare(v, [1.])
+        self.assertEqual(transfer.compare([1.], [1.]), 0.)
+        bad = json.loads(json.dumps(spec))
+        bad["basis_terms"][1]["variable_idx"] = 1
+        with self.assertRaises(ValueError):
+            transfer.oracle(bad, rows)
+        for invalid in (float("inf"), None, True, "1"):
+            with self.assertRaises(ValueError):
+                transfer.oracle(spec, [{**rows[0], "irsd": invalid}])
+        with tempfile.TemporaryDirectory() as directory, self.assertRaises(ValueError):
+            transfer.verify(Path(directory), Path(directory))
+
     def test_3g_shutdown_feasibility_pass_and_insufficient(self) -> None:
         bundle = qef.build_default_synthetic_bundle(seed=101)
         res = qef.assess_3g_shutdown_feasibility(bundle["panel_rows"])
@@ -246,6 +300,182 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
             },
         )
         self.assertFalse(cleared["care_safeguards"]["public_promotion_hold"])
+
+    def test_incompatible_smoothness_is_an_empty_plugin_set(self):
+        # Pre slopes 0 and -1/2 need curvature >= 1/2. Extrapolating
+        # the terminal slope alone would otherwise suggest a valid set at 0.
+        for se in [0., .1]:
+            result = qef.compute_honest_did_bounds(
+                [.5, .5], -.5, .1, se_pre=se, method="smoothness",
+                m_grid=[0., .125, .5, 1.], post_horizon=1)
+            self.assertEqual(result["breakdown_m_identified_set"], .5)
+            self.assertEqual(result["breakdown_m_robust_ci"], 0. if se else .5)
+            for bad in result["grid"][:2]:
+                self.assertIs(bad["pre_trend_compatible_plug_in"], False)
+                for field in ("identified_set_lb", "identified_set_ub", "excludes_zero_id_set"):
+                    self.assertIsNone(bad[field])
+                if not se:
+                    for field in ("ci_lb", "ci_ub", "excludes_zero_ci"):
+                        self.assertIsNone(bad[field])
+                else:
+                    self.assertLess(bad["ci_lb"], 0.)
+                    self.assertGreater(bad["ci_ub"], 0.)
+            first = result["grid"][2]
+            self.assertTrue(first["pre_trend_compatible_plug_in"])
+            self.assertEqual((first["identified_set_lb"], first["identified_set_ub"]), (-.5, .5))
+            self.assertEqual(result["track_11_causal_status"], "not_estimable")
+            self.assertIsNone(result["causal_effect"])
+        bad = qef.compute_honest_did_bounds([.5, .5], 2., .1, se_pre=0.,
+                                            method="smoothness", m_grid=[.25])
+        self.assertIsNone(bad["max_m_summary"]["excludes_zero_id_set"])
+        self.assertEqual(bad["breakdown_m_identified_set"], 2.5)
+
+    def test_smoothness_preserves_close_grid_and_replayable_thresholds(self):
+        import math
+        for bound in (.5000004, .5, 4e-13):
+            smaller = .5 if bound > .5 else math.nextafter(bound, 0.)
+            for uncertainty in (0., .1):
+                args = dict(pre_estimates=[bound, bound], post_estimate=-bound, se_post=.1,
+                            se_pre=uncertainty, method="smoothness")
+                doc = qef.compute_honest_did_bounds(**args, m_grid=[bound, smaller, bound])
+                result = json.loads(json.dumps(doc, allow_nan=False))
+                self.assertEqual([r["m"] for r in result["grid"]], [smaller, bound])
+                self.assertIsNone(result["grid"][0]["identified_set_lb"])
+                self.assertEqual(result["grid"][1], result["max_m_summary"])
+                self.assertTrue(result["max_m_summary"]["pre_trend_compatible_plug_in"])
+                self.assertEqual(result["max_abs_pre_second_diff"], bound)
+                self.assertEqual(result["breakdown_m_identified_set"], bound)
+                self.assertEqual(result["breakdown_m_robust_ci"], 0. if uncertainty else bound)
+                for key, flag in (("identified_set", "id_set"), ("robust_ci", "ci")):
+                    repeat = qef.compute_honest_did_bounds(**args, m_grid=[result["breakdown_m_" + key]])
+                    self.assertIs(repeat["grid"][0]["excludes_zero_" + flag], False)
+
+    def test_breakdown_at_nonterminating_or_subdecimal_ratios_replays(self):
+        for method in ("smoothness", "relative_magnitudes"):
+            for pre, post, h in (([-.2, -.1], 1.2, 2), ([.123456789], .71, 3),
+                                 ([-.00000034], .00000171, 1)):
+                args = dict(pre_estimates=pre, post_estimate=post, se_post=1e-8,
+                            se_pre=0., method=method, post_horizon=h)
+                result = qef.compute_honest_did_bounds(**args, m_grid=[0., 1.])
+                for key, flag in (("identified_set", "id_set"), ("robust_ci", "ci")):
+                    threshold = result["breakdown_m_" + key]
+                    replay = qef.compute_honest_did_bounds(**args, m_grid=[threshold])
+                    self.assertIs(replay["grid"][0]["excludes_zero_" + flag], False)
+
+    def test_confidence_boundary_cancellation_and_open_zero(self):
+        # The post-only critical value applies at M=0. At M>0 the simultaneous
+        # bound is wider, so the infimum admitting zero need not be attained.
+        args = dict(pre_estimates=[0.], post_estimate=.21, se_post=.1, se_pre=.1,
+                    method="relative_magnitudes")
+        doc = qef.compute_honest_did_bounds(**args, m_grid=[0., 1e-12])
+        self.assertEqual(doc["breakdown_m_robust_ci"], 0.)
+        self.assertTrue(doc["breakdown_m_robust_ci_open_at_zero"])
+        self.assertEqual([r["excludes_zero_ci"] for r in doc["grid"]], [True, False])
+        args = dict(pre_estimates=[.3917944019402255, .16785457610123644],
+                    post_estimate=-4.931377964973766, se_post=.7593509511407345,
+                    se_pre=0., method="smoothness", post_horizon=3)
+        limit = qef.compute_honest_did_bounds(**args, m_grid=[1.])["breakdown_m_robust_ci"]
+        replay = qef.compute_honest_did_bounds(**args, m_grid=[limit])
+        self.assertFalse(replay["breakdown_m_robust_ci_open_at_zero"])
+        self.assertIs(replay["grid"][0]["excludes_zero_ci"], False)
+
+    def test_decimal_inputs_either_side_of_one_float_curvature_are_distinct(self):
+        import math
+
+        for pre, lower in (([.1, .9999999999999999], 1.8999999999999997),
+                           ([.20000000000000004, -.4], 1.),
+                           ([math.nextafter(.1, 0.), .3], .5)):
+            upper = math.nextafter(lower, math.inf)
+            with self.subTest(pre=pre):
+                doc = qef.compute_honest_did_bounds(
+                    pre, -pre[-1], .1, se_pre=0., method="smoothness", m_grid=[lower, upper])
+                self.assertEqual([r["pre_trend_compatible_plug_in"] for r in doc["grid"]], [False, True])
+                for field in ("max_abs_pre_second_diff", "breakdown_m_identified_set", "breakdown_m_robust_ci"):
+                    self.assertEqual(doc[field], upper)
+        exact = qef.compute_honest_did_bounds(
+            [.1, .3], -.3, .1, se_pre=0., method="smoothness", m_grid=[.5])
+        self.assertTrue(exact["grid"][0]["pre_trend_compatible_plug_in"])
+        self.assertEqual(exact["breakdown_m_identified_set"], .5)
+
+    def test_decimal_boundary_includes_zero_for_both_restrictions(self):
+        for method, pre, post, h, m in (("smoothness", [-.2, -.1], .3, 3, 0.),
+                                        ("relative_magnitudes", [-.3, -.1], .2, 1, 1.),
+                                        ("relative_magnitudes", [-.3, -.1], -.2, 1, 1.)):
+            with self.subTest(method=method, post=post):
+                doc = qef.compute_honest_did_bounds(pre, post, .1, se_pre=0.,
+                                                   method=method, m_grid=[m], post_horizon=h)
+                row = doc["grid"][0]
+                self.assertIs(row["excludes_zero_id_set"], False)
+                self.assertIn(0., (row["identified_set_lb"], row["identified_set_ub"]))
+                self.assertEqual(doc["breakdown_m_identified_set"], m)
+
+    def test_identified_set_oracles_and_null_refusals(self):
+        from tests import verify_track20_bounds as checks
+
+        parameters = checks.design()
+        self.assertEqual(len(parameters), 96)
+        self.assertEqual(len(set(map(checks.encode, parameters))), 96)
+        flat = [[0., 0.], -1., 3, .5]
+        self.assertEqual(checks.enumerate_bounds(["smoothness", *flat]), [-4., 2.])
+        self.assertEqual(checks.enumerate_bounds(["relative_magnitudes", *flat]), [-1., -1.])
+        bent = [[.5, .5], -.5, 1, .125]
+        self.assertIsNone(checks.enumerate_bounds(["smoothness", *bent]))
+        self.assertEqual(checks.enumerate_bounds(["relative_magnitudes", *bent]), [-.5625, -.4375])
+        answers = [checks.enumerate_bounds(item) for item in parameters]
+        summary = checks.compare(parameters, answers)
+        self.assertEqual(summary["empty_sets"], sum(answer is None for answer in answers))
+        self.assertGreater(summary["empty_sets"], 0)
+        self.assertEqual(summary["max_abs_error"], 0.)
+        i = answers.index(None)
+        for wrong in ([0., 0.], [], [None, None]):
+            with self.assertRaises(ValueError):
+                checks.compare(parameters, answers[:i] + [wrong] + answers[i + 1:])
+        j = next(i for i, answer in enumerate(answers) if answer is not None)
+        for wrong in (None, ["0", "0"], [0., 0.], [False, 0.], [float("nan"), 0.],
+                      [float("inf"), 0.], [0.], [9., -1.]):
+            with self.assertRaises(ValueError):
+                checks.compare(parameters, answers[:j] + [wrong] + answers[j + 1:])
+        with self.assertRaises(ValueError):
+            checks.compare(parameters, answers[1:])
+        with self.assertRaises(ValueError):
+            checks.compare(parameters[::-1], answers[::-1])
+        original = qef.compute_honest_did_bounds
+        for change in ({"causal_effect": 0}, {"track_11_causal_status": "ok"},
+                       {"economic_model_accepted": True}, {"emails_sent": False},
+                       {"epistemic_class": "observed"}):
+            with mock.patch.object(qef, "compute_honest_did_bounds",
+                                   side_effect=lambda *a, **k: {**original(*a, **k), **change}):
+                with self.assertRaises(ValueError):
+                    checks.compare(parameters, answers)
+
+    def test_scenario_exchange_is_typed_ordered_and_held(self):
+        import pyarrow as pa
+        from jsonschema import Draft202012Validator, ValidationError
+        from tests import verify_track20_bounds as checks
+        schema = json.loads(checks.SCHEMA.read_bytes())
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        raw, manifest = checks.request()
+        validator.validate(manifest)
+        self.assertEqual(manifest["ipc_sha256"], checks.digest(raw))
+        self.assertIs(manifest["public_promotion_hold"], True)
+        for key, val in (("request_sha256", "0" * 64), ("rows", 2), ("role", "response"),
+                         ("public_promotion_hold", False), ("medallion_layer", "platinum")):
+            with self.assertRaises(ValidationError):
+                validator.validate({**manifest, key: val})
+        table = pa.ipc.open_file(pa.BufferReader(raw)).read_all()
+        self.assertEqual(table["id"].to_pylist(), list(range(96)))
+        self.assertEqual(len(table), 96)
+        valid = pa.Table.from_pylist([
+            {"id": i, "lower": None, "upper": None} for i in range(96)
+        ], schema=pa.schema([pa.field("id", pa.uint32(), nullable=False),
+                             pa.field("lower", pa.float64()), pa.field("upper", pa.float64())]))
+        self.assertEqual(checks.read_answers(valid), [None] * 96)
+        for bad in (table, valid.slice(1), valid.take([0]*96), valid.select(["lower"]),
+                    valid.replace_schema_metadata({"calibration": "empirical"}),
+                    valid.set_column(2, "upper", pa.array([0.]*96))):
+            with self.assertRaises(ValueError):
+                checks.read_answers(bad)
 
     def test_honest_did_relative_magnitudes_and_smoothness(self) -> None:
         # Delta^RM: pre_path = [-0.2, 0.1, -0.05, 0.0] => max first diff = 0.3

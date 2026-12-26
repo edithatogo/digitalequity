@@ -1,0 +1,72 @@
+# Checking sensitivity to pre-treatment trends
+
+The [comparison](../tests/verify_track20_bounds.py) uses the MIT-licensed
+[ModernDiD 0.4.1 release](https://github.com/jordandeklerk/moderndid/pull/408)
+and the original [Track 17 routine](../frontier/quasi_experimental_frontier.py).
+Both evaluate the identified set for the last post-treatment coefficient.
+Every coefficient is invented. There is no Australian shutdown estimate.
+
+## What is comparable
+
+Fix the omitted pre-period coefficient at zero. The relative-magnitudes
+restriction limits each future step by a multiplier of the largest absolute
+past step. The smoothness restriction limits the absolute change in slope
+throughout the path, including the pre-periods. A path whose historical
+curvature exceeds this limit yields an empty plug-in set. ModernDiD returns
+two NaNs for that case. The adapter requires both, the exact oracle must
+agree on infeasibility, and JSON carries a null. Earlier code marked an
+inconsistent path but still printed endpoints by extrapolating its final
+slope. Consumers now receive null endpoints and a null exclusion decision.
+The minimum restriction admitting zero must also admit the past path.
+
+Use the full grid values and thresholds for decisions. The maximum is
+the last sorted value, even when two entries coincide to six decimals.
+Take the shortest decimal rendering of each validated input float as the
+coefficient, error or restriction. Compute curvature, slopes, widths,
+centres and zero inclusion as rational numbers. The normal quantiles
+remain numerical approximations. Their decimal values enter the same
+arithmetic. The output uses floating-point numbers without six-place
+rounding. A positive lower limit, including the curvature floor, is moved
+to the next representable value if the nearest decimal readback falls
+below the exact boundary. This makes it usable on replay.
+
+For noisy relative magnitudes, the critical value at zero can
+differ from the one used for every positive restriction. In this case
+`breakdown_m_robust_ci_open_at_zero` is true if every positive restriction
+admits zero while the zero-restriction interval excludes it. The reported
+infimum of zero is then unattained.
+
+When the earlier coefficients are known, the same check applies to the
+conditional interval. With noisy earlier estimates the estimated curvature
+can exceed the restriction on the true path. The conservative interval
+that propagates pre-period error therefore stays available. This exercise
+does not validate those confidence intervals against the package.
+
+The independent check enumerates all signs of permitted post-period
+increments or changes of slope with exact rational arithmetic. The target
+is linear in these increments, so its extreme values occur at vertices.
+Four pre-paths, three terminal horizons, four restriction sizes and two
+methods give 96 tests including 15 incompatible cases. The remaining 81
+must have both endpoints within `1e-9` of this oracle. The exact test
+values are representable in both the local and provider calculations.
+
+## Reproduce the comparison
+
+Use the `bounds-parity` steps in the [receiving workflow](../.github/workflows/track20-dapane-discount-receiving.yml).
+The consumer runs on Python 3.15.1. ModernDiD's optional solver dependencies
+could not be resolved entirely as 3.15 wheels. The separate Python 3.14.10
+Linux x86-64 environment uses [33 locked binary distributions](../tests/interop/moderndid.lock).
+The ModernDiD wheel digest is also in the existing estimator lock.
+Both sides use PyArrow 27.0.0. The [exchange manifest](../tests/interop/bounds.schema.json)
+binds the provider revision, fixed design and typed Arrow IPC file to a
+synthetic Gold scenario with a public promotion hold. Each response also
+binds its request. The [worker](../tests/interop/bounds_worker.py) rejects
+any other design or row order. A single null endpoint fails the comparison.
+Compare all 26 installed `didhonest` Python modules with the pinned checkout,
+retain failures and repeat the receipt offline.
+
+This is a bounded Track 20 PR 3 check of an external provider. Manski
+restrictions, confidence set procedures, data admission and identification
+remain separate. Keep the offline reference and both Track 11 holds.
+Roll back the new check and worker together if the source or solver
+changes. Preserve the empty-set correction independently.
