@@ -55,7 +55,12 @@ equity gain. For each strategy, family and aversion setting, the check
 matches the provider label to the direct call and the Australian label to
 the reference plane.
 
-The receipt check also changes 15 fields or structures one at a time
+The verifier derives the study value and net benefit from unrounded
+provider EVPPI. It rounds once to cents, and to four decimal places
+for benefit-cost ratios. It compares complete structured reports to
+preserve the distinction between JSON objects and arrays.
+
+The receipt check also changes 21 fields or structures one at a time
 and recomputes each bundle digest. Each altered report must fail its
 semantic checks, including the CARE and empirical holds, the method
 input digests and the grid labels.

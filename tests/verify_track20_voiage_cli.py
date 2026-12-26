@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -56,107 +57,75 @@ def direct_exchanges(root):
              for method, request, result in zip(["evppi", "voh"] + ["dcea"] * 25, requests, answers, strict=True)]
     upstream = {}
     for name, offset in zip(scenario["dcea_strategy_outcomes"], range(0, 25, 5), strict=True):
-        for index in range(offset, offset + 5):
-            for family, field in (("atkinson", "atkinson_epsilon"), ("kolm", "kolm_alpha")):
+        for family, field in (("atkinson", "atkinson_epsilon"), ("kolm", "kolm_alpha")):
+            for index in range(offset, offset + 5):
                 key = name, family, grid[index][field]
                 upstream[key] = answers[index + 2]["equity_efficiency_quadrant_" + family]
-    return calls, upstream
-
-
-def compare_labels(planes, labels, upstream):
-    """Bind the source labels and the separate Australian classifications by grid cell."""
-    local = {(r["strategy"], family, r["aversion_parameter"]): r["quadrant"]
-             for family in ("atkinson", "kolm") for r in planes[family + "_plane"]}
-    au.require(local.keys() == upstream.keys() and len(local) == len(labels) == 50, "incomplete DCEA grid")
-    remaining = dict(upstream)
-    zero = 0
-    for row in labels:
-        key = row["strategy"], row["family"], row["aversion_parameter"]
-        au.require(type(key[2]) is float and key in remaining and set(row) == {"strategy", "family", "aversion_parameter",
-                                                    "upstream_quadrant", "local_quadrant"}
-                   and row["upstream_quadrant"] == remaining.pop(key)
-                   and row["local_quadrant"] == local[key], "unmatched DCEA classification")
-        if key[2] == 0:
-            au.require((upstream[key], local[key]) == ("neutral", "win_win"), "changed zero-aversion convention")
-            zero += 1
-    au.require(zero == 10, "missing zero-aversion comparison")
-    return zero
+    return calls, upstream, answers[0]["blocker_bounty_table"]
 
 
 def validate_response(raw, reference, direct):
-    """Verify the default fixture even if an internally inconsistent response is rehashed."""
+    """Match a rehashed response to the reference and 27 independent direct calls."""
     report = au._strict_json_loads(raw)
     checksum = report.pop("bundle_sha256")
     au.require(native.digest(report) == checksum, "bundle digest mismatch")
-    calls, upstream = direct
-    audit = report["voiage_execution"]
-    exchanges = audit["exchanges"]
-    expected_audit = dict(runtime=native.RUNTIME, methods=["evppi", "voh", "dcea"], exchanges=calls,
-                          evppi_capture_fraction=0.25, scope="synthetic_default_au_only",
-                          formal_evsi_qualified=False, native_parquet_qualified=False)
-    au.require(native.encode(audit) == native.encode(expected_audit)
-               and len({r["input_sha256"] for r in exchanges}) == 27, "CLI exchanges differ from direct calls")
-    sections = ("value_of_heterogeneity", "dcea_atkinson_kolm", "value_of_perspective", "blocker_bounty")
-    header = {k: v for k, v in report.items() if k not in sections and k != "voiage_execution"}
-    control = {k: v for k, v in reference.items() if k not in sections and k != "bundle_sha256"}
+    calls, upstream, direct_gates = direct
+    au.require(len(calls) == len({r["input_sha256"] for r in calls}) == 27, "incomplete exchanges")
+    control = deepcopy(reference)
+    del control["bundle_sha256"]
     control.update(voiage_pinned_revision=native.PIN, scientific_admission=False, publication_authorised=False)
-    au.require(native.encode(header) == native.encode(control) and header["parquet_outputs"] == [],
-               "provider identity, scenario or hold mismatch")
-    for name in (None, *sections):
-        view = report if name is None else report[name]
+    control["voiage_execution"] = dict(runtime=native.RUNTIME, methods=["evppi", "voh", "dcea"], exchanges=calls,
+                                       evppi_capture_fraction=0.25, scope="synthetic_default_au_only",
+                                       formal_evsi_qualified=False, native_parquet_qualified=False)
+    payer = control["value_of_perspective"]
+    payer.update(provider="local_reference", reference_revision=payer.pop("voiage_pinned_revision"))
+    mode = "explicit_voiage_evaluator"
+    gates = control["blocker_bounty"]
+    gates.update(voiage_pinned_revision=native.PIN, n_folds=5,
+                 value_estimation_method="cross_fitted_polynomial_ridge_evppi_with_capture_fraction_heuristic",
+                 voiage_execution=dict(mode=mode, input_sha256=calls[0]["input_sha256"],
+                                       formal_evsi_qualified=False, native_parquet_qualified=False,
+                                       ranking_basis="provider_raw_evppi_then_heuristic_enbs"))
+    au.require(gates["n_samples"] == 256 and len(direct_gates) == 8, "wrong default case")
+    for row, source in zip(gates["blocker_bounty_table"], direct_gates, strict=True):
+        au.require(row["gate_id"] == source["gate_id"] and row["empirical_gate_resolved"] is False,
+                   "gate identity or hold mismatch")
+        # Compute from the unrounded provider amount. Rounding the amount first
+        # changes the result at the last displayed digit for several gates.
+        benefit = 0.25 * source["evppi_population"]
+        net = benefit - row["study_cost_aud"]
+        row.update(expected_evppi_capture_fraction=0.25, evsi_population_aud=None,
+                   evsi_per_decision_aud=None, enbs_aud=None, benefit_cost_ratio=None,
+                   positive_enbs=None, sample_variance_reduction=None,
+                   heuristic_study_value_population_aud=round(benefit, 2), heuristic_enbs_aud=round(net, 2),
+                   heuristic_benefit_cost_ratio=round(benefit / row["study_cost_aud"], 4),
+                   positive_heuristic_enbs=net > 0)
+    voh = control["value_of_heterogeneity"]
+    voh["voiage_pinned_revision"] = native.PIN
+    voh["voiage_execution"] = dict(mode=mode, input_sha256=calls[1]["input_sha256"],
+                                   analysis_id="stage-b-au-synthetic-voh", method_maturity="experimental",
+                                   sample_information_qualified=False)
+    planes = control["dcea_atkinson_kolm"]
+    planes["voiage_pinned_revision"] = native.PIN
+    local = {(r["strategy"], family, r["aversion_parameter"]): r["quadrant"]
+             for family in ("atkinson", "kolm") for r in planes[family + "_plane"]}
+    au.require(local.keys() == upstream.keys() and len(local) == 50, "incomplete DCEA grid")
+    labels = [dict(strategy=name, family=family, aversion_parameter=level, upstream_quadrant=provider_label,
+                   local_quadrant=local[name, family, level])
+              for (name, family, level), provider_label in upstream.items()]
+    zero = [r for r in labels if r["aversion_parameter"] == 0]
+    au.require(len(zero) == 10 and all((r["upstream_quadrant"], r["local_quadrant"]) == ("neutral", "win_win")
+                                       for r in zero), "changed zero-aversion convention")
+    planes["voiage_execution"] = dict(mode=mode, upstream_classifications=labels)
+    for view in (control, gates, voh, payer, planes):
         au.require(view["track_11_causal_status"] == view["track_11_economic_status"] == "not_estimable"
                    and view["icer"] is view["qaly_gain"] is view["causal_effect"] is None
                    and view["empirical_design_accepted"] is view["economic_model_accepted"] is False
                    and view["care_governance_receipt_required_for_first_nations_promotion"] is True
                    and view["epistemic_class"] == "modelled_scenario", "empirical hold missing")
-    mode = "explicit_voiage_evaluator"
-    traces = {
-        "blocker_bounty": dict(mode=mode, input_sha256=calls[0]["input_sha256"],
-                               formal_evsi_qualified=False, native_parquet_qualified=False,
-                               ranking_basis="provider_raw_evppi_then_heuristic_enbs"),
-        "value_of_heterogeneity": dict(mode=mode, input_sha256=calls[1]["input_sha256"],
-                                       analysis_id="stage-b-au-synthetic-voh", method_maturity="experimental",
-                                       sample_information_qualified=False),
-        "dcea_atkinson_kolm": dict(mode=mode),
-    }
-    for section in sections:
-        observed, expected = dict(report[section]), dict(reference[section])
-        if section == "value_of_perspective":
-            au.require(observed.pop("provider") == "local_reference", "payer comparison source")
-            expected.pop("provider")
-            au.require(observed.pop("reference_revision") == expected.pop("voiage_pinned_revision"),
-                       "payer reference mismatch")
-        else:
-            au.require(observed.pop("voiage_pinned_revision") == native.PIN, "wrong executed revision")
-            expected.pop("voiage_pinned_revision")
-            trace = dict(observed.pop("voiage_execution"))
-            if section == "dcea_atkinson_kolm":
-                compare_labels(expected, trace.pop("upstream_classifications"), upstream)
-            au.require(native.encode(trace) == native.encode(traces[section]), "wrong execution trace " + section)
-        if section != "blocker_bounty":
-            au.require(native.encode(observed) == native.encode(expected), "changed " + section)
-            continue
-        rows, controls = observed.pop("blocker_bounty_table"), expected.pop("blocker_bounty_table")
-        expected.update(n_folds=5, value_estimation_method="cross_fitted_polynomial_ridge_evppi_with_capture_fraction_heuristic")
-        au.require(native.encode(observed) == native.encode(expected), "gate context")
-        au.require(len(rows) == 8 and observed["n_samples"] == 256, "wrong default case")
-        for row, old in zip(rows, controls, strict=True):
-            fixed = dict(old, expected_evppi_capture_fraction=0.25, evsi_population_aud=None,
-                         evsi_per_decision_aud=None, enbs_aud=None, benefit_cost_ratio=None,
-                         positive_enbs=None, sample_variance_reduction=None)
-            heuristic_keys = {"heuristic_study_value_population_aud", "heuristic_enbs_aud",
-                              "heuristic_benefit_cost_ratio", "positive_heuristic_enbs"}
-            details = {k: v for k, v in row.items() if k not in heuristic_keys}
-            au.require(native.encode(details) == native.encode(fixed) and row["empirical_gate_resolved"] is False
-                       and all(type(row.get(k)) is float for k in heuristic_keys - {"positive_heuristic_enbs"}),
-                       "gate or empirical hold mismatch")
-            heuristic = 0.25 * old["evppi_population_aud"]
-            au.require(abs(row["heuristic_study_value_population_aud"] - heuristic) <= 0.01
-                       and abs(row["heuristic_enbs_aud"] - (heuristic - old["study_cost_aud"])) <= 0.01
-                       and abs(row["heuristic_benefit_cost_ratio"] - heuristic / old["study_cost_aud"]) <= 0.0001
-                       and row["positive_heuristic_enbs"] is (heuristic > old["study_cost_aud"]),
-                       "capture heuristic discrepancy")
-    return checksum, exchanges
+    au.require(control["parquet_outputs"] == [] and native.encode(report) == native.encode(control),
+               "changed CLI result, trace or approval")
+    return checksum, calls
 
 
 def check_resealed_changes(raw, reference, direct):
@@ -172,7 +141,16 @@ def check_resealed_changes(raw, reference, direct):
         ("value_of_heterogeneity.voiage_execution.sample_information_qualified", True),
         ("blocker_bounty.blocker_bounty_table.0.epistemic_class", "observed"),
         (labels, []), (labels + ".0.local_quadrant", "neutral"), (labels + ".0.upstream_quadrant", "win_win"),
+        ("blocker_bounty.blocker_bounty_table.3.heuristic_study_value_population_aud", -0.01),
+        ("blocker_bounty.blocker_bounty_table.3.heuristic_enbs_aud", -149999.995),
+        ("blocker_bounty.blocker_bounty_table.3.heuristic_benefit_cost_ratio", -0.0001),
     )
+    original = au._strict_json_loads(raw)
+    for section, key in (("blocker_bounty", "formal_evsi_qualified"),
+                         ("value_of_heterogeneity", "sample_information_qualified"),
+                         ("dcea_atkinson_kolm", "upstream_classifications")):
+        trace = original[section]["voiage_execution"]
+        changes += ((section + ".voiage_execution", [[key, True], *trace.items()]),)
     for path, value in changes:
         data = au._strict_json_loads(raw)
         del data["bundle_sha256"]
