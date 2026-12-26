@@ -228,7 +228,7 @@ parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`.
 
 | Slice | Review contract | Prerequisites | Status and acceptance |
 | --- | --- | --- | --- |
-| TRACK-20-PR-1 | Two-stage `dapane` & `voiage` upstream cutover (no mirror removal before Stage A) | TRACK-17-PR-1, TRACK-17-PR-2 | in_progress; voiage merged, dapane & parity pending ([receipt](./verification/track-20-20261223/pr1-stage-a-voiage-merged-dapane-pending.json)) |
+| TRACK-20-PR-1 | Two-stage `dapane` & `voiage` upstream cutover (no mirror removal before Stage A) | TRACK-17-PR-1, TRACK-17-PR-2 | in_progress, [Stage A parity verified](./verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json), Stage B opt-in consumers, offline references retained |
 | TRACK-20-PR-2 | Two-stage `innovate`, `paignia` & `UOGTO` upstream cutover | TRACK-19-PR-1, TRACK-19-PR-2 | in_progress; upstream merged, parity pending ([receipt](./verification/track-20-20261223/pr2-stage-a-innovate-paignia-confirmed.json)) |
 | TRACK-20-PR-3 | Two-stage `kairos`, `populate`, `mars` & `moderndid` upstream cutover | TRACK-17-PR-3, TRACK-19-PR-3 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
 | TRACK-20-PR-4 | Two-stage shared epistemic publication & governance crate extraction | TRACK-18-PR-1, TRACK-18-PR-2 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |

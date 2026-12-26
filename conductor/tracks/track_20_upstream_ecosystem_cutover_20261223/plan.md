@@ -1,6 +1,7 @@
 # TRACK-20 — Plan
 
-Status: **in_progress** (Slices 1 and 2 Stage A complete with bounded parity receipts; Stage B mirror retirement not started).
+Status: **in_progress**. Slices 1 and 2 completed bounded Stage A parity.
+Stage B consumption is in progress. Offline references remain available.
 
 No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
