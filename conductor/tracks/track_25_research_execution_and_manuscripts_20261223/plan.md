@@ -43,7 +43,9 @@ This cannot identify M1 missingness intersections, M2 contrasts or the
 M3 paired sensitivity. Keep them unavailable until the required inputs
 are verified. Do not infer new results from historical reference counts.
 
-- [~] Exercise M1, M2 and paired M3 on synthetic, preselected observations.
+- [x] Verify the four public derivatives, standalone M3 summary hashes
+  and M4 exclusions in [two hosted replays](../../verification/public-replay-20261226/README.md).
+- [x] Exercise M1, M2 and paired M3 on synthetic, preselected observations.
   Require parser agreement, native keys and the Track 10 overlap check.
   Test both full frame sizes, null flags and precision at zero. No health
   reader, real replay or release is enabled by this software check.
@@ -53,7 +55,10 @@ terms snapshots, the locked ABS and ADII inputs, and approved source
 intake/readback receipts. Preserve FNQ-before-national execution and
 the separate source-rights and publication holds.
 
-- [~] Use admitted bounded receipts; regenerate FNQ then national analytical subset with hashes, missingness/suppression and geography checks, independent source-cell/denominator and sensitivity review. Record unavailable inputs; do not wait for optional new sources.
+- [!] The [original AIHW intake](https://github.com/edithatogo/digitalequity/actions/runs/51924994433)
+  received four HTTP 403 responses. Regenerate FNQ then national health
+  inputs only after exact archive and terms recovery, approved readback
+  and source-cell, denominator and sensitivity review.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
 
 ## Slice 3 — `TRACK-25-PR-3`: First manuscript and atlas release package

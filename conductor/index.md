@@ -24,6 +24,9 @@ frontier tracks with their limits.
 
 ## Research readiness audit and delivery (23 December 2026)
 
+- [26 December update](./verification/public-replay-20261226/README.md)
+  records the ADII catalogue, separate standalone support checks and
+  failed attempts to recover original health, deprivation and audit inputs.
 - [Dated evidence audit](./verification/research-readiness-20261223/audit.md) — snapshot of archive completeness,
   verified software status, research opportunity and limitations.
 - [Research execution and manuscripts — TRACK-25](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md).

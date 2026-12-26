@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-26",
+  "event": "workflow_dispatch",
+  "ref": "refs/heads/main",
+  "runs": [
+    {
+      "run_id": 51923862354,
+      "job_id": 160537241603,
+      "attempt": 1,
+      "revision": "b48263dea212cd80bab8ada87699c077b8c84a93",
+      "conclusion": "success",
+      "artifact_id": 17903170524,
+      "zip_sha256": "c18816d330e2f0474af063403b9480bd973898995a84f07a5d4049cbbfb76f38",
+      "receipts_sha256": {
+        "report-gate.json": "06a63983720787180b355f0bbc6a03ce5732e3d4f596fc0996b96fbdd50562eb",
+        "report-readback.json": "551917a31ee97b2cabcfe227fd3a2ba664fce6088393b239ac4632a6965336f2",
+        "catalogue-check.json": "b30fcb1ab1474f7fa5dd31f7ae1d9cfaea823ca31d4fbe7edec724b0488109bf",
+        "native-support-readback.json": "655cb8bbfc4243206854bc13a40867fc0ed240192be3a022b1b480284b448ecb"
+      },
+      "status": "verified_ephemeral_catalogue"
+    },
+    {
+      "run_id": 51924286080,
+      "job_id": 160538581986,
+      "attempt": 1,
+      "revision": "b48263dea212cd80bab8ada87699c077b8c84a93",
+      "conclusion": "success",
+      "artifact_id": 17902808472,
+      "zip_sha256": "b7875f40b384b162db0478def61ae01e544c6c5723c767de04b80193a89caf0a",
+      "receipts_sha256": {
+        "report-gate.json": "0088e4cd5b6974d0431e03ee7d739b217610ae55b5fd1984f59046851e4e8551",
+        "report-readback.json": "149f96a14b2374c609e7e9b9c26e198327173f0d27b93bfcb0209ca60b49e66b",
+        "catalogue-check.json": "f8d35a339606c70f36d2739d3833302b6d237998764e58fdbbf6cbfb17eda5fc",
+        "native-support-readback.json": "655cb8bbfc4243206854bc13a40867fc0ed240192be3a022b1b480284b448ecb"
+      },
+      "status": "verified_ephemeral_catalogue"
+    },
+    {
+      "run_id": 51926660378,
+      "job_id": 160546089958,
+      "attempt": 1,
+      "revision": "ccb969e9a34a2fb1312e9fec556ca3a4c350f3d3",
+      "conclusion": "success",
+      "artifact_id": 17904270046,
+      "zip_sha256": "6c15a2bfa7ef5dc85e7ccad075c72022f2ab39fa53f91b4d004faf019c596aa7",
+      "receipts_sha256": {
+        "context-check.json": "d853dbdf77142428dc8cf7582372f4dd8cbae75f344f28777a6a2251347ee324",
+        "comparison.json": "f2474ee49d516a1957c3b8b69aa065b8e2a404e931d6a7ab8b1ee849b65ebfce"
+      },
+      "status": "verified_context_only"
+    },
+    {
+      "run_id": 51926752104,
+      "job_id": 160546377777,
+      "attempt": 1,
+      "revision": "ccb969e9a34a2fb1312e9fec556ca3a4c350f3d3",
+      "conclusion": "success",
+      "artifact_id": 17904375174,
+      "zip_sha256": "3d093f5c9b03a0f0a0259329e0b10bd95c35deaa762e9aa85b7f9e94fb9cf53c",
+      "receipts_sha256": {
+        "context-check.json": "25b5f82340c206d5558eeab4ceb6b1a4414d42a4085c4b6ed0ddd1db460e6b51",
+        "comparison.json": "f2474ee49d516a1957c3b8b69aa065b8e2a404e931d6a7ab8b1ee849b65ebfce"
+      },
+      "status": "verified_context_only"
+    },
+    {
+      "run_id": 51924994433,
+      "job_id": 160540856703,
+      "attempt": 1,
+      "revision": "b4fca502965102368fb2b62b8942844aaa4bf0ee",
+      "conclusion": "failure",
+      "artifact_id": 17903551218,
+      "zip_sha256": "aa902686766a81e2d9c8fde7fea69d883f2518f4eeb631532e7de9a352e14428",
+      "receipts_sha256": {
+        "receipt.json": "67a7822c9f7c0a06118de566077c0657401e3bcea2eb3a398bab64abc3be8948"
+      },
+      "status": "health_retrieval_failed",
+      "identity": "HPF76 and PHC19 with their two original terms editions",
+      "failure": "HTTP 403 on both archives and both terms requests"
+    },
+    {
+      "run_id": 51926769562,
+      "job_id": 160546629603,
+      "attempt": 1,
+      "revision": "ccb969e9a34a2fb1312e9fec556ca3a4c350f3d3",
+      "conclusion": "failure",
+      "artifact_id": 17904400787,
+      "zip_sha256": "71147249162126ec9c37146ba2934ef6d2d5390b5f99d2af823439d067f74600",
+      "receipts_sha256": {
+        "receipt.json": "7925885794d392e37e2007c9147daa05d240cd4d6b94cd35aeba1a45281502a6"
+      },
+      "status": "source_retrieval_failed",
+      "identity": "AUDIT_NONALIGNMENT_CSV",
+      "failure": "timeout",
+      "curl_exit": 28
+    },
+    {
+      "run_id": 51926760666,
+      "job_id": 160546407471,
+      "attempt": 1,
+      "revision": "ccb969e9a34a2fb1312e9fec556ca3a4c350f3d3",
+      "conclusion": "failure",
+      "artifact_id": 17903073633,
+      "zip_sha256": "84baaca26a98da3ca468ec90a9a2189f261dd1ade0354d42c944ae4531601e33",
+      "receipts_sha256": {
+        "receipt.json": "e3f026b249262851bcb01cdd8765a6462623301e3b65b637290c0bb42b83d509"
+      },
+      "status": "source_retrieval_failed",
+      "identity": "ABS_SEIFA_SA3_2021",
+      "failure": "HTTP 503",
+      "curl_exit": 22
+    },
+    {
+      "run_id": 51918870601,
+      "job_id": 160521140196,
+      "attempt": 1,
+      "revision": "db486a391537f80036fd268249252dd53beae50a",
+      "conclusion": "failure",
+      "artifact_id": 17901260574,
+      "zip_sha256": "3cdf82f8f804273d946fa89ed5043759683544011cd56a8cc83f11c4729c6374",
+      "receipts_sha256": {
+        "receipt.json": "20209acd4e55438c58df2d786bfec4161f292feddf1adcfad267b69e026f0faa"
+      },
+      "status": "source_retrieval_failed",
+      "identity": "ABS_SEIFA_SA3_2021",
+      "failure": "HTTP 503",
+      "curl_exit": 22
+    },
+    {
+      "run_id": 51918875223,
+      "job_id": 160522150019,
+      "attempt": 1,
+      "revision": "db486a391537f80036fd268249252dd53beae50a",
+      "conclusion": "failure",
+      "artifact_id": 17900509899,
+      "zip_sha256": "b4f44ecc5818acaa49fd77afd56d740f94e2d276147f6fc467ced3f8bd21f131",
+      "receipts_sha256": {
+        "receipt.json": "7755b191bf09b5b2fd7db6dd9041c157eea4f724da20ee93033fdcba23260f0b"
+      },
+      "status": "source_retrieval_failed",
+      "identity": "AUDIT_NONALIGNMENT_CSV",
+      "failure": "timeout",
+      "curl_exit": 28
+    }
+  ],
+  "limits": {
+    "publication_authorised": false,
+    "scientific_admission": false,
+    "real_health_replay": false,
+    "paired_sensitivity": false,
+    "hub_bytes_uploaded": 0,
+    "external_contacts": 0
+  }
+}

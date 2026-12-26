@@ -3067,7 +3067,7 @@
       "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
       "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/public-replay-20261226/README.md",
       "acceptance_note": "Execute real public AU archives outside Git with SHA-256 receipts, preserving TRACK-11 empirical holds (not_estimable) and CARE ILOC/IARE promotion holds."
     },
     {
@@ -3122,7 +3122,7 @@
       "plan_path": "tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
       "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/public-replay-20261226/README.md",
       "acceptance_note": "Public AU socioeconomic, digital-ability, workforce, and telehealth time-series tables preserving native geography and suppression rules. Healthdirect NHSD remains deferred behind its existing access gate in sources.md."
     },
     {
@@ -3250,7 +3250,7 @@
       "plan_path": "tracks/track_25_research_execution_and_manuscripts_20261223/plan.md",
       "spec_path": "tracks/track_25_research_execution_and_manuscripts_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_25_research_execution_and_manuscripts_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/public-replay-20261226/README.md",
       "acceptance_note": "Study-specific admitted receipts, regional-before-national replay, independent source and denominator checks."
     },
     {

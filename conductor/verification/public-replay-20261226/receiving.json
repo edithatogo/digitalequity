@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-26",
+  "repository": "edithatogo/digitalequity",
+  "merged_pull_requests": [
+    {
+      "pr": 152,
+      "head": "1003acaaad76f6fbdff76eb3094b8e20bc5c4f74",
+      "receiving_main": "b48263dea212cd80bab8ada87699c077b8c84a93",
+      "unresolved_threads": 0,
+      "tree": "d699bd66a3cd80f394605ed0c4c535779d0d9b6a",
+      "passing_required_jobs": {
+        "evidence": 160536858704,
+        "mutation": 160535776081,
+        "coverage": 160535776028,
+        "lock-inventory": 160535776017,
+        "privacy": 160535775881,
+        "policy": 160535775812,
+        "continuation-contracts": 160535775372,
+        "rust-advisory / advisory-audit": 160535775309,
+        "source-contract": 160535774981,
+        "estimator": 160535774091,
+        "contracts": 160535773960
+      },
+      "app_id": 15368,
+      "last_observed_scope": "required checks only"
+    },
+    {
+      "pr": 153,
+      "head": "4819da3be81f307dc08002ff7aba481950384842",
+      "receiving_main": "b4fca502965102368fb2b62b8942844aaa4bf0ee",
+      "unresolved_threads": 0,
+      "tree": "a72fdfbd1eac9c8e9f4f53a460133d1f845738a1",
+      "passing_required_jobs": {
+        "evidence": 160539311106,
+        "continuation-contracts": 160538176601,
+        "rust-advisory / advisory-audit": 160538176596,
+        "lock-inventory": 160538176545,
+        "mutation": 160538176486,
+        "source-contract": 160538176447,
+        "coverage": 160538176382,
+        "policy": 160538176370,
+        "privacy": 160538176180,
+        "contracts": 160538175902,
+        "estimator": 160538175649
+      },
+      "app_id": 15368,
+      "last_observed_scope": "required checks only"
+    },
+    {
+      "pr": 154,
+      "head": "dbac705e8bb3ab62257edd755e2dd004bf565d38",
+      "receiving_main": "ccb969e9a34a2fb1312e9fec556ca3a4c350f3d3",
+      "unresolved_threads": 0,
+      "tree": "dde16eed36812c884e92e9372bf3a7573697017a",
+      "passing_required_jobs": {
+        "evidence": 160544762024,
+        "mutation": 160541709361,
+        "lock-inventory": 160541709204,
+        "policy": 160541709177,
+        "coverage": 160541709137,
+        "privacy": 160541708922,
+        "rust-advisory / advisory-audit": 160541708518,
+        "continuation-contracts": 160541708482,
+        "source-contract": 160541708248,
+        "contracts": 160541707861,
+        "estimator": 160541707792
+      },
+      "app_id": 15368,
+      "last_observed_scope": "required checks only"
+    },
+    {
+      "pr": 155,
+      "head": "a7657f382e2315ee1a5b841d1d3f2e07d8a46673",
+      "receiving_main": "bc2acf9c1b8b4d4bcd6a0afa7f5661552e8707d4",
+      "unresolved_threads": 0,
+      "tree": "51d7bc3eae8f8cda59a199ca1851242942e8a675",
+      "passing_required_jobs": {
+        "evidence": 160548411648,
+        "mutation": 160547232891,
+        "privacy": 160547232883,
+        "lock-inventory": 160547232737,
+        "coverage": 160547232716,
+        "policy": 160547232488,
+        "rust-advisory / advisory-audit": 160547232436,
+        "continuation-contracts": 160547232364,
+        "source-contract": 160547232149,
+        "contracts": 160547231445,
+        "estimator": 160547231338
+      },
+      "app_id": 15368,
+      "last_observed_scope": "required checks only"
+    }
+  ],
+  "limits": {
+    "publication_authorised": false,
+    "scientific_admission": false,
+    "real_health_replay": false,
+    "paired_sensitivity": false,
+    "hub_bytes_uploaded": 0,
+    "external_contacts": 0
+  }
+}
