@@ -6,6 +6,11 @@ on:
       - '.github/workflows/study01-support-replay.yml'
       - 'tests/test_workflow_contracts.py'
       - 'tools/equity_join_audit.py'
+      - 'tools/study01_support.py'
+      - 'tests/test_study01_support.py'
+      - 'conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-*.json'
+      - 'conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-protocol.md'
+      - 'conductor/verification/track-25-20261226/pr1-protocol-decision.json'
       - 'tools/track07_release.py'
       - 'tools/regional_equity.py'
       - 'tools/source_readiness.py'
@@ -21,6 +26,7 @@ jobs:
   support-replay:
     if: >-
       github.repository == 'edithatogo/digitalequity' &&
+      github.repository_id == '1497110892' &&
       ((github.event_name == 'pull_request' &&
         github.event.pull_request.head.repo.full_name == github.repository) ||
        (github.event_name == 'workflow_dispatch' &&
@@ -36,6 +42,8 @@ jobs:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Verify exact synthetic context and name diagnostics
+        run: python -I -B tests/test_study01_support.py
       - name: Record replay identity
         run: |
           set -eu
@@ -99,6 +107,16 @@ jobs:
           if differences:
               raise SystemExit("Retained support boundary differs: " + ", ".join(differences))
           PY
+      - name: Check M3 area context and M4 diagnostic on the four public derivatives
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          output="$(mktemp "$RUNNER_TEMP/summary-check.XXXXXX")"
+          trap 'rm -f -- "$output"' EXIT
+          python -I -B tools/study01_support.py --offline > "$output"
+          mv "$output" "$RUNNER_TEMP/study01-support-evidence/context-check.json"
       - name: Retain aggregate verification evidence only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

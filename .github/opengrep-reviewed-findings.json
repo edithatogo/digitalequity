@@ -412,6 +412,10 @@
       "sha256": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479"
     },
     {
+      "path": "tools/study01_support.py",
+      "sha256": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe"
+    },
+    {
       "path": "tools/study_calendar.py",
       "sha256": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4"
     },
