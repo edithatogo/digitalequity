@@ -1275,6 +1275,73 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.subTest(other=other), self.assertRaises(ValueError):
                 reader.ed_quarters(json.dumps(doc).encode())
 
+    def test_ed_quarter_labels_are_diagnostic_only(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        rows = doc["result"]["resources"]
+        row = rows[2]
+        row["url"] = row["url"].replace("ed_hosp_dec23.csv", "dept_December-2023.xlsx")
+        row.update(format="XLSX", name="Invented title Q4 2023")
+        links, info = reader.ed_listing(json.dumps(doc).encode())
+        self.assertIsNone(links["2023Q4"])
+        self.assertEqual(info["counts"], {"CSV": 4, "XLS": 0, "XLSX": 1})
+        self.assertEqual(info["unexamined"], 1)
+        self.assertEqual(info["other_or_unlabelled"], 1)
+        self.assertEqual(info["periods"]["2023Q4"], {"count": 1, "unique": {
+            "id": row["id"], "format": "XLSX", "evidence": "both",
+            "url_sha256": hashlib.sha256(row["url"].encode()).hexdigest()}})
+        self.assertFalse(info["reference_period_verified"])
+        for field in ("Invented", ".csv", "dept_", "do not copy", "https://", "2023.xlsx"):
+            self.assertNotIn(field, json.dumps(info))
+        row["name"] = "June 2022"
+        _, conflict = reader.ed_listing(json.dumps(doc).encode())
+        self.assertEqual(conflict["mixed_labels"], 1)
+        self.assertEqual(conflict["periods"]["2023Q4"], {"count": 0, "unique": None})
+
+    def test_ed_period_label_exclusions_duplicates_and_known_controls(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        rows = doc["result"]["resources"]
+        row = rows[2]
+        url = row["url"].replace("ed_hosp_dec23.csv", "unlabelled.csv")
+        row.update(name="December Quarter 2023", url=url)
+
+        def read():
+            return reader.ed_listing(json.dumps(doc).encode())[1]
+
+        def target():
+            return read()["periods"]["2023Q4"]
+
+        self.assertEqual(target()["unique"]["evidence"], "title")
+        for other in ("", "december 20230", "dec23rd", "decoding 2023", "Q5 2023",
+                      "dec23 and Mar-24", "no month 2023", "q4", "2003", "predec23", None):
+            row["name"] = other
+            with self.subTest(label=other):
+                self.assertEqual(target()["count"], 0)
+        row["name"] = "December Quarter 2023"
+        for other in ("http://example.org/q.csv", url + "?x", url + "#h",
+                      url.replace("www.data.qld.gov.au", "elsewhere.invalid"), url + "/",
+                      url.replace(row["id"], rows[1]["id"]), url.replace(".csv", ".xls")):
+            row["url"] = other
+            self.assertEqual(target()["count"], 0)
+        row["url"] = url
+        row["state"] = "deleted"
+        self.assertEqual(target()["count"], 0)
+        row["state"] = "active"
+        rows[4].update(url=rows[4]["url"].replace("ed_hosp_dec25.csv", "another-dec23.csv"))
+        self.assertEqual(target(), {"count": 2, "unique": None})
+        self.assertEqual(read()["known_csv_links"], 0)
+        for item in reader.ed_entries().values():
+            if item["id"] in {"Sep-25", "Dec-25", "Mar-26", "Jun-26"}:
+                link = item["url"]
+                rows.append({"id": link.split("/resource/")[1].split("/")[0],
+                             "url": link, "format": "CSV"})
+        self.assertEqual(read()["known_csv_links"], 4)
+        rows[-1]["state"] = "deleted"
+        self.assertEqual(read()["known_csv_links"], 3)
+
     def test_ed_support_never_fetches_linked_csvs_or_keeps_catalogue_text(self):
         from tools import verify_archive_packet as reader
         from unittest.mock import patch
@@ -1309,6 +1376,12 @@ class MaintenanceProfileTests(unittest.TestCase):
                 self.assertEqual(receipt["hub_bytes_uploaded"], 0)
                 self.assertNotIn("do not copy", output.read_text())
                 self.assertNotIn("https://", output.read_text())
+                if not drift and document:
+                    labels = receipt["quarter_label_check"]
+                    self.assertEqual(labels["periods"]["2023Q4"]["count"], int(not expected))
+                    self.assertFalse(labels["reference_period_verified"])
+                else:
+                    self.assertIsNone(receipt["quarter_label_check"])
                 if drift or not document:
                     self.assertIsNone(receipt["quarter_resources"])
                 elif result:

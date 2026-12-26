@@ -239,6 +239,41 @@ disruption or time to care. Calibration and redistribution stay on hold.
 Revert this workflow option with the parser, checks and live hashes if
 the assumptions change.
 
+### Quarter labels after a missing link
+
+The [December catalogue check](../conductor/verification/track22-source-rechecks-20261226/README.md)
+matched the licence, dictionary and catalogue twice. The four exact
+paths were missing. The same `qld-ed-quarters` check now also reports
+`quarter_label_check` after all three documents and the catalogue
+structure pass. A name can help locate a file for a future review.
+It cannot identify the file's period or establish a service count.
+
+Check the number of exact links to the four CSVs in the Track 09
+2025–26 lock. Those later quarters are controls for the catalogue
+structure. Count active CSV, XLS and XLSX references with a matching
+extension and format under the same dataset, resource ID and download
+path. Include a missing state as in the original catalogue reader.
+Skip the dictionary, links with parameters or fragments, noncanonical
+paths and names outside the simple ASCII file pattern. Count skipped
+rows separately.
+
+Look only in a file name and its catalogue title. Recognise Mar, Jun,
+Sep, Sept, Dec or the full English month, or Q1 to Q4, followed by a
+two-digit or 20xx year. Permit punctuation separators and the word
+“quarter”. Interpret two digits as 20xx for this search only. Count each
+resource once. If different labels occur on one resource, count it as
+mixed. Separate other or unlabelled references. For each target period,
+retain the number of matches. Only a single match has a recorded public
+resource ID, file format, label location and URL digest. Retain no
+titles, URLs or descriptions. Year-first labels and other date formats
+can be missed. A day can look like a short year.
+
+The original exact-link result still controls the exit code. A complete
+set of hints cannot turn a failed packet into a success. Missing hints
+cannot establish missing activity. No linked file is retrieved. To roll
+back just the label check, revert its reader additions, tests, guide and
+current digests while retaining the earlier failures.
+
 ## Jasper Landsat catalogue
 
 Select `dea-jasper` on the trusted manual workflow. The
