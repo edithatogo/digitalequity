@@ -409,3 +409,43 @@ The preflight emits aggregate status and identities only. No
 clinical data, remote write, redistribution or publication is approved.
 To roll back, remove this selection, the catalogue check and its tests,
 then restore the prior source bindings. Keep earlier receipts.
+
+### Four candidate file editions
+
+Use the separate `qld-ed-editions` option on trusted manual main only.
+The [two label receipts](../conductor/verification/track22-ed-labels-20261226/README.md)
+record three CSV references and one XLSX reference after the original
+four-path check failed. Keep that earlier check and both failures intact.
+This option observes first-seen bytes. It does not select a data vintage
+for use in a study.
+
+The [edition checker](../tools/verify_ed_editions.py) first compares the
+CC BY 4.0 deed, dictionary and catalogue with the Track 09 digests and
+sizes. Retain attribution to the State of Queensland (Queensland Health).
+Require the same dataset, publisher, controls and complete label summary.
+For each candidate require the exact reviewed resource ID, format and
+URL digest. A reference failure stops all file requests. There is no
+manual URL parameter. The response to each of the four fixed Queensland
+downloads can include one HTTPS redirect, as for the field dictionary.
+The transfer limit is 4 MiB per file.
+
+Record HTTP status, transport exit, redirect count, size and digest where
+available. A workbook should have a ZIP directory with distinct names,
+content types, a workbook and a first sheet. Do not open the sheet.
+A CSV should have one UTF-8 header line of up to 8,192 bytes excluding
+one LF or CRLF line ending, no other carriage returns in that header,
+15 distinct nonempty fields and content after it. Do not extract any
+data row. These shallow checks can reject an older format and cannot
+authenticate a file or its schema. Require four different body digests
+outside the three reference digests and all four format checks to finish
+the observation. Keep the transport result if a successful request
+leaves no file. Any mismatch, missing response or incomplete set fails
+the job. Withhold file contents, titles, URLs, headers and cells from
+the receipt.
+
+Even a successful observation leaves `source_exact` false. It establishes
+neither stability across attempts nor dates, attendance, coverage,
+governance or rights for analysis. Reproduce the bytes independently
+before seeking a separate period and schema review. To withdraw this
+option, revert the new reader, shared missing-file check, workflow
+step, tests and current bindings together. Keep the label and exact-link evidence.

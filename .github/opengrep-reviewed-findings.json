@@ -472,6 +472,10 @@
       "sha256": "105c523129929128be42f0a20e630b395e91db9d0f316bcdac3c4bbe265d29de"
     },
     {
+      "path": "tools/verify_ed_editions.py",
+      "sha256": "7c684207a8983db842eb028b2219989ec3bb1c6b4f6af3adb946fdc0b116af06"
+    },
+    {
       "path": "tools/verify_mbsp_inventory.py",
       "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
     },
