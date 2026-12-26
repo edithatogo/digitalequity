@@ -3,10 +3,15 @@
 Status: **in_progress** (public-data-first, Australia-only).
 
 ## Slice 1 — `TRACK-22-PR-1`: ACMA RRL Snapshots & Ookla Open Data
+- [x] [Match the ACMA terms and format dictionary](../../verification/track22-telecom-20261226/README.md#acma)
+  to the historical receipt. Keep technical archive access separate and
+  exclude client information.
 - [ ] Capture ACMA Radcomms / RRL historical snapshots with 700–3500 MHz site
   parameters and 3G 850/900 MHz decommissioning dates.
-- [ ] Register Ookla Open Data tiles (`CC BY-NC-SA 4.0`) behind the Platinum
-  non-commercial licence gate with SHA-256 provenance receipts.
+- [x] [Register the Ookla Q1 2025 mobile and fixed versions](../../verification/track22-telecom-20261226/README.md#speedtest-by-ookla)
+  behind the Platinum non-commercial licence gate. Two trusted runs
+  agreed on the SHA-256 receipts. Keep both global objects out of
+  analytical and publication layers.
 
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
 - [x] Reproduce the locked ADII 2025 report at its published geography.
@@ -19,6 +24,8 @@ Status: **in_progress** (public-data-first, Australia-only).
   remains deferred behind its existing access gate in `sources.md`).
 
 ## Slice 3 — `TRACK-22-PR-3`: Energy Reliability, DEA Floods & ED Calibration
-- [ ] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
+- [~] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
+  Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
+  Withhold estimates pending source, rights, denominator and readback review.
 - [ ] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
   public summaries to ground Cyclone Jasper twin calibration.

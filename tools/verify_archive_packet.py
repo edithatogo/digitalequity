@@ -9,11 +9,16 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
+import zipfile
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
+FOUNDATION_SHA = "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d"
 LOCKS = {
     "hf-raw-archive-intake-20261223.json": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",
     "hf-raw-archive-intake-tranche2-20261223.json": "bbc06c6563036a36182ed8de7b503a79b245615e9bc77089cdfc0cb674a7613a",
@@ -33,6 +38,111 @@ class Asset:
     url: str
     size: int
     digest: str
+    embedded_terms: tuple[int, str] | None = None
+
+
+POWER_SHA = "4fc34764e37c4a646ba540eedfb9948ff03af04391b8f94833522fccc9d4a383"
+
+
+def power() -> list[Asset]:
+    raw = (ROOT / "conductor/verification/track-12-20261219/power/sources.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != POWER_SHA:
+        raise ValueError("Track 12 power catalogue changed")
+    items = json.loads(raw)["sources"]
+    return [Asset(key, kind, items[key]["url"], items[key]["bytes"], items[key]["sha256"])
+            for key, kind in (("copyright", "terms"), ("report", "support"), ("rin", "original"))]
+
+
+def reliability_labels(path: Path) -> dict[str, int]:
+    """Count literal, non-formula worksheet cells in the exact public RIN workbook."""
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    labels = {"SAIDI": 0, "SAIFI": 0}
+
+    def text(node):
+        # The descendants of rPh are pronunciations, not displayed text.
+        plain, runs = node.findall(ns + "t"), node.findall(ns + "r")
+        if len(plain) > 1 or (plain and runs):
+            raise ValueError("ambiguous literal text")
+        if plain:
+            return plain[0].text or ""
+        parts = []
+        for run in runs:
+            literals = run.findall(ns + "t")
+            if len(literals) != 1:
+                raise ValueError("invalid rich text run")
+            parts.append(literals[0].text or "")
+        return "".join(parts)
+
+    with zipfile.ZipFile(path) as book:
+        sheets = [n for n in book.namelist() if re.fullmatch(r"xl/worksheets/sheet[1-9][0-9]*\.xml", n)]
+        shared = "xl/sharedStrings.xml"
+        names = [*sheets, shared] if shared in book.namelist() else sheets
+        if (not 1 <= len(sheets) <= 128 or any(book.namelist().count(n) != 1 for n in names)
+                or sum(book.getinfo(n).file_size for n in names) > 64 * 1024 * 1024):
+            raise ValueError("unexpected workbook members")
+        table = []
+        if shared in names:
+            strings = ET.fromstring(book.read(shared))
+            if strings.tag != ns + "sst":
+                raise ValueError("unexpected string table")
+            table = [text(node) for node in strings.findall(ns + "si")]
+        for sheet in sheets:
+            root = ET.fromstring(book.read(sheet))
+            data = root.findall(ns + "sheetData")
+            if root.tag != ns + "worksheet" or len(data) != 1:
+                raise ValueError("missing or duplicate worksheet data")
+            for cell in data[0].iterfind(ns + "row/" + ns + "c"):
+                if cell.find(ns + "f") is not None:
+                    continue
+                if cell.get("t") == "s":
+                    if len(cell.findall(ns + "v")) != 1 or cell.find(ns + "is") is not None:
+                        raise ValueError("ambiguous shared cell")
+                    index = cell.findtext(ns + "v", "")
+                    if not re.fullmatch(r"[0-9]{1,8}", index) or int(index) >= len(table):
+                        raise ValueError("invalid shared string index")
+                    value = table[int(index)]
+                elif cell.get("t") == "inlineStr":
+                    inline = cell.findall(ns + "is")
+                    if len(inline) != 1 or cell.find(ns + "v") is not None:
+                        raise ValueError("invalid inline cell")
+                    value = text(inline[0])
+                else:
+                    continue
+                for key in labels:
+                    labels[key] += bool(re.search(r"\b" + key + r"\b", value, re.IGNORECASE))
+    return labels
+
+
+def foundation(group: str) -> list[Asset]:
+    raw = (ROOT / "conductor/verification/track-00-source-availability.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != FOUNDATION_SHA:
+        raise ValueError("Track 00 source receipt changed")
+    sources = json.loads(raw)["source_updates"]
+    if group == "abs-gcp-qld":
+        item, = sources["ABS_DATAPACKS"]["qualified_assets"]
+        return [Asset(item["source_id"], "original", item["asset_url"], item["asset_bytes"],
+                      item["asset_sha256"], (item["terms_bytes"], item["terms_sha256"]))]
+    if group == "acma-rrl-docs":
+        docs = {row["file"]: row for row in sources["ACMA_RRL_LICENSE"]["evidence"]}
+        return [Asset(name, kind, docs[name]["url"], docs[name]["bytes"], docs[name]["sha256"])
+                for name, kind in (("rrl-terms.txt", "terms"), ("rrl-format.xlsx", "support"))]
+    raise ValueError("unknown Track 00 source")
+
+
+def embedded_match(path: Path, terms: tuple[int, str]) -> dict:
+    """Only inspect members of the expected size inside an already verified archive."""
+    length, expected = terms
+    result = {"expected_bytes": length, "expected_sha256": expected, "exact": False}
+    try:
+        with zipfile.ZipFile(path) as archive:
+            files = [f for f in archive.infolist() if f.file_size == length and not f.is_dir()]
+            result["candidate_count"] = len(files)
+            matches = sum(hashlib.sha256(archive.read(member)).hexdigest() == expected
+                          for member in files)
+            result.update(matches=matches, exact=matches == 1)
+    except (OSError, EOFError, RuntimeError, zipfile.BadZipFile, zlib.error):
+        result["format_error"] = True
+    return result
 
 
 def select(group: str) -> list[Asset]:
@@ -74,19 +184,29 @@ def select(group: str) -> list[Asset]:
     return result
 
 
-def observe(row: Asset, scratch: Path) -> dict:
+def command(row: Asset, path: Path) -> list[str]:
+    # The largest group has eight objects. Bound each attempt including retries.
+    direct = (row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
+              or row.url.startswith("https://www.aer.gov.au/"))
+    return ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
+            "--location", "--max-redirs", "0" if direct else "3", "--silent", "--fail",
+            "--connect-timeout", "8", "--max-time", "38", "--retry", "2",
+            "--retry-max-time", "42", "--max-filesize", str(row.size + 1048576),
+            "--output", str(path), "--write-out", "%{http_code}", "--", row.url]
+
+
+def fetch(row: Asset, path: Path) -> subprocess.CompletedProcess:
+    require_manual_main()
+    return subprocess.run(command(row, path), capture_output=True, timeout=53, check=False)
+
+
+def observe(row: Asset, scratch: Path, *, screen: bool = False) -> dict:
     outcome = {"id": row.name, "kind": row.kind, "expected_bytes": row.size,
                "expected_sha256": row.digest, "exact": False}
     with tempfile.TemporaryDirectory(dir=scratch) as directory:
         path = Path(directory) / "response"
-        # The largest group has eight objects. Bound each attempt including retries.
-        cmd = ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
-               "--location", "--max-redirs", "3", "--silent", "--fail",
-               "--connect-timeout", "8", "--max-time", "38", "--retry", "2",
-               "--retry-max-time", "42", "--max-filesize", str(row.size + 1048576),
-               "--output", str(path), "--write-out", "%{http_code}", "--", row.url]
         try:
-            response = subprocess.run(cmd, capture_output=True, timeout=53, check=False)
+            response = fetch(row, path)
         except subprocess.TimeoutExpired:
             return {**outcome, "error": "deadline"}
         outcome.update(curl_exit=response.returncode, http_status=response.stdout.decode("ascii"))
@@ -95,17 +215,42 @@ def observe(row: Asset, scratch: Path) -> dict:
         with path.open("rb") as stream:
             actual = hashlib.file_digest(stream, "sha256").hexdigest()
         size = path.stat().st_size
-        return {**outcome, "observed_bytes": size, "observed_sha256": actual,
-                "exact": size == row.size and actual == row.digest}
+        exact = size == row.size and actual == row.digest
+        if exact and row.embedded_terms:
+            outcome["embedded_terms"] = embedded_match(path, row.embedded_terms)
+        if exact and screen:
+            if row != power()[-1]:
+                raise ValueError("expected the locked RIN workbook")
+            try:
+                outcome["label_cells"] = reliability_labels(path)
+            except (ValueError, KeyError, ET.ParseError, zipfile.BadZipFile, RuntimeError, zlib.error):
+                outcome["error"] = "unreadable_workbook_structure"
+        return {**outcome, "observed_bytes": size, "observed_sha256": actual, "exact": exact}
 
 
 def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> int:
-    if not {"original", "terms"}.issubset({r.kind for r in rows}):
-        raise ValueError("a packet needs source and terms records")
+    group = identity.get("source")
+    if not isinstance(group, str):
+        raise ValueError("a reviewed group is required")
+    documents = group == "acma-rrl-docs"
+    pack = group == "abs-gcp-qld"
+    energy = group == "aer-ergon-rin"
+    if energy:
+        if rows != power():
+            raise ValueError("expected the reviewed AER selection")
+    elif documents or pack:
+        if rows != foundation(group):
+            raise ValueError("expected the exact Track 00 selection")
+    elif rows != select(group) or not {"original", "terms"}.issubset({r.kind for r in rows}):
+        raise ValueError("expected the exact intake packet with source and terms")
     results = []
     data = {**identity, "status": "identity_checks_pending", "observations": results,
             "publication_authorised": False, "analytical_admission": False,
             "hub_bytes_uploaded": 0, "source_exact": False, "terms_exact": False}
+
+    if energy:
+        data.update(power_catalogue_sha256=POWER_SHA, reliability_estimates_admitted=False,
+                    redistribution_authorised=False, label_cells=None)
 
     def save():
         temporary = scratch / "packet-status.tmp"
@@ -114,24 +259,42 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
 
     save()
     for row in rows:
-        results.append(observe(row, scratch))
+        if energy and row.kind == "original" and all(r["exact"] for r in results):
+            observation = observe(row, scratch, screen=True)
+            data["label_cells"] = observation.pop("label_cells", None)
+            results.append(observation)
+        else:
+            results.append(observe(row, scratch))
         save()
     for label, kind in (("source", "original"), ("terms", "terms"), ("support", "support")):
         matches = [r["exact"] for r in results if r["kind"] == kind]
         data[label + "_exact"] = all(matches) if matches else None
-    passed = all(r["exact"] for r in results)
-    data["status"] = ("packet_matched_rights_and_readback_pending" if passed
-                      else "packet_incomplete_or_changed")
+    if pack:
+        data["terms_exact"] = results[0].get("embedded_terms", {}).get("exact", False)
+    if documents:
+        data["source_exact"] = False
+    passed = all(r["exact"] for r in results) and data["terms_exact"] is True
+    data["status"] = "packet_incomplete_or_changed"
+    if energy and passed:
+        passed = data["label_cells"] is not None
+        data["status"] = "matched_label_screen_only" if passed else "workbook_screen_failed"
+    elif passed:
+        data["status"] = ("reference_documents_matched_no_technical_archive" if documents else
+                          "packet_matched_rights_and_readback_pending")
     save()
     return 0 if passed else 1
 
 
-def main(group: str) -> int:
+def require_manual_main() -> None:
     required = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "edithatogo/digitalequity",
                 "GITHUB_REPOSITORY_ID": "1497110892", "GITHUB_REF": "refs/heads/main",
                 "GITHUB_EVENT_NAME": "workflow_dispatch"}
     if any(os.environ.get(key) != value for key, value in required.items()):
         raise ValueError("read-only intake requires the trusted main workflow")
+
+
+def trusted_dispatch() -> tuple[Path, Path, dict]:
+    require_manual_main()
     root = Path(os.environ["RUNNER_TEMP"])
     receipt = root / "hf-source-preflight/receipt.json"
     current = json.loads(receipt.read_bytes())
@@ -141,6 +304,16 @@ def main(group: str) -> int:
     if (current.get("status") != "offline_packet_verified_live_recovery_not_run"
             or any(current.get(key) != value for key, value in identity.items())):
         raise ValueError("preflight receipt does not match this dispatch")
+    return root, receipt, identity
+
+
+def main(group: str) -> int:
+    root, receipt, identity = trusted_dispatch()
+    if group == "aer-ergon-rin":
+        return check(power(), receipt, {**identity, "source": group}, root)
+    if group in ("acma-rrl-docs", "abs-gcp-qld"):
+        return check(foundation(group), receipt, {**identity, "source": group,
+                     "foundation_sha256": FOUNDATION_SHA}, root)
     rows = select(group)
     return check(rows, receipt, {**identity, "source": group, "packets": LOCKS}, root)
 

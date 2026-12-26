@@ -14,14 +14,18 @@ on:
       - 'tests/test_mobile_audit.py'
       - 'tools/health_descriptive.py'
       - 'tools/verify_archive_packet.py'
+      - 'conductor/verification/track-00-source-availability.json'
+      - 'conductor/verification/track-12-20261219/power/sources.json'
+      - 'tools/verify_ookla_quarter.py'
+      - 'conductor/verification/track-01/source-availability.json'
   workflow_dispatch:
     inputs:
       source:
-        description: Select a previously locked source group for read-only preflight
+        description: Select a reviewed source group for read-only preflight
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin]
 
 permissions:
   contents: read
@@ -331,10 +335,15 @@ jobs:
       - name: Check the remaining originals and their own supporting editions
         if: >-
           github.event_name == 'workflow_dispatch' && (inputs.source == 'abs-geography' ||
-          inputs.source == 'mbsp' || inputs.source == 'phidu' || inputs.source == 'aihw-deaths')
+          inputs.source == 'mbsp' || inputs.source == 'phidu' || inputs.source == 'aihw-deaths' ||
+          inputs.source == 'abs-gcp-qld' || inputs.source == 'acma-rrl-docs' ||
+          inputs.source == 'aer-ergon-rin')
         env:
           GROUP: ${{ inputs.source }}
         run: python -I -B tools/verify_archive_packet.py "$GROUP"
+      - name: Observe the non-commercial 2025 Q1 mobile and fixed versions
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'
+        run: python -I -B tools/verify_ookla_quarter.py
       - name: Retain aggregate preflight evidence only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

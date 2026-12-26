@@ -40,6 +40,10 @@
       "sha256": "42fc49642757a5901e913e01e8f18297dbb4304a14a6a269ac923798bccc6ca2"
     },
     {
+      "path": "tools/australian-atlas/build_tiles.py",
+      "sha256": "3a4543fb69b37476dedf4d5cdda2589956358fe72c46d88aec6a54438dfcd400"
+    },
+    {
       "path": "tools/bitre_support.py",
       "sha256": "5093c3b517584b7719f008e48e47fb52a9f5824aa13e2cf665b02d5547130623"
     },
@@ -449,11 +453,15 @@
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "a04a7937efabd6a14928243a178b4098d4209809102139baca4c72c9034a86d0"
+      "sha256": "36f9f3f1a9ddf185a64afd0f88611e46dff3e9f564fbf319ca847f00194e2499"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
       "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
+    },
+    {
+      "path": "tools/verify_ookla_quarter.py",
+      "sha256": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df"
     },
     {
       "path": "tools/verify_python_wheels.py",

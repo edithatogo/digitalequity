@@ -1,0 +1,17 @@
+{
+  "name": "digitalequity-offline-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "1.32.0",
+    "@mapbox/vector-tile": "2.0.4",
+    "esbuild-wasm": "0.28.2",
+    "pbf": "4.0.1",
+    "playwright-core": "1.62.1",
+    "pmtiles": "4.5.0"
+  }
+}
