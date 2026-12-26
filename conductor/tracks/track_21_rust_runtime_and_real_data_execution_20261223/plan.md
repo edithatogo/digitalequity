@@ -1,6 +1,6 @@
 # TRACK-21 — Plan
 
-Status: **new** (planned, public-data-first, Australia-only).
+Status: **in_progress** (public-data-first, Australia-only).
 
 ## Slice 1 — `TRACK-21-PR-1`: Unified Python Packaging & Track 15 Admission
 - [ ] Consolidate `requirements-*.txt` into `pyproject.toml` + `uv.lock` with
@@ -12,8 +12,10 @@ Status: **new** (planned, public-data-first, Australia-only).
 ## Slice 2 — `TRACK-21-PR-2`: Real Public-Data Bronze → Silver → Gold Execution
 - [ ] Ingest real public Australian archives from `TRACK-16` outside Git with
   SHA-256 receipts and licence checks.
-- [ ] Generate verified Bronze → Silver → Gold descriptive/scenario outputs
+- [~] Generate verified Bronze → Silver → Gold descriptive/scenario outputs
   preserving `TRACK-11` holds (`not_estimable`) and CARE `ILOC`/`IARE` holds.
+
+[Locked ADII report candidate](../../../docs/adii-report-replay.md) extends the existing catalogue with a separately verified source. The Track 16 public batch remains a distinct gate.
 
 ### Shared execution capability (owner-directed capability-first continuation)
 

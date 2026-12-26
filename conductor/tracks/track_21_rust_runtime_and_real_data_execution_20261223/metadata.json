@@ -2,9 +2,9 @@
   "track_id": "track_21_rust_runtime_and_real_data_execution_20261223",
   "display_id": "TRACK-21",
   "type": "infrastructure",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-12-23",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-26",
   "description": "Consolidate Python packaging (pyproject.toml + uv.lock), admit dhe::logging CLI flags and standards workflows via Track 15, execute real TRACK-16 public Australian archives through Bronze->Silver->Gold outside Git, and wire dhe::tabular (polars-core/polars-arrow) plus live PMTiles/DuckDB-Wasm.",
   "repositories": [
     "."
@@ -31,7 +31,9 @@
     "Real public AU archives remain stored outside Git with SHA-256 provenance receipts; TRACK-11 empirical holds (not_estimable) and CARE ILOC/IARE holds stay enforced.",
     "dhe::tabular uses polars-core/polars-arrow (no polars-io/object_store until quick-xml >= 0.41) and src/medallion.rs stays strictly 3-tier."
   ],
-  "active_slices": [],
+  "active_slices": [
+    "TRACK-21-PR-2"
+  ],
   "completed_slices": [],
   "blocked_slices": [],
   "remaining_work": []

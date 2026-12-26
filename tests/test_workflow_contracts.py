@@ -183,6 +183,37 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(upload["if"], "always()")
         self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/hf-source-preflight/")
 
+    def test_report_replay_only_uses_manual_main_and_bounded_receipts(self):
+        path = verify.ROOT / ".github/workflows/track21-silver-qualification.yml"
+        workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        self.assertEqual(set(workflow["on"]), {"pull_request", "workflow_dispatch"})
+        self.assertNotIn("secrets.", str(workflow))
+        self.assertNotIn("id-token", str(workflow))
+        job, = workflow["jobs"].values()
+        self.assertNotIn("permissions", job)
+        for predicate in ("github.repository == 'edithatogo/digitalequity'",
+                          "github.repository_id == '1497110892'",
+                          "github.event.pull_request.head.repo.full_name == github.repository",
+                          "github.ref == 'refs/heads/main'"):
+            self.assertIn(predicate, job["if"])
+        steps = job["steps"]
+        self.assertEqual(steps[0]["with"]["persist-credentials"], "false")
+        self.assertFalse(any("continue-on-error" in step for step in steps))
+        report, = [s for s in steps if "tools/adii_context.py --offline" in s.get("run", "")]
+        self.assertEqual(report["if"], "github.event_name == 'workflow_dispatch'")
+        script = report["run"]
+        lock = verify.ROOT / "conductor/protocols/continuation-20261218-source-lock.json"
+        item, = [r for r in json.loads(lock.read_bytes())["sources"] if r["id"] == "ADII_2025"]
+        for token in (hashlib.sha256(lock.read_bytes()).hexdigest(), item["url"], item["sha256"],
+                      str(item["bytes"]), "--offline medallion snapshot", "--offline medallion verify",
+                      "catalogue_verification_pending", "trap ", "cmp ", "set -euo pipefail"):
+            self.assertIn(token, script)
+        upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/track21-silver-evidence/")
+        self.assertNotIn("cp -r", script)
+
     def test_every_workflow_has_unique_mapping_keys(self):
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
             with self.subTest(workflow=path.name):

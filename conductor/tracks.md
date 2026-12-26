@@ -128,13 +128,13 @@ fourth Rust tier in `src/medallion.rs` yet).
   `populate`, `mars`, `moderndid`, and a shared epistemic publication crate).
   Current capabilities are removed only after upstream merge, pinned SHA, and
   passing parity receipt (Stage A).
-- [ ] **TRACK-21 — Rust-first runtime convergence, packaging, and real public-data execution** —
+- [~] **TRACK-21 — Rust-first runtime convergence, packaging, and real public-data execution** —
   [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).
   Unified `pyproject.toml` + `uv.lock`, reviewed Track 15 admission for
   `dhe::logging` CLI flags and `conductor-cycle.yml`, real `TRACK-16` public
   archive Bronze→Silver→Gold execution, `dhe::tabular` Arrow/Parquet wiring, and
   live PMTiles/DuckDB-Wasm Atlas.
-- [ ] **TRACK-22 — Expanded public Australian datasets (AU-only, zero outreach)** —
+- [~] **TRACK-22 — Expanded public Australian datasets (AU-only, zero outreach)** —
   [index](./tracks/track_22_expanded_public_australian_datasets_20261223/index.md).
   ACMA RRL/Radcomms snapshots, Ookla Open Data (non-commercial gated), ABS
   SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, monthly
