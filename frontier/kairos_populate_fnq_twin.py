@@ -37,7 +37,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "0.1"
+SCHEMA_VERSION = "0.2.0-draft"
 SLICE_ID = "TRACK-19-PR-3"
 COUNTRY_CODE = "AU"
 
@@ -92,6 +92,7 @@ def _base_holds() -> dict[str, Any]:
         "standalone_mchs_dependency": None,
         "platinum_storage_tier_in_rust": False,
         "analytical_admission": False,
+        "publication_authorised": False,
         "track_11_causal_status": "not_estimable",
         "track_11_economic_status": "not_estimable",
         "empirical_design_accepted": False,
@@ -299,13 +300,48 @@ def ipf_synthesize(
     return records
 
 
+_POPULATION_SOURCE = {
+    "method": "populate/ipf",
+    "populate_pinned_revision": POPULATE_PINNED_REVISION,
+    "populate_version": POPULATE_VERSION,
+    "data_origin": "synthetic_abs_datapack_fixtures_not_real_downloads",
+}
+_FRAME_KEYS = {"epistemic_class", "synthetic", "sa3_codes", "households",
+               "total_synthetic_households", "seed", *_POPULATION_SOURCE}
+_CELL_KEYS = {"epistemic_class", "synthetic", "household_id", "sa3_code", "household_count",
+              "geography_type", "sa1_code", "mesh_block_code", "dimensions", "remainder_fraction"}
+
+
+_RESERVED_DIMENSIONS = (_FRAME_KEYS | _CELL_KEYS | _base_holds().keys()
+                        | {"public_promotion_hold", "care_hold", "care_governance_receipt"})
+
+
+def _check_cell_labels(row: dict[str, Any]) -> None:
+    require(row.keys() <= _CELL_KEYS, "unexpected household metadata")
+    dimensions = row.get("dimensions", {})
+    require(isinstance(dimensions, dict), "invalid household dimensions")
+    for key, value in dimensions.items():
+        require(type(key) is str and key and key == key.strip()
+                and type(value) in (str, int) and str(value).strip(), "invalid household category")
+        if key in {"geography_type", "sa3_code", "sa1_code", "mesh_block_code"}:
+            require(key in row and value == row[key], "inconsistent household geography")
+        else:
+            require(key not in _RESERVED_DIMENSIONS, "reserved household category")
+    for key in ("sa1_code", "mesh_block_code"):
+        if key in row:
+            require(type(row[key]) is str and row[key].strip(), "invalid household label")
+    if "remainder_fraction" in row:
+        value = row["remainder_fraction"]
+        require(type(value) in (int, float) and 0 <= value <= 1, "invalid display remainder")
+
+
 def generate_fnq_population(
     *,
     sa3_codes: tuple[str, ...] = FNQ_SA3_CODES,
     households_per_sa3: dict[str, int] | None = None,
     seed: int = 20231213,
 ) -> dict[str, Any]:
-    """Generate synthetic FNQ Mesh Block/SA1 household populations via IPF.
+    """Generate synthetic household counts per illustrative area via IPF.
 
     Uses illustrative DataPack-style relative weights for deterministic replay.
     No actual household records, published marginal totals or patient data
@@ -317,6 +353,7 @@ def generate_fnq_population(
         and len(set(sa3_codes)) == len(sa3_codes),
         "sa3_codes must be unique non-empty strings",
     )
+    require(type(seed) is int, "expected an integer population seed")
     if households_per_sa3 is None:
         households_per_sa3 = {s: 500 for s in sa3_codes}
     require(
@@ -407,16 +444,13 @@ def generate_fnq_population(
         total_households += sum(r["household_count"] for r in synth)
 
     return {
-        "method": "populate/ipf",
-        "populate_pinned_revision": POPULATE_PINNED_REVISION,
-        "populate_version": POPULATE_VERSION,
+        **_POPULATION_SOURCE,
         "seed": seed,
         "sa3_codes": list(sa3_codes),
         "total_synthetic_households": total_households,
         "households": all_records,
         "epistemic_class": "modelled_scenario",
         "synthetic": True,
-        "data_origin": "synthetic_abs_datapack_fixtures_not_real_downloads",
     }
 
 
@@ -505,7 +539,7 @@ def build_cascade_twin(
 ) -> dict[str, Any]:
     """Run a deterministic Cyclone Jasper disaster-cascade twin.
 
-    Scenario stages:
+    Reported stages (the order does not imply a causal chain):
       wind_impact -> flood_inundation -> power_loss -> mnhp_battery_depletion ->
       tower_backhaul_loss -> road_severance -> retrieval_delay -> ed_surge
 
@@ -517,173 +551,119 @@ def build_cascade_twin(
     """
     require(
         isinstance(population, dict)
+        and population.get("synthetic") is True
         and population.get("epistemic_class") == "modelled_scenario",
         "population must be a modelled_scenario bundle from generate_fnq_population",
     )
-    households = population["households"]
+    require(population.keys() <= _FRAME_KEYS, "unexpected population metadata")
+    require(all(k not in population or population[k] == value
+                for k, value in _POPULATION_SOURCE.items()), "inconsistent population source")
+    require("seed" not in population or type(population["seed"]) is int, "invalid population seed")
+    # The caller may reuse or change its own fitted frame after this run.
+    population = deepcopy(population)
+    households = population.get("households")
     require(
         isinstance(households, list) and len(households) > 0,
         "population must contain a non-empty households list",
     )
+
+    areas = population.get("sa3_codes")
+    require(isinstance(areas, list) and areas
+            and all(type(a) is str and a and a == a.strip() for a in areas)
+            and len(set(areas)) == len(areas), "invalid or duplicate area labels")
+    totals = dict.fromkeys(areas, 0)
+    seen = set()
+    for row in households:
+        require(isinstance(row, dict) and row.get("synthetic") is True
+                and row.get("epistemic_class") == "modelled_scenario",
+                "expected synthetic household row")
+        _check_cell_labels(row)
+        identifier = row.get("household_id")
+        area = row.get("sa3_code")
+        count = row.get("household_count")
+        require(type(identifier) is str and identifier and identifier == identifier.strip()
+                and identifier not in seen,
+                "missing or duplicate household identifier")
+        require(type(area) is str and area in totals, "undeclared area")
+        require(type(count) is int and count >= 0, "invalid household count")
+        seen.add(identifier)
+        totals[area] += count
+    require(all(totals.values()), "every area requires positive household support")
+    total = population.get("total_synthetic_households")
+    require(type(total) is int and total == sum(totals.values()), "household totals disagree")
 
     # Validate CARE strata: ILOC/IARE require a care_governance_receipt.
     care_count = sum(_geography_type(rec) in CARE_GEOGRAPHY_TYPES for rec in households)
     receipt_valid = validate_care_receipt(care_governance_receipt)
     public_promotion_hold = care_count > 0 and not receipt_valid
 
+    require(type(seed) is int, "expected an integer scenario seed")
+    population_id = _digest({"schema": SCHEMA_VERSION, "population": population})
+    run_id = f"track19-jasper-{seed}-{population_id}"
     scheduler = DeterministicCascadeScheduler(seed=seed)
-    agent_log: list[dict[str, Any]] = []
-    stage_counts: dict[str, int] = {s: 0 for s in CASCADE_STAGES}
+    stage_counts = dict.fromkeys(CASCADE_STAGES, 0)
     resource_events: list[dict[str, Any]] = []
     strategy_matrix: list[dict[str, Any]] = []
+    active_rows = 0
 
-    # Deterministic per-agent cascade driven by household index + seed.
-    for idx, hh in enumerate(households):
+    for hh in households:
+        count = hh["household_count"]
+        if count == 0:
+            continue
+        active_rows += 1
         agent_id = hh["household_id"]
-        sa3 = hh["sa3_code"]
-        household_count = hh["household_count"]
+        key = f"{seed}:{agent_id}"
 
-        # Stage 1: wind_impact — deterministic damage probability from seed hash.
-        wind_seed = f"{seed}:{agent_id}:wind"
-        wind_impacted = _deterministic_bool(wind_seed, threshold=0.18)
-        if wind_impacted:
-            stage_counts["wind_impacted"] = (
-                stage_counts.get("wind_impacted", 0) + household_count
-            )
+        # Illustrative draws shared by all households represented by this row.
+        # Duration uses a different key so occurrence does not truncate its range.
+        power = _deterministic_bool(f"{key}:power", threshold=0.30)
+        battery = power and _deterministic_bool(f"{key}:battery", threshold=0.55)
+        road = _deterministic_bool(f"{key}:road", threshold=0.25)
+        retrieval = road or power
+        ed = retrieval and _deterministic_bool(f"{key}:ed", threshold=0.20)
+        reached = {
+            "wind_impact": _deterministic_bool(f"{key}:wind", threshold=0.18),
+            "flood_inundation": _deterministic_bool(f"{key}:flood", threshold=0.12),
+            "power_loss": power,
+            "mnhp_battery_depletion": battery,
+            "tower_backhaul_loss": _deterministic_bool(f"{key}:tower", threshold=0.40),
+            "road_severance": road,
+            "retrieval_delay": retrieval,
+            "ed_surge": ed,
+        }
+        for stage, triggered in reached.items():
+            if triggered:
+                stage_counts[stage] += count
 
-        # Stage 2: flood_inundation — SA3-dependent exposure.
-        flood_seed = f"{seed}:{agent_id}:flood"
-        flood_exposed = _deterministic_bool(flood_seed, threshold=0.12)
-        if flood_exposed:
-            stage_counts["flood_exposed"] = (
-                stage_counts.get("flood_exposed", 0) + household_count
-            )
-
-        # Stage 3: power_loss — MNHP-dependent outage duration (ticks).
-        power_seed = f"{seed}:{agent_id}:power"
-        power_outage = _deterministic_bool(power_seed, threshold=0.30)
-        power_duration_ticks = int(
-            _deterministic_fraction(power_seed) * 72
-        )  # up to 72h
-        if power_outage:
-            stage_counts["power_loss"] = (
-                stage_counts.get("power_loss", 0) + household_count
-            )
-            resource_events.append(
-                {
-                    "run_id": f"track19-jasper-{seed}",
-                    "knowledge_cutoff": JASPER_LANDFALL_UTC,
-                    "policy": {"rounding": {"scale": 2}},
-                    "usage_id": f"power-{agent_id}",
-                    "usage_type": "residential_power_outage",
-                    "quantity": str(power_duration_ticks),
-                    "unit": "ticks",
-                    "sa3_code": sa3,
-                    "epistemic_class": "modelled_scenario",
-                    "dapane_provider_revision": DAPANE_PINNED_REVISION,
-                    "standalone_mchs_dependency": None,
-                }
-            )
-
-        # Stage 4: mnhp_battery_depletion — battery draws down during outage.
-        battery_depleted = power_outage and _deterministic_bool(
-            f"{seed}:{agent_id}:battery", threshold=0.55
-        )
-        if battery_depleted:
-            stage_counts["mnhp_battery_depleted"] = (
-                stage_counts.get("mnhp_battery_depleted", 0) + household_count
-            )
-            resource_events.append(
-                {
-                    "run_id": f"track19-jasper-{seed}",
-                    "knowledge_cutoff": JASPER_LANDFALL_UTC,
-                    "policy": {"rounding": {"scale": 2}},
-                    "usage_id": f"mnhp-battery-{agent_id}",
-                    "usage_type": "mnhp_battery_depletion",
-                    "quantity": str(power_duration_ticks // 2 or 1),
-                    "unit": "ticks",
-                    "sa3_code": sa3,
-                    "epistemic_class": "modelled_scenario",
-                    "dapane_provider_revision": DAPANE_PINNED_REVISION,
-                    "standalone_mchs_dependency": None,
-                }
-            )
-
-        # Stage 5: tower_backhaul_loss — tower outage affects remote SA3s more.
-        tower_seed = f"{seed}:{agent_id}:tower"
-        tower_outage = _deterministic_bool(tower_seed, threshold=0.40)
-        if tower_outage:
-            stage_counts["tower_backhaul_loss"] = (
-                stage_counts.get("tower_backhaul_loss", 0) + household_count
-            )
-
-        # Stage 6: road_severance — retrieval routes cut.
-        road_seed = f"{seed}:{agent_id}:road"
-        road_severed = _deterministic_bool(road_seed, threshold=0.25)
-        if road_severed:
-            stage_counts["road_severed"] = (
-                stage_counts.get("road_severed", 0) + household_count
-            )
-
-        # Stage 7: retrieval_delay — delay in ticks if roads severed + power lost.
-        retrieval_delay_ticks = 0
-        if road_severed or power_outage:
-            retrieval_delay_ticks = int(
-                _deterministic_fraction(f"{seed}:{agent_id}:retrieval") * 48
-            )
-            stage_counts["retrieval_delay"] = (
-                stage_counts.get("retrieval_delay", 0) + household_count
-            )
-            resource_events.append(
-                {
-                    "run_id": f"track19-jasper-{seed}",
-                    "knowledge_cutoff": JASPER_LANDFALL_UTC,
-                    "policy": {"rounding": {"scale": 2}},
-                    "usage_id": f"retrieval-{agent_id}",
-                    "usage_type": "aeromedical_retrieval_delay",
-                    "quantity": str(retrieval_delay_ticks),
-                    "unit": "ticks",
-                    "sa3_code": sa3,
-                    "epistemic_class": "modelled_scenario",
-                    "dapane_provider_revision": DAPANE_PINNED_REVISION,
-                    "standalone_mchs_dependency": None,
-                }
-            )
-
-        # Stage 8: ed_surge — ED presentation if retrieval delayed + health need.
-        ed_seed = f"{seed}:{agent_id}:ed"
-        ed_presentation = retrieval_delay_ticks > 0 and _deterministic_bool(
-            ed_seed, threshold=0.20
-        )
-        if ed_presentation:
-            stage_counts["ed_surge"] = stage_counts.get("ed_surge", 0) + household_count
-            resource_events.append(
-                {
-                    "run_id": f"track19-jasper-{seed}",
-                    "knowledge_cutoff": JASPER_LANDFALL_UTC,
-                    "policy": {"rounding": {"scale": 2}},
-                    "usage_id": f"ed-{agent_id}",
-                    "usage_type": "emergency_department_presentation",
-                    "quantity": "1",
-                    "unit": "presentation",
-                    "sa3_code": sa3,
-                    "epistemic_class": "modelled_scenario",
-                    "dapane_provider_revision": DAPANE_PINNED_REVISION,
-                    "standalone_mchs_dependency": None,
-                }
-            )
-
-        agent_log.append(
-            {
-                "agent_id": agent_id,
-                "sa3_code": sa3,
-                "household_count": household_count,
-                "stages_reached": [
-                    s for s in CASCADE_STAGES if stage_counts.get(s, 0) > 0
-                ],
+        def usage(prefix: str, kind: str, units: int, unit: str = "household_ticks") -> None:
+            resource_events.append({
+                "run_id": run_id,
+                "knowledge_cutoff": JASPER_LANDFALL_UTC,
+                "policy": {"rounding": {"scale": 2}},
+                "usage_id": f"{prefix}-{agent_id}",
+                "usage_type": kind,
+                "household_id": agent_id,
+                "household_count": count,
+                "quantity": str(units * count),
+                "unit": unit,
+                "sa3_code": hh["sa3_code"],
+                "geography_type": _geography_type(hh),
+                "care_hold": public_promotion_hold,
                 "epistemic_class": "modelled_scenario",
-            }
-        )
+                "dapane_provider_revision": DAPANE_PINNED_REVISION,
+                "standalone_mchs_dependency": None,
+            })
+
+        if power:
+            duration = 1 + int(_deterministic_fraction(f"{key}:power:duration") * 72)
+            usage("power", "residential_power_outage", duration)
+            if battery:
+                usage("mnhp-battery", "mnhp_battery_depletion", max(1, duration // 2))
+        if retrieval:
+            duration = 1 + int(_deterministic_fraction(f"{key}:retrieval") * 48)
+            usage("retrieval", "aeromedical_retrieval_delay", duration)
+        if ed:
+            usage("ed", "emergency_department_presentation", 1, "presentation")
 
     # Build voiage-compatible strategy matrix: one row per SA3 x policy lever.
     policy_levers = (
@@ -693,10 +673,7 @@ def build_cascade_twin(
         "remote_community_wifi",
         "digital_health_equity_supports",
     )
-    sa3_codes = population["sa3_codes"]
-    for sa3 in sa3_codes:
-        sa3_households = [r for r in households if r["sa3_code"] == sa3]
-        sa3_total = sum(r["household_count"] for r in sa3_households)
+    for sa3, sa3_total in totals.items():
         for lever in policy_levers:
             strategy_matrix.append(
                 {
@@ -726,6 +703,7 @@ def build_cascade_twin(
         "dapane_provider_revision": DAPANE_PINNED_REVISION,
         "voiage_provider_revision": VOIAGE_PINNED_REVISION,
         "seed": seed,
+        "run_id": run_id,
         "scheduler_stats": scheduler.stats(),
         "population": population,
         "cascade": {
@@ -738,7 +716,7 @@ def build_cascade_twin(
         "resource_event_count": len(resource_events),
         "strategy_matrix": strategy_matrix,
         "strategy_matrix_count": len(strategy_matrix),
-        "agent_count": len(agent_log),
+        "agent_count": active_rows,
         "care_strata_count": care_count,
         "care_governance_receipt_supplied": receipt_valid,
         "public_promotion_hold": public_promotion_hold,
@@ -751,7 +729,7 @@ def build_cascade_twin(
 def _deterministic_bool(key: str, *, threshold: float) -> bool:
     """Deterministic boolean from SHA-256(key) in [0, 1)."""
     digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
-    value = int(digest[:8], 16) / 0xFFFFFFFF
+    value = int(digest[:8], 16) / 2**32
     return value < threshold
 
 
@@ -759,23 +737,43 @@ def _deterministic_fraction(key: str) -> Fraction:
     """Deterministic Fraction in [0, 1) from SHA-256(key)."""
     digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
     value = int(digest[:8], 16)
-    return Fraction(value, 0xFFFFFFFF)
+    return Fraction(value, 2**32)
+
+
+def _digest(value: dict[str, Any]) -> str:
+    payload = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _replay_digest(bundle: dict[str, Any]) -> str:
+    return _digest({k: v for k, v in bundle.items() if k != "deterministic_replay_sha256"})
 
 
 def finalize_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
-    """Add the deterministic replay SHA-256 to a bundle."""
-    manifest = {
-        "seed": bundle["seed"],
-        "population_total": bundle["population"]["total_synthetic_households"],
-        "resource_events": bundle["resource_events"],
-        "strategy_matrix": bundle["strategy_matrix"],
-        "stage_counts": bundle["cascade"]["stage_counts"],
-    }
-    manifest_bytes = json.dumps(manifest, sort_keys=True, allow_nan=False).encode(
-        "utf-8"
-    )
-    bundle["deterministic_replay_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+    """Bind the population, governance state and output rows in one replay."""
+    bundle["deterministic_replay_sha256"] = _replay_digest(bundle)
     return bundle
+
+
+def _check_area_export(bundle: dict[str, Any]) -> None:
+    """These drafts support only an intact synthetic area scenario."""
+    require(isinstance(bundle, dict) and bundle.get("schema_version") == SCHEMA_VERSION
+            and bundle.get("deterministic_replay_sha256") == _replay_digest(bundle),
+            "expected a finalised, unchanged scenario")
+    require(bundle["public_promotion_hold"] is False and bundle["care_strata_count"] == 0
+            and all(_geography_type(h) == "SA3" for h in bundle["population"]["households"]),
+            "only the synthetic SA3 template supports area staging")
+    require(bundle["publication_authorised"] is False and bundle["analytical_admission"] is False
+            and bundle["synthetic_demonstration"] is True, "unexpected promotion or evidence class")
+
+    # A new digest alone cannot validate quantities or strategy populations.
+    # No CARE strata enter this adapter, so the receipt flag is informational.
+    expected = build_cascade_twin(bundle["population"], seed=bundle["seed"])
+    supplied = bundle["care_governance_receipt_supplied"]
+    require(type(supplied) is bool, "expected a boolean receipt flag")
+    expected["care_governance_receipt_supplied"] = supplied
+    require(_replay_digest(expected) == bundle["deterministic_replay_sha256"],
+            "area outputs do not replay from this population and seed")
 
 
 def run_twin_pipeline(
@@ -800,39 +798,28 @@ def run_twin_pipeline(
 
 
 # ---------------------------------------------------------------------------
-# Dapane-compatible usage ledger builder
+# Synthetic usage staging for the Dapane adapter
 # ---------------------------------------------------------------------------
 
 
 def build_dapane_usage_ledger(bundle: dict[str, Any]) -> dict[str, Any]:
-    """Convert cascade resource events into a dapane-compatible usage ledger.
-
-    Mirrors frontier/dapane_adapter.py build_dapane_core_request fields so the
-    ledger can be handed to dapane.evaluate_conserving_ledger.
-    """
+    """Stage unpriced household quantities without asserting a provider valuation."""
+    _check_area_export(bundle)
     events = bundle["resource_events"]
-    quotes: list[dict[str, Any]] = []
     usage: list[dict[str, Any]] = []
     allocations: list[dict[str, Any]] = []
 
-    for idx, ev in enumerate(events):
+    for ev in events:
         usage.append(
             {
                 "id": ev["usage_id"],
+                "household_id": ev["household_id"],
+                "household_count": ev["household_count"],
                 "usage_type": ev["usage_type"],
                 "quantity": ev["quantity"],
                 "unit": ev["unit"],
                 "sa3_code": ev["sa3_code"],
                 "epistemic_class": ev["epistemic_class"],
-            }
-        )
-        quotes.append(
-            {
-                "id": f"quote-{idx}",
-                "usage_id": ev["usage_id"],
-                "amount": ev["quantity"],
-                "currency": "AUD",
-                "epistemic_class": "modelled_scenario",
             }
         )
         allocations.append(
@@ -845,10 +832,13 @@ def build_dapane_usage_ledger(bundle: dict[str, Any]) -> dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
         "slice_id": SLICE_ID,
-        "run_id": f"track19-jasper-{bundle['seed']}",
+        "run_id": bundle["run_id"],
+        "replay_sha256": bundle["deterministic_replay_sha256"],
+        "public_promotion_hold": bundle["public_promotion_hold"],
         "knowledge_cutoff": JASPER_LANDFALL_UTC,
         "policy": {"rounding": {"scale": 2}},
-        "quotes": quotes,
+        "pricing_status": "unpriced",
+        "quotes": [],
         "usage": usage,
         "allocations": allocations,
         "event_count": len(events),
@@ -860,27 +850,25 @@ def build_dapane_usage_ledger(bundle: dict[str, Any]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Voiage-compatible strategy table builder
+# Synthetic strategy staging for the Voiage adapter
 # ---------------------------------------------------------------------------
 
 
 def build_voiage_strategy_table(bundle: dict[str, Any]) -> dict[str, Any]:
-    """Convert cascade strategy matrix into a voiage-compatible table.
-
-    Mirrors frontier/voiage_decision_analytics.py scenario fields so the table
-    can be handed to voiage.run_decision_analytics_bundle.
-    """
+    """Keep one population per area and one score per area and lever."""
+    _check_area_export(bundle)
     matrix = bundle["strategy_matrix"]
+    populations = {row["sa3_code"]: row["affected_households"] for row in matrix}
     subgroups = [
         {
-            "id": row["sa3_code"],
-            "label": f"FNQ SA3 {row['sa3_code']}",
-            "population": row["affected_households"],
+            "id": area,
+            "label": f"Illustrative area {area}",
+            "population": count,
             "geography_type": "SA3",
             "country_code": COUNTRY_CODE,
             "epistemic_class": "modelled_scenario",
         }
-        for row in matrix
+        for area, count in populations.items()
     ]
     states = [
         {
@@ -897,17 +885,18 @@ def build_voiage_strategy_table(bundle: dict[str, Any]) -> dict[str, Any]:
         "schema_version": SCHEMA_VERSION,
         "slice_id": SLICE_ID,
         "nb_2d": [],
-        "strategy_names": [row["policy_lever"] for row in matrix],
+        "run_id": bundle["run_id"],
+        "replay_sha256": bundle["deterministic_replay_sha256"],
+        "public_promotion_hold": bundle["public_promotion_hold"],
+        "strategy_names": list(dict.fromkeys(row["policy_lever"] for row in matrix)),
         "parameter_samples": [],
         "gate_definitions": [],
-        "population": bundle["population"],
-        "time_horizon_years": 1,
         "nb_3d": [],
         "perspectives": [],
         "voh_subgroups": subgroups,
         "voh_states": states,
-        "dcea_strata": subgroups,
-        "dcea_baseline_health": 0.0,
+        "dcea_strata": deepcopy(subgroups),
+        "dcea_baseline_health": None,
         "dcea_strategy_outcomes": [
             {
                 "id": row["strategy_id"],
