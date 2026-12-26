@@ -1,6 +1,6 @@
 # Medallion catalogue
 
-**Status: software and synthetic native qualification passed, 20 December 2026.**
+**Catalogue received and synthetic Linux profiles verified on 26 December 2026.**
 [TRACK-15-PR-6](../conductor/tracks/track_15_repository_standards_20261218/plan.md#phase-6--track-15-pr-6--medallion-catalogue)
 owns the shared data infrastructure. The user requested infrastructure and
 medallion completion first, reusing existing dependencies. Implementation,
@@ -11,11 +11,12 @@ records the hosted contract build and the same binary's native qualification.
 the [PR #52 integration](https://github.com/edithatogo/digitalequity/pull/52).
 The [PR #64 follow-through](https://github.com/edithatogo/digitalequity/pull/64)
 adds the explicit Python adapters and native qualification profiles. Its
-[current hosted software receipt](../conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-865.json)
+[hosted software receipt](../conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-865.json)
 qualifies the integrated Time build and adapters on the recorded CI source.
-Main reception still requires the central privacy adoption and the enforced
-receiving checks; native producer and operating-system acceptance retain
-their separate evidence.
+The [native reception record](../conductor/verification/native-reception-20261226/README.md)
+links the protected reception of #52 and two later seven-profile runs on
+main. The qualification applies to those binaries. Other operating systems,
+operational readiness and scientific approval retain their own gates.
 
 ## Purpose and storage boundary
 

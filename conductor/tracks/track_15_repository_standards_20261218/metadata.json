@@ -4,7 +4,7 @@
   "type": "chore",
   "status": "in_progress",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-26",
   "description": "Repository standards and distribution automation",
   "repositories": [
     "."
@@ -28,20 +28,19 @@
     "Medallion snapshots reuse source and native run contracts, preserve complete lineage and rights, and do not confer scientific acceptance, publication authority or native-runtime renewal."
   ],
   "active_slices": [
-    "TRACK-15-PR-5",
-    "TRACK-15-PR-6"
+    "TRACK-15-PR-5"
   ],
   "completed_slices": [
     "TRACK-15-PR-1",
     "TRACK-15-PR-2",
     "TRACK-15-PR-3",
-    "TRACK-15-PR-4"
+    "TRACK-15-PR-4",
+    "TRACK-15-PR-6"
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "Qualify full maintenance after the receiving repairs. PR 52 and PR 66 are received with all eleven enforced checks passing; the original d550f352 manual attempt failed privacy, Markdown health and Zizmor. Full-history privacy, complete retained native evidence and operating acceptance remain separate.",
-    "Complete hosted receiving qualification of explicit Python adapters and expanded native profiles. Three Python formats are supported; other supplemental families retain their existing qualification boundaries.",
-    "Retain actual successful Linux qualification for each producer family and platform-specific refusal evidence. macOS and Windows native execution remain unqualified without an enforced offline boundary.",
+    "Complete PR 5 operational acceptance, preserving prior manual and natural attempts independently. Keep controller commissioning and community decisions separate.",
+    "Requalify changed binaries independently. macOS and Windows execution remains unsupported without an enforced offline boundary.",
     "Observe the original natural maintenance schedules. Required-check ruleset 30015852 is active with no bypass actors; public observation cannot independently see the bypass list.",
     "Resolve the installed CLI read-only app-server initialization failure before completing the retained controlled controller attempt. Persistent hosted execution remains separately uncommissioned; do not reset the attempt budget."
   ],
@@ -79,5 +78,6 @@
   "operational_acceptance": "docs/operational-acceptance.md",
   "native_qualification": "docs/native-qualification.md",
   "maintenance_repair": "verification/maintenance-repair-20261220/implementation.json",
-  "latest_receiving_review": "verification/maintenance-repair-20261220/receiving-main-221369d.json"
+  "latest_receiving_review": "verification/maintenance-repair-20261220/receiving-main-221369d.json",
+  "native_reception_record": "verification/native-reception-20261226/README.md"
 }
