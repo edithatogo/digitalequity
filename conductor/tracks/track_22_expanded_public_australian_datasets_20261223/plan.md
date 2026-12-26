@@ -24,6 +24,8 @@ Status: **in_progress** (public-data-first, Australia-only).
   remains deferred behind its existing access gate in `sources.md`).
 
 ## Slice 3 — `TRACK-22-PR-3`: Energy Reliability, DEA Floods & ED Calibration
-- [ ] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
+- [~] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
+  Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
+  Withhold estimates pending source, rights, denominator and readback review.
 - [ ] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
   public summaries to ground Cyclone Jasper twin calibration.

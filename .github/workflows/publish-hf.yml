@@ -15,6 +15,7 @@ on:
       - 'tools/health_descriptive.py'
       - 'tools/verify_archive_packet.py'
       - 'conductor/verification/track-00-source-availability.json'
+      - 'conductor/verification/track-12-20261219/power/sources.json'
       - 'tools/verify_ookla_quarter.py'
       - 'conductor/verification/track-01/source-availability.json'
   workflow_dispatch:
@@ -24,7 +25,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin]
 
 permissions:
   contents: read
@@ -335,7 +336,8 @@ jobs:
         if: >-
           github.event_name == 'workflow_dispatch' && (inputs.source == 'abs-geography' ||
           inputs.source == 'mbsp' || inputs.source == 'phidu' || inputs.source == 'aihw-deaths' ||
-          inputs.source == 'abs-gcp-qld' || inputs.source == 'acma-rrl-docs')
+          inputs.source == 'abs-gcp-qld' || inputs.source == 'acma-rrl-docs' ||
+          inputs.source == 'aer-ergon-rin')
         env:
           GROUP: ${{ inputs.source }}
         run: python -I -B tools/verify_archive_packet.py "$GROUP"
