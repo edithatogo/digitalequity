@@ -80,6 +80,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("paignia-parity", ["paignia-consumer"]),
             ("kairos-parity", ["kairos-schedules"]),
             ("cohort-parity", ["cohort"]),
+            ("mars-parity", ["mars"]),
         ):
             steps = jobs[name]["steps"]
             upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
@@ -93,6 +94,28 @@ class MaintenanceProfileTests(unittest.TestCase):
                 check, = [s["run"] for s in steps if f"/track20-{label}.json" in s.get("run", "")]
                 self.assertIn("set -euo pipefail", check)
                 self.assertIn("bash tests/interop/record_parity.sh", check)
+
+    def test_mars_uses_pinned_isolated_runtime_and_a_synthetic_only_round_trip(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        job = spec["jobs"]["mars-parity"]
+        self.assertEqual(job["if"], spec["jobs"]["cohort-parity"]["if"])
+        self.assertNotIn("permissions", job)
+        self.assertNotIn("secrets.", str(job))
+        steps = job["steps"]
+        provider, = [s["with"] for s in steps if s.get("with", {}).get("repository") == "edithatogo/mars"]
+        self.assertEqual(provider["ref"], "dfc8a8c0139c00a55296e2994e97d1b1a029b202")
+        self.assertEqual(provider["persist-credentials"], "false")
+        paths = spec["on"]["pull_request"]["paths"]
+        for rel in ["tests/verify_track20_mars.py","tests/interop/mars.schema.json","tests/interop/mars_worker.py","tests/test_track17_quasi_experimental.py","frontier/quasi_experimental_frontier.py"]:
+            self.assertIn(rel, paths)
+        provision, = [s["run"] for s in steps if "uv sync" in s.get("run", "")]
+        self.assertIn("uv sync --locked --no-dev --no-editable --python 3.14.10", provision)
+        self.assertIn("--require-hashes", provision)
+        check, = [s["run"] for s in steps if "record_parity.sh" in s.get("run", "")]
+        self.assertIn("python -I -B tests/verify_track20_mars.py", check)
+        self.assertIn("--check-receipt", check)
+        self.assertNotIn("uv sync", check)
 
     def test_household_interop_checks_both_pinned_providers_and_the_complete_receipt(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
@@ -211,7 +234,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             "contracts": {"verification-contracts", "qualified-dhe"},
             "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence",
                                                   "track20-paignia-evidence", "track20-kairos-evidence",
-                                                  "track20-cohort-evidence"},
+                                                  "track20-cohort-evidence", "track20-mars-evidence"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
             "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
@@ -1335,7 +1358,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         required = {
             "contracts": {"contracts"},
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
-                                                  "kairos-parity", "cohort-parity"},
+                                                  "kairos-parity", "cohort-parity", "mars-parity"},
             "outcomes-estimator": {"estimator"},
             "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},

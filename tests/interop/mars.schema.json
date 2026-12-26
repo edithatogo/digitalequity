@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic Earth 1.0 exchange for Australian scenario tests",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "role",
+    "cases",
+    "rows",
+    "revision",
+    "medallion_layer",
+    "epistemic_class",
+    "public_promotion_hold",
+    "models_sha256",
+    "ipc_sha256",
+    "request_sha256"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "role": {
+      "enum": [
+        "request",
+        "response"
+      ]
+    },
+    "cases": {
+      "const": [
+        "fitted",
+        "split",
+        "interaction"
+      ]
+    },
+    "rows": {
+      "const": 115
+    },
+    "revision": {
+      "const": "dfc8a8c0139c00a55296e2994e97d1b1a029b202"
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "models_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "request_sha256": {}
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  },
+  "if": {
+    "properties": {
+      "role": {
+        "const": "request"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "request_sha256": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "request_sha256": {
+        "$ref": "#/$defs/digest"
+      }
+    }
+  }
+}

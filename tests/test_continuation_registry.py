@@ -1404,6 +1404,8 @@ class PublicReceiptTests(unittest.TestCase):
             "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
             "tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
+            "tests/verify_track20_mars.py", "tests/interop/mars.schema.json", "tests/interop/mars_worker.py",
+            "tests/test_track17_quasi_experimental.py", "frontier/quasi_experimental_frontier.py",
             "tools/study01_health.py",
             "tools/australian-atlas/build_tiles.py", "tools/australian-atlas/verify-tiles.mjs",
             "tools/australian-atlas/package.json", "tools/australian-atlas/package-lock.json",

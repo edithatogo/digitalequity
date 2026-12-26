@@ -1,0 +1,218 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Verify predictions and round-trip export on invented rows with isolated mars-earth."""
+from __future__ import annotations
+
+import argparse
+from fractions import Fraction
+from hashlib import sha256
+from itertools import product
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "tests/interop"
+SCHEMA = HERE / "mars.schema.json"
+WORKER = HERE / "mars_worker.py"
+sys.path.insert(0, str(ROOT))
+from frontier import quasi_experimental_frontier as qef
+
+FEATURES = ("drive_time", "irsd", "adii", "coverage_bandwidth")
+PREDICTIVE = ("spec_version", "model_type", "params", "feature_schema", "basis_terms",
+              "coefficients", "metrics", "categorical_imputer")
+CASES = ["fitted", "split", "interaction"]
+REVISION = "dfc8a8c0139c00a55296e2994e97d1b1a029b202"
+LOCKS = {"uv.lock": "4c6d1845107564c13414cf78b509cd499e414ba3acd42982c23ff4cbb9beeedc",
+         "rust-runtime/Cargo.lock": "e51df0ffc5f3432c653ccfcb1954d08bbb37a9e3ffa258f76f5497e1859fc4dc"}
+HOLDS = dict(track_11_causal_status="not_estimable", track_11_economic_status="not_estimable",
+             empirical_design_accepted=False, economic_model_accepted=False,
+             ecological_inference_caveat=True, emails_sent=0, causal_effect=None, icer=None, qaly_gain=None,
+             epistemic_class="modelled_scenario")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(raw):
+    return sha256(raw).hexdigest()
+
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+
+
+def panel():
+    sample = qef.build_default_synthetic_bundle(seed=7)["mars_rows"]
+    fit = qef.fit_mars_digital_cliff(sample, k_folds=5, seed=7)
+    fitted = qef.export_mars_model_spec(fit)
+    rows = [{k: row[k] for k in FEATURES} for row in sample]
+    # A factorial grid includes both knots, the adjacent sides and the inactive regions.
+    for x, y in product((5., 39.5, 40., 40.5, 120.), (750., 999., 1000., 1001., 1150.)):
+        rows.append(dict(zip(FEATURES, (x, y, 65., 50.), strict=True)))
+    require(len(sample) == 90, "synthetic panel changed")
+    constant = qef._constant_term()
+    left = qef._hinge_term(0, FEATURES[0], 40., False)
+    right = qef._hinge_term(0, FEATURES[0], 40., True)
+    lower = qef._hinge_term(1, FEATURES[1], 1000., False)
+    # Hand-built cases have no fitted metrics or cross-validation results.
+    base = {k: fitted[k] for k in (*HOLDS, "mars_pinned_revision", *PREDICTIVE)}
+    base["metrics"] = dict(rss=None, mse=None, gcv=None)
+    split = dict(base, basis_terms=[constant, left, right], coefficients=[4., .5, -.25])
+    interaction = dict(base, basis_terms=[constant, qef._interaction_term(right, lower)],
+                       coefficients=[10., .05])
+    return rows, dict(fitted=fitted, split=split, interaction=interaction)
+
+
+def number(value):
+    require(type(value) in (int, float) and math.isfinite(value), "finite numeric value required")
+    return Fraction(value)
+
+
+def oracle(spec, rows):
+    """Use exact rational operations on the supplied binary values until the final float."""
+    require(encode({k: spec.get(k) for k in HOLDS}) == encode(HOLDS) and HOLDS.keys() <= spec.keys()
+            and spec["mars_pinned_revision"] == REVISION and spec["spec_version"] == "1.0"
+            and spec["model_type"] == "Earth" and spec["categorical_imputer"] is None
+            and spec["feature_schema"] == dict(n_features=4, feature_names=list(FEATURES)),
+            "invalid source, holds or features")
+    terms, coeff = spec["basis_terms"], spec["coefficients"]
+    require(len(terms) == len(coeff) > 0 and terms[0]["kind"] == "constant", "invalid terms")
+
+    def basis(term, values, degree=1):
+        if term["kind"] == "constant":
+            return Fraction(1)
+        if term["kind"] == "interaction" and degree == 1:
+            return basis(term["parent1"], values, 2) * basis(term["parent2"], values, 2)
+        i = term["variable_idx"]
+        require(term["kind"] == "hinge" and type(i) is int and 0 <= i < len(FEATURES)
+                and term["variable_name"] == FEATURES[i] and type(term["is_right_hinge"]) is bool,
+                "invalid hinge")
+        offset = values[i] - number(term["knot_val"])
+        return max(0, offset if term["is_right_hinge"] else -offset)
+
+    result = []
+    for row in rows:
+        require(set(row) == set(FEATURES), "unexpected feature")
+        values = [number(row[k]) for k in FEATURES]
+        result.append(float(sum(number(c) * basis(t, values) for t, c in zip(terms, coeff, strict=True))))
+    return result
+
+
+def compare(pred, expected):
+    require(len(pred) == len(expected) > 0, "wrong number of predictions")
+    worst = max(abs(number(a) - number(b)) for a, b in zip(pred, expected, strict=True))
+    require(worst <= Fraction(1, 10**9), "prediction mismatch")
+    return float(worst)
+
+
+def check_export(spec, returned):
+    expected = {k: spec[k] for k in PREDICTIVE}
+    require(set(returned) == {*PREDICTIVE, "module_version"} and returned["module_version"] is None
+            and encode({k: returned[k] for k in PREDICTIVE}) == encode(expected), "changed model export")
+
+
+def check_provider(provider, python):
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=provider, text=True).strip()
+
+    require((provider / ".git").exists() and python.is_file(), "provider checkout and interpreter required")
+    require(Path(git("rev-parse", "--show-toplevel")).resolve() == provider
+            and git("rev-parse", "HEAD") == REVISION
+            and not git("status", "--porcelain", "--untracked-files=all"), "wrong provider tree")
+    require(all(digest((provider / f).read_bytes()) == h for f, h in LOCKS.items()), "lock drift")
+    probe = subprocess.check_output([python, "-I", "-B", "-c",
+        "import sys; assert sys.version_info[:3] == (3,14,10);"
+        "import importlib.util; print(importlib.util.find_spec('pymars').origin)"], text=True)
+    installed = Path(probe.strip()).resolve().parent
+    modules = git("ls-files", "pymars/*.py", "pymars_runtime/__init__.py").splitlines()
+    require("pymars/_model_spec.py" in modules and "pymars_runtime/__init__.py" in modules
+            and installed != provider / "pymars"
+            and all((installed.parent / f).read_bytes() == (provider / f).read_bytes() for f in modules),
+            "installed Python sources differ from the pinned repository")
+    return len(modules)
+
+def verify(provider, python):
+    modules = check_provider(provider, python)
+    import pyarrow as pa
+    from jsonschema import Draft202012Validator
+
+    require(pa.__version__ == "27.0.0", "unsupported consumer Arrow edition")
+    schema = json.loads(SCHEMA.read_bytes())
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema)
+    rows, cases = panel()
+    expected = {}
+    predictive = {}
+    for name, spec in cases.items():
+        expected[name] = oracle(spec, rows)
+        compare(qef.predict_mars_model_spec(spec, rows), expected[name])
+        predictive[name] = {key: spec[key] for key in PREDICTIVE}
+
+    def fields(names):
+        return pa.schema([pa.field("id", pa.uint32(), nullable=False)] +
+                         [pa.field(k, pa.float64(), nullable=False) for k in names])
+
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+        table = pa.Table.from_pylist([dict(id=i, **r) for i, r in enumerate(rows)], schema=fields(FEATURES))
+        with pa.ipc.new_file(str(root / "input.arrow"), table.schema) as writer:
+            writer.write_table(table)
+        (root / "input.json").write_bytes(encode(predictive))
+        request = dict(version=1, role="request", revision=REVISION, rows=len(rows), cases=CASES,
+                       medallion_layer="gold", epistemic_class="modelled_scenario", public_promotion_hold=True,
+                       models_sha256=digest(encode(predictive)), request_sha256=None,
+                       ipc_sha256=digest((root / "input.arrow").read_bytes()))
+        validator.validate(request)
+        (root / "request.json").write_bytes(encode(request))
+        env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MPLCONFIGDIR=str(root / "mpl"))
+        subprocess.run([python, "-I", "-B", WORKER], cwd=root, env=env, stdout=sys.stderr, check=True, timeout=120)
+        output = (root / "output.arrow").read_bytes()
+        models = (root / "output.json").read_bytes()
+        response = dict(request, role="response", models_sha256=digest(models), ipc_sha256=digest(output),
+                        request_sha256=digest(encode(request)))
+        validator.validate(response)
+        require((root / "response.json").read_bytes() == encode(response), "response detached from request")
+        returned = json.loads(models)
+        require(models == encode(returned) and set(returned) == set(cases), "unexpected model set")
+        predictions = pa.ipc.open_file(pa.BufferReader(output)).read_all()
+        require(predictions.schema.equals(fields(CASES), check_metadata=True)
+                and not any(c.null_count for c in predictions.columns)
+                and predictions["id"].to_pylist() == list(range(len(rows))), "invalid prediction table")
+        results = {}
+        for name, spec in cases.items():
+            check_export(spec, returned[name])
+            values = predictions[name].to_pylist()
+            error = compare(values, expected[name])
+            replay = qef.predict_mars_model_spec({**spec, **returned[name]}, rows)
+            compare(replay, expected[name])
+            results[name] = dict(rows=len(values), max_abs_error=error, output_sha256=digest(encode(values)))
+    require(check_provider(provider, python) == modules, "provider changed")
+    return dict(status="passed", scope="synthetic_prediction_and_model_export_only", **HOLDS,
+                public_promotion_hold=True, publication_authorised=False, source_admission=False,
+                consumer="3.15.1", provider="3.14.10", package="mars-earth==1.0.4", provider_locks=LOCKS,
+                native_prediction_calls=3, python_modules_checked=modules, arrow="27.0.0", tolerance=1e-9, results=results,
+                code_sha256={str(p.relative_to(ROOT)): digest(p.read_bytes())
+                             for p in (SCHEMA, WORKER, Path(__file__).resolve(), Path(qef.__file__))},
+                request=request, response=response,
+                revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip())
+
+
+if __name__ == "__main__":
+    require(sys.version_info[:3] == (3, 15, 1), "requires the consumer runtime")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--provider-root", required=True, type=Path)
+    parser.add_argument("--provider-python", required=True, type=Path)
+    parser.add_argument("--check-receipt", type=Path)
+    args = parser.parse_args()
+    report = verify(args.provider_root.resolve(), args.provider_python.absolute())
+    encoded = json.dumps(report, indent=2, allow_nan=False) + "\n"
+    if args.check_receipt:
+        require(args.check_receipt.read_bytes() == encoded.encode(), "replay changed")
+    else:
+        sys.stdout.write(encoded)

@@ -36,6 +36,55 @@ EARTH_CONSTRUCTOR_PARAMS = frozenset(
 
 
 class Track17QuasiExperimentalTests(unittest.TestCase):
+    def test_synthetic_transfer_has_an_independent_rational_oracle_and_retains_holds(self):
+        from tests import verify_track20_mars as transfer
+
+        rows, cases = transfer.panel()
+        self.assertEqual(len(rows), 115)
+        self.assertEqual(set(cases), {"fitted", "split", "interaction"})
+        self.assertTrue(all(set(r) == set(transfer.FEATURES) for r in rows))
+        for name, spec in cases.items():
+            expected = transfer.oracle(spec, rows)
+            self.assertEqual(len(expected), 115)
+            transfer.compare(qef.predict_mars_model_spec(spec, rows), expected)
+            for i, row in enumerate(rows):
+                x, y = row["drive_time"], row["irsd"]
+                if name == "interaction":
+                    self.assertAlmostEqual(expected[i], 10 + .05 * max(0, x - 40) * max(0, 1000 - y))
+                if name == "split":
+                    self.assertAlmostEqual(expected[i], 4 + max(0, 40 - x) / 2 - max(0, x - 40) / 4)
+            for key, bad in [("track_11_causal_status", "ok"), ("epistemic_class", "observed"),
+                             ("empirical_design_accepted", True), ("icer", 0), ("emails_sent", False),
+                             ("ecological_inference_caveat", False), ("mars_pinned_revision", "x"),
+                             ("coefficients", [1]), ("feature_schema", {"feature_names": ["irsd"]})]:
+                with self.subTest(name=name, key=key), self.assertRaises(ValueError):
+                    transfer.oracle({**spec, key: bad}, rows)
+
+    def test_model_round_trip_rejects_substitution_and_invalid_prediction_vectors(self):
+        from tests import verify_track20_mars as transfer
+
+        rows, cases = transfer.panel()
+        spec = cases["split"]
+        returned = {k: spec[k] for k in transfer.PREDICTIVE}
+        transfer.check_export(spec, {**returned, "module_version": None})
+        for key, val in [("coefficients", [4, .5, -.5]), ("basis_terms", []),
+                         ("spec_version", "1.1"), ("feature_schema", None), ("publication_authorised", True)]:
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                transfer.check_export(spec, {**returned, key: val})
+        for v in ([], [2, 3], [float("nan")], [float("inf")], [True], [None], ["1"], [1.00001]):
+            with self.assertRaises(ValueError):
+                transfer.compare(v, [1.])
+        self.assertEqual(transfer.compare([1.], [1.]), 0.)
+        bad = json.loads(json.dumps(spec))
+        bad["basis_terms"][1]["variable_idx"] = 1
+        with self.assertRaises(ValueError):
+            transfer.oracle(bad, rows)
+        for invalid in (float("inf"), None, True, "1"):
+            with self.assertRaises(ValueError):
+                transfer.oracle(spec, [{**rows[0], "irsd": invalid}])
+        with tempfile.TemporaryDirectory() as directory, self.assertRaises(ValueError):
+            transfer.verify(Path(directory), Path(directory))
+
     def test_3g_shutdown_feasibility_pass_and_insufficient(self) -> None:
         bundle = qef.build_default_synthetic_bundle(seed=101)
         res = qef.assess_3g_shutdown_feasibility(bundle["panel_rows"])
