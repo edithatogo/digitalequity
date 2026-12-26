@@ -232,16 +232,74 @@ def medicare_months(raw: bytes) -> dict[str, str | None]:
 ED_LOCK = "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811"
 
 
-def ed_references() -> list[Asset]:
+def ed_entries() -> dict[str, dict]:
     raw = (ROOT / "conductor/verification/track-09-20261219/ed-activity/source-lock.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != ED_LOCK:
         raise ValueError("changed ED reference lock")
-    entries = {row["id"]: row for row in json.loads(raw)["sources"]}
+    return {row["id"]: row for row in json.loads(raw)["sources"]}
+
+
+def ed_references() -> list[Asset]:
+    entries = ed_entries()
     return [Asset(key, kind, entries[key]["url"], entries[key]["bytes"], entries[key]["sha256"])
             for key, kind in (("cc4", "terms"), ("dictionary", "support"), ("catalogue", "catalogue"))]
 
 
 def ed_quarters(raw: bytes) -> dict[str, str | None]:
+    """Preserve the exact four-link rule. Label hints never qualify a quarter."""
+    return ed_listing(raw)[0]
+
+
+def _ed_periods(label: str) -> set[str]:
+    """Find explicit quarter-end month/year or Qn/year tokens, without inferring dates."""
+    if not isinstance(label, str):
+        return set()
+    matches = re.findall(
+        r"(?<![A-Za-z0-9])(mar(?:ch)?|jun(?:e)?|sep(?:t(?:ember)?)?|dec(?:ember)?|q[1-4])"
+        r"[ ._/-]*(?:quarter[ ._/-]+)?(?:20)?([0-9]{2})(?![A-Za-z0-9])",
+        label, flags=re.IGNORECASE | re.ASCII)
+    months = {"mar": "1", "jun": "2", "sep": "3", "dec": "4"}
+    return {"20" + year + "Q" + months.get(key[:3].lower(), key[-1]) for key, year in matches}
+
+
+def _ed_labels(rows, base, periods):
+    """Count label patterns only. Exclude free text, paths and non-catalogue URLs."""
+    entries = ed_entries()
+    controls = {entries[key]["url"] for key in ("Sep-25", "Dec-25", "Mar-26", "Jun-26")}
+    counts = dict.fromkeys(("CSV", "XLS", "XLSX"), 0)
+    classified = {key: [] for key in periods}
+    other = mixed = skipped = known = 0
+    for row in rows:
+        prefix = base + row["id"] + "/download/"
+        link = row["url"]
+        name = link.removeprefix(prefix)
+        match = re.fullmatch(r"[a-z0-9][a-z0-9_.-]*\.(csv|xlsx?)", name, re.IGNORECASE | re.ASCII)
+        if (not link.startswith(prefix) or not match or row.get("state", "active") != "active"
+                or match[1].upper() != row.get("format") or name == "ed_website_descriptions.xlsx"):
+            skipped += 1
+            continue
+        fmt = row["format"]
+        counts[fmt] += 1
+        known += link in controls
+        file_labels = _ed_periods(name)
+        title_labels = _ed_periods(row.get("name"))
+        labels = file_labels | title_labels
+        if len(labels) > 1:
+            mixed += 1
+        elif not labels or labels.isdisjoint(classified):
+            other += 1
+        else:
+            label, = labels
+            evidence = "both" if file_labels and title_labels else "filename" if file_labels else "title"
+            classified[label].append({"id": row["id"], "format": fmt, "evidence": evidence,
+                                      "url_sha256": hashlib.sha256(link.encode()).hexdigest()})
+    return {"known_csv_links": known, "counts": counts, "unexamined": skipped,
+            "mixed_labels": mixed, "other_or_unlabelled": other, "reference_period_verified": False,
+            "periods": {key: {"count": len(items), "unique": items[0] if len(items) == 1 else None}
+                        for key, items in classified.items()}}
+
+
+def ed_listing(raw: bytes) -> tuple[dict[str, str | None], dict]:
     """Identify links in a matched catalogue. Never open a linked data file."""
     if not __package__ and str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
@@ -295,7 +353,7 @@ def ed_quarters(raw: bytes) -> dict[str, str | None]:
                 or row.get("state", "active") != "active"):
             raise ValueError("ambiguous or changed ED quarter link")
         links[period] = identity
-    return links
+    return links, _ed_labels(rows, base, links)
 
 
 CARRIER_SHA = "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0"
@@ -557,7 +615,7 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None,
             outcome["embedded_terms"] = embedded_match(io.BytesIO(body), row.embedded_terms)
         if exact and screen == "qld-ed-quarters":
             try:
-                outcome["quarter_resources"] = ed_quarters(body)
+                outcome["quarter_resources"], outcome["quarter_label_check"] = ed_listing(body)
             except (ValueError, RecursionError):
                 outcome["error"] = "unverified_quarter_catalogue"
         elif exact and screen == "sa-mbs-months":
@@ -625,7 +683,7 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
         data.update(mbs_lock_sha256=MBS_LOCK, catalogue_exact=False, month_resources=None,
                     service_dates_identified=False, redistribution_authorised=False)
     if ed:
-        data.update(ed_lock_sha256=ED_LOCK, catalogue_exact=False, quarter_resources=None,
+        data.update(ed_lock_sha256=ED_LOCK, catalogue_exact=False, quarter_resources=None, quarter_label_check=None,
                     redistribution_authorised=False, calibration_authorised=False)
     if annual:
         data.update(carrier_manifest_sha256=CARRIER_SHA, catalogue_exact=False,
@@ -648,6 +706,8 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
             observation = observe(row, scratch, screen=group)
             field = "quarter_resources" if ed else "month_resources"
             data[field] = observation.pop(field, None)
+            if ed:
+                data["quarter_label_check"] = observation.pop("quarter_label_check", None)
             results.append(observation)
         elif annual and row.kind == "original" and all(r["exact"] for r in results[:2]):
             results.append(observe(row, scratch, screen=group))

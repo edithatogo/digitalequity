@@ -69,3 +69,7 @@ Status: **in_progress** (public-data-first, Australia-only).
     HTTPS redirect. Both catalogues and licence texts also matched.
   - [!] None of the four expected quarter links matched the frozen rule.
     Keep emergency reporting and calibration held.
+  - [~] Check the label evidence on the same three locked references.
+    Count explicit quarter tokens in file names and titles, verify the
+    four later catalogue controls and keep diagnostic leads separate
+    from the strict four-file rule. Do not request linked files.
