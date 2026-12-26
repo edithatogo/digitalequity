@@ -66,6 +66,9 @@ passing interop parity receipt verified).
     scheduler. Compare the entire native v2 Arrow log twice and stop
     protected records before scheduling. Keep cascade and valuation
     qualification separate.
+  - [~] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
+    the frozen household examples with native Kairos dispatch and
+    committed resource occupancy. Keep presentations as discrete counts.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
   units and replay for the local example. Provider valuation and policy
   outcomes remain unqualified.
