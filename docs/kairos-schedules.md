@@ -7,6 +7,12 @@ test on synthetic event schedules. The household cascade still computes
 scenarios locally. It has no observed outage clocks, validated dispatch
 records or calibrated outcomes.
 
+The [provider checks](../.github/workflows/track20-dapane-discount-receiving.yml)
+run the same comparison on eligible pull requests to this repository.
+They verify the locked Kairos checkout, then compile and compare offline.
+They retain the attempted comparison's JSON and exit log for 14 days.
+An incomplete receipt or failed command fails that job.
+
 ## Reproduce
 
 In a separate, clean checkout of that Kairos commit, provision Rust 1.99.1
