@@ -929,8 +929,8 @@
       "id": "TRACK-21",
       "conductor_track_id": "track_21_rust_runtime_and_real_data_execution_20261223",
       "title": "Rust-first runtime convergence, packaging, and real public-data execution",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
       "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
       "pr_ids": [
@@ -953,8 +953,8 @@
       "id": "TRACK-22",
       "conductor_track_id": "track_22_expanded_public_australian_datasets_20261223",
       "title": "Expanded public Australian datasets (AU-only, zero outreach)",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
       "plan_path": "tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
       "pr_ids": [
@@ -999,8 +999,8 @@
       "id": "TRACK-25",
       "conductor_track_id": "track_25_research_execution_and_manuscripts_20261223",
       "title": "Research execution and manuscripts",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_25_research_execution_and_manuscripts_20261223/spec.md",
       "plan_path": "tracks/track_25_research_execution_and_manuscripts_20261223/plan.md",
       "pr_ids": [
@@ -3054,7 +3054,7 @@
       "id": "TRACK-21-PR-2",
       "track_id": "TRACK-21",
       "title": "Real TRACK-16 public AU Bronze->Silver->Gold archive execution",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-16-PR-1",
         "TRACK-16-PR-2",
@@ -3111,7 +3111,7 @@
       "id": "TRACK-22-PR-2",
       "track_id": "TRACK-22",
       "title": "ABS SEIFA 2021 suite, ADII/GSS, NHWDS and monthly MBS/PBS",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-16-PR-3"
       ],
@@ -3210,7 +3210,7 @@
       "id": "TRACK-25-PR-1",
       "track_id": "TRACK-25",
       "title": "Protocol and novelty/feasibility review",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-10-PR-3",
         "TRACK-14-PR-3"

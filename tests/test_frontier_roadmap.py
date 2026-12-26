@@ -23,7 +23,7 @@ class FrontierRoadmapTests(unittest.TestCase):
         roadmap = (BASE / "roadmap.md").read_text(encoding="utf-8")
         for token in ("dapane", "mchs", "Platinum", "CARE", "TRACK-16", "TRACK-19", "TRACK-20", "TRACK-23", "two-stage"):
             self.assertIn(token, roadmap)
-        for number in range(16, 24):
+        for number in (*range(16, 24), 25, 26):
             track = f"TRACK-{number:02}"
             with self.subTest(track=track):
                 (record,) = [item for item in plan["tracks"] if item["id"] == track]

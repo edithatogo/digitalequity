@@ -1,10 +1,16 @@
 name: Track 21 shared Silver qualification
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - '.github/workflows/track21-silver-qualification.yml'
       - 'tools/track16_batch.py'
+      - 'tools/adii_context.py'
+      - 'tools/medallion_python.py'
+      - 'tools/regional_equity.py'
+      - 'tests/test_adii_context.py'
+      - 'conductor/protocols/continuation-20261218-source-lock.json'
       - 'tools/native_support.py'
       - 'tools/national_geography.py'
       - 'tools/track07_release.py'
@@ -28,9 +34,15 @@ permissions:
 
 jobs:
   synthetic-silver:
-    if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.repository == 'edithatogo/digitalequity' &&
+      github.repository_id == '1497110892' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' &&
+        github.ref == 'refs/heads/main'))
     runs-on: ubuntu-26.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
@@ -104,6 +116,74 @@ jobs:
             --abs "$input/abs" --adii "$input/adii" \
             --expected-release-sha256 3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2 \
             > "$evidence/native-support-readback.json"
+      - name: Prepare the frozen report runtime and native catalogue
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CARGO_BUILD_JOBS: '2'
+          CARGO_INCREMENTAL: '0'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext > /dev/null; then
+            sudo apt-get -q update
+            sudo apt-get -qy install --no-install-recommends poppler-utils
+          fi
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo fetch --locked
+          cargo build --locked --offline --bin dhe
+      - name: Acquire the single self-licensed report then reproduce and verify offline
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/context.XXXXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          evidence="$RUNNER_TEMP/track21-silver-evidence"
+          receipt="$evidence/report-gate.json"
+          record() {
+            jq -n --arg status "$1" --arg commit "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
+              --arg attempt "$GITHUB_RUN_ATTEMPT" \
+              '{status:$status,commit:$commit,run_id:$run,attempt:$attempt,source:"ADII_2025",
+                publication_authorised:false,scientific_admission_granted:false,hub_bytes_uploaded:0}' \
+              > "$receipt"
+          }
+          record register_check_pending
+          sha256sum --check --strict <<'LOCKS'
+          5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd  conductor/protocols/continuation-20261218-source-lock.json
+          LOCKS
+          source_url='https://digitalinclusionindex.org.au/wp-content/uploads/2025/10/ADII-Report-2025_V6-Remediated.pdf'
+          pdf="$work/bronze/digital-inclusion/ADII-Report-2025_V6-Remediated.pdf"
+          mkdir -p "$work/bronze/digital-inclusion"
+          record retrieval_pending
+          curl --http1.1 --proto '=https' --proto-redir '=https' --location --max-redirs 3 \
+            --fail --silent --show-error --retry 2 --retry-max-time 155 --remove-on-error \
+            --connect-timeout 15 --max-time 60 --max-filesize 4946520 --output "$pdf" "$source_url"
+          record identity_pending
+          test "$(wc -c < "$pdf")" -eq 4946520
+          printf '%s  %s\n' '1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec' "$pdf" \
+            | sha256sum --check --status
+          record original_verified_replay_pending
+          python -I -B tools/adii_context.py --offline --source-root "$work/bronze" \
+            --output "$work/replay" > "$work/report.json"
+          cp "$work/report.json" "$evidence/report-readback.json"
+          record catalogue_snapshot_pending
+          target/debug/dhe --offline medallion snapshot --inventory "$work/replay/inventory.json" \
+            --expected-sha256 "$(jq -er .inventory_sha256 "$work/report.json")" \
+            --output "$work/snapshot.json" > "$work/snapshot-summary.json"
+          record catalogue_verification_pending
+          target/debug/dhe --offline medallion verify --input "$work/snapshot.json" \
+            --expected-sha256 "$(jq -er .catalogue.sha256 "$work/snapshot-summary.json")" \
+            > "$work/verify.json"
+          cmp "$work/snapshot-summary.json" "$work/verify.json"
+          jq -e '.status=="passed" and .python_source_lock_count==1 and .python_run_count==1 and
+            .scientific_admission_granted==false and .publication_authorised==false' "$work/verify.json"
+          jq -e '(.python.source_locks[0].sources | map(.layer))==["bronze"] and
+            (.python.runs[0].artifacts | map(.layer) | sort)==["gold","gold","silver"]' "$work/snapshot.json"
+          jq '{status,python_run_count,python_source_lock_count,catalogue_sha256:.catalogue.sha256,
+            scientific_admission_granted,publication_authorised}' "$work/verify.json" \
+            > "$evidence/catalogue-check.json"
+          record verified_ephemeral_catalogue
       - name: Retain bounded qualification evidence only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
