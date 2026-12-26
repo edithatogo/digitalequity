@@ -1,9 +1,8 @@
 # Shared Track 16 replay: Track 21 pipeline capability
 
-Status: implementation candidate; hosted qualification and receiving
-review pending. This is the horizontal execution increment of
-TRACK-21-PR-2, not a study-specific pipeline, source-acquisition job or new
-scientific estimate.
+The [hosted synthetic qualification](../conductor/verification/public-replay-20261226/README.md)
+passed. Real Track 16 batches still require admission of each source
+and format mapping. Track 21 PR 2 owns this shared execution path.
 
 ## Boundary
 
@@ -101,21 +100,17 @@ three real adapter implementations, deterministic summary receipts,
 partial-batch accounting, input integrity, fresh output and Actions-only
 real-source execution policy. No empirical records are included.
 
-The Track 15 owner controls the shared verification harness, workflow
-inventory and action pins. This candidate does not change those files or
-introduce another workflow. Register the exact focused suite in the
-existing reviewed Actions verification profile, retain the actual hosted
-results, and qualify Parquet mode against its pinned runtime and source
-support. An illustrative focused command for that existing hosted job is:
+Track 15 controls the verification harness and action pins.
+The [shared qualification job](../.github/workflows/track21-silver-qualification.yml)
+runs the focused suite with the locked optional Parquet runtime.
+After provisioning the same environment, run
 
 ```sh
 python -I -B tests/test_track16_batch.py
 ```
 
-Review the exact candidate using the owner-directed agent panel. Retain
-failed checks, all existing branch protections and separate scientific,
-source, CARE and publication gates. After receiving acceptance, run
-on the intake owner's admitted snapshots in Actions, then qualify
-candidate-table catalogue registration and common geographical/temporal
-and measure harmonisation. Only after those shared capabilities are
-qualified should downstream study-specific execution be prioritised.
+Before using a real batch, review the exact input receipts, adapter
+mappings and common [support checks](./native-support-harmonisation.md).
+Run admitted snapshots in Actions. Verify each candidate table against
+its actual catalogue lineage. Retain failed checks and separate scientific,
+source, CARE and publication gates.
