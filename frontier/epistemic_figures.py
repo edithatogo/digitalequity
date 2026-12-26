@@ -1795,14 +1795,17 @@ def render_fig3_blocker_bounty_evppi_waterfall(
         stroke_width=1.5,
         dash=(4.0, 3.0),
     )
+    # Keep the label inside the plotting area even at a zero ceiling.
+    # Only the text changes sides. The reference line stays on its value.
+    label_right = evpi_x < px0 + 165
     canvas.text(
-        min(evpi_x - 4.0, px0 + pw - 6.0),
+        evpi_x + 4.0 if label_right else evpi_x - 4.0,
         py0 - 5.0,
         f"Total EVPI ceiling: AUD {_aud_amount(evpi_pop)[1:]}",
         size=8.2,
         weight="bold",
         color="#991B1B",
-        anchor="end",
+        anchor="start" if label_right else "end",
     )
 
     # Waterfall / ranked horizontal bars with cumulative envelope connector

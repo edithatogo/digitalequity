@@ -298,6 +298,24 @@ class Track18EpistemicFiguresTests(unittest.TestCase):
         self.assertIn('data-gate-id="small"', svg)
         self.assertNotIn('width="0.00"', svg)
 
+    def test_zero_and_small_ceilings_clear_the_legend_without_moving_the_line(self) -> None:
+        for ceiling in (0, 0.01, 0.1, 1):
+            payload = {"blocker_bounty": {"evpi_population_aud": ceiling, "blocker_bounty_table": [
+                {"gate_id": "first", "evppi_population_aud": 0.0}]}}
+            canvas, meta = ef.render_fig3_blocker_bounty_evppi_waterfall(
+                payload, code_sha256=ef.module_code_sha256())
+            root = ET.fromstring(canvas.to_svg(meta))
+            label, = (e for e in root.iter() if (e.text or "").startswith("Total EVPI ceiling"))
+            line, = (e for e in root.iter() if e.tag.endswith("}line") and e.get("stroke") == "#991B1B")
+            x = 248 + ceiling / max(1, 1.12 * ceiling) * 530
+            self.assertAlmostEqual(float(line.get("x1")), x, places=2)
+            self.assertEqual(line.get("x1"), line.get("x2"))
+            if ceiling <= 0.1:
+                self.assertEqual(label.get("text-anchor"), "start")
+                self.assertAlmostEqual(float(label.get("x")), x + 4, places=2)
+            else:
+                self.assertEqual(label.get("text-anchor"), "end")
+
     def test_waterfall_mixed_values_and_invalid_enbs(self) -> None:
         rows = [{"gate_id": str(i), "evppi_population_aud": 100 - i, "enbs_aud": x}
                 for i, x in enumerate([12.5, -1, 0, None, None])]
