@@ -3074,7 +3074,7 @@
       "id": "TRACK-21-PR-3",
       "track_id": "TRACK-21",
       "title": "Rust-first dhe::tabular pipeline and live PMTiles/DuckDB-Wasm Atlas",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-18-PR-2",
         "TRACK-21-PR-2"
@@ -3086,7 +3086,7 @@
       "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
       "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/atlas-execution-20261226/execution.json",
       "acceptance_note": "Wire polars-core/polars-arrow (no polars-io/object_store until quick-xml >= 0.41) into Silver->Gold transforms and enable real PMTiles/DuckDB-Wasm offline queries; src/medallion.rs stays 3-tier."
     },
     {
