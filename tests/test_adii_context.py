@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Single-release context checks. All scores and bytes here are fictional."""
+"""Single-release context checks with fictional scores and aggregate replay digests."""
 import copy
 import csv
 import hashlib
 import io
+import json
 import math
 import os
 from pathlib import Path
@@ -31,6 +32,47 @@ def example():
 
 
 class ContextTests(unittest.TestCase):
+    def test_both_tabular_runs_bind_the_previous_report_readback(self):
+        base = Path(__file__).resolve().parents[1]
+        verification = base / "conductor/verification"
+        proof = verification / "tabular-replay-20261226/actions.json"
+        self.assertEqual(sha256(proof), "d5a4e6474edb169881752b1485a394561733ba86260b87e807e22af34a23e9ae")
+        decision = strict_json(proof)
+        old = verification / "public-replay-20261226/reproduction.json"
+        self.assertEqual(sha256(old), decision["baseline_sha256"])
+        fields = strict_json(old)["adii_report"]["matching_fields"]
+        self.assertEqual(len(fields), 17)
+        ref = fields["parquet_readback"]
+        self.assertEqual([r["run_id"] for r in decision["runs"]], [51935208504, 51935503878])
+        revision = "ebe056d484742353fbf8e62463c82b663115bc2c"
+        comparable = []
+        for run in decision["runs"]:
+            receipts = run["receipts"]
+            report = receipts["tabular-report"]
+            self.assertEqual(report["actions"], {"GITHUB_SHA": revision, "GITHUB_RUN_ATTEMPT": "1",
+                                                 "GITHUB_RUN_ID": str(run["run_id"])})
+            earlier = dict(fields, actions=report["actions"], inventory_sha256=run["inventory_sha256"])
+            encoded = (json.dumps(earlier, sort_keys=True, indent=2) + "\n").encode()
+            self.assertEqual(hashlib.sha256(encoded).hexdigest(), report["report_readback_sha256"])
+            self.assertEqual(report["source_sha256"], fields["source_sha256"])
+            self.assertEqual(report["silver_parquet_sha256"], ref["published.parquet"]["sha256"])
+            self.assertEqual(report["gold_parquet_sha256"], ref["national.parquet"]["sha256"])
+            self.assertEqual(report["gold_parquet_sha256"], report["gold_reference_sha256"])
+            self.assertNotIn("gold_reference_sha256", receipts["tabular-synthetic"])
+            self.assertEqual(receipts["report-gate"]["hub_bytes_uploaded"], 0)
+            self.assertEqual(receipts["catalogue-check"]["status"], "passed")
+            for label, scope in (("tabular-report", "report_figure_1"), ("tabular-synthetic", "synthetic")):
+                r = receipts[label]
+                self.assertEqual((r["scope"], r["rows"], r["verified_replays"], r["status"]),
+                                 (scope, 44, 2, "passed"))
+                self.assertEqual(r["binary_sha256"], report["binary_sha256"])
+                self.assertEqual(r["causal_status"], "not_estimable")
+                self.assertIsNone(r["fnq_estimate"])
+                for key in ("scientific_admission_granted", "publication_authorised", "care_promotion"):
+                    self.assertIs(r[key], False)
+            comparable.append({k: v for k, v in report.items() if k not in ("actions", "report_readback_sha256")})
+        self.assertEqual(comparable[0], comparable[1])
+
     def test_frozen_geography_and_independent_tenths(self):
         rows = example()
         for index, value in enumerate((40.3, 41.3, 39.3, 43.3)):
