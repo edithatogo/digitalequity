@@ -3074,7 +3074,7 @@
       "id": "TRACK-21-PR-3",
       "track_id": "TRACK-21",
       "title": "Rust-first dhe::tabular pipeline and live PMTiles/DuckDB-Wasm Atlas",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-18-PR-2",
         "TRACK-21-PR-2"

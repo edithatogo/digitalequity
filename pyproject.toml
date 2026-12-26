@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Non-destructive unified Python packaging mirror of the five hash-pinned
-# requirements-*.txt files (retained intact for Track 15 continuation pins).
+# The five groups and uv.lock define the complete offline installation.
+# Keep requirements-*.txt as reviewed views for individual profiles.
 
 [project]
 name = "digitalequity"

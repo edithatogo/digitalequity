@@ -1267,6 +1267,11 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
+            "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
+            "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
+            "pyproject.toml", "uv.lock", "requirements-contracts.txt",
+            "requirements-description.txt", "requirements-hazards.txt",
+            "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
             "tools/study01_health.py",
             ".github/workflows/study01-support-replay.yml",
@@ -2288,10 +2293,11 @@ class PublicReceiptTests(unittest.TestCase):
             "a39dbbff9c52421b44a4817ecf0fcba4257f0cd7a9a2f0d14141259dd9090378",
             revision=RECEIVING_BASELINE)
         current_driver = (BASE.parent / "tools/verify.py").read_bytes()
-        # Exactly four additional offline suites and one CLI check. Check the previous driver
+        # Exactly five additional offline suites and one CLI check. Check the previous driver
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
-                     b'    "test_study01_support.py",\n')
+                     b'    "test_study01_support.py",\n'
+                     b'    "test_python_wheels.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
         logging = b'            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),\n'
         self.assertEqual(current_driver.count(logging), 1)
