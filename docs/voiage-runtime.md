@@ -110,7 +110,11 @@ geographies or a First Nations flag before sending the equity grid.
 No output grants promotion authority.
 
 The population scaling check uses `log1p` and `expm1` to handle
-discount rates close to zero. The distributional ranking uses the full
+discount rates close to zero. At zero, the factor equals the horizon.
+For a positive rate, the product of the horizon and `log1p(rate)`
+must be at least the smallest positive normal binary64 value. Smaller
+products can lose fractional periods before either calculation starts.
+The distributional ranking uses the full
 precision of each provider result before rounding to six places for
 display. The existing strategy-name rule resolves exact ties.
 

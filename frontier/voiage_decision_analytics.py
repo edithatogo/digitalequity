@@ -237,7 +237,10 @@ def _annuity_factor(time_horizon: float, discount_rate: float) -> float:
     require(0.0 <= rate <= 1.0, "discount_rate must lie in [0, 1]")
     if rate == 0.0:
         return horizon
-    return -math.expm1(-horizon * math.log1p(rate)) / rate
+    duration = horizon * math.log1p(rate)
+    # Subnormal products can lose a fractional period in both implementations.
+    require(duration >= sys.float_info.min, "discount and horizon exceed available precision")
+    return -math.expm1(-duration) / rate
 
 
 def _installed():

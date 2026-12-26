@@ -21,6 +21,22 @@ from frontier import voiage_decision_analytics as vda
 
 
 class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
+    def test_subnormal_discount_scale_is_rejected_before_calling_the_provider(self):
+        x = [-1.0] * 10 + [1.0] * 10
+        draws = [[0.0, v] for v in x]
+        for rate, years in ((math.ulp(0.0), 0.5), (math.ulp(0.0), 1.5), (0.05, math.ulp(0.0))):
+            with self.subTest(rate=rate, years=years):
+                with self.assertRaisesRegex(ValueError, "precision"):
+                    vda.compute_evpi(draws, population=100, time_horizon=years, discount_rate=rate)
+                with patch.object(vda, "_installed") as provider, self.assertRaisesRegex(ValueError, "precision"):
+                    vda.compute_blocker_bounty(
+                        nb_matrix=draws, strategy_names=["A", "B"], parameter_samples={"x": x},
+                        gate_definitions=[{"gate_id": "x", "track_id": "local", "parameter": "x"}],
+                        population=100, time_horizon_years=years, discount_rate=rate, capture_fractions={"x": 0.25})
+                provider.assert_not_called()
+        for rate in (0.0, sys.float_info.min, 1e-100, 1e-20):
+            self.assertAlmostEqual(vda.compute_evpi(draws, population=100, time_horizon=1.5, discount_rate=rate), 75)
+
     def test_near_zero_population_discount_matches_individual_payments(self):
         from decimal import Decimal
         x = [-1.0] * 10 + [1.0] * 10
