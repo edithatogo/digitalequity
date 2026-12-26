@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "ref": "refs/heads/main",
+  "workflow": ".github/workflows/publish-hf.yml",
+  "date_utc": "2026-12-26",
+  "runs": [
+    {
+      "run_id": 51938301586,
+      "job_id": 160582812744,
+      "attempt": 1,
+      "conclusion": "failure",
+      "artifact_id": 17908042872,
+      "archive_sha256": "ea620b8a5c837e01b7728813ceaee56c9b524c773597530cd6c1f51e63045ed2",
+      "receipt_sha256": "c81e8c104639e80c670e183434423bcaa8e908df70e83b4617a926fcd6ab155d"
+    },
+    {
+      "run_id": 51938449865,
+      "job_id": 160583277111,
+      "attempt": 1,
+      "conclusion": "failure",
+      "artifact_id": 17908367193,
+      "archive_sha256": "f291b097cedb300f4e128247c3cca25cf2d27cb74d301ab4aa0122f979a28f86",
+      "receipt_sha256": "2974278c11c89ff9ed0c00995bfd3f35865163f6f14556116b858263634bdadd"
+    },
+    {
+      "run_id": 51938507012,
+      "job_id": 160583460198,
+      "attempt": 1,
+      "conclusion": "failure",
+      "artifact_id": 17908780466,
+      "archive_sha256": "653dc5d85ca93768f7addb1373df4fcf67e30d65cf0228c3ea610283f1432355",
+      "receipt_sha256": "1d8ba382563ad7db61b8ace2d7207b1d7bf67846505ba995c9a481b6557a4059"
+    },
+    {
+      "run_id": 51938814022,
+      "job_id": 160584424487,
+      "attempt": 1,
+      "conclusion": "failure",
+      "artifact_id": 17909055149,
+      "archive_sha256": "a7d54e09210631b8221413e1007ec23b96faa66b668aa10592218ba5fe01c9ed",
+      "receipt_sha256": "f16b125329a25907a8462bb3714e5585c62458b3f2e47e47ec9db60c08a1416c"
+    },
+    {
+      "run_id": 51940392541,
+      "job_id": 160589386085,
+      "attempt": 1,
+      "conclusion": "failure",
+      "artifact_id": 17909705135,
+      "archive_sha256": "759892832147c4ae307ad5e4e730c395971ecb0cd7fd8e3153c9ce7ba7559eb0",
+      "receipt_sha256": "8ec66ba6dcbe43b2f245f9b2c13c95b176aa37fd1ac6ab74e93d84fd9d7343bf"
+    }
+  ]
+}

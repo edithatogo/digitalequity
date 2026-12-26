@@ -232,6 +232,45 @@ class ArchiveCoverageTests(unittest.TestCase):
                      "restricted_archive_inspected"):
             self.assertIs(doc[flag], False)
 
+    def test_hosted_packet_checks_bind_all_attempts_without_admission(self):
+        from verify_archive_packet import LOCKS, select
+
+        folder = self.root / "verification/packet-checks-20261226"
+        manifest = folder / "actions.json"
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                         "f18d7836e487223a387421bea837fdab8c2f905ab7737a7715f142a7f0dc34f4")
+        attempts = strict_json(manifest)["runs"]
+        self.assertEqual([entry["run_id"] for entry in attempts],
+                         [51938301586, 51938449865, 51938507012, 51938814022, 51940392541])
+        original, exact, observed = set(), set(), []
+        for entry in attempts:
+            path = folder / f'{entry["run_id"]}.json'
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), entry["receipt_sha256"])
+            record = strict_json(path)
+            self.assertEqual(record["run_id"], str(entry["run_id"]))
+            self.assertEqual(record["run_attempt"], "1")
+            self.assertEqual(entry["conclusion"], "failure")
+            self.assertEqual(record["event"], "workflow_dispatch")
+            self.assertEqual(record["packets"], LOCKS)
+            self.assertIs(record["analytical_admission"], False)
+            self.assertIs(record["publication_authorised"], False)
+            self.assertEqual(record["hub_bytes_uploaded"], 0)
+            self.assertEqual(record["status"], "packet_incomplete_or_changed")
+            for row, expected in zip(record["observations"], select(record["source"]), strict=True):
+                self.assertEqual((row["id"], row["kind"], row["expected_bytes"], row["expected_sha256"]),
+                                 (expected.name, expected.kind, expected.size, expected.digest))
+                matched = (row["http_status"] == "200" and row["curl_exit"] == 0
+                           and row["observed_bytes"] == expected.size
+                           and row["observed_sha256"] == expected.digest)
+                self.assertIs(row["exact"], matched)
+                observed.append(row["id"])
+                if row["kind"] == "original":
+                    original.add(row["id"])
+                if matched:
+                    exact.add(row["id"])
+        self.assertEqual((len(original), len(set(observed)), len(observed)), (9, 22, 27))
+        self.assertEqual(exact, {"PHIDU_QLD_LGA_202612", "PHIDU_AUST_LGA_202612", "PHIDU_notes"})
+
     def test_restricted_components_survive_public_checks(self):
         dispositions = self.inventory["reference_disposition"]
         for key in ("CURATED_AIHW_QSPATIAL_IDENTITY", "CURATED_CAIRNS_EMERGENCY_CAPABILITY",
