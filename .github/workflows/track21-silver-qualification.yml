@@ -5,6 +5,11 @@ on:
   pull_request:
     paths:
       - '.github/workflows/track21-silver-qualification.yml'
+      - 'tools/australian-atlas/**'
+      - 'LICENSE'
+      - 'frontier/australian_atlas.py'
+      - 'tests/test_track18_australian_atlas.py'
+      - 'tests/verify_track21_tiles.py'
       - 'tools/track16_batch.py'
       - 'tools/temporal_graph.py'
       - 'tools/temporal_routes.py'
@@ -51,6 +56,73 @@ permissions:
   contents: read
 
 jobs:
+  synthetic-atlas:
+    if: >-
+      github.repository == 'edithatogo/digitalequity' &&
+      github.repository_id == '1497110892' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' &&
+        github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    container:
+      image: python:3.15.1-slim-trixie@sha256:b23bb42e5298783f81e7e6f09e1175f68eb46000a789b3ee272ac231c212c4cf
+    steps:
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Provision the vector writer and Node
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends ca-certificates git diffutils gdal-bin nodejs npm chromium fonts-liberation
+          node --version
+          ogr2ogr --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - name: Provision the locked independent readers outside the checkout
+        run: |
+          stage="$RUNNER_TEMP/atlas-readers"
+          mkdir "$stage"
+          cp tools/australian-atlas/package*.json tools/australian-atlas/*.mjs \
+            tools/australian-atlas/*.html tools/australian-atlas/*.js tools/australian-atlas/*.css \
+            tools/australian-atlas/*.txt LICENSE "$stage/"
+          cd "$stage"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the invented polygons and both vector decoders
+        run: |
+          stage="$RUNNER_TEMP/atlas-readers"
+          out="$RUNNER_TEMP/atlas-tiles"
+          summaries="$RUNNER_TEMP/atlas-summary"
+          mkdir "$summaries"
+          python -I -B tests/test_track18_australian_atlas.py -v
+          python -I -B tools/australian-atlas/build_tiles.py --offline --output "$out" > "$summaries/writer.json"
+          test -s "$out/synthetic-areas.pmtiles"
+          test -s "$summaries/writer.json"
+          cmp "$summaries/writer.json" "$out/receipt.json"
+          python -I -B tests/verify_track21_tiles.py --offline --package "$out" \
+            --reader "$stage/verify-tiles.mjs" > "$summaries/reader.json"
+          test -s "$summaries/reader.json"
+      - name: Exercise the offline query from disk
+        run: |
+          stage="$RUNNER_TEMP/atlas-readers"
+          out="$RUNNER_TEMP/atlas-tiles"
+          summaries="$RUNNER_TEMP/atlas-summary"
+          cd "$stage"
+          node build-query.mjs "$out" > "$summaries/build.json"
+          test -s "$summaries/build.json"
+          (cd offline-atlas && sha256sum --check SHA256SUMS)
+          node check-query.mjs offline-atlas disk > "$summaries/browser.json"
+          test -s "$summaries/browser.json"
+      - name: Retain synthetic tile and query diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: track21-atlas-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-summary/
+          if-no-files-found: error
+          retention-days: 14
+
   synthetic-silver:
     if: >-
       github.repository == 'edithatogo/digitalequity' &&
