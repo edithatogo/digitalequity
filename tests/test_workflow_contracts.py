@@ -250,7 +250,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         choice = workflow["on"]["workflow_dispatch"]["inputs"]["source"]
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
-                                             "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin"])
+                                             "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
+                                             "accc-site-years"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -289,6 +290,9 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      if key != "ookla-2025q1") + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
+        self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
+                      workflow["on"]["pull_request"]["paths"])
+        self.assertIn("tools/carrier_site_editions.py", workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-12-20261219/power/sources.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
@@ -392,6 +396,123 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertNotIn(data, receipt.read_bytes())
                     self.assertNotIn("example.invalid", receipt.read_text())
                     self.assertEqual(list(root.iterdir()), [receipt])
+
+    def test_carrier_only_uses_six_exact_january_editions(self):
+        from tools import verify_archive_packet as reader
+        from tools import carrier_site_editions as original
+        from unittest.mock import patch
+
+        manifest = original.BASE / "sources.json"
+        self.assertEqual(reader.CARRIER_SHA, original.LOCK)
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), original.LOCK)
+        entries = json.loads(manifest.read_bytes())["sources"]
+        names = ["rkr.json", "guide.pdf"] + [
+            f"{carrier}-{year}.csv" for carrier in ("Optus", "Telstra") for year in range(2024, 2027)]
+        rows = reader.carrier_years()
+        self.assertEqual([a.name for a in rows], names)
+        self.assertEqual([a.kind for a in rows], ["catalogue", "support"] + ["original"] * 6)
+        for a in rows:
+            item = entries[a.name]
+            self.assertEqual((a.url, a.size, a.digest), (item["url"], item["bytes"], item["sha256"]))
+            self.assertTrue(a.url.startswith("https://data.gov.au/"))
+            command = reader.command(a, Path("body"))
+            self.assertEqual(command[command.index("--max-redirs") + 1], "0")
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
+              self.assertRaises(ValueError)):
+            reader.main("accc-site-years")
+        fetch.assert_not_called()
+        with tempfile.TemporaryDirectory() as temp, patch.object(reader, "fetch") as fetch:
+            root = Path(temp)
+            for bad in (rows[:-1], rows[::-1], rows + rows[:1], reader.power(), reader.select("phidu")):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt", {"source": "accc-site-years"}, root)
+            with self.assertRaises(ValueError):
+                reader.check(rows, root / "receipt", {"source": "aer-ergon-rin"}, root)
+            fetch.assert_not_called()
+
+    def test_carrier_schema_excludes_missing_years_and_unrecognised_flags(self):
+        from tools import verify_archive_packet as reader
+
+        header = ("Year,MNO,Latitude,Longitude,RFNSA ID,Co_funded,Co_contribution_program,Round,"
+                  "UMTS900,LTE700,NR3500\r\n")
+        data = "2024,Optus,-17,146,0123456,,,,Y,Y,\r\n"
+        body = (header + data).encode()
+        self.assertEqual(reader.band_fields(body, "Optus", 2024, 1),
+                         {"rows": 1, "reported_3g_fields": ["UMTS900"]})
+        no_field = body.replace(b"UMTS900", b"LTE2600")
+        self.assertEqual(reader.band_fields(no_field, "Optus", 2024, 1)["reported_3g_fields"], [])
+        for raw in (body.replace(b"2024", b"2025"), body.replace(b"Optus", b"Telstra"),
+                    body.replace(b",Y,Y,", b",N,Y,"), body + data.encode(),
+                    body.replace(b"UMTS900", b"LTE700"), body.replace(b"UMTS900", b"UMTS?")):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                reader.band_fields(raw, "Optus", 2024, 1)
+
+    def test_carrier_schema_rechecks_bytes_before_parsing_and_only_keeps_structure(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        raw = (b"Year,MNO,Latitude,Longitude,RFNSA ID,Co_funded,Co_contribution_program,Round,"
+               b"UMTS900,LTE700\r\n2024,Optus,-17,146,0123456,,,,Y,Y\r\n")
+        rows = reader.carrier_years()
+        first = rows[2]
+        manifest = reader.carrier_manifest()
+        manifest[first.name]["data_rows"] = 1
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for actual, expected in ((raw, raw), (raw + b"bad", raw), (b"bad", b"bad")):
+                asset = reader.Asset(first.name, "original", first.url, len(expected),
+                                     hashlib.sha256(expected).hexdigest())
+
+                def fake(row, path):
+                    path.write_bytes(actual)
+                    return subprocess.CompletedProcess([], 0, b"200")
+
+                with (patch.object(reader, "carrier_years", return_value=rows[:2] + [asset] + rows[3:]),
+                      patch.object(reader, "carrier_manifest", return_value=manifest),
+                      patch.object(reader, "band_fields", wraps=reader.band_fields) as parse,
+                      patch.object(reader, "fetch", side_effect=fake)):
+                    result = reader.observe(asset, root, screen="accc-site-years")
+                    self.assertEqual(parse.call_count, int(actual == expected))
+                    self.assertEqual("schema" in result, actual == raw)
+                    self.assertEqual("error" in result, actual == b"bad")
+                    self.assertNotIn("0123456", json.dumps(result))
+                    self.assertFalse(list(root.iterdir()))
+            for key in ("aer-ergon-rin", "unknown"):
+                with patch.object(reader, "fetch", side_effect=fake) as fail:
+                    with self.assertRaises(ValueError):
+                        reader.observe(first, root, screen=key)
+                    fail.assert_not_called()
+
+    def test_carrier_structure_requires_catalogue_and_guide(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        rows = reader.carrier_years()
+        for missing in (None, 0, 1, 4):
+            def observe(item, scratch, *, screen=False):
+                hit = rows.index(item) != missing
+                result = dict(name=item.name, kind=item.kind, exact=hit)
+                if hit and screen:
+                    result["schema"] = {"rows": 123, "reported_3g_fields": []}
+                return result
+            with tempfile.TemporaryDirectory() as tmp, patch.object(reader, "observe", side_effect=observe) as test:
+                root = Path(tmp)
+                output = root / "receipt"
+                code = reader.check(rows, output, {"source": "accc-site-years"}, root)
+                receipt = json.loads(output.read_bytes())
+                self.assertEqual(code, int(missing is not None))
+                self.assertEqual(test.call_count, 8)
+                self.assertEqual(sum("schema" in r for r in receipt["observations"]),
+                                 0 if missing in (0, 1) else 6 - int(missing is not None))
+                self.assertIs(receipt["catalogue_exact"], missing != 0)
+                self.assertEqual(receipt["carrier_manifest_sha256"], reader.CARRIER_SHA)
+                for key in ("terms_exact", "publication_authorised", "analytical_admission",
+                            "service_dates_identified", "reliance_identified", "redistribution_authorised"):
+                    self.assertIs(receipt[key], False)
+                self.assertEqual(receipt["hub_bytes_uploaded"], 0)
+                self.assertEqual(receipt["status"], "annual_schema_matched_only" if code == 0
+                                 else "packet_incomplete_or_changed")
+
 
     def test_ergon_recovery_is_limited_to_the_reviewed_editions(self):
         from tools import verify_archive_packet as reader
