@@ -47,6 +47,14 @@ source and knowledge cutoff for NWAU. An activity must be inside the
 edition's half-open service window. Do not assign synthetic provenance
 to a real record. Funding and opportunity cost are separate views.
 
+To show both views, pass the full result of `evaluate_conserving_ledger`
+as `resource_cost_report`. The adapter repeats the separate native
+calculation from `replay_ledger_request` and checks the complete report.
+The price years must agree. The resource cutoff must be no later than
+the funding cutoff. A totals-only object cannot establish the currency,
+basis or originating calculation. Keep replay inputs local to the
+authorised calculation. A successful replay verifies arithmetic only.
+
 Each shared resource is charged once. Explicit positive shares must sum
 to one. A source line belongs to a pool or has a single named target.
 The provider allocates the rounded pool in minor units and reports its
@@ -56,6 +64,8 @@ gives AUD 0.05 in the AU view and AUD 0.04 when the provider rounds
 each line half-even first. The independently rounded display amounts in
 `object_views` need not sum to either rounded total. Reconcile exact
 values against the exact total and cash allocations against the cash total.
+Rounding and segment sums use integer and rational arithmetic, independent
+of the caller's decimal precision.
 
 ## Independent comparison
 

@@ -20,7 +20,7 @@ import re
 import subprocess
 from collections.abc import Callable
 from datetime import date
-from decimal import ROUND_HALF_EVEN, Decimal
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -162,11 +162,11 @@ def round_fraction_half_even(value: Fraction, scale: int = 2) -> str:
         twice_rem == scaled.denominator and quotient % 2 == 1
     ):
         quotient += 1
-    quant = Decimal(10) ** (-scale)
-    dec = (Decimal(quotient) / Decimal(factor)).quantize(
-        quant, rounding=ROUND_HALF_EVEN
-    )
-    return format(dec, "f")
+    # Construct the fixed-scale string without the caller's Decimal context.
+    if not scale:
+        return str(quotient)
+    units, minor = divmod(abs(quotient), factor)
+    return f"{'-' if quotient < 0 else ''}{units}.{minor:0{scale}d}"
 
 
 def format_exact_fraction(value: Fraction) -> str:
@@ -535,6 +535,7 @@ def evaluate_conserving_ledger(
         "valuation_execution": _valuation_execution(report, provider_binary_sha256),
         "policy": validated["policy"],
         "request_sha256": _canonical_digest(validated),
+        "replay_ledger_request": validated,
         "lines": line_results,
         "totals": {
             "exact": format_exact_fraction(total_exact),
@@ -599,7 +600,7 @@ def _native_interval_view(
             and {seg["interval_id"] for seg in native["segments"]} == ids,
             "native interval inventory mismatch")
     used, segments, usage = set(), [], []
-    total, rounded_sum = Fraction(0), Decimal(0)
+    total, rounded_sum = Fraction(0), Fraction(0)
     # Provider order is canonical; retain the consumer's original interval order.
     for iv in intervals:
         start, end = parse_iso_date(iv["start"]), parse_iso_date(iv["end"])
@@ -630,7 +631,7 @@ def _native_interval_view(
             used.add(seg["line_id"])
             cursor, observed = last, observed + qty
             total += exact
-            rounded_sum += Decimal(line["rounded"])
+            rounded_sum += parse_exact_fraction(line["rounded"])
             seg_id = f"{iv['id']}:seg-{index}"
             segments.append({
                 "segment_id": seg_id, "interval_id": iv["id"], "quote_id": seg["quote_id"],
@@ -648,12 +649,12 @@ def _native_interval_view(
             })
         require(cursor == end and observed == quantity, "native interval coverage mismatch")
     require(used == set(lines) and parse_exact_fraction(report["totals"]["exact"]) == total
-            and Decimal(report["totals"]["rounded"]) == rounded_sum, "native interval total mismatch")
+            and parse_exact_fraction(report["totals"]["rounded"]) == rounded_sum, "native interval total mismatch")
     return {
         "profile": DAPANE_INTERVAL_PROFILE, "run_id": base["run_id"], "segments": segments,
         "totals": {"exact": format_exact_fraction(total),
                    "rounded_from_exact": round_fraction_half_even(total, scale),
-                   "sum_of_rounded_segments": format(rounded_sum, f".{scale}f"), "currency": CURRENCY},
+                   "sum_of_rounded_segments": round_fraction_half_even(rounded_sum, scale), "currency": CURRENCY},
         "replay_scalar_request": {
             "schema_version": SCHEMA_VERSION, "run_id": base["run_id"],
             "knowledge_cutoff": base["knowledge_cutoff"], "policy": base["policy"],
@@ -747,6 +748,8 @@ def _native_nwau_report(
     require(parse_iso_date(quote.get("known_from")) <= cutoff,
             "NEP quote not known by the requested cutoff")
     require(type(quote.get("price_year")) is int, "NEP quote price year required")
+    require(isinstance(quote.get("pricing_edition"), str) and quote["pricing_edition"].strip(),
+            "NEP pricing edition required")
 
     def source(value):
         require(isinstance(value, dict) and value.get("access") == "public",
@@ -883,7 +886,7 @@ def evaluate_nwau_funding_view(
     views: dict[str, Any] = {
         "funding": {
             "view_type": "activity_funding_transfer",
-            "pricing_edition": quote.get("pricing_edition", "NEP-2026-27"),
+            "pricing_edition": quote["pricing_edition"],
             "nep_rate_aud_per_nwau": format_exact_fraction(nep_rate / per_qty),
             "total_nwau_exact": format_exact_fraction(total_nwau),
             "total_funding_exact_aud": format_exact_fraction(total_funding),
@@ -892,15 +895,20 @@ def evaluate_nwau_funding_view(
         }
     }
     if resource_cost_report is not None:
-        require(
-            isinstance(resource_cost_report, dict) and "totals" in resource_cost_report,
-            "invalid resource_cost_report",
+        # Reproduce the separate AUD cost view from its submitted resource inputs.
+        # Accepting only a summary would let an arbitrary total inherit this receipt.
+        require(isinstance(resource_cost_report, dict)
+                and isinstance(resource_cost_report.get("replay_ledger_request"), dict),
+                "resource view requires a replayable Dapane ledger")
+        replay = evaluate_conserving_ledger(
+            resource_cost_report["replay_ledger_request"],
+            provider_root=provider_root, provider_binary_sha256=provider_binary_sha256,
         )
-        basis = resource_cost_report["totals"].get("basis")
-        require(
-            basis in ALLOWED_COST_BASES,
-            f"resource_cost_report must declare basis in {sorted(ALLOWED_COST_BASES)}",
-        )
+        require(_canonical_digest(resource_cost_report) == _canonical_digest(replay)
+                and replay["policy"]["price_year"] == quote["price_year"]
+                and parse_iso_date(replay["knowledge_cutoff"]) <= parse_iso_date(knowledge_cutoff),
+                "resource ledger does not match replay, funding year or knowledge cutoff")
+        basis = replay["totals"]["basis"]
         view_type = (
             "economic_resource_opportunity_cost"
             if basis == "economic_cost"
@@ -909,8 +917,8 @@ def evaluate_nwau_funding_view(
         views["resource_cost"] = {
             "view_type": view_type,
             "basis": basis,
-            "total_exact_aud": resource_cost_report["totals"]["exact"],
-            "total_rounded_aud": resource_cost_report["totals"]["rounded"],
+            "total_exact_aud": replay["totals"]["exact"],
+            "total_rounded_aud": replay["totals"]["rounded"],
         }
 
     return {

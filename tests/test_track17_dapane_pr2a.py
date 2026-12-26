@@ -213,6 +213,57 @@ def _write_file(root: Path, rel: str, content: bytes) -> tuple[str, int, str]:
 
 
 class Track17DapaneAndPr2aTests(unittest.TestCase):
+    def test_rounding_and_replay_are_independent_of_the_decimal_context(self):
+        from decimal import localcontext
+        from fractions import Fraction
+
+        with localcontext() as context:
+            context.prec = 3
+            for value, scale, expected in (
+                (Fraction(10**32 + 1, 100), 2, "1" + "0" * 30 + ".01"),
+                (Fraction(245, 2), 0, "122"), (Fraction(-247, 2), 0, "-124"),
+                (Fraction(3, 2 * 10**8), 8, "0.00000002"),
+                (Fraction(-3, 200), 2, "-0.02"),
+            ):
+                with self.subTest(value=value, scale=scale):
+                    self.assertEqual(dapane.round_fraction_half_even(value, scale), expected)
+            cost = dapane.evaluate_conserving_ledger(_shared_tower_request())
+            self.assertEqual(cost["totals"]["rounded"], "603000.00")
+            interval = _rate_boundary_interval_request()
+            interval["request"]["quotes"][1]["amount"] = "120.03"
+            split = dapane.evaluate_interval_schedule(interval)
+            self.assertEqual(split["totals"]["sum_of_rounded_segments"], "110.02")
+
+    def test_only_a_replayed_resource_ledger_can_accompany_funding(self):
+        from copy import deepcopy
+
+        activities = [dict(id="test", nwau="1", service_date="2026-08-15", source=SYNTHETIC)]
+
+        def fund(ledger, **kwargs):
+            return dapane.evaluate_nwau_funding_view(
+                activities=activities, resource_cost_report=ledger, **{**FUNDING_INPUT, **kwargs})
+
+        report = dapane.evaluate_conserving_ledger(_shared_tower_request())
+        replay = fund(json.loads(json.dumps(report)))
+        self.assertEqual(replay["views"]["resource_cost"]["total_exact_aud"], "603000")
+        with self.assertRaises(ValueError):
+            fund({"totals": {"currency": "USD", "basis": "economic_cost", "exact": True, "rounded": 2.5}})
+        for field, value in (("currency", "USD"), ("basis", "financial_cost"),
+                             ("rounded", "0.00"), ("exact", False)):
+            altered = deepcopy(report)
+            altered["totals"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                fund(altered)
+        for key in ("native_report", "valuation_execution", "replay_ledger_request"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                fund({k: v for k, v in report.items() if k != key})
+        with self.assertRaises(ValueError):
+            fund(report, knowledge_cutoff="2026-12-21")
+        with self.assertRaises(ValueError):
+            fund(report, nep_quote={**FUNDING_INPUT["nep_quote"], "price_year": 2027})
+        with self.assertRaises(ValueError):
+            fund(report, nep_quote={k: v for k, v in FUNDING_INPUT["nep_quote"].items() if k != "pricing_edition"})
+
     def test_no_silent_ledger_rate_funding_or_discount_fallback(self):
         with mock.patch.dict(os.environ, {}, clear=True):
             operations = [

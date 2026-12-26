@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from frontier.dapane_adapter import (
     DAPANE_PINNED_REVISION, IHACPA_NEP26_DEFAULT, discount_cash_flows,
-    evaluate_interval_schedule, evaluate_nwau_funding_view,
+    evaluate_conserving_ledger, evaluate_interval_schedule, evaluate_nwau_funding_view,
 )
 
 PIN = "1be40cbb801e3ce589ea06f138e09b5736688f0b"
@@ -458,7 +458,11 @@ def verify_native_valuation_consumers(root, binary):
         {"id": "activity-b", "service_date": "2026-09-15", "nwau": "0.50", "source": source},
         {"id": "activity-zero", "service_date": "2026-10-15", "nwau": "0", "source": source},
     ]
-    resource = {"totals": {"basis": "economic_cost", "exact": "30", "rounded": "30.00"}}
+    staff = json.loads((root / "fixtures/workforce.json").read_text())
+    staff["usage"][0]["attribution_object_id"] = "synthetic-staff"
+    resource = evaluate_conserving_ledger(staff, **options)
+    assert resource["totals"] == {"basis": "economic_cost", "currency": "AUD",
+                                  "exact": "30", "rounded": "30.00"}
     inputs = {"activities": activities, "nep_quote": quote, "resource_cost_report": resource}
     expected = historical("funding", **inputs)
     with patch.object(subprocess, "run", wraps=subprocess.run) as calls:
@@ -469,20 +473,27 @@ def verify_native_valuation_consumers(root, binary):
     assert result["views"]["resource_cost"]["total_rounded_aud"] == "30.00"
     assert result["combined_total_omitted"] and not result["opportunity_cost_combined_with_funding"]
     assert all(result[key] is None for key in ("causal_effect", "qaly_gain", "icer"))
-    assert sum(call.args[0] == [str(binary), "evaluate", "-"]
-               for call in calls.call_args_list if call.args) == 1
+    # One funding valuation and a separate native replay of the resource ledger.
+    evaluations = [json.loads(call.kwargs["input"]) for call in calls.call_args_list
+                   if call.args and call.args[0] == [str(binary), "evaluate", "-"]]
+    assert [e["policy"]["basis"] for e in evaluations] == ["funding", "economic_cost"]
     check_refusal(evaluate_nwau_funding_view, **inputs, **options)
     check_refusal(evaluate_nwau_funding_view, **inputs, **options, knowledge_cutoff="2026-02-01")
     without_source = deepcopy(inputs)
     without_source["activities"][0].pop("source")
     check_refusal(evaluate_nwau_funding_view, **without_source, **options,
                   knowledge_cutoff="2026-12-22")
+    for change in ({"currency": "USD"}, {"rounded": "30.01"}, {"exact": True}):
+        mismatch = deepcopy(inputs)
+        mismatch["resource_cost_report"]["totals"].update(change)
+        check_refusal(evaluate_nwau_funding_view, **mismatch, **options, knowledge_cutoff="2026-12-22")
     return {"scope": "native_interval_and_supplied_activity_funding_consumption",
             "interval_cases": interval_results,
             "funding_case": {"funding": result["views"]["funding"],
                              "resource_cost": result["views"]["resource_cost"],
+                             "resource_execution": resource["valuation_execution"],
                              "execution": receipt},
-            "refusal_cases": 7, "historical_test_oracle": ORACLE, "default_changed": True,
+            "refusal_cases": 10, "historical_test_oracle": ORACLE, "default_changed": True,
             "actual_payment_verified": False, "activity_calculator_qualified": False,
             "scientific_admission": False, "publication_authorised": False}
 
@@ -504,6 +515,10 @@ def verify_shared_costs(root, binary):
         native = da.evaluate_conserving_ledger(
             data, provider_root=root, provider_binary_sha256=digest(binary))
         assert native["execution_mode"] == "native_dapane_verified"
+        replay = native.pop("replay_ledger_request")
+        assert replay == {"schema_version": "0.1", **data}
+        assert evaluate_conserving_ledger(replay, provider_root=root,
+            provider_binary_sha256=digest(binary)) == {**native, "replay_ledger_request": replay}
         report = native.pop("native_report")
         proof = native.pop("valuation_execution")
         assert proof["mode"] == "native_dapane_cli" and proof["provider_revision"] == PIN
