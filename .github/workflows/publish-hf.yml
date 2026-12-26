@@ -12,14 +12,15 @@ on:
       - 'tests/test_source_readiness.py'
       - 'tools/mobile_audit.py'
       - 'tests/test_mobile_audit.py'
+      - 'tools/health_descriptive.py'
   workflow_dispatch:
     inputs:
       source:
-        description: Select one previously locked source for read-only preflight
+        description: Select a previously locked source or pair for read-only preflight
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september]
+        options: [abs-seifa, mobile-september, aihw-health]
 
 permissions:
   contents: read
@@ -273,6 +274,59 @@ jobs:
           mv "$work/verified.json" "$evidence/source-lock-verification.json"
           record '.status="exact_source_and_terms_recovered_raw_rights_review_required"'
           echo 'Exact ABS source and terms verified; raw-file rights review and publishing admission remain held.'
+      - name: Check both original AIHW archives and their separate historical terms
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'aihw-health'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/aihw-input.XXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          receipt="$RUNNER_TEMP/hf-source-preflight/receipt.json"
+          packet=conductor/protocols/hf-raw-archive-intake-20261223.json
+          record() {
+            jq "$@" "$receipt" > "$work/receipt.tmp"
+            mv "$work/receipt.tmp" "$receipt"
+          }
+          record '.status="health_identity_checks_pending" | .observations=[]'
+          # Check all four independently. The same copyright URL had different
+          # historical bytes for HPF76 and PHC19. Never reuse a different edition.
+          inspect() {
+            local kind="$1" url="$2" digest="$3" size="$4" cap="$5"
+            local file="$work/$source_id-$kind" rc=0 bytes=null hash=''
+            curl --proto '=https' --proto-redir '=https' --location --max-redirs 3 \
+              --retry 2 --retry-max-time 65 --fail --silent --show-error --remove-on-error \
+              --connect-timeout 10 --max-time 30 --max-filesize "$cap" \
+              --output "$file" "$url" || rc=$?
+            if test "$rc" -eq 0; then
+              bytes="$(stat -c %s "$file")"
+              hash="$(sha256sum "$file" | cut -d ' ' -f 1)"
+            fi
+            record --arg source "$source_id" --arg kind "$kind" --argjson code "$rc" \
+              --arg expected "$digest" --argjson size "$size" --arg observed "$hash" \
+              --argjson bytes "$bytes" '.observations += [{
+                source_id:$source, kind:$kind, curl_exit:$code, expected_sha256:$expected,
+                expected_bytes:$size, observed_bytes:$bytes,
+                observed_sha256:(if $code == 0 then $observed else null end),
+                exact:($code == 0 and $observed == $expected and ($size == null or $size == $bytes))
+              }]'
+          }
+          for source_id in SRC-G06-AIHW-PPH AIHW_MBS_LOCAL; do
+            item="$(jq -ce --arg id "$source_id" '[.assets[] | select(.source_id == $id)] |
+              select(length == 1) | .[0] | select(.destination == null)' "$packet")"
+            size="$(jq -er .bytes <<< "$item")"
+            inspect archive "$(jq -er .source_url <<< "$item")" "$(jq -er .sha256 <<< "$item")" "$size" "$size"
+            inspect terms "$(jq -er .terms_url <<< "$item")" "$(jq -er .terms_sha256 <<< "$item")" null 2000000
+          done
+          record '.source_exact=([.observations[] | select(.kind=="archive")] | length==2 and all(.exact)) |
+            .terms_exact=([.observations[] | select(.kind=="terms")] | length==2 and all(.exact))'
+          if ! jq -e '.observations | length == 4 and all(.exact)' "$receipt" > /dev/null; then
+            record '.status=(if any(.observations[]; .curl_exit != 0) then "health_retrieval_failed"
+              elif .source_exact then "health_terms_identity_mismatch"
+              else "health_source_identity_mismatch" end)'
+            exit 1
+          fi
+          record '.status="exact_health_sources_and_terms_recovered_raw_rights_review_required"'
       - name: Retain aggregate preflight evidence only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

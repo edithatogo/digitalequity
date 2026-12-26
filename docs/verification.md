@@ -13,7 +13,8 @@ inventory, Rust pin and offline Cargo commands.
 Use repo-local CPython 3.15.1 on Linux x86_64 for the qualified numerical
 environment and
 Rust 1.100.1. The continuation profile also needs Node.js 20 or newer on
-`PATH` for the browser CSV checker. The test uses built-in modules and
+`PATH` for the browser CSV checker, plus Bash, GNU coreutils and `jq` 1.6 or newer
+for the [read-only archive workflow fixtures](../conductor/tracks/track_15_repository_standards_20261218/health-intake.md). These checks use
 synthetic data, with no package installation or source download.
 
 Provision dependencies before verification.
