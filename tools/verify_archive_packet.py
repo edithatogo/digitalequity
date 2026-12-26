@@ -43,6 +43,53 @@ class Asset:
     embedded_terms: tuple[int, str] | None = None
 
 
+ED_LOCK = "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811"
+
+
+def ed_references() -> list[Asset]:
+    raw = (ROOT / "conductor/verification/track-09-20261219/ed-activity/source-lock.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ED_LOCK:
+        raise ValueError("changed ED reference lock")
+    entries = {row["id"]: row for row in json.loads(raw)["sources"]}
+    return [Asset(key, kind, entries[key]["url"], entries[key]["bytes"], entries[key]["sha256"])
+            for key, kind in (("cc4", "terms"), ("dictionary", "support"), ("catalogue", "catalogue"))]
+
+
+def ed_quarters(raw: bytes) -> dict[str, str | None]:
+    """Identify links in a matched catalogue. Never open a linked data file."""
+    doc = json.loads(raw)
+    dataset = "aa3844e0-1b00-4f7b-be91-ef9fb7592c65"
+    base = f"https://www.data.qld.gov.au/dataset/{dataset}/resource/"
+    terms, dictionary, _ = ed_references()
+    result = doc.get("result") if isinstance(doc, dict) else None
+    if (not isinstance(result, dict) or doc.get("success") is not True or result.get("id") != dataset
+            or not isinstance(result.get("organization"), dict)
+            or result["organization"].get("title") != "Queensland Health"
+            or result.get("license_url") != terms.url):
+        raise ValueError("unexpected ED catalogue authority")
+    rows = result.get("resources")
+    if not isinstance(rows, list) or not all(isinstance(row, dict)
+                                             and isinstance(row.get("url"), str) for row in rows):
+        raise ValueError("invalid ED resources")
+    if sum(row["url"] == dictionary.url for row in rows) != 1:
+        raise ValueError("ED dictionary changed")
+    links = {}
+    for period, suffix in (("2022Q4", "dec22"), ("2023Q3", "sep23"), ("2023Q4", "dec23"), ("2024Q1", "mar24")):
+        name = f"ed_hosp_{suffix}.csv"
+        matches = [row for row in rows if row["url"].rsplit("/", 1)[-1].lower() == name]
+        if not matches:
+            links[period] = None
+            continue
+        row, = matches
+        identity = row.get("id")
+        if (not isinstance(identity, str) or not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", identity)
+                or row["url"] != f"{base}{identity}/download/{name}" or row.get("format") != "CSV"
+                or sum(r.get("id") == identity for r in rows) != 1):
+            raise ValueError("ambiguous or changed ED quarter link")
+        links[period] = identity
+    return links
+
+
 CARRIER_SHA = "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0"
 
 
@@ -224,6 +271,7 @@ def select(group: str) -> list[Asset]:
 def command(row: Asset, path: Path) -> list[str]:
     # The largest group has eight objects. Bound each attempt including retries.
     direct = (row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
+              or (row.name in ("cc4", "dictionary", "catalogue") and row in ed_references())
               or row.url.startswith(("https://www.aer.gov.au/", "https://data.gov.au/")))
     return ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
             "--location", "--max-redirs", "0" if direct else "3", "--silent", "--fail",
@@ -239,7 +287,8 @@ def fetch(row: Asset, path: Path) -> subprocess.CompletedProcess:
 
 def observe(row: Asset, scratch: Path, *, screen: str | None = None) -> dict:
     if screen is not None and not (
-        (screen == "accc-site-years" and row in carrier_years()[2:])
+        (screen == "qld-ed-quarters" and row == ed_references()[-1])
+        or (screen == "accc-site-years" and row in carrier_years()[2:])
         or (screen == "aer-ergon-rin" and row == power()[-1])
     ):
         raise ValueError("structure check is not bound to this source")
@@ -273,7 +322,12 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None) -> dict:
         exact = size == row.size and actual == row.digest
         if exact and row.embedded_terms:
             outcome["embedded_terms"] = embedded_match(io.BytesIO(body), row.embedded_terms)
-        if exact and screen == "accc-site-years":
+        if exact and screen == "qld-ed-quarters":
+            try:
+                outcome["quarter_resources"] = ed_quarters(body)
+            except (ValueError, RecursionError):
+                outcome["error"] = "unverified_quarter_catalogue"
+        elif exact and screen == "accc-site-years":
             carrier, year = row.name.removesuffix(".csv").split("-")
             try:
                 outcome["schema"] = band_fields(body, carrier, int(year),
@@ -296,7 +350,11 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
     pack = group == "abs-gcp-qld"
     energy = group == "aer-ergon-rin"
     annual = group == "accc-site-years"
-    if annual:
+    ed = group == "qld-ed-quarters"
+    if ed:
+        if rows != ed_references():
+            raise ValueError("expected ED deed, dictionary and catalogue")
+    elif annual:
         if rows != carrier_years():
             raise ValueError("expected the six January editions and reference documents")
     elif energy:
@@ -312,6 +370,9 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
             "publication_authorised": False, "analytical_admission": False,
             "hub_bytes_uploaded": 0, "source_exact": False, "terms_exact": False}
 
+    if ed:
+        data.update(ed_lock_sha256=ED_LOCK, catalogue_exact=False, quarter_resources=None,
+                    redistribution_authorised=False, calibration_authorised=False)
     if annual:
         data.update(carrier_manifest_sha256=CARRIER_SHA, catalogue_exact=False,
                     redistribution_authorised=False, service_dates_identified=False,
@@ -327,7 +388,11 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
 
     save()
     for row in rows:
-        if annual and row.kind == "original" and all(r["exact"] for r in results[:2]):
+        if ed and row.kind == "catalogue" and all(r["exact"] for r in results):
+            observation = observe(row, scratch, screen=group)
+            data["quarter_resources"] = observation.pop("quarter_resources", None)
+            results.append(observation)
+        elif annual and row.kind == "original" and all(r["exact"] for r in results[:2]):
             results.append(observe(row, scratch, screen=group))
         elif energy and row.kind == "original" and all(r["exact"] for r in results):
             observation = observe(row, scratch, screen=group)
@@ -345,7 +410,14 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
         data["source_exact"] = False
     passed = all(r["exact"] for r in results) and data["terms_exact"] is True
     data["status"] = "packet_incomplete_or_changed"
-    if annual:
+    if ed:
+        data["source_exact"] = False
+        data["catalogue_exact"] = results[-1]["exact"]
+        if passed:
+            links = data["quarter_resources"]
+            passed = links is not None and len(links) == 4 and all(links.values())
+            data["status"] = "quarter_references_matched_only" if passed else "quarter_references_incomplete"
+    elif annual:
         data["catalogue_exact"] = results[0]["exact"]
         data["terms_exact"] = False  # Licence ID in the catalogue, no legal-code match.
         passed = all(r["exact"] for r in results) and all(r.get("schema") for r in results[2:])
@@ -385,6 +457,8 @@ def trusted_dispatch() -> tuple[Path, Path, dict]:
 
 def main(group: str) -> int:
     root, receipt, identity = trusted_dispatch()
+    if group == "qld-ed-quarters":
+        return check(ed_references(), receipt, {**identity, "source": group}, root)
     if group == "accc-site-years":
         return check(carrier_years(), receipt, {**identity, "source": group}, root)
     if group == "aer-ergon-rin":

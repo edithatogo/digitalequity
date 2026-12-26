@@ -251,7 +251,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
-                                             "accc-site-years"])
+                                             "accc-site-years", "qld-ed-quarters"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -291,6 +291,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
+                      workflow["on"]["pull_request"]["paths"])
+        self.assertIn("conductor/verification/track-09-20261219/ed-activity/source-lock.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("tools/carrier_site_editions.py", workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-12-20261219/power/sources.json",
@@ -396,6 +398,116 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertNotIn(data, receipt.read_bytes())
                     self.assertNotIn("example.invalid", receipt.read_text())
                     self.assertEqual(list(root.iterdir()), [receipt])
+
+    def test_ed_metadata_uses_only_the_three_locked_public_references(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        manifest = verify.ROOT / "conductor/verification/track-09-20261219/ed-activity/source-lock.json"
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), reader.ED_LOCK)
+        sources = {row["id"]: row for row in json.loads(manifest.read_bytes())["sources"]}
+        rows = reader.ed_references()
+        self.assertEqual([(r.name, r.kind) for r in rows],
+                         [("cc4", "terms"), ("dictionary", "support"), ("catalogue", "catalogue")])
+        for row in rows:
+            ref = sources[row.name]
+            self.assertEqual((row.url, row.size, row.digest), (ref["url"], ref["bytes"], ref["sha256"]))
+            cmd = reader.command(row, Path("out"))
+            self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "0")
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
+              self.assertRaises(ValueError)):
+            reader.main("qld-ed-quarters")
+        fetch.assert_not_called()
+        with tempfile.TemporaryDirectory() as temp, patch.object(reader, "fetch") as fetch:
+            root = Path(temp)
+            for bad in (rows[:-1], rows[::-1], rows + rows[:1], reader.power(), reader.carrier_years()):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt", {"source": "qld-ed-quarters"}, root)
+            with self.assertRaises(ValueError):
+                reader.observe(rows[1], root, screen="qld-ed-quarters")
+            fetch.assert_not_called()
+
+    @staticmethod
+    def ed_example():
+        base = "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/"
+        names = ["dec22", "sep23", "dec23", "mar24", "dec25"]
+        resources = []
+        for i, name in enumerate(names, 1):
+            identity = f"00000000-0000-4000-8000-{i:012d}"
+            resources.append({"id": identity, "url": f"{base}{identity}/download/ed_hosp_{name}.csv",
+                              "format": "CSV", "description": "do not copy"})
+        resources.append({"url": base + "492bb29f-bc29-4cda-ad2e-a7ea747de079/download/ed_website_descriptions.xlsx"})
+        return {"success": True, "result": {"id": "aa3844e0-1b00-4f7b-be91-ef9fb7592c65",
+                "organization": {"title": "Queensland Health"},
+                "license_url": "https://creativecommons.org/licenses/by/4.0/", "resources": resources}}
+
+    def test_ed_event_quarter_requires_unambiguous_public_resources(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        doc = self.ed_example()
+        rows = doc["result"]["resources"]
+        want = {key: row["id"] for key, row in zip(["2022Q4", "2023Q3", "2023Q4", "2024Q1"], rows[:4],
+                                                   strict=True)}
+        self.assertEqual(reader.ed_quarters(json.dumps(doc).encode()), want)
+        remove = deepcopy(doc)
+        del remove["result"]["resources"][2]
+        self.assertIsNone(reader.ed_quarters(json.dumps(remove).encode())["2023Q4"])
+        for bad in ({"success": False, "result": doc["result"]},
+                    *[{"success": True, "result": {**doc["result"], **change}} for change in (
+                        {"id": "other"}, {"license_url": "other"}, {"organization": {"title": "other"}},
+                        {"resources": rows + rows[:1]}, {"resources": rows[:-1]}, {"resources": [None]}, {"resources": None})]):
+            with self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(bad).encode())
+        for change in ({"id": rows[1]["id"]}, {"format": "HTML"},
+                       {"url": rows[0]["url"].replace("www.data.qld.gov.au", "example.org")},
+                       {"url": rows[0]["url"].replace("dataset/", "dataset/elsewhere/")}):
+            changed = deepcopy(doc)
+            changed["result"]["resources"][0].update(change)
+            with self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(changed).encode())
+
+    def test_ed_support_never_fetches_linked_csvs_or_keeps_catalogue_text(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        doc = self.ed_example()
+        missing = self.ed_example()
+        del missing["result"]["resources"][2]
+        for document, drift, expected in ((doc, None, 0), (missing, None, 1), ({}, None, 1),
+                                          (doc, "cc4", 1), (doc, "dictionary", 1), (doc, "catalogue", 1)):
+            bodies = {"cc4": b"deed", "dictionary": b"fields", "catalogue": json.dumps(document).encode()}
+            rows = [reader.Asset(a.name, a.kind, a.url, len(bodies[a.name]),
+                                 hashlib.sha256(bodies[a.name]).hexdigest()) for a in reader.ed_references()]
+
+            def fetch(asset, path):
+                path.write_bytes(bodies[asset.name] + (b"x" if asset.name == drift else b""))
+                return subprocess.CompletedProcess([], 0, b"200")
+
+            with (tempfile.TemporaryDirectory() as temp, patch.object(reader, "ed_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch) as calls):
+                root = Path(temp)
+                output = root / "receipt.json"
+                result = reader.check(rows, output, {"source": "qld-ed-quarters"}, root)
+                self.assertEqual([call.args[0] for call in calls.call_args_list], rows)
+                self.assertEqual(result, expected)
+                self.assertEqual(list(root.iterdir()), [output])
+                receipt = json.loads(output.read_bytes())
+                self.assertFalse(receipt["source_exact"])
+                self.assertFalse(receipt["analytical_admission"])
+                self.assertFalse(receipt["calibration_authorised"])
+                self.assertFalse(receipt["publication_authorised"])
+                self.assertFalse(receipt["redistribution_authorised"])
+                self.assertEqual(receipt["hub_bytes_uploaded"], 0)
+                self.assertNotIn("do not copy", output.read_text())
+                self.assertNotIn("https://", output.read_text())
+                if drift or not document:
+                    self.assertIsNone(receipt["quarter_resources"])
+                elif result:
+                    self.assertIsNone(receipt["quarter_resources"]["2023Q4"])
+                else:
+                    self.assertEqual(receipt["status"], "quarter_references_matched_only")
+                    self.assertEqual(len(receipt["quarter_resources"]), 4)
 
     def test_carrier_only_uses_six_exact_january_editions(self):
         from tools import verify_archive_packet as reader

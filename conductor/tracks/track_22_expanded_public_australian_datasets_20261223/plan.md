@@ -32,5 +32,8 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [~] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
   Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
   Withhold estimates pending source, rights, denominator and readback review.
-- [ ] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
+- [~] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
   public summaries to ground Cyclone Jasper twin calibration.
+  Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
+  for the Jasper quarter and three comparison periods first. Keep
+  attendance estimates and calibration on hold.

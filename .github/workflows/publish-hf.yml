@@ -16,6 +16,7 @@ on:
       - 'tools/verify_archive_packet.py'
       - 'tools/carrier_site_editions.py'
       - 'conductor/verification/track-08-20261219/carrier-editions/sources.json'
+      - 'conductor/verification/track-09-20261219/ed-activity/source-lock.json'
       - 'conductor/verification/track-00-source-availability.json'
       - 'conductor/verification/track-12-20261219/power/sources.json'
       - 'tools/verify_ookla_quarter.py'
@@ -27,7 +28,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters]
 
 permissions:
   contents: read
@@ -339,7 +340,8 @@ jobs:
           github.event_name == 'workflow_dispatch' && (inputs.source == 'abs-geography' ||
           inputs.source == 'mbsp' || inputs.source == 'phidu' || inputs.source == 'aihw-deaths' ||
           inputs.source == 'abs-gcp-qld' || inputs.source == 'acma-rrl-docs' ||
-          inputs.source == 'aer-ergon-rin' || inputs.source == 'accc-site-years')
+          inputs.source == 'aer-ergon-rin' || inputs.source == 'accc-site-years' ||
+          inputs.source == 'qld-ed-quarters')
         env:
           GROUP: ${{ inputs.source }}
         run: python -I -B tools/verify_archive_packet.py "$GROUP"
