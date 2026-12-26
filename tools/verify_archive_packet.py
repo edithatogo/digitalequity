@@ -126,6 +126,109 @@ def jasper_calendar(bodies: dict[str, bytes]) -> dict:
     return counts
 
 
+MBS_LOCK = "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627"
+MBS_SUPPORT = ("landing", "data_terms", "sa_terms", "sa_scope")
+MBS_WINDOWS = {
+    "2023-11": "November 2023", "2023-12": "December 2023", "2024-01": "January 2024",
+    "2024-09": "September 2024", "2024-10": "October 2024", "2024-11": "November 2024",
+}
+
+
+def medicare_lock() -> dict:
+    path = ROOT / "conductor/verification/track-09-20261219/mbs-modality/source-lock.json"
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != MBS_LOCK:
+        raise ValueError("changed Medicare reference lock")
+    return {entry["id"]: entry for entry in json.loads(raw)["sources"]}
+
+
+def medicare_references() -> list[Asset]:
+    entries = medicare_lock()
+    roles = [("cc_au", "terms"), *((key, "support") for key in MBS_SUPPORT), ("catalogue", "catalogue")]
+    return [Asset(key, kind, entries[key]["url"], entries[key]["bytes"], entries[key]["sha256"])
+            for key, kind in roles]
+
+
+def medicare_months(raw: bytes) -> dict[str, str | None]:
+    """Look for six exact processing-month links. No item file is opened."""
+    if not __package__ and str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from tools import mbs_modality_support as previous
+
+    data = previous.document(raw)
+    json.dumps(data, allow_nan=False)
+    result = data.get("result")
+
+    def complete(obj):
+        return (isinstance(obj, dict) and not {"error", "errors"}.intersection(obj)
+                and obj.get("success", True) is True and obj.get("exceededTransferLimit", False) is False)
+
+    if not complete(data) or not complete(result) or "resources" not in result:
+        raise ValueError("incomplete Medicare catalogue")
+    notes = result.get("notes")
+    if not isinstance(notes, str) or not re.search(r"\bexclu(?:de[sd]?|ding|sions?)\b", notes, re.I):
+        raise ValueError("missing Medicare exclusion text")
+    records = result["resources"]
+    if not isinstance(records, list):
+        raise ValueError("unexpected Medicare catalogue")
+    declared = result.get("num_resources", len(records))
+    if type(declared) is not int or declared != len(records):
+        raise ValueError("unexpected Medicare resource count")
+    # Reuse the original publisher, licence, item range and 13 edition checks.
+    known = medicare_lock()
+    anchors = {known[k]["resource_id"] for k in (*previous.MONTHS, "2026-H1")}
+    try:
+        previous.check_catalogue(raw, known)
+    except (KeyError, TypeError) as exc:
+        raise ValueError("incomplete Medicare evidence") from exc
+
+    by_title = {}
+    by_file = {}
+    seen = set()
+    reviewed = []
+    for item in records:
+        if (not complete(item) or item.get("package_id") != result["id"]
+                or not all(isinstance(item.get(k), str) and item[k].strip() for k in ("id", "name", "url"))):
+            raise ValueError("invalid Medicare resource")
+        key = item["id"]
+        if key in seen or str(UUID(key)) != key:
+            raise ValueError("duplicate or noncanonical Medicare identifier")
+        seen.add(key)
+        name = " ".join(item["name"].split()).casefold()
+        path = unquote(urlsplit(item["url"]).path, errors="strict").rstrip("/").casefold()
+        if any(part != key for part in re.findall(r"/resource/([^/]+)", path)):
+            raise ValueError("conflicting Medicare resource path")
+        filename = path.rsplit("/", 1)[-1]
+        by_title.setdefault(name, []).append(item)
+        by_file.setdefault(filename, []).append(item)
+        if key in anchors:
+            if type(item["size"]) is not int:
+                raise ValueError("invalid Medicare anchor size")
+            reviewed.append((name, filename))
+    if any(len(by_title[n]) != 1 or len(by_file[f]) != 1 for n, f in reviewed):
+        raise ValueError("ambiguous Medicare anchor")
+    base = f"https://data.gov.au/data/dataset/{result['id']}/resource/"
+    links = {}
+    for period, month in MBS_WINDOWS.items():
+        title = month + " - MBS Item Data"
+        filename = month.lower().replace(" ", "-") + "-mbs-item-data.csv"
+        named = by_title.get(title.casefold(), [])
+        paths = by_file.get(filename, [])
+        if not named and not paths:
+            links[period] = None
+            continue
+        if len(named) != 1 or len(paths) != 1 or named[0] is not paths[0]:
+            raise ValueError("ambiguous Medicare month")
+        row = named[0]
+        identity = row["id"]
+        if (row["name"] != title or row["url"] != f"{base}{identity}/download/{filename}"
+                or row.get("format") != "CSV" or row.get("state") != "active"
+                or type(row.get("size")) is not int or row["size"] <= 0):
+            raise ValueError("unverified Medicare month")
+        links[period] = identity
+    return links
+
+
 ED_LOCK = "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811"
 
 
@@ -382,9 +485,10 @@ def command(row: Asset, path: Path) -> list[str]:
     if search and row not in jasper_references()[2:]:
         raise ValueError("unrecognised Jasper catalogue request")
     handoff = dictionary or search
-    direct = (row.name in JASPER_IDS or row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
+    direct = (row.name in MBS_SUPPORT or row.name == "cc_au" or row.url.startswith("https://data.gov.au/")
+              or row.name in JASPER_IDS or row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
               or (row.name in ("cc4", "catalogue") and row in ed_references())
-              or row.url.startswith(("https://www.aer.gov.au/", "https://data.gov.au/")))
+              or row.url.startswith("https://www.aer.gov.au/"))
     # The ED workbook and five reviewed searches may take one HTTPS hop.
     # No forwarded credentials. Discard headers and all location details.
     redirects = "1" if handoff else ("0" if direct else "3")
@@ -407,6 +511,7 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None,
         raise ValueError("unexpected Jasper reference")
     if screen is not None and not (
         (screen == "qld-ed-quarters" and row == ed_references()[-1])
+        or (screen == "sa-mbs-months" and row == medicare_references()[-1])
         or (screen == "accc-site-years" and row in carrier_years()[2:])
         or (screen == "aer-ergon-rin" and row == power()[-1])
     ):
@@ -455,6 +560,11 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None,
                 outcome["quarter_resources"] = ed_quarters(body)
             except (ValueError, RecursionError):
                 outcome["error"] = "unverified_quarter_catalogue"
+        elif exact and screen == "sa-mbs-months":
+            try:
+                outcome["month_resources"] = medicare_months(body)
+            except (ValueError, RecursionError):
+                outcome["error"] = "unverified_medicare_catalogue"
         elif exact and screen == "accc-site-years":
             carrier, year = row.name.removesuffix(".csv").split("-")
             try:
@@ -480,7 +590,11 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
     annual = group == "accc-site-years"
     ed = group == "qld-ed-quarters"
     jasper = group == "dea-jasper"
-    if jasper:
+    medicare = group == "sa-mbs-months"
+    if medicare:
+        if rows != medicare_references():
+            raise ValueError("expected Medicare terms, support and catalogue only")
+    elif jasper:
         if rows != jasper_references():
             raise ValueError("expected the locked terms, guide and five searches")
     elif ed:
@@ -507,6 +621,9 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
         data.update(jasper_lock_sha256=JASPER_LOCK, calendar=None, catalogue_exact=False,
                     raster_support_verified=False, water_change=None, calibration_authorised=False,
                     redistribution_authorised=False)
+    if medicare:
+        data.update(mbs_lock_sha256=MBS_LOCK, catalogue_exact=False, month_resources=None,
+                    service_dates_identified=False, redistribution_authorised=False)
     if ed:
         data.update(ed_lock_sha256=ED_LOCK, catalogue_exact=False, quarter_resources=None,
                     redistribution_authorised=False, calibration_authorised=False)
@@ -527,9 +644,10 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
     for row in rows:
         if jasper and row.kind == "catalogue" and all(r["exact"] for r in results):
             results.append(observe(row, scratch, catalogues=catalogues))
-        elif ed and row.kind == "catalogue" and all(r["exact"] for r in results):
+        elif (ed or medicare) and row.kind == "catalogue" and all(r["exact"] for r in results):
             observation = observe(row, scratch, screen=group)
-            data["quarter_resources"] = observation.pop("quarter_resources", None)
+            field = "quarter_resources" if ed else "month_resources"
+            data[field] = observation.pop(field, None)
             results.append(observation)
         elif annual and row.kind == "original" and all(r["exact"] for r in results[:2]):
             results.append(observe(row, scratch, screen=group))
@@ -560,6 +678,13 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
                 passed = False
             else:
                 data["status"] = "matched_catalogue_calendar_only"
+    elif medicare:
+        data["source_exact"] = False
+        data["catalogue_exact"] = results[-1]["exact"]
+        if passed:
+            links = data["month_resources"]
+            passed = links is not None and set(links) == set(MBS_WINDOWS) and all(links.values())
+            data["status"] = "month_references_matched_only" if passed else "month_references_incomplete"
     elif ed:
         data["source_exact"] = False
         data["catalogue_exact"] = results[-1]["exact"]
@@ -607,6 +732,8 @@ def trusted_dispatch() -> tuple[Path, Path, dict]:
 
 def main(group: str) -> int:
     root, receipt, identity = trusted_dispatch()
+    if group == "sa-mbs-months":
+        return check(medicare_references(), receipt, {**identity, "source": group}, root)
     if group == "dea-jasper":
         return check(jasper_references(), receipt, {**identity, "source": group}, root)
     if group == "qld-ed-quarters":

@@ -300,5 +300,241 @@ class ReceiptAndCliTests(unittest.TestCase):
             self.assertFalse((real/"out").exists())
 
 
+class RegionalDashboardTests(unittest.TestCase):
+    def test_only_locked_public_selections_are_available(self):
+        from tools import verify_adii_dashboard as gate
+        from urllib.parse import parse_qsl
+        import os
+
+        sources, previous = gate.reviewed()
+        self.assertEqual(len(sources), 8)
+        self.assertEqual({s["id"]: s["sha256"] for s in sources}, previous["input_sha256"])
+        for source in sources:
+            args = gate.command(source, Path("output"))
+            self.assertEqual(args[-2:], ["--", source["url"]])
+            self.assertEqual(args[:2], ["curl", "-q"])
+            self.assertEqual(args[args.index("--proto") + 1], "=https")
+            self.assertEqual(args[args.index("--proto-redir") + 1], "=https")
+            self.assertNotIn("--location-trusted", args)
+            self.assertFalse({"--cookie", "--cookie-jar", "--insecure", "--user", "--upload-file"} & set(args))
+            if "request" in source:
+                self.assertEqual(args[args.index("--max-redirs") + 1], "0")
+                self.assertEqual(source["request"]["method"], "POST")
+                encoded = args[args.index("--data-raw") + 1]
+                form = parse_qsl(encoded, keep_blank_values=True, strict_parsing=True)
+                self.assertEqual(form, list(source["request"]["form"].items()))
+                self.assertEqual(dict(form)["options_state"], "3")
+            else:
+                self.assertNotIn("--data-raw", args)
+            for key, changed in (("url", "https://example.org"), ("id", "other"), ("path", "../other"),
+                                 ("request", {"method": "POST", "form": {"unknown": "0"}})):
+                with self.assertRaises(ValueError):
+                    gate.command({**source, key: changed}, Path("output"))
+        with patch.dict(os.environ, {}, clear=True), patch.object(gate.subprocess, "run") as run:
+            with self.assertRaises(ValueError):
+                gate.main()
+            with self.assertRaises(ValueError):
+                gate.fetch(sources[0], Path("output"))
+            run.assert_not_called()
+
+    def test_dashboard_checks_bind_both_the_edition_and_the_earlier_decision(self):
+        from tools import verify_adii_dashboard as gate
+
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "copy.json"
+            for module, key in ((adii, "LOCK"), (gate, "REVIEW")):
+                data = getattr(module, key).read_bytes()
+                for example in (data + b" ", data[:-1] + b"!"):
+                    path.write_bytes(example)
+                    with patch.object(module, key, path), self.assertRaises(ValueError):
+                        gate.reviewed()
+
+    @staticmethod
+    def invented():
+        from hashlib import sha256
+        from tools import verify_adii_dashboard as gate
+
+        sources, base = gate.reviewed()
+        files = {x["id"]: b"reference" + str(i).encode() for i, x in enumerate(sources)}
+        items = [{**x, "bytes": len(files[x["id"]]), "sha256": sha256(files[x["id"]]).hexdigest()}
+                 for x in sources]
+        prior = {**base, "input_sha256": {s["id"]: s["sha256"] for s in items},
+                 "outputs": {k: sha256(("sample" + k).encode()).hexdigest() for k in base["outputs"]}}
+        return items, files, prior
+
+    def test_dashboard_preflight_checks_every_object_and_keeps_rows_private(self):
+        from tools import verify_adii_dashboard as gate
+
+        items, files, previous = self.invented()
+        for drift in [None, *(s["id"] for s in items), "timeout", "status", "routing", "output", "move", "drift_after"]:
+            def fetch(s, path):
+                data = files[s["id"]]
+                if drift == "timeout":
+                    raise subprocess.TimeoutExpired("fetch", 1)
+                path.write_bytes(data[::-1] if s["id"] == drift else data)
+                if drift == "routing":
+                    return subprocess.CompletedProcess([], 0, b"200:1")
+                return subprocess.CompletedProcess([], 0, b"206:0" if drift == "status" else b"200:0")
+
+            def offline(source, output, scope):
+                self.assertEqual(scope, "fnq")
+                self.assertTrue(all((source / s["path"]).read_bytes() == files[s["id"]] for s in items))
+                output.mkdir()
+                for name in previous["outputs"]:
+                    (output / name).write_bytes(("sample" + name).encode() if drift != "output" else b"bad")
+                data = {**previous, "identity": adii._identity(adii.LOCK)}
+                (output / "receipt.json").write_bytes(adii._json_bytes(data))
+                if drift == "move" and output.name == "repeat":
+                    (output.parent / "first" / "receipt.json").replace(output / "receipt.json")
+                if drift == "drift_after" and output.name == "repeat":
+                    (source / items[0]["path"]).write_bytes(b"altered")
+                return data
+
+            with (self.subTest(drift=drift), tempfile.TemporaryDirectory() as temp,
+                  patch.object(gate, "reviewed", return_value=(items, previous)),
+                  patch.object(gate, "fetch", side_effect=fetch) as calls,
+                  patch.object(adii, "run", side_effect=offline) as runs):
+                root = Path(temp)
+                receipt = root / "status.json"
+                rc = gate.check(root, receipt, {})
+                self.assertEqual(rc, int(drift is not None))
+                self.assertEqual(list(root.iterdir()), [receipt])
+                result = json.loads(receipt.read_bytes())
+                self.assertEqual(result["licence"], "CC-BY-NC-SA-4.0")
+                self.assertEqual(result["licence_scope"], "specified_text_and_data_excluding_logos")
+                self.assertFalse(result["script_redistribution_licence_asserted"])
+                self.assertEqual(result["attribution_reference"], "conductor/protocols/track07-adii-2024-lock.json#/sources")
+                self.assertEqual(runs.call_count, 2 if drift in (None, "move", "drift_after") else int(drift == "output"))
+                if drift in ("timeout", "status", *(s["id"] for s in items[:4])):
+                    self.assertFalse(any("request" in c.args[0] for c in calls.call_args_list))
+                if drift is None:
+                    self.assertEqual(result["outputs"], previous["outputs"])
+                    self.assertEqual([c.args[0] for c in calls.call_args_list], items)
+                    self.assertTrue(result["source_exact"] and result["terms_exact"])
+                else:
+                    self.assertIsNone(result["outputs"])
+                for k in ("publication_authorised", "analytical_admission", "redistribution_authorised",
+                          "care_approval", "commercial_use", "source_arrays_executed"):
+                    self.assertIs(result[k], False)
+                self.assertEqual(result["hub_bytes_uploaded"], 0)
+                for private in ("QLD13", "Cairns", "https://", "sample", "reference0"):
+                    self.assertNotIn(private, receipt.read_text())
+
+    def test_regional_dashboard_executes_real_reader_on_invented_charts(self):
+        import csv
+        from functools import partial
+        from tools import verify_adii_dashboard as gate
+
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            raw = work / "fixtures"
+            raw.mkdir()
+            all_areas = [f"Example {n}" for n in range(78)]
+            regional = tuple(all_areas[:14])
+            lock = json.loads(adii.LOCK.read_bytes())
+            lock["fnq_lga_selection"] = list(regional)
+            sources, selected = adii._selected_lock(lock, "fnq")
+            measures = {x["source_id"]: x["metric"] for x in selected}
+            for row in sources["sources"]:
+                path = raw / row["path"]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                data = "test support"
+                if row["id"] in measures:
+                    metric = measures[row["id"]]
+                    label = adii.METRICS[metric]
+                    score = 40 + list(adii.METRICS).index(metric)
+                    chart = [{"id": f"QLD{n}", "n": name, "s": score, "g": score - 60}
+                             for n, name in enumerate(all_areas)]
+                    export = "Local Government Area ||KOL Score ||KOL Gap ||KOL  ||RED " + "".join(
+                        f"{name} ||KOL {score}||D ||KOL {score - 60}||D ||KOL  ||RED " for name in all_areas)
+                    data = (f"$('#chart-1-title span').html('{label} by location, QLD'); "
+                            f"$('#chart-3-title span').html('{label} comparison, QLD');"
+                            f"chart_LGA = {json.dumps(chart)}; national = 60;"
+                            f"$('#xlsx-3').text('{export}');")
+                path.write_text(data)
+                row.update(bytes=path.stat().st_size, sha256=adii.sha256(path))
+            manifest = work / "fixture.json"
+            manifest.write_text(json.dumps(lock))
+            offline = partial(adii.run, lock_path=manifest)
+            with patch.object(adii, "FNQ_LGAS", regional), patch.object(adii, "LOCK", manifest):
+                previous = offline(raw, work / "control", "fnq")
+                with patch.object(adii, "run", offline):
+                    digest = gate.readback(raw, work / "check", previous)
+                    self.assertEqual(digest, gate.readback(raw, work / "repeat", previous))
+            summary = json.loads((work / "check/summary.json").read_bytes())
+            self.assertIs(summary["join_to_abs_geographies_eligible"], False)
+            self.assertEqual((summary["distinct_areas"], summary["rows"]), (14, 56))
+            with (work / "check/adii_lga.csv").open() as stream:
+                observed = {(r["provider_lga_name"], r["metric"]): int(r["score"]) for r in csv.DictReader(stream)}
+            self.assertEqual(observed, {(name, metric): 40 + pos for name in regional
+                                        for pos, metric in enumerate(adii.METRICS)})
+
+    def test_dashboard_rejects_reused_inputs_and_outputs(self):
+        from tools import verify_adii_dashboard as gate
+
+        sources, files, previous = self.invented()
+        expected = {**previous, "identity": adii._identity(adii.LOCK)}
+        items = {k: ("sample" + k).encode() for k in previous["outputs"]}
+        items["receipt.json"] = adii._json_bytes(expected)
+        for name in (*items, "directory", "unexpected"):
+            for link in ("symlink_to", "hardlink_to"):
+                if name == "directory" and link == "hardlink_to":
+                    continue
+                with self.subTest(name=name, link=link), tempfile.TemporaryDirectory() as temp:
+                    first, second = Path(temp) / "first", Path(temp) / "second"
+                    first.mkdir()
+                    for k, v in items.items():
+                        (first / k).write_bytes(v)
+
+                    def substitute(*args):
+                        if name == "directory":
+                            second.symlink_to(first, target_is_directory=True)
+                        else:
+                            second.mkdir()
+                            for k, v in items.items():
+                                if k == name:
+                                    getattr(second / k, link)(first / k)
+                                else:
+                                    (second / k).write_bytes(v)
+                            if name == "unexpected":
+                                getattr(second / name, link)(first / "receipt.json")
+                        return expected
+
+                    with patch.object(adii, "run", side_effect=substitute), self.assertRaises(ValueError):
+                        gate.readback(Path(temp), second, previous)
+        for link in ("symlink_to", "hardlink_to"):
+            def fetch(source, path):
+                retained = root / "retained"
+                retained.write_bytes(files[source["id"]])
+                getattr(path, link)(retained)
+                return subprocess.CompletedProcess([], 0, b"200:0")
+
+            with (self.subTest(link=link), tempfile.TemporaryDirectory() as temp,
+                  patch.object(gate, "fetch", side_effect=fetch)):
+                root = Path(temp)
+                observation = gate.retrieve(sources[-1], root)
+                self.assertFalse(observation["exact"])
+                self.assertNotIn("observed_sha256", observation)
+                (root / "retained").unlink()
+                with patch.object(gate, "fetch") as replay:
+                    with self.assertRaises(ValueError):
+                        gate.retrieve(sources[-1], root)
+                    replay.assert_not_called()
+
+    def test_dashboard_readback_requires_physical_outputs_and_an_identical_decision(self):
+        from tools import verify_adii_dashboard as gate
+
+        _, _, previous = self.invented()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for key, change in (("scope", "national"), ("identity", {}),
+                                ("outputs", {}), ("status", "failed"),
+                                ("input_sha256", {}), ("source_arrays_executed", True),
+                                ("native_runtime_qualified", True), ("regional_selection", [])):
+                data = {**previous, "identity": adii._identity(adii.LOCK), key: change}
+                with self.subTest(key=key), patch.object(adii, "run", return_value=data), self.assertRaises(ValueError):
+                    gate.readback(root, root / "missing", previous)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -14,6 +14,10 @@ on:
       - 'tests/test_mobile_audit.py'
       - 'tools/health_descriptive.py'
       - 'tools/verify_archive_packet.py'
+      - 'tools/mbs_modality_support.py'
+      - 'tests/test_mbs_modality_support.py'
+      - 'tools/health_atlas_readiness.py'
+      - 'conductor/verification/track-09-20261219/mbs-modality/source-lock.json'
       - 'tools/jasper_water.py'
       - 'tools/dea_water.py'
       - 'tests/test_jasper_water.py'
@@ -27,6 +31,11 @@ on:
       - 'conductor/verification/track-09-20261219/ed-activity/source-lock.json'
       - 'conductor/verification/track-00-source-availability.json'
       - 'conductor/verification/track-12-20261219/power/sources.json'
+      - 'tools/verify_adii_dashboard.py'
+      - 'tools/adii_lga.py'
+      - 'tests/test_adii_lga.py'
+      - 'conductor/protocols/track07-adii-2024-lock.json'
+      - 'conductor/verification/continuation-20261218/sources/track07-adii-fnq.json'
       - 'tools/verify_ookla_quarter.py'
       - 'conductor/verification/track-01/source-availability.json'
   workflow_dispatch:
@@ -36,7 +45,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, adii-fnq]
 
 permissions:
   contents: read
@@ -349,10 +358,14 @@ jobs:
           inputs.source == 'mbsp' || inputs.source == 'phidu' || inputs.source == 'aihw-deaths' ||
           inputs.source == 'abs-gcp-qld' || inputs.source == 'acma-rrl-docs' ||
           inputs.source == 'aer-ergon-rin' || inputs.source == 'accc-site-years' ||
-          inputs.source == 'qld-ed-quarters' || inputs.source == 'dea-jasper')
+          inputs.source == 'qld-ed-quarters' || inputs.source == 'dea-jasper' ||
+          inputs.source == 'sa-mbs-months')
         env:
           GROUP: ${{ inputs.source }}
         run: python -I -B tools/verify_archive_packet.py "$GROUP"
+      - name: Replay the registered regional ADII dashboard
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'adii-fnq'
+        run: python -I -B tools/verify_adii_dashboard.py
       - name: Observe the non-commercial 2025 Q1 mobile and fixed versions
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'
         run: python -I -B tools/verify_ookla_quarter.py

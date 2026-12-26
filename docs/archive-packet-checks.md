@@ -288,3 +288,53 @@ use catalogue counts to estimate floods, outages or emergency needs.
 Source admission, calibration and redistribution remain on hold.
 Revert the new choice, reader, tests and live bindings together if
 withdrawing this check.
+
+## Medicare processing months
+
+Track 22 PR 2 asks whether the
+[Services Australia Medicare Statistics catalogue](https://data.gov.au/data/dataset/medicare-statistics)
+lists individual MBS item files around Cyclone Jasper and the October
+2024 network closure. The [earlier qualification](../conductor/verification/track-09-20261219/mbs-modality/review.json)
+covers November 2025 to October 2026 only.
+
+Use `sa-mbs-months` in the trusted main preflight. Require the
+[original manifest](../conductor/verification/track-09-20261219/mbs-modality/source-lock.json),
+CC BY 3.0 Australia deed, dataset landing page, Data.gov.au copyright
+notice, Services Australia terms and programme scope, then the catalogue.
+Every request requires direct HTTPS, status 200, exact length and SHA-256.
+Only an exact match across the six objects can trigger inspection.
+Check the registered 12 monthly entries and one overlapping half-year
+entry again using the [Track 09 reader](../tools/mbs_modality_support.py).
+Require text notes containing an exclusion marker and the reviewed
+item range. The interpretation of these exclusions comes from the
+frozen Track 09 review of that exact catalogue. The reader checks
+markers only. It does not interpret new wording.
+The catalogue explicitly names CC BY 3.0 Australia while `isopen` is false.
+Require both fields as reviewed. Keep rights and further use on hold.
+
+Look for individual monthly titles and canonical CSV paths from
+November 2023 to January 2024 and September through November 2024.
+Each window includes one adjacent month on either side. Require a
+unique active resource, matching dataset and resource IDs and positive
+byte count. Never download the links. Preserve the
+Commonwealth of Australia and Services Australia attribution recorded
+in the review. No endorsement is implied.
+
+Each `month_resources` value is the public resource ID or null if
+neither exact naming pattern was found. A missing listing under this
+rule does not establish that data are unavailable elsewhere. Reject
+error and truncation flags, conflicting resource UUIDs in decoded
+paths, and duplicate titles or basenames for the 13 registered
+editions and the six requested months. Compare case-insensitively
+for duplicates and require exact spelling for matches.
+If any reference check fails the mapping stays null. Six matches yield
+`month_references_matched_only`. There is no confirmation of service
+dates, item eligibility, allocation to a State, place of care,
+denominators or suppression. Processing months cannot establish
+exposure. Keep PBS, other item groups and all eligibility and
+interpretation decisions separate.
+
+The preflight emits aggregate status and identities only. No
+clinical data, remote write, redistribution or publication is approved.
+To roll back, remove this selection, the catalogue check and its tests,
+then restore the prior source bindings. Keep earlier receipts.

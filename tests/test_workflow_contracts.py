@@ -389,7 +389,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
-                                             "accc-site-years", "qld-ed-quarters", "dea-jasper"])
+                                             "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
+                                             "adii-fnq"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -425,14 +426,17 @@ class MaintenanceProfileTests(unittest.TestCase):
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
-                                     if key != "ookla-2025q1") + ")")
+                                     if key not in ("ookla-2025q1", "adii-fnq")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-09-20261219/ed-activity/source-lock.json",
                       workflow["on"]["pull_request"]["paths"])
-        for watched in ("tools/jasper_water.py", "tools/dea_water.py", "tests/test_jasper_water.py",
+        for watched in ("tools/mbs_modality_support.py", "tests/test_mbs_modality_support.py",
+                        "tools/health_atlas_readiness.py",
+                        "conductor/verification/track-09-20261219/mbs-modality/source-lock.json",
+                        "tools/jasper_water.py", "tools/dea_water.py", "tests/test_jasper_water.py",
                         "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json",
                         "conductor/verification/continuation-20261218/hazards/jasper/protocol.json",
                         "conductor/verification/continuation-20261218/hazards/jasper/control.json"):
@@ -444,6 +448,15 @@ class MaintenanceProfileTests(unittest.TestCase):
                       workflow["on"]["pull_request"]["paths"])
         self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
         self.assertEqual(step["run"], 'python -I -B tools/verify_archive_packet.py "$GROUP"')
+        dashboard = "tools/verify_adii_dashboard.py"
+        for watched in (dashboard, "tools/adii_lga.py", "tests/test_adii_lga.py",
+                        "conductor/protocols/track07-adii-2024-lock.json",
+                        "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        regional, = [s for s in steps if dashboard in s.get("run", "")]
+        self.assertEqual(regional["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'adii-fnq'")
+        self.assertEqual(regional["run"], "python -I -B tools/verify_adii_dashboard.py")
+        self.assertNotIn("env", regional)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
@@ -543,6 +556,206 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertNotIn(data, receipt.read_bytes())
                     self.assertNotIn("example.invalid", receipt.read_text())
                     self.assertEqual(list(root.iterdir()), [receipt])
+
+    @staticmethod
+    def medicare_example():
+        from tools import mbs_modality_support as mbs
+
+        package = "c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b"
+        lock = json.loads((mbs.EVIDENCE / "source-lock.json").read_bytes())
+        known = {x["id"]: x for x in lock["sources"]}
+        records = []
+        for period in (*mbs.MONTHS, "2026-H1"):
+            entry = known[period]
+            title = "Jan to Jun 2026" if period == "2026-H1" else f"{mbs.month_name(period)} {period[:4]}"
+            records.append(dict(id=entry["resource_id"], name=title + " - MBS Item Data",
+                                state="active", package_id=package, url=entry["url"], format="CSV",
+                                last_modified=entry["last_modified"], size=entry["bytes"]))
+        windows = {}
+        for n, (month, label) in enumerate((
+                ("2023-11", "November 2023"), ("2023-12", "December 2023"), ("2024-01", "January 2024"),
+                ("2024-09", "September 2024"), ("2024-10", "October 2024"), ("2024-11", "November 2024"))):
+            identity = f"12345678-1111-4111-8111-12345678901{n}"
+            file = label.lower().replace(" ", "-") + "-mbs-item-data.csv"
+            url = f"https://data.gov.au/data/dataset/{package}/resource/{identity}/download/{file}"
+            records.append(dict(id=identity, name=label + " - MBS Item Data", state="active",
+                                package_id=package, format="CSV", url=url, size=7300))
+            windows[month] = identity
+        return dict(success=True, result=dict(id=package, organization=dict(name="servicesaustralia"),
+                    state="active", archived=False, private=False, unpublished=False, isopen=False,
+                    license_title="Creative Commons Attribution 3.0 Australia",
+                    license_url="http://creativecommons.org/licenses/by/3.0/au/",
+                    notes="excludes 61506 to 61649", resources=records, num_resources=len(records))), windows
+
+    def test_medicare_only_selects_reviewed_access_and_catalogue_records(self):
+        from dataclasses import replace
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        path = verify.ROOT / "conductor/verification/track-09-20261219/mbs-modality/source-lock.json"
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), reader.MBS_LOCK)
+        entries = {row["id"]: row for row in json.loads(path.read_bytes())["sources"]}
+        rows = reader.medicare_references()
+        self.assertEqual([r.name for r in rows],
+                         ["cc_au", "landing", "data_terms", "sa_terms", "sa_scope", "catalogue"])
+        for row in rows:
+            entry = entries[row.name]
+            self.assertEqual((row.url, row.size, row.digest), (entry["url"], entry["bytes"], entry["sha256"]))
+            args = reader.command(row, Path("response"))
+            self.assertEqual(args[args.index("--max-redirs") + 1], "0")
+            self.assertFalse(row.url.lower().endswith((".csv", ".xml", ".xlsx")))
+        with (tempfile.TemporaryDirectory() as temp, patch.dict(reader.os.environ, {}, clear=True),
+              patch.object(reader, "fetch") as fetch):
+            root = Path(temp)
+            with self.assertRaises(ValueError):
+                reader.main("sa-mbs-months")
+            for bad in (rows[:-1], rows[1:], rows[::-1], rows + rows[-1:],
+                        [*rows[:-1], replace(rows[-1], digest="0" * 64)]):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt.json", {"source": "sa-mbs-months"}, root)
+            with self.assertRaises(ValueError):
+                reader.observe(rows[0], root, screen="sa-mbs-months")
+            fetch.assert_not_called()
+
+    def test_medicare_catalogue_checks_six_named_months_without_claiming_service_dates(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        def inspect(doc):
+            return reader.medicare_months(json.dumps(doc).encode())
+
+        item, expected = self.medicare_example()
+        self.assertEqual(inspect(item), expected)
+        for mask in range(64):
+            sample = deepcopy(item)
+            obj = sample["result"]
+            allowed = {k: (v if mask & 1 << n else None) for n, (k, v) in enumerate(expected.items())}
+            obj["resources"] = [r for r in obj["resources"] if r["id"] not in expected.values()
+                                or r["id"] in allowed.values()][::-1]
+            obj["num_resources"] = len(obj["resources"])
+            self.assertEqual(inspect(sample), allowed)
+        for key, wrong in (("id", "unknown"), ("organization", {}), ("isopen", True),
+                           ("private", True), ("unpublished", True), ("archived", 0),
+                           ("license_url", "other"), ("license_title", "other"),
+                           ("num_resources", 18), ("num_resources", 19.), ("notes", "")):
+            broken = deepcopy(item)
+            broken["result"][key] = wrong
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                inspect(broken)
+        last = item["result"]["resources"][-1]
+        for n, change in ((0, {"size": 0}), (-1, {"id": "unknown"}), (-1, {"format": "PDF"}),
+                          (-1, {"name": "Other"}), (-1, {"size": True}), (-1, {"size": 0}),
+                          (-1, {"package_id": "other"}), (-1, {"state": "withdrawn"}),
+                          (-1, {"url": last["url"] + "?x=1"}),
+                          (-1, {"url": last["url"].replace("november", "december")}),
+                          (-1, {"url": last["url"].replace("https:", "http:")})):
+            broken = deepcopy(item)
+            broken["result"]["resources"][n].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                inspect(broken)
+        for change in ({}, {"id": "00000000-2111-4111-8111-123456789012"},
+                       {"name": "other", "url": last["url"].replace("november", "%6eovember")}):
+            broken = deepcopy(item)
+            broken["result"]["resources"].append({**last, **change})
+            broken["result"]["num_resources"] += 1
+            with self.assertRaises(ValueError):
+                inspect(broken)
+        for raw in (b"{}", b"[]", b'{"x":1,"x":1}', b'{"x":NaN}', b'{"x":1e400}', b"{"):
+            with self.assertRaises(ValueError):
+                reader.medicare_months(raw)
+
+    def test_medicare_rejects_conflicting_claims_before_mapping(self):
+        from tools import verify_archive_packet as reader
+
+        for at in ("root", "result", "resource"):
+            for key, value in (("error", "failed"), ("errors", ["failed"]),
+                               ("exceededTransferLimit", True), ("exceededTransferLimit", 0),
+                               ("success", False)):
+                doc, _ = self.medicare_example()
+                result = doc["result"]
+                level = {"root": doc, "result": result, "resource": result["resources"][-1]}[at]
+                level[key] = value
+                with self.subTest(at=at, key=key, value=value), self.assertRaises(ValueError):
+                    reader.medicare_months(json.dumps(doc).encode())
+        for note in (["61506 to 61649"], {"61506 to 61649": False}, "includes 61506 to 61649"):
+            doc, _ = self.medicare_example()
+            doc["result"]["notes"] = note
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                reader.medicare_months(json.dumps(doc).encode())
+        for index in (0, 12):
+            for replacement in ({}, {"name": "other"}, {"url": "https://example.invalid/other"}):
+                doc, _ = self.medicare_example()
+                obj = doc["result"]
+                original = obj["resources"][index]
+                other = "00000000-2111-4111-8111-123456789012"
+                extra = dict(original, id=other, url=original["url"].replace(original["id"], other))
+                obj["resources"].append({**extra, **replacement})
+                obj["num_resources"] += 1
+                with self.subTest(index=index, changed=replacement), self.assertRaises(ValueError):
+                    reader.medicare_months(json.dumps(doc).encode())
+        doc, _ = self.medicare_example()
+        first = doc["result"]["resources"][0]
+        first["size"] = float(first["size"])
+        with self.subTest(size=first["size"]), self.assertRaises(ValueError):
+            reader.medicare_months(json.dumps(doc).encode())
+        for alias in ("resource", "re%73ource", "RESOURCE"):
+            doc, _ = self.medicare_example()
+            result = doc["result"]
+            last = result["resources"][-1]
+            url = last["url"].rsplit("/", 1)[0].replace("/resource/", "/" + alias + "/")
+            result["resources"].append(dict(last, id="00000000-2111-4111-8111-123456789012",
+                                             name="unrelated", url=url + "/alternative.csv"))
+            result["num_resources"] += 1
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                reader.medicare_months(json.dumps(doc).encode())
+
+    def test_medicare_catalogue_requires_exact_rights_and_all_reviewed_editions(self):
+        from tools import verify_archive_packet as reader
+        from dataclasses import replace
+        from unittest.mock import patch
+
+        originals = reader.medicare_references()
+        for drift in [None, "ambiguous", "missing", *(r.name for r in originals)]:
+            doc, wanted = self.medicare_example()
+            if drift == "ambiguous":
+                doc["result"]["isopen"] = True
+            if drift == "missing":
+                doc["result"]["resources"].pop()
+                doc["result"]["num_resources"] -= 1
+            bodies = {r.name: b"private fixture" for r in originals}
+            bodies["catalogue"] = json.dumps(doc).encode()
+            rows = [replace(r, size=len(bodies[r.name]), digest=hashlib.sha256(bodies[r.name]).hexdigest())
+                    for r in originals]
+
+            def fetch(asset, path):
+                body = bodies[asset.name]
+                path.write_bytes(body[::-1] if drift == asset.name else body)
+                return subprocess.CompletedProcess([], 0, b"200")
+
+            with (self.subTest(drift=drift), tempfile.TemporaryDirectory() as temp,
+                  patch.object(reader, "medicare_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch) as calls,
+                  patch.object(reader, "medicare_months", wraps=reader.medicare_months) as inspect):
+                root = Path(temp)
+                output = root / "receipt.json"
+                code = reader.check(rows, output, {"source": "sa-mbs-months"}, root)
+                self.assertEqual(code, int(drift is not None))
+                self.assertEqual([call.args[0] for call in calls.call_args_list], rows)
+                self.assertEqual(inspect.call_count, int(drift in (None, "ambiguous", "missing")))
+                self.assertEqual(list(root.iterdir()), [output])
+                result = json.loads(output.read_bytes())
+                for key in ("publication_authorised", "analytical_admission", "source_exact",
+                            "service_dates_identified", "redistribution_authorised"):
+                    self.assertIs(result[key], False)
+                self.assertEqual(result["hub_bytes_uploaded"], 0)
+                self.assertEqual(result["mbs_lock_sha256"], reader.MBS_LOCK)
+                self.assertNotIn("private fixture", output.read_text())
+                self.assertNotIn("https://", output.read_text())
+                if drift in (None, "missing"):
+                    self.assertEqual(result["month_resources"],
+                                     wanted if not drift else {**wanted, "2024-11": None})
+                else:
+                    self.assertIsNone(result["month_resources"])
 
     def test_jasper_metadata_selection_rejects_any_other_version_or_role(self):
         from tools import verify_archive_packet as reader
