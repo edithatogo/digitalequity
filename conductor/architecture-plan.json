@@ -3280,7 +3280,7 @@
       "id": "TRACK-25-PR-4",
       "track_id": "TRACK-25",
       "title": "Double exclusion and conditional decision portfolio",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-25-PR-1",
         "TRACK-17-PR-2"

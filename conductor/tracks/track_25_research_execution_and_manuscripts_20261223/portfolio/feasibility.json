@@ -1,0 +1,209 @@
+{
+  "schema_version": "0.1.0-draft",
+  "slice_id": "TRACK-25-PR-4",
+  "date_utc": "2026-12-26",
+  "scope": "AU_public_protocols_only",
+  "common_rules_sha256": "897ec29aa86c3bb0eeb7cb6a43fb018ba1c35684f174a07312f1772e8702e948",
+  "real_data_executed": false,
+  "scientific_admission": false,
+  "publication_authorised": false,
+  "care_approval": false,
+  "new_data_acquired": false,
+  "emails_sent": 0,
+  "empirical_outputs": {
+    "causal_status": "not_estimable",
+    "economic_status": "not_estimable",
+    "causal_effect": null,
+    "qaly_gain": null,
+    "icer": null
+  },
+  "protocols": [
+    {
+      "id": "02",
+      "protocol_sha256": "3d62d2442542a6a03a2524cc8cb1a854adbfd1ac43f0b5b7a7b8328808b9fb17",
+      "owner_tracks": [
+        "TRACK-07",
+        "TRACK-09",
+        "TRACK-13",
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "execution_limit": "feasibility_only",
+      "empirical_execution": false,
+      "missing_inputs": [
+        "LGA boundary edition and exact crosswalk",
+        "Dated GP availability and population origins",
+        "Observed route validation and paired network support"
+      ],
+      "evidence": [
+        "verification/track-25-20261226/pr1-protocol-decision.json",
+        "verification/public-replay-20261226/reproduction.json",
+        "verification/track-13-20261220/verification.json",
+        "verification/archive-inventory-20261226/coverage.json"
+      ]
+    },
+    {
+      "id": "03",
+      "protocol_sha256": "8a8d964bb659eb434482a93d8adde3f03eb2a2d33c5170e3d74e51ea076b820c",
+      "owner_tracks": [
+        "TRACK-11",
+        "TRACK-17",
+        "TRACK-20",
+        "TRACK-23"
+      ],
+      "execution_limit": "scenario_only",
+      "empirical_execution": false,
+      "missing_inputs": [
+        "Decision-specific joint uncertainty",
+        "Credible observation model, design cost and delay",
+        "Eligible service change and project costs"
+      ],
+      "evidence": [
+        "verification/track-17-20261222/pr2-voiage-decision-analytics.json",
+        "verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json",
+        "verification/track-11-20261220/upstream-reconciliation.json",
+        "protocols/track-11-study-readiness-20261220.json",
+        "protocols/track-11-conditional-economics-20261220.json"
+      ]
+    },
+    {
+      "id": "04",
+      "protocol_sha256": "48dad88cff0b57641e320b4c53eb1c05f38e9ee96ce77123268a211e52d74d0f",
+      "owner_tracks": [
+        "TRACK-07",
+        "TRACK-09",
+        "TRACK-17",
+        "TRACK-23"
+      ],
+      "execution_limit": "feasibility_only",
+      "empirical_execution": false,
+      "missing_inputs": [
+        "Common multi-year SA3 Access support",
+        "Independent spatial and temporal validation"
+      ],
+      "evidence": [
+        "verification/track-17-20261222/pr3-quasi-experimental-mars.json",
+        "verification/public-replay-20261226/reproduction.json",
+        "verification/track-13-20261220/verification.json"
+      ]
+    },
+    {
+      "id": "05",
+      "protocol_sha256": "c933fd132202b0ee3e437ae4849703d1400fe929495f6a865d15390d97e2c9cc",
+      "owner_tracks": [
+        "TRACK-08",
+        "TRACK-12",
+        "TRACK-13",
+        "TRACK-19",
+        "TRACK-22",
+        "TRACK-23"
+      ],
+      "execution_limit": "scenario_only",
+      "empirical_execution": false,
+      "missing_inputs": [
+        "Matched operator, power, transport and service intervals",
+        "Independent at-risk and restoration denominators"
+      ],
+      "evidence": [
+        "verification/track-12-20261219/protocol.json",
+        "verification/track-12-20261221/qualification.json",
+        "verification/track-12-outage-validation-20261221/README.md",
+        "verification/track-19-20261222/pr3-kairos-populate-fnq-twin.json"
+      ]
+    },
+    {
+      "id": "06",
+      "protocol_sha256": "98d60dda809a6fa7d83e00f2d3c73b8f092d18dbe2322f2971a802312f7cb314",
+      "owner_tracks": [
+        "TRACK-07",
+        "TRACK-08",
+        "TRACK-09",
+        "TRACK-11",
+        "TRACK-17",
+        "TRACK-22",
+        "TRACK-23"
+      ],
+      "execution_limit": "feasibility_only",
+      "empirical_execution": false,
+      "missing_inputs": [
+        "Local dependence, anticipation and service timing",
+        "Month-of-service SA3 panel and appropriate comparison",
+        "Independent assignment and spillover evidence"
+      ],
+      "evidence": [
+        "verification/track-08-20261219/reconciliation.json",
+        "verification/track-08-20261221/kmz-intake.json",
+        "verification/track-17-20261222/pr3-quasi-experimental-mars.json",
+        "verification/archive-inventory-20261226/coverage.json",
+        "protocols/track-11-study-readiness-20261220.json",
+        "protocols/track-11-conditional-sap-20261220.json"
+      ]
+    },
+    {
+      "id": "07",
+      "protocol_sha256": "1659a986497d3707064a11d183678f9429f1b8c991b61164916b0dd179f6da3f",
+      "owner_tracks": [
+        "TRACK-11",
+        "TRACK-17",
+        "TRACK-20",
+        "TRACK-23"
+      ],
+      "execution_limit": "scenario_only",
+      "empirical_execution": false,
+      "missing_inputs": [
+        "Admitted subgroup effects and utility mapping",
+        "Resource prices, displacement shares and follow-up",
+        "Joint outcome and cost uncertainty"
+      ],
+      "evidence": [
+        "verification/track-17-20261222/pr2-voiage-decision-analytics.json",
+        "verification/track-11-20261220/upstream-reconciliation.json",
+        "verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json",
+        "protocols/track-11-study-readiness-20261220.json",
+        "protocols/track-11-conditional-economics-20261220.json"
+      ]
+    }
+  ],
+  "held_requirements": {
+    "causal": {
+      "operational_timing": "insufficient",
+      "comparison_support": "missing",
+      "independent_clusters": "missing",
+      "pre_intervention_outcomes": "insufficient",
+      "outcome_comparability": "insufficient",
+      "positivity": "missing",
+      "spillovers_and_reversals": "missing",
+      "reviewed_estimand": "missing",
+      "reviewed_design": "missing"
+    },
+    "economic": {
+      "identified_effects": "missing",
+      "resource_quantities": "insufficient",
+      "unit_costs_and_price_year": "insufficient",
+      "perspective_and_horizon": "missing",
+      "discounting": "missing",
+      "outcome_utility_mapping": "missing",
+      "joint_uncertainty": "missing",
+      "reviewed_economic_protocol": "missing"
+    }
+  },
+  "evidence_sha256": {
+    "protocols/track-11-conditional-economics-20261220.json": "2b52cd0df72f00a96e1f16438ed7132a02f2acf1e24b52d3f00a5b5106e3b14c",
+    "protocols/track-11-conditional-sap-20261220.json": "c15b78d339a0aa2781fbb2f0a8d11d414b17b57e6807f0ceaa1df94c48b6e60a",
+    "protocols/track-11-study-readiness-20261220.json": "9a56c3132bb70e0f9df54311f6c73a514790bb11b3546f8a95f8d95c384ddcd3",
+    "verification/archive-inventory-20261226/coverage.json": "7b469de8d42a4b84bcdacabfc9ed9209077b5062a2fceeed1a2ac12fec8718b0",
+    "verification/public-replay-20261226/reproduction.json": "fff61e06de99c1502dfb920e771d7df8ecb3abcc0971b7ebe0b49f8ec4fa8071",
+    "verification/track-08-20261219/reconciliation.json": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164",
+    "verification/track-08-20261221/kmz-intake.json": "b39cb01a4398075c878c29a7aafd3aa109bf0dc5dfffa127bd7d66cb01f5bb14",
+    "verification/track-11-20261220/upstream-reconciliation.json": "f91799a8d10e2d45802d89b00af25db290f9291e56b0f9e3aaa8d1b5a53c5ddc",
+    "verification/track-12-20261219/protocol.json": "169cfed6a241298d61c15731d57d9c6cd157119fe9441c799f2264c33e6e5ad7",
+    "verification/track-12-20261221/qualification.json": "eb80c0e8db9eca7c38d34cf9840252a83d201d46b683ec94ac842c6c1cdf0c00",
+    "verification/track-12-outage-validation-20261221/README.md": "a71812aef65dd814baf4aebcfac19973942eb8572e82f64d7f092901c283651e",
+    "verification/track-13-20261220/verification.json": "d0ad8e47c66ba07cabf088b17515dd107340555612acd7f289e83808e681ec9e",
+    "verification/track-17-20261222/pr2-voiage-decision-analytics.json": "14c9bc018baea5328e978c59967bc566a181d35930e4b85bfd5f75f6904da723",
+    "verification/track-17-20261222/pr3-quasi-experimental-mars.json": "83551ead57e12ff8128223ade9fa526f135763cc493a839681241702a729d641",
+    "verification/track-19-20261222/pr3-kairos-populate-fnq-twin.json": "163657130efb7b2345cf37aff375ef6c38a1025b53f84e504493ad88efe0012b",
+    "verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json": "e56d831eb27b581105ebeabb1d945b30adbf91b6bab366d1272cc50379aea4ee",
+    "verification/track-25-20261226/pr1-protocol-decision.json": "7c6282d65472444f27ed8f5d0f82077a4c97f396f726421fc1fc56ed9701bf00"
+  }
+}

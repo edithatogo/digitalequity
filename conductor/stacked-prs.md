@@ -252,7 +252,7 @@ require the named accepted bounded receipts. TRACK-24 is not assigned here.
 | TRACK-25-PR-1 | Protocol and novelty/feasibility review | TRACK-10-PR-3, TRACK-14-PR-3 | completed · [#151](./verification/track-25-20261226/pr1-protocol-decision.json) · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
 | TRACK-25-PR-2 | Bounded reproducible analytical snapshot | TRACK-25-PR-1 | in_progress · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) · [bounded replay](./verification/public-replay-20261226/README.md) |
 | TRACK-25-PR-3 | First manuscript and atlas release package | TRACK-25-PR-2 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
-| TRACK-25-PR-4 | Double exclusion and conditional decision portfolio | TRACK-25-PR-1, TRACK-17-PR-2 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
+| TRACK-25-PR-4 | Double exclusion and conditional decision portfolio | TRACK-25-PR-1, TRACK-17-PR-2 | in_progress · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
 | TRACK-26-PR-1 | Minimal temporal graph contracts and projection | TRACK-15-PR-6 | new; [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
 | TRACK-26-PR-2 | Bounded graph research demonstration | TRACK-26-PR-1 | new; [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
 | TRACK-26-PR-3 | Conditional hybrid retrieval benchmark and decision | TRACK-26-PR-2 | new; [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
