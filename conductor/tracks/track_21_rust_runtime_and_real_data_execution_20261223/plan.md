@@ -67,6 +67,9 @@ Actual public-source execution occurs entirely within GitHub Actions.
   [Two main runs](../../verification/tabular-replay-20261226/README.md)
   at the received #162 revision agreed on all 44 published cells.
   This covers the report transform only. The atlas remains separate.
-- [ ] Enable real PMTiles generation and DuckDB-Wasm offline query execution in
+- [~] Enable real PMTiles generation and DuckDB-Wasm offline query execution in
   `tools/australian-atlas/` without adding a fourth storage tier to
   `src/medallion.rs`.
+  [The vector writer](../../../tools/australian-atlas/README.md#build-and-verify-a-complete-pmtiles-v3-archive)
+  checks a complete archive at three zoom levels on an invented layout.
+  Query execution and publication decisions remain separate.

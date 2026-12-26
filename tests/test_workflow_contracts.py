@@ -175,7 +175,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence",
                                                   "track20-paignia-evidence", "track20-kairos-evidence"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
-            "track21-silver-qualification": {"track21-silver-evidence"},
+            "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
             "standards-automation": {"cargo-inventory", "rust-lcov", "intake", "mutation", "scorecard",
                                      "maintenance-results"},
@@ -726,7 +726,30 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(set(workflow["on"]), {"pull_request", "workflow_dispatch"})
         self.assertNotIn("secrets.", str(workflow))
         self.assertNotIn("id-token", str(workflow))
-        job, = workflow["jobs"].values()
+        self.assertEqual(set(workflow["jobs"]), {"synthetic-silver", "synthetic-atlas"})
+        job = workflow["jobs"]["synthetic-silver"]
+        tiles = workflow["jobs"]["synthetic-atlas"]
+        self.assertEqual(tiles["if"], job["if"])
+        self.assertNotIn("permissions", tiles)
+        self.assertNotIn("needs", tiles)
+        self.assertFalse(any("continue-on-error" in step for step in tiles["steps"]))
+        self.assertFalse(any("if" in step for step in tiles["steps"][:-1]))
+        checkout, = [s for s in tiles["steps"] if s.get("uses", "").startswith("actions/checkout@")]
+        self.assertEqual(checkout["with"]["persist-credentials"], "false")
+        tile_script = "\n".join(s.get("run", "") for s in tiles["steps"])
+        for text in ("npm ci", "--ignore-scripts", "tests/test_track18_australian_atlas.py",
+                     "build_tiles.py --offline", "verify-tiles.mjs", "synthetic-areas.pmtiles",
+                     "tests/verify_track21_tiles.py --offline", 'test -s "$summaries/writer.json"',
+                     'test -s "$summaries/reader.json"', 'cmp "$summaries/writer.json" "$out/receipt.json"'):
+            self.assertIn(text, tile_script)
+        upload = tiles["steps"][-1]
+        self.assertEqual(upload.get("if"), "always()")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+        self.assertTrue(upload["uses"].startswith("actions/upload-artifact@"))
+        self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/atlas-summary/")
+        for path in ("tools/australian-atlas/**", "frontier/australian_atlas.py",
+                     "tests/test_track18_australian_atlas.py", "tests/verify_track21_tiles.py"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
         self.assertNotIn("permissions", job)
         for predicate in ("github.repository == 'edithatogo/digitalequity'",
                           "github.repository_id == '1497110892'",
@@ -785,7 +808,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
                                                   "kairos-parity"},
             "outcomes-estimator": {"estimator"},
-            "track21-silver-qualification": {"synthetic-silver"},
+            "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},
             "standards-events": {"label", "observe-startup", "startup"},
             "repository-maintenance": {"source-contract", "continuation-contracts", "ci-observation"},
@@ -808,7 +831,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                     observed.setdefault(path.stem, set()).add(name)
                     self.assertTrue(runs)
                     probe = steps[runs[0]]
-                    if (path.stem, name) == ("native-qualification", "linux"):
+                    if (path.stem, name) in {("native-qualification", "linux"),
+                                             ("track21-silver-qualification", "synthetic-atlas")}:
                         self.assertEqual(uses, [])
                         self.assertEqual(job["container"]["image"],
                                          "python:3.15.1-slim-trixie@sha256:"
