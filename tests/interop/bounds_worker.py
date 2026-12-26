@@ -24,7 +24,11 @@ def run():
 
     raw = Path("input.arrow").read_bytes()
     header = Path("request.json").read_bytes()
-    schema = json.loads(Path(__file__).with_name("bounds.schema.json").read_bytes())
+    if sys.argv[1:] not in ([], ["--known-path-coverage"]):
+        raise ValueError("unknown comparison")
+    known_path = bool(sys.argv[1:])
+    contract = "bounds-known.schema.json" if known_path else "bounds.schema.json"
+    schema = json.loads(Path(__file__).with_name(contract).read_bytes())
     expected = {key: val["const"] for key, val in schema["properties"].items() if "const" in val}
     expected.update(role="request", ipc_sha256=digest(raw), request_sha256=None)
     if header != encode(expected):
@@ -54,6 +58,9 @@ def run():
         raise ValueError("unisolated provider")
     modules = {str(f.relative_to(root.parent.parent)): hashlib.sha256(f.read_bytes()).hexdigest()
                for f in root.rglob("*.py")}
+    if known_path:
+        from moderndid.didhonest.fixed_length_ci import folded_normal_quantile
+
     answers = []
     for method, pre, post, h, m in cases:
         compute = {"smoothness": didhonest.compute_identified_set_sd,
@@ -68,9 +75,20 @@ def run():
             pair = [None, None]
         elif not all(map(math.isfinite, pair)):
             raise ValueError("partial or invalid provider endpoint")
-        answers.append(dict(id=len(answers), lower=pair[0], upper=pair[1]))
+        answer = dict(id=len(answers), lower=pair[0], upper=pair[1])
+        if known_path:
+            radius = None
+            if pair[0] is not None:
+                bias = (pair[1] - pair[0]) / 2
+                radius = float(folded_normal_quantile(expected["confidence"], mu=bias, sd=expected["post_se"]))
+                if bias < 0 or not math.isfinite(radius) or radius <= 0:
+                    raise ValueError("invalid critical value")
+            answer["folded_radius"] = radius
+        answers.append(answer)
     fields = pa.schema([pa.field("id", pa.uint32(), nullable=False),
                         pa.field("lower", pa.float64()), pa.field("upper", pa.float64())])
+    if known_path:
+        fields = fields.append(pa.field("folded_radius", pa.float64()))
     with pa.ipc.new_file("output.arrow", fields) as writer:
         writer.write_table(pa.Table.from_pylist(answers, schema=fields))
     response = dict(expected, role="response", request_sha256=digest(header),

@@ -81,3 +81,53 @@ restrictions, confidence set procedures, data admission and identification
 remain separate. Keep the offline reference and both Track 11 holds.
 Roll back the new check and worker together if the source or solver
 changes. Preserve the empty-set correction independently.
+
+## Known-path coverage
+
+Choose `--known-path-coverage` for the additional check. The
+[version 2 contract](../tests/interop/bounds-known.schema.json)
+binds the same 96 paths, a completely known pre-treatment path, a
+Gaussian sampling error with known standard deviation 0.125 on the
+last post-period estimate, and a 95% confidence level. The Arrow
+response adds one nullable double, `folded_radius`. Its missingness must
+match both endpoints. Version 1 remains available without this option.
+Both versions require the pinned release and the public promotion hold.
+
+For each feasible case write the enumerated interval as
+`[center − b, center + b]`. The observed center has Gaussian error
+because the pre-treatment coefficients are fixed. Track 17 adds the
+usual two-sided normal margin to both ends. Its half-width is
+`b + 1.959963984540054 × 0.125`. This covers the entire true identified
+set with probability 0.95 under these assumptions.
+
+Coverage of a single possible effect is smallest at either endpoint.
+For a proposed half-width `r` the minimum is
+
+```text
+Φ((r − b) / 0.125) − Φ((−r − b) / 0.125)
+```
+
+Here Φ is the standard normal cumulative distribution. For a point closer
+to the center, less probability lies outside the interval because the
+normal density decreases with distance from its mean. The pinned
+ModernDiD `folded_normal_quantile` function supplies the radius for
+which the displayed expression is 0.95. Evaluate the two omitted tails
+separately using the complementary error function. Require absolute error
+below 1e-10 in the probability and at most 1e-12 at each local interval
+endpoint. Check the local decision about zero separately.
+
+The 27 singleton sets have equal radii. The conservative interval is
+strictly wider for the 54 nonzero widths. Across the feasible design,
+the worst endpoint coverage of the local interval ranges from 0.95 to
+0.975 at reporting precision. All 15 incompatible paths must retain
+null endpoints, null radius and no decision about zero. These checks
+do not apply to uncertain earlier estimates. They exercise one critical
+value function. `confidence_sets_compared` stays false because neither
+the full ModernDiD optimization nor a full confidence-set procedure
+is reproduced. There is no empirical coverage claim.
+
+The receiving job runs version 2 twice, including a byte-for-byte
+receipt replay. To withdraw the extra check, restore the earlier
+worker and its consumer together, remove the second schema and
+restore the previous tests, receiving call and current bindings.
+Preserve both the original and the extended evidence.

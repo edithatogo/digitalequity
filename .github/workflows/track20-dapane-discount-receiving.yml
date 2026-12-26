@@ -36,6 +36,7 @@ on:
       - 'tests/verify_track20_bounds.py'
       - 'tests/interop/bounds_worker.py'
       - 'tests/interop/bounds.schema.json'
+      - 'tests/interop/bounds-known.schema.json'
       - 'tests/interop/moderndid.lock'
       - 'tests/verify_track20_mars.py'
       - 'tests/interop/mars.schema.json'
@@ -456,14 +457,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          provider=(--provider-root .provider-moderndid --provider-python "$RUNNER_TEMP/bounds/bin/python")
+          provider=(--known-path-coverage --provider-root .provider-moderndid --provider-python "$RUNNER_TEMP/bounds/bin/python")
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-bounds.json" stdout \
             python -I -B tests/verify_track20_bounds.py "${provider[@]}"
           python -I -B tests/verify_track20_bounds.py "${provider[@]}" --check-receipt "$RUNNER_TEMP/track20-bounds.json"
           python -I -B tests/test_track17_quasi_experimental.py \
             Track17QuasiExperimentalTests.test_incompatible_smoothness_is_an_empty_plugin_set \
             Track17QuasiExperimentalTests.test_identified_set_oracles_and_null_refusals \
-            Track17QuasiExperimentalTests.test_scenario_exchange_is_typed_ordered_and_held
+            Track17QuasiExperimentalTests.test_scenario_exchange_is_typed_ordered_and_held \
+            Track17QuasiExperimentalTests.test_known_pre_coverage_checks_each_folded_radius_and_local_interval \
+            Track17QuasiExperimentalTests.test_known_pre_exchange_has_a_separate_held_version
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
