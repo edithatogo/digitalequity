@@ -55,6 +55,12 @@ passing interop parity receipt verified).
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
+  [Household fitting](../../../docs/household-fitting.md) checks the local
+  count margins, convergence and integer allocation before a provider
+  comparison. Preserve distinct integerisation policies.
+  The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
+  units and replay for the local example. Provider valuation and policy
+  outcomes remain unqualified.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.

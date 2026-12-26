@@ -1,0 +1,66 @@
+{
+  "analytical_admission": false,
+  "event": "workflow_dispatch",
+  "git_revision": "a19a6398cb9ba502f307380de63a3c2fe033d915",
+  "hub_bytes_uploaded": 0,
+  "observations": [
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 228000896,
+      "expected_sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+      "http_status": "503",
+      "id": "ABS_ASGS2021_MB",
+      "kind": "original"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 100630598,
+      "expected_sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+      "http_status": "503",
+      "id": "ABS_ASGS2021_SA1",
+      "kind": "original"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 50678443,
+      "expected_sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+      "http_status": "503",
+      "id": "ABS_ASGS2021_SA2",
+      "kind": "original"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 15147466,
+      "expected_sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+      "http_status": "503",
+      "id": "ABS_MB_COUNTS2021",
+      "kind": "original"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 98540,
+      "expected_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "http_status": "503",
+      "id": "ABS_GEO_TERMS",
+      "kind": "terms"
+    }
+  ],
+  "packets": {
+    "hf-raw-archive-intake-20261223.json": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",
+    "hf-raw-archive-intake-tranche2-20261223.json": "bbc06c6563036a36182ed8de7b503a79b245615e9bc77089cdfc0cb674a7613a"
+  },
+  "publication_authorised": false,
+  "run_attempt": "1",
+  "run_id": "51940392541",
+  "schema_version": "1.0.0",
+  "source": "abs-geography",
+  "source_exact": false,
+  "status": "packet_incomplete_or_changed",
+  "support_exact": null,
+  "terms_exact": false
+}

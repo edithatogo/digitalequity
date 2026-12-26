@@ -1,0 +1,66 @@
+{
+  "analytical_admission": false,
+  "event": "workflow_dispatch",
+  "git_revision": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+  "hub_bytes_uploaded": 0,
+  "observations": [
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 585021,
+      "expected_sha256": "af10d71875bf39e350960fd92babd6287362ef2916425962ac053e5448f35045",
+      "http_status": "403",
+      "id": "AIHW_PHE229_20260618",
+      "kind": "original"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 4279,
+      "expected_sha256": "80b619969a6cc9bf28a1430ab7c8b7384eb0916c61a3f1f3b45ff1f37b01a23e",
+      "http_status": "403",
+      "id": "AIHW_metadata",
+      "kind": "support"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 111559,
+      "expected_sha256": "08cfd61a5cd36d787b6f2b2cf0877f0722a79e9d1880dc06dd7615e7f50aaaf4",
+      "http_status": "403",
+      "id": "AIHW_terms",
+      "kind": "terms"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 72988,
+      "expected_sha256": "7efcb7f6a27e83b6a157ed054fcff9f73cf83283d684d356f6e4e13453205a90",
+      "http_status": "400",
+      "id": "AIHW_definitions",
+      "kind": "support"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 35078,
+      "expected_sha256": "229fca85f8e0a98719eef60516602c495e1faa28be4b1318b0f6a0e26f81c8ac",
+      "http_status": "400",
+      "id": "AIHW_definitions_terms",
+      "kind": "terms"
+    }
+  ],
+  "packets": {
+    "hf-raw-archive-intake-20261223.json": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",
+    "hf-raw-archive-intake-tranche2-20261223.json": "bbc06c6563036a36182ed8de7b503a79b245615e9bc77089cdfc0cb674a7613a"
+  },
+  "publication_authorised": false,
+  "run_attempt": "1",
+  "run_id": "51938814022",
+  "schema_version": "1.0.0",
+  "source": "aihw-deaths",
+  "source_exact": false,
+  "status": "packet_incomplete_or_changed",
+  "support_exact": false,
+  "terms_exact": false
+}

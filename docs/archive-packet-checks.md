@@ -47,6 +47,10 @@ when all checks pass. An independent readback from an immutable Hub
 revision remains necessary. There is no write credential, transfer,
 scientific approval or permission to use suppressed or CARE-held data.
 
+The [26 December attempts](../conductor/verification/packet-checks-20261226/README.md)
+cover 22 distinct objects. Three PHIDU objects matched. Its terms page
+differed and no group cleared the check.
+
 Run the synthetic tests under `make verify VERIFY_PROFILES=contracts`.
 Revert the four choices, reader, tests and forward hashes together to
 withdraw this extension. Keep prior receipts and both packet editions.
