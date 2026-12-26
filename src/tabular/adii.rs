@@ -28,7 +28,12 @@ fn read_panel(bytes: &[u8]) -> Result<DataFrame> {
     let names = ["geography_code", "metric", "value"]
         .into_iter()
         .chain(SUPPORT.iter().map(|pair| pair.0));
-    ensure!(meta.schema.len() == 10, "wrong column count");
+    // The name-indexed schema collapses duplicate names. Check the physical
+    // fields before handing a batch to Polars.
+    ensure!(
+        meta.schema.len() == 10 && meta.ipc_schema.fields.len() == 10,
+        "wrong or duplicate ADII columns"
+    );
     for (field, expected) in meta.schema.iter_values().zip(names) {
         ensure!(field.name.as_str() == expected, "unexpected ADII column");
         let kind = if expected == "value" {

@@ -119,6 +119,9 @@ def compare(binary, report=None, readback=None):
             exchange(silver.drop(["support"]), "schema", reject=True)
             exchange(silver.slice(0, 0), "empty", reject=True)
             exchange(silver.set_column(2, "value", pa.array(range(44))), "dtype", reject=True)
+            for name in ("value", "geography_code", "status"):
+                duplicate = silver.append_column(name, silver.column(name))
+                exchange(duplicate, f"duplicate-{name}", reject=True)
             for i, (key, bad) in enumerate((
                 ("value", None), ("value", 12.34), ("value", float("nan")),
                 ("value", -0.1), ("value", 100.1), ("status", "suppressed"),
