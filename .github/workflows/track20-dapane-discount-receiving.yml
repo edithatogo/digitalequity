@@ -19,6 +19,11 @@ on:
       - 'frontier/paignia_*'
       - 'tests/test_track19_paignia_cofunding.py'
       - 'tests/verify_track20_paignia_consumer.py'
+      - 'frontier/kairos_populate_fnq_twin.py'
+      - 'tests/test_track19_kairos_populate_fnq_twin.py'
+      - 'tests/verify_track19_kairos_populate_fnq_interop.py'
+      - 'tests/verify_track20_kairos.py'
+      - 'tests/interop/kairos.rs'
 
 permissions:
   contents: read
@@ -217,5 +222,57 @@ jobs:
           path: |
             ${{ runner.temp }}/track20-paignia-consumer.json
             ${{ runner.temp }}/track20-paignia-consumer.log
+          if-no-files-found: error
+          retention-days: 14
+
+  kairos-parity:
+    if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: '1.99.1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: '3.15.1'
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Exercise the reference schedules and household scenarios
+        run: |
+          set -euo pipefail
+          python -I -B tests/test_track19_kairos_populate_fnq_twin.py
+          python -I -B tests/verify_track19_kairos_populate_fnq_interop.py
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/kairos
+          ref: 9cae22be79cd1eb103263bc1796fd174d6974378
+          path: .provider-kairos
+          persist-credentials: false
+          submodules: false
+      - name: Provision the merged provider lock
+        run: |
+          set -euo pipefail
+          test "$(git -C .provider-kairos rev-parse HEAD)" = 9cae22be79cd1eb103263bc1796fd174d6974378
+          echo '347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417  .provider-kairos/Cargo.lock' | sha256sum -c -
+          rustup toolchain install 1.99.1 --profile minimal
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/kairos-provision" CARGO_PROFILE_DEV_DEBUG=0
+          cargo build --locked --lib --jobs 2 -p kairo-ecs-des --manifest-path .provider-kairos/Cargo.toml
+      - name: Check exact dispatch order and replay offline
+        run: |
+          set -euo pipefail
+          export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-kairos-schedules.json" stdout \
+            python -I -B tests/verify_track20_kairos.py --provider-root .provider-kairos
+          python -I -B tests/verify_track20_kairos.py --check-receipt "$RUNNER_TEMP/track20-kairos-schedules.json"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: track20-kairos-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/track20-kairos-schedules.json
+            ${{ runner.temp }}/track20-kairos-schedules.log
           if-no-files-found: error
           retention-days: 14

@@ -2997,7 +2997,7 @@
       "id": "TRACK-20-PR-3",
       "track_id": "TRACK-20",
       "title": "Two-stage kairos, populate, mars & moderndid upstream cutover",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-17-PR-3",
         "TRACK-19-PR-3"
