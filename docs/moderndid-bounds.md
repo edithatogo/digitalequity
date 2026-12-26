@@ -19,6 +19,18 @@ inconsistent path but still printed endpoints by extrapolating its final
 slope. Consumers now receive null endpoints and a null exclusion decision.
 The minimum restriction admitting zero must also admit the past path.
 
+Use the full grid values and thresholds for decisions. The maximum is
+the last sorted value, even when two entries coincide to six decimals.
+Compare curvature using the submitted decimal path with no tolerance
+subtracted. Interval endpoints are displayed at six decimal places.
+Feasibility and zero exclusion use the unrounded values. Replay a positive
+threshold at full precision to avoid returning an infeasible value just
+below it. For noisy relative magnitudes, the critical value at zero can
+differ from the one used for every positive restriction. In this case
+`breakdown_m_robust_ci_open_at_zero` is true if every positive restriction
+admits zero while the zero-restriction interval excludes it. The reported
+infimum of zero is then unattained.
+
 When the earlier coefficients are known, the same check applies to the
 conditional interval. With noisy earlier estimates the estimated curvature
 can exceed the restriction on the true path. The conservative interval

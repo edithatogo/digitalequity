@@ -330,6 +330,55 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         self.assertIsNone(bad["max_m_summary"]["excludes_zero_id_set"])
         self.assertEqual(bad["breakdown_m_identified_set"], 2.5)
 
+    def test_smoothness_preserves_close_grid_and_replayable_thresholds(self):
+        import math
+        for bound in (.5000004, .5, 4e-13):
+            smaller = .5 if bound > .5 else math.nextafter(bound, 0.)
+            for uncertainty in (0., .1):
+                args = dict(pre_estimates=[bound, bound], post_estimate=-bound, se_post=.1,
+                            se_pre=uncertainty, method="smoothness")
+                doc = qef.compute_honest_did_bounds(**args, m_grid=[bound, smaller, bound])
+                result = json.loads(json.dumps(doc, allow_nan=False))
+                self.assertEqual([r["m"] for r in result["grid"]], [smaller, bound])
+                self.assertIsNone(result["grid"][0]["identified_set_lb"])
+                self.assertEqual(result["grid"][1], result["max_m_summary"])
+                self.assertTrue(result["max_m_summary"]["pre_trend_compatible_plug_in"])
+                self.assertEqual(result["max_abs_pre_second_diff"], bound)
+                self.assertEqual(result["breakdown_m_identified_set"], bound)
+                self.assertEqual(result["breakdown_m_robust_ci"], 0. if uncertainty else bound)
+                for key, flag in (("identified_set", "id_set"), ("robust_ci", "ci")):
+                    repeat = qef.compute_honest_did_bounds(**args, m_grid=[result["breakdown_m_" + key]])
+                    self.assertIs(repeat["grid"][0]["excludes_zero_" + flag], False)
+
+    def test_breakdown_at_nonterminating_or_subdecimal_ratios_replays(self):
+        for method in ("smoothness", "relative_magnitudes"):
+            for pre, post, h in (([-.2, -.1], 1.2, 2), ([.123456789], .71, 3),
+                                 ([-.00000034], .00000171, 1)):
+                args = dict(pre_estimates=pre, post_estimate=post, se_post=1e-8,
+                            se_pre=0., method=method, post_horizon=h)
+                result = qef.compute_honest_did_bounds(**args, m_grid=[0., 1.])
+                for key, flag in (("identified_set", "id_set"), ("robust_ci", "ci")):
+                    threshold = result["breakdown_m_" + key]
+                    replay = qef.compute_honest_did_bounds(**args, m_grid=[threshold])
+                    self.assertIs(replay["grid"][0]["excludes_zero_" + flag], False)
+
+    def test_confidence_boundary_cancellation_and_open_zero(self):
+        # The post-only critical value applies at M=0. At M>0 the simultaneous
+        # bound is wider, so the infimum admitting zero need not be attained.
+        args = dict(pre_estimates=[0.], post_estimate=.21, se_post=.1, se_pre=.1,
+                    method="relative_magnitudes")
+        doc = qef.compute_honest_did_bounds(**args, m_grid=[0., 1e-12])
+        self.assertEqual(doc["breakdown_m_robust_ci"], 0.)
+        self.assertTrue(doc["breakdown_m_robust_ci_open_at_zero"])
+        self.assertEqual([r["excludes_zero_ci"] for r in doc["grid"]], [True, False])
+        args = dict(pre_estimates=[.3917944019402255, .16785457610123644],
+                    post_estimate=-4.931377964973766, se_post=.7593509511407345,
+                    se_pre=0., method="smoothness", post_horizon=3)
+        limit = qef.compute_honest_did_bounds(**args, m_grid=[1.])["breakdown_m_robust_ci"]
+        replay = qef.compute_honest_did_bounds(**args, m_grid=[limit])
+        self.assertFalse(replay["breakdown_m_robust_ci_open_at_zero"])
+        self.assertIs(replay["grid"][0]["excludes_zero_ci"], False)
+
     def test_identified_set_oracles_and_null_refusals(self):
         from tests import verify_track20_bounds as checks
 

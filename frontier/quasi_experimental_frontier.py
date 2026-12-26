@@ -32,6 +32,7 @@ Epistemic & governance guardrails:
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -467,11 +468,12 @@ def compute_honest_did_bounds(
     pre_path = [*pre_vals, 0.0]
     pre_first_diffs = [pre_path[i + 1] - pre_path[i] for i in range(len(pre_path) - 1)]
     max_abs_pre_first_diff = max(abs(d) for d in pre_first_diffs)
-    pre_second_diffs = [
-        pre_first_diffs[i + 1] - pre_first_diffs[i]
-        for i in range(len(pre_first_diffs) - 1)
-    ]
-    max_abs_pre_second_diff = max((abs(d2) for d2 in pre_second_diffs), default=0.0)
+    # Evaluate the curvature of the submitted decimal path before converting
+    # the maximum to a float. A fixed tolerance can swallow distinct grid values.
+    exact_path = [Fraction(str(v)) for v in pre_path]
+    max_abs_pre_second_diff = float(max(
+        (abs(left - 2 * middle + right) for left, middle, right in
+         zip(exact_path, exact_path[1:], exact_path[2:])), default=0))
     terminal_pre_slope = pre_first_diffs[-1]
 
     if se_pre_val is None:
@@ -538,12 +540,12 @@ def compute_honest_did_bounds(
         pre_compatible = (
             True
             if method == "relative_magnitudes"
-            else m >= max_abs_pre_second_diff - 1e-12
+            else m >= max_abs_pre_second_diff
         )
         allow_interval = pre_compatible or se_pre_used > 0.0
         rows.append(
             {
-                "m": round(m, 6),
+                "m": m,
                 "max_bias": round(max_bias, 6),
                 "max_bias_ci": round(max_bias_ci, 6),
                 "identified_set_lb": round(lb, 6) if pre_compatible else None,
@@ -556,26 +558,29 @@ def compute_honest_did_bounds(
             }
         )
 
-    if bias_scale == 0.0:
-        breakdown_m_id = None if center != 0.0 else 0.0
-    else:
-        breakdown_m_id = round(abs(center) / bias_scale, 6)
+    def zero_threshold(scale: float, margin: float) -> float | None:
+        distance = abs(center)
+        if distance <= margin:
+            return 0.0
+        if scale == 0.0:
+            return None
+        value = (distance - margin) / scale
+        # Do not report a rounded-down boundary that still excludes zero
+        # when replayed through the very same interval arithmetic.
+        while distance - value * scale > margin:
+            value = math.nextafter(value, math.inf)
+        require(math.isfinite(value), "unrepresentable sensitivity threshold")
+        return value
 
-    if ci_bias_scale == 0.0:
-        breakdown_m_ci = None if abs(center) > z_post_sim * se_effective else 0.0
-    else:
-        breakdown_m_ci = round(
-            max(0.0, (abs(center) - z_post_sim * se_effective) / ci_bias_scale), 6
-        )
-
+    breakdown_m_id = zero_threshold(bias_scale, 0.0)
+    breakdown_m_ci = zero_threshold(ci_bias_scale, z_post_sim * se_effective)
     if method == "smoothness":
-        # A threshold for admitting zero must also admit a feasible pre-path.
-        minimum = round(max_abs_pre_second_diff, 6)
-        breakdown_m_id = max(minimum, breakdown_m_id)
+        # Admitting zero requires a feasible pre-path. With positive scale
+        # both thresholds exist even when the centre already includes zero.
+        breakdown_m_id = max(max_abs_pre_second_diff, breakdown_m_id)
         if se_pre_used == 0.0:
-            breakdown_m_ci = max(minimum, breakdown_m_ci)
+            breakdown_m_ci = max(max_abs_pre_second_diff, breakdown_m_ci)
 
-    max_row = max(rows, key=lambda r: r["m"])
     return {
         "schema_version": SCHEMA_VERSION,
         "analysis_type": "honest_did_sensitivity_bounds",
@@ -600,10 +605,15 @@ def compute_honest_did_bounds(
         "max_abs_pre_estimate": round(max_abs_pre, 6),
         "max_abs_pre_first_diff": round(max_abs_pre_first_diff, 6),
         "max_abs_pre_first_diff_upper": round(max_abs_pre_first_diff_upper, 6),
-        "max_abs_pre_second_diff": round(max_abs_pre_second_diff, 6),
+        "max_abs_pre_second_diff": max_abs_pre_second_diff,
         "breakdown_m_identified_set": breakdown_m_id,
         "breakdown_m_robust_ci": breakdown_m_ci,
-        "max_m_summary": max_row,
+        # Under relative magnitudes the critical value can jump just above
+        # zero. Preserve the infimum and say explicitly when it is open.
+        "breakdown_m_robust_ci_open_at_zero": (
+            breakdown_m_ci == 0.0 and abs(center) > z * se_effective
+        ),
+        "max_m_summary": rows[-1],
         "grid": rows,
         **_base_holds(),
     }
