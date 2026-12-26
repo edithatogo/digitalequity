@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "ref": "refs/heads/main",
+  "workflow": ".github/workflows/track21-silver-qualification.yml",
+  "event": "workflow_dispatch",
+  "date_utc": "2026-12-26",
+  "baseline_sha256": "fff61e06de99c1502dfb920e771d7df8ecb3abcc0971b7ebe0b49f8ec4fa8071",
+  "runs": [
+    {
+      "run_id": 51935208504,
+      "job_id": 160573069738,
+      "attempt": 1,
+      "conclusion": "success",
+      "artifact_id": 17906783248,
+      "archive_sha256": "4a6f5a338ba115d17917d8f31b136c3591f413d34c97eb1005f5e67c7fe9405f",
+      "inventory_sha256": "bf0f7a533721779e6f247e6800a1e3e42b5e789922e5d0883a07263c73915738",
+      "receipts": {
+        "catalogue-check": {
+          "status": "passed",
+          "python_run_count": 1,
+          "python_source_lock_count": 1,
+          "catalogue_sha256": "75166ba36c772c1642bf56bc4b76d304857390755e9e5099f737fab6af45ac4e",
+          "scientific_admission_granted": false,
+          "publication_authorised": false
+        },
+        "report-gate": {
+          "status": "verified_ephemeral_catalogue",
+          "commit": "ebe056d484742353fbf8e62463c82b663115bc2c",
+          "run_id": "51935208504",
+          "attempt": "1",
+          "source": "ADII_2025",
+          "publication_authorised": false,
+          "scientific_admission_granted": false,
+          "hub_bytes_uploaded": 0
+        },
+        "tabular-synthetic": {
+          "scope": "synthetic",
+          "care_promotion": false,
+          "causal_status": "not_estimable",
+          "fnq_estimate": null,
+          "gold_ipc_sha256": "bdeae4086f78867b92b0193ed4431dc833367e5c5a1f00d27626d4641d569181",
+          "input_sha256": "41cc1a37344a7936148385e66de951a3374a8c59c4bb4827295edfa300caedbb",
+          "publication_authorised": false,
+          "rows": 44,
+          "schema_version": 1,
+          "scientific_admission_granted": false,
+          "status": "passed",
+          "gold_parquet_sha256": "623e032d7cd55ffdef7fc3c50c0aa295a534d9b247a4c0701de9fc4fed9f5feb",
+          "silver_parquet_sha256": "47743ce88be0f661b946dd1b64eef5195cd36150a99d7a24a720752407361d37",
+          "binary_sha256": "c6f63c7b6d5e3183b6ac44ffa2adbea01b31ce275dab8ebc077f06b357dd8dd1",
+          "driver_sha256": "dc70aa7e68815daa60a014487b3aaf7997b2f1a56cb0974085cd7bd89e065d2a",
+          "pyarrow": "27.0.0",
+          "verified_replays": 2
+        },
+        "tabular-report": {
+          "scope": "report_figure_1",
+          "actions": {
+            "GITHUB_SHA": "ebe056d484742353fbf8e62463c82b663115bc2c",
+            "GITHUB_RUN_ID": "51935208504",
+            "GITHUB_RUN_ATTEMPT": "1"
+          },
+          "source_sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec",
+          "report_readback_sha256": "e57f9c9f4e0ce91d2882cb250c267a1952a685d2dd2182e467d284862dee3d09",
+          "gold_reference_sha256": "17fd8b024abd743271cc1379205b1d8a8c626ea86db35204b73b53a832908669",
+          "care_promotion": false,
+          "causal_status": "not_estimable",
+          "fnq_estimate": null,
+          "gold_ipc_sha256": "def004e56b0a0dcba9efaa98e7cb410f2ac5506cae308f259e7df6badceae9b0",
+          "input_sha256": "b6025f6b85e1e06873fd9d0cec27737b7eea8477c3e4260ced13fcd03699dcf2",
+          "publication_authorised": false,
+          "rows": 44,
+          "schema_version": 1,
+          "scientific_admission_granted": false,
+          "status": "passed",
+          "gold_parquet_sha256": "17fd8b024abd743271cc1379205b1d8a8c626ea86db35204b73b53a832908669",
+          "silver_parquet_sha256": "91f743e680fdc2c1789d097a57eefff8eec82a354df4ca36410abf0480e381bf",
+          "binary_sha256": "c6f63c7b6d5e3183b6ac44ffa2adbea01b31ce275dab8ebc077f06b357dd8dd1",
+          "driver_sha256": "dc70aa7e68815daa60a014487b3aaf7997b2f1a56cb0974085cd7bd89e065d2a",
+          "pyarrow": "27.0.0",
+          "verified_replays": 2
+        }
+      }
+    },
+    {
+      "run_id": 51935503878,
+      "job_id": 160574003854,
+      "attempt": 1,
+      "conclusion": "success",
+      "artifact_id": 17907357801,
+      "archive_sha256": "8fde346aacfd6a51e7fcf270e4a704fe76bd37d54f736e3cb04a66ac97f218e1",
+      "inventory_sha256": "687471c2bd0ed607b54828471027799c86ab37e8c278156c19c5d8c0c5067a75",
+      "receipts": {
+        "catalogue-check": {
+          "status": "passed",
+          "python_run_count": 1,
+          "python_source_lock_count": 1,
+          "catalogue_sha256": "7b7d3d5e5b2aeb5bd98025354c87a51d606bca91d2bf06180eda7b08862b75b7",
+          "scientific_admission_granted": false,
+          "publication_authorised": false
+        },
+        "report-gate": {
+          "status": "verified_ephemeral_catalogue",
+          "commit": "ebe056d484742353fbf8e62463c82b663115bc2c",
+          "run_id": "51935503878",
+          "attempt": "1",
+          "source": "ADII_2025",
+          "publication_authorised": false,
+          "scientific_admission_granted": false,
+          "hub_bytes_uploaded": 0
+        },
+        "tabular-synthetic": {
+          "scope": "synthetic",
+          "care_promotion": false,
+          "causal_status": "not_estimable",
+          "fnq_estimate": null,
+          "gold_ipc_sha256": "bdeae4086f78867b92b0193ed4431dc833367e5c5a1f00d27626d4641d569181",
+          "input_sha256": "41cc1a37344a7936148385e66de951a3374a8c59c4bb4827295edfa300caedbb",
+          "publication_authorised": false,
+          "rows": 44,
+          "schema_version": 1,
+          "scientific_admission_granted": false,
+          "status": "passed",
+          "gold_parquet_sha256": "623e032d7cd55ffdef7fc3c50c0aa295a534d9b247a4c0701de9fc4fed9f5feb",
+          "silver_parquet_sha256": "47743ce88be0f661b946dd1b64eef5195cd36150a99d7a24a720752407361d37",
+          "binary_sha256": "c6f63c7b6d5e3183b6ac44ffa2adbea01b31ce275dab8ebc077f06b357dd8dd1",
+          "driver_sha256": "dc70aa7e68815daa60a014487b3aaf7997b2f1a56cb0974085cd7bd89e065d2a",
+          "pyarrow": "27.0.0",
+          "verified_replays": 2
+        },
+        "tabular-report": {
+          "scope": "report_figure_1",
+          "actions": {
+            "GITHUB_SHA": "ebe056d484742353fbf8e62463c82b663115bc2c",
+            "GITHUB_RUN_ID": "51935503878",
+            "GITHUB_RUN_ATTEMPT": "1"
+          },
+          "source_sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec",
+          "report_readback_sha256": "abb1eccdcf5303242ec1406df848432ee795f222e120cc347bc84d423dbce42a",
+          "gold_reference_sha256": "17fd8b024abd743271cc1379205b1d8a8c626ea86db35204b73b53a832908669",
+          "care_promotion": false,
+          "causal_status": "not_estimable",
+          "fnq_estimate": null,
+          "gold_ipc_sha256": "def004e56b0a0dcba9efaa98e7cb410f2ac5506cae308f259e7df6badceae9b0",
+          "input_sha256": "b6025f6b85e1e06873fd9d0cec27737b7eea8477c3e4260ced13fcd03699dcf2",
+          "publication_authorised": false,
+          "rows": 44,
+          "schema_version": 1,
+          "scientific_admission_granted": false,
+          "status": "passed",
+          "gold_parquet_sha256": "17fd8b024abd743271cc1379205b1d8a8c626ea86db35204b73b53a832908669",
+          "silver_parquet_sha256": "91f743e680fdc2c1789d097a57eefff8eec82a354df4ca36410abf0480e381bf",
+          "binary_sha256": "c6f63c7b6d5e3183b6ac44ffa2adbea01b31ce275dab8ebc077f06b357dd8dd1",
+          "driver_sha256": "dc70aa7e68815daa60a014487b3aaf7997b2f1a56cb0974085cd7bd89e065d2a",
+          "pyarrow": "27.0.0",
+          "verified_replays": 2
+        }
+      }
+    }
+  ]
+}
