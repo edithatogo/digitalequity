@@ -159,10 +159,10 @@ def diary_rows(population, diary):
                  location_id=r["location_id"]) for r in diary["slots"]]
 
 
-def compare_events(raw, key, slots):
+def event_schema():
     import pyarrow as pa
 
-    expected = pa.schema([
+    return pa.schema([
         ("schema_version", pa.uint16()), ("run_id", pa.large_string()),
         ("event_id_index", pa.uint64()), ("event_id_gen", pa.uint32()),
         ("entity_id_index", pa.uint64()), ("entity_id_gen", pa.uint32()),
@@ -170,8 +170,13 @@ def compare_events(raw, key, slots):
         ("time_scale", pa.large_string()), ("priority", pa.int32()), ("sequence", pa.uint64()),
         ("event_kind", pa.large_string()), ("status", pa.large_string()), ("payload_ref", pa.large_string()),
     ])
+
+
+def compare_events(raw, key, slots):
+    import pyarrow as pa
+
     result = pa.ipc.open_stream(raw).read_all()
-    check(result.schema.equals(expected, check_metadata=True) and result.num_rows == 300, "unexpected log")
+    check(result.schema.equals(event_schema(), check_metadata=True) and result.num_rows == 300, "unexpected log")
     # All 100 agents are present at tick zero. Each hour ties break in insertion order.
     events = result.to_pylist()
     for index, event in enumerate(events):
@@ -337,7 +342,7 @@ def verify(root, scheduler):
     kairos.checked_provider(scheduler)
     with TemporaryDirectory() as temp:
         pop, simulator = [build(n, root, Path(temp) / n) for n in PINS]
-        binary = kairos.build(scheduler, Path(temp) / "kairos", diary=True)
+        binary = kairos.build(scheduler, Path(temp) / "kairos", source=kairos.DIARY)
         first, events = replay(pop, simulator, binary)
         second, replayed = replay(pop, simulator, binary)
     kairos.checked_provider(scheduler)

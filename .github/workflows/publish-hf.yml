@@ -32,6 +32,8 @@ on:
       - 'conductor/verification/track-00-source-availability.json'
       - 'conductor/verification/track-12-20261219/power/sources.json'
       - 'tools/verify_adii_dashboard.py'
+      - 'tools/verify_adii_references.py'
+      - 'conductor/verification/track22-source-rechecks-20261226/preflights.json'
       - 'tools/adii_lga.py'
       - 'tests/test_adii_lga.py'
       - 'conductor/protocols/track07-adii-2024-lock.json'
@@ -45,7 +47,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, adii-fnq]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, adii-fnq, adii-references]
 
 permissions:
   contents: read
@@ -366,6 +368,9 @@ jobs:
       - name: Replay the registered regional ADII dashboard
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'adii-fnq'
         run: python -I -B tools/verify_adii_dashboard.py
+      - name: Compare the later dashboard references without selecting a chart
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'adii-references'
+        run: python -I -B tools/verify_adii_references.py
       - name: Observe the non-commercial 2025 Q1 mobile and fixed versions
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'
         run: python -I -B tools/verify_ookla_quarter.py

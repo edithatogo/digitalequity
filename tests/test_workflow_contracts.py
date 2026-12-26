@@ -79,7 +79,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer"]),
             ("kairos-parity", ["kairos-schedules"]),
-            ("cohort-parity", ["cohort"]),
+            ("cohort-parity", ["cohort", "occupancy"]),
             ("mars-parity", ["mars"]),
             ("bounds-parity", ["bounds"]),
         ):
@@ -154,6 +154,89 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("--check-receipt", check)
         self.assertNotIn("uv sync", check)
 
+    def test_weighted_occupancy_runs_offline_and_rejects_unverified_ledgers(self):
+        import runpy
+
+        path = verify.ROOT / "tests/verify_track20_occupancy.py"
+        api = runpy.run_path(str(path))
+        make = api["twin"].run_twin_pipeline
+        original = make(seed=20231213)
+        cells = api["accepted_cells"](original)
+        self.assertEqual(sum(c["household_count"] for c in cells), 2500)
+        self.assertEqual(len(cells), 240)
+        for key, value in (("seed", 0), ("synthetic_demonstration", False),
+                           ("public_promotion_hold", True), ("care_strata_count", 1),
+                           ("resource_events", []), ("publication_authorised", True),
+                           ("deterministic_replay_sha256", "a" * 64)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api["accepted_cells"]({**original, key: value})
+
+        spec = yaml.load((verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml").read_text(),
+                         Loader=WorkflowLoader)
+        for item in ("tests/verify_track20_occupancy.py", "tests/interop/occupancy.rs",
+                     "tests/interop/occupancy.schema.json"):
+            self.assertIn(item, spec["on"]["pull_request"]["paths"])
+        job = spec["jobs"]["cohort-parity"]
+        calls, = [s["run"] for s in job["steps"] if "verify_track20_occupancy.py" in s.get("run", "")]
+        self.assertIn("CARGO_NET_OFFLINE=true", calls)
+        self.assertIn("--provider-root .providers/kairos", calls)
+        self.assertIn('--check-receipt "$RUNNER_TEMP/track20-occupancy.json"', calls)
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate = Path(tmp) / "summary.json"
+            result = api["receipt"]()
+            self.assertEqual(result["scenarios"], 4)
+            self.assertEqual(result["usage_entries"], 1024)
+            self.assertEqual(result["presentation_lines"], 95)
+            self.assertEqual(result["presentations"], 1085)
+            self.assertEqual(result["household_ticks"], {
+                "residential_power_outage": 88595,
+                "mnhp_battery_depletion": 29701,
+                "aeromedical_retrieval_delay": 107159,
+            })
+            for name, bad in (("ledger_sha256", {}), ("native_refusals_per_replay", 0),
+                              ("usage_entries", 0), ("presentation_lines", 1085),
+                              ("presentations", 95), ("household_ticks", {}),
+                              ("provider_revision", ""), ("pricing_status", "valued"),
+                              ("replay_sha256", "0" * 64)):
+                candidate.write_text(json.dumps({**result, name: bad}, indent=2) + "\n")
+                process = subprocess.run([sys.executable, "-I", "-B", str(path), "--check-receipt", str(candidate)],
+                                         capture_output=True)
+                self.assertNotEqual(process.returncode, 0)
+                self.assertIn(b"occupancy receipt mismatch", process.stderr)
+
+    def test_occupancy_rejects_truncated_quantities_and_changed_ledger_claims(self):
+        import runpy
+        from unittest.mock import patch
+
+        driver = runpy.run_path(str(verify.ROOT / "tests/verify_track20_occupancy.py"))
+        twin = driver["twin"]
+        bundle = twin.run_twin_pipeline(seed=1)
+        cells = driver["accepted_cells"](bundle)
+        ledger = twin.build_dapane_usage_ledger(bundle)
+        _, usage, _ = driver["expected_outputs"](bundle, cells)
+        self.assertEqual(len(usage), 246)
+        line, *rest = ledger["usage"]
+        amount = int(line["quantity"])
+        changes = [
+            ("quotes", None), ("quotes", False), ("public_promotion_hold", True),
+            ("publication_authorised", True), ("analytical_admission", True),
+            ("replay_sha256", "0" * 64), ("run_id", "wrong"),
+            ("allocations", []), ("epistemic_class", "observed"),
+            ("track_11_causal_status", "estimated"), ("event_count", 246.0),
+            ("track_11_economic_status", "accepted"), ("icer", 1),
+            ("care_governance_receipt_required_for_first_nations_promotion", False),
+            ("usage", [{**line, "household_count": float(line["household_count"])}, *rest]),
+            ("usage", [{**line, "epistemic_class": "observed"}, *rest]),
+        ]
+        changes.extend(("usage", [{**line, "quantity": q}, *rest]) for q in
+                       (amount + .5, amount, float(amount), f"0{amount}", f"+{amount}", f" {amount}", f"{amount}_0"))
+        for index, (key, value) in enumerate(changes):
+            altered = {**ledger, key: value}
+            with (self.subTest(index=index, key=key),
+                  patch.object(twin, "build_dapane_usage_ledger", return_value=altered),
+                  self.assertRaises(ValueError)):
+                driver["expected_outputs"](bundle, cells)
+
     def test_kairos_consumes_only_an_unheld_diary_with_exact_native_evidence(self):
         import runpy
 
@@ -218,7 +301,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                      "frontier/kairos_populate_fnq_twin.py", "requirements-outcomes.txt"):
             self.assertIn(name, paths)
         driver = "python -I -B tests/verify_track20_cohort.py"
-        run, = [s["run"] for s in job["steps"] if "--check-receipt" in s.get("run", "")]
+        run, = [s["run"] for s in job["steps"] if driver + " --check-receipt" in s.get("run", "")]
         self.assertIn("CARGO_NET_OFFLINE=true", run)
         self.assertIn(driver + " --provider-root", run)
         self.assertIn(driver + ' --check-receipt "$RUNNER_TEMP/track20-cohort.json"', run)
@@ -391,7 +474,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
-                                             "adii-fnq"])
+                                             "adii-fnq", "adii-references"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -427,7 +510,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
-                                     if key not in ("ookla-2025q1", "adii-fnq")) + ")")
+                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -458,6 +541,13 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(regional["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'adii-fnq'")
         self.assertEqual(regional["run"], "python -I -B tools/verify_adii_dashboard.py")
         self.assertNotIn("env", regional)
+        references = "tools/verify_adii_references.py"
+        for watched in (references, "conductor/verification/track22-source-rechecks-20261226/preflights.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        page, = [s for s in steps if references in s.get("run", "")]
+        self.assertEqual(page["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'adii-references'")
+        self.assertEqual(page["run"], "python -I -B tools/verify_adii_references.py")
+        self.assertNotIn("env", page)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])

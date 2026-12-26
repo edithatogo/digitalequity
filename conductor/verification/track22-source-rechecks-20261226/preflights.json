@@ -1,0 +1,971 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-26",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "scope": "Reproduction of fixed public references only",
+  "runs": [
+    {
+      "slice_id": "TRACK-22-PR-3",
+      "screen": "ergon_workbook",
+      "implementation_pr": 181,
+      "attempts": [
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51971370154,
+          "attempt": 1,
+          "job": 160686826557,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T15:58:12Z",
+          "main_commit": "6470b50e21df60f62f4c91cb22d65d4e889920fd",
+          "run_created_at": "2026-12-26T15:55:09Z",
+          "artifact_id": 17920129385,
+          "archive_sha256": "53612a1ba0979db1035eb6cacf6b510261a3916203e63d778bd14ba6d559ced6",
+          "receipt_sha256": "674eaa90aa918162aadd8e2db07109de7d44fa58a0531794c9ad65ac9c56f1a1",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "c25ffbc3a08495bad091ebb06a474605dbbd0b8f121072836b46196629d7a12a",
+            "tools/verify_archive_packet.py": "36f9f3f1a9ddf185a64afd0f88611e46dff3e9f564fbf319ca847f00194e2499"
+          },
+          "main_after_pr": 181
+        },
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51975435641,
+          "attempt": 1,
+          "job": 160699635542,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T16:31:49Z",
+          "main_commit": "c9a0f64ee1a0455da209ce82285dfae8d9ab7d48",
+          "run_created_at": "2026-12-26T16:28:48Z",
+          "artifact_id": 17923175381,
+          "archive_sha256": "aa1b59d27db9c11d1d90e2da92e82daf8457aa00275b15a5f99d89e5b7e42972",
+          "receipt_sha256": "123ae9ecfb1f9a1176676dff7f797860148d4a7bfbed193793927c900b9147f7",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "c25ffbc3a08495bad091ebb06a474605dbbd0b8f121072836b46196629d7a12a",
+            "tools/verify_archive_packet.py": "36f9f3f1a9ddf185a64afd0f88611e46dff3e9f564fbf319ca847f00194e2499"
+          },
+          "main_after_pr": 183
+        }
+      ],
+      "common_result": {
+        "analytical_admission": false,
+        "hub_bytes_uploaded": 0,
+        "label_cells": null,
+        "observations": [
+          {
+            "error": "deadline",
+            "exact": false,
+            "expected_bytes": 78273,
+            "expected_sha256": "46d970b8f3b803f6acda2ba52cd3fd77aae7e9f8443abc3afd5b4c2687682a90",
+            "id": "copyright",
+            "kind": "terms"
+          },
+          {
+            "error": "deadline",
+            "exact": false,
+            "expected_bytes": 70935,
+            "expected_sha256": "6f342aa328cfab29176452a4413d65bcfd68b6d2148dd9793dab7e354e38d6af",
+            "id": "report",
+            "kind": "support"
+          },
+          {
+            "error": "deadline",
+            "exact": false,
+            "expected_bytes": 1274648,
+            "expected_sha256": "ed0ec16640a3f2066ab470b0993f40f2e7b72d37883c7562a419addb4fbba3ad",
+            "id": "rin",
+            "kind": "original"
+          }
+        ],
+        "power_catalogue_sha256": "4fc34764e37c4a646ba540eedfb9948ff03af04391b8f94833522fccc9d4a383",
+        "publication_authorised": false,
+        "redistribution_authorised": false,
+        "reliability_estimates_admitted": false,
+        "source": "aer-ergon-rin",
+        "source_exact": false,
+        "status": "packet_incomplete_or_changed",
+        "support_exact": false,
+        "terms_exact": false
+      }
+    },
+    {
+      "slice_id": "TRACK-22-PR-1",
+      "screen": "carrier_site_editions",
+      "implementation_pr": 186,
+      "attempts": [
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51979427016,
+          "attempt": 1,
+          "job": 160712213613,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T17:04:16Z",
+          "main_commit": "38cf3b07d0b363ad392b74d749402942c43e82e9",
+          "run_created_at": "2026-12-26T17:01:57Z",
+          "artifact_id": 17924481375,
+          "archive_sha256": "5780b1adc3c254ccd78670f9de6ece14ad34d3fdfd686e2665d751450ddb094c",
+          "receipt_sha256": "c262bec78481efc3c92ded32a0dca26d78b3d8dc3fcc721d9214aa33c8c43769",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "9c3fb5dca7bded52fae6cc62f1e55cb26675b1255e40861b5a44169e27599900",
+            "tools/verify_archive_packet.py": "546c548f6d07f74e653d4d04222e950e69ee10adf8def5fad1c012941f87f3c9"
+          },
+          "main_after_pr": 186
+        },
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51980479103,
+          "attempt": 1,
+          "job": 160715548187,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T17:12:57Z",
+          "main_commit": "67e0394d13b242b7c7034e96163af55c31e15762",
+          "run_created_at": "2026-12-26T17:10:30Z",
+          "artifact_id": 17924917166,
+          "archive_sha256": "bf613ff2cb1f6a81cbca0c0fbaf582e0a536151169894c3ce4de2ac6974b7fd8",
+          "receipt_sha256": "7eb5e2e47beb4090d658c8c14fb8c4df2fac91bf8c95213867724fdfe8f62674",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "9c3fb5dca7bded52fae6cc62f1e55cb26675b1255e40861b5a44169e27599900",
+            "tools/verify_archive_packet.py": "546c548f6d07f74e653d4d04222e950e69ee10adf8def5fad1c012941f87f3c9"
+          },
+          "main_after_pr": 187
+        }
+      ],
+      "common_result": {
+        "analytical_admission": false,
+        "carrier_manifest_sha256": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
+        "catalogue_exact": false,
+        "hub_bytes_uploaded": 0,
+        "observations": [
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 152203,
+            "expected_sha256": "e926e99f3b21cbab4ecfbc2722141d6e2991c37f208e4e7449516bb179447eb6",
+            "http_status": "503",
+            "id": "rkr.json",
+            "kind": "catalogue"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 514850,
+            "expected_sha256": "7708f36322abb963b81620187212b207e4835f358b22f43e4587af63d95050eb",
+            "http_status": "503",
+            "id": "guide.pdf",
+            "kind": "support"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 606827,
+            "expected_sha256": "7a8c0435df843c21f271f80788d2b82182c326a0fdd1d8986358ddf8cb566523",
+            "http_status": "503",
+            "id": "Optus-2024.csv",
+            "kind": "original"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 634567,
+            "expected_sha256": "f99b186d0cc7b7a38429313be35503e762ea700ec20447c9794d711bb846255d",
+            "http_status": "503",
+            "id": "Optus-2025.csv",
+            "kind": "original"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 647657,
+            "expected_sha256": "57bd260d60d6d3d228ba6786e5aa3b62c1a193ad84fb8da04280d214c974f301",
+            "http_status": "503",
+            "id": "Optus-2026.csv",
+            "kind": "original"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 807366,
+            "expected_sha256": "14e011f074d07a80edbd3681b0ce0cb3645d767c8d20e0964d484864e76ed311",
+            "http_status": "503",
+            "id": "Telstra-2024.csv",
+            "kind": "original"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 798356,
+            "expected_sha256": "5857c445a324cf678fcbdf63db4af460905778880ba6660e7ecefe540008c84d",
+            "http_status": "503",
+            "id": "Telstra-2025.csv",
+            "kind": "original"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 769717,
+            "expected_sha256": "79cc41e0eb2130bf2b8dd55058cb62ee8c2719dda688e3fd0d6c9dbb9ff718c5",
+            "http_status": "503",
+            "id": "Telstra-2026.csv",
+            "kind": "original"
+          }
+        ],
+        "publication_authorised": false,
+        "redistribution_authorised": false,
+        "reliance_identified": false,
+        "service_dates_identified": false,
+        "source": "accc-site-years",
+        "source_exact": false,
+        "status": "packet_incomplete_or_changed",
+        "support_exact": false,
+        "terms_exact": false
+      }
+    },
+    {
+      "slice_id": "TRACK-22-PR-3",
+      "screen": "ed_direct",
+      "implementation_pr": 188,
+      "attempts": [
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51983328626,
+          "attempt": 1,
+          "job": 160724632819,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T17:35:22Z",
+          "main_commit": "835f0ad0d3f1938d5a18aa4446c1a9c717691233",
+          "run_created_at": "2026-12-26T17:34:12Z",
+          "artifact_id": 17925438244,
+          "archive_sha256": "b23f189adeb2e8236221079a952d0f3f72a1635b05cddc712d0056aa865cddc4",
+          "receipt_sha256": "8fb0ba68976e9e4603dc0009058a5493ae47af06a34b139d1113fafc4d9c4826",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "603ce8c6a199d7d69854fc1333d0c40a1177b6a6d8eb38bf555919ba59316130",
+            "tools/verify_archive_packet.py": "0cd7427c9a427b1afb50aaaf55afc90aac6b726a26915b1566e46f776b3bfceb"
+          },
+          "main_after_pr": 188
+        },
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51984235501,
+          "attempt": 1,
+          "job": 160727512902,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T17:42:07Z",
+          "main_commit": "96cd6e728db55c9a6eeb0cb68c0416b2fc7e0239",
+          "run_created_at": "2026-12-26T17:41:45Z",
+          "artifact_id": 17925897905,
+          "archive_sha256": "fd9e92aa88d1b253220c76eb9c6c7c8f17075646d99d0f5f6be92889b2d2e7e7",
+          "receipt_sha256": "312873335e325d5b8b82d4106e5d930319077d66363e7237f5aacb36eefa841f",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "603ce8c6a199d7d69854fc1333d0c40a1177b6a6d8eb38bf555919ba59316130",
+            "tools/verify_archive_packet.py": "0cd7427c9a427b1afb50aaaf55afc90aac6b726a26915b1566e46f776b3bfceb"
+          },
+          "main_after_pr": 189
+        }
+      ],
+      "common_result": {
+        "analytical_admission": false,
+        "calibration_authorised": false,
+        "catalogue_exact": true,
+        "ed_lock_sha256": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+        "hub_bytes_uploaded": 0,
+        "observations": [
+          {
+            "curl_exit": 0,
+            "exact": true,
+            "expected_bytes": 32750,
+            "expected_sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0",
+            "http_status": "200",
+            "id": "cc4",
+            "kind": "terms",
+            "observed_bytes": 32750,
+            "observed_sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0"
+          },
+          {
+            "curl_exit": 47,
+            "exact": false,
+            "expected_bytes": 13361,
+            "expected_sha256": "b2ed005825516754a8a3337ea56c6346922add0be34cd1fc1dcf9c88951bcbbe",
+            "http_status": "302",
+            "id": "dictionary",
+            "kind": "support"
+          },
+          {
+            "curl_exit": 0,
+            "exact": true,
+            "expected_bytes": 62191,
+            "expected_sha256": "9423b587a6aa9a06ddfab32b8c97cdc0f06596262ccc52200e9fe926c7942ff5",
+            "http_status": "200",
+            "id": "catalogue",
+            "kind": "catalogue",
+            "observed_bytes": 62191,
+            "observed_sha256": "9423b587a6aa9a06ddfab32b8c97cdc0f06596262ccc52200e9fe926c7942ff5"
+          }
+        ],
+        "publication_authorised": false,
+        "quarter_resources": null,
+        "redistribution_authorised": false,
+        "source": "qld-ed-quarters",
+        "source_exact": false,
+        "status": "packet_incomplete_or_changed",
+        "support_exact": false,
+        "terms_exact": true
+      }
+    },
+    {
+      "slice_id": "TRACK-22-PR-3",
+      "screen": "ed_dictionary_handoff",
+      "implementation_pr": 191,
+      "attempts": [
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51987162558,
+          "attempt": 1,
+          "job": 160736769872,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T18:06:30Z",
+          "main_commit": "cf36746a1aec7c0d5561b7e24ab4b82343a72600",
+          "run_created_at": "2026-12-26T18:06:02Z",
+          "artifact_id": 17926982422,
+          "archive_sha256": "3f8da2d3354b4a566f88771cd3e2f9171b1d00d3f1a9d8de207a88cb7daf806a",
+          "receipt_sha256": "a698f70f83640e85373275df540b1c4bec41fc878c9bd2803528991fe44d72d3",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "603ce8c6a199d7d69854fc1333d0c40a1177b6a6d8eb38bf555919ba59316130",
+            "tools/verify_archive_packet.py": "27332cdf7f97ecb6d6a2c1d39e61f51197ef3d96848ba72599f19aa0d24029e4"
+          },
+          "main_after_pr": 191
+        },
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51989458249,
+          "attempt": 1,
+          "job": 160744068491,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T18:25:01Z",
+          "main_commit": "02942a75803a818b9e6a00cf4faa5d8d23cd00d5",
+          "run_created_at": "2026-12-26T18:24:39Z",
+          "artifact_id": 17927582798,
+          "archive_sha256": "15cce682dd372c4efd7d7025a68c9bb7af31a6336116b7bddd86dbc9b4314560",
+          "receipt_sha256": "db78fe6a9a6fbb148b2fbee518fa1c80622430eca67003cb8a1e34e531c15cd0",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "603ce8c6a199d7d69854fc1333d0c40a1177b6a6d8eb38bf555919ba59316130",
+            "tools/verify_archive_packet.py": "27332cdf7f97ecb6d6a2c1d39e61f51197ef3d96848ba72599f19aa0d24029e4"
+          },
+          "main_after_pr": 192
+        }
+      ],
+      "common_result": {
+        "analytical_admission": false,
+        "calibration_authorised": false,
+        "catalogue_exact": true,
+        "ed_lock_sha256": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+        "hub_bytes_uploaded": 0,
+        "observations": [
+          {
+            "curl_exit": 0,
+            "exact": true,
+            "expected_bytes": 32750,
+            "expected_sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0",
+            "http_status": "200",
+            "id": "cc4",
+            "kind": "terms",
+            "observed_bytes": 32750,
+            "observed_sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0"
+          },
+          {
+            "curl_exit": 0,
+            "exact": true,
+            "expected_bytes": 13361,
+            "expected_sha256": "b2ed005825516754a8a3337ea56c6346922add0be34cd1fc1dcf9c88951bcbbe",
+            "http_status": "200",
+            "id": "dictionary",
+            "kind": "support",
+            "observed_bytes": 13361,
+            "observed_sha256": "b2ed005825516754a8a3337ea56c6346922add0be34cd1fc1dcf9c88951bcbbe",
+            "redirects": 1
+          },
+          {
+            "curl_exit": 0,
+            "exact": true,
+            "expected_bytes": 62191,
+            "expected_sha256": "9423b587a6aa9a06ddfab32b8c97cdc0f06596262ccc52200e9fe926c7942ff5",
+            "http_status": "200",
+            "id": "catalogue",
+            "kind": "catalogue",
+            "observed_bytes": 62191,
+            "observed_sha256": "9423b587a6aa9a06ddfab32b8c97cdc0f06596262ccc52200e9fe926c7942ff5"
+          }
+        ],
+        "publication_authorised": false,
+        "quarter_resources": {
+          "2022Q4": null,
+          "2023Q3": null,
+          "2023Q4": null,
+          "2024Q1": null
+        },
+        "redistribution_authorised": false,
+        "source": "qld-ed-quarters",
+        "source_exact": false,
+        "status": "quarter_references_incomplete",
+        "support_exact": true,
+        "terms_exact": true
+      }
+    },
+    {
+      "slice_id": "TRACK-22-PR-3",
+      "screen": "jasper_direct",
+      "implementation_pr": 193,
+      "attempts": [
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51991052819,
+          "attempt": 1,
+          "job": 160749140310,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T18:40:01Z",
+          "main_commit": "6b70474dc1f9c89bfa7e7a5dd583cd9f2a3b1c7c",
+          "run_created_at": "2026-12-26T18:37:47Z",
+          "artifact_id": 17928497186,
+          "archive_sha256": "a9f853663e2143801447579089b5563f7c735bc707ef76d7cb7fbf5ff9d69d84",
+          "receipt_sha256": "fc176fb9800dc5f5c5ad0c5b154f599118ebf46daee99da0802791d8b5f3ad7a",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "24be4aa594e0cb569406ce3023a778e843ca3dd362850929493f1734592bc8c9",
+            "tools/verify_archive_packet.py": "cddc30e7e35f529b52e043b8cb5cf8f3aab87ed269ffe653e1f00cbe73fb09ee"
+          },
+          "main_after_pr": 193
+        },
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51992578960,
+          "attempt": 1,
+          "job": 160754015663,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T18:54:12Z",
+          "main_commit": "be4a5e70b6d1fa463ade39296ccc4fc06cc4a7c7",
+          "run_created_at": "2026-12-26T18:50:35Z",
+          "artifact_id": 17929576111,
+          "archive_sha256": "005e47ee8edc9e2e84e2a7ca768e70f5101bc8725843d041ab5a5360572af01e",
+          "receipt_sha256": "21d56287a46a9f5d4d296b60022b6d8c6830a98a7b02eec0c0745de6384f33ed",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "24be4aa594e0cb569406ce3023a778e843ca3dd362850929493f1734592bc8c9",
+            "tools/verify_archive_packet.py": "cddc30e7e35f529b52e043b8cb5cf8f3aab87ed269ffe653e1f00cbe73fb09ee"
+          },
+          "main_after_pr": 194
+        }
+      ],
+      "common_result": {
+        "analytical_admission": false,
+        "calendar": null,
+        "calibration_authorised": false,
+        "catalogue_exact": false,
+        "hub_bytes_uploaded": 0,
+        "jasper_lock_sha256": "1bea18bcd935175266a465fe3819cfeee000c4b9b7e29b358ff0b992b2314640",
+        "observations": [
+          {
+            "curl_exit": 0,
+            "exact": true,
+            "expected_bytes": 49542,
+            "expected_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+            "http_status": "200",
+            "id": "CC_BY_4_TERMS",
+            "kind": "terms",
+            "observed_bytes": 49542,
+            "observed_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e"
+          },
+          {
+            "curl_exit": 0,
+            "exact": false,
+            "expected_bytes": 83450,
+            "expected_sha256": "fb9d6d6814faaa0df1a5ffe8c1ff491692501dc0eda9216e659f0f150a0cc081",
+            "http_status": "200",
+            "id": "DEA_WATER_PRODUCT",
+            "kind": "support",
+            "observed_bytes": 85153,
+            "observed_sha256": "94a852016453caae34c5461f63c49ef17e5c6be1f46674a570a4ccb0a3b21452"
+          },
+          {
+            "curl_exit": 47,
+            "exact": false,
+            "expected_bytes": 388,
+            "expected_sha256": "d06e970c1cf896a1ff80b87beaa31261cb0bf5edf559c801c4d5bffcee0fa1d8",
+            "http_status": "302",
+            "id": "event",
+            "kind": "catalogue"
+          },
+          {
+            "curl_exit": 47,
+            "exact": false,
+            "expected_bytes": 21863,
+            "expected_sha256": "c5ee2b1adb87cc8cb481e179f665db151d1a0620a6924c0f1e3ba53c58400fa1",
+            "http_status": "302",
+            "id": "comparison",
+            "kind": "catalogue"
+          },
+          {
+            "curl_exit": 47,
+            "exact": false,
+            "expected_bytes": 21632,
+            "expected_sha256": "87fcc94424ade8efe17b818302170bdf7739e0b1a867fd43e941f16bcd7f5800",
+            "http_status": "302",
+            "id": "post",
+            "kind": "catalogue"
+          },
+          {
+            "curl_exit": 47,
+            "exact": false,
+            "expected_bytes": 21567,
+            "expected_sha256": "b74a9799452af736702e25223546e211ab3a224cae7a0fee26db6d9bae118adb",
+            "http_status": "302",
+            "id": "prior",
+            "kind": "catalogue"
+          },
+          {
+            "curl_exit": 47,
+            "exact": false,
+            "expected_bytes": 144025,
+            "expected_sha256": "370cbabd0bbec37d0a32426e3565f4a7ab39edbcff015f99e1cdb9df5b2288e3",
+            "http_status": "302",
+            "id": "extended",
+            "kind": "catalogue"
+          }
+        ],
+        "publication_authorised": false,
+        "raster_support_verified": false,
+        "redistribution_authorised": false,
+        "source": "dea-jasper",
+        "source_exact": false,
+        "status": "packet_incomplete_or_changed",
+        "support_exact": false,
+        "terms_exact": true,
+        "water_change": null
+      }
+    },
+    {
+      "slice_id": "TRACK-22-PR-3",
+      "screen": "jasper_catalogue_handoff",
+      "implementation_pr": 196,
+      "attempts": [
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51995752993,
+          "attempt": 1,
+          "job": 160764100276,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T19:17:26Z",
+          "main_commit": "049a210779b1cd6d633c6397379bdf4c5996fbe7",
+          "run_created_at": "2026-12-26T19:16:55Z",
+          "artifact_id": 17930742075,
+          "archive_sha256": "daad7c0be6a2dddaafbc003355f4ba7944cbea8fda5956be6591e8def72b5755",
+          "receipt_sha256": "2034f4bce236a377198a42bddc20f3a58cbb8df349047d127725038bcf66cca1",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "24be4aa594e0cb569406ce3023a778e843ca3dd362850929493f1734592bc8c9",
+            "tools/verify_archive_packet.py": "2888c1b952cc3561d4db3b13f08209a059cc3e3b122bae04c9d7cc0bf82abf7c"
+          },
+          "main_after_pr": 196
+        },
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51997240141,
+          "attempt": 1,
+          "job": 160768881027,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T19:29:51Z",
+          "main_commit": "666c83ac66ccd22b3b05db8f095eba70a93bdb01",
+          "run_created_at": "2026-12-26T19:29:22Z",
+          "artifact_id": 17931021653,
+          "archive_sha256": "ece67470799ed760a781a5c08b220781a01894155593c896efa8bea1ce1b49e6",
+          "receipt_sha256": "2d54278b9794c1380bdbb3eb528565fc7d73fd4cb452d5823739aea8bbf76694",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "7f7e80fdded1dbae8e29c059d8ec40fcf863ee976585d60e8fa1575f97f46541",
+            "tools/verify_archive_packet.py": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255"
+          },
+          "main_after_pr": 197
+        }
+      ],
+      "common_result": {
+        "analytical_admission": false,
+        "calendar": null,
+        "calibration_authorised": false,
+        "catalogue_exact": false,
+        "hub_bytes_uploaded": 0,
+        "jasper_lock_sha256": "1bea18bcd935175266a465fe3819cfeee000c4b9b7e29b358ff0b992b2314640",
+        "observations": [
+          {
+            "curl_exit": 0,
+            "exact": true,
+            "expected_bytes": 49542,
+            "expected_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+            "http_status": "200",
+            "id": "CC_BY_4_TERMS",
+            "kind": "terms",
+            "observed_bytes": 49542,
+            "observed_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e"
+          },
+          {
+            "curl_exit": 0,
+            "exact": false,
+            "expected_bytes": 83450,
+            "expected_sha256": "fb9d6d6814faaa0df1a5ffe8c1ff491692501dc0eda9216e659f0f150a0cc081",
+            "http_status": "200",
+            "id": "DEA_WATER_PRODUCT",
+            "kind": "support",
+            "observed_bytes": 85153,
+            "observed_sha256": "94a852016453caae34c5461f63c49ef17e5c6be1f46674a570a4ccb0a3b21452"
+          },
+          {
+            "curl_exit": 0,
+            "exact": false,
+            "expected_bytes": 388,
+            "expected_sha256": "d06e970c1cf896a1ff80b87beaa31261cb0bf5edf559c801c4d5bffcee0fa1d8",
+            "http_status": "200",
+            "id": "event",
+            "kind": "catalogue",
+            "observed_bytes": 64864,
+            "observed_sha256": "1f0f7aeef8a635e49533f63f9004b690c368d21f7a8e44d546f29690412bdb57",
+            "redirects": 1
+          },
+          {
+            "curl_exit": 0,
+            "exact": false,
+            "expected_bytes": 21863,
+            "expected_sha256": "c5ee2b1adb87cc8cb481e179f665db151d1a0620a6924c0f1e3ba53c58400fa1",
+            "http_status": "200",
+            "id": "comparison",
+            "kind": "catalogue",
+            "observed_bytes": 64864,
+            "observed_sha256": "1f0f7aeef8a635e49533f63f9004b690c368d21f7a8e44d546f29690412bdb57",
+            "redirects": 1
+          },
+          {
+            "curl_exit": 0,
+            "exact": false,
+            "expected_bytes": 21632,
+            "expected_sha256": "87fcc94424ade8efe17b818302170bdf7739e0b1a867fd43e941f16bcd7f5800",
+            "http_status": "200",
+            "id": "post",
+            "kind": "catalogue",
+            "observed_bytes": 64864,
+            "observed_sha256": "1f0f7aeef8a635e49533f63f9004b690c368d21f7a8e44d546f29690412bdb57",
+            "redirects": 1
+          },
+          {
+            "curl_exit": 0,
+            "exact": false,
+            "expected_bytes": 21567,
+            "expected_sha256": "b74a9799452af736702e25223546e211ab3a224cae7a0fee26db6d9bae118adb",
+            "http_status": "200",
+            "id": "prior",
+            "kind": "catalogue",
+            "observed_bytes": 64864,
+            "observed_sha256": "1f0f7aeef8a635e49533f63f9004b690c368d21f7a8e44d546f29690412bdb57",
+            "redirects": 1
+          },
+          {
+            "curl_exit": 0,
+            "exact": false,
+            "expected_bytes": 144025,
+            "expected_sha256": "370cbabd0bbec37d0a32426e3565f4a7ab39edbcff015f99e1cdb9df5b2288e3",
+            "http_status": "200",
+            "id": "extended",
+            "kind": "catalogue",
+            "observed_bytes": 64864,
+            "observed_sha256": "1f0f7aeef8a635e49533f63f9004b690c368d21f7a8e44d546f29690412bdb57",
+            "redirects": 1
+          }
+        ],
+        "publication_authorised": false,
+        "raster_support_verified": false,
+        "redistribution_authorised": false,
+        "source": "dea-jasper",
+        "source_exact": false,
+        "status": "packet_incomplete_or_changed",
+        "support_exact": false,
+        "terms_exact": true,
+        "water_change": null
+      }
+    },
+    {
+      "slice_id": "TRACK-22-PR-2",
+      "screen": "processing_months",
+      "implementation_pr": 197,
+      "attempts": [
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51997272837,
+          "attempt": 1,
+          "job": 160769056196,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T19:32:14Z",
+          "main_commit": "666c83ac66ccd22b3b05db8f095eba70a93bdb01",
+          "run_created_at": "2026-12-26T19:29:39Z",
+          "artifact_id": 17931586544,
+          "archive_sha256": "4f2bd040b4f29925102d7dc0ef0d7e06e1ff5c893495c1c237d7dca7a9369914",
+          "receipt_sha256": "b55e57a1955a22dc99fea9ba87e66468e508b90ba275e792352e27ae70070e93",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "7f7e80fdded1dbae8e29c059d8ec40fcf863ee976585d60e8fa1575f97f46541",
+            "tools/verify_archive_packet.py": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255"
+          },
+          "main_after_pr": 197
+        },
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51998688390,
+          "attempt": 1,
+          "job": 160773537124,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T19:43:49Z",
+          "main_commit": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+          "run_created_at": "2026-12-26T19:41:24Z",
+          "artifact_id": 17931578970,
+          "archive_sha256": "9d2959ab1cdae33082404699b100629c789e51811d6c627a4c7ee9493f945d9b",
+          "receipt_sha256": "5fe359f99b1f36cd3c5b011b07dda02d55a9c14a58c2aab7f3d5ebd6a3ac232a",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "e4da574d769f9857984b2127a3937ae604bfca47b5ebcba42f760a078a83b06a",
+            "tools/verify_archive_packet.py": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255"
+          },
+          "main_after_pr": 198
+        }
+      ],
+      "common_result": {
+        "analytical_admission": false,
+        "catalogue_exact": false,
+        "hub_bytes_uploaded": 0,
+        "mbs_lock_sha256": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+        "month_resources": null,
+        "observations": [
+          {
+            "curl_exit": 0,
+            "exact": true,
+            "expected_bytes": 34634,
+            "expected_sha256": "2df59e33eb5d414b2fbe2c5d1d8df963372535fc32a1faf6fddd9dc69eaa3185",
+            "http_status": "200",
+            "id": "cc_au",
+            "kind": "terms",
+            "observed_bytes": 34634,
+            "observed_sha256": "2df59e33eb5d414b2fbe2c5d1d8df963372535fc32a1faf6fddd9dc69eaa3185"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 970418,
+            "expected_sha256": "9ab24c4ed4db023855d1c981f2f46b7766f115c701b54d1ab196f44e33fd5e59",
+            "http_status": "503",
+            "id": "landing",
+            "kind": "support"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 26570,
+            "expected_sha256": "fdb6de4a4b0c1c94c06eaa40d55ef473be0460bb313ef719a6988a13e62b206c",
+            "http_status": "503",
+            "id": "data_terms",
+            "kind": "support"
+          },
+          {
+            "error": "deadline",
+            "exact": false,
+            "expected_bytes": 180045,
+            "expected_sha256": "20111ec6d623fff38957f3ee18640d18154b43e7bf7067f72b70480d45b8ec55",
+            "id": "sa_terms",
+            "kind": "support"
+          },
+          {
+            "error": "deadline",
+            "exact": false,
+            "expected_bytes": 188118,
+            "expected_sha256": "025c1648ae08df5fda230b88eda76e523312f5bddc2c7c03dd27194bab2d7287",
+            "id": "sa_scope",
+            "kind": "support"
+          },
+          {
+            "curl_exit": 22,
+            "exact": false,
+            "expected_bytes": 345406,
+            "expected_sha256": "9947bc411026294d8e3ada06e6d49c8e22a76662be00ba96a23aa72b5391cbaf",
+            "http_status": "503",
+            "id": "catalogue",
+            "kind": "catalogue"
+          }
+        ],
+        "publication_authorised": false,
+        "redistribution_authorised": false,
+        "service_dates_identified": false,
+        "source": "sa-mbs-months",
+        "source_exact": false,
+        "status": "packet_incomplete_or_changed",
+        "support_exact": false,
+        "terms_exact": true
+      }
+    },
+    {
+      "slice_id": "TRACK-22-PR-2",
+      "screen": "fnq_dashboard",
+      "implementation_pr": 198,
+      "attempts": [
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51998784988,
+          "attempt": 1,
+          "job": 160774440786,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T19:44:18Z",
+          "main_commit": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+          "run_created_at": "2026-12-26T19:42:13Z",
+          "artifact_id": 17932076735,
+          "archive_sha256": "cded062ddf645455ad5a6a2ed9ae2ee21e5ae17c1065dc5871060d4b473d60b5",
+          "receipt_sha256": "83353c259880decdf9baf94fa6966d307b9ab2a57423ee5f1828440901c8e624",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "e4da574d769f9857984b2127a3937ae604bfca47b5ebcba42f760a078a83b06a",
+            "tools/verify_archive_packet.py": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255",
+            "conductor/protocols/track07-adii-2024-lock.json": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+            "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
+            "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+            "tools/adii_lga.py": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1",
+            "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+            "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+            "tools/verify_adii_dashboard.py": "87ebdeae60224f54570a625c8cd038b5c67129279dcee1872ed21f0b8a200b7d"
+          },
+          "main_after_pr": 198
+        },
+        {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51999079536,
+          "attempt": 1,
+          "job": 160774800905,
+          "name": "source-preflight",
+          "trigger": "workflow_dispatch",
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T19:45:20Z",
+          "main_commit": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+          "run_created_at": "2026-12-26T19:44:46Z",
+          "artifact_id": 17932010855,
+          "archive_sha256": "d96a172bc0e5b3629b1ab4a264b1f9b53939976572d82623b2a51407234dd206",
+          "receipt_sha256": "824fc9101cb3d5581fc12b39c999f65fe9ca78a3ea199a85d45af0b70bf4fe9d",
+          "producer_sha256": {
+            ".github/workflows/publish-hf.yml": "e4da574d769f9857984b2127a3937ae604bfca47b5ebcba42f760a078a83b06a",
+            "tools/verify_archive_packet.py": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255",
+            "conductor/protocols/track07-adii-2024-lock.json": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+            "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
+            "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+            "tools/adii_lga.py": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1",
+            "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+            "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+            "tools/verify_adii_dashboard.py": "87ebdeae60224f54570a625c8cd038b5c67129279dcee1872ed21f0b8a200b7d"
+          },
+          "main_after_pr": 198
+        }
+      ],
+      "common_result": {
+        "source": "adii-fnq",
+        "lock_sha256": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+        "prior_receipt_sha256": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
+        "reader": {
+          "lock_sha256": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+          "code_sha256": {
+            "adii_lga.py": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1",
+            "source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+            "intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+            "acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+          }
+        },
+        "licence": "CC-BY-NC-SA-4.0",
+        "licence_scope": "specified_text_and_data_excluding_logos",
+        "script_redistribution_licence_asserted": false,
+        "attribution_reference": "conductor/protocols/track07-adii-2024-lock.json#/sources",
+        "commercial_use": false,
+        "care_approval": false,
+        "source_arrays_executed": false,
+        "source_exact": false,
+        "terms_exact": false,
+        "support_exact": false,
+        "outputs": null,
+        "observations": [
+          {
+            "id": "ADII_2024_TERMS",
+            "exact": false,
+            "expected_bytes": 54680,
+            "expected_sha256": "04c09da1fbe264f40da843445a08efc95d90b749be85bf4c3920e0886c19ec0d",
+            "http_status": "200",
+            "redirects": 0,
+            "curl_exit": 0,
+            "observed_bytes": 54680,
+            "observed_sha256": "46895de822c96bde4f0f1cbf242ad4f2efb93d52f3e381311d6137d11fe4a594"
+          },
+          {
+            "id": "ADII_2024_METHODS",
+            "exact": false,
+            "expected_bytes": 134663,
+            "expected_sha256": "9ab82ee4757b2719de0a061caee697ea99f2a54acf55077a41a4954c1b28ddc8",
+            "http_status": "200",
+            "redirects": 0,
+            "curl_exit": 0,
+            "observed_bytes": 134708,
+            "observed_sha256": "49ee8df16d165656572cc8a6992264810c52d0a0fdd93a8b7b55bdf50d41ab31"
+          },
+          {
+            "id": "ADII_2024_HELP",
+            "exact": false,
+            "expected_bytes": 141078,
+            "expected_sha256": "1d38c765634c56bb40b9d8a36f81aeccfe8c9dde9f7038f95c80f68f07029f1e",
+            "http_status": "200",
+            "redirects": 0,
+            "curl_exit": 0,
+            "observed_bytes": 141204,
+            "observed_sha256": "6ae8d14bbbccf094ef7d801401ea12e6b50141070bd5f670e15c265f09da5a5f"
+          },
+          {
+            "id": "ADII_2024_UI_SCRIPT",
+            "exact": true,
+            "expected_bytes": 48053,
+            "expected_sha256": "fc1525808b58c908105ea453bdc1201a9dd7763db628d78e2c83209499d690c8",
+            "http_status": "200",
+            "redirects": 0,
+            "curl_exit": 0,
+            "observed_bytes": 48053,
+            "observed_sha256": "fc1525808b58c908105ea453bdc1201a9dd7763db628d78e2c83209499d690c8"
+          }
+        ],
+        "hub_bytes_uploaded": 0,
+        "publication_authorised": false,
+        "analytical_admission": false,
+        "redistribution_authorised": false,
+        "native_runtime_qualified": false,
+        "status": "support_or_terms_changed_or_unavailable"
+      }
+    }
+  ],
+  "complete_packets": 0,
+  "scientific_admission": false,
+  "publication_authorised": false,
+  "source_data_uploaded": false
+}
