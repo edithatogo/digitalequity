@@ -4,7 +4,9 @@ The [preservation inventory](../conductor/verification/archive-inventory-2026122
 distinguishes missing readback from a verified transfer. The
 [archive workflow](../.github/workflows/publish-hf.yml) checks whether a
 publisher still serves each exact original and supporting edition.
-It neither archives nor analyses the response.
+It discards the response after checking it. Some selections also repeat
+a previously reviewed offline readback. They produce no new research
+estimates or public archive.
 
 Run the workflow manually on trusted `main`. Select one group per run.
 Allow each run to finish before requesting the next because the workflow
