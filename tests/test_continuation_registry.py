@@ -1146,7 +1146,72 @@ class PublicReceiptTests(unittest.TestCase):
                          set(stage_a["current_source_sha256"]) | {
                              "frontier/dapane_adapter.py", "frontier/track11_pr2a_audit.py",
                          })
-        self.check_current_files(BASE.parent, stage_b["current_source_sha256"])
+        for name, digest in stage_b["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="f20897b012ba53e4a0f3a0d7ae75597f1e980413")
+        valuation_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-interval-funding-forward-20261224.json"
+        self.assertTrue(valuation_path.is_file() and not valuation_path.is_symlink())
+        valuation = json.loads(valuation_path.read_bytes())
+        self.assertEqual(valuation["schema_version"], 1)
+        self.assertEqual(valuation["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(valuation["receiving_base"], "f20897b012ba53e4a0f3a0d7ae75597f1e980413")
+        self.assertEqual(set(valuation["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-stage-b-discount-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, valuation["previous_receipt_sha256"])
+        self.assertEqual(set(valuation["current_source_sha256"]), set(stage_b["current_source_sha256"]))
+        for name, digest in valuation["current_source_sha256"].items():
+            if name in {"tests/verify_track20_voiage_evppi_interop.py", "tests/test_continuation_registry.py"}:
+                read_historical_source(BASE.parent, name, digest,
+                                       revision="4be41b7803951651ff4f9d389de789c6a7fcaab7")
+            else:
+                self.check_current_files(BASE.parent, {name: digest})
+        dcea_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-dcea-forward-20261224.json"
+        self.assertTrue(dcea_path.is_file() and not dcea_path.is_symlink())
+        dcea = json.loads(dcea_path.read_bytes())
+        self.assertEqual(dcea["schema_version"], 1)
+        self.assertEqual(dcea["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(dcea["receiving_base"], "4be41b7803951651ff4f9d389de789c6a7fcaab7")
+        self.assertEqual(set(dcea["previous_receipt_sha256"]), {"conductor/verification/maintenance-repair-20261220/track20-stage-b-interval-funding-forward-20261224.json"})
+        self.check_current_files(BASE.parent, dcea["previous_receipt_sha256"])
+        self.assertEqual(set(dcea["current_source_sha256"]),
+                         set(valuation["current_source_sha256"]) | {"frontier/voiage_decision_analytics.py"})
+        for name, digest in dcea["current_source_sha256"].items():
+            if name in {"tests/verify_track20_voiage_evppi_interop.py", "tests/test_continuation_registry.py", "frontier/voiage_decision_analytics.py"}:
+                read_historical_source(BASE.parent, name, digest, revision="d02eb18ff6eabd505190464cc9193127f3ef2192")
+            else:
+                self.check_current_files(BASE.parent, {name: digest})
+        voh_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-voh-forward-20261224.json"
+        self.assertTrue(voh_path.is_file() and not voh_path.is_symlink())
+        voh = json.loads(voh_path.read_bytes())
+        self.assertEqual(voh["schema_version"], 1)
+        self.assertEqual(voh["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(voh["receiving_base"], "d02eb18ff6eabd505190464cc9193127f3ef2192")
+        self.assertEqual(set(voh["previous_receipt_sha256"]), {"conductor/verification/maintenance-repair-20261220/track20-stage-b-dcea-forward-20261224.json"})
+        self.check_current_files(BASE.parent, voh["previous_receipt_sha256"])
+        self.assertEqual(set(voh["current_source_sha256"]), set(dcea["current_source_sha256"]))
+        for name, digest in voh["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="4fe990945c1703cc231ef88a6b179fe34a4f0c2f")
+        evppi_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json"
+        self.assertTrue(evppi_path.is_file() and not evppi_path.is_symlink())
+        evppi = json.loads(evppi_path.read_bytes())
+        self.assertEqual(evppi["schema_version"], 1)
+        self.assertEqual(evppi["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(evppi["receiving_base"], "4fe990945c1703cc231ef88a6b179fe34a4f0c2f")
+        self.assertEqual(set(evppi["previous_receipt_sha256"]), {"conductor/verification/maintenance-repair-20261220/track20-stage-b-voh-forward-20261224.json"})
+        self.check_current_files(BASE.parent, evppi["previous_receipt_sha256"])
+        self.assertEqual(set(evppi["current_source_sha256"]), set(voh["current_source_sha256"]))
+        self.check_current_files(BASE.parent, evppi["current_source_sha256"])
+        self.assertFalse(evppi["independent_review_completed"])
+        self.assertFalse(evppi["scientific_acceptance"] or evppi["authorises_release"])
+        self.assertFalse(voh["independent_review_completed"])
+        self.assertFalse(voh["scientific_acceptance"] or voh["authorises_release"])
+        self.check_current_files(BASE.parent, dcea["current_source_sha256"])
+        self.assertFalse(dcea["independent_review_completed"])
+        self.assertFalse(dcea["scientific_acceptance"] or dcea["authorises_release"])
+        self.assertFalse(valuation["independent_review_completed"])
+        self.assertFalse(valuation["scientific_acceptance"] or valuation["authorises_release"])
         self.assertFalse(stage_b["independent_review_completed"])
         self.assertFalse(stage_b["scientific_acceptance"] or stage_b["authorises_release"])
         self.assertFalse(stage_a["independent_review_completed"])

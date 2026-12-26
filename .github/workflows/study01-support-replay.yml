@@ -1,0 +1,109 @@
+name: Study 01 public support replay
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/study01-support-replay.yml'
+      - 'tests/test_workflow_contracts.py'
+      - 'tools/equity_join_audit.py'
+      - 'tools/track07_release.py'
+      - 'tools/regional_equity.py'
+      - 'tools/source_readiness.py'
+      - 'tools/adii_lga.py'
+      - 'conductor/verification/continuation-20261218/**'
+      - 'conductor/protocols/track07-adii-2024-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  support-replay:
+    if: >-
+      github.repository == 'edithatogo/digitalequity' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' &&
+        github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: '3.15.1'
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Record replay identity
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/study01-support-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/study01-support-evidence/checked-out-commit.txt"
+          printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/study01-support-evidence/actions-run.txt"
+      - name: Acquire the four pinned public derivative tables
+        run: |
+          set -eu
+          input="$RUNNER_TEMP/study01-support-inputs"
+          mkdir -p "$input/abs/seifa/fnq" "$input/abs/seifa/national" "$input/adii/fnq" "$input/adii/national"
+          download() {
+            curl --proto '=https' --proto-redir '=https' --location --fail --silent --show-error \
+              --connect-timeout 15 --max-time 60 --retry 1 --max-filesize "$3" --output "$2" "$1"
+          }
+          abs='https://huggingface.co/datasets/edithatogo/digitalequity-public-data/resolve/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb'
+          adii='https://huggingface.co/datasets/edithatogo/digitalequity-adii-2024/resolve/1bae673dcf47a1b40b3aa14f734bbd7b82c468e5'
+          download "$abs/seifa/fnq/seifa_profiles.csv" "$input/abs/seifa/fnq/seifa_profiles.csv" 1297
+          download "$abs/seifa/national/seifa_profiles.csv" "$input/abs/seifa/national/seifa_profiles.csv" 54684
+          download "$adii/fnq/adii_lga.csv" "$input/adii/fnq/adii_lga.csv" 7351
+          download "$adii/national/adii_lga.csv" "$input/adii/national/adii_lga.csv" 277126
+          cd "$input"
+          sha256sum -c <<'HASHES'
+          4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9  abs/seifa/fnq/seifa_profiles.csv
+          b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b  abs/seifa/national/seifa_profiles.csv
+          4905b9adeb01505b6e38cf851f02a7aa2f2c28096dde43d16cc924549b3ef54a  adii/fnq/adii_lga.csv
+          7b0f7f59c3a87759b1c48066cf31af89c332e1d47b753a993d06d459a1dd6281  adii/national/adii_lga.csv
+          HASHES
+      - name: Replay the previously qualified support audit offline
+        run: |
+          set -eu
+          python -I -B tools/equity_join_audit.py --offline \
+            --abs "$RUNNER_TEMP/study01-support-inputs/abs" \
+            --adii "$RUNNER_TEMP/study01-support-inputs/adii" \
+            > "$RUNNER_TEMP/study01-support-evidence/join-audit.json"
+      - name: Compare the replay with the retained scientific boundary
+        run: |
+          python -I -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          evidence = Path(os.environ["RUNNER_TEMP"]) / "study01-support-evidence"
+          result = json.loads((evidence / "join-audit.json").read_text())
+          reference = json.loads(Path(
+              "conductor/verification/continuation-20261218/description/join-audit-20261219.json"
+          ).read_text())
+          fields = ("status", "scopes", "input_sha256", "dashboard_lock_sha256",
+                    "geography", "census_year", "dashboard_wave", "health_cells_per_sa3",
+                    "subgroup", "medicare", "total_pph", "health_evidence",
+                    "health_rows_replayed", "spatial_access_denominator_verified", "causal_effect")
+          differences = [key for key in fields if result[key] != reference[key]]
+          comparison = {
+              "status": "matched" if not differences else "mismatch",
+              "differences": differences,
+              "scope": "historical public-derivative support regression only",
+              "health_rows_replayed": False,
+              "new_scientific_acceptance": False,
+              "publication_authorised": False,
+          }
+          (evidence / "comparison.json").write_text(json.dumps(comparison, indent=2) + "\n")
+          if differences:
+              raise SystemExit("Retained support boundary differs: " + ", ".join(differences))
+          PY
+      - name: Retain aggregate verification evidence only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: study01-support-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/study01-support-evidence/
+          if-no-files-found: error
+          retention-days: 14

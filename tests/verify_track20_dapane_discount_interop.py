@@ -346,6 +346,92 @@ def verify_native_threshold_consumer(root, binary):
             "scientific_admission": False, "publication_authorised": False}
 
 
+def verify_native_valuation_consumers(root, binary):
+    """Exercise native interval/funding adapters, retaining legacy output contracts."""
+    from copy import deepcopy
+    from unittest.mock import patch
+
+    binary_sha = digest(binary)
+    options = {"provider_root": root, "provider_binary_sha256": binary_sha}
+
+    def check_execution(out):
+        receipt = out.pop("valuation_execution")
+        assert receipt["mode"] == "native_dapane_cli"
+        assert receipt["provider_revision"] == PIN
+        assert receipt["provider_binary_sha256"] == binary_sha
+        assert receipt["input_digest"] and receipt["output_digest"]
+        return receipt
+
+    def check_refusal(function, *args, **kwargs):
+        try:
+            function(*args, **kwargs)
+        except ValueError:
+            return
+        raise AssertionError("native valuation accepted invalid or incomplete input")
+
+    data = json.loads((root / "fixtures/intervals/rate-boundary.json").read_text())
+    two = deepcopy(data)
+    two["intervals"][0]["id"] = "z-original"
+    extra = deepcopy(two["intervals"][0])
+    extra.update(id="a-second", use_id="second-use", quantity="0.0001")
+    two["intervals"].append(extra)
+    interval_results = []
+    for name, request_data in (("rate-boundary", data), ("ordered-two-intervals", two)):
+        expected = evaluate_interval_schedule(request_data)
+        with patch.object(subprocess, "run", wraps=subprocess.run) as calls:
+            result = evaluate_interval_schedule(request_data, **options)
+        receipt = check_execution(result)
+        assert result == expected, name
+        assert sum(call.args[0] == [str(binary), "evaluate-intervals", "-"]
+                   for call in calls.call_args_list if call.args) == 1
+        interval_results.append({"case": name, "segments": len(result["segments"]),
+                                 "totals": result["totals"], "execution": receipt})
+    for quote_index, field, value in ((1, "valid_from", "2026-02-02"),
+                                      (0, "valid_to", "2026-02-02")):
+        bad = deepcopy(data)
+        bad["request"]["quotes"][quote_index][field] = value
+        check_refusal(evaluate_interval_schedule, bad, **options)
+    check_refusal(evaluate_interval_schedule, data, provider_root=root)
+    check_refusal(evaluate_interval_schedule, data, provider_root=root,
+                  provider_binary_sha256="0" * 64)
+
+    source = {"id": "synthetic-stage-b-funding", "version": "1",
+              "evidence": "synthetic", "access": "public", "validation": "unvalidated"}
+    quote = {**IHACPA_NEP26_DEFAULT, "source": source}
+    activities = [
+        {"id": "activity-a", "service_date": "2026-08-15", "nwau": "1.25", "source": source},
+        {"id": "activity-b", "service_date": "2026-09-15", "nwau": "0.50", "source": source},
+        {"id": "activity-zero", "service_date": "2026-10-15", "nwau": "0", "source": source},
+    ]
+    resource = {"totals": {"basis": "economic_cost", "exact": "30", "rounded": "30.00"}}
+    inputs = {"activities": activities, "nep_quote": quote, "resource_cost_report": resource}
+    expected = evaluate_nwau_funding_view(**inputs)
+    with patch.object(subprocess, "run", wraps=subprocess.run) as calls:
+        result = evaluate_nwau_funding_view(**inputs, **options, knowledge_cutoff="2026-12-22")
+    receipt = check_execution(result)
+    assert result == expected
+    assert result["views"]["funding"]["total_funding_rounded_aud"] == "12981.50"
+    assert result["views"]["resource_cost"]["total_rounded_aud"] == "30.00"
+    assert result["combined_total_omitted"] and not result["opportunity_cost_combined_with_funding"]
+    assert all(result[key] is None for key in ("causal_effect", "qaly_gain", "icer"))
+    assert sum(call.args[0] == [str(binary), "evaluate", "-"]
+               for call in calls.call_args_list if call.args) == 1
+    check_refusal(evaluate_nwau_funding_view, **inputs, **options)
+    check_refusal(evaluate_nwau_funding_view, **inputs, **options, knowledge_cutoff="2026-02-01")
+    without_source = deepcopy(inputs)
+    without_source["activities"][0].pop("source")
+    check_refusal(evaluate_nwau_funding_view, **without_source, **options,
+                  knowledge_cutoff="2026-12-22")
+    return {"scope": "native_interval_and_supplied_activity_funding_consumption",
+            "interval_cases": interval_results,
+            "funding_case": {"funding": result["views"]["funding"],
+                             "resource_cost": result["views"]["resource_cost"],
+                             "execution": receipt},
+            "refusal_cases": 7, "legacy_reference_retained": True, "default_changed": False,
+            "actual_payment_verified": False, "activity_calculator_qualified": False,
+            "scientific_admission": False, "publication_authorised": False}
+
+
 def verify(root):
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise ValueError("run the installed-provider comparison in GitHub Actions")
@@ -415,6 +501,7 @@ def verify(root):
         "nwau_funding_vs_opportunity_cost": verify_nwau_funding_vs_opportunity_cost(binary),
         "interval": verify_interval(root, binary),
         "stage_b_discount_consumer": verify_native_threshold_consumer(root, binary),
+        "stage_b_valuation_consumers": verify_native_valuation_consumers(root, binary),
         "provider_revision": PIN,
         "transport": "native_cli_json",
         "consumer_python": "3.15.1",
