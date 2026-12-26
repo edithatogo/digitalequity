@@ -1,16 +1,17 @@
-# Synthetic cohort and diary comparison
+# Synthetic cohort, diary and event comparison
 
 [Track 20 PR 3](../conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md)
-tests a bounded interface between two pinned source trees and the
+tests a bounded interface between three pinned source trees and the
 [local household example](household-fitting.md). This comparison uses
 the [populate Python extension](https://github.com/edithatogo/populate/tree/677760ec781889c6d6b6b6cc4a09969dab4b9602)
 and [Syspop Python extension](https://github.com/edithatogo/Syspop/tree/1a926b52de175fbb2d93ef0aba8c5693b0475997).
 Both source revisions are ancestors of their repositories' main branches
 checked on 26 December 2026 UTC. Preserve the historical reference pins.
-The hosted checkouts select the Rust crates and root metadata only.
-This comparison tests the native JSON calls and the consumer's own
-in-memory IPC and manifest. Neither sibling's general on-disk schema is
-qualified by this comparison.
+The two extensions use sparse hosted checkouts. The third provider is
+[the Kairos scheduler and Arrow writer](kairos-schedules.md) from
+[the merged revision](https://github.com/edithatogo/kairos/tree/9cae22be79cd1eb103263bc1796fd174d6974378).
+The comparison uses native JSON calls and in-memory Arrow streams.
+It qualifies these projections only.
 
 ## Scope
 
@@ -44,12 +45,39 @@ qualified by this comparison.
    built reference slots despite the hold. The corrected run stops
    before either schedule because this diary format
    carries no hold. No real protected input, diary export, graph index,
-   approval, dynamic hand-off to Kairos or mirror retirement follows.
+   approval or mirror retirement follows. Also assert that no call
+   reaches the event bridge in this case.
+6. In the unheld case only, check both SHA-256 identities against the
+   fixed invented population and diary. The [consumer manifest](../tests/interop/diary.schema.json)
+   binds this input, the hourly time step and the four-column IPC
+   projection under JSON Schema 2020-12. Use its digest as the run ID.
+   The [provider runner](../tests/interop/diary.rs) reads the stream,
+   submits one event per slot and writes the dispatched event log with
+   the native Polars Arrow writer. Locations home, school, work and
+   shared space use codes 1 to 4. Preserve place identity in the
+   payload reference. The native record constructor returns a v1 record.
+   Validate it before selecting the v2 column layout. Check the
+   provider's v2 contract and read the frame back before writing.
+7. Read the stream independently with PyArrow. Check the types, order and
+   all 14 fields on 300 records. For hour *t* and agent *i*, the row is
+   (100t+i) and the insertion sequence is (3i+t), both zero based.
+   Both event ID fields equal that sequence on this pin. At time zero
+   all 100 synthetic agents appear once. Each has exactly two further
+   entries. No nulls or omitted locations are accepted.
+
+Only the unheld diary enters the scheduler. This fixture uses one tick
+per hour and equal priorities. It cannot calibrate hazard cascades or
+costs. The population and diary remain in memory. The stable run ID
+and native stream digest detect byte drift across both replays.
+The consumer projection carries no general permission to export diaries
+or to read arbitrary Syspop files. The older 603-schedule check remains
+independent.
 
 ## Reproduction
 
-Use a Linux checkout with Python 3.15.1, Rust 1.100.1 and the pinned
-provider checkouts under `$providers/populate` and `$providers/Syspop`.
+Use Linux x86-64 with Python 3.15.1, Rust 1.100.1 for the extensions and
+Rust 1.99.1 for Kairos. Use the pinned checkouts under
+`$providers/populate`, `$providers/Syspop` and `$providers/kairos`.
 Keep checkouts and the fresh `$evidence` directory outside this repository.
 Provision before disconnecting. Use the existing complete locked Python
 wheelhouse or the six wheel pins from the driver in an isolated environment.
@@ -62,15 +90,20 @@ driver=tests/verify_track20_cohort.py
 export RUSTUP_TOOLCHAIN=1.100.1
 cargo fetch --locked --manifest-path "$providers/populate/Cargo.toml"
 cargo fetch --locked --manifest-path "$providers/Syspop/Cargo.toml"
+CARGO_TARGET_DIR="$evidence/provision" CARGO_PROFILE_DEV_DEBUG=0 RUSTUP_TOOLCHAIN=1.99.1 \
+  cargo build --locked --lib --jobs 2 -p kairo-ecs-des -p kairo-ecs-arrow \
+  --features kairo-ecs-arrow/polars-native --manifest-path "$providers/kairos/Cargo.toml"
 
 export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
 bash tests/interop/record_parity.sh "$evidence/cohort.json" stdout \
-  .venv/bin/python -I -B "$driver" --provider-root "$providers"
+  .venv/bin/python -I -B "$driver" --provider-root "$providers" --kairos-root "$providers/kairos"
 .venv/bin/python -I -B "$driver" --check-receipt "$evidence/cohort.json"
 ```
 
-The driver builds both extensions in temporary directories against the
-consumer interpreter, checks their lockfiles and performs two replays.
+The driver checks the three lockfiles and rebuilds all providers
+offline in fresh temporary directories. Both extensions use the
+consumer interpreter. The new argument is required with
+`--provider-root`. Earlier summaries retain their historical scope.
 Require identical output and the reviewed aggregate replay digest
 `21a5be3511418ae707a2d40728e16640905e8794eb7f21e576b88e79ec44da52`.
 This digest detects change. The independent counts and diary checks

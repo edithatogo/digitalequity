@@ -153,6 +153,44 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("--check-receipt", check)
         self.assertNotIn("uv sync", check)
 
+    def test_kairos_consumes_only_an_unheld_diary_with_exact_native_evidence(self):
+        import runpy
+
+        driver = verify.ROOT / "tests/verify_track20_cohort.py"
+        functions = runpy.run_path(str(driver))
+        project = functions["diary_rows"]
+        for flag in (None, True, 0, 1, "false", [], {}):
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "population hold"):
+                project({"manifest": {"public_promotion_hold": flag}}, {})
+        with self.assertRaisesRegex(ValueError, "population hold"):
+            project({"manifest": {}}, {})
+        with self.assertRaisesRegex(ValueError, "fixture"):
+            project({"manifest": {"public_promotion_hold": False}}, {"slots": []})
+
+        spec = yaml.load((verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml").read_text(),
+                         Loader=WorkflowLoader)
+        body = "\n".join(step.get("run", "") for step in spec["jobs"]["cohort-parity"]["steps"])
+        for name in ("tests/interop/diary.rs", "tests/interop/diary.schema.json"):
+            self.assertIn(name, spec["on"]["pull_request"]["paths"])
+        for phrase in ("kairo-ecs-arrow/polars-native", "--kairos-root .providers/kairos",
+                       "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417  .providers/kairos/Cargo.lock"):
+            self.assertIn(phrase, body)
+        result = functions["receipt"]()
+        self.assertFalse(result["protected_diary_generated"])
+        self.assertEqual(result["kairos"]["revision"], "9cae22be79cd1eb103263bc1796fd174d6974378")
+        self.assertEqual(result["kairos"]["events"], 300)
+        self.assertFalse(result["kairos"]["protected_scheduled"])
+        with tempfile.TemporaryDirectory() as temp:
+            candidate = Path(temp) / "bad.json"
+            for key, value in (("events", 299), ("protected_scheduled", 0), ("replay_sha256", "0" * 64),
+                               ("revision", "f" * 40), ("rustc", "1.100.1")):
+                bad = dict(result, kairos={**result["kairos"], key: value})
+                candidate.write_text(json.dumps(bad, indent=2) + "\n")
+                run = subprocess.run([sys.executable, "-I", "-B", str(driver), "--check-receipt", str(candidate)],
+                                     capture_output=True)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn(b"cohort receipt mismatch", run.stderr)
+
     def test_household_interop_checks_both_pinned_providers_and_the_complete_receipt(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
@@ -161,7 +199,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(job["if"], spec["jobs"]["kairos-parity"]["if"])
         self.assertNotIn("permissions", job)
         sources = {"edithatogo/populate": "677760ec781889c6d6b6b6cc4a09969dab4b9602",
-                   "edithatogo/Syspop": "1a926b52de175fbb2d93ef0aba8c5693b0475997"}
+                   "edithatogo/Syspop": "1a926b52de175fbb2d93ef0aba8c5693b0475997",
+                   "edithatogo/kairos": "9cae22be79cd1eb103263bc1796fd174d6974378"}
         pins = {}
         for step in job["steps"][:-1]:
             self.assertNotIn("if", step)
@@ -169,7 +208,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                 opts = step["with"]
                 self.assertEqual(opts["persist-credentials"], "false")
                 if "repository" in opts:
-                    self.assertEqual(opts["sparse-checkout"], "crates")
+                    if opts["repository"] != "edithatogo/kairos":
+                        self.assertEqual(opts["sparse-checkout"], "crates")
                     pins[opts["repository"]] = opts["ref"]
         self.assertEqual(pins, sources)
         paths = spec["on"]["pull_request"]["paths"]
