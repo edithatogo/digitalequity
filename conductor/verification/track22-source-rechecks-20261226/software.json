@@ -1,0 +1,1012 @@
+{
+  "schema_version": "1.0.0",
+  "track": "TRACK-22",
+  "date_utc": "2026-12-26",
+  "scope": "Eight software reviews and receiving decisions only",
+  "implementations": [
+    {
+      "pr": 181,
+      "reviewed_head": "7a8e7b84af6bfc19674259ab06bf43a71ae977f7",
+      "base_commit": "3718ba895ae2e82a3c4452f662e6a56041290d31",
+      "main_commit": "6470b50e21df60f62f4c91cb22d65d4e889920fd",
+      "git_tree": "5a1ff128d937fd3af2d6360c87d8a4d68c62cb0d",
+      "merged_at": "2026-12-26T15:54:46Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 21,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160682786966,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:52:38Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160682787664,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:49:21Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160682786752,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:49:39Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160682787647,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:48:52Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160682787815,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:49:11Z"
+        },
+        {
+          "name": "policy",
+          "job": 160682788476,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:49:58Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160682788434,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:49:36Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160682788319,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:49:53Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160682788004,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:51:15Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160682788382,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:49:25Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160685387688,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T15:51:32Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/ergon-20261226T154203Z",
+          "scope": "Methods",
+          "evidence": "Checked the corrected XML handling including phonetic annotations and ten independent cases.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-22-ENERGY-EG-20261226-72",
+          "scope": "Evidence and governance",
+          "evidence": "Checked 67 live bindings, 48 simulated attempts, the rights boundary and six text cases.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/20261226T154217Z",
+          "scope": "Reproducibility and integration",
+          "evidence": "Replayed synthetic workbooks, 5,024 additional cells twice and 34 invalid selections.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "6529fc1f92da6e2bb034627ba2c38c18b0b6b541332565c3165476f56471c281"
+      },
+      "url": "https://github.com/edithatogo/digitalequity/pull/181",
+      "earlier_candidate": {
+        "revision": "24d500c31e144b1e0e4e0cb0b00bbc4cf1f6cffc",
+        "disposition": "changes_required",
+        "findings": "Phonetic annotations could mask or invent labels. Inline-only and malformed workbooks also exposed reader defects."
+      }
+    },
+    {
+      "pr": 186,
+      "reviewed_head": "e978ee30d6677a4d0653b369ee29d49802b7aa29",
+      "base_commit": "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e",
+      "main_commit": "38cf3b07d0b363ad392b74d749402942c43e82e9",
+      "git_tree": "2badea2dbee2920cba5fb1512e5b6377f6d31107",
+      "merged_at": "2026-12-26T17:01:50Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 21,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160709935698,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:00:24Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160709938534,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:59:27Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160709935794,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:58:43Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160709938209,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:58:55Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160709938721,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:58:43Z"
+        },
+        {
+          "name": "policy",
+          "job": 160709938110,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:58:16Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160709938185,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:58:42Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160709938078,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:59:04Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160709938117,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:00:48Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160709937865,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:57:58Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160711750569,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:01:09Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/carrier-20261226T165344Z",
+          "scope": "Methods",
+          "evidence": "Checked all 256 combinations, size boundaries, malformed CSVs and changed responses.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-22-CARRIER-EG-20261226-81",
+          "scope": "Evidence and governance",
+          "evidence": "Checked 69 live bindings, six historical hashes, the eight documents and 95 synthetic cases.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/20261226T165351Z",
+          "scope": "Reproducibility and integration",
+          "evidence": "Checked 87 synthetic probes including same-size changes, streaming hashes and dispatch conditions.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "869098785206191626506165e27bf315de95274ddd4977a794b7421efa76f84d"
+      },
+      "url": "https://github.com/edithatogo/digitalequity/pull/186",
+      "earlier_candidate": {
+        "revision": "2b26202eda4ea516b626d551585136eea9d750bf",
+        "disposition": "changes_required",
+        "findings": "A file could change between hashing and parsing. The corrected readers parse the bytes checked."
+      }
+    },
+    {
+      "pr": 188,
+      "reviewed_head": "3f19924b804e2be9dbe1b1a33bb8f094b86e82d7",
+      "base_commit": "67e0394d13b242b7c7034e96163af55c31e15762",
+      "main_commit": "835f0ad0d3f1938d5a18aa4446c1a9c717691233",
+      "git_tree": "c2d23ba66655fe0896ce22daef7db030f339bdc4",
+      "merged_at": "2026-12-26T17:20:56Z",
+      "recorded_state": "MERGED",
+      "merge_state_at_review": "UNKNOWN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 20,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160718488465,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:28:51Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160718490276,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:27:05Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160718489152,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:27:02Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160718490601,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:27:01Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160718490661,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:26:11Z"
+        },
+        {
+          "name": "policy",
+          "job": 160718491153,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:27:07Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160718490895,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:26:27Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160718490699,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:26:28Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160718491011,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:28:51Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160718490920,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:26:39Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160722566019,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:32:37Z"
+        }
+      ],
+      "checks_after_merge": [
+        "contracts",
+        "continuation-contracts",
+        "estimator",
+        "source-contract",
+        "rust-advisory / advisory-audit",
+        "policy",
+        "lock-inventory",
+        "privacy",
+        "coverage",
+        "mutation",
+        "evidence"
+      ],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/ed-20261226T171609Z",
+          "scope": "Methods",
+          "evidence": "Checked 128 calendar and edition combinations, 48 counts and ambiguous resources.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-22-ED-EG-20261226-85",
+          "scope": "Evidence and governance",
+          "evidence": "Checked 69 bindings, the Track 09 edition and 181 scenarios.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/20261226T171630Z",
+          "scope": "Reproducibility and integration",
+          "evidence": "Checked 61 counts, 72 ambiguity cases, 24 orderings and interruptions.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "a77500c52a77b7e58a726dcfcca11eec01381d6902716599083d861e3cb4ad16"
+      },
+      "url": "https://github.com/edithatogo/digitalequity/pull/188",
+      "earlier_candidate": {
+        "revision": "74c91bdd6368a9097e8209b8a19de9fea79190b6",
+        "disposition": "changes_required",
+        "findings": "Ambiguous emergency catalogues produced 22 false acceptances before correction."
+      },
+      "additional_silver_history": [
+        {
+          "run": 51981404982,
+          "job": 160718488758,
+          "job_name": "synthetic-silver",
+          "attempt": 1,
+          "conclusion": "failure",
+          "job_completed_at": "2026-12-26T17:26:51Z"
+        },
+        {
+          "run": 51981404982,
+          "job": 160722217490,
+          "job_name": "synthetic-silver",
+          "attempt": 2,
+          "conclusion": "success",
+          "job_completed_at": "2026-12-26T17:33:54Z"
+        }
+      ]
+    },
+    {
+      "pr": 191,
+      "reviewed_head": "11d589c84404df9e58644501f14f6eb54922f8c0",
+      "base_commit": "819ad1098d8abe983a459962bfb7e842e27db1bb",
+      "main_commit": "cf36746a1aec7c0d5561b7e24ab4b82343a72600",
+      "git_tree": "c7c3f3d3929c0086ab3c717138544a61ac8aba2f",
+      "merged_at": "2026-12-26T18:05:51Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 21,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160734066206,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:01:50Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160734067265,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:59:54Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160734065986,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:00:04Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160734067474,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:59:36Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160734067431,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:59:33Z"
+        },
+        {
+          "name": "policy",
+          "job": 160734068002,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:59:22Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160734067788,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:59:27Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160734068007,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:59:41Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160734068035,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:02:09Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160734067979,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T17:59:31Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160735242284,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:02:27Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/ed-route-20261226T175438Z",
+          "scope": "Methods",
+          "evidence": "Checked the two failures, 168 transport cases, 128 edition combinations and 48 counts.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-22-ED-ROUTE-EG-20261226-89",
+          "scope": "Evidence and governance",
+          "evidence": "Checked 76 bindings, both failures and 325 synthetic receipts.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/20261226T175502Z",
+          "scope": "Reproducibility and integration",
+          "evidence": "Checked 39 command definitions, 117 transport cases, 117 tool hashes and five changed identities.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "33f7bfb490a80992ce198d7b98aa5edc186db337c77af279d3f011409abc6673"
+      },
+      "url": "https://github.com/edithatogo/digitalequity/pull/191"
+    },
+    {
+      "pr": 193,
+      "reviewed_head": "5d0694ce7dfa770c5cdf99b751d7c818f42c9daf",
+      "base_commit": "02942a75803a818b9e6a00cf4faa5d8d23cd00d5",
+      "main_commit": "6b70474dc1f9c89bfa7e7a5dd583cd9f2a3b1c7c",
+      "git_tree": "2492b8a1ed2cac0cf6e06e547b0cda8e5b9a53b3",
+      "merged_at": "2026-12-26T18:37:34Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 21,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160746054700,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:32:41Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160746056191,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:30:38Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160746054770,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:30:45Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160746056282,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:30:17Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160746056260,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:30:15Z"
+        },
+        {
+          "name": "policy",
+          "job": 160746059094,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:30:07Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160746058979,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:30:14Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160746059063,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:30:18Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160746057809,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:32:50Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160746058149,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:30:15Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160747224687,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T18:34:07Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/jasper-20261226T182754Z",
+          "scope": "Methods",
+          "evidence": "Checked 14 possible pairings, 19 focused tests and 337 independent synthetic cases.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-22-JASPER-EG-20261226-94",
+          "scope": "Evidence and governance",
+          "evidence": "Verified seven object identities, 80 live bindings, 17 tests, 210 refusals and 20 time boundaries.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/20261226T182814Z",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified 15 earlier failures, 30 UTC cases, 28 refusals, isolated imports and 39 earlier commands.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "d980c025e91293d1bc79a7c57de1fac0669d2555656b901a847e8400c02d331a"
+      },
+      "url": "https://github.com/edithatogo/digitalequity/pull/193",
+      "earlier_candidate": {
+        "revision": "737b35532e8df1ef6442c5fd4c51eacbf96001df",
+        "disposition": "changes_required",
+        "findings": "Earlier-page links, contradictory counts and sub-second boundaries exposed 65 failures."
+      }
+    },
+    {
+      "pr": 196,
+      "reviewed_head": "9cbd146e6ce338624c72e3c0a710402fd2f0f1cd",
+      "base_commit": "413a8dc46a92b152f762d0191cd5c93a0ad664a3",
+      "main_commit": "049a210779b1cd6d633c6397379bdf4c5996fbe7",
+      "git_tree": "c1f0e272323db6999910da0facd85ecb645bc2f1",
+      "merged_at": "2026-12-26T19:16:19Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 21,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160761321990,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:12:56Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160761322993,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:10:28Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160761321957,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:10:33Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160761323304,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:09:59Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160761323558,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:10:19Z"
+        },
+        {
+          "name": "policy",
+          "job": 160761323442,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:09:57Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160761323849,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:10:01Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160761323389,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:10:03Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160761323449,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:12:07Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160761323333,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:10:00Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160762287664,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:12:23Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/jasper-hop-20261226T190652Z",
+          "scope": "Methods",
+          "evidence": "Verified 21 tests, 128 synthetic identity combinations and 337 calendar checks.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-22-JASPER-HOP-EG-20261226-101",
+          "scope": "Evidence and governance",
+          "evidence": "Checked seven source identities, original failures, 87 pins, 20 tests and 720 synthetic transport cases.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-101-190715",
+          "scope": "Reproducibility and integration",
+          "evidence": "Confirmed 13 tests, 134 synthetic cases, 32 redirect combinations under guide drift, local refusal and hashes.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "cf0b4df063bc0d6858789cd18d2bb1ffea8e9ae3ae293dd55820fbace81756c4"
+      },
+      "url": "https://github.com/edithatogo/digitalequity/pull/196"
+    },
+    {
+      "pr": 197,
+      "reviewed_head": "9c1b0666cb10eda49d24759ecbcad4db55a30b90",
+      "base_commit": "049a210779b1cd6d633c6397379bdf4c5996fbe7",
+      "main_commit": "666c83ac66ccd22b3b05db8f095eba70a93bdb01",
+      "git_tree": "0bf3fcc1058960e54b3b8a51169e83525ec75587",
+      "merged_at": "2026-12-26T19:29:14Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 21,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160766115229,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:24:32Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160766116476,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:22:53Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160766115092,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:22:58Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160766116122,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:22:28Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160766116502,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:22:26Z"
+        },
+        {
+          "name": "policy",
+          "job": 160766117112,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:22:24Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160766117175,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:22:26Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160766117118,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:22:36Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160766116911,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:25:08Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160766117198,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:22:27Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160767283841,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:25:27Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/mbs-20261226T191939Z",
+          "scope": "Methods",
+          "evidence": "Retested the earlier false matches, 64 integrity patterns, 64 listing patterns, 513 swaps, 95 mutations and four source pins.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-22-MEDICARE-EG-20261226-103",
+          "scope": "Evidence and governance",
+          "evidence": "Verified six references, 87 pins, 46 unchanged routes, 12 tests and 504 synthetic cases.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-103-191958",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified 23 tests, 94 coverage or transport cases, 285 contradictory cases, 133 missing fields and 100 reorderings.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "a101f243e0494ccbb7ca51b791874c05d72c4ef2214bb48296116e72c2e5c531"
+      },
+      "url": "https://github.com/edithatogo/digitalequity/pull/197",
+      "earlier_candidate": {
+        "revision": "1df91dbd16b162c2e0e99d367ac04c1e7dd4f80e",
+        "disposition": "changes_required",
+        "findings": "Contradictory paths, historical aliases, non-text notes and error envelopes passed. The revised preflight refuses them."
+      }
+    },
+    {
+      "pr": 198,
+      "reviewed_head": "2dbeafd2e311858c8bd0d9c02fb132959f16e4a2",
+      "base_commit": "666c83ac66ccd22b3b05db8f095eba70a93bdb01",
+      "main_commit": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+      "git_tree": "86d1331444a285d5a07d4a8a7871d4017e8ba851",
+      "merged_at": "2026-12-26T19:41:16Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 21,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160771410182,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:38:43Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160771410694,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:36:53Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160771409720,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:36:33Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160771411045,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:36:14Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160771411112,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:36:18Z"
+        },
+        {
+          "name": "policy",
+          "job": 160771411969,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:36:10Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160771412077,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:36:14Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160771411967,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:36:27Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160771411705,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:38:23Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160771411943,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:36:17Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160772348524,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T19:38:38Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/adii-20261226T193348Z",
+          "scope": "Methods",
+          "evidence": "Checked eight pins, 56 invented cells, withheld conflicts and warnings, six tests and 70 late changes across 14 files.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-22-ADII-EG-20261226-105",
+          "scope": "Evidence and governance",
+          "evidence": "Confirmed 92 pins, measured scope, attribution and script limits, 23 tests and 277 synthetic probes.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-105-193400",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified the receipt, two 56-cell comparisons, 39 tests, 122 transport and replay failure cases and 79 other integrity mutations.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "a17febc1bc50d37a6a8c0fc8b81442967f34094fa8201fe0140d1fea2e57e37e"
+      },
+      "url": "https://github.com/edithatogo/digitalequity/pull/198",
+      "earlier_candidate": {
+        "revision": "9c9b1cca2f1ca34db6fbaae358a46d459bc90061",
+        "disposition": "changes_required",
+        "findings": "Second readbacks could reuse linked files. The revised reader checks both independent file sets, rechecks source identities and records the limited licence scope."
+      }
+    }
+  ]
+}
