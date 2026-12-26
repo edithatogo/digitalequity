@@ -324,6 +324,42 @@ Source admission, calibration and redistribution remain on hold.
 Revert the new choice, reader, tests and live bindings together if
 withdrawing this check.
 
+## Health Workforce Data references
+
+Select `hwd-references` on trusted manual main to compare the four
+[Track 09 fingerprints](../conductor/verification/track-09-source-followup-20261220/workforce-research.json)
+with the Australian Government Department of Health, Disability and
+Ageing's public pages. The historical files were lost. A digest checks
+identity against that record. It cannot recover custody or document
+what changed.
+
+Require the exact copyright notice before making the remaining three
+requests. If it changes or cannot be reached, record the attempt and
+stop. Otherwise check the GP workload methods PDF, the medical summary
+and the state summaries in order. Use direct HTTPS with no redirects.
+Record transport outcomes, lengths and hashes only. Keep even matched
+documents out of the repository, receipts and published data. Do not
+parse a table, reconstruct a suppressed count or request a custom export.
+
+The notice allows specified unaltered internal non-commercial use with
+the original notices. A match gives no permission to redistribute or
+reformat these documents. The publicly available references provide
+a limited comparison with earlier editions.
+
+| Document | Limit on interpretation |
+| --- | --- |
+| GP methods | Survey FTE and claims-based workload use different definitions and locations. |
+| Medical summary | The earlier review identified 2025 as the latest year. Its headcount columns span several years. |
+| State summaries | The earlier review identified 2024 and recorded suppressed entries. Do not combine these tables with the later medical summary. |
+
+Even four matches leave `source_exact` false. A workforce rate for
+Far North Queensland still needs permitted local data, workforce and
+period definitions, a matched population denominator and independent
+verification. Neither site staffing nor appointment availability follows
+from a regional rate. To withdraw, remove this selector, its reference
+check and its tests, then restore the previous live bindings. Preserve
+all historical decisions.
+
 ## Medicare processing months
 
 Track 22 PR 2 asks whether the

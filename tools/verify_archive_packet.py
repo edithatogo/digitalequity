@@ -46,6 +46,21 @@ class Asset:
     embedded_terms: tuple[int, str] | None = None
 
 
+WORKFORCE_SHA = "3a64b06a05b1f086185c00b896b4ccef2feebd47ae631c8c9286cae917e28310"
+WORKFORCE_IDS = ("HWD_RIGHTS", "NHWDS_METHODS", "HWD_MEDICAL_SUMMARY", "HWD_ALLPROFESSION_STATE")
+
+
+def workforce_references() -> list[Asset]:
+    """Four Track 09 captures only. Retain the distinction between annual editions."""
+    raw = (ROOT / "conductor/verification/track-09-source-followup-20261220/workforce-research.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != WORKFORCE_SHA:
+        raise ValueError("changed workforce reference record")
+    entries = {r["id"]: r for r in json.loads(raw)["sources"]}
+    return [Asset(key, "terms" if key == "HWD_RIGHTS" else "support",
+                  entries[key]["url"], entries[key]["captured_bytes"], entries[key]["sha256"])
+            for key in WORKFORCE_IDS]
+
+
 JASPER_LOCK = "1bea18bcd935175266a465fe3819cfeee000c4b9b7e29b358ff0b992b2314640"
 JASPER_CATALOGUES = ("event", "comparison", "post", "prior", "extended")
 JASPER_IDS = ("CC_BY_4_TERMS", "DEA_WATER_PRODUCT", *JASPER_CATALOGUES)
@@ -543,7 +558,8 @@ def command(row: Asset, path: Path) -> list[str]:
     if search and row not in jasper_references()[2:]:
         raise ValueError("unrecognised Jasper catalogue request")
     handoff = dictionary or search
-    direct = (row.name in MBS_SUPPORT or row.name == "cc_au" or row.url.startswith("https://data.gov.au/")
+    direct = (row.name in WORKFORCE_IDS or row.name in MBS_SUPPORT
+              or row.name == "cc_au" or row.url.startswith("https://data.gov.au/")
               or row.name in JASPER_IDS or row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
               or (row.name in ("cc4", "catalogue") and row in ed_references())
               or row.url.startswith("https://www.aer.gov.au/"))
@@ -592,6 +608,8 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None,
         outcome.update(curl_exit=response.returncode, http_status=status.decode("ascii"))
         if response.returncode or status != b"200":
             return outcome
+        if not path.is_file():
+            return {**outcome, "error": "missing_response"}
         # Reuse the same bounded bytes for size, digest and any structural check.
         # Large files without a reader can still be hashed incrementally.
         body = None
@@ -649,7 +667,11 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
     ed = group == "qld-ed-quarters"
     jasper = group == "dea-jasper"
     medicare = group == "sa-mbs-months"
-    if medicare:
+    workforce = group == "hwd-references"
+    if workforce:
+        if rows != workforce_references():
+            raise ValueError("expected the exact workforce notice, methods and two summaries")
+    elif medicare:
         if rows != medicare_references():
             raise ValueError("expected Medicare terms, support and catalogue only")
     elif jasper:
@@ -674,6 +696,9 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
             "publication_authorised": False, "analytical_admission": False,
             "hub_bytes_uploaded": 0, "source_exact": False, "terms_exact": False}
 
+    if workforce:
+        data.update(workforce_lock_sha256=WORKFORCE_SHA, redistribution_authorised=False,
+                    staffing_estimated=False, common_period_verified=False)
     if jasper:
         catalogues = {}
         data.update(jasper_lock_sha256=JASPER_LOCK, calendar=None, catalogue_exact=False,
@@ -700,6 +725,8 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
 
     save()
     for row in rows:
+        if workforce and results and not results[0]["exact"]:
+            break
         if jasper and row.kind == "catalogue" and all(r["exact"] for r in results):
             results.append(observe(row, scratch, catalogues=catalogues))
         elif (ed or medicare) and row.kind == "catalogue" and all(r["exact"] for r in results):
@@ -723,11 +750,16 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
         data[label + "_exact"] = all(matches) if matches else None
     if pack:
         data["terms_exact"] = results[0].get("embedded_terms", {}).get("exact", False)
-    if documents:
+    if documents or workforce:
         data["source_exact"] = False
     passed = all(r["exact"] for r in results) and data["terms_exact"] is True
     data["status"] = "packet_incomplete_or_changed"
-    if jasper:
+    if workforce:
+        if not data["terms_exact"]:
+            data["status"] = "workforce_notice_unverified"
+        elif passed:
+            data["status"] = "workforce_references_only"
+    elif jasper:
         data["source_exact"] = False
         data["catalogue_exact"] = all(r["exact"] for r in results[2:])
         if passed:
@@ -792,6 +824,8 @@ def trusted_dispatch() -> tuple[Path, Path, dict]:
 
 def main(group: str) -> int:
     root, receipt, identity = trusted_dispatch()
+    if group == "hwd-references":
+        return check(workforce_references(), receipt, {**identity, "source": group}, root)
     if group == "sa-mbs-months":
         return check(medicare_references(), receipt, {**identity, "source": group}, root)
     if group == "dea-jasper":
