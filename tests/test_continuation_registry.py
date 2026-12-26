@@ -1266,6 +1266,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_frontier_roadmap.py", "tests/test_prepare_medallion_registration.py",
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
+            "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             ".github/workflows/study01-support-replay.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
@@ -1323,10 +1324,10 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertTrue(evolved.issubset(record["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
-            if name not in evolved | {"tests/test_workflow_contracts.py", "tools/medallion_python.py"}
+            if name not in evolved | {"tests/test_workflow_contracts.py", "tools/medallion_python.py", "src/main.rs"}
         })
-        read_historical_source(BASE.parent, "tools/medallion_python.py",
-                               record["current_source_sha256"]["tools/medallion_python.py"], STAGE_B_MAIN)
+        for name in ("tools/medallion_python.py", "src/main.rs"):
+            read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
         forward = json.loads((BASE / "verification/maintenance-repair-20261220/implementation.json").read_bytes())
         self.assertTrue(evolved.issubset(forward["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
@@ -2285,11 +2286,14 @@ class PublicReceiptTests(unittest.TestCase):
             "a39dbbff9c52421b44a4817ecf0fcba4257f0cd7a9a2f0d14141259dd9090378",
             revision=RECEIVING_BASELINE)
         current_driver = (BASE.parent / "tools/verify.py").read_bytes()
-        # Exactly four additional offline suites. Check the previous driver
+        # Exactly four additional offline suites and one CLI check. Check the previous driver
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
                      b'    "test_study01_support.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
+        logging = b'            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),\n'
+        self.assertEqual(current_driver.count(logging), 1)
+        current_driver = current_driver.replace(logging, b"", 1)
         prior = read_historical_source(BASE.parent, "tools/verify.py",
                                        record["current_source_sha256"]["tools/verify.py"], STAGE_B_MAIN)
         self.assertEqual(current_driver.replace(extension, b"", 1), prior)

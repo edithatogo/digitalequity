@@ -21,6 +21,12 @@ struct Cli {
         help = "All analytical commands require and enforce offline mode"
     )]
     offline: bool,
+    /// Stderr verbosity (off, error, warn, info, debug, trace). Overrides DHE_LOG and RUST_LOG.
+    #[arg(long, global = true)]
+    log_level: Option<tracing::level_filters::LevelFilter>,
+    /// Diagnostic format on stderr. Command results on stdout remain JSON.
+    #[arg(long, global = true, value_enum, default_value = "text")]
+    log_format: dhe::logging::LogFormat,
     #[command(subcommand)]
     command: Commands,
 }
@@ -387,6 +393,9 @@ fn main_result() -> Result<Value> {
     // Even read-only validation refuses network resolvers; native analysis also
     // inherits this kernel filter. No environment variable can disable it.
     dhe::offline::enforce()?;
+    let level = cli.log_level.map(|level| level.to_string());
+    dhe::logging::init(level.as_deref(), cli.log_format);
+    tracing::info!("dhe.offline.enabled");
     match cli.command {
         Commands::ContractSchema => Ok(contracts::production_schema()),
         Commands::Contracts(ContractCommand::Validate {

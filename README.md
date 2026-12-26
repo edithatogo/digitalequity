@@ -133,6 +133,14 @@ For a module-specific job, see [foundation](docs/foundation-runtime.md),
 The [medallion command guide](docs/medallion.md#commands) describes frozen
 catalogue snapshot and verify operations.
 
+Use `dhe --log-level info --log-format json contracts validate --fixture minimal`
+to check logging. The command result stays on standard output. Diagnostics
+go to standard error, as text by default or one JSON object per line when
+requested. With logging enabled, a failed command can emit diagnostics before
+its final error object. Select `off`, `error`, `warn`, `info`, `debug` or `trace`.
+The explicit level overrides `DHE_LOG`, then `RUST_LOG`. The default is `warn`.
+Logging changes no offline or data access requirements.
+
 ## Development and verification
 
 ```sh

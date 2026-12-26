@@ -3,11 +3,17 @@
 Status: **in_progress** (public-data-first, Australia-only).
 
 ## Slice 1 — `TRACK-21-PR-1`: Unified Python Packaging & Track 15 Admission
-- [ ] Consolidate `requirements-*.txt` into `pyproject.toml` + `uv.lock` with
+- [~] Consolidate `requirements-*.txt` into `pyproject.toml` + `uv.lock` with
   hash-locked offline wheel installs and sibling Python toolchain alignment.
-- [ ] Complete reviewed Track 15 hash-pin admission for `dhe::logging` CLI
-  flags (`src/main.rs`), `.github/workflows/conductor-cycle.yml`, and
-  `tests/test_frontier_roadmap.py` in `tools/verify.py`.
+- [~] Admit `dhe::logging` CLI flags through the Track 15 forward binding.
+  The original CLI hash stays bound to its verified Git edition. Exercise
+  the binary's JSON output, precedence, invalid flags and offline refusal
+  under `contracts/rust-logging`. Revert the flags, test and forward binding
+  together if the command output or offline boundary changes.
+- [x] Receive `tests/test_frontier_roadmap.py` in `tools/verify.py` with
+  [the public report increment](https://github.com/edithatogo/digitalequity/pull/152).
+- [ ] The conductor-cycle workflow remains deferred under Track 15's
+  existing automation policy. No scheduling change accompanies the CLI.
 
 ## Slice 2 — `TRACK-21-PR-2`: Real Public-Data Bronze → Silver → Gold Execution
 - [ ] Ingest real public Australian archives from `TRACK-16` outside Git with
