@@ -4,8 +4,8 @@
 Verifies:
 1. The twin pipeline runs offline (no network I/O).
 2. Deterministic replay: same seed -> same SHA-256.
-3. Dapane usage-ledger compatibility (conserving shares sum to 1, standalone mchs = None).
-4. Voiage strategy-table compatibility (all modelled_scenario, voiage pin present).
+3. Local unpriced usage rows and conserving shares (no native ledger invocation).
+4. Distinct area and strategy labels (no native decision invocation).
 5. TRACK-11 guardrails: not_estimable holds, null causal/economic fields.
 6. CARE principles: public promotion hold when ILOC/IARE strata lack receipt.
 
@@ -46,6 +46,11 @@ def main() -> int:
     bundle2 = kp.run_twin_pipeline(seed=20231213)
     if bundle["deterministic_replay_sha256"] != bundle2["deterministic_replay_sha256"]:
         return _fail("deterministic replay mismatch across runs")
+    if (bundle["deterministic_replay_sha256"] !=
+            "eb49e0952cbb417b7cb73d283dabf4f5557f8e41bdc9cde29a09ce8cddeaecbf"):
+        return _fail("weighted scenario differs from the verified replay")
+    if (bundle["agent_count"], bundle["resource_event_count"]) != (235, 258):
+        return _fail("unexpected positive rows or usage count")
     checks.append("deterministic_replay")
 
     # 3. Epistemic guardrails.
@@ -93,7 +98,9 @@ def main() -> int:
         total_share = sum(Fraction(s["share"]) for s in alloc["shares"])
         if total_share != 1:
             return _fail(f"dapane allocation shares must sum to 1, got {total_share}")
-    checks.append("dapane_ledger_compatible")
+    if ledger["quotes"] or ledger["pricing_status"] != "unpriced":
+        return _fail("unpriced quantities became costs")
+    checks.append("local_usage_conservation")
 
     # 6. Voiage strategy table compatibility.
     table = kp.build_voiage_strategy_table(bundle)
@@ -107,18 +114,26 @@ def main() -> int:
     for outcome in table["dcea_strategy_outcomes"]:
         if outcome.get("epistemic_class") != "modelled_scenario":
             return _fail("dcea outcome must be modelled_scenario")
-    checks.append("voiage_table_compatible")
+    if (len(table["voh_subgroups"]) != 5 or len(table["strategy_names"]) != 5
+            or sum(g["population"] for g in table["voh_subgroups"]) != 2500):
+        return _fail("duplicated area or household counts")
+    checks.append("local_strategy_conservation")
 
     # 7. CARE: public promotion hold logic.
     if bundle["public_promotion_hold"]:
         return _fail("no ILOC/IARE strata present; hold should be False")
-    care_bundle = kp.build_cascade_twin(
-        bundle["population"],
-        seed=20231213,
-        care_governance_receipt={"receipt_id": "care-19-3", "signed_by": "panel"},
-    )
-    if care_bundle["public_promotion_hold"]:
-        return _fail("valid care receipt should clear the hold")
+    for label in ("ILOC", "IARE"):
+        pop = kp.generate_fnq_population(sa3_codes=("A",))
+        pop["households"][0]["geography_type"] = label
+        held = kp.finalize_bundle(kp.build_cascade_twin(pop))
+        if not held["public_promotion_hold"]:
+            return _fail("missing CARE hold")
+        for export in (kp.build_dapane_usage_ledger, kp.build_voiage_strategy_table):
+            try:
+                export(held)
+            except ValueError:
+                continue
+            return _fail("protected strata passed area staging")
     checks.append("care_principles")
 
     print(
