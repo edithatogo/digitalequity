@@ -40,6 +40,9 @@ Status: **in_progress** (public-data-first, Australia-only).
   - [~] Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)
     against the frozen primary and technical control windows. Keep missing
     imagery, pixel support, flood extent and calibration distinct.
+    - [~] After two sets of five HTTP 302 responses, check a single
+      publisher HTTPS handoff for these five locked searches. Keep the
+      changed product guide as a separate failure.
   - [~] Recheck the fixed field dictionary after the same HTTP 302
     on two trusted runs. Allow one HTTPS handoff only for this object.
     Require the original length and digest before reading the catalogue.

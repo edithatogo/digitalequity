@@ -522,7 +522,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             self.assertEqual((row.url, row.size, row.digest),
                              (source["url"], source["bytes"], source["sha256"]))
             cmd = reader.command(row, Path("screen"))
-            self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "0")
+            self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "1" if row.kind == "catalogue" else "0")
             self.assertEqual(cmd[-1], source["url"])
             self.assertNotIn(".tif", row.url)
         with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
@@ -537,6 +537,46 @@ class MaintenanceProfileTests(unittest.TestCase):
                     reader.check(bad, root / "receipt.json", {"source": "dea-jasper"}, root)
             fetch.assert_not_called()
             self.assertEqual(list(root.iterdir()), [])
+
+    def test_jasper_handoff_requires_one_of_five_unchanged_searches(self):
+        from dataclasses import replace
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        for row in reader.jasper_references()[2:]:
+            with self.subTest(window=row.name):
+                command = reader.command(row, Path("response"))
+                self.assertEqual(command[-2:], ["--", row.url])
+                for key, value in (("--max-redirs", "1"), ("--proto", "=https"), ("--proto-redir", "=https"),
+                                   ("--write-out", "%{http_code}:%{num_redirects}")):
+                    self.assertEqual(command[command.index(key) + 1], value)
+                for change in ({"url": row.url + "&x=1"}, {"kind": "support"},
+                               {"size": row.size + 1}, {"digest": "f" * 64}):
+                    with self.assertRaises(ValueError):
+                        reader.command(replace(row, **change), Path("response"))
+
+            example = b"invented metadata"
+            sample = replace(row, size=len(example), digest=hashlib.sha256(example).hexdigest())
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                for status, code, body, accept in (
+                    (b"200:0", 0, example, True), (b"200:1", 0, example, True),
+                    (b"200:1", 0, example[::-1], False), (b"206:1", 0, example, False),
+                    (b"200:1", 47, example, False), (b"302:1", 47, example, False),
+                    (b"200:2", 0, example, False), (b"200:01", 0, example, False),
+                    (b"200", 0, example, False), (b"200:1\n", 0, example, False),
+                    (b"200:1:private", 0, example, False),
+                ):
+                    def stub(item, out):
+                        out.write_bytes(body)
+                        return subprocess.CompletedProcess([], code, status)
+                    with self.subTest(role=row.name, status=status), patch.object(reader, "fetch", stub):
+                        observed = reader.observe(sample, root)
+                        self.assertIs(observed["exact"], accept)
+                        if accept:
+                            self.assertEqual(observed["redirects"], int(status[-1:]))
+                        self.assertNotIn("private", json.dumps(observed))
+                        self.assertFalse(list(root.iterdir()))
 
     def test_jasper_binds_both_selections_and_refuses_same_size_changes(self):
         from tools import verify_archive_packet as reader
@@ -678,7 +718,7 @@ class MaintenanceProfileTests(unittest.TestCase):
 
             def fetch(asset, path):
                 path.write_bytes(bodies[asset.name] + (b"changed" if asset.name == drift else b""))
-                return subprocess.CompletedProcess([], 0, b"200")
+                return subprocess.CompletedProcess([], 0, b"200:1" if asset.kind == "catalogue" else b"200")
 
             with (tempfile.TemporaryDirectory() as temp, patch.object(reader, "jasper_references", return_value=rows),
                   patch.object(reader, "fetch", side_effect=fetch) as calls,
