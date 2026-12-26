@@ -612,6 +612,57 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reader.jasper_calendar(bad)
 
+    def test_jasper_refuses_paging_and_boundaries_outside_the_locked_utc_queries(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        def inspect(sample):
+            return reader.jasper_calendar({k: json.dumps(v).encode() for k, v in sample.items()})
+
+        for name in self.jasper_responses():
+            for rel in ("next", "PREV", "previous", " Next ", " prev ", "Previous"):
+                sample = self.jasper_responses()
+                sample[name]["links"].append({"rel": rel, "href": "urn:fixture"})
+                with self.subTest(name=name, rel=rel), self.assertRaises(ValueError):
+                    inspect(sample)
+        for name, end in (("event", "2023-12-18"), ("comparison", "2023-11-16"),
+                          ("post", "2023-12-26"), ("prior", "2023-11-24"),
+                          ("extended", "2023-12-31")):
+            for offset, valid in (("", True), (".000000", True), (".000001", False), (".999", False)):
+                sample = self.jasper_responses()
+                item = deepcopy(sample["post"]["features"][0])
+                item["id"] = "new sample"
+                item["properties"]["datetime"] = end + "T13:59:59" + offset + "Z"
+                for key in {name, "extended"}:
+                    listing = sample[key]
+                    listing["features"].append(item)
+                    listing["numberMatched"] += 1
+                    listing["numberReturned"] += 1
+                with self.subTest(name=name, offset=offset):
+                    if valid:
+                        self.assertEqual(inspect(sample)["wider_catalogue_matched"], 4)
+                    else:
+                        with self.assertRaises(ValueError):
+                            inspect(sample)
+
+    def test_jasper_must_reconcile_declared_stac_context_with_the_full_listing(self):
+        from tools import verify_archive_packet as reader
+
+        def inspect(sample):
+            return reader.jasper_calendar({k: json.dumps(v).encode() for k, v in sample.items()})
+
+        for name in self.jasper_responses():
+            sample = self.jasper_responses()
+            n = len(sample[name]["features"])
+            for context in ({"matched": n}, {"returned": n}, {"matched": n, "returned": n, "limit": 100}):
+                sample[name]["context"] = context
+                self.assertEqual(inspect(sample)["wider_catalogue_matched"], 3)
+            for context in (None, [], {"matched": bool(n)}, {"returned": float(n)}, {"matched": "1"},
+                            {"matched": 40, "returned": n}, {"matched": n, "returned": n + 1}):
+                with self.subTest(name=name, context=context), self.assertRaises(ValueError):
+                    sample[name]["context"] = context
+                    inspect(sample)
+
     def test_jasper_checks_all_seven_editions_before_reading_catalogue_contents(self):
         from tools import verify_archive_packet as reader
         from unittest.mock import patch

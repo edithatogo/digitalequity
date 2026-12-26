@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import csv
 from dataclasses import dataclass
+from datetime import datetime
 import io
 import hashlib
 import json
@@ -90,14 +91,27 @@ def jasper_calendar(bodies: dict[str, bytes]) -> dict:
     try:
         searches = {k: water.strict_json(water.JsonSnapshot(raw)) for k, raw in bodies.items()}
         json.dumps(searches, allow_nan=False)
-        for search in searches.values():
+        for role, search in searches.items():
             if ("error" in search or "errors" in search or search.get("success", True) is not True
-                    or not isinstance(search["links"], list)):
+                    or not isinstance(search["links"], list) or not isinstance(search["features"], list)):
                 raise ValueError("invalid STAC document")
             for link in search["links"]:
                 rel = link.get("rel") if isinstance(link, dict) else None
-                if not isinstance(rel, str) or not rel.strip() or rel.strip().casefold() == "next":
+                if (not isinstance(rel, str) or not rel.strip()
+                        or rel.strip().casefold() in ("next", "prev", "previous")):
                     raise ValueError("incomplete STAC listing")
+            context = search.get("context", {})
+            if not isinstance(context, dict) or any(
+                    type(context[k]) is not int or context[k] != len(search["features"])
+                    for k in ("matched", "returned") if k in context):
+                raise ValueError("inconsistent STAC counts")
+            # The exact request ends at 13:59:59 UTC, before the final
+            # fractional second of the Brisbane calendar day.
+            start, end = map(datetime.fromisoformat, water.interval(windows[role]).split("/"))
+            for item in search["features"]:
+                stamp = water.observation(item)[1]
+                if not start <= datetime.fromisoformat(stamp) <= end:
+                    raise ValueError("scene outside the exact locked UTC query")
         extended = searches["extended"]
         water.screened(extended, windows["extended"], set())
         counts = {"wider_catalogue_matched": len(extended["features"])}

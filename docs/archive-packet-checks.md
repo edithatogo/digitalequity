@@ -252,7 +252,12 @@ and match the original size and SHA-256. Retain failures. The workflow
 never follows catalogue links or opens raster assets.
 
 Only after all seven objects match, require complete, unambiguous
-catalogues. Compare the short searches with the November–December 2023
+catalogues. Refuse links to earlier or later pages. Any declared
+STAC context counts must agree with the top-level counts and every
+returned feature. Check each timestamp against the exact locked UTC
+request. Each end time is 13:59:59 UTC. Fractional seconds beyond
+that instant are outside the request even on the same Brisbane day.
+Compare the short searches with the November–December 2023
 search at the same Cairns bounding box in Brisbane time. Check the
 13–18 December event against 11–16 November, then the 19–26 December
 technical control against 17–24 November. Match final Tier 1 Landsat 8
