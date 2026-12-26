@@ -187,6 +187,48 @@ def export_steps(before, saved, keys=()):
     return 0
 
 
+def check_fit_reports(before, saved, knot):
+    """Both provider copies must satisfy the recipe, including reported diagnostics."""
+    params = dict(max_degree=1, max_terms=5, penalty=2., allow_linear=False, allow_missing=False,
+                  minspan=1, minspan_alpha=0., endspan=1, endspan_alpha=0.,
+                  categorical_features=[], feature_importance_type=None)
+    # The scores attached to the pair of hinges describe the constant
+    # model before the first split, with one effective parameter.
+    differences = [Fraction(i, 16) - number(knot) for i in range(-32, 33)]
+    target = [4 + d * (3 if d > 0 else -2) for d in differences]
+    n = len(target)
+    rss = sum(y * y for y in target) - sum(target) ** 2 / n
+    gcv = rss * n / (n - 1) ** 2
+    constant = qef._constant_term()
+
+    def score(value):
+        return type(value) is float and math.isfinite(value) and value >= 0
+
+    for spec in (before, saved):
+        require(type(spec) is dict and set(spec) == {*PREDICTIVE, "module_version"}
+                and encode(spec["params"]) == encode(params), "changed provider configuration")
+        metrics = spec["metrics"]
+        require(type(metrics) is dict and set(metrics) == {"rss", "mse", "gcv"}
+                and all(score(v) for v in metrics.values())
+                and metrics["rss"] <= n * 1e-18 and metrics["gcv"] <= 1e-18
+                and math.isclose(metrics["mse"], metrics["rss"] / n, rel_tol=1e-14),
+                "invalid fitted errors")
+        require(type(spec["coefficients"]) is list and len(spec["coefficients"]) == 3
+                and all(type(v) is float and math.isfinite(v) for v in spec["coefficients"]),
+                "invalid fitted coefficients")
+        terms = spec["basis_terms"]
+        require(type(terms) is list and len(terms) == 3 and encode(terms[0]) == encode(constant),
+                "invalid fitted intercept")
+        for term in terms[1:]:
+            require(type(term) is dict and term.keys() == constant.keys()
+                    and type(term["knot_val"]) is float and encode(term["parent1"]) == encode(constant)
+                    and score(term["rss_score"]) and score(term["gcv_score"])
+                    and math.isclose(term["rss_score"], rss, rel_tol=1e-12)
+                    and math.isclose(term["gcv_score"], gcv, rel_tol=1e-12),
+                    "changed parent or invalid split score")
+    return export_steps(before, saved)
+
+
 def training_request(root):
     import pyarrow as pa
     from jsonschema import Draft202012Validator
@@ -230,9 +272,8 @@ def training_results(root, request, validator):
     results = {}
     for name, knot in KNOTS.items():
         pair = learned[name]
-        require(set(pair) == {"before", "saved"} and set(pair["before"]) == {*PREDICTIVE, "module_version"},
-                "wrong fit export")
-        changes = export_steps(pair["before"], pair["saved"])
+        require(type(pair) is dict and set(pair) == {"before", "saved"}, "wrong fit export")
+        changes = check_fit_reports(pair["before"], pair["saved"], knot)
         reference = local_curve(rows, name)
         local = qef.predict_mars_model_spec(reference, [{"x0": row["x0"]} for row in rows])
         scored = predictions[name].to_pylist()

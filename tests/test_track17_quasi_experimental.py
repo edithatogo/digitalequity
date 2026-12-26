@@ -69,6 +69,45 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
                 with self.subTest(term=field), self.assertRaises(ValueError):
                     t.check_curve(bad, knot, truth)
 
+    def test_matched_reports_still_need_the_independent_fit_recipe(self):
+        from tests import verify_track20_mars as t
+
+        # The zero-knot curve has a known constant-only residual sum of squares.
+        constant = t.qef._constant_term()
+        hinge = dict(constant, kind="hinge", variable_idx=0, variable_name="x0",
+                     parent1=constant, is_right_hinge=False, knot_val=0.,
+                     rss_score=162.0913461538462, gcv_score=2.572250366210938)
+        model = dict(spec_version="1.0", model_type="Earth", module_version=None,
+                     categorical_imputer=None, feature_schema={"feature_names": ["x0"], "n_features": 1},
+                     basis_terms=[constant, hinge, {**hinge, "is_right_hinge": True}],
+                     coefficients=[4., 2., 3.], metrics={"rss": 0., "mse": 0., "gcv": 0.},
+                     params={"allow_linear": False, "allow_missing": False, "categorical_features": [],
+                             "endspan": 1, "endspan_alpha": 0., "feature_importance_type": None,
+                             "max_degree": 1, "max_terms": 5, "minspan": 1, "minspan_alpha": 0.,
+                             "penalty": 2.})
+        t.check_fit_reports(model, model, 0.)
+        for path, value in [
+            (("params", "max_degree"), True), (("params", "max_terms"), 50),
+            (("params", "allow_linear"), True), (("params", "minspan"), None),
+            (("params", "penalty"), 100.), (("params", "penalty"), "None"),
+            (("params", "claim"), False), (("metrics",), None), (("metrics", "rss"), -1.),
+            (("metrics", "gcv"), 0), (("metrics", "mse"), "bogus"), (("metrics", "rss"), 1e-19),
+            (("metrics", "extra"), 0.), (("coefficients", 0), 4),
+            (("basis_terms", 0, "rss_score"), False), (("basis_terms", 2, "parent1", "gcv_score"), False),
+            (("basis_terms", 1, "parent1"), None), (("basis_terms", 1, "gcv_score"), 0.),
+            (("basis_terms", 2, "rss_score"), "delete"), (("basis_terms", 2, "x"), 0.),
+        ]:
+            other = json.loads(json.dumps(model))
+            container = other
+            for key in path[:-1]:
+                container = container[key]
+            if value == "delete":
+                del container[path[-1]]
+            else:
+                container[path[-1]] = value
+            with self.subTest(path=path, value=value), self.assertRaises(ValueError):
+                t.check_fit_reports(other, other, 0.)
+
     def test_training_request_requires_the_reviewed_table_even_if_relabelled(self):
         from tests import verify_track20_mars as t
 

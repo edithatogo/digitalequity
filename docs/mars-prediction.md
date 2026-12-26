@@ -101,7 +101,17 @@ the manifest around altered outcomes must fail before fitting.
    in a fitted coefficient or score. Count each such change and refuse
    larger differences, changed model structure, moved knots, altered
    parameters or altered types.
-4. Verify the intercept, both directions, weights and exact knot. Compare
+4. Check both reports independently against the complete typed provider
+   configuration. Require the exact intercept and hinge fields, including
+   the nested intercept. For the constant model before the first split
+   use the sum of squared deviations from the training mean. Its GCV
+   equals this sum times 65 divided by 64 squared. Both hinges must agree
+   with those scores to relative tolerance `1e-12`. Require nonnegative
+   finite errors. Check final MSE against RSS divided by 65 at `1e-14`
+   relative tolerance. Require final RSS at most `65e-18` and GCV at
+   most `1e-18` for the noiseless examples. The final GCV comes from
+   model selection and can differ from the refit MSE.
+5. Verify the intercept, both directions, weights and exact knot. Compare
    predictions from both estimators and the consumer's re-import against
    the two exact lines with the same absolute tolerance of `1e-9`.
    Report errors separately for the 325 training and 320 withheld
