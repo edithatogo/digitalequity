@@ -1,6 +1,6 @@
 # TRACK-22 — Plan
 
-Status: **new** (planned, public-data-first, Australia-only).
+Status: **in_progress** (public-data-first, Australia-only).
 
 ## Slice 1 — `TRACK-22-PR-1`: ACMA RRL Snapshots & Ookla Open Data
 - [ ] Capture ACMA Radcomms / RRL historical snapshots with 700–3500 MHz site
@@ -9,6 +9,7 @@ Status: **new** (planned, public-data-first, Australia-only).
   non-commercial licence gate with SHA-256 provenance receipts.
 
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
+- [~] Reproduce the locked ADII 2025 report at its published geography. Retain the separate dashboard and remaining source requirements.
 - [ ] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
   ADII/GSS digital-ability/affordability tables.
 - [ ] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS

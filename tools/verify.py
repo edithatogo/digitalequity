@@ -65,6 +65,7 @@ CONTINUATION_TESTS = (
     "test_mbsp_award_history.py", "test_mbsp_funding_audit.py", "test_gp_billing.py",
     "test_licensed_facilities.py", "test_ed_activity.py", "test_jasper_palmerston.py",
     "test_jasper_power.py", "test_priority_links.py", "test_continuation_registry.py",
+    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
