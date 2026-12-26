@@ -7,6 +7,7 @@ on:
       - 'tests/interop/record_parity.sh'
       - 'tests/verify_track20_dapane_discount_interop.py'
       - 'frontier/dapane_adapter.py'
+      - 'conductor/verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json'
       - 'frontier/track11_pr2a_audit.py'
       - 'tests/test_track17_dapane_pr2a.py'
       - 'frontier/voiage_decision_analytics.py'
@@ -64,6 +65,10 @@ jobs:
     if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-26.04
     timeout-minutes: 25
+    env:
+      DHE_VOIAGE_ROOT: ${{ github.workspace }}/.provider-voiage
+      DHE_VOIAGE_REFERENCE: ${{ github.workspace }}/.reference-dapane
+      DHE_VOIAGE_CAPTURE_FRACTION: '0.25'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
@@ -80,8 +85,6 @@ jobs:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
-      - name: Exercise synthetic figure contracts and refusal cases
-        run: python -I -B tests/test_track18_epistemic_figures.py
       - name: Build the immutable Dapane CLI
         working-directory: .provider-dapane
         run: |
@@ -91,6 +94,7 @@ jobs:
           cargo +1.100.1 build --locked -p dapane-cli
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
+          repository: edithatogo/digitalequity
           ref: 6a6a79557f8afec96f767b72a4449ddbe2ab8a2e
           path: .reference-dapane
           persist-credentials: false
@@ -143,7 +147,9 @@ jobs:
       - name: Replay the synthetic Australian bundle with all three pinned Voiage methods
         run: |
           set -euo pipefail
+          python -m pip install --only-binary=:all: --require-hashes -r requirements-outcomes.txt
           python -I -B tests/test_track17_voiage_analytics.py -v
+          python -I -B tests/test_track18_epistemic_figures.py -v
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-voiage-cli.json" stdout \
             python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage
       - if: always()

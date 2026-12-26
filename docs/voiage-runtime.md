@@ -68,11 +68,56 @@ input digests and the grid labels.
 Preserve all CARE and publication restrictions. This mode excludes custom
 scenarios and Parquet.
 
-## Recheck the result
+## Use the default consumer and export tables
+
+The standard bundle, CLI and Figure 3 now require an installed provider.
+Set the location explicitly. Supply a finite illustrative capture fraction
+for each gate in the scenario or a common value through the environment.
+For example, use the following for the invented case only.
 
 ```sh
+export DHE_VOIAGE_ROOT=/absolute/path/to/voiage
+export DHE_VOIAGE_CAPTURE_FRACTION=0.25
+.venv/bin/python --version
+.venv/bin/python -I -B frontier/voiage_decision_analytics.py --offline \
+    --default-au-scenario --parquet-dir /external/new-au-tables \
+    --output /external/new-au-summary.json
+```
+
+Use new output locations. The normal path sends the distributional settings
+in one ordered batch and checks each returned method, runtime and request
+hash. The separate `--voiage-root` audit path above sends each cell alone.
+Both use installed Voiage. Failure in either path stops execution.
+
+Custom offline inputs must include a complete `voh_specification` for the
+same finite subgroups, states, actions and objective. Keep its provenance
+and eligibility conditions specific to the scenario. Sample information
+must be null. A complete `evppi_capture_fractions` mapping keyed by gate ID
+overrides the common assumption. The default builder adds explicit
+invented metadata only to its own fixture.
+
+Optional Parquet export uses consumer PyArrow 27.0.0 from the hashed
+`requirements-outcomes.txt` lock. The four tables retain modelling,
+disclosure, economic and publication restrictions. Only the three
+Voiage tables carry the executed provider revision. The payer table
+identifies the local reference. The gate table separates heuristic values
+and keeps formal EVSI and ENBS null. This export is a consumer conversion.
+It does not qualify native Parquet exchange or grant research use.
+
+## Recheck the result
+
+Use a clean checkout of the frozen five-fold comparator at
+`6a6a79557f8afec96f767b72a4449ddbe2ab8a2e` in a separate directory.
+Only verification loads the old source after checking its revision and
+digest and the Stage A receipt. The historical in-sample comparator
+stays separate.
+
+```sh
+export DHE_VOIAGE_REFERENCE=/absolute/path/to/five-fold-comparator
+.venv/bin/python -I -B tests/test_track17_voiage_analytics.py -v
+.venv/bin/python -I -B tests/test_track18_epistemic_figures.py -v
 .venv/bin/python -I -B tests/verify_track20_voiage_cli.py --offline \
-    --provider-root /absolute/path/to/voiage
+    --provider-root "$DHE_VOIAGE_ROOT"
 ```
 
 The verifier runs the CLI twice, requires byte agreement, reconstructs the
@@ -82,8 +127,6 @@ It also checks the offline numerical reference, the eight ranks, all
 heuristics and the refusal to make formal or empirical claims. The existing
 provider parity job retains partial diagnostics on failure.
 
-Both provider options must be supplied together. An unsuccessful provider
-call fails the run. For an explicit rollback omit both options to use the
-existing offline reference with its historical assumptions. Keep the two
-modes and their measures distinct. Revert the opt-in entry point,
-qualification step, tests and live pins together if the check fails.
+For rollback, revert the change to the scenario and figure callers,
+provider, qualification step, tests and live pins together. Keep the
+historical assumptions and their receipts separate from the new outputs.

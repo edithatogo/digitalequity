@@ -110,6 +110,22 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage",
                       command)
 
+        job = plan["jobs"]["discount-parity"]
+        self.assertEqual(job["env"], {
+            "DHE_VOIAGE_ROOT": "${{ github.workspace }}/.provider-voiage",
+            "DHE_VOIAGE_REFERENCE": "${{ github.workspace }}/.reference-dapane",
+            "DHE_VOIAGE_CAPTURE_FRACTION": "0.25",
+        })
+        ref, = [s["with"] for s in steps if s.get("with", {}).get("path") == ".reference-dapane"]
+        self.assertEqual(ref["repository"], "edithatogo/digitalequity")
+        self.assertEqual(ref["ref"], "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e")
+        self.assertEqual(ref["persist-credentials"], "false")
+        sync, = [i for i, s in enumerate(steps) if "uv sync" in s.get("run", "")]
+        figures, = [i for i, s in enumerate(steps) if "test_track18_epistemic_figures.py" in s.get("run", "")]
+        self.assertGreater(figures, sync)
+        self.assertIn("python -I -B tests/test_track18_epistemic_figures.py", command)
+        self.assertIn("--only-binary=:all: --require-hashes -r requirements-outcomes.txt", command)
+
     def test_dapane_migration_keeps_an_independent_benchmark(self):
         wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)

@@ -25,6 +25,12 @@ REFERENCE_REVISION = "eb5adcbeed141debb682376a0ae30cb9cbea5e3c"
 REFERENCE_SHA256 = "a1584a8e0121d6da07aa263116dc90c925cbd85de7b690fc6a8f37f41e63bb39"
 
 
+QUALIFIED_REVISION = "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"
+QUALIFIED_SHA256 = "34b6c462c40ba2e8b6f6b8a99c93904d5648873ed1e8e1252f70180c84dc25d6"
+STAGE = ROOT / "conductor/verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json"
+STAGE_SHA256 = "e56d831eb27b581105ebeabb1d945b30adbf91b6bab366d1272cc50379aea4ee"
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -154,6 +160,32 @@ def load_reference(root):
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def qualified_reference():
+    """Read the five-fold comparator only in verification, outside the active consumer."""
+    root = Path(os.environ.get("DHE_VOIAGE_REFERENCE", ""))
+    if not root.is_absolute() or revision(root) != QUALIFIED_REVISION:
+        raise ValueError("wrong five-fold comparator checkout")
+    path = root / "frontier/voiage_decision_analytics.py"
+    if digest(path) != QUALIFIED_SHA256 or digest(STAGE) != STAGE_SHA256:
+        raise ValueError("changed five-fold comparator or Stage A evidence")
+    receipt = json.loads(STAGE.read_bytes())
+    if receipt["stage_a_complete"] is not True or receipt["provider_pins"]["voiage"] != PIN:
+        raise ValueError("unqualified provider pin")
+    spec = spec_from_file_location("track20_five_fold_reference", path)
+    assert spec is not None and spec.loader is not None
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def compare_frozen_section(section, reference):
+    expected = dict(reference)
+    assert expected.pop("voiage_pinned_revision") == "6a785b8facc79b81cd4ba2edfad0624f15703e95"
+    actual = dict(section)
+    assert actual.pop("voiage_pinned_revision") == PIN
+    assert actual == expected, "consumer section differs from the frozen comparator"
 
 
 def compare_au(root, local):
@@ -350,8 +382,8 @@ def verify_voh(root, reference):
                     "evpi_stratified": p["subgroup_policy_evpi"]}
         args = {"subgroups": spec["subgroups"], "states": spec["states"],
                 "direction": direction}
-        for mirror in (current, reference):
-            out = mirror.compute_value_of_heterogeneity(**args)
+        for out in (reference.compute_value_of_heterogeneity(**args),
+                    current.compute_value_of_heterogeneity(**args, specification=spec)):
             for key, expected in original.items():
                 target = -expected if direction == "minimize" and key in ("C0", "Cf", "P0", "Pf") else expected
                 assert math.isclose(observed[key], target, abs_tol=TOL, rel_tol=0)
@@ -364,7 +396,8 @@ def verify_voh(root, reference):
     # Governance belongs to the consumer, not the generic upstream estimator.
     groups = json.loads(json.dumps(base["subgroups"]))
     groups[0]["geography_type"] = "ILOC"
-    hold = current.compute_value_of_heterogeneity(subgroups=groups, states=base["states"])
+    hold = current.compute_value_of_heterogeneity(
+        subgroups=groups, states=base["states"], specification={**base, "sample_information": None})
     assert hold["care_safeguards"]["public_promotion_hold"]
     assert hold["track_11_economic_status"] == "not_estimable"
     return {"scope": "synthetic_finite_four_value_parity",
@@ -397,8 +430,7 @@ def invoke_method(root, method, payload):
 
 
 def verify_voh_parity(root):
-    sys.path.insert(0, str(ROOT))
-    from frontier import voiage_decision_analytics as local
+    local = qualified_reference()
 
     norm_spec = json.loads(
         (root / "specs/frontier/heterogeneity-value/v1/fixtures/normative/input.json").read_text(encoding="utf-8")
@@ -455,8 +487,7 @@ def verify_voh_parity(root):
 
 
 def verify_dcea_parity(root):
-    sys.path.insert(0, str(ROOT))
-    from frontier import voiage_decision_analytics as local
+    local = qualified_reference()
 
     strata = [{"stratum_id": f"S{i}", "population_share": 0.25} for i in range(1, 5)]
     base = [10.0, 12.0, 14.0, 16.0]
@@ -486,10 +517,7 @@ def verify_dcea_parity(root):
 
 
 def verify_current_evppi_parity(root):
-    # Compare the received, versioned five-fold implementation, not the
-    # historical in-sample estimator, which remains a separate benchmark.
-    sys.path.insert(0, str(ROOT))
-    from frontier import voiage_decision_analytics as current
+    current = qualified_reference()
 
     scenario = current.build_default_au_scenario(n_samples=200, seed=42)
     args = {"nb_matrix": scenario["nb_2d"], "strategy_names": scenario["strategy_names"],
@@ -519,7 +547,7 @@ def verify_current_evppi_parity(root):
     assert local["epistemic_class"] == "modelled_scenario"
     return {"status": "passed", "scope": "versioned_current_cross_fitted_evppi_only",
             "input_sha256": hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest(),
-            "local_reference_sha256": digest(ROOT / "frontier/voiage_decision_analytics.py"),
+            "local_reference_sha256": QUALIFIED_SHA256,
             "rows": rows, "evpi_population": upstream["evpi_population"],
             "reporting_precision": {"per_decision": 6, "population": 2},
             "heuristic_study_value_equivalence_claimed": False, "formal_evsi_qualified": False}
@@ -527,7 +555,6 @@ def verify_current_evppi_parity(root):
 
 def verify_dcea_consumer(root):
     """Exercise the real bundle through the locked installed provider."""
-    from unittest.mock import patch
     sys.path.insert(0, str(ROOT))
     from frontier import voiage_decision_analytics as local
 
@@ -540,10 +567,8 @@ def verify_dcea_consumer(root):
     scenario["atkinson_epsilons"] = [0.0, 0.5, 1.0, 2.0, 5.0]
     scenario["kolm_alphas"] = [0.0, 0.1, 0.5]
     expected = local.run_decision_analytics_bundle(scenario)
-    # The retained EDEH algorithms must not run in the provider-backed path.
-    with patch.object(local, "_atkinson_edeh", side_effect=AssertionError("local Atkinson invoked")), \
-         patch.object(local, "_kolm_edeh", side_effect=AssertionError("local Kolm invoked")):
-        actual = local.run_decision_analytics_bundle(scenario, dcea_evaluator=evaluate)
+    assert not hasattr(local, "_atkinson_edeh") and not hasattr(local, "_kolm_edeh")
+    actual = local.run_decision_analytics_bundle(scenario, dcea_evaluator=evaluate)
     assert len(calls) == 25
     execution = actual["dcea_atkinson_kolm"].pop("voiage_execution")
     assert execution["mode"] == "explicit_voiage_evaluator"
@@ -552,7 +577,10 @@ def verify_dcea_consumer(root):
                for row in execution["upstream_classifications"])
     actual.pop("bundle_sha256")
     expected.pop("bundle_sha256")
-    assert actual == expected, "upstream DCEA must preserve the full legacy bundle view"
+    assert execution == expected["dcea_atkinson_kolm"].pop("voiage_execution")
+    assert actual == expected, "batched and individual calls differ"
+    compare_frozen_section(actual["dcea_atkinson_kolm"],
+                           qualified_reference().run_decision_analytics_bundle(scenario)["dcea_atkinson_kolm"])
     assert actual["track_11_economic_status"] == "not_estimable"
     assert actual["icer"] is None
 
@@ -570,7 +598,7 @@ def verify_dcea_consumer(root):
             "legacy_bundle_view_equal": True, "local_edeh_called": False,
             "upstream_classifications": execution["upstream_classifications"],
             "provider_failure_propagated": True,
-            "default_changed": False, "scientific_admission": False}
+            "default_changed": True, "scientific_admission": False}
 
 
 def verify_voh_consumer(root):
@@ -607,10 +635,10 @@ def verify_voh_consumer(root):
         groups = deepcopy(spec["subgroups"])
         groups[0]["geography_type"] = "ILOC"
         args = {"subgroups": groups, "states": spec["states"], "direction": direction}
-        expected = local.compute_value_of_heterogeneity(**args)
+        expected = qualified_reference().compute_value_of_heterogeneity(**args)
         actual = local.compute_value_of_heterogeneity(**args, evaluator=evaluate, specification=spec)
         execution = without_execution(actual)
-        assert actual == expected
+        compare_frozen_section(actual, expected)
         assert actual["care_safeguards"]["public_promotion_hold"]
         assert actual["track_11_economic_status"] == "not_estimable"
         assert actual["values"]["static_voh"] == 1.0
@@ -642,6 +670,9 @@ def verify_voh_consumer(root):
     expected = local.run_decision_analytics_bundle(scenario)
     actual = local.run_decision_analytics_bundle(scenario, voh_evaluator=evaluate, voh_specification=spec)
     execution = without_execution(actual["value_of_heterogeneity"])
+    without_execution(expected["value_of_heterogeneity"])
+    compare_frozen_section(actual["value_of_heterogeneity"],
+                           qualified_reference().run_decision_analytics_bundle(scenario)["value_of_heterogeneity"])
     actual.pop("bundle_sha256")
     expected.pop("bundle_sha256")
     assert actual == expected
@@ -672,14 +703,13 @@ def verify_voh_consumer(root):
             "au_bundle_execution": execution, "provider_calls": len(calls),
             "legacy_bundle_view_equal": True, "care_hold_preserved": True,
             "refusal_cases": 5, "sample_information_qualified": False,
-            "default_changed": False, "scientific_admission": False}
+            "default_changed": True, "scientific_admission": False}
 
 
 def verify_evppi_consumer(root):
     """Use the installed provider in the bundle; do not relabel heuristics as EVSI."""
     from copy import deepcopy
     from tempfile import TemporaryDirectory
-    from unittest.mock import patch
     sys.path.insert(0, str(ROOT))
     from frontier import voiage_decision_analytics as local
 
@@ -694,18 +724,18 @@ def verify_evppi_consumer(root):
         calls.append((request, response))
         return response
 
-    with patch.object(local, "_cross_fitted_blocker_bounty_predictions",
-                      side_effect=AssertionError("local EVPPI fit invoked")):
-        actual = local.run_decision_analytics_bundle(
-            scenario, evppi_evaluator=evaluate, evppi_capture_fractions=fractions,
-        )
+    assert not hasattr(local, "_cross_fitted_blocker_bounty_predictions")
+    actual = local.run_decision_analytics_bundle(
+        scenario, evppi_evaluator=evaluate, evppi_capture_fractions=fractions,
+    )
     assert len(calls) == 1
     request, upstream = calls[0]
     assert request["n_folds"] == 5 and request["ridge"] == 1e-6
     assert {g["gate_id"]: g["expected_evppi_capture_fraction"]
             for g in request["gate_definitions"]} == fractions
     bounty = actual.pop("blocker_bounty")
-    old = expected.pop("blocker_bounty")
+    expected.pop("blocker_bounty")
+    old = qualified_reference().run_decision_analytics_bundle(scenario)["blocker_bounty"]
     actual.pop("bundle_sha256")
     expected.pop("bundle_sha256")
     assert actual == expected, "unrelated bundle outputs changed"
@@ -785,7 +815,7 @@ def verify_evppi_consumer(root):
             "capture_fractions": fractions, "top_gate": bounty["top_blocker_gate_id"],
             "ranking_basis": bounty["voiage_execution"]["ranking_basis"],
             "refusal_cases": 7, "formal_evsi_qualified": False,
-            "native_parquet_qualified": False, "default_changed": False,
+            "native_parquet_qualified": False, "default_changed": True,
             "scientific_admission": False}
 
 
@@ -828,7 +858,8 @@ def main():
               "stage_b_voh_consumer": verify_voh_consumer(root),
               "stage_b_evppi_consumer": verify_evppi_consumer(root),
               "current_evppi_parity": verify_current_evppi_parity(root),
-              "stage_a_complete": False, "stage_b_started": False,
+              "stage_a_complete": True, "stage_a_sha256": STAGE_SHA256, "stage_b_started": True,
+              "five_fold_comparator_revision": QUALIFIED_REVISION, "five_fold_comparator_sha256": QUALIFIED_SHA256,
               "scientific_admission": False, "publication_authorised": False}
     with args.output.open("x", encoding="utf-8") as handle:
         json.dump(result, handle, indent=2, allow_nan=False)

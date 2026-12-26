@@ -34,6 +34,11 @@ passing interop parity receipt verified).
     across three methods and no fallback on failure. Retain scenario and
     redistribution holds. Preserve the offline reference until
     retirement is separately verified.
+  - [~] Retire the local DCEA, finite heterogeneity and cross-fitted
+    gate algorithms after the [Stage A check](../../verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json).
+    Retain the Australian payer view and CARE gate locally. Use the
+    pinned provider in the figure, scenario and CLI callers. Separate
+    heuristic capture assumptions from missing formal EVSI and ENBS.
   Rewire callers to consume `dapane` and
   `voiage` directly; retire duplicated mirror logic while preserving thin AU
   payer/SA3 config and zero standalone `mchs` dependency.
