@@ -15,6 +15,9 @@ on:
       - 'tests/test_track19_uomo_paradox.py'
       - 'tests/verify_track19_innovate_interop.py'
       - 'tests/verify_track20_innovate_consumer.py'
+      - 'frontier/paignia_*'
+      - 'tests/test_track19_paignia_cofunding.py'
+      - 'tests/verify_track20_paignia_consumer.py'
 
 permissions:
   contents: read
@@ -149,5 +152,60 @@ jobs:
           path: |
             ${{ runner.temp }}/track20-innovate-reference.json
             ${{ runner.temp }}/track20-innovate-consumer.json
+          if-no-files-found: error
+          retention-days: 14
+
+  paignia-parity:
+    if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: '1.100.1'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: '3.15.1'
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Exercise the isolated reference and refusal cases
+        run: python -I -B tests/test_track19_paignia_cofunding.py
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/paignia
+          ref: f3170c59563fcb92e44c4daa74601c6e100aa62b
+          path: .provider-paignia
+          persist-credentials: false
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/UOGTO
+          ref: 846d6c3fd31d4630a4da2a0295b9bcba8b345e49
+          path: .provider-uogto
+          persist-credentials: false
+          submodules: false
+      - name: Provision both isolated Paignia locks
+        run: |
+          set -euo pipefail
+          test "$(git -C .provider-paignia rev-parse HEAD)" = f3170c59563fcb92e44c4daa74601c6e100aa62b
+          test "$(git -C .provider-uogto rev-parse HEAD)" = 846d6c3fd31d4630a4da2a0295b9bcba8b345e49
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt
+          rustfmt --edition 2021 --check frontier/paignia_solve.rs frontier/paignia_io.rs
+          cargo fetch --locked --manifest-path .provider-paignia/Cargo.toml
+          cargo fetch --locked --manifest-path .provider-paignia/crates/paignia-io/Cargo.toml
+      - name: Compare native decisions and annotations with the offline fixtures
+        run: |
+          set -euo pipefail
+          export CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$RUNNER_TEMP/paignia-build"
+          python -I -B tests/verify_track20_paignia_consumer.py \
+            --paignia-root .provider-paignia --uogto-root .provider-uogto \
+            > "$RUNNER_TEMP/track20-paignia-consumer.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: track20-paignia-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/track20-paignia-consumer.json
           if-no-files-found: error
           retention-days: 14

@@ -36,6 +36,11 @@ passing interop parity receipt verified).
   [Innovate consumer](../../../docs/innovate-runtime.md) across all three
   scenarios. Retain the reference path during qualification. Complete the
   Paignia and UOGTO consumer separately before deciding mirror retirement.
+  - [~] Run the two Australian games through [pinned Paignia](../../../docs/paignia-runtime.md) solve and
+    export crates. Check the released UOGTO namespace and the two complete
+    enclosures, numerical certificates and annotations against the
+    synthetic benchmarks. Keep ontology membership and scientific holds
+    distinct from successful JSON-LD serialization.
 
 ## Slice 3 — `TRACK-20-PR-3`: `kairos`, `populate`, `mars` & `moderndid` Upstream Cutover
 - [ ] **Stage A:** Confirm upstream PRs merged in `kairos`, `populate`,
