@@ -486,6 +486,10 @@
     {
       "path": "tools/verify_python_wheels.py",
       "sha256": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a"
+    },
+    {
+      "path": "tools/verify_radio_editions.py",
+      "sha256": "5aa79b765eded7e1145a4bbfff4436c490dc8ab63969a7c6b3f7afdcb5c26372"
     }
   ],
   "findings": [

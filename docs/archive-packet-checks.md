@@ -98,6 +98,40 @@ absent terms, partial responses and document changes. To withdraw this
 check, revert the two choices, reader, tests and corresponding current
 source digests together. Preserve the Track 00 receipt and prior attempts.
 
+## Radio register editions
+
+Use the existing manual main check `acma-rrl-editions` to ask whether
+the [registered ACMA page](https://www.acma.gov.au/radiocomms-licence-data)
+links to dated ZIP files in September, October and November 2024.
+This checks names around the shutdown study month. A filename date can
+refer to an update, an archive or something else. It establishes no
+licence, transmission or service event.
+
+The request order matters. Compare the exact licence then the Spectra
+format dictionary with the [document check](../conductor/verification/track22-telecom-20261226/README.md#acma).
+Stop at the first difference. Then request the public HTML page directly,
+with no redirects and a 1 MiB limit. Never request any linked resource.
+Keep the bespoke licensing conditions and attribution, “Based on Australian
+Communications and Media Authority information.”
+
+The [reader](../tools/verify_radio_editions.py) requires a register label
+in page text. It counts distinct direct HTTPS anchors below the ACMA
+`cdn.acma.gov.au/offline-rrl/` path. It omits query strings, fragments,
+encoded paths, alternate hosts, relative URLs and names outside the
+allowed pattern. Only ZIP filenames with one full calendar date in
+`YYYYMMDD`, `YYYY-MM-DD` or `YYYY_MM_DD` format count towards a month.
+Each of the three months needs at least one candidate. A missing month
+fails the check. An unrecognized link or a failed request leaves
+historical availability unresolved.
+
+The temporary page is discarded. Only transport diagnostics, hashes,
+counts and decision flags enter the aggregate receipt. The link hash
+uses distinct sorted strings joined by a single LF with no trailing LF.
+No ZIP, client data or radio assignments are collected. Preserve the
+technical inventory, shutdown timing, dependence, use and publication
+holds on every outcome. Revert the selector, reader, tests, documentation
+and live source pins together if this check changes.
+
 ## Ergon Energy reliability workbook
 
 Track 22 PR 3 uses the [Track 12 catalogue](../conductor/verification/track-12-20261219/power/sources.json)

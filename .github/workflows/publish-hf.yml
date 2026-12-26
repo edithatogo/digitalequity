@@ -15,6 +15,8 @@ on:
       - 'tools/health_descriptive.py'
       - 'tools/verify_archive_packet.py'
       - 'tools/verify_ed_editions.py'
+      - 'tools/verify_radio_editions.py'
+      - 'conductor/verification/track22-telecom-20261226/registration.json'
       - 'conductor/verification/track22-ed-labels-20261226/decision.json'
       - 'tools/mbs_modality_support.py'
       - 'tests/test_mbs_modality_support.py'
@@ -49,7 +51,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, adii-fnq, adii-references, qld-ed-editions]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, adii-fnq, adii-references, qld-ed-editions, acma-rrl-editions]
 
 permissions:
   contents: read
@@ -376,6 +378,9 @@ jobs:
       - name: Observe four Queensland ED file identities without extracting activity
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'qld-ed-editions'
         run: python -I -B tools/verify_ed_editions.py
+      - name: Check dated links on the ACMA page without following them
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'acma-rrl-editions'
+        run: python -I -B tools/verify_radio_editions.py
       - name: Observe the non-commercial 2025 Q1 mobile and fixed versions
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'
         run: python -I -B tools/verify_ookla_quarter.py
