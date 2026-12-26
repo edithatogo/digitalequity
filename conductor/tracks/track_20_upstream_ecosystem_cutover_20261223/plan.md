@@ -27,10 +27,10 @@ passing interop parity receipt verified).
   `paignia-solve`/`paignia-io`, and `UOGTO`, pin SHAs, and record passing
   parity receipts via `verify_track19_innovate_interop.py` and
   `verify_track19_paignia_uogto_interop.py`.
-- [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
-  directly; retire duplicated mirror logic in
-  `frontier/uomo_paradox_diffusion.py` and
-  `frontier/paignia_credal_cofunding.py`.
+- [~] **Stage B (gated on Stage A):** Exercise the direct
+  [Innovate consumer](../../../docs/innovate-runtime.md) across all three
+  scenarios. Retain the reference path during qualification. Complete the
+  Paignia and UOGTO consumer separately before deciding mirror retirement.
 
 ## Slice 3 — `TRACK-20-PR-3`: `kairos`, `populate`, `mars` & `moderndid` Upstream Cutover
 - [ ] **Stage A:** Confirm upstream PRs merged in `kairos`, `populate`,

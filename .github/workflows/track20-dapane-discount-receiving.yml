@@ -8,6 +8,11 @@ on:
       - 'frontier/dapane_adapter.py'
       - 'frontier/voiage_decision_analytics.py'
       - 'tests/verify_track20_voiage_evppi_interop.py'
+      - 'frontier/uomo_paradox_diffusion.py'
+      - 'frontier/innovate_provider.py'
+      - 'tests/test_track19_uomo_paradox.py'
+      - 'tests/verify_track19_innovate_interop.py'
+      - 'tests/verify_track20_innovate_consumer.py'
 
 permissions:
   contents: read
@@ -87,5 +92,58 @@ jobs:
           path: |
             ${{ runner.temp }}/track20-dapane-discount.json
             ${{ runner.temp }}/track20-voiage-evppi.json
+          if-no-files-found: error
+          retention-days: 14
+
+  innovate-parity:
+    if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: '3.15.1'
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Verify the isolated offline reference and refusal cases
+        run: python -I -B tests/test_track19_uomo_paradox.py
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/innovate
+          ref: 963a06e89cea9347a4623d1fc70dd31ddb6d2872
+          path: .provider-innovate
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+        with:
+          version: '0.13.6'
+          enable-cache: false
+      - name: Build locked Innovate separately from the consumer
+        working-directory: .provider-innovate
+        env:
+          RUSTUP_TOOLCHAIN: '1.100.1'
+          CARGO_BUILD_JOBS: '2'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '963a06e89cea9347a4623d1fc70dd31ddb6d2872'
+          rustup toolchain install 1.100.1 --profile minimal
+          uv sync --locked --no-dev --no-editable --python 3.15.2
+          .venv/bin/python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 2))'
+      - name: Check independent predictions and the actual consumer
+        run: |
+          set -euo pipefail
+          .provider-innovate/.venv/bin/python -I -B tests/verify_track19_innovate_interop.py \
+            > "$RUNNER_TEMP/track20-innovate-reference.json"
+          python -I -B tests/verify_track20_innovate_consumer.py --provider-root .provider-innovate \
+            > "$RUNNER_TEMP/track20-innovate-consumer.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: track20-innovate-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/track20-innovate-reference.json
+            ${{ runner.temp }}/track20-innovate-consumer.json
           if-no-files-found: error
           retention-days: 14

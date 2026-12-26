@@ -21,6 +21,44 @@ from frontier import uomo_paradox_diffusion as uomo
 
 
 class Track19UomoParadoxTests(unittest.TestCase):
+    def test_provider_path_never_falls_back_or_admits_invalid_rows(self) -> None:
+        config = uomo.default_uomo_scenario_configs()["baseline_uomo_outdoor_only"]["norton_bass"]
+        args = ([0.0, 1.0], config["parameters"])
+        options = {"launch_times": config["launch_times"], "n_generations": 4}
+        sample = {"time": [0.0, 1.0], "rows": [[0.0]*4, [0.3, 0.0, 0.0, 0.0]],
+                  "rates": [[0.0]*4, [-0.1, 0.0, 0.0, 0.0]]}
+        with mock.patch.object(uomo, "_bass_fraction", side_effect=AssertionError("fallback")):
+            got = uomo.predict_norton_bass(*args, **options, innovate_evaluator=lambda _: sample)
+            self.assertEqual(got["rates"][1][0], -0.1)
+            for wrong in (None, {}, dict(sample, time=[0.0, True]), dict(sample, rates=[]),
+                          dict(sample, rows=[[0.0]*3]*2), dict(sample, rows=[[0.0]*4, [1]*4]),
+                          dict(sample, rows=[[-1.0]*4]*2), dict(sample, rates=[[None]*4]*2),
+                          dict(sample, rows=[[float("nan")]*4]*2), dict(sample, icer=0)):
+                with self.assertRaises(ValueError):
+                    uomo.predict_norton_bass(*args, **options, innovate_evaluator=lambda _: wrong)
+        with tempfile.TemporaryDirectory() as directory, self.assertRaises(ValueError):
+            uomo.innovate_provider(Path(directory))
+
+    def test_native_conformal_requires_exact_temporal_block_and_width(self) -> None:
+        kwargs = dict(time=[0, 1, 2, 3], observed=[1, 1.5, 2, 9],
+                      predicted=[1, 1, 1, 1], holdout=[0, 0, 0, 1], confidence=0.5)
+        reply = uomo.calibrate_split_conformal(**kwargs)
+        reply["metadata"].update(temporal_block_holdout=True, calibration_end_time=2, holdout_start_time=3)
+        result = uomo.calibrate_split_conformal(**kwargs, innovate_evaluator=lambda _: reply)
+        self.assertEqual(result["metadata"]["interval_half_width"], 0.5)
+        for changed in ({"temporal_block_holdout": 1}, {"confidence": 0.8},
+                        {"calibration_end_time": 3}, {"holdout_start_time": 2},
+                        {"interval_half_width": 0}, {"interval_half_width": float("inf")}):
+            invalid = dict(reply, metadata={**reply["metadata"], **changed})
+            with self.assertRaises(ValueError):
+                uomo.calibrate_split_conformal(**kwargs, innovate_evaluator=lambda _: invalid)
+        for changed in ({"lower": [0]*4}, {"upper": [1]*4}, {"mean": [True]*4}, {"time": [1,2,3,4]}):
+            with self.assertRaises(ValueError):
+                uomo.calibrate_split_conformal(**kwargs, innovate_evaluator=lambda _: {**reply, **changed})
+        with self.assertRaisesRegex(ValueError, "overlapping temporal holdout"):
+            uomo.calibrate_split_conformal(**dict(kwargs, holdout=[0, 1, 0, 1]),
+                                          innovate_evaluator=lambda _: reply)
+
     def test_norton_bass_exact_oracle_and_signed_derivatives(self) -> None:
         # Exact 2-generation oracle from edithatogo/innovate tests/native/test_multi_generation.py.
         params = {
