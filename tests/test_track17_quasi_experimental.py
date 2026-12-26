@@ -615,6 +615,88 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "y_min must be < y_max"):
             qef.compute_manski_bounds(1.0, 1.0, treated_share=0.5, y_min=5.0, y_max=5.0)
 
+    def test_manski_does_not_turn_a_small_contradiction_into_a_zero_effect(self):
+        for gap in (1e-13, 1e-10, .01):
+            with self.subTest(gap=gap), self.assertRaisesRegex(ValueError, "incompatible"):
+                qef.compute_manski_bounds(.5, .5 + gap, treated_share=.5,
+                                          y_min=0, y_max=1, assume_mts=True, assume_mtr="nonnegative")
+        exact = qef.compute_manski_bounds(
+            .5, .5, treated_share=.3, y_min=0., y_max=1., assume_mts=True, assume_mtr="nonnegative")
+        self.assertEqual(exact["tightened_bounds"], [0., 0.])
+        partial = qef.compute_manski_bounds(
+            .5000000000001, .5, treated_share=.3, y_min=0., y_max=1.,
+            assume_mts=True, assume_mtr="nonnegative")
+        self.assertEqual(partial["tightened_bounds"], [0., 1e-13])
+        self.assertEqual(partial["tightened_width"], 1e-13)
+
+    def test_manski_preserves_suppression_and_positive_support_under_translation(self):
+        for shift in (0, 1_000_000_000, -1_000_000_000):
+            bounds = qef.compute_manski_bounds(
+                shift + .25, shift + .375, treated_share=.2000000005,
+                y_min=shift, y_max=shift + 1, p_missing_treated=.2, p_missing_control=.1,
+                assume_mts=True, assume_mtr="nonnegative")
+            self.assertEqual(bounds["treated_share"], .2000000005)
+            self.assertEqual(bounds["tightened_bounds"], [0., .0625])
+            self.assertEqual(bounds["missingness_shares"], {"treated": .2, "control": .1})
+            self.assertFalse(bounds["suppressed_coerced_to_zero"])
+            self.assertIsNone(bounds["causal_effect"])
+            self.assertEqual(bounds["track_11_economic_status"], "not_estimable")
+        for invalid in (False, [], {}, 1, "positive", "nonpositive "):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                qef.compute_manski_bounds(.5, .5, treated_share=.3, y_min=0., y_max=1., assume_mtr=invalid)
+
+    def test_manski_matches_the_vertices_of_the_four_conditional_means(self):
+        from fractions import Fraction
+        from itertools import product
+
+        # Order constraints equate two means or place a mean at a support
+        # endpoint. Every vertex therefore uses one of these six levels.
+        count = 0
+        impossible = 0
+        for treated, control, miss1, miss0, share in product(
+                (-2, 1, 4), (-2, 1, 4), (0, .25), (0, .5), (.25, .75)):
+            p = Fraction(share)
+            def support(obs, missing):
+                return [(1 - Fraction(missing)) * obs + Fraction(missing) * y for y in (-2, 4)]
+            s1, s0 = support(treated, miss1), support(control, miss0)
+            levels = sorted({-2, 4, *s1, *s0})
+            table = []
+            for a, b, c, d in product(levels, repeat=4):
+                if s1[0] <= a <= s1[1] and s0[0] <= b <= s0[1]:
+                    table.append((p * (a - d) + (1 - p) * (c - b),
+                                  a >= c and d >= b, a >= d and c >= b, a <= d and c <= b))
+            effects = [row[0] for row in table]
+            worst = [float(min(effects)), float(max(effects))]
+            for mtr, mts in product((None, "nonnegative", "nonpositive"), (False, True)):
+                count += 1
+                kwargs = dict(treated_share=share, y_min=-2, y_max=4, p_missing_treated=miss1,
+                              p_missing_control=miss0, assume_mtr=mtr, assume_mts=mts)
+                values = [y for y, selected, high, low in table
+                          if (not mts or selected) and (mtr is None or (high if mtr == "nonnegative" else low))]
+                if not values:
+                    with self.assertRaisesRegex(ValueError, "incompatible"):
+                        qef.compute_manski_bounds(treated, control, **kwargs)
+                    impossible += 1
+                    continue
+                doc = qef.compute_manski_bounds(treated, control, **kwargs)
+                self.assertEqual(doc["worst_case_bounds"], worst)
+                self.assertEqual(doc["tightened_bounds"], [float(min(values)), float(max(values))])
+                self.assertEqual(doc["tightened_width"], float(max(values) - min(values)))
+                self.assertEqual(doc["track_11_causal_status"], "not_estimable")
+                self.assertIsNone(doc["causal_effect"])
+        self.assertEqual(count, 432)
+        self.assertGreater(impossible, 0)
+
+    def test_bounds_preserve_integer_identity_and_refuse_unrepresentable_results(self):
+        for value in (2 ** 53 + 1, 2 ** 60, 10 ** 401):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                qef.compute_manski_bounds(value, value, treated_share=.5, y_min=0, y_max=value,
+                                          assume_mts=True, assume_mtr="nonnegative")
+            with self.subTest(pre=value), self.assertRaises(ValueError):
+                qef.compute_honest_did_bounds([value], 0., .1)
+        with self.assertRaisesRegex(ValueError, "unrepresentable"):
+            qef.compute_manski_bounds(0., 0., treated_share=.5, y_min=-1e308, y_max=1e308)
+
     def test_reversible_did_scoping_contract(self) -> None:
         scope = qef.scope_reversible_did_extension()
         self.assertEqual(scope["existing_bridge"], "tools/outcomes_estimator.py")
