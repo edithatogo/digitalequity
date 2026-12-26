@@ -43,10 +43,32 @@ fn filter_precedence_and_invalid_inputs() {
     let silent = validate(&[], &[("RUST_LOG", "info"), ("DHE_LOG", "off")]);
     assert!(silent.status.success());
     assert!(silent.stderr.is_empty());
-    for args in [["--log-level", "unknown"], ["--log-format", "xml"]] {
+    for args in [
+        ["--log-level", "unknown"],
+        ["--log-level", ""],
+        ["--log-level", "5"],
+        ["--log-format", "xml"],
+    ] {
         let rejected = validate(&args, &[]);
         assert!(!rejected.status.success());
         assert!(rejected.stdout.is_empty());
+    }
+}
+
+#[test]
+fn inherited_diagnostics_preserve_one_structured_failure_for_automation() {
+    for (name, level) in [("DHE_LOG", "trace"), ("RUST_LOG", "dhe=info")] {
+        let result = Command::new(env!("CARGO_BIN_EXE_dhe"))
+            .env_remove("DHE_LOG")
+            .env_remove("RUST_LOG")
+            .env(name, level)
+            .args(["contracts", "validate", "--fixture", "invalid"])
+            .output()
+            .unwrap();
+        assert_eq!(result.status.code(), Some(1));
+        assert!(result.stdout.is_empty());
+        let error: Value = serde_json::from_slice(&result.stderr).unwrap();
+        assert_eq!(error["status"], "failed");
     }
 }
 

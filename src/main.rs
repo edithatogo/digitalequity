@@ -22,8 +22,8 @@ struct Cli {
     )]
     offline: bool,
     /// Stderr verbosity (off, error, warn, info, debug, trace). Overrides DHE_LOG and RUST_LOG.
-    #[arg(long, global = true)]
-    log_level: Option<tracing::level_filters::LevelFilter>,
+    #[arg(long, global = true, value_parser = ["off", "error", "warn", "info", "debug", "trace"])]
+    log_level: Option<String>,
     /// Diagnostic format on stderr. Command results on stdout remain JSON.
     #[arg(long, global = true, value_enum, default_value = "text")]
     log_format: dhe::logging::LogFormat,
@@ -393,9 +393,21 @@ fn main_result() -> Result<Value> {
     // Even read-only validation refuses network resolvers; native analysis also
     // inherits this kernel filter. No environment variable can disable it.
     dhe::offline::enforce()?;
-    let level = cli.log_level.map(|level| level.to_string());
-    dhe::logging::init(level.as_deref(), cli.log_format);
+    // Qualification drivers parse stderr as a single JSON error. Ambient
+    // filters must never put a diagnostic in front of that object.
+    if let Some(level) = cli.log_level.as_deref() {
+        dhe::logging::init(Some(level), cli.log_format);
+        tracing::info!("dhe.offline.enabled");
+        return execute(cli);
+    }
+    let format = cli.log_format;
+    let result = execute(cli)?;
+    dhe::logging::init(None, format);
     tracing::info!("dhe.offline.enabled");
+    Ok(result)
+}
+
+fn execute(cli: Cli) -> Result<Value> {
     match cli.command {
         Commands::ContractSchema => Ok(contracts::production_schema()),
         Commands::Contracts(ContractCommand::Validate {
