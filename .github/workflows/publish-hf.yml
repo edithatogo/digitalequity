@@ -13,14 +13,15 @@ on:
       - 'tools/mobile_audit.py'
       - 'tests/test_mobile_audit.py'
       - 'tools/health_descriptive.py'
+      - 'tools/verify_archive_packet.py'
   workflow_dispatch:
     inputs:
       source:
-        description: Select a previously locked source or pair for read-only preflight
+        description: Select a previously locked source group for read-only preflight
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths]
 
 permissions:
   contents: read
@@ -327,6 +328,13 @@ jobs:
             exit 1
           fi
           record '.status="exact_health_sources_and_terms_recovered_raw_rights_review_required"'
+      - name: Check the remaining originals and their own supporting editions
+        if: >-
+          github.event_name == 'workflow_dispatch' && (inputs.source == 'abs-geography' ||
+          inputs.source == 'mbsp' || inputs.source == 'phidu' || inputs.source == 'aihw-deaths')
+        env:
+          GROUP: ${{ inputs.source }}
+        run: python -I -B tools/verify_archive_packet.py "$GROUP"
       - name: Retain aggregate preflight evidence only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

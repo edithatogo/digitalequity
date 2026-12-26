@@ -440,6 +440,10 @@
       "sha256": "fea4c13ead5ff4ca9abb5d875e1eecc9338241c9b4d15985081945d6ac4dfe46"
     },
     {
+      "path": "tools/verify_archive_packet.py",
+      "sha256": "a04a7937efabd6a14928243a178b4098d4209809102139baca4c72c9034a86d0"
+    },
+    {
       "path": "tools/verify_mbsp_inventory.py",
       "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
     },
