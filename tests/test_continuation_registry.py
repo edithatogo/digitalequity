@@ -1327,7 +1327,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/interop/record_parity.sh",
             "tools/study01_health.py",
             "tools/temporal_graph.py", "tests/test_temporal_graph.py", "tests/verify_track26_projection.py",
-            "tools/access_routes.py", "tools/access_routes.sql",
+            "tools/temporal_routes.py", "tools/temporal_routes.sql",
             ".github/workflows/study01-support-replay.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])

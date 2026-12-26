@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from access_routes import compare
+from temporal_routes import compare
 from source_readiness import sha256
 from temporal_graph import build, require
 
