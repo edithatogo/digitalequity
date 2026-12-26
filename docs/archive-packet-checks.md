@@ -161,6 +161,12 @@ is unverified, even if the licence field happens to agree. Preserve the
 final response status for each object. A timeout or changed edition
 leaves the packet incomplete.
 
+For every structural check, count, hash and parse the same in-memory
+bytes. Bound the read by the locked size plus one MiB and an absolute
+16 MiB ceiling. The rule also covers the existing Queensland Census
+ZIP member and Ergon workbook checks. Other original files still use
+streaming hashes. No response is opened twice.
+
 Run the Track 08 carrier and vintage validation on each exact CSV only
 when both reference documents match. Compare the row count to the locked
 manifest. Return that count and the sorted UMTS and WCDMA field names

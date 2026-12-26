@@ -90,7 +90,7 @@ def power() -> list[Asset]:
             for key, kind in (("copyright", "terms"), ("report", "support"), ("rin", "original"))]
 
 
-def reliability_labels(path: Path) -> dict[str, int]:
+def reliability_labels(path: Path | io.BytesIO) -> dict[str, int]:
     """Count literal, non-formula worksheet cells in the exact public RIN workbook."""
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
     labels = {"SAIDI": 0, "SAIFI": 0}
@@ -166,7 +166,7 @@ def foundation(group: str) -> list[Asset]:
     raise ValueError("unknown Track 00 source")
 
 
-def embedded_match(path: Path, terms: tuple[int, str]) -> dict:
+def embedded_match(path: Path | io.BytesIO, terms: tuple[int, str]) -> dict:
     """Only inspect members of the expected size inside an already verified archive."""
     length, expected = terms
     result = {"expected_bytes": length, "expected_sha256": expected, "exact": False}
@@ -254,22 +254,35 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None) -> dict:
         outcome.update(curl_exit=response.returncode, http_status=response.stdout.decode("ascii"))
         if response.returncode or response.stdout != b"200":
             return outcome
+        # Reuse the same bounded bytes for size, digest and any structural check.
+        # Large files without a reader can still be hashed incrementally.
+        body = None
         with path.open("rb") as stream:
-            actual = hashlib.file_digest(stream, "sha256").hexdigest()
-        size = path.stat().st_size
+            if screen or row.embedded_terms:
+                limit = min(16 * 1024 * 1024, row.size + 1048576)
+                body = stream.read(limit + 1)
+                if len(body) > limit:
+                    return {**outcome, "error": "structure_input_too_large"}
+                size, actual = len(body), hashlib.sha256(body).hexdigest()
+            else:
+                size, digest = 0, hashlib.sha256()
+                while block := stream.read(1048576):
+                    size += len(block)
+                    digest.update(block)
+                actual = digest.hexdigest()
         exact = size == row.size and actual == row.digest
         if exact and row.embedded_terms:
-            outcome["embedded_terms"] = embedded_match(path, row.embedded_terms)
+            outcome["embedded_terms"] = embedded_match(io.BytesIO(body), row.embedded_terms)
         if exact and screen == "accc-site-years":
             carrier, year = row.name.removesuffix(".csv").split("-")
             try:
-                outcome["schema"] = band_fields(path.read_bytes(), carrier, int(year),
+                outcome["schema"] = band_fields(body, carrier, int(year),
                                                 carrier_manifest()[row.name]["data_rows"])
             except (ValueError, csv.Error):
                 outcome["error"] = "unverified_inventory_structure"
         elif exact and screen == "aer-ergon-rin":
             try:
-                outcome["label_cells"] = reliability_labels(path)
+                outcome["label_cells"] = reliability_labels(io.BytesIO(body))
             except (ValueError, KeyError, ET.ParseError, zipfile.BadZipFile, RuntimeError, zlib.error):
                 outcome["error"] = "unreadable_workbook_structure"
         return {**outcome, "observed_bytes": size, "observed_sha256": actual, "exact": exact}

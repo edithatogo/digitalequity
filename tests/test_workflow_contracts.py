@@ -483,6 +483,50 @@ class MaintenanceProfileTests(unittest.TestCase):
                         reader.observe(first, root, screen=key)
                     fail.assert_not_called()
 
+    def test_carrier_digest_and_schema_share_the_same_bounded_snapshot(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        raw = (b"Year,MNO,Latitude,Longitude,RFNSA ID,Co_funded,Co_contribution_program,Round,"
+               b"UMTS900,LTE700\r\n2024,Optus,-17,146,0123456,,,,Y,Y\r\n")
+        rows = reader.carrier_years()
+        first = rows[2]
+        asset = reader.Asset(first.name, "original", first.url, len(raw), hashlib.sha256(raw).hexdigest())
+        manifest = reader.carrier_manifest()
+        manifest[first.name]["data_rows"] = 1
+
+        def fake(row, path):
+            path.write_bytes(raw)
+            return subprocess.CompletedProcess([], 0, b"200")
+
+        original_open = Path.open
+        reads = []
+
+        def replace_before_second_open(path, mode="r", *args, **kwargs):
+            if path.name == "response" and mode == "rb":
+                if reads:
+                    with original_open(path, "wb") as handle:
+                        handle.write(raw.replace(b"UMTS900", b"UMTS850"))
+                reads.append(path)
+            return original_open(path, mode, *args, **kwargs)
+
+        with (tempfile.TemporaryDirectory() as temp,
+              patch.object(reader, "carrier_years", return_value=rows[:2] + [asset] + rows[3:]),
+              patch.object(reader, "carrier_manifest", return_value=manifest),
+              patch.object(reader, "fetch", side_effect=fake),
+              patch.object(Path, "open", replace_before_second_open)):
+            result = reader.observe(asset, Path(temp), screen="accc-site-years")
+            self.assertEqual(result["observed_bytes"], len(raw))
+            self.assertEqual(result["observed_sha256"], asset.digest)
+            self.assertEqual(result["schema"]["reported_3g_fields"], ["UMTS900"])
+            self.assertEqual(len(reads), 1)
+            reads.clear()
+            raw += b"x" * 1048577
+            oversized = reader.observe(asset, Path(temp), screen="accc-site-years")
+            self.assertEqual(oversized["error"], "structure_input_too_large")
+            self.assertIs(oversized["exact"], False)
+            self.assertNotIn("schema", oversized)
+
     def test_carrier_structure_requires_catalogue_and_guide(self):
         from tools import verify_archive_packet as reader
         from unittest.mock import patch
