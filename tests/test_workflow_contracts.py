@@ -289,7 +289,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
-                                             "accc-site-years"])
+                                             "accc-site-years", "qld-ed-quarters"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -330,7 +330,11 @@ class MaintenanceProfileTests(unittest.TestCase):
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
                       workflow["on"]["pull_request"]["paths"])
+        self.assertIn("conductor/verification/track-09-20261219/ed-activity/source-lock.json",
+                      workflow["on"]["pull_request"]["paths"])
         self.assertIn("tools/carrier_site_editions.py", workflow["on"]["pull_request"]["paths"])
+        for parser in ("tools/intervention_history.py", "tools/acquire_mbsp_inventory.py"):
+            self.assertIn(parser, workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-12-20261219/power/sources.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
@@ -434,6 +438,172 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertNotIn(data, receipt.read_bytes())
                     self.assertNotIn("example.invalid", receipt.read_text())
                     self.assertEqual(list(root.iterdir()), [receipt])
+
+    def test_ed_metadata_uses_only_the_three_locked_public_references(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        manifest = verify.ROOT / "conductor/verification/track-09-20261219/ed-activity/source-lock.json"
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), reader.ED_LOCK)
+        sources = {row["id"]: row for row in json.loads(manifest.read_bytes())["sources"]}
+        rows = reader.ed_references()
+        self.assertEqual([(r.name, r.kind) for r in rows],
+                         [("cc4", "terms"), ("dictionary", "support"), ("catalogue", "catalogue")])
+        for row in rows:
+            ref = sources[row.name]
+            self.assertEqual((row.url, row.size, row.digest), (ref["url"], ref["bytes"], ref["sha256"]))
+            cmd = reader.command(row, Path("out"))
+            self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "0")
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
+              self.assertRaises(ValueError)):
+            reader.main("qld-ed-quarters")
+        fetch.assert_not_called()
+        with tempfile.TemporaryDirectory() as temp, patch.object(reader, "fetch") as fetch:
+            root = Path(temp)
+            for bad in (rows[:-1], rows[::-1], rows + rows[:1], reader.power(), reader.carrier_years()):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt", {"source": "qld-ed-quarters"}, root)
+            with self.assertRaises(ValueError):
+                reader.observe(rows[1], root, screen="qld-ed-quarters")
+            fetch.assert_not_called()
+
+    @staticmethod
+    def ed_example():
+        base = "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/"
+        names = ["dec22", "sep23", "dec23", "mar24", "dec25"]
+        resources = []
+        for i, name in enumerate(names, 1):
+            identity = f"00000000-0000-4000-8000-{i:012d}"
+            resources.append({"id": identity, "url": f"{base}{identity}/download/ed_hosp_{name}.csv",
+                              "format": "CSV", "description": "do not copy"})
+        fields = "492bb29f-bc29-4cda-ad2e-a7ea747de079"
+        resources.append({"id": fields, "url": base + fields + "/download/ed_website_descriptions.xlsx"})
+        return {"success": True, "result": {"id": "aa3844e0-1b00-4f7b-be91-ef9fb7592c65",
+                "organization": {"title": "Queensland Health"},
+                "license_url": "https://creativecommons.org/licenses/by/4.0/", "resources": resources}}
+
+    def test_ed_event_quarter_requires_unambiguous_public_resources(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        doc = self.ed_example()
+        rows = doc["result"]["resources"]
+        want = {key: row["id"] for key, row in zip(["2022Q4", "2023Q3", "2023Q4", "2024Q1"], rows[:4],
+                                                   strict=True)}
+        self.assertEqual(reader.ed_quarters(json.dumps(doc).encode()), want)
+        remove = deepcopy(doc)
+        del remove["result"]["resources"][2]
+        self.assertIsNone(reader.ed_quarters(json.dumps(remove).encode())["2023Q4"])
+        for bad in ({"success": False, "result": doc["result"]},
+                    *[{"success": True, "result": {**doc["result"], **change}} for change in (
+                        {"id": "other"}, {"license_url": "other"}, {"organization": {"title": "other"}},
+                        {"resources": rows + rows[:1]}, {"resources": rows[:-1]}, {"resources": [None]}, {"resources": None})]):
+            with self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(bad).encode())
+        for change in ({"id": rows[1]["id"]}, {"format": "HTML"},
+                       {"url": rows[0]["url"].replace("www.data.qld.gov.au", "example.org")},
+                       {"url": rows[0]["url"].replace("dataset/", "dataset/elsewhere/")}):
+            changed = deepcopy(doc)
+            changed["result"]["resources"][0].update(change)
+            with self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(changed).encode())
+
+    def test_ed_declared_resource_count_must_cover_the_exact_list(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        dataset = doc["result"]
+        count = len(dataset["resources"])
+        control = reader.ed_quarters(json.dumps(doc).encode())
+        dataset["num_resources"] = count
+        self.assertEqual(reader.ed_quarters(json.dumps(doc).encode()), control)
+        for value in (count - 1, count + 1, float(count), str(count), True, False, None, {}, []):
+            dataset["num_resources"] = value
+            with self.subTest(count=value), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+
+    def test_ed_refuses_ambiguous_json_and_incomplete_envelopes(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        raw = json.dumps(doc)
+        for key in ("success", "title", "license_url", "resources", "id", "url", "format"):
+            field = json.dumps(key) + ":"
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                reader.ed_quarters(raw.replace(field, field + " null, " + field, 1).encode())
+        for addition in ('"error":{}', '"exceededTransferLimit":true', '"extra":NaN',
+                         '"extra":Infinity', '"extra":1e999'):
+            with self.subTest(addition=addition), self.assertRaises(ValueError):
+                reader.ed_quarters(("{" + addition + "," + raw[1:]).encode())
+
+    def test_ed_refuses_ambiguous_quarter_and_identifier_aliases(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        rows = doc["result"]["resources"]
+        selected = rows[2]
+        name = "ed_hosp_dec23.csv"
+        for alias in (name + "?a=1", name + "#download", name + "/", name.upper(),
+                      "ed%5fhosp_dec23.csv", "ed_hosp_dec23%2Ecsv"):
+            rows.append({**rows[4], "url": rows[4]["url"].replace("ed_hosp_dec25.csv", alias)})
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+            rows.pop()
+        for field, value in (("package_id", "another dataset"), ("state", "deleted")):
+            selected[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+            del selected[field]
+        unique = "abcdef00-0000-4000-8000-000000000002"
+        selected["url"] = selected["url"].replace(selected["id"], unique)
+        selected["id"] = unique
+        self.assertEqual(reader.ed_quarters(json.dumps(doc).encode())["2023Q4"], unique)
+        for other in (unique.upper(), unique.replace("-", ""), "{" + unique + "}"):
+            rows[4]["id"] = other
+            with self.subTest(other=other), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+
+    def test_ed_support_never_fetches_linked_csvs_or_keeps_catalogue_text(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        doc = self.ed_example()
+        missing = self.ed_example()
+        del missing["result"]["resources"][2]
+        for document, drift, expected in ((doc, None, 0), (missing, None, 1), ({}, None, 1),
+                                          (doc, "cc4", 1), (doc, "dictionary", 1), (doc, "catalogue", 1)):
+            bodies = {"cc4": b"deed", "dictionary": b"fields", "catalogue": json.dumps(document).encode()}
+            rows = [reader.Asset(a.name, a.kind, a.url, len(bodies[a.name]),
+                                 hashlib.sha256(bodies[a.name]).hexdigest()) for a in reader.ed_references()]
+
+            def fetch(asset, path):
+                path.write_bytes(bodies[asset.name] + (b"x" if asset.name == drift else b""))
+                return subprocess.CompletedProcess([], 0, b"200")
+
+            with (tempfile.TemporaryDirectory() as temp, patch.object(reader, "ed_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch) as calls):
+                root = Path(temp)
+                output = root / "receipt.json"
+                result = reader.check(rows, output, {"source": "qld-ed-quarters"}, root)
+                self.assertEqual([call.args[0] for call in calls.call_args_list], rows)
+                self.assertEqual(result, expected)
+                self.assertEqual(list(root.iterdir()), [output])
+                receipt = json.loads(output.read_bytes())
+                self.assertFalse(receipt["source_exact"])
+                self.assertFalse(receipt["analytical_admission"])
+                self.assertFalse(receipt["calibration_authorised"])
+                self.assertFalse(receipt["publication_authorised"])
+                self.assertFalse(receipt["redistribution_authorised"])
+                self.assertEqual(receipt["hub_bytes_uploaded"], 0)
+                self.assertNotIn("do not copy", output.read_text())
+                self.assertNotIn("https://", output.read_text())
+                if drift or not document:
+                    self.assertIsNone(receipt["quarter_resources"])
+                elif result:
+                    self.assertIsNone(receipt["quarter_resources"]["2023Q4"])
+                else:
+                    self.assertEqual(receipt["status"], "quarter_references_matched_only")
+                    self.assertEqual(len(receipt["quarter_resources"]), 4)
 
     def test_carrier_only_uses_six_exact_january_editions(self):
         from tools import verify_archive_packet as reader

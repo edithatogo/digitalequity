@@ -185,3 +185,47 @@ reliance and Track 11 identification on hold. These annual editions cannot
 establish individual decommissioning dates or pre-shutdown exposure.
 Withdraw the selection, workflow option, focused tests, reader and current
 hashes together if an edition or its interpretation changes.
+
+## Queensland ED quarterly catalogue
+
+Track 22 PR 3 needs dates that include Cyclone Jasper in December 2023.
+The [previous Queensland ED release](../conductor/verification/track-09-20261219/ed-activity/verification.json)
+covers July 2025 to June 2026 only. Select `qld-ed-quarters` on trusted
+main to check whether the earlier source catalogue lists suitable links.
+The [Track 09 lock](../conductor/verification/track-09-20261219/ed-activity/source-lock.json)
+pins exactly three objects for this check. Compare the CC BY 4.0 deed,
+field dictionary and [Queensland Health catalogue](https://www.data.qld.gov.au/api/3/action/package_show?id=emergency-departments-quarterly-data)
+without following redirects. Retain attribution to the State of Queensland
+(Queensland Health). The catalogue is read only when all three editions
+match. The workflow never follows links found in it.
+
+Look for one CSV resource for each period in the same dataset. The
+December 2022 quarter is the corresponding quarter one year earlier.
+September 2023 and March 2024 are the adjacent quarters. The December
+2023 quarter includes weeks before and after the cyclone. Even a
+validated quarterly count could not isolate event days.
+
+The check requires the publisher, licence link, dictionary URL and dataset
+identifier to agree. Each of the four expected download paths must contain
+its resource's unique ID. The Track 09 source reader rejects duplicate
+JSON keys, error envelopes and incomplete responses. Also check finite
+numbers, canonical resource IDs, package membership and the active state
+where declared. A declared resource count must be an integer matching the
+complete list, including unrelated entries. Compare decoded path basenames to detect duplicate
+filenames even with case differences, query strings, escapes and fragments.
+The link itself must match the exact expected spelling in the catalogue.
+
+Retain only the four quarter labels and public
+resource IDs alongside the edition checks. A null means no matching
+filename in this catalogue. It does not imply a facility was closed,
+a service was absent or a count was zero. Keep an ambiguous response,
+a changed edition, a missing period or a failed request as a failed run.
+The success status `quarter_references_matched_only` leaves
+`source_exact` false because no quarterly data was retrieved.
+
+Before using a CSV, check the exact edition, rights, reference period,
+facility register, coverage, definitions, suppression and any revisions
+independently. An ED attendance cannot establish an aeromedical retrieval,
+disruption or time to care. Calibration and redistribution stay on hold.
+Revert this workflow option with the parser, checks and live hashes if
+the assumptions change.

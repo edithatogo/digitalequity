@@ -1,5 +1,13 @@
 # Track 08 remaining acceptance evidence
 
+## Hosted map reader checks — 26 December 2026
+
+Two [hosted continuation jobs](../conductor/verification/track-08-20261226/README.md)
+passed all five synthetic map reader tests under Python 3.15.1. Both used
+the reader and tests pinned in the 21 December qualification. Neither job
+opened the original map. Its rights, source review, 13 unresolved identities
+and five timing conflicts remain open.
+
 ## Original spatial attachment acquired — 21 December 2026
 
 The original FNQROC KMZ is now retained with its official landing page and the

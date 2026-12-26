@@ -26,3 +26,7 @@
 - [Independent review and corrections](../../verification/track-08-20261220/evidence-followthrough/review.md)
 - [Specific unsent information requests](../../../docs/track-08-information-requests.md)
 - [Blocker register](../../../docs/track-08-blockers.md)
+
+## Verification follow-up — 26 December 2026
+
+- [Hosted map reader tests and remaining source requirements](../../verification/track-08-20261226/README.md)
