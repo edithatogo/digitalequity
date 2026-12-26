@@ -469,7 +469,11 @@
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "956eb079b1c57b5e1166e7a8df55061314e7e07e192136f39a5f2f761f786ea8"
+      "sha256": "587dd027a70380e800777fed03af109405b39f07acff7590f36914de71858c5f"
+    },
+    {
+      "path": "tools/verify_ed_editions.py",
+      "sha256": "7c684207a8983db842eb028b2219989ec3bb1c6b4f6af3adb946fdc0b116af06"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
