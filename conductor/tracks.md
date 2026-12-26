@@ -88,9 +88,8 @@ estimate effects only when its evidence gates pass.
 - [~] **TRACK-15 — Repository standards, cumulative maintenance and
   distribution automation** —
   [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
-  The 20 December infrastructure priority adds PR-6 for the
-  [medallion catalogue](../docs/medallion.md), using existing source and native
-  run contracts. PR-5 remains open with its original operating requirements.
+  PR-6 is complete for the [catalogue and native profiles](./verification/native-reception-20261226/README.md)
+  at two verified revisions. PR-5 remains open for operational acceptance.
 
 ## Planned public-data frontier — Australia-first (22 December 2026)
 

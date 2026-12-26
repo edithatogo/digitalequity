@@ -321,10 +321,9 @@ verification commands, compatibility and rollback.
 - [x] Run the affected standard harness and registry checks; retain actual
   commands, revisions, outcomes and independent review findings.
 - [x] Apply verified fixes and record bounded implementation acceptance.
-- [~] Observe receiving delivery separately before reporting repository
-  completion. PR #58 incorporates the existing PR #60 distribution and
-  producer repairs; inherited maintenance and standards startup failures
-  require separate receiving evidence.
+- [x] Verify main reception through PR #52 and the
+  [subsequent producer runs](../../verification/native-reception-20261226/README.md).
+  Keep the operational acceptance conditions of PR-5 separate.
 
 ### Acceptance state — 20 December 2026
 
@@ -389,7 +388,8 @@ its immutable receipts retain their original observation.
 
 The four 20 December follow-ups extend the existing work packages. PR #58 is
 already received into PR #52 at f4220dc. The integration branch's conflicts were
-resolved at 742bfb5; its main reception still requires the privacy gate.
+resolved at 742bfb5. Main received #52 at d550f352. The earlier full-history
+review remained a separate PR-5 requirement.
 
 - [x] Add explicit health-descriptive, regional-equity and source-readiness
   Python adapters with fixed isolated invocation, retained inputs, output and
@@ -406,11 +406,11 @@ resolved at 742bfb5; its main reception still requires the privacy gate.
   native evidence; the earlier missing-template failure is retained separately.
 - [x] Add standard public macOS and Windows compilation/refusal jobs without
   weakening the Linux offline guard or promoting unsupported native execution.
-- [~] Complete actual native evidence for every producer family and receiving
-  source. All seven families passed on the frozen Linux source identified below;
-  qualification of a changed receiving binary remains separate.
-- [~] Receive the integrated infrastructure through its actual hosted checks;
-  source-only or synthetic qualification does not establish main delivery.
+- [x] Complete actual native evidence for every producer family in
+  [two independent main runs](../../verification/native-reception-20261226/README.md)
+  on 26 December 2026. Qualify each changed binary separately.
+- [x] Verify hosted reception of the infrastructure and the three Python
+  adapters. Retain earlier failures and all empirical and operational holds.
 
 ### Native status on 20 December 2026
 
@@ -521,7 +521,7 @@ preserves that result. This phase continues the existing held package.
   Monday 07:17 Brisbane schedule and manual observation, restricted to this
   repository's main branch. Preserve both original acceptance schedules and
   require their original run identities; the observation does not qualify itself.
-- [~] Repair native evidence transport. Routing and connectivity computation on
+- [x] Repair native evidence transport. Routing and connectivity computation on
   `d550f352` passed, but the routing artifact omitted its runtime inventories and
   logs. Stage one explicit evidence directory and fail if its required success
   evidence is incomplete. Keep the original partial artifact visible.
@@ -531,5 +531,6 @@ preserves that result. This phase continues the existing held package.
   through the pinned central registry. The four synthetic coordinate spans and
   full-history findings remain blocking until the producer change is received
   and the actual scan passes.
-- [~] Complete each producer family's fresh native qualification and retain its
-  complete evidence. Controller, natural-schedule and research gates remain open.
+- [x] Complete each producer family's fresh native qualification and retain its
+  complete evidence. See [the later decision](../../verification/native-reception-20261226/README.md).
+  Controller, natural-schedule and research gates remain open.

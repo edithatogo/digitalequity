@@ -2734,7 +2734,7 @@
       "id": "TRACK-15-PR-6",
       "track_id": "TRACK-15",
       "title": "Medallion catalogue and lineage verification",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-15-PR-4"
       ],
@@ -2746,8 +2746,8 @@
       "plan_path": "tracks/track_15_repository_standards_20261218/plan.md",
       "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
-      "verification": "docs/medallion.md",
-      "acceptance_note": "In progress under the 20 December 2026 user instruction to complete infrastructure and medallion first using existing dependencies. Verify immutable source-to-result catalogue lineage, source rights, native qualification and deterministic replay. Implementation, local checks, independent review and receiving delivery remain separate. PR-5 and the existing eleven acceptance holds are unchanged."
+      "verification": "verification/native-reception-20261226/README.md",
+      "acceptance_note": "PR 52 received the catalogue and its adapters. Two main revisions passed all seven Linux producer families and both unsupported-platform refusal suites on 26 December 2026. PR 5, changed binaries, source admission and study acceptance remain separate."
     },
     {
       "id": "TRACK-16-PR-1",
@@ -3280,7 +3280,7 @@
       "id": "TRACK-25-PR-4",
       "track_id": "TRACK-25",
       "title": "Double exclusion and conditional decision portfolio",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-25-PR-1",
         "TRACK-17-PR-2"
