@@ -132,6 +132,8 @@ fourth Rust tier in `src/medallion.rs` yet).
   The [three diffusion scenarios and two games](./verification/track20-stage-b2/README.md)
   use Innovate, Paignia and the pinned UOGTO core. Retain the historical
   reference files as test controls. No ontology entailment is claimed.
+  The [publication prototype](./verification/track20-publication-20261226/README.md)
+  has a local comparison only. Stage A remains open.
 - [~] **TRACK-21 — Rust-first runtime convergence, packaging, and real public-data execution** —
   [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).
   Unified `pyproject.toml` + `uv.lock`, reviewed Track 15 admission for

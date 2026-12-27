@@ -1,0 +1,106 @@
+{
+  "schema_version": "0.1.0",
+  "slice_id": "TRACK-20-PR-4",
+  "status": "in_progress",
+  "scope": "Local synthetic comparison only",
+  "local_evidence_date_utc": "2026-12-26",
+  "private_decision_sha256": "16d1207c85c66cf4eba6d5d0c1e33dccd7abbf1b4783e8ee1a438aef4b374ebb",
+  "reviewed_kits": [
+    {
+      "kit_sha256": "9090a4d344e059f33996ca94bbad62c25fba7d23b275a45e16d39540b9a8fb16",
+      "local_revision": "00e0063d9b9bb3772579977e35fad842eb0b41f3",
+      "reviewed_utc": "2026-12-26",
+      "reviews": [
+        {
+          "scope": "Methods",
+          "run_id": "/root/methods_review/ep-20261226T160738Z",
+          "disposition": "changes_required"
+        },
+        {
+          "scope": "Evidence and governance",
+          "run_id": "/root/evidence_review/TRACK-20-EP-EG-20261226-74",
+          "disposition": "pass"
+        },
+        {
+          "scope": "Reproducibility and integration",
+          "run_id": "/root/repro_review/20261226T160755Z",
+          "disposition": "changes_required"
+        }
+      ]
+    },
+    {
+      "kit_sha256": "fa725dad38d3eebce0d390bf2fda2d1444b9ef6724aadc98c229679c27ad1321",
+      "local_revision": "b58a56400b3b13399be846b9cf91a958381a4af2",
+      "reviewed_utc": "2026-12-26",
+      "reviews": [
+        {
+          "scope": "Methods",
+          "run_id": "/root/methods_review/ep-r2-20261226T161400Z",
+          "disposition": "pass"
+        },
+        {
+          "scope": "Evidence and governance",
+          "run_id": "/root/evidence_review/TRACK-20-EP-EG-20261226-76",
+          "disposition": "pass"
+        },
+        {
+          "scope": "Reproducibility and integration",
+          "run_id": "/root/repro_review/20261226T161415Z",
+          "disposition": "pass"
+        }
+      ]
+    }
+  ],
+  "reported_checks": {
+    "rust": "1.100.1",
+    "consumer_python": "3.15.1",
+    "contract_tests": 8,
+    "command_tests": 3,
+    "parity_runs_matched": 2,
+    "palette_comparisons": 1143,
+    "rendered_bins": 9,
+    "header_comparisons": 304,
+    "release_screens": 97,
+    "singleton_findings_across_cases": 32,
+    "structurally_ready": 36,
+    "refusals": 57
+  },
+  "corrections": [
+    "Reject empty declared licences",
+    "Require named JSON objects and string statuses",
+    "Keep the entire PMTiles root directory within 16 KiB",
+    "Require nonempty metadata and tile sections in this profile"
+  ],
+  "source_readback": {
+    "date_utc": "2026-12-27",
+    "reference_revision": "6470b50e21df60f62f4c91cb22d65d4e889920fd",
+    "reference_sha256": {
+      "__init__": "e9229afe73762688d958c1f399dc42fc9a675f0b39b04e6134d6f11cbe58dff6",
+      "australian_atlas": "1a8fc216b951dcab38f9aea29adc84393e5064f3796f0041337a726ca2080922",
+      "epistemic_figures": "11a131c4e5513584521c3515375cfcde9034cd916f52bc56a489997f19488da5",
+      "voiage_decision_analytics": "34b6c462c40ba2e8b6f6b8a99c93904d5648873ed1e8e1252f70180c84dc25d6"
+    },
+    "comparison_revision": "383e2b0744a9457c37aa9069661864b280331f00",
+    "comparison_sha256": {
+      "__init__": "e9229afe73762688d958c1f399dc42fc9a675f0b39b04e6134d6f11cbe58dff6",
+      "australian_atlas": "1a8fc216b951dcab38f9aea29adc84393e5064f3796f0041337a726ca2080922",
+      "epistemic_figures": "11a131c4e5513584521c3515375cfcde9034cd916f52bc56a489997f19488da5",
+      "voiage_decision_analytics": "f617ab7145356060d88818ffb77a740929806d06df40cb22bdebe5fe563da404"
+    },
+    "different": [
+      "voiage_decision_analytics"
+    ],
+    "private_kits_reopened": false,
+    "comparison_reexecuted": false
+  },
+  "upstream_destination": null,
+  "upstream_revision": null,
+  "hosted_provider_parity": null,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "australian_reference_retired": false,
+  "analytical_admission": false,
+  "public_promotion_hold": true,
+  "governance_approval": false,
+  "publication_authorised": false
+}
