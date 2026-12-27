@@ -356,6 +356,42 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertFalse(result["controller_accepted"])
         self.assertFalse(result["settings_changed"])
 
+    def test_december_manual_repair_traces_both_merged_sources(self):
+        folder = BASE / "verification/operational-readback-20261226"
+        prior = (folder / "receipt.json").read_bytes()
+        original = json.loads(prior)
+        raw = (folder / "binding-20261227.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "342bd13e01e95d05a24a3868a3263bec00ded290e2073ac4b4701393ac7564b0")
+        info = json.loads(raw)
+        self.assertEqual(info["prior_readback_sha256"], hashlib.sha256(prior).hexdigest())
+        self.assertEqual(info["required_checks"], original["required_checks"])
+        self.assertEqual(info["acceptance_status"], "hold")
+        self.assertTrue(info["same_ruleset_and_natural_results"])
+        self.assertEqual(info["checks"], {"producer": original["producer"], "managed_drift": []})
+        self.assertEqual(info["observations"], 15)
+        self.assertEqual(info["manual_run"], original["manual_repair"]["run"]["id"])
+        installation = (BASE.parent / info["earlier_installation"]).read_bytes()
+        self.assertEqual(hashlib.sha256(installation).hexdigest(), info["earlier_installation_sha256"])
+        consumer = json.loads(installation)["consumer"]
+        self.assertEqual(info["installed_sha256"], consumer["candidate_sha256"])
+        self.assertEqual(info["pins"], consumer["pin_occurrences"])
+        self.assertEqual(sum(info["pins"].values()), 28)
+        first, second = info["pull_requests"]
+        self.assertEqual((first["pr"], second["pr"]), (102, 103))
+        self.assertEqual(second["base"], first["main"])
+        self.assertEqual(second["main"], original["manual_repair"]["run"]["head_sha"])
+        for row in (first, second):
+            jobs = row["current_required_names"]
+            self.assertEqual(sorted(j["name"] for j in jobs), original["contexts"])
+            self.assertTrue(all(j["completed_at"] < row["merged_at"] for j in jobs))
+            self.assertEqual(row["completed_later"], ["Analyze (rust)"])
+            self.assertLess(row["merged_at"], row["late_rust"]["completed_at"])
+            self.assertFalse(row["effective_protection_at_merge_verified"])
+        for key in ("qualifies_new_schedule", "controller_accepted", "settings_changed",
+                    "publication_authorised"):
+            self.assertIs(info[key], False)
+
     def test_native_reception_is_bound_to_two_distinct_synthetic_builds(self):
         plan = json.loads((BASE / "architecture-plan.json").read_bytes())
         slices = {s["id"]: s for s in plan["pull_request_slices"]}

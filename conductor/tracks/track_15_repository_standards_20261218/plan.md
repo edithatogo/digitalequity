@@ -4,7 +4,7 @@ Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice
 owns one concrete contract and retains independent evidence. Mark only executed
 and verified work complete.
 
-## Current reception, 26 December 2026
+## Current reception, 26 and 27 December 2026
 
 This [readback](../../verification/operational-readback-20261226/README.md)
 updates the live status for Phases 8 to 10 below. Keep each dated
@@ -12,6 +12,9 @@ assessment for the source and configuration it inspected.
 
 - [x] Verify the two historical first attempts, the 22 December manual
   repair and the active rule configuration using the installed observer.
+- [x] Cross-check the [five installed files](../../verification/operational-readback-20261226/binding-20261227.json) and all 28 producer pins at the
+  two December repair revisions and both readbacks. Check the histories
+  of #102 and #103 separately from the manual and natural runs.
 - [!] Reconcile the current pull-request bypass entry with the owner.
   The approved policy requires an empty list.
 - [~] Check the original weekly maintenance and standards schedules on

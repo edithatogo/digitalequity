@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "observation_utc": "2026-12-27T03:58:47.669329+00:00",
+  "default_branch_head": "88ff8d5fb57a0e37a9662201fe0feeefbff0be06",
+  "prior_readback_sha256": "a9cc9d82010398bd222dc434aabb380d18e5f9b5d476cb967e26556e2d56e685",
+  "observations": 15,
+  "acceptance_status": "hold",
+  "required_checks": {
+    "reasons": [
+      "bypass_actors_present"
+    ],
+    "ruleset_id": 30015852,
+    "scope": "native active rules and declared no-bypass configuration; no merge canary",
+    "status": "hold"
+  },
+  "same_ruleset_and_natural_results": true,
+  "earlier_installation": "conductor/verification/maintenance-20261222/privacy-tile-y-adoption.json",
+  "earlier_installation_sha256": "23b9bdd43a30177379c69dcca8369f0639a23a56379f6334ca2bd22e0db808b3",
+  "checks": {
+    "managed_drift": [],
+    "producer": "44a0142a952b3829d3a6fd3a3cad492c93413879"
+  },
+  "producer_sha256": {
+    "schemas/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
+    "scripts/maintenance_profile.py": "a9a25bbdc67fbd9d0b1f4801f103ddc22151c15b03e9a60c36546027b2c83890",
+    "profiles/cumulative-maintenance.json": "d7d2131167db17ea24e81c50e1ca3e1bfe5cdfa3049257e5ef55fb48cafb049d"
+  },
+  "pins": {
+    ".github/repository-standards.json": 1,
+    ".github/workflows/repository-maintenance.yml": 2,
+    ".github/workflows/standards-automation.yml": 18,
+    ".github/workflows/standards-events.yml": 6,
+    ".github/workflows/operational-acceptance.yml": 1
+  },
+  "installed_sha256": {
+    ".github/repository-standards.json": "c8df957597d8b2a6e410095ffd9bcf764521986559698fc78000ca90208c4e48",
+    ".github/workflows/repository-maintenance.yml": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+    ".github/workflows/standards-automation.yml": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+    ".github/workflows/standards-events.yml": "a20befe06da86fc739799bd057ba98f86888f493e05ec725f8d50b414325cbec",
+    ".github/workflows/operational-acceptance.yml": "d59ec5b145e382d1cc9dc30c227f8b9404dd485ca3c5fce93cfa08f30c6e8845"
+  },
+  "pull_requests": [
+    {
+      "pr": 102,
+      "head": "e001f470c13529a1bfa039f8a7fc7efa3e5778b7",
+      "base": "611b5bd666c650e9900b5eecce8fb9a6e55a8735",
+      "main": "51fdf87559a88212e9aa7b7185afb183ffb55e28",
+      "git_tree": "10e947c36a3d2f6d2fb08a7aa367400ba6d37f61",
+      "merged_at": "2026-12-22T00:10:48Z",
+      "threads_resolved_at_readback": 0,
+      "effective_protection_at_merge_verified": false,
+      "checks": {
+        "success": 16,
+        "skipped": 12,
+        "neutral": 1
+      },
+      "current_required_names": [
+        {
+          "name": "contracts",
+          "id": 157226603099,
+          "completed_at": "2026-12-22T00:10:42Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "id": 157226606677,
+          "completed_at": "2026-12-22T00:09:30Z"
+        },
+        {
+          "name": "estimator",
+          "id": 157226603023,
+          "completed_at": "2026-12-22T00:09:33Z"
+        },
+        {
+          "name": "source-contract",
+          "id": 157226606262,
+          "completed_at": "2026-12-22T00:08:58Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "id": 157226606539,
+          "completed_at": "2026-12-22T00:08:58Z"
+        },
+        {
+          "name": "policy",
+          "id": 157226606939,
+          "completed_at": "2026-12-22T00:08:58Z"
+        },
+        {
+          "name": "lock-inventory",
+          "id": 157226606866,
+          "completed_at": "2026-12-22T00:08:54Z"
+        },
+        {
+          "name": "privacy",
+          "id": 157226606630,
+          "completed_at": "2026-12-22T00:09:09Z"
+        },
+        {
+          "name": "coverage",
+          "id": 157226606855,
+          "completed_at": "2026-12-22T00:10:18Z"
+        },
+        {
+          "name": "mutation",
+          "id": 157226606827,
+          "completed_at": "2026-12-22T00:09:03Z"
+        },
+        {
+          "name": "evidence",
+          "id": 157227547024,
+          "completed_at": "2026-12-22T00:10:44Z"
+        }
+      ],
+      "completed_later": [
+        "Analyze (rust)"
+      ],
+      "late_rust": {
+        "completed_at": "2026-12-22T00:13:58Z",
+        "id": 157226592479,
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50932047074/job/157226592479"
+      }
+    },
+    {
+      "pr": 103,
+      "head": "2654e152243cbe073a5547cf66c894dffde96c19",
+      "base": "51fdf87559a88212e9aa7b7185afb183ffb55e28",
+      "main": "ee852394e135850abafdfc0892ab0111186aa1ff",
+      "git_tree": "690a742073aadc9683613ca20e641baff7f20ef4",
+      "merged_at": "2026-12-22T00:20:08Z",
+      "threads_resolved_at_readback": 0,
+      "effective_protection_at_merge_verified": false,
+      "checks": {
+        "success": 16,
+        "skipped": 12,
+        "neutral": 1
+      },
+      "current_required_names": [
+        {
+          "name": "contracts",
+          "id": 157231790467,
+          "completed_at": "2026-12-22T00:20:04Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "id": 157231790881,
+          "completed_at": "2026-12-22T00:18:51Z"
+        },
+        {
+          "name": "estimator",
+          "id": 157231790492,
+          "completed_at": "2026-12-22T00:18:46Z"
+        },
+        {
+          "name": "source-contract",
+          "id": 157231790586,
+          "completed_at": "2026-12-22T00:18:21Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "id": 157231791044,
+          "completed_at": "2026-12-22T00:18:14Z"
+        },
+        {
+          "name": "policy",
+          "id": 157231791469,
+          "completed_at": "2026-12-22T00:18:12Z"
+        },
+        {
+          "name": "lock-inventory",
+          "id": 157231791548,
+          "completed_at": "2026-12-22T00:18:20Z"
+        },
+        {
+          "name": "privacy",
+          "id": 157231791560,
+          "completed_at": "2026-12-22T00:18:23Z"
+        },
+        {
+          "name": "coverage",
+          "id": 157231791540,
+          "completed_at": "2026-12-22T00:19:41Z"
+        },
+        {
+          "name": "mutation",
+          "id": 157231791381,
+          "completed_at": "2026-12-22T00:18:21Z"
+        },
+        {
+          "name": "evidence",
+          "id": 157232761933,
+          "completed_at": "2026-12-22T00:19:55Z"
+        }
+      ],
+      "completed_later": [
+        "Analyze (rust)"
+      ],
+      "late_rust": {
+        "completed_at": "2026-12-22T00:22:17Z",
+        "id": 157231781632,
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50933574011/job/157231781632"
+      }
+    }
+  ],
+  "manual_run": 50934365925,
+  "qualifies_new_schedule": false,
+  "controller_accepted": false,
+  "settings_changed": false,
+  "publication_authorised": false
+}

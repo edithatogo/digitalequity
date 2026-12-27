@@ -1,4 +1,4 @@
-# Operational readback on 26 December 2026
+# Operational readback on 26 and 27 December 2026
 
 **Track 15 PR 5 remains open.** At 13:50 UTC the [installed observer](../../../tools/operational_acceptance.py)
 completed all 15 read requests on
@@ -49,6 +49,46 @@ profile combines the conductor group, excludes the final collector and
 records no unexpected skips. The 932-byte archive had exactly one member,
 `profile.json`. The ZIP and member digests, two managed workflow hashes,
 producer pin, revision, event and attempt matched the reviewed evidence.
+
+## Installed files and second observation
+
+At 03:58 UTC on 27 December the observer made 15 more reads at
+[#230](https://github.com/edithatogo/digitalequity/pull/230). The ruleset
+and the two scheduled results matched the earlier reading. The
+[second record](binding-20261227.json) identifies the earlier receipt,
+the new main revision and the two changes behind the manual result.
+Neither read changes the requirement to reconcile the bypass entry.
+
+[PR #102](https://github.com/edithatogo/digitalequity/pull/102)
+installed the [reviewed producer](../maintenance-20261222/privacy-tile-y-adoption.json).
+[PR #103](https://github.com/edithatogo/digitalequity/pull/103) supplied
+the spelling correction. In both cases the reviewed tree matched the
+squash. Sixteen jobs passed, twelve were skipped and one was neutral.
+Each of the eleven checks required today had completed before the
+corresponding merge. Rust analysis finished 190 and 129 seconds after
+the respective merges. Those times do not establish the protection
+settings in force on 22 December.
+
+The five installed files and 28 references to the producer were identical
+at both merged revisions and both observations. The pinned generator
+reported no drift in either managed workflow. The receipt schema matched
+the producer byte for byte. Run these checks with a clean copy of
+[the pinned producer](https://github.com/edithatogo/repository-standards/tree/44a0142a952b3829d3a6fd3a3cad492c93413879)
+in `$PRODUCER`, from the corresponding consumer checkout.
+
+```sh
+set -eu
+pin=44a0142a952b3829d3a6fd3a3cad492c93413879
+test "$(git -C "$PRODUCER" rev-parse HEAD)" = "$pin"
+test -z "$(git -C "$PRODUCER" status --porcelain)"
+test "$(.venv/bin/python --version)" = "Python 3.15.1"
+.venv/bin/python -I -B "$PRODUCER/scripts/maintenance_profile.py" \
+    --repo edithatogo/digitalequity --pin "$pin" --check "$PWD"
+cmp "$PRODUCER/schemas/verification-receipt.schema.json" \
+    tools/standards/verification-receipt.schema.json
+```
+
+## Next scheduled observations
 
 The next original weekly times are **27 December at 19:23 UTC** for
 maintenance and **19:47 UTC** for standards, or 05:23 and 05:47 on
