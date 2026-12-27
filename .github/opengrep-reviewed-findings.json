@@ -212,6 +212,10 @@
       "sha256": "83295cf3aa64b9075b6208d9d56fadd17b373b04eb341712a6f6ef17327ff9fd"
     },
     {
+      "path": "tools/jasper_rainfall.py",
+      "sha256": "83c3708f7880a18015b04b09d370c7b9b8ad67872ce9fb3088dbbd53bd98b70f"
+    },
+    {
       "path": "tools/jasper_restoration.py",
       "sha256": "71ffdc05a9a16555596760a238349a18fee73248f21e4a572326ab28156531ed"
     },
@@ -465,7 +469,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "951bb58e3add101d4ed479a6ecfd371c8e987468b94107f69be649705b4360aa"
+      "sha256": "fe73553ac2eba59e4bb19e20ac5cec02dbd32bf30fdbb5c8152af6c0ae437d5a"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
