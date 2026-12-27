@@ -100,7 +100,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         for name, outputs in (
             ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
-            ("paignia-parity", ["paignia-consumer"]),
+            ("paignia-parity", ["paignia-consumer", "linked"]),
             ("kairos-parity", ["kairos-schedules"]),
             ("cohort-parity", ["cohort", "occupancy"]),
             ("mars-parity", ["mars"]),
@@ -538,6 +538,51 @@ class MaintenanceProfileTests(unittest.TestCase):
                 receipt = root / "track20-kairos-schedules.json"
                 self.assertEqual(receipt.read_text(), output)
                 self.assertIn("driver_exit=0", receipt.with_suffix(".log").read_text())
+
+    def test_linked_information_uses_the_held_games_and_separate_voiage_builds(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for path in (
+            "frontier/percolation_robust_voi.py",
+            "tests/test_track23_percolation_robust_voi.py",
+            "frontier/credal_information.py",
+            "tests/test_track23_credal_information.py",
+            "Cargo.toml",
+            "Cargo.lock",
+            "frontier/voiage_sequential.rs",
+            "frontier/sequential-exchange.schema.json",
+            "frontier/sequential_exchange.py",
+            "tests/test_track23_sequential_exchange.py",
+            "tests/verify_track23_linked.py",
+        ):
+            self.assertIn(path, spec["on"]["pull_request"]["paths"])
+        steps = spec["jobs"]["paignia-parity"]["steps"]
+
+        def stage(token):
+            step, = [s for s in steps if token in s.get("run", "")]
+            self.assertNotIn("if", step)
+            return steps.index(step), step["run"]
+
+        checkout, = [s for s in steps if s.get("with", {}).get("repository") == "edithatogo/voiage"]
+        self.assertEqual(checkout["with"]["ref"], "e69341fa6e38c41a9f7fa4b8ea094c699041c24d")
+        self.assertEqual(checkout["with"]["path"], ".provider-voiage")
+        self.assertEqual(checkout["with"]["persist-credentials"], "false")
+        setup, = [s for s in steps if s.get("uses", "").startswith("astral-sh/setup-uv@")]
+        self.assertEqual((setup["with"]["version"], setup["with"]["enable-cache"]), ("0.13.6", "false"))
+        prep, _ = stage("uv sync --locked --no-dev --no-editable --python 3.15.2")
+        rust, pins = stage("cargo fetch --locked --manifest-path .provider-voiage/rust/Cargo.toml")
+        self.assertIn("5bf270afe06ef21ba55ed6f57f2916231bc7e6ee883099c16933c924eb8ff6c4", pins)
+        self.assertIn("cargo fetch --locked\n", pins)
+        self.assertIn("rustfmt --edition 2021 --check frontier/voiage_sequential.rs", pins)
+        test, command = stage("tests/verify_track23_linked.py")
+        prior, _ = stage("tests/verify_track20_paignia_consumer.py")
+        self.assertTrue(prior < steps.index(checkout) < steps.index(setup) < prep < rust < test)
+        for token in ("python -I -B tests/test_track23_sequential_exchange.py",
+                      "python -I -B tests/test_track23_credal_information.py",
+                      "CARGO_NET_OFFLINE=true", "RUSTUP_AUTO_INSTALL=0",
+                      'bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-linked.json" stdout',
+                      "--paignia .provider-paignia --uogto .provider-uogto --voiage .provider-voiage"):
+            self.assertIn(token, command)
 
     def test_paignia_gate_checks_the_grid_controls_before_comparison(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"

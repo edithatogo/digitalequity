@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Voiage gross information on two fixed binary stages",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "format",
+    "direction",
+    "provider_revision",
+    "lock_sha256",
+    "medallion_layer",
+    "epistemic_class",
+    "public_promotion_hold",
+    "rows",
+    "request_sha256",
+    "ipc_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "dhe.voiage.sequential.v1"
+    },
+    "format": {
+      "const": "arrow_ipc_stream"
+    },
+    "direction": {
+      "enum": [
+        "request",
+        "reply"
+      ]
+    },
+    "provider_revision": {
+      "const": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
+    },
+    "lock_sha256": {
+      "const": "5bf270afe06ef21ba55ed6f57f2916231bc7e6ee883099c16933c924eb8ff6c4"
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "request_sha256": {
+      "const": "6c88cce1ed3436e11b2ec407ecf945c2476d3b6ab9a819bbd8017a0340a2abf3"
+    },
+    "ipc_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "direction": {
+          "const": "request"
+        },
+        "rows": {
+          "const": 8
+        },
+        "ipc_sha256": {
+          "const": "6c88cce1ed3436e11b2ec407ecf945c2476d3b6ab9a819bbd8017a0340a2abf3"
+        }
+      }
+    },
+    {
+      "properties": {
+        "direction": {
+          "const": "reply"
+        },
+        "rows": {
+          "const": 6
+        }
+      }
+    }
+  ]
+}

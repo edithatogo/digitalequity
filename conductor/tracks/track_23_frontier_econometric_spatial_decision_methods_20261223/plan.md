@@ -71,5 +71,6 @@ by the presence of a working example.
 - [~] Check the link from the two [Paignia payoff boxes](../../../docs/credal-information.md)
   to fixed and optional information purchases and welfare calculations.
   Keep the exercise separate from population health and public costs.
-- [ ] Verify the staged values and eight welfare comparisons through
-  pinned Paignia, UOGTO and Voiage providers.
+- [~] Verify the staged values and eight welfare comparisons through
+  pinned Paignia, UOGTO and Voiage [exchanges](../../../docs/credal-information.md#verified-exchanges).
+  Check exact study identity, gross gains and branch counts.

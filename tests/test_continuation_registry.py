@@ -1505,6 +1505,11 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "frontier/voiage_sequential.rs",
+            "frontier/sequential-exchange.schema.json",
+            "frontier/sequential_exchange.py",
+            "tests/test_track23_sequential_exchange.py",
+            "tests/verify_track23_linked.py",
             "tests/test_track23_credal_information.py",
             "frontier/credal_information.py",
             "frontier/jasper_outage.py",
