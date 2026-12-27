@@ -4,7 +4,9 @@ The [preservation inventory](../conductor/verification/archive-inventory-2026122
 distinguishes missing readback from a verified transfer. The
 [archive workflow](../.github/workflows/publish-hf.yml) checks whether a
 publisher still serves each exact original and supporting edition.
-It neither archives nor analyses the response.
+It discards the response after checking it. Some selections also repeat
+a previously reviewed offline readback. They produce no new research
+estimates or public archive.
 
 Run the workflow manually on trusted `main`. Select one group per run.
 Allow each run to finish before requesting the next because the workflow
@@ -308,6 +310,42 @@ cannot establish missing activity. No linked file is retrieved. To roll
 back just the label check, revert its reader additions, tests, guide and
 current digests while retaining the earlier failures.
 
+## Jasper healthcare reports
+
+Use the `jasper-health` option on trusted manual main. The
+[reader](../tools/verify_jasper_reports.py) requests three fixed public
+documents. No selection of a new URL or edition is possible. Retain
+attribution to The State of Queensland (Torres and Cape Hospital and Health
+Service), Annual Reports 2023–2024 and 2024–2025. Each declares CC BY 4.0
+International on physical page 2. The supporting catalogue is metadata
+only. Preserve the exclusions on images and third-party materials.
+
+| Annual report | Required checks |
+| --- | --- |
+| [2023–24](../conductor/verification/track-12-20261220/health-source-lock.json) | Verify both the report and its catalogue before comparing the offline care report with the earlier independently reproduced output. |
+| [2024–25](../conductor/verification/track-12-20261221/asset-disposition-lock.json) | Verify the report separately. Require the locked passages and compare the asset report with the earlier author's output. |
+
+Allow one HTTPS redirect per fixed request. Stop at the expected file
+size. Retain transport status and observed digests where available.
+A difference on one edition does not prevent a check of the other.
+Every required file must match its own lock before invoking the
+[original CLI](../tools/jasper_restoration.py) offline. For each
+matching output also run that edition's two
+[native checks](../tests/test_jasper_restoration.py). Preserve a
+difference or failed test as a failure even when the other edition
+reproduces successfully. The historical output digests cover the
+licence declaration. The terms flag requires both complete replays.
+
+The temporary PDF, catalogue, reader output and test diagnostics are
+excluded from receipts and removed with the working directories.
+Replaying the same code and Poppler reader cannot establish agreement
+with a different extraction engine. An accounting entry, a reported
+planning restriction, temporary care and helipad use do not establish
+first service, clinical capacity or restoration time. Keep CARE, research,
+redistribution and publication on hold. To withdraw, revert the selector,
+its driver and tests and the active verification bindings together. Keep
+the prior source locks and historical results unchanged.
+
 ## Jasper Landsat catalogue
 
 Select `dea-jasper` on the trusted manual workflow. The
@@ -541,3 +579,40 @@ For an offline exercise, use Python 3.15.1 with the dependencies in
 To withdraw the reader revert the workflow option, in-memory buffer,
 tests, dependency declaration and associated bindings together.
 Keep the original edition decisions.
+
+### Compare older header order and workbook dates
+
+The two [earlier checks](../conductor/verification/track22-ed-layouts-20261227/README.md)
+failed on all four tables. In the same trusted manual `qld-ed-layouts`
+job, keep that failure. Add `comparison` only after a completed layout
+failure. Reproduce the entire prior outcome and four buffered identities
+before making the comparison. A missing result, changed layout or
+unsupported representation cannot count as agreement. Keep any failure
+in the receipt. With no verified comparison, stop at the earlier result.
+
+Compare the three 16-field CSV headers character for character, in
+order. Require distinct, nonempty names without commas or control line
+breaks. If they agree, compare the SHA-256 of each possible ordered
+15-name subsequence with the [locked header](../tools/ed_activity.py).
+Report `one_insertion` only on a unique match. Report
+`first_five_preserved` only if the extra position comes after the
+five positions used by the later attendance reader. A false flag
+means the test did not establish this relationship. No field, label
+or cell is changed or exported. An ordered match would still leave
+the definitions and historical reporting rules unverified.
+
+For the 2022 workbook, use the same warning and literal checks as above.
+Test the third cell of the first row and of every later row separately
+for a decoded December 2022 calendar date. Require a date or a timezone-free
+midnight datetime. Cross-check the full stored date or exact integer
+day against that result and the workbook's 1900 or 1904 calendar.
+Reject fractional days, offsets, malformed suffixes and sub-millisecond
+times even when the reader would round or ignore them. Do not convert
+strings or unformatted numbers. A
+matching month alone cannot determine whether the first row is a header,
+a reporting period or a complete quarter.
+
+Keep the original 15-field comparison, failed job status, attribution
+and all scientific and reuse holds. To withdraw this follow-up remove
+the extra diagnostics, their tests and reference binding together.
+Keep all previous receipts.

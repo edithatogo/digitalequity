@@ -481,7 +481,11 @@
     },
     {
       "path": "tools/verify_ed_layouts.py",
-      "sha256": "46394ca2f52efa0f802bf8f7c22005f82e261750618e811d0ca18a26337de585"
+      "sha256": "7e3bfa66063a31224036dc39866e3f5043bc79e4596cdb7736410e6e7f3e4056"
+    },
+    {
+      "path": "tools/verify_jasper_reports.py",
+      "sha256": "6f45779e8846e73f6b9ec7f512c1328f91ae038a1ec2ccd7455b8e304c6f26a8"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",

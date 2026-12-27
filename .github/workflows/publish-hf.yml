@@ -20,6 +20,7 @@ on:
       - 'tools/ed_activity.py'
       - 'tools/edition_bytes.py'
       - 'conductor/verification/track22-ed-files-20261226/decision.json'
+      - 'conductor/verification/track22-ed-layouts-20261227/decision.json'
       - 'requirements-description.txt'
       - 'tools/verify_radio_editions.py'
       - 'conductor/verification/track22-telecom-20261226/registration.json'
@@ -29,6 +30,13 @@ on:
       - 'tools/health_atlas_readiness.py'
       - 'conductor/verification/track-09-20261219/mbs-modality/source-lock.json'
       - 'conductor/verification/track-09-source-followup-20261220/workforce-research.json'
+      - 'tools/jasper_restoration.py'
+      - 'tests/test_jasper_restoration.py'
+      - 'conductor/verification/track-12-20261220/health-source-lock.json'
+      - 'conductor/verification/track-12-20261221/asset-disposition-lock.json'
+      - 'tools/verify_jasper_reports.py'
+      - 'conductor/verification/track-12-20261220/qualification.json'
+      - 'conductor/verification/track-12-20261221/qualification.json'
       - 'tools/jasper_water.py'
       - 'tools/dea_water.py'
       - 'tests/test_jasper_water.py'
@@ -58,7 +66,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, acma-rrl-editions]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, jasper-health, acma-rrl-editions]
 
 permissions:
   contents: read
@@ -391,6 +399,15 @@ jobs:
           set -euo pipefail
           python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt
           python -I -B tools/verify_ed_layouts.py
+      - name: Reproduce two separately locked Jasper healthcare reports
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-health'
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext > /dev/null; then
+            sudo apt-get -q update
+            sudo apt-get -qy install --no-install-recommends poppler-utils
+          fi
+          python -I -B tools/verify_jasper_reports.py
       - name: Check dated links on the ACMA page without following them
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'acma-rrl-editions'
         run: python -I -B tools/verify_radio_editions.py

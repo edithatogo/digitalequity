@@ -46,10 +46,12 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [~] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
   telehealth item groups across target windows (Healthdirect `NHSD_FHIR`
   remains deferred behind its existing access gate in `sources.md`).
-  - [~] Compare the [four Health Workforce Data references](../../../docs/archive-packet-checks.md#health-workforce-data-references)
+  - [x] Compare the [four Health Workforce Data references](../../../docs/archive-packet-checks.md#health-workforce-data-references)
     with the 20 December Track 09 capture record. Require the same
     rights notice before checking the methods and two different annual
-    summaries. Do not extract cells or estimate service capacity.
+    summaries. [Both runs](../../verification/track22-workforce-20261227/README.md)
+    matched all four historical fingerprints. No cells were extracted.
+    Keep the separate workforce rate and service capacity questions open.
   - [!] Check the [Services Australia catalogue](../../../docs/archive-packet-checks.md#medicare-processing-months)
     for monthly item listings around December 2023 and October 2024.
     Only the deed matched on both runs. Preserve three HTTP 503
@@ -89,8 +91,24 @@ Status: **in_progress** (public-data-first, Australia-only).
     Only the workbook directory passed. Verify earlier layouts,
     reporting periods and reporting units before considering any
     attendance measure. Preserve the calibration hold.
-  - [~] Reproduce the seven exact responses and check the
+  - [x] Reproduce the seven exact responses and check the
     [older table layouts](../../../docs/archive-packet-checks.md#earlier-table-layouts).
     Compare header structure and third-field period labels separately.
     No data values, reporting-unit identifiers or attendance totals
     may appear in the evidence.
+  - [!] Both [layout checks](../../verification/track22-ed-layouts-20261227/README.md)
+    failed. Each CSV had 16 named columns and the expected literal
+    period labels. The workbook had 15 columns but failed both header
+    and period checks. Do not remove fields or assume equivalent
+    definitions, periods or reporting units.
+  - [x] After reproducing the retained layout checks exactly, compare
+    the three complete CSV headers. Test whether their first five
+    positions survive an ordered, one-field difference against the
+    locked header. Check the workbook period representation separately.
+    [Both comparisons](../../verification/track22-ed-comparison-20261227/README.md)
+    found the same 16 names in order. No single omission reproduced
+    the locked header. The first row and at least one later row
+    failed the workbook month test.
+  - [!] Keep both failures. Verify reporting-unit identity, period
+    coverage and definitions independently before any use. Do not
+    edit any table or promote a comparison into a mapping.

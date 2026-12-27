@@ -225,9 +225,9 @@ retrieval returned 403.
   healthcare mode. Pass 16 regression and two native source checks, plus the
   offline CLI, under Python 3.15.1. Independently reproduce identical output;
   fix unknown source timezone and repeated-read verification findings.
-- [~] Receive the reviewed supplement through the existing integrator after
-  applicable hosted checks. This is source qualification, not PR-2/PR-3
-  acceptance.
+- [x] Confirm receipt of the reviewed supplement in
+  [PR #72](./index.md#receiving-evidence-checked-26-december-2026-utc).
+  Keep the PR-2 and PR-3 scientific decisions open.
 - [!] PR-2 still lacks matched provider/site episodes, continuous incident
   coverage, geolocated road segments and first/unrestricted restoration.
 - [!] PR-3 still lacks time-specific population, healthcare capability and
@@ -253,13 +253,21 @@ integrator; this contribution updates Track 12 local records only.
   Pass 20 unit tests, two native asset tests and the two prior healthcare tests
   under Python 3.15.1. The prior healthcare CLI output is byte-identical.
   Two software readers agree on 11 source anchors; this is not peer review.
-- [!] Obtain independent review and reproduction of this local increment
-  through the incumbent reviewer/integrator. It has no receiving commit or
-  hosted CI result. See the
-  [qualification](../../verification/track-12-20261221/qualification.json).
-- [!] Preserve PR #72 at its incumbent candidate while the registry owner
-  diagnoses the binding failure. Historical registry and source-binding
-  receipts are outside this contribution's write scope. The existing CodeQL
-  finding and receiving checks also retain their own unresolved gates.
+- [!] Obtain independent review and reproduction of the asset disposition
+  evidence. The [original handoff](../../verification/track-12-20261221/qualification.json)
+  predates the final receiving commit.
+- [x] Preserve the original PR #72 binding failure and CodeQL finding
+  in the handoff. Verify the final receiving tree separately below.
 - [!] Keep PR-2/PR-3 and regional resilience acceptance blocked. A later asset
   disposition is not a matched clinical, telecom, population or road history.
+
+## Review of the two healthcare reports, 26 December 2026 UTC
+
+- [x] Verify [the receiving tree and hosted outcomes of #72](./index.md#receiving-evidence-checked-26-december-2026-utc).
+  Preserve the earlier failed version, the neutral summary and the late result.
+- [~] Repeat the [annual-report checks](../../../docs/archive-packet-checks.md#jasper-healthcare-reports)
+  for both original editions on trusted manual main only. Require the
+  earlier catalogue for the 2023–24 replay. Compare each successful
+  offline output with its historical digest. Retain each separate
+  failure. Do not infer a service interval from a building restriction,
+  accounting entry or helipad observation.

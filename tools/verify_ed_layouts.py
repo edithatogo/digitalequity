@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from contextlib import redirect_stderr, redirect_stdout
 import csv
+from datetime import date, datetime, time
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
@@ -114,10 +115,12 @@ def literal_sheet(raw, shared):
         raise ValueError("worksheet layout")
     positions = {get_column_letter(i): i for i in range(1, 129)}
     cells = 0
+    literals = []
     for i, row in enumerate(data, 1):
         if row.tag != NS + "row" or row.get("r") != str(i):
             raise ValueError("row order")
         previous = 0
+        literals.append((None, ""))
         for cell in row:
             cells += 1
             address = re.fullmatch(r"([A-Z]{1,2})([1-9][0-9]{0,3})", cell.get("r", ""))
@@ -135,6 +138,8 @@ def literal_sheet(raw, shared):
                     raise ValueError("missing literal")
                 continue
             value = cell[0]
+            if previous == 3:
+                literals[-1] = (kind, value.text or "")
             if kind == "inlineStr":
                 if value.tag != NS + "is":
                     raise ValueError("inline text")
@@ -147,9 +152,45 @@ def literal_sheet(raw, shared):
     if (sum(1 for _ in root.iter(NS + "row")) != len(data)
             or sum(1 for _ in root.iter(NS + "c")) != cells):
         raise ValueError("out of place data")
+    return literals
 
 
-def workbook_layout(report, raw, period):
+def stored_epoch(archive):
+    """Use the calendar of the one ordinary workbook, without a parser default on malformed flags."""
+    types = ET.fromstring(archive.read("[Content_Types].xml"))
+    kind = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"
+    parts = [child.get("PartName") for child in types if child.get("ContentType") == kind]
+    if parts != ["/xl/workbook.xml"]:
+        raise ValueError("unverified workbook calendar")
+    root = ET.fromstring(archive.read("xl/workbook.xml"))
+    props = root.findall(NS + "workbookPr")
+    if root.tag != NS + "workbook" or len(props) > 1:
+        raise ValueError("ambiguous workbook calendar")
+    flag = props[0].get("date1904", "0") if props else "0"
+    if flag not in ("0", "1", "false", "true"):
+        raise ValueError("unknown calendar")
+    return date(1904, 1, 1) if flag in ("1", "true") else date(1899, 12, 30)
+
+
+def exact_dates(rows, literals, epoch):
+    """Prevent prefix parsing or millisecond rounding from creating a month match."""
+    for row, (kind, raw) in zip(rows, literals, strict=True):
+        value = row[2] if len(row) >= 3 else None
+        if kind == "d":
+            if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T00:00:00(?:\.0+)?)?", raw):
+                raise ValueError("noncanonical date")
+            stored = date.fromisoformat(raw) if "T" not in raw else datetime.fromisoformat(raw)
+            if stored != value:
+                raise ValueError("date changed during readback")
+        elif isinstance(value, date):
+            day = value.date() if isinstance(value, datetime) else value
+            if (kind != "n" or not re.fullmatch(r"(?:0|[1-9][0-9]{0,6})(?:\.0+)?", raw)
+                    or int(raw.split(".", 1)[0]) != (day - epoch).days):
+                raise ValueError("not an exact calendar day")
+        yield row
+
+
+def workbook_layout(report, raw, period, *, dates_only=False):
     from openpyxl import load_workbook
 
     if not files.shape("XLSX", raw):
@@ -159,7 +200,9 @@ def workbook_layout(report, raw, period):
         if len(items) > 128 or sum(x.file_size for x in items) > 16 * 1024 * 1024:
             return {**report, "error": "workbook_limit"}
         shared = shared_literals(archive)
-        literal_sheet(archive.read(SHEET), shared)
+        literals = literal_sheet(archive.read(SHEET), shared)
+        if dates_only:
+            epoch = stored_epoch(archive)
     book = load_workbook(BytesIO(raw), read_only=True, data_only=False, keep_links=False)
     try:
         if len(book.sheetnames) != 1 or len(book.worksheets) != 1:
@@ -170,7 +213,12 @@ def workbook_layout(report, raw, period):
         if sheet._shared_strings != shared:
             raise ValueError("changed shared text")
         sheet.reset_dimensions()
-        return columns(report.copy(), sheet.iter_rows(values_only=True), period)
+        rows = sheet.iter_rows(values_only=True)
+        if dates_only:
+            if book.epoch.date() != epoch:
+                raise ValueError("changed calendar")
+            return workbook_dates(exact_dates(rows, literals, epoch))
+        return columns(report.copy(), rows, period)
     finally:
         book.close()
 
@@ -201,17 +249,94 @@ def describe(period, raw):
         except (csv.Error, ValueError):
             return {**report, "error": "csv_structure"}
 
+    return read_workbook(report, raw, period)
+
+
+def read_workbook(report, raw, period, *, dates_only=False):
     try:
         # Even a recoverable diagnostic may identify a cell or include its value.
         with (warnings.catch_warnings(), redirect_stderr(StringIO()) as err,
               redirect_stdout(StringIO()) as out):
             warnings.simplefilter("error")
-            result = workbook_layout(report, raw, period)
+            result = workbook_layout(report, raw, period, dates_only=dates_only)
             if err.tell() or out.tell():
                 raise ValueError("unexpected reader output")
             return result
     except Exception:
         return {**report, "error": "workbook_structure"}
+
+
+LAYOUT_DECISION = ROOT / "conductor/verification/track22-ed-layouts-20261227/decision.json"
+LAYOUT_SHA = "94c2eb3adc13b75d2a5d1c10e84ae598da6947493ac0b8a828074c979cd24db2"
+
+
+def compare_headers(headers):
+    """Compare sequences only. No field is selected or removed from a table."""
+    if (len(headers) != 3 or any(
+            len(names) != 16 or not all(isinstance(x, str) and x.strip()
+                                        and not any(c in x for c in ",\0\r\n") for x in names)
+            or len(set(names)) != 16 for names in headers)):
+        raise ValueError("unexpected earlier header")
+    same = headers[0] == headers[1] == headers[2]
+    candidates = []
+    if same:
+        for gap in range(16):
+            subsequence = ",".join(name for pos, name in enumerate(headers[0]) if pos != gap)
+            if files.digest(subsequence.encode()) == ed.HEADER:
+                candidates.append(gap)
+    unique = len(candidates) == 1
+    return dict(same_order=same, one_insertion=unique, first_five_preserved=unique and candidates[0] >= 5)
+
+
+def workbook_dates(rows):
+    """Check the reader's decoded month only. Do not parse strings or date serials."""
+    def in_month(row):
+        if len(row) < 3:
+            raise ValueError("missing column")
+        cell = row[2]
+        if isinstance(cell, datetime) and (cell.tzinfo is not None or cell.time() != time()):
+            return False
+        return isinstance(cell, date) and (cell.year, cell.month) == (2022, 12)
+
+    first = in_month(next(rows, ()))
+    later = [in_month(row) for row in rows]
+    if not later:
+        raise ValueError("missing rows")
+    return dict(first_row_in_expected_month=first, later_rows_in_expected_month=all(later))
+
+
+def compare_editions(bodies):
+    names = []
+    for period in ("2023Q3", "2023Q4", "2024Q1"):
+        header = bodies[period].split(b"\r\n", 1)[0].decode("utf-8")
+        fields, = csv.reader([header], strict=True)
+        names.append(fields)
+    dates = read_workbook({}, bodies["2022Q4"], "2022Q4", dates_only=True)
+    if "error" in dates:
+        raise ValueError("workbook date check failed")
+    return dict(csv_headers=compare_headers(names), workbook_dates=dates)
+
+
+def buffers_match(records, bodies):
+    return (set(bodies) == set(MONTHS)
+            and all((len(bodies[row["id"]]), files.digest(bodies[row["id"]])) ==
+                    (row["observed_bytes"], row["observed_sha256"]) for row in records[3:]))
+
+
+def follow_up(report, bodies):
+    raw = LAYOUT_DECISION.read_bytes()
+    if files.digest(raw) != LAYOUT_SHA:
+        raise ValueError("changed decision")
+    previous = json.loads(raw)
+    observed = {k: v for k, v in report.items()
+                if k not in {"schema_version", "run_id", "run_attempt", "event", "git_revision"}}
+    if ([a["run"] for a in previous["attempts"]] != [52035686395, 52035767860]
+            or any(a["conclusion"] != "failure" for a in previous["attempts"])
+            or json.dumps(observed, sort_keys=True) != json.dumps(previous["common_result"], sort_keys=True)):
+        raise ValueError("layout result changed")
+    if not buffers_match(observed["observations"], bodies):
+        raise ValueError("comparison input changed")
+    return compare_editions(bodies)
 
 
 def check(scratch, receipt, identity):
@@ -246,18 +371,22 @@ def check(scratch, receipt, identity):
     for period, link in links.items():
         rows.append(files.observe(period, link, scratch, buffers=bodies))
         save("files_pending")
-    if (rows != expected or set(bodies) != set(MONTHS)
-            or any((len(bodies[row["id"]]), files.digest(bodies[row["id"]])) !=
-                   (row["observed_bytes"], row["observed_sha256"]) for row in expected[3:])):
+    if rows != expected or not buffers_match(expected, bodies):
         save("different_or_missing_response")
         return 1
     # Reproduce the earlier combined format failures before a different check.
     report["all_seven_reproduced"] = True
     save("layout_pending")
     for period in MONTHS:
-        report["layouts"][period] = describe(period, bodies.pop(period))
+        report["layouts"][period] = describe(period, bodies[period])
         save("layout_pending")
     if not all(item["structure_match"] for item in report["layouts"].values()):
+        save("layout_or_period_unverified")
+        try:
+            comparison = follow_up(report, bodies)
+        except (csv.Error, ValueError):
+            comparison = {"error": "comparison_unverified"}
+        report.update(layout_decision_sha256=LAYOUT_SHA, comparison=comparison)
         save("layout_or_period_unverified")
         return 1
     save("structure_and_literal_period_only")
