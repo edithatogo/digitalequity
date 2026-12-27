@@ -19,9 +19,13 @@ by the presence of a working example.
   [decomposition checks](../../../docs/spatial-equity.md#equity-indices)
   require matching categories and compare a known three-factor design.
   No factor is interpreted as a cause.
-- [ ] Quantify posterior uncertainty and require admitted source
-  support, boundary reconciliation, governance and disclosure decisions
-  before any application beyond the invented examples.
+- [~] Compare [posterior rates](../../../docs/spatial-posterior.md)
+  against independent integration on a small synthetic graph.
+  Include the covariance of siblings and shared parameter uncertainty.
+  Retain convergence diagnostics and withhold unsupported estimates.
+- [ ] Require admitted source support, boundary reconciliation,
+  governance and disclosure decisions before any application beyond
+  the invented examples.
 
 ## Slice 2 — `TRACK-23-PR-2`: Continuous-Dose & Staggered DiD with Spillovers
 - [ ] Implement `moderndid` + HonestDiD using RRL 3G-only reliance for the
