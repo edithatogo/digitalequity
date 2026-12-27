@@ -10,13 +10,14 @@ from frontier import shutdown_frame as frame
 class ShutdownFrameTests(unittest.TestCase):
     def test_national_cuts_and_unclassified_areas(self):
         out = frame.run()
-        self.assertEqual(out["cuts"], (F(63, 320), F(189, 320)))
+        self.assertEqual(out["cuts"], (F(69, 320), F(191, 320)))
         self.assertEqual(out["epistemic_class"], "modelled_scenario")
         self.assertEqual(out["bounds_epistemic_class"], "partial_id_bound")
-        self.assertEqual(out["classified"], dict(low=16, high=16, middle=32))
+        self.assertEqual(out["classified"], dict(low=16, high=16, middle=30))
         self.assertEqual(out["bounds"][-4:], ((F(1, 4), F(1, 2)), (0, 1), None, None))
-        self.assertEqual(out["baseline"], dict(resolved=64, interval=2, zero=1, missing=1,
-                                               resolved_population=5120, interval_population=180))
+        self.assertEqual(out["baseline"], dict(resolved=62, interval=2, zero=1, missing=1,
+                                               early_timing=1, unknown_timing=1, timing_population=160,
+                                               resolved_population=4960, interval_population=180))
         self.assertEqual(out["track_11_causal_status"], "not_estimable")
         self.assertEqual(out["track_11_economic_status"], "not_estimable")
         self.assertIsNone(out["causal_effect"])
@@ -52,6 +53,30 @@ class ShutdownFrameTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             frame.run([])
 
+    def test_baseline_precedes_anticipation_and_outcome_support(self):
+        areas = tuple(frame._areas())
+        self.assertEqual(areas[1].anticipation, "2023-08-30")
+        self.assertIsNone(areas[2].anticipation)
+        for value, reason in ((None, "unknown_timing"), ("2023-08-30", "early_timing"),
+                              ("2023-08-31", "early_timing")):
+            area = areas[0]._replace(anticipation=value)
+            self.assertEqual(frame._baseline_reason(area), reason)
+            self.assertIsNone(frame._bounds(area))
+        for change in (dict(completion=None), dict(completion="2023-08-31"),
+                       dict(completion="2023-11-30", anticipation="2023-12-01")):
+            self.assertIsNone(frame._bounds(areas[0]._replace(**change)))
+        for value in ("2023-09-01", "2023-11-30"):
+            area = areas[0]._replace(anticipation=value)
+            self.assertIsNone(frame._baseline_reason(area))
+            self.assertEqual(frame._bounds(area), (0, 0))
+            self.assertFalse(frame._eligible(area))
+
+        # The pre-correction thresholds cannot be used on the eligible frame.
+        with patch.object(frame, "_cuts", return_value=(F(63, 320), F(189, 320))), \
+                patch.object(frame, "_months") as read, self.assertRaisesRegex(ValueError, "cut mismatch"):
+            frame.run()
+        read.assert_not_called()
+
     def test_monthly_completeness_and_calendar_limits(self):
         row = next(frame._areas())
         sample = [m for m in frame._months() if m.uid == row.uid]
@@ -83,14 +108,29 @@ class ShutdownFrameTests(unittest.TestCase):
             self.assertFalse(frame._supported(case))
         self.assertTrue(frame._supported((5, 5, 10)))
 
+    def test_one_more_neighbour_breaks_the_national_phone_threshold(self):
+        areas = tuple(frame._areas())
+        groups = [frame._group(frame._bounds(a), frame.LOCKED) for a in areas]
+        panel = {i: [] for i in frame.NATIONAL}
+        for row in frame._months():
+            panel[row.uid].append(row)
+        labels = frame._labels(frame.NATIONAL, frame.SHARED)
+        coverage = frame.NEIGHBOURS["coverage"]
+        for extra, total in (((), 20), (((10, 48),), 19)):
+            record = frame._compare(frame.NATIONAL, groups, areas, panel, labels, "phone", coverage + extra)
+            self.assertEqual(sum(record["components"]), total)
+            self.assertEqual(record["contrast"] is None, total < 20)
+
     def test_mixed_clusters_count_once_and_neighbour_checks_recompute_support(self):
         out = frame.run()
         for item, n in (("video", 11), ("phone", 10)):
-            for case, low in (("main", 10), ("boundary", 8), ("coverage", 7)):
+            for case, low in (("main", 12), ("boundary", 10), ("coverage", 9)):
                 record = out["national"][item][case]
                 self.assertEqual(record["components"], (low, n, 1))
                 self.assertEqual(record["contrast"] is None, low+n+1 < 20)
-                self.assertEqual(record["excluded"].get("adjacent", 0), 10-low)
+                self.assertEqual(record["excluded"].get("adjacent", 0), 12-low)
+                self.assertEqual(record["excluded"]["early_timing"], 1)
+                self.assertEqual(record["excluded"]["unknown_timing"], 1)
                 self.assertGreater(record["low_loss"], 0)
                 self.assertGreater(record["high_loss"], 0)
                 regional = out["regional"][item][case]
@@ -152,11 +192,12 @@ class IndependentComparisons(unittest.TestCase):
 
     def test_all_twelve_comparisons_have_the_expected_support_and_differences(self):
         out = frame.run()
-        self.assertEqual(out["bounds"][:64], tuple((F(i, 80),)*2 for i in range(64)))
+        self.assertEqual(out["bounds"][:64], tuple(
+            None if i in (1, 2) else (F(i, 80),)*2 for i in range(64)))
         accepted = 0
         for panel in ("regional", "national"):
             for item in ("video", "phone"):
-                low = set(range(16)) - {1, 2} - ({3} if item == "video" else {11})
+                low = set(range(18)) - {1, 2} - ({3} if item == "video" else {11})
                 high = set(range(48, 64)) - {60, 62} - ({51} if item == "video" else {50, 53})
                 if panel == "regional":
                     low &= {0, 8, 10}
@@ -165,7 +206,7 @@ class IndependentComparisons(unittest.TestCase):
                     record = out[panel][item][key]
                     left, right = low - blocked, high
                     self.assertEqual(record["areas"], (len(left), len(right)))
-                    self.assertEqual(record["low_loss"], len(left & {1, 4, 7, 10, 13}))
+                    self.assertEqual(record["low_loss"], len(left & {1, 4, 7, 10, 13, 16}))
                     self.assertEqual(record["high_loss"], len(right & {49, 52, 55, 58, 61}))
                     self.assertEqual(sum(record["areas"]) + sum(record["excluded"].values()),
                                      68 if panel == "national" else 10)
@@ -178,7 +219,7 @@ class IndependentComparisons(unittest.TestCase):
                         expected = (sum(self.delta(i, item) for i in right) / len(right)
                                     - sum(self.delta(i, item) for i in left) / len(left))
                     self.assertEqual(record["contrast"], expected)
-        self.assertEqual(accepted, 3)
+        self.assertEqual(accepted, 6)
 
     def test_every_field_in_the_invented_inputs_is_bound(self):
         attempts = 0

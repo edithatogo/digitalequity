@@ -10,7 +10,7 @@ from typing import NamedTuple
 
 BASELINE = "2023-08-31"
 DAYS = ("2023-09-15", "2023-10-15", "2023-11-15", "2024-11-15", "2024-12-15")
-LOCKED = Fraction(63, 320), Fraction(189, 320)
+LOCKED = Fraction(69, 320), Fraction(191, 320)
 NATIONAL = tuple(range(68))
 REGION = (0, 8, 10, 24, 38, 53, 54, 57, 64, 67)
 
@@ -43,6 +43,19 @@ def _areas():
         yield Area(uid, n, known, unknown, starts, ends, uid % 3 == 1)
 
 
+def _baseline_reason(area):
+    """The first local anticipation or change must postdate the baseline."""
+    if not area.anticipation or not area.completion:
+        return "unknown_timing"
+    first = date.fromisoformat(area.anticipation)
+    last = date.fromisoformat(area.completion)
+    if min(first, last) <= date.fromisoformat(BASELINE):
+        return "early_timing"
+    if last < first:
+        return "unknown_timing"
+    return None
+
+
 def _bounds(area):
     total, known, unknown = area.residents, area.dependent, area.unresolved
     if any(type(n) is not int or n < 0 for n in (known, unknown)):
@@ -51,7 +64,7 @@ def _bounds(area):
         return None
     if type(total) is not int or total < known + unknown:
         raise ValueError("inconsistent population")
-    if not total:
+    if not total or _baseline_reason(area):
         return None
     return Fraction(known, total), Fraction(known + unknown, total)
 
@@ -157,7 +170,7 @@ def _compare(ids, groups, areas, panel, labels, item, edges):
     for uid in ids:
         group = groups[uid]
         if group not in active:
-            exclusions[group or "incomplete"] += 1
+            exclusions[group or _baseline_reason(areas[uid]) or "incomplete"] += 1
         elif group == "low" and uid in neighbours:
             exclusions["adjacent"] += 1
         elif reason := _reason(areas[uid], panel[uid], item):
@@ -191,17 +204,21 @@ def run():
     areas = tuple(_areas())
     _verify((BASELINE, DAYS, LOCKED[0].as_integer_ratio(), LOCKED[1].as_integer_ratio(),
              NATIONAL, REGION, SHARED, NEIGHBOURS, areas),
-            "c358f2a566d2751a11c6077416e029a4ede96b6c6a24820b5a7ff2e69353bf4f")
+            "36d927dcc23656c4e5133b0da309182cbc8473990e81f8da0bacd453f76e05e1")
     bounds = tuple(map(_bounds, areas))
     groups = tuple(_group(pair, LOCKED) for pair in bounds)
     cuts = _cuts(bounds)
     national = tuple(_group(pair, cuts) for pair in bounds)
     if not cuts or cuts != LOCKED or groups != national:
         raise ValueError("national cut mismatch")
-    baseline = dict(resolved=0, interval=0, zero=0, missing=0, resolved_population=0, interval_population=0)
+    baseline = dict(resolved=0, interval=0, zero=0, missing=0, early_timing=0, unknown_timing=0,
+                    timing_population=0, resolved_population=0, interval_population=0)
     for area, pair in zip(areas, bounds, strict=True):
-        if pair is None:
+        if not area.residents:
             baseline["missing" if area.residents is None else "zero"] += 1
+        elif pair is None:
+            baseline[_baseline_reason(area)] += 1
+            baseline["timing_population"] += area.residents
         else:
             key = "resolved" if pair[0] == pair[1] else "interval"
             baseline[key] += 1

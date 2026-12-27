@@ -16,17 +16,23 @@ origin classifications and baseline populations refer to 31 August 2023.
 The exercise starts with counts by support category. It cannot infer
 service from spectrum assignments or measure dependence from a map.
 
-The first 64 areas have fully resolved shares from 0/80 through 63/80.
+The first 64 areas have shares from 0/80 through 63/80. A known
+share alone is insufficient. Assume separately dated local histories
+for the timing check. The first date is the earliest anticipation or
+service change. Area 1 has a date of 30 August and area 2 has no
+date. Exclude both before deriving the cuts. They account for 160
+residents. Timing must place the first change after 31 August, with
+a known completion on or after that change.
 Two more yield intervals. Add all unresolved residents only to the
 upper numerator, keeping the full population in both denominators.
 The two intervals are [1/4, 1/2] and [0, 1]. The `partial_id_bound`
 label applies to residential dependence. It describes uncertainty about
 the baseline population share. Report the zero population
-and the missing population separately. None of these four areas enters
-either quartile.
+and the missing population separately. Exclude these four areas too.
 
-Use unweighted type 7 interpolation across the 64 ordered complete values.
-The zero-based positions 15.75 and 47.25 give 63/320 and 189/320.
+Use unweighted type 7 interpolation across the 62 eligible values.
+The zero-based positions 15.25 and 45.75 give 69/320 and 191/320.
+Areas 16 and 17 now enter the low group. The high group is unchanged.
 Use the frozen values for the ten-area regional run. Before reading
 any monthly counts, check both cuts and the assignments against the
 national frame.
@@ -40,7 +46,7 @@ Use video and phone separately. Assume one fixed item definition and
 residence geography throughout. Keep only areas with a complete count and
 positive midpoint population on the 15th of each month from September to
 November 2023 and November to December 2024. Require first anticipation
-after November 2023 and completion before November 2024. The excluded
+or change after November 2023 and completion before November 2024. The excluded
 interval contains no comparison months. A zero count contributes a rate
 of zero. A suppressed or absent count removes the area for that outcome.
 For each comparison report one exclusion per area, checking group,
@@ -55,14 +61,16 @@ to a baseline high area, then repeat the checks without moving the cuts.
 
 | Invented national comparison | Low only | High only | Mixed | Total | Difference available |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Video, original | 10 | 11 | 1 | 22 | Yes |
-| Video, exclude shared boundaries | 8 | 11 | 1 | 20 | Yes |
-| Video, exclude overlapping coverage | 7 | 11 | 1 | 19 | No |
-| Phone, original | 10 | 10 | 1 | 21 | Yes |
-| Phone, exclude shared boundaries | 8 | 10 | 1 | 19 | No |
-| Phone, exclude overlapping coverage | 7 | 10 | 1 | 18 | No |
+| Video, original | 12 | 11 | 1 | 24 | Yes |
+| Video, exclude shared boundaries | 10 | 11 | 1 | 22 | Yes |
+| Video, exclude overlapping coverage | 9 | 11 | 1 | 21 | Yes |
+| Phone, original | 12 | 10 | 1 | 23 | Yes |
+| Phone, exclude shared boundaries | 10 | 10 | 1 | 21 | Yes |
+| Phone, exclude overlapping coverage | 9 | 10 | 1 | 20 | Yes |
 
-All regional comparisons are withheld. For each supported comparison use
+A separate test adds one neighbour to the coverage example. It drops
+phone support from 20 to 19 components and withholds the difference.
+All six regional comparisons are withheld. For each supported comparison use
 1,000 times monthly attendances divided by that month's residents. In
 each area subtract the mean of three earlier rates from the mean of two
 later rates. Subtract the low-group mean change from the high-group mean
