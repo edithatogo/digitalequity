@@ -60,21 +60,25 @@ passing interop parity receipt verified).
   `mars-earth`, and `moderndid`, pin SHAs, and record passing parity receipts
   against `frontier/kairos_populate_fnq_twin.py` and
   `frontier/quasi_experimental_frontier.py`.
+  [Seven matched receipts](../../verification/track20-provider-checks-20261227/README.md)
+  cover the bounded simulations, identified sets and hinge examples
+  below. The integerisation policies differ. The shared Manski
+  implementation and full Stage A gate remain open.
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
   [Household fitting](../../../docs/household-fitting.md) checks the local
   count margins, convergence and integer allocation before a provider
   comparison. Preserve distinct integerisation policies.
-  - [~] Compare [row and column fitting](../../../docs/cohort-interop.md) against known fractional cells,
+  - [x] Compare [row and column fitting](../../../docs/cohort-interop.md) against known fractional cells,
     check the seeded integer totals separately and verify a small
     synthetic population and diary with the pinned Syspop provider.
     Keep all generated rows ephemeral and require the protected hold.
-  - [~] Pass the verified, unheld hourly diary through the pinned Kairos
+  - [x] Pass the verified, unheld hourly diary through the pinned Kairos
     scheduler. Compare the entire native v2 Arrow log twice and stop
     protected records before scheduling. Keep cascade and valuation
     qualification separate.
-  - [~] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
+  - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
@@ -85,7 +89,7 @@ passing interop parity receipt verified).
   synthetic inputs, hinge and interaction model specifications, and
   return predictions through Arrow IPC. Keep the Track 11 holds in the
   consumer and treat fitting and threshold discovery as separate gates.
-  - [~] Compare five [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
+  - [x] Compare five [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
     with their known knots, each provider export and the 64 withheld
     points per curve. Keep empirical thresholds, confidence intervals
     and training equivalence outside this benchmark.

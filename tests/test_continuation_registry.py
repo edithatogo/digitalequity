@@ -1422,6 +1422,10 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/historical_source.py", ".github/opengrep-reviewed-findings.json",
             "tools/verify.py", "tools/medallion_python.py", "tools/adii_context.py",
             "tests/test_frontier_roadmap.py", "tests/test_prepare_medallion_registration.py",
+            "tools/prepare_medallion_registration.py", "tools/track07_release.py", "tools/native_support.py",
+            "conductor/verification/track-21-20261223/medallion-registration-handoff.json",
+            "conductor/verification/continuation-20261218/sources/track07-public-releases.json",
+            "conductor/verification/public-replay-20261226/actions.json",
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
             "tests/test_study02_joint_barriers.py", "tools/study02_joint_barriers.py",
@@ -1453,6 +1457,13 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_adii_lga.py",
             "conductor/protocols/track07-adii-2024-lock.json",
             "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json",
+            "conductor/verification/continuation-20261218/sources/track07-adii-national.json",
+            "conductor/verification/continuation-20261218/sources/track07-geography-fnq.json",
+            "conductor/verification/continuation-20261218/sources/track07-geography-national.json",
+            "conductor/verification/continuation-20261218/description/fnq-execution.json",
+            "conductor/verification/continuation-20261218/description/national-execution.json",
+            "conductor/protocols/hf-raw-archive-intake-20261223.json",
+            "conductor/protocols/continuation-20261218-source-lock.json",
             "tools/verify_ookla_quarter.py",
             "tests/test_track17_dapane_pr2a.py",
             "conductor/verification/track-09-source-followup-20261220/workforce-research.json",
@@ -1460,6 +1471,8 @@ class PublicReceiptTests(unittest.TestCase):
             "conductor/verification/track-12-20261220/qualification.json",
             "conductor/verification/track-12-20261221/qualification.json",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
+            "tools/verify_seifa_sa2.py", "tests/test_seifa_sa2.py",
+            "tools/verify_hospital_workforce.py", "tests/test_hospital_workforce.py",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
@@ -2529,9 +2542,11 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_study02_joint_barriers.py",\n'
                      b'    "test_study03_thresholds.py",\n'
                      b'    "test_python_wheels.py",\n'
-                     b'    "test_temporal_graph.py",\n')
+                     b'    "test_temporal_graph.py",\n'
+                     b'    "test_seifa_sa2.py",\n'
+                     b'    "test_hospital_workforce.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
-        readers = b'("test_ed_activity.py", "test_health_descriptive.py",'
+        readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
         self.assertEqual(current_driver.count(readers), 1)
         current_driver = current_driver.replace(readers, b'("test_health_descriptive.py",', 1)
         logging = b'            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),\n'

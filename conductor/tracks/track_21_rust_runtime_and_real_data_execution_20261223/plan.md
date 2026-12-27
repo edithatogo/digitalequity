@@ -56,6 +56,22 @@ Actual public-source execution occurs entirely within GitHub Actions.
   reviewed format mapping and a separately pinned Track 16 batch. Run
   the real comparison only through trusted Actions after source receipt
   review. Preserve unselected fields and withhold catalogue promotion.
+- [x] Reconcile the [two public releases](../../../docs/medallion-registration-handoff.md)
+  against the file inventories and native support check. The
+  [two manual runs](../../verification/track21-registration-20261227/README.md)
+  matched all 37 paths. Retain both paths to the duplicated ABS table.
+  Source and producer closure, rights, native catalogue admission and
+  analytical decisions remain separate.
+- [~] Verify the [retained ADII 2024 release](../../../docs/medallion-registration-handoff.md#adii-2024-provider-areas)
+  as one fixed provider-area edition. Bind the FNQ and national
+  receipts to the original 36 inputs, terms, four historical helpers
+  and eight published files. Require exact retained bytes before any
+  catalogue action. Do not assign these areas to SA3.
+- [~] Verify the [retained ABS release](../../../docs/medallion-registration-handoff.md#abs-2021-geography-and-seifa)
+  against the two geography receipts and the two prior equity runs.
+  Require all archived inputs and both terms editions. Separate the
+  split crosswalk from its members, the duplicate population path
+  from a second estimate and supporting files from Silver.
 - [ ] Then qualify shared geography/temporal support and measure harmonisation,
   before downstream Gold analytical method families, graph projections or
   manuscript-specific execution. Independent oracles and scientific holds

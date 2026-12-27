@@ -795,7 +795,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
                                              "hwd-references",
                                              "adii-fnq", "adii-references", "qld-ed-editions",
-                                             "qld-ed-layouts", "jasper-health", "acma-rrl-editions"])
+                                             "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
+                                             "abs-seifa-sa2", "aihw-hospital-resources"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -832,7 +833,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
-                                                    "qld-ed-layouts", "jasper-health", "acma-rrl-editions")) + ")")
+                                                    "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
+                                                    "abs-seifa-sa2", "aihw-hospital-resources")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -918,6 +920,26 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(links["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'acma-rrl-editions'")
         self.assertEqual(links["run"], "python -I -B tools/verify_radio_editions.py")
         self.assertNotIn("env", links)
+        reader = "tools/verify_seifa_sa2.py"
+        for name in (reader, "tests/test_seifa_sa2.py", "requirements-description.txt",
+                     "conductor/verification/track-00-source-availability.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        sa2, = [s for s in steps if reader in s.get("run", "")]
+        self.assertEqual(sa2["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'abs-seifa-sa2'")
+        self.assertNotIn("env", sa2)
+        self.assertEqual(sa2["run"].splitlines(), [
+            "set -euo pipefail",
+            "python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt",
+            "python -I -B " + reader,
+        ])
+        hospital = "tools/verify_hospital_workforce.py"
+        for name in (hospital, "tests/test_hospital_workforce.py", "tools/verify_ed_editions.py",
+                     "conductor/verification/track-09-source-followup-20261220/workforce-research.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        job_step, = [s for s in steps if hospital in s.get("run", "")]
+        self.assertEqual(job_step["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'aihw-hospital-resources'")
+        self.assertNotIn("env", job_step)
+        self.assertEqual(job_step["run"], "python -I -B " + hospital)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
@@ -2757,6 +2779,18 @@ class MaintenanceProfileTests(unittest.TestCase):
                      "tools/bootstrap_native_qualification.py", "tools/pin_runtime.py",
                      "tools/qualify_native_suite.py", "tools/verify.py",
                      "tests/test_temporal_graph.py", "tests/verify_track26_projection.py"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        readback, = [s for s in steps if "tools/native_support.py --offline" in s.get("run", "")]
+        handoff, = [s for s in steps if "--check-public-readback" in s.get("run", "")]
+        self.assertLess(steps.index(readback), steps.index(handoff))
+        self.assertEqual(handoff["if"], "github.event_name == 'workflow_dispatch'")
+        self.assertIn("set -euo pipefail", handoff["run"])
+        self.assertIn('tools/prepare_medallion_registration.py --check-public-readback '
+                      '"$evidence/native-support-readback.json"', handoff["run"])
+        self.assertIn('> "$evidence/registration-readback.json"', handoff["run"])
+        for path in ("tools/prepare_medallion_registration.py", "tests/test_prepare_medallion_registration.py",
+                     "conductor/verification/public-replay-20261226/actions.json",
+                     "conductor/verification/track-21-20261223/medallion-registration-handoff.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
         report, = [s for s in steps if "tools/adii_context.py --offline" in s.get("run", "")]
         self.assertEqual(report["if"], "github.event_name == 'workflow_dispatch'")

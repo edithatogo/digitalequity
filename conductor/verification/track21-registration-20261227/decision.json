@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "Aggregate comparison of two existing Track 07 releases",
+  "repository": "edithatogo/digitalequity",
+  "slice_id": "TRACK-21-PR-2",
+  "software": {
+    "pr": 228,
+    "reviewed_head": "37d13457ecabbd5c92b0f25c1528785292340503",
+    "base_commit": "a296d5bcce6f289abb579150ef3304897eabdc78",
+    "main_commit": "ad680a501242026f4f2da82f3aced6b30479660b",
+    "git_tree": "4821db1bd0f98e256f918cfa872286f05206ee54",
+    "merged_at": "2026-12-27T03:22:17Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160936571750,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:18:26Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160936572386,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:16:42Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160936571684,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:16:46Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160936572755,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:16:20Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160936572627,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:16:17Z"
+      },
+      {
+        "name": "policy",
+        "job": 160936573457,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:16:18Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160936573770,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:16:16Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160936573779,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:16:23Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160936573829,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:18:29Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160936573775,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:16:18Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160937442030,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:22:01Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/medallion-20261227T031200Z",
+        "scope": "Methods",
+        "evidence": "Checked the 37 paths, 36 digests, 20 candidates and separation of the reconciliation table. Ten tests passed and 387 altered entries and five substitutions were refused.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-21-MEDALLION-EG-20261227-156",
+        "scope": "Evidence and governance",
+        "evidence": "Checked 132 active hashes, 125 inventory files, both prior receipts and ADII conditions. Five focused tests, 267 alterations and six CLI refusal cases passed.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-156-031216",
+        "scope": "Reproducibility and integration",
+        "evidence": "Reproduced all four retained readbacks, verified the sources and manual guard and independently rejected 518 file changes and 13 CLI or content errors.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 115,
+      "artifacts": 120,
+      "receipt_sha256": "13e3d41e40fce2451bdee6a4ef5944ebb5a728dbb7b40a73e1afe9ddf44b5f2e"
+    }
+  },
+  "source_sha256": {
+    ".github/workflows/track21-silver-qualification.yml": "3de74179863514761792b4714c1a507b5ce924039a2bb8e7d4541d8fc367a3c5",
+    "conductor/verification/continuation-20261218/sources/track07-public-releases.json": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2",
+    "conductor/verification/public-replay-20261226/actions.json": "b2ec3422300cfbc6b6cf555b26c236c91f917a3df20df47033c37e082dfc9d13",
+    "conductor/verification/track-21-20261223/medallion-registration-handoff.json": "874f1be276bbdde1e21f19b93178b95d15b5510975bc8b6b58ecba0003660d2a",
+    "tests/test_prepare_medallion_registration.py": "c8150e362a2a0958bb095c29916ee3026292ff9553fd38ff4df77de4cc7432ba",
+    "tools/native_support.py": "05ad512d633e799bc09d4132a2e772f936d8df49e3865a1454c54037f15e1eba",
+    "tools/prepare_medallion_registration.py": "ebaed70ccc9866947f2ca9895a5269bd1de6bc4b7ce57afc16e819f2528d44c0",
+    "tools/track07_release.py": "30f6feff49c4b01f4f219bce005ba2dc08413b87dbd6bdaa5ea2dcec5bb57ec2"
+  },
+  "focused_checks": {
+    "batch": 14,
+    "barrier": 11,
+    "native_support": 31,
+    "pyarrow": "27.0.0",
+    "census": false
+  },
+  "pull_request_run": {
+    "workflow": ".github/workflows/track21-silver-qualification.yml",
+    "run": 52049394798,
+    "attempt": 1,
+    "job": 160936571638,
+    "name": "synthetic-silver",
+    "trigger": "pull_request",
+    "conclusion": "success",
+    "completed_at": "2026-12-27T03:18:23Z",
+    "created_at": "2026-12-27T03:15:55Z",
+    "checkout": "566c7a49ac02515dd6c9b5ebe362261d027dd12b",
+    "result": "comparison_skipped",
+    "artifact": 17952016442,
+    "archive_sha256": "68b44c22ff02159e06586d9727dd4469234593422fe6a109b6912b50337d6fc3",
+    "archive_bytes": 6813,
+    "files_sha256": {
+      "barrier-tests.log": "1073ee07f7570cf3ea296a507466344ef2f3ff092fb463e4347da0615322cab0",
+      "batch-tests.log": "c62fa514f0127816554c04e05332380348235b460e676268fc7a98db5aa38388",
+      "checkout.txt": "b315f1959f86fb5a3bea11249a1f2d37dd794060c1917bfabb767b125b443683",
+      "graph-synthetic.json": "0c45a1746b415441c68b9ce2dd5454626d10d1fc5cdf40d75092d728845d6273",
+      "lookup-synthetic.json": "7e1a57d76020addaa5d8a92c552d15c420c957357cf007ce815bc8bbb81de175",
+      "native-support-readback.json": "655cb8bbfc4243206854bc13a40867fc0ed240192be3a022b1b480284b448ecb",
+      "native-support-tests.log": "15a54fa58beb0dc61059782fca2e7f3c7dc32641e16924af07dfc75fad9de6b9",
+      "pyarrow.txt": "b8d7e5e08b0d472fadede7d9388009d23a39603cbeaa5a4534079e0cfa678aad",
+      "run.txt": "9293870d9cebe3ba6a02494010bf4e9ff34aa0a465b41778ba70dbab0f8a6b53",
+      "tabular-synthetic.json": "fc450f1900c8594be81b8a51d64e41258bce4c811b9d8b060896ae074780c279"
+    }
+  },
+  "main_runs": [
+    {
+      "workflow": ".github/workflows/track21-silver-qualification.yml",
+      "run": 52050077450,
+      "attempt": 1,
+      "job": 160938786963,
+      "name": "synthetic-silver",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "completed_at": "2026-12-27T03:28:47Z",
+      "created_at": "2026-12-27T03:22:25Z",
+      "checkout": "ad680a501242026f4f2da82f3aced6b30479660b",
+      "result": "matched",
+      "artifact": 17951493841,
+      "archive_sha256": "4c43eeff7ecc3e1d2556e5af036f5831a1318757b6891e1caa753abe1f2180d4",
+      "archive_bytes": 10280,
+      "files_sha256": {
+        "barrier-tests.log": "47a5336cedbac712f2fa592a87ddd84f970a2ce10a129b6745cc8fcd3e621d50",
+        "batch-tests.log": "f20aaaa7f955b142d9defabc4b3d524cc20a1aaac0ffbf9bb66abe47a756116f",
+        "catalogue-check.json": "7b591d3f3dc7b0166f374789816ffffdab413e52f6295816d80f7f6ad5778478",
+        "checkout.txt": "3b4b9e6961f0de8d95b9c0e765b4b78476316fd08c9fc113093f6392ddf1da0e",
+        "graph-synthetic.json": "a2fd169010f089eff729aa701bb8b6ebb141ad53792485e8155545dedb7c55bc",
+        "lookup-synthetic.json": "26810c1e1a3c06d57f8a67438601cf8410d841701d25a29bdac4c4111b61498d",
+        "native-support-readback.json": "655cb8bbfc4243206854bc13a40867fc0ed240192be3a022b1b480284b448ecb",
+        "native-support-tests.log": "6c27a4fc3924291e85e01b75b39f8a0c330afd235645df8e59afcb18c2186c3a",
+        "pyarrow.txt": "b8d7e5e08b0d472fadede7d9388009d23a39603cbeaa5a4534079e0cfa678aad",
+        "registration-readback.json": "2830976d73154a3930c24261eff7cfc495663b456f1b551144b3e81d121aeb58",
+        "report-gate.json": "ae72b601a49cfc155d3da0abfaafc085d4e65a45c97fee6dcac40ee0b4bbc3d3",
+        "report-readback.json": "be6109ae0f73a8fb77eb8367dd5140fbdec941e7d2aad752bfbafe4e71b971b3",
+        "run.txt": "c8dc6ae03476e02d071f762b713950d352d82f7bb5777d8652a7e9a0db3616ad",
+        "tabular-report.json": "3d374b00f235ce5b08de164c9179e79909007849f8d49bcf09353477b5ceb1f4",
+        "tabular-synthetic.json": "8bae45f74877d61182e8c60da4d10a9121537ddf2276ff44f085abcf8c337baf"
+      }
+    },
+    {
+      "workflow": ".github/workflows/track21-silver-qualification.yml",
+      "run": 52050767765,
+      "attempt": 1,
+      "job": 160941051116,
+      "name": "synthetic-silver",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "completed_at": "2026-12-27T03:32:40Z",
+      "created_at": "2026-12-27T03:29:11Z",
+      "checkout": "ad680a501242026f4f2da82f3aced6b30479660b",
+      "result": "matched",
+      "artifact": 17951884413,
+      "archive_sha256": "be0316ddeea805d134ba192a36afafa3ccbaf9fc2e24c591b440950932da2dc6",
+      "archive_bytes": 10285,
+      "files_sha256": {
+        "barrier-tests.log": "06f5dc6109a47dc4b930f5712959f317e31bc5f24676c7a3b7b1afba25531968",
+        "batch-tests.log": "c5d332011a002dffdb616abc10116cf590e69452f7295a7fb63eb4c2b25f3eed",
+        "catalogue-check.json": "5cce1dd5ed65792075d5cf92bccdf8160a25bf295531922a45535b02cb682511",
+        "checkout.txt": "3b4b9e6961f0de8d95b9c0e765b4b78476316fd08c9fc113093f6392ddf1da0e",
+        "graph-synthetic.json": "a2fd169010f089eff729aa701bb8b6ebb141ad53792485e8155545dedb7c55bc",
+        "lookup-synthetic.json": "f24c4e1a185177b37d9877824dc56617f5732b072134080c3027397651f2c27b",
+        "native-support-readback.json": "655cb8bbfc4243206854bc13a40867fc0ed240192be3a022b1b480284b448ecb",
+        "native-support-tests.log": "6f3346b3988769e7d13da95105ffa3692b1a6fb9486e1a7d204d1fd7d888a29e",
+        "pyarrow.txt": "b8d7e5e08b0d472fadede7d9388009d23a39603cbeaa5a4534079e0cfa678aad",
+        "registration-readback.json": "2830976d73154a3930c24261eff7cfc495663b456f1b551144b3e81d121aeb58",
+        "report-gate.json": "c7cebf6c24a10e270d273f967a8afdc807459197c4524c7bd19bba0587d66b39",
+        "report-readback.json": "21f6dce765dd52fca43092ba1a9cc22154c9fdf12a0323e64ad011ddb7b65ce1",
+        "run.txt": "1c118e8b7d5907456c8eac1f13febdc8e8c15e679924a854121147083ee022f2",
+        "tabular-report.json": "ed87084d010d44cc4c700605d6436c6252257af7b24807c746546c0e25786ea6",
+        "tabular-synthetic.json": "8bae45f74877d61182e8c60da4d10a9121537ddf2276ff44f085abcf8c337baf"
+      }
+    }
+  ],
+  "comparison": {
+    "adii_sa3_allocation": false,
+    "candidate_files": 20,
+    "catalogue_registration": false,
+    "comparison_runs_sha256": "b2ec3422300cfbc6b6cf555b26c236c91f917a3df20df47033c37e082dfc9d13",
+    "cross_vintage_allocation": false,
+    "distinct_candidate_digests": 19,
+    "distinct_file_digests": 36,
+    "expected_readback_sha256": "655cb8bbfc4243206854bc13a40867fc0ed240192be3a022b1b480284b448ecb",
+    "handoff_sha256": "874f1be276bbdde1e21f19b93178b95d15b5510975bc8b6b58ecba0003660d2a",
+    "kind": "public_registration_comparison",
+    "native_dhe_qualification": false,
+    "originals_verified": false,
+    "paths": 37,
+    "producer_closure_verified": false,
+    "publication_authorised": false,
+    "readback_matched": true,
+    "release_inventory_sha256": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2",
+    "releases": [
+      {
+        "license": "cc-by-4.0",
+        "paths": 29,
+        "repository": "edithatogo/digitalequity-public-data",
+        "revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb"
+      },
+      {
+        "license": "cc-by-nc-sa-4.0",
+        "paths": 8,
+        "repository": "edithatogo/digitalequity-adii-2024",
+        "revision": "1bae673dcf47a1b40b3aa14f734bbd7b82c468e5"
+      }
+    ],
+    "roles": {
+      "abs": {
+        "materialised_derivative": 18,
+        "reconciliation_evidence": 1,
+        "supporting_evidence": 10
+      },
+      "adii": {
+        "materialised_derivative": 2,
+        "supporting_evidence": 6
+      }
+    },
+    "schema_version": 1,
+    "scientific_admission_granted": false,
+    "spatial_geometry_qualified": false
+  }
+}

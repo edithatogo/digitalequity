@@ -23,6 +23,10 @@ on:
       - 'conductor/verification/track22-ed-layouts-20261227/decision.json'
       - 'requirements-description.txt'
       - 'tools/verify_radio_editions.py'
+      - 'tools/verify_seifa_sa2.py'
+      - 'tests/test_seifa_sa2.py'
+      - 'tools/verify_hospital_workforce.py'
+      - 'tests/test_hospital_workforce.py'
       - 'conductor/verification/track22-telecom-20261226/registration.json'
       - 'conductor/verification/track22-ed-labels-20261226/decision.json'
       - 'tools/mbs_modality_support.py'
@@ -66,7 +70,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, jasper-health, acma-rrl-editions]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, jasper-health, acma-rrl-editions, abs-seifa-sa2, aihw-hospital-resources]
 
 permissions:
   contents: read
@@ -411,6 +415,15 @@ jobs:
       - name: Check dated links on the ACMA page without following them
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'acma-rrl-editions'
         run: python -I -B tools/verify_radio_editions.py
+      - name: Check the original 2021 SA2 IRSD example after matching the licence
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'abs-seifa-sa2'
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt
+          python -I -B tools/verify_seifa_sa2.py
+      - name: Check the four AIHW hospital workforce locations without extracting values
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'aihw-hospital-resources'
+        run: python -I -B tools/verify_hospital_workforce.py
       - name: Observe the non-commercial 2025 Q1 mobile and fixed versions
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'
         run: python -I -B tools/verify_ookla_quarter.py

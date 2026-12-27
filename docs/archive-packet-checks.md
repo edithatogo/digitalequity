@@ -100,6 +100,47 @@ absent terms, partial responses and document changes. To withdraw this
 check, revert the two choices, reader, tests and corresponding current
 source digests together. Preserve the Track 00 receipt and prior attempts.
 
+## SEIFA 2021 SA2 example
+
+The manual main option `abs-seifa-sa2` checks the one previously
+qualified SA2 IRSD example in
+[Track 00](../conductor/verification/track-00-source-availability.json).
+It uses the original 2021 workbook of **indices**. The separate
+`abs-seifa` choice covers SA3 population distributions. Their
+terms files have the same URL and length but different SHA-256
+values. Do not interchange these releases.
+
+The [check](../tools/verify_seifa_sa2.py) requests the exact SA2
+terms first. Only a direct HTTPS 200 response with the original
+length and digest permits a workbook request. The same conditions
+apply before reading the workbook. Use the locked description
+dependencies. Delete both temporary bodies. The receipt contains
+transport outcomes, file lengths, hashes and decision flags.
+It contains no extracted rows or workbook values.
+
+Use the [original reader's field positions](../src/covariates.rs).
+The registered area must appear once in column A of Table 2 and
+never in column A of Table 6. Compare the score in D against the
+six decimal places in the original record. Require an absolute
+difference below half a unit in the last reported place. Compare
+the national decile in G and the state decile in L separately.
+Use the stored decimal literals for the score and both deciles.
+Check the sheet XML for repeated or misaligned coordinates and
+compare the stored area identifiers with the locked reader. Refuse
+formula identifiers in either table even when a cached value exists.
+Withhold the result on ambiguous strings, missing or non-numeric
+measures, exclusions, duplicates or reader warnings. Keep all reader
+diagnostics out of the receipt and logs. A failure to retrieve an
+original does not establish a change in its contents.
+
+Based on Australian Bureau of Statistics data. Preserve CC BY 4.0,
+the original attribution, documented exceptions and conditional
+redistribution status. This check concerns one area and one index.
+It establishes no personal characteristics, additional indices,
+crosswalk, other geography or publication right. To withdraw it,
+revert the option, tests, guide, plan, explicit verification entry
+and current source bindings together.
+
 ## Radio register editions
 
 Use the existing manual main check `acma-rrl-editions` to ask whether
@@ -436,6 +477,39 @@ verification. Neither site staffing nor appointment availability follows
 from a regional rate. To withdraw, remove this selector, its reference
 check and its tests, then restore the previous live bindings. Preserve
 all historical decisions.
+
+## Public hospital workforce
+
+Choose `aihw-hospital-resources` on trusted manual main. The
+[earlier hospital review](../conductor/verification/track-09-source-followup-20261220/README.md#hospital-workforce-and-outcome-sources)
+found conflicting nurse FTE statements. The original workbook request
+returned HTTP 403. No reviewed body hashes are available for the four
+candidate locations in this screen.
+
+The [reader](../tools/verify_hospital_workforce.py) takes the four
+addresses from the SHA-256-pinned [research record](../conductor/verification/track-09-source-followup-20261220/workforce-research.json).
+Check the copyright page, hospital workforce page, technical appendix
+and 2024–25 NPHED workbook in order. Each public location has its own
+result, including when an earlier request fails. Requests use direct
+HTTPS without credentials or redirects. The response bounds are 4 MiB
+for each web page, 16 MiB for the PDF and 32 MiB for the workbook.
+
+A successful observation requires four distinct SHA-256 values from
+complete HTTP 200 responses and the expected format indicators. Check
+publisher and topic words in the HTML and reject common error messages.
+Check the PDF header and terminator and the XLSX member names. No worksheet or PDF text is read. Temporary
+responses are discarded. The receipt retains status, length and
+fingerprints when available. It omits URLs, response bodies, headers
+and diagnostic text. Every reference is still unqualified, even if
+two runs agree.
+
+Do not resolve the workforce discrepancy from these checks. Obtain the
+original workbook and its release-specific terms in approved storage.
+Inspect the notes and independently verify the cells, units and reporting
+level before analysis. Establishment, network and state reporting cannot
+establish the staff at a particular site. To withdraw the check, revert
+the manual option, reader, tests, documentation and current source pins
+together. Keep the historical failure and the two source statements.
 
 ## Medicare processing months
 

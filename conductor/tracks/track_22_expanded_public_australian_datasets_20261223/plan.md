@@ -35,6 +35,11 @@ Status: **in_progress** (public-data-first, Australia-only).
   matched. Keep the dashboard and remaining source requirements separate.
 - [~] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
   ADII/GSS digital-ability/affordability tables.
+  - [!] Recheck the [bounded SA2 IRSD example](../../../docs/archive-packet-checks.md#seifa-2021-sa2-example)
+    from Track 00. The [two checks on main](../../verification/track22-seifa-sa2-20261227/README.md)
+    received HTTP 503 for the required terms. Neither requested the
+    workbook. Preserve the separate SA3 terms edition and withhold
+    the comparison pending recovery of both registered SA2 inputs.
   - [!] Recheck the [2024 ADII dashboard](../../../docs/adii-regional-replay.md)
     at its registered Queensland and Far North Queensland support.
     Two acquisitions matched the script. Page digests differed from
