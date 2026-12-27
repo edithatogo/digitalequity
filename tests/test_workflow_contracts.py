@@ -575,6 +575,13 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertLess(steps.index(pins), steps.index(unit))
         self.assertLess(steps.index(controls), steps.index(compare))
         self.assertLess(steps.index(unit), steps.index(compare))
+        setup = stage("rustfmt --edition 2021 --check frontier/paignia_solve.rs")
+        self.assertLess(steps.index(controls), steps.index(unit))
+        self.assertLess(steps.index(setup), steps.index(unit))
+        for variable in ("CARGO_NET_OFFLINE=true", 'DHE_PAIGNIA_ROOT="$PWD/.provider-paignia"',
+                         'DHE_UOGTO_ROOT="$PWD/.provider-uogto"', 'DHE_PAIGNIA_REFERENCES="$RUNNER_TEMP/paignia-control"'):
+            self.assertIn(variable, unit["run"])
+        self.assertIn("tests/verify_track19_paignia_uogto_interop.py", spec["on"]["pull_request"]["paths"])
 
     def test_innovate_series_transport_uses_locked_polars_and_schema(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"

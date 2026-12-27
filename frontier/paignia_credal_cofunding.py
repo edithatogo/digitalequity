@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Offline Australian strategic co-funding & credal Nash pipeline (TRACK-19-PR-2).
 
-Mirrors exact ``edithatogo/paignia`` solver contracts and ``edithatogo/UOGTO``
+Uses pinned ``edithatogo/paignia`` solver contracts and ``edithatogo/UOGTO``
 JSON-LD game semantics to model:
 
 1. **MBSP / UOMO co-investment & coverage-disclosure game** (Government vs MNO)
@@ -11,13 +11,10 @@ JSON-LD game semantics to model:
    State Health) over bundled virtual-care/broadband co-funding vs deferring
    costs onto rural ED presentations and aeromedical retrieval.
 
-Core solvers (pure Python 3.15 stdlib, exact ``fractions.Fraction`` math):
-- ``enclose_credal_nash_2x2``: outer grid enclosure over a convex hull of 2x2
-  bimatrix games matching ``paignia-solve/src/credal_nash.rs``.
-- ``solve_correlated_equilibrium_2x2``: exact vertex enumeration over the 4D
-  correlated-equilibrium polytope returning ``paignia``-shaped
-  ``PrimalDiagnostics`` (``method = "paignia/clarabel-correlated-equilibrium"``).
-- ``build_uogto_game_annotation``: deterministic UOGTO JSON-LD ontology annotation.
+The runtime requires both reviewed providers, Rust 1.100.1, PyArrow and
+jsonschema. See docs/paignia-runtime.md. The standalone equilibrium API
+requires a verified rational witness. The pipeline exposes the unrounded
+provider decision and diagnostics.
 
 Guardrails:
 - Australia-only (``AU``), public/open data only, ``emails_sent = 0``.
@@ -33,9 +30,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import itertools
 import json
 import math
+import os
 import subprocess
 import sys
 from fractions import Fraction
@@ -108,7 +105,7 @@ def _to_fraction(value: Any, name: str) -> Fraction:
     if isinstance(value, str):
         try:
             frac = Fraction(value)
-        except ValueError as exc:
+        except (ValueError, ZeroDivisionError) as exc:
             raise ValueError(f"{name} must be a valid rational string") from exc
         return frac
     fval = _finite_float(value, name)
@@ -176,24 +173,6 @@ def _parse_bimatrix2(
     return r_mat, c_mat
 
 
-def _extrema_at(
-    r_mat: tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction]],
-    c_mat: tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction]],
-    p: Fraction,
-    q: Fraction,
-) -> tuple[list[Fraction], Fraction, tuple[Fraction, Fraction]]:
-    p2 = Fraction(1) - p
-    q2 = Fraction(1) - q
-    row0 = q * r_mat[0][0] + q2 * r_mat[0][1]
-    row1 = q * r_mat[1][0] + q2 * r_mat[1][1]
-    col0 = p * c_mat[0][0] + p2 * c_mat[1][0]
-    col1 = p * c_mat[0][1] + p2 * c_mat[1][1]
-    u = p * row0 + p2 * row1
-    v = q * col0 + q2 * col1
-    gains = [row0 - u, row1 - u, col0 - v, col1 - v]
-    return gains, max(gains), (u, v)
-
-
 def _frac_bounds_dict(lo: Fraction, hi: Fraction) -> dict[str, Any]:
     return {
         "lower": round(float(lo), 6),
@@ -203,379 +182,86 @@ def _frac_bounds_dict(lo: Fraction, hi: Fraction) -> dict[str, Any]:
     }
 
 
+def _provider():
+    if not __package__:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from frontier import paignia_provider
+    return paignia_provider
+
+
+def _roots(paignia=None, uogto=None):
+    if paignia is None and uogto is None:
+        paignia = os.environ.get("DHE_PAIGNIA_ROOT")
+        uogto = os.environ.get("DHE_UOGTO_ROOT")
+        require(paignia and uogto and Path(paignia).is_absolute() and Path(uogto).is_absolute(),
+                "set both pinned provider paths DHE_PAIGNIA_ROOT and DHE_UOGTO_ROOT to absolute paths")
+    require(paignia is not None and uogto is not None, "both pinned provider checkouts are required")
+    return Path(paignia), Path(uogto)
+
+
 def enclose_credal_nash_2x2(
-    vertices: list[dict[str, Any]], *, grid_divisions: int = 32
+    vertices: list[dict[str, Any]], *, grid_divisions: int = 32,
+    paignia_root: Path | None = None, uogto_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Exact outer enclosure of Nash equilibria over a convex hull of 2x2 games.
-
-    Mirrors ``paignia-solve/src/credal_nash.rs``: on each closed grid cell
-    ``[p_lo, p_hi] x [q_lo, q_hi]``, evaluates the four corners across every
-    hull vertex. A cell is pruned iff some pure unilateral deviation has
-    strictly positive minimum gain across the entire cell and payoff hull.
-    """
-    require(
-        isinstance(vertices, list) and len(vertices) > 0,
-        "the payoff hull needs at least one vertex",
-    )
-    require(
-        isinstance(grid_divisions, int)
-        and not isinstance(grid_divisions, bool)
-        and 1 <= grid_divisions <= MAX_GRID_DIVISIONS,
-        f"grid_divisions {grid_divisions} must be in 1..={MAX_GRID_DIVISIONS}",
-    )
-
-    games = [
-        _parse_bimatrix2(v["row_payoffs"], v["column_payoffs"], f"vertex[{idx}]")
-        for idx, v in enumerate(vertices)
-    ]
-
-    ticks = [Fraction(k, grid_divisions) for k in range(grid_divisions + 1)]
-    p_min: Fraction | None = None
-    p_max: Fraction | None = None
-    q_min: Fraction | None = None
-    q_max: Fraction | None = None
-    u_min: Fraction | None = None
-    u_max: Fraction | None = None
-    v_min: Fraction | None = None
-    v_max: Fraction | None = None
-    max_dev_gain: Fraction | None = None
-    retained = 0
-    total = grid_divisions * grid_divisions
-
-    for i in range(grid_divisions):
-        p0, p1 = ticks[i], ticks[i + 1]
-        for j in range(grid_divisions):
-            q0, q1 = ticks[j], ticks[j + 1]
-            min_gains: list[Fraction] | None = None
-            cell_max_gain: Fraction | None = None
-            cell_u_lo: Fraction | None = None
-            cell_u_hi: Fraction | None = None
-            cell_v_lo: Fraction | None = None
-            cell_v_hi: Fraction | None = None
-
-            for r_mat, c_mat in games:
-                for pc, qc in ((p0, q0), (p0, q1), (p1, q0), (p1, q1)):
-                    gains, g_max, (u, v) = _extrema_at(r_mat, c_mat, pc, qc)
-                    if min_gains is None:
-                        min_gains = list(gains)
-                        cell_max_gain = g_max
-                        cell_u_lo = cell_u_hi = u
-                        cell_v_lo = cell_v_hi = v
-                    else:
-                        for idx in range(4):
-                            min_gains[idx] = min(min_gains[idx], gains[idx])
-                        assert cell_max_gain is not None
-                        assert cell_u_lo is not None and cell_u_hi is not None
-                        assert cell_v_lo is not None and cell_v_hi is not None
-                        cell_max_gain = max(cell_max_gain, g_max)
-                        cell_u_lo = min(cell_u_lo, u)
-                        cell_u_hi = max(cell_u_hi, u)
-                        cell_v_lo = min(cell_v_lo, v)
-                        cell_v_hi = max(cell_v_hi, v)
-
-            assert min_gains is not None and cell_max_gain is not None
-            assert cell_u_lo is not None and cell_u_hi is not None
-            assert cell_v_lo is not None and cell_v_hi is not None
-            # Retain iff no pure deviation is strictly profitable everywhere in cell+hull.
-            if all(g <= 0 for g in min_gains):
-                retained += 1
-                p_min = p0 if p_min is None else min(p_min, p0)
-                p_max = p1 if p_max is None else max(p_max, p1)
-                q_min = q0 if q_min is None else min(q_min, q0)
-                q_max = q1 if q_max is None else max(q_max, q1)
-                u_min = cell_u_lo if u_min is None else min(u_min, cell_u_lo)
-                u_max = cell_u_hi if u_max is None else max(u_max, cell_u_hi)
-                v_min = cell_v_lo if v_min is None else min(v_min, cell_v_lo)
-                v_max = cell_v_hi if v_max is None else max(v_max, cell_v_hi)
-                max_dev_gain = (
-                    cell_max_gain
-                    if max_dev_gain is None
-                    else max(max_dev_gain, cell_max_gain)
-                )
-
-    require(retained > 0, "all cells were excluded from a nonempty finite game hull")
-    assert p_min is not None and p_max is not None
-    assert q_min is not None and q_max is not None
-    assert u_min is not None and u_max is not None
-    assert v_min is not None and v_max is not None
-    assert max_dev_gain is not None
-
-    return {
-        "method": "paignia/credal-nash-2x2-outer-enclosure",
-        "grid_divisions": grid_divisions,
-        "total_cells": total,
-        "retained_cells": retained,
-        "vertex_count": len(games),
-        "first_action_shares": {
-            "row": _frac_bounds_dict(p_min, p_max),
-            "column": _frac_bounds_dict(q_min, q_max),
-        },
-        "payoffs": {
-            "row": _frac_bounds_dict(u_min, u_max),
-            "column": _frac_bounds_dict(v_min, v_max),
-        },
-        "max_deviation_gain": round(float(max_dev_gain), 6),
-        "max_deviation_gain_exact": f"{max_dev_gain.numerator}/{max_dev_gain.denominator}",
-    }
-
-
-def _solve_linear_4x4(
-    mat: list[list[Fraction]], rhs: list[Fraction]
-) -> list[Fraction] | None:
-    """Exact Gaussian elimination with partial pivoting for a 4x4 rational system."""
-    n = 4
-    aug = [list(mat[i]) + [rhs[i]] for i in range(n)]
-    for col in range(n):
-        pivot = None
-        for r in range(col, n):
-            if aug[r][col] != 0:
-                pivot = r
-                break
-        if pivot is None:
-            return None
-        if pivot != col:
-            aug[col], aug[pivot] = aug[pivot], aug[col]
-        piv_val = aug[col][col]
-        for c in range(col, n + 1):
-            aug[col][c] /= piv_val
-        for r in range(n):
-            if r != col and aug[r][col] != 0:
-                factor = aug[r][col]
-                for c in range(col, n + 1):
-                    aug[r][c] -= factor * aug[col][c]
-    return [aug[i][n] for i in range(n)]
+    """Use Paignia's exact outer grid enclosure for a 2x2 payoff hull."""
+    require(isinstance(vertices, list) and vertices, "the payoff hull needs at least one vertex")
+    require(type(grid_divisions) is int and 1 <= grid_divisions <= MAX_GRID_DIVISIONS,
+            f"grid_divisions must be in 1..={MAX_GRID_DIVISIONS}")
+    games = []
+    for index, entry in enumerate(vertices):
+        require(isinstance(entry, dict), "expected a vertex object")
+        row, col = _parse_bimatrix2(entry.get("row_payoffs"), entry.get("column_payoffs"), f"vertex[{index}]")
+        require(all(-(2**63) <= x.numerator < 2**63 and x.denominator < 2**63
+                    for matrix in (row, col) for pair in matrix for x in pair),
+                "payoff fraction exceeds the signed 64-bit exchange")
+        games.append({"row_payoffs": row, "column_payoffs": col})
+    provider = _provider()
+    with provider.workspace(*_roots(paignia_root, uogto_root)) as work:
+        return provider.enclose(work, games, grid_divisions)
 
 
 def solve_correlated_equilibrium_2x2(
-    row_payoffs: list[list[Any]],
-    col_payoffs: list[list[Any]],
-    *,
-    objective: str = "social_welfare",
-    probability_tolerance: float = 1e-8,
+    row_payoffs: list[list[Any]], col_payoffs: list[list[Any]], *,
+    objective: str = "social_welfare", probability_tolerance: float = 1e-8,
     incentive_tolerance: tuple[float, float] = (1e-8, 1e-8),
+    paignia_root: Path | None = None, uogto_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Exact vertex-enumeration CE solver for 2x2 games matching ``paignia`` contract.
-
-    Variables are ordered ``z = [z_00, z_01, z_10, z_11]``. Solves:
-    - ``sum(z) = 1``, ``z_k >= 0``
-    - 4 linear incentive-compatibility constraints ``a_m . z <= 0``.
-    Returns diagnostics compatible with ``paignia/clarabel-correlated-equilibrium``.
-    """
-    require(objective in ALLOWED_OBJECTIVES, f"unsupported objective: {objective!r}")
-    prob_tol = _finite_float(probability_tolerance, "probability_tolerance")
-    require(0.0 <= prob_tol < 1.0, "probability_tolerance must lie in [0, 1)")
-    inc_tol = (
-        _finite_float(incentive_tolerance[0], "incentive_tolerance[0]"),
-        _finite_float(incentive_tolerance[1], "incentive_tolerance[1]"),
-    )
-    require(inc_tol[0] >= 0.0 and inc_tol[1] >= 0.0, "incentive_tolerance must be >= 0")
-
-    r_mat, c_mat = _parse_bimatrix2(row_payoffs, col_payoffs, "ce_game")
-
-    # Incentive constraints in form coeff . z <= 0 (deviation gain <= 0):
-    # Row recommended 0 -> deviate to 1: (r10 - r00)*z00 + (r11 - r01)*z01 <= 0
-    # Row recommended 1 -> deviate to 0: (r00 - r10)*z10 + (r01 - r11)*z11 <= 0
-    # Col recommended 0 -> deviate to 1: (c01 - c00)*z00 + (c11 - c10)*z10 <= 0
-    # Col recommended 1 -> deviate to 0: (c00 - c01)*z01 + (c10 - c11)*z11 <= 0
-    zero = Fraction(0)
-    one = Fraction(1)
-    ic_rows: list[tuple[str, int, int, list[Fraction]]] = [
-        (
-            "row",
-            0,
-            1,
-            [r_mat[1][0] - r_mat[0][0], r_mat[1][1] - r_mat[0][1], zero, zero],
-        ),
-        (
-            "row",
-            1,
-            0,
-            [zero, zero, r_mat[0][0] - r_mat[1][0], r_mat[0][1] - r_mat[1][1]],
-        ),
-        (
-            "column",
-            0,
-            1,
-            [c_mat[0][1] - c_mat[0][0], zero, c_mat[1][1] - c_mat[1][0], zero],
-        ),
-        (
-            "column",
-            1,
-            0,
-            [zero, c_mat[0][0] - c_mat[0][1], zero, c_mat[1][0] - c_mat[1][1]],
-        ),
-    ]
-
-    # Inequality pool: 4 nonnegativity (-z_k <= 0) + 4 incentive rows (a . z <= 0).
-    ineqs: list[list[Fraction]] = [
-        [-one, zero, zero, zero],
-        [zero, -one, zero, zero],
-        [zero, zero, -one, zero],
-        [zero, zero, zero, -one],
-        *(row[3] for row in ic_rows),
-    ]
-    eq_row = [one, one, one, one]
-
-    if objective == "social_welfare":
-        obj_vec = [
-            r_mat[0][0] + c_mat[0][0],
-            r_mat[0][1] + c_mat[0][1],
-            r_mat[1][0] + c_mat[1][0],
-            r_mat[1][1] + c_mat[1][1],
-        ]
-    elif objective == "row_payoff":
-        obj_vec = [r_mat[0][0], r_mat[0][1], r_mat[1][0], r_mat[1][1]]
-    else:
-        obj_vec = [c_mat[0][0], c_mat[0][1], c_mat[1][0], c_mat[1][1]]
-
-    best_z: list[Fraction] | None = None
-    best_obj: Fraction | None = None
-
-    for idx_tuple in itertools.combinations(range(len(ineqs)), 3):
-        mat = [eq_row, ineqs[idx_tuple[0]], ineqs[idx_tuple[1]], ineqs[idx_tuple[2]]]
-        rhs = [one, zero, zero, zero]
-        cand = _solve_linear_4x4(mat, rhs)
-        if cand is None:
-            continue
-        if any(sum(a * z for a, z in zip(inq, cand, strict=True)) > 0 for inq in ineqs):
-            continue
-        val = sum(c * z for c, z in zip(obj_vec, cand, strict=True))
-        if best_obj is None or val > best_obj:
-            best_obj = val
-            best_z = cand
-
-    require(best_z is not None and best_obj is not None, "no feasible CE vertex found")
-    assert best_z is not None and best_obj is not None
-
-    row_ev = (
-        best_z[0] * r_mat[0][0]
-        + best_z[1] * r_mat[0][1]
-        + best_z[2] * r_mat[1][0]
-        + best_z[3] * r_mat[1][1]
-    )
-    col_ev = (
-        best_z[0] * c_mat[0][0]
-        + best_z[1] * c_mat[0][1]
-        + best_z[2] * c_mat[1][0]
-        + best_z[3] * c_mat[1][1]
-    )
-    mass = sum(best_z, zero)
-    mass_err = abs(float(mass - one))
-    max_neg = max(0.0, max(-float(z) for z in best_z))
-
-    incentives: list[dict[str, Any]] = []
-    max_gain_row = 0.0
-    max_gain_col = 0.0
-    for player, rec, dev, vec in ic_rows:
-        weighted_gain = sum(a * z for a, z in zip(vec, best_z, strict=True))
-        if player == "row":
-            rec_mass = best_z[0] + best_z[1] if rec == 0 else best_z[2] + best_z[3]
-            max_gain_row = max(max_gain_row, float(weighted_gain))
-        else:
-            rec_mass = best_z[0] + best_z[2] if rec == 0 else best_z[1] + best_z[3]
-            max_gain_col = max(max_gain_col, float(weighted_gain))
-        incentives.append(
-            {
-                "player": player,
-                "recommendation": rec,
-                "deviation": dev,
-                "recommendation_mass": round(float(rec_mass), 8),
-                "weighted_gain": round(float(weighted_gain), 12),
-                "conditional_gain": (
-                    round(float(weighted_gain / rec_mass), 12) if rec_mass > 0 else None
-                ),
-            }
-        )
-
-    within_tol = (
-        mass_err <= prob_tol
-        and max_neg <= prob_tol
-        and max_gain_row <= inc_tol[0]
-        and max_gain_col <= inc_tol[1]
-    )
-    return {
-        "method": CLARABEL_METHOD,
-        "contract_version": CLARABEL_VERSION,
-        "backend_version": CLARABEL_BACKEND_VERSION,
-        "solver_note": "exact_2x2_vertex_enumeration_reference_not_clarabel_native_runtime",
-        "objective": objective,
-        "status": "ApproximateOptimum" if within_tol else "ResidualRejected",
-        "joint_distribution": {
-            "00": round(float(best_z[0]), 8),
-            "01": round(float(best_z[1]), 8),
-            "10": round(float(best_z[2]), 8),
-            "11": round(float(best_z[3]), 8),
-        },
-        "joint_distribution_exact": [f"{z.numerator}/{z.denominator}" for z in best_z],
-        "expected_payoffs": {
-            "row": round(float(row_ev), 6),
-            "column": round(float(col_ev), 6),
-        },
-        "objective_value": round(float(best_obj), 6),
-        "primal_diagnostics": {
-            "mass": round(float(mass), 12),
-            "mass_error_upper": mass_err,
-            "maximum_negative_weight": max_neg,
-            "maximum_weighted_gain_upper": [max_gain_row, max_gain_col],
-            "incentives": incentives,
-            "within_tolerance": within_tol,
-        },
-    }
+    """Require an exact rational certificate in addition to the raw provider answer."""
+    require(isinstance(objective, str) and objective in ALLOWED_OBJECTIVES, f"unsupported objective: {objective!r}")
+    require(0 <= _finite_float(probability_tolerance, "probability_tolerance") < 1,
+            "probability_tolerance must lie in [0, 1)")
+    require(isinstance(incentive_tolerance, (tuple, list)) and len(incentive_tolerance) == 2
+            and all(_finite_float(t, "incentive_tolerance") >= 0 for t in incentive_tolerance),
+            "incentive_tolerance must contain two nonnegative numbers")
+    row, column = _parse_bimatrix2(row_payoffs, col_payoffs, "ce_game")
+    exact = {"row_payoffs": row, "column_payoffs": column}
+    try:
+        raw = {name: [list(map(float, pair)) for pair in matrix] for name, matrix in exact.items()}
+    except OverflowError as exc:
+        raise ValueError("payoff exceeds native binary64 support") from exc
+    provider = _provider()
+    with provider.workspace(*_roots(paignia_root, uogto_root)) as work:
+        result = provider.optimize(work, raw, objective, check_ceiling=False)
+    # The returned rational witness must have zero residuals for every allowed tolerance.
+    return provider.exact_witness(result, exact)
 
 
 def build_uogto_game_annotation(
-    *,
-    game_id: str,
-    title: str,
-    row_player: str,
-    row_actions: tuple[str, str],
-    col_player: str,
-    col_actions: tuple[str, str],
+    *, game_id: str, title: str, row_player: str, row_actions: tuple[str, str],
+    col_player: str, col_actions: tuple[str, str],
+    paignia_root: Path | None = None, uogto_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Emit deterministic UOGTO JSON-LD semantic annotation for a 2x2 strategic game."""
-    return {
-        "@context": {
-            "uogto": "https://edithatogo.github.io/UOGTO/ontologies/core#",
-            "dcterms": "http://purl.org/dc/terms/",
-        },
-        "@id": f"urn:digitalequity:track19:{game_id}",
-        "@type": "uogto:NormalFormGame",
-        "dcterms:title": title,
-        "uogto:version": UOGTO_VERSION,
-        "uogto:pinnedRevision": UOGTO_PINNED_REVISION,
-        "uogto:epistemicClass": "modelled_scenario",
-        "uogto:payoffSemantics": "interval_bounded_credal_hull_not_point_arpu",
-        "uogto:players": [
-            {
-                "@id": f"urn:digitalequity:track19:{game_id}:player:row",
-                "uogto:label": row_player,
-                "uogto:actions": [
-                    {
-                        "@id": f"urn:digitalequity:track19:{game_id}:row:{row_actions[0]}",
-                        "uogto:label": row_actions[0],
-                    },
-                    {
-                        "@id": f"urn:digitalequity:track19:{game_id}:row:{row_actions[1]}",
-                        "uogto:label": row_actions[1],
-                    },
-                ],
-            },
-            {
-                "@id": f"urn:digitalequity:track19:{game_id}:player:column",
-                "uogto:label": col_player,
-                "uogto:actions": [
-                    {
-                        "@id": f"urn:digitalequity:track19:{game_id}:col:{col_actions[0]}",
-                        "uogto:label": col_actions[0],
-                    },
-                    {
-                        "@id": f"urn:digitalequity:track19:{game_id}:col:{col_actions[1]}",
-                        "uogto:label": col_actions[1],
-                    },
-                ],
-            },
-        ],
-    }
+    """Export a 2x2 annotation through Paignia against the pinned UOGTO core."""
+    require(all(isinstance(actions, (list, tuple)) and len(actions) == 2 for actions in (row_actions, col_actions)),
+            "each player needs two actions")
+    require(all(isinstance(s, str) and s.strip() for s in
+                (game_id, title, row_player, col_player, *row_actions, *col_actions))
+            and len(set(row_actions)) == len(set(col_actions)) == 2, "missing or repeated game labels")
+    provider = _provider()
+    with provider.workspace(*_roots(paignia_root, uogto_root)) as work:
+        return provider._annotation(work, dict(game_id=game_id, title=title, row_player=row_player,
+                                                row_actions=row_actions, col_player=col_player,
+                                                col_actions=col_actions))
 
 
 def default_australian_games() -> dict[str, dict[str, Any]]:
@@ -720,34 +406,12 @@ def run_cofunding_pipeline(
         strata, care_governance_receipt=care_governance_receipt
     )
     presets = default_australian_games()
-    native = None
-    if paignia_root is not None or uogto_root is not None:
-        if not __package__:
-            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-        from frontier.paignia_provider import CORE_SHA256, native_games
-        native = native_games(paignia_root, uogto_root, presets, grid_divisions)
+    provider = _provider()
+    native = provider.native_games(*_roots(paignia_root, uogto_root), presets, grid_divisions)
     games_out: dict[str, dict[str, Any]] = {}
     for gid in sorted(presets):
         cfg = presets[gid]
-        if native is not None:
-            credal, ce, uogto_doc = native[gid]
-        else:
-            credal = enclose_credal_nash_2x2(
-                cfg["hull_vertices"], grid_divisions=grid_divisions
-            )
-            ce = solve_correlated_equilibrium_2x2(
-                cfg["representative_ce_game"]["row_payoffs"],
-                cfg["representative_ce_game"]["column_payoffs"],
-                objective="social_welfare",
-            )
-            uogto_doc = build_uogto_game_annotation(
-                game_id=gid,
-                title=cfg["title"],
-                row_player=cfg["row_player"],
-                row_actions=cfg["row_actions"],
-                col_player=cfg["col_player"],
-                col_actions=cfg["col_actions"],
-            )
+        credal, ce, uogto_doc = native[gid]
         games_out[gid] = {
             "game_id": gid,
             "title": cfg["title"],
@@ -791,12 +455,11 @@ def run_cofunding_pipeline(
         "games": games_out,
         **_base_holds(),
     }
-    if native is not None:
-        payload["provider_execution"] = {
-            "mode": "paignia_solve_and_io", "uogto_core_sha256": CORE_SHA256,
-            "annotation_schema": "paignia_export_v1", "normal_form_class_declared_in_core": False,
-            "ontology_entailment_claimed": False,
-        }
+    payload["provider_execution"] = {
+        "mode": "paignia_solve_and_io", "uogto_core_sha256": provider.CORE_SHA256,
+        "annotation_schema": "paignia_export_v1", "normal_form_class_declared_in_core": False,
+        "ontology_entailment_claimed": False,
+    }
     manifest_bytes = json.dumps(
         {"grid_divisions": grid_divisions, "games": games_out},
         sort_keys=True,

@@ -11,7 +11,8 @@ import sys
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
+from verify_track19_paignia_uogto_interop import CONTROL_REVISION, reference_bytes
 from frontier import paignia_credal_cofunding as pg
 
 
@@ -88,6 +89,8 @@ def verify(paignia, uogto):
         "public_promotion_hold": True, "pairs": len(pairs), "direct_replays": len(pairs),
         "pairs_sha256": ipc.digest(pairs),
     }
+    assert result["exchange"]["pairs_sha256"] == (
+        "2d0f132894e20ca13744f905244937b721adb4f259c8d6875c14d2faaa09cae9")
     return result
 
 
@@ -98,6 +101,7 @@ def compare(paignia, uogto):
              "frontier/paignia_solve.rs", "frontier/paignia_io.rs",
              "frontier/paignia_exchange.py", "frontier/paignia-exchange.schema.json",
              "frontier/provider_ipc.py", "tests/test_track19_paignia_cofunding.py",
+             "tests/verify_track19_paignia_uogto_interop.py",
              "tests/verify_track20_paignia_consumer.py", ".github/workflows/track20-dapane-discount-receiving.yml")
     checks = []
     # At each endpoint the row and column payoff differences are linear in
@@ -112,13 +116,11 @@ def compare(paignia, uogto):
 
     previous = previous_native()
     controls, native = {}, {}
-    folder = Path(os.environ["DHE_PAIGNIA_REFERENCES"])
+    assert not hasattr(pg, "_extrema_at") and not hasattr(pg, "_solve_linear_4x4")
     for grid in (1, 7, 16, 32):
-        raw = (folder / f"{grid}.json").read_bytes()
+        raw = reference_bytes(grid)
         controls[str(grid)] = hashlib.sha256(raw).hexdigest()
         reference = json.loads(raw)
-        earlier = pg.run_cofunding_pipeline(grid_divisions=grid)
-        assert raw == (json.dumps(earlier, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
         with (patch.object(pg, "enclose_credal_nash_2x2", side_effect=AssertionError("local enclosure")),
               patch.object(pg, "solve_correlated_equilibrium_2x2", side_effect=AssertionError("local CE")),
               patch.object(pg, "build_uogto_game_annotation", side_effect=AssertionError("local annotation"))):
@@ -187,7 +189,7 @@ def compare(paignia, uogto):
         bindings[name] = hashlib.sha256(raw).hexdigest()
     return {"status": "passed", "scope": "synthetic modelled scenarios", "checks": checks,
             "consumer": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-            "control_revision": "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e", "control_sha256": controls,
+            "control_revision": CONTROL_REVISION, "control_sha256": controls,
             "cli_matches": True, "native_sha256": native, "sources": bindings,
             "provider_pins": result["provider_pins"], "execution": result["provider_execution"],
             "python": platform.python_version(), "rust": subprocess.check_output(

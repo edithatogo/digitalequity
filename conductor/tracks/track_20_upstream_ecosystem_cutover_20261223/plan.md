@@ -71,6 +71,10 @@ passing interop parity receipt verified).
     incentive constraints and the dual certificate, then replay each
     request directly with the pinned Rust examples. Keep the earlier
     test control independent of the consumer.
+  - [~] Require Paignia and UOGTO for the two default synthetic games.
+    Keep the historical solver as an external test control. Verify the
+    standalone rational witness, native certificates, mixed and pure
+    equilibrium enclosures and JSON-LD identities before retirement.
 - [~] Retain the output and diagnostic log for each attempted synthetic
   comparison, including earlier successes when a later provider fails.
   Exercise this shared receiving rule on both jobs from
