@@ -33,6 +33,131 @@ def expected_agents():
 
 
 class HouseholdBoundary(unittest.TestCase):
+    def test_cohort_reopens_reviewed_files_and_refuses_changes(self):
+        from tempfile import TemporaryDirectory
+        from interop import shared_cohort as files
+
+        cells = [("A", "child", 3), ("A", "adult", 1), ("B", "child", 1), ("B", "adult", 3)]
+        rows = [dict(stratum_id=a + "-" + g, area_id=a, age_group=g, count=n) for a, g, n in cells]
+        header = dict(**driver.TAGS, producer="populate-core", seed=42, draw_id=0, row_count=4,
+                      total_weight=8., public_promotion_hold=True, iterations=1, converged=True,
+                      max_marginal_residual=0., srmse=0., privacy_budget=None,
+                      dimensions=["area_id", "age_group"], integerized=True,
+                      arrow_payload_path="cohort.arrow",
+                      input_sha256="70396529f7c72179eca79859be34635bed149b66849b58e8a14e672f34094ded",
+                      output_sha256="dc72823e67d54af1b9cefd4a44308920a7d23b98f36788a85ffb751092d4f4aa")
+        with TemporaryDirectory() as temp:
+            directory = Path(temp)
+            files.write(directory, "cohort", header, rows)
+            self.assertEqual(files.read(directory, "cohort"), (header, rows))
+            path = directory / "cohort.json"
+            original = path.read_bytes()
+            for key, changed in (("arrow_payload_path", "../cohort.arrow"), ("converged", False),
+                                 ("public_promotion_hold", False), ("row_count", 4.0), ("seed", 10),
+                                 ("draw_id", 1), ("total_weight", 9.), ("output_sha256", "0"*64)):
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    path.write_bytes(ipc.encode({**header, key: changed}))
+                    files.read(directory, "cohort")
+            path.write_bytes(original)
+            data = directory / "cohort.arrow"
+            raw = data.read_bytes()
+            for changed in (raw + b"extra", raw[:-1], raw[:50] + bytes([raw[50] ^ 2]) + raw[51:]):
+                data.write_bytes(changed)
+                with self.assertRaises(ValueError):
+                    files.read(directory, "cohort")
+
+    def test_held_population_preserves_parent_order_and_unassigned_places(self):
+        from tempfile import TemporaryDirectory
+        from interop import shared_cohort as files
+
+        rows = expected_agents()
+        parent = files.BINDINGS["cohort"]["manifest_sha256"]
+        header = dict(**driver.TAGS, upstream_cohort_sha256=parent, seed=42, agent_count=8,
+                      household_count=4, assigned_layers=["base_pop", "household", "school",
+                                                         "work", "shared_space", "address"],
+                      public_promotion_hold=True, arrow_payload_path="agent_population.arrow",
+                      output_sha256=sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest())
+        name = "agent_population"
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            files.write(root, name, header, rows)
+            self.assertEqual(files.read(root, name), (header, rows))
+            for key, changed in (("upstream_cohort_sha256", "a"*64), ("public_promotion_hold", False),
+                                 ("arrow_payload_path", "cohort.arrow"), ("agent_count", 8.0),
+                                 ("household_count", 5), ("assigned_layers", ["base_pop"])):
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    files.write(root, name, {**header, key: changed}, rows)
+                    files.read(root, name)
+            changed_rows = expected_agents()
+            changed_rows[1]["school_id"] = "school-one"
+            for changed in (rows[::-1], rows[:-1], changed_rows):
+                files.write(root, name, header, changed)
+                with self.assertRaises(ValueError):
+                    files.read(root, name)
+            pins = dict(driver.PINS, Syspop=driver.PINS["populate"])
+            with self.assertRaisesRegex(ValueError, "provider"):
+                files.transfer(root, pins, name, header, rows)
+
+    def test_rebuild_both_aggregates_from_the_same_households(self):
+        # Synthetic component digests from run 52121367701. Verify them first
+        # against #267, then change only the parent and its label.
+        def digest(value):
+            raw = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+            return sha256(raw).hexdigest()
+
+        other = dict(
+            fitting="28a6f875ba7139af788e7d0101f01772c6c62efdfa4ad1b5b6c257759703fa0e",
+            open_case=dict(
+                held=False,
+                manifest="c31b5297d5ebdeae66ab50b843f794cba4fa3be1926ac19bde3dcd516f105873",
+                population="c22c11c7c3667752078cd2ce6f5ed49dd74481e9bf9ac538a53b9e5e35194c1b",
+                diary="ef7a5af1534cd3c411ad73c257cf72edf25e8c0f456659d080ab708dcde31bef"),
+            protected=dict(
+                held=True,
+                manifest="c2c1b0a153bd6eb2fbea44bd2f2e93eb6be3b633f22f097050f3d3c268ebe781",
+                population="4a2a730111da3196727c79764f019e76618c5eab7b846a77dc6f9b1ae8964b64"))
+        agents = expected_agents()
+        native = sha256(json.dumps(agents, separators=(",", ":")).encode()).hexdigest()
+
+        def population(parent):
+            header = dict(schema_version=1, medallion_layer="silver", epistemic_class="modelled_scenario",
+                          upstream_cohort_sha256=parent, seed=42, agent_count=8, household_count=4,
+                          assigned_layers=["base_pop", "household", "school", "work", "shared_space", "address"],
+                          public_promotion_hold=True, output_sha256=native)
+            return digest(dict(manifest=header, agents=agents))
+
+        strata = [dict(stratum_id=a+"-"+g, area_id=a, age_group=g, count=n)
+                  for a, g, n in (("A", "child", 3), ("A", "adult", 1), ("B", "child", 1), ("B", "adult", 3))]
+        key = digest(strata)
+        previous = dict(strata=key, population=population(key), held=True)
+        self.assertEqual(digest(dict(other, shared=previous)),
+                         "57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638")
+        parent = driver.files.BINDINGS["cohort"]["manifest_sha256"]
+        current = dict(other, shared=dict(manifest=parent, population=population(parent), held=True))
+        self.assertEqual(digest(current), driver.REPLAY)
+        with patch.object(sys, "stderr"):
+            driver.compare_replays(current, current, driver.REPLAY)
+            with self.assertRaisesRegex(ValueError, "reviewed digest"):
+                driver.compare_replays(current, current, digest(dict(other, shared=previous)))
+
+    def test_replay_disagreement_and_incompatible_summaries_fail_separately(self):
+        import contextlib
+        import io
+
+        shared = dict(manifest=driver.files.BINDINGS["cohort"]["manifest_sha256"], held=True,
+                      population="da9ef639b96341cec834bebebae60b72ce78dfc752de1b3b4a7012bbb6427369")
+        case = dict(shared=shared, fitting="a"*64)
+        with contextlib.redirect_stderr(io.StringIO()) as log:
+            with self.assertRaisesRegex(ValueError, "two cohort replays"):
+                driver.compare_replays(case, dict(case, fitting="b"*64), driver.stamp(case))
+            self.assertIn(driver.stamp(case), log.getvalue())
+            for key, changed in (("held", False), ("population", "a"*64), ("manifest", "b"*64)):
+                altered = dict(case, shared={**shared, key: changed})
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, "population summary"):
+                    driver.compare_replays(altered, altered, driver.stamp(altered))
+            with self.assertRaisesRegex(ValueError, "prior cohort"):
+                driver.compare_replays(case, case, driver.stamp(case))
+
     def test_nonconvergence_always_holds_promotion(self):
         receipt = {"converged": False, "public_promotion_hold": True}
         driver.verify_failed({"receipt": receipt})

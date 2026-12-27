@@ -44,6 +44,7 @@ on:
       - 'tests/interop/cohort.schema.json'
       - 'tests/interop/households.schema.json'
       - 'tests/interop/households.py'
+      - 'tests/interop/shared_cohort.py'
       - 'tests/test_track20_households.py'
       - 'tests/interop/dispatch.schema.json'
       - 'tests/interop/dispatch.py'
@@ -336,7 +337,9 @@ jobs:
           repository: edithatogo/populate
           ref: 88024d12691a0284a912bd4aef2b55e8ba138593
           path: .providers/populate
-          sparse-checkout: crates
+          sparse-checkout: |
+            crates
+            schemas
           persist-credentials: false
           submodules: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -344,7 +347,9 @@ jobs:
           repository: edithatogo/Syspop
           ref: f6d5b84ce48a2b61ef74b899ac029022748d0435
           path: .providers/Syspop
-          sparse-checkout: crates
+          sparse-checkout: |
+            crates
+            schemas
           persist-credentials: false
           submodules: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7

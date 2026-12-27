@@ -11,7 +11,8 @@ The two extensions use sparse hosted checkouts. The third provider is
 [the Kairos scheduler and Arrow writer](kairos-schedules.md) from
 [the merged revision](https://github.com/edithatogo/kairos/tree/9cae22be79cd1eb103263bc1796fd174d6974378).
 The comparison uses native JSON calls and in-memory Arrow streams.
-It qualifies these projections only.
+The separate eight-person case also uses private temporary files.
+Only these projections are covered.
 
 ## Scope
 
@@ -75,8 +76,9 @@ It qualifies these projections only.
 
 Only the unheld diary enters the scheduler. This fixture uses one tick
 per hour and equal priorities. It cannot calibrate hazard cascades or
-costs. The population and diary remain in memory. The stable run ID
-and native stream digest detect byte drift across both replays.
+costs. The 100-person population and its diary remain in memory.
+The stable run ID and native stream digest detect byte changes
+between the two replays.
 The consumer projection carries no general permission to export diaries
 or to read arbitrary Syspop files. The older 603-schedule check remains
 independent.
@@ -103,6 +105,49 @@ the event bridge runs for it. Also check the four non-converged fits
 in the sparse tests. All four must withhold public promotion even
 though their inputs have no protected-strata flag.
 
+### Reopen the held files
+
+For this case only, the [consumer](../tests/interop/shared_cohort.py)
+adds the file metadata to the two native results and validates each
+against the pinned provider schema. It writes a JSON manifest and
+one Apache Arrow IPC file per stage in a private temporary directory.
+It closes both, reopens the files at fixed names and verifies their
+SHA-256 digests before decoding them. The native output hash describes
+the numeric weights or agents. It is distinct from the Arrow file hash.
+
+* [populate.cohort.v1](https://github.com/edithatogo/populate/blob/88024d12691a0284a912bd4aef2b55e8ba138593/schemas/cohort_v1.schema.json)
+  binds four joint strata, eight people, seed 42 and draw zero to
+  `cohort.arrow`. Syspop receives the recovered strata, the hold and
+  the SHA-256 of the checked manifest. This changes the request and
+  reply for one shared-area call. Assigned places are unchanged.
+* [syspop.agent_population.v1](https://github.com/edithatogo/Syspop/blob/f6d5b84ce48a2b61ef74b899ac029022748d0435/schemas/agent_population_v1.schema.json)
+  binds eight agents to `agent_population.arrow`. Check every field
+  after reopening, including unassigned places.
+
+The shared summary labels the checked parent as `manifest`. The
+`strata` key used in the earlier comparison referred to a digest of
+the four cells alone. Check both replay digests, the new parent and
+the recovered population. Check the original aggregate separately in
+a copy with just the previous shared summary restored. This detects
+changes to the 100-person examples and all fit comparisons.
+
+The [first receiving attempt](https://github.com/edithatogo/digitalequity/actions/runs/52120129285/job/161162829263)
+stopped at a combined replay check. The
+[second attempt](https://github.com/edithatogo/digitalequity/actions/runs/52121367701/job/161166781360)
+separated replay agreement from the reference check. Both replays
+agreed and the three other components reproduced the #267 digest.
+The earlier pilot digest `08b2fd5d74d738940ce34fe4e74cafbd26fce1ed4e0abd1d3035dcb6905a79fb`
+did not describe this summary. Keep both failures. The [unit test](../tests/test_track20_households.py)
+rebuilds both summaries from the same expected agents and those three
+component digests. It uses the checked cohort manifest as parent and
+hashes the native population after removing the file-only path.
+
+The temporary copies are deleted on exit. Retain only the scenario,
+provider revisions and hashes with the aggregate checks. The consumer
+constructs these files for this exercise. Neither upstream API has to
+read a file directly. This does not qualify general file interchange
+or relax the protection of either example.
+
 ## Typed household calls
 
 Each replay makes 39 calls to two locked providers. Eleven row fits,
@@ -111,7 +156,7 @@ Syspop builds three populations and one activity diary. An independent
 trace of direct calls fixes the ordered method and the
 canonical SHA-256 digests of the arguments and result of every call.
 The SHA-256 of that full sequence is
-`d77652861e50788395c11e602aecc31f4021a0c8bdf2d2c17a54ad6b6383bba3`.
+`b9e5d4c861e05b6a657abb1ee0fe97118917f929ac20d1a2bf04a02099f84a79`.
 
 On the consumer side, each request and reply has a canonical JSON
 [manifest](../tests/interop/households.schema.json), a line feed and
@@ -163,9 +208,9 @@ offline in fresh temporary directories. Both extensions use the
 consumer interpreter. The new argument is required with
 `--provider-root`. Earlier summaries retain their historical scope.
 Require identical output and the reviewed aggregate replay digest
-`57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638`.
+`2440c1751a062c7324577cf48b5765485035e4319c8f1e44fa6f6dbccebc0c7b`.
 This digest detects change. The independent counts and diary checks
-establish the bounded behaviour. No individual rows leave memory.
+establish the bounded behaviour. No individual rows remain in the evidence.
 
 [Receiving](../.github/workflows/track20-dapane-discount-receiving.yml)
 retains the summary and diagnostic log, including failed attempts. A

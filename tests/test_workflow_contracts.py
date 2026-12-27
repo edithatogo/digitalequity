@@ -479,12 +479,13 @@ class MaintenanceProfileTests(unittest.TestCase):
                 self.assertEqual(opts["persist-credentials"], "false")
                 if "repository" in opts:
                     if opts["repository"] in ("edithatogo/populate", "edithatogo/Syspop"):
-                        self.assertEqual(opts["sparse-checkout"], "crates")
+                        self.assertEqual(opts["sparse-checkout"].splitlines(), ["crates", "schemas"])
                     pins[opts["repository"]] = opts["ref"]
         self.assertEqual(pins, sources)
         paths = spec["on"]["pull_request"]["paths"]
         for name in ("tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
                      "tests/interop/households.py", "tests/interop/households.schema.json",
+                     "tests/interop/shared_cohort.py",
                      "tests/test_track20_households.py", "frontier/provider_ipc.py",
                      "frontier/kairos_populate_fnq_twin.py", "requirements-outcomes.txt"):
             self.assertIn(name, paths)

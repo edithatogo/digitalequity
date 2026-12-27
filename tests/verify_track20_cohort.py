@@ -27,8 +27,10 @@ import verify_track20_kairos as kairos
 from frontier import kairos_populate_fnq_twin as twin
 from interop import dispatch
 from interop import households as wire
+from interop import shared_cohort as files
 
-TRACE = "d77652861e50788395c11e602aecc31f4021a0c8bdf2d2c17a54ad6b6383bba3"
+REPLAY = "2440c1751a062c7324577cf48b5765485035e4319c8f1e44fa6f6dbccebc0c7b"
+TRACE = "b9e5d4c861e05b6a657abb1ee0fe97118917f929ac20d1a2bf04a02099f84a79"
 
 PINS = {
     "populate": ("88024d12691a0284a912bd4aef2b55e8ba138593",
@@ -145,7 +147,7 @@ def verify_shared(population, key):
               "facility limit or unmet demand changed")
 
 
-def shared_areas(pop, simulator, trace):
+def shared_areas(pop, simulator, trace, root):
     # Same held fixture as the two providers' stage_a_population_interop tests.
     rows = [dict(area_id=a, age_group=g) for a, g in product("AB", ("child", "adult"))]
     expected = [3, 1, 1, 3]
@@ -162,15 +164,22 @@ def shared_areas(pop, simulator, trace):
     check(counts == expected, "joint counts changed")
     strata = [dict(stratum_id=r["area_id"] + "-" + r["age_group"], count=n, **r)
               for r, n in zip(rows, counts, strict=True)]
-    key = stamp(strata)
+    manifest = dict(fit["receipt"], producer="populate-core", seed=SEED, draw_id=0, row_count=4,
+                    dimensions=["area_id", "age_group"], integerized=True, arrow_payload_path="cohort.arrow")
+    header, strata = files.transfer(root, PINS, "cohort", manifest, strata)
+    key = stamp(header)
     cohort = dict(upstream_cohort_sha256=key, strata=strata,
-                  public_promotion_hold=fit["receipt"]["public_promotion_hold"])
+                  public_promotion_hold=header["public_promotion_hold"])
     facilities = [dict(facility_id=label, kind=kind, area_id="A", capacity=n)
                   for label, kind, n in (("school-zero", "school", 0), ("school-one", "school", 1),
                                          ("work-two", "work", 2), ("space-three", "shared_space", 3))]
     population = wire.call(PINS, trace, simulator, "build_agent_population_json", cohort, facilities, 2, SEED)
-    verify_shared(population, key)
-    return dict(strata=key, held=True, population=stamp(population))
+    meta = dict(population["manifest"], arrow_payload_path="agent_population.arrow")
+    header, agents = files.transfer(root, PINS, "agent_population", meta, population["agents"])
+    del header["arrow_payload_path"]
+    recovered = dict(manifest=header, agents=agents)
+    verify_shared(recovered, key)
+    return dict(manifest=key, held=True, population=stamp(recovered))
 
 
 def household_checks(pop, trace):
@@ -403,7 +412,7 @@ def reference_diary(agents):
     return slots
 
 
-def replay(pop, simulator, binary):
+def replay(pop, simulator, binary, root):
     trace = []
     open_case = exchange(pop, simulator, False, binary, trace)
     events = open_case.pop("events")
@@ -413,7 +422,7 @@ def replay(pop, simulator, binary):
           patch.object(module, "schedule_diary", wraps=schedule_diary) as dispatch,
           patch.object(simulator, "build_activity_diary_json", wraps=simulator.build_activity_diary_json) as native):
         held = exchange(pop, simulator, True, binary, trace)
-        shared = shared_areas(pop, simulator, trace)
+        shared = shared_areas(pop, simulator, trace, root)
         local.assert_not_called()
         native.assert_not_called()
         dispatch.assert_not_called()
@@ -425,7 +434,8 @@ def replay(pop, simulator, binary):
 def receipt():
     sources = [*dispatch.SOURCES, HERE, SCHEMA, DIARY_SCHEMA, kairos.HERE, kairos.DIARY,
                ROOT / "frontier/kairos_populate_fnq_twin.py", ROOT / "frontier/provider_ipc.py",
-               HERE.parent / "test_track20_households.py", Path(wire.__file__), wire.SCHEMA]
+               HERE.parent / "test_track20_households.py", Path(wire.__file__), wire.SCHEMA,
+               Path(files.__file__)]
     for path in sources:
         committed = subprocess.check_output(["git", "show", "HEAD:" + str(path.relative_to(ROOT))], cwd=ROOT)
         check(committed == path.read_bytes(), "cohort receipt mismatch with committed driver or inputs")
@@ -437,7 +447,7 @@ def receipt():
                                "format": "arrow_ipc_stream", "public_promotion_hold": True},
         "providers": {k: {"revision": rev, "lock_sha256": lock} for k, (rev, lock) in PINS.items()},
         "rustc": "1.100.1", "pyarrow": "27.0.0", "replays": 2,
-        "replay_sha256": "57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638",
+        "replay_sha256": REPLAY,
         "kairos": {
             "revision": twin.KAIROS_PINNED_REVISION, "lock_sha256": kairos.LOCK_SHA256, "rustc": "1.99.1",
             "events": 300, "protected_scheduled": False, "schema": "kairo_ecs.event_log.v2",
@@ -448,6 +458,8 @@ def receipt():
         "shared_areas": {"agents": 8, "households": 4, "protected": True, "diary_generated": False,
                          "school_assignments": 1, "work_assignments": 2, "shared_assignments": 3},
         "failed_fits_withheld": 4,
+        "held_file_checks": {"bindings": files.BINDINGS, "files_per_replay": 4, "cohort_rows": 4,
+                             "agent_rows": 8, "public_promotion_hold": True},
         "household_panels": 5, "cells_per_panel": 48, "integerisation_equivalent": False,
         "synthetic_agents": 100, "households": 50, "hourly_slots": 300, "protected_diary_generated": False,
         "epistemic_class": "modelled_scenario", "empirical_status": "not_estimable",
@@ -455,18 +467,36 @@ def receipt():
     }
 
 
+def compare_replays(first, second, expected):
+    left, right = stamp(first), stamp(second)
+    print("Cohort replay digests", left, right, file=sys.stderr)
+    check(left == right and first == second, "two cohort replays differ")
+    check(first["shared"] == {
+        "manifest": files.BINDINGS["cohort"]["manifest_sha256"], "held": True,
+        "population": "da9ef639b96341cec834bebebae60b72ce78dfc752de1b3b4a7012bbb6427369",
+    }, "held population summary changed")
+    # The 100-person cases and all fits must still reproduce #267. Only the
+    # eight-person case changed parent from the strata to the file manifest.
+    previous = dict(strata="1721a273e2a7ab1f43dbc39e7d434396016b565c38e8041964a6fc19af2a30a9",
+                    held=True, population="56e0f7ee8902a3984dddb0bfae65b4cc8f750747af5163275cb0cd482d16c896")
+    check(stamp(dict(first, shared=previous)) ==
+          "57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638",
+          "prior cohort comparison changed")
+    check(left == expected, "cohort replay differs from the reviewed digest")
+
+
 def verify(root, scheduler):
     kairos.checked_provider(scheduler)
     with TemporaryDirectory() as temp:
         pop, simulator = [build(n, root, Path(temp) / n) for n in PINS]
         binary = kairos.build(scheduler, Path(temp) / "kairos", source=kairos.DIARY)
-        first, events = replay(pop, simulator, binary)
-        second, replayed = replay(pop, simulator, binary)
+        first, events = replay(pop, simulator, binary, root)
+        second, replayed = replay(pop, simulator, binary, root)
     kairos.checked_provider(scheduler)
     for name, pin in PINS.items():
         check_tree(root / name, pin)
     result = receipt()
-    check(first == second and stamp(first) == result["replay_sha256"], "provider replay differs")
+    compare_replays(first, second, result["replay_sha256"])
     hashes = {key: result["kairos"][key] for key in ("manifest_sha256", "stream_sha256", "replay_sha256")}
     check(events == replayed == hashes,
           "unexpected Kairos diary replay")
