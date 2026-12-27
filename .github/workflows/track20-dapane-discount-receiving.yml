@@ -334,7 +334,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: edithatogo/populate
-          ref: 677760ec781889c6d6b6b6cc4a09969dab4b9602
+          ref: 88024d12691a0284a912bd4aef2b55e8ba138593
           path: .providers/populate
           sparse-checkout: crates
           persist-credentials: false
@@ -342,7 +342,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: edithatogo/Syspop
-          ref: 1a926b52de175fbb2d93ef0aba8c5693b0475997
+          ref: f6d5b84ce48a2b61ef74b899ac029022748d0435
           path: .providers/Syspop
           sparse-checkout: crates
           persist-credentials: false

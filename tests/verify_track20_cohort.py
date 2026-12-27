@@ -28,12 +28,12 @@ from frontier import kairos_populate_fnq_twin as twin
 from interop import dispatch
 from interop import households as wire
 
-TRACE = "6a9519fb260ae9a4a6c6953f3d06cdb3ea4bb15d0acb8f4acb845c8c5f71eade"
+TRACE = "d77652861e50788395c11e602aecc31f4021a0c8bdf2d2c17a54ad6b6383bba3"
 
 PINS = {
-    "populate": ("677760ec781889c6d6b6b6cc4a09969dab4b9602",
+    "populate": ("88024d12691a0284a912bd4aef2b55e8ba138593",
                  "7aef255e334c6f53b0654fad07bcf4e6420eef982eb7aa534d756430684824e2"),
-    "Syspop": ("1a926b52de175fbb2d93ef0aba8c5693b0475997",
+    "Syspop": ("f6d5b84ce48a2b61ef74b899ac029022748d0435",
                "0c2cfafcba21e7170a0bd9707b98b189290e836d6b61180a3d1135c0ef53020c"),
 }
 TAGS = dict(schema_version=1, medallion_layer="silver", epistemic_class="modelled_scenario")
@@ -110,6 +110,69 @@ def verify_fit(result, expected, protected):
     check(all(abs(w - exact) <= 1e-8 for w, exact in zip(weights, expected, strict=True)), "cell mismatch")
 
 
+def verify_failed(result):
+    receipt = result["receipt"]
+    check(receipt["converged"] is False and receipt["public_promotion_hold"] is True,
+          "unconverged fit must stay on hold")
+
+
+def verify_shared(population, key):
+    """Check the two-area witness before any use of an agent or a place."""
+    agents = population["agents"]
+    layers = ["base_pop", "household", "school", "work", "shared_space", "address"]
+    # Reproduce the pinned Rust struct order for the provider's own output digest.
+    keys = ("agent_id", "area_id", "age_group", "household_id", "school_id",
+            "workplace_id", "shared_space_id", "address_id")
+    check(len(agents) == 8 and all(set(agent) == set(keys) for agent in agents), "expected eight agents")
+    native = [{k: a[k] for k in keys} for a in agents]
+    output = digest(json.dumps(native, separators=(",", ":"), allow_nan=False).encode())
+    meta = dict(**TAGS, upstream_cohort_sha256=key, seed=SEED, agent_count=8, household_count=4,
+                assigned_layers=layers, public_promotion_hold=True, output_sha256=output)
+    check(encode(population["manifest"]) == encode(meta), "held population metadata")
+    # Rows arrive by area, then age group. Household indices must continue across ages.
+    for i, agent in enumerate(agents):
+        area = "AB"[i // 4]
+        group = "child" if i in (0, 1, 2, 4) else "adult"
+        location = f"{area}:{i % 4 // 2}"
+        check(type(agent["agent_id"]) is int and agent["agent_id"] == i
+              and agent["area_id"] == area and agent["age_group"] == group
+              and agent["household_id"] == "hh:" + location and agent["address_id"] == "addr:" + location,
+              "shared-area population changed")
+        check(agent["school_id" if group == "adult" else "workplace_id"] is None, "wrong facility type")
+    for field, place, count in (("school_id", "school-one", 1), ("workplace_id", "work-two", 2),
+                                ("shared_space_id", "space-three", 3)):
+        check(Counter(a[field] for a in agents) == {place: count, None: 8 - count},
+              "facility limit or unmet demand changed")
+
+
+def shared_areas(pop, simulator, trace):
+    # Same held fixture as the two providers' stage_a_population_interop tests.
+    rows = [dict(area_id=a, age_group=g) for a, g in product("AB", ("child", "adult"))]
+    expected = [3, 1, 1, 3]
+    targets = [dict(keys=[r["area_id"], r["age_group"]], target=n)
+               for r, n in zip(rows, expected, strict=True)]
+    constraints = [dict(dimensions=["area_id", "age_group"], targets=targets)]
+    spec = dict(schema_version=1, seed=SEED, max_iterations=100, tolerance=1e-9,
+                total_population_target=8, protected_strata_present=True)
+    fit = wire.call(PINS, trace, pop, "synthesize_ipf_json", rows, constraints, spec)
+    verify_fit(fit, expected, True)
+    check(fit["weights"] == expected and stamp(fit["weights"]) == fit["receipt"]["output_sha256"],
+          "shared weights or digest changed")
+    counts = wire.call(PINS, trace, pop, "integerize_trs_json", fit["weights"], SEED)
+    check(counts == expected, "joint counts changed")
+    strata = [dict(stratum_id=r["area_id"] + "-" + r["age_group"], count=n, **r)
+              for r, n in zip(rows, counts, strict=True)]
+    key = stamp(strata)
+    cohort = dict(upstream_cohort_sha256=key, strata=strata,
+                  public_promotion_hold=fit["receipt"]["public_promotion_hold"])
+    facilities = [dict(facility_id=label, kind=kind, area_id="A", capacity=n)
+                  for label, kind, n in (("school-zero", "school", 0), ("school-one", "school", 1),
+                                         ("work-two", "work", 2), ("space-three", "shared_space", 3))]
+    population = wire.call(PINS, trace, simulator, "build_agent_population_json", cohort, facilities, 2, SEED)
+    verify_shared(population, key)
+    return dict(strata=key, held=True, population=stamp(population))
+
+
 def household_checks(pop, trace):
     # Closed-form product margins are independent of either implementation's sweeps.
     parts = {
@@ -145,7 +208,7 @@ def household_checks(pop, trace):
         tested.append(fit)
     for subset, limit in [(sparse, 1), (sparse[::2], 4)]:
         for fit in fits(pop, subset, margins, 10, trace=trace, limit=limit):
-            check(fit["receipt"]["converged"] is False, "false convergence")
+            verify_failed(fit)
             tested.append(fit)
     check(wire.call(PINS, trace, pop, "integerize_trs_json", [1.9, 2.1, 1.9, 2.1], SEED) == [1, 2, 2, 3],
           "seeded TRS drift")
@@ -270,7 +333,7 @@ def exchange(pop, simulator, protected, binary, trace):
         check(fit["weights"] == expected, "nonintegral fixture")
     counts = wire.call(PINS, trace, pop, "integerize_trs_json", row["weights"], SEED)
     check(counts == expected, "integral counts changed")
-    # Four distinct partitions. Syspop restarts household indices per stratum.
+    # Keep the original four distinct areas for the 100-person diary.
     strata = [dict(stratum_id=f"sX{i}", area_id=f"X{i}", age_group=r["age"], count=n)
               for i, (r, n) in enumerate(zip(rows, counts, strict=True))]
     fields = pa.schema([pa.field(k, dtype, nullable=False) for k, dtype in (
@@ -350,12 +413,13 @@ def replay(pop, simulator, binary):
           patch.object(module, "schedule_diary", wraps=schedule_diary) as dispatch,
           patch.object(simulator, "build_activity_diary_json", wraps=simulator.build_activity_diary_json) as native):
         held = exchange(pop, simulator, True, binary, trace)
+        shared = shared_areas(pop, simulator, trace)
         local.assert_not_called()
         native.assert_not_called()
         dispatch.assert_not_called()
     fitted = household_checks(pop, trace)
-    check(len(trace) == 36 and stamp(trace) == TRACE, "household request or response changed")
-    return dict(fitting=fitted, open_case=open_case, protected=held), events
+    check(len(trace) == 39 and stamp(trace) == TRACE, "household request or response changed")
+    return dict(fitting=fitted, open_case=open_case, protected=held, shared=shared), events
 
 
 def receipt():
@@ -369,11 +433,11 @@ def receipt():
         "status": "passed", "slice_id": "TRACK-20-PR-3",
         "consumer_revision": revision(ROOT), "consumer_python": platform.python_version(),
         "source_sha256": {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in sources},
-        "household_exchange": {"schema": wire.VERSION, "calls_per_replay": 36, "trace_sha256": TRACE,
+        "household_exchange": {"schema": wire.VERSION, "calls_per_replay": 39, "trace_sha256": TRACE,
                                "format": "arrow_ipc_stream", "public_promotion_hold": True},
         "providers": {k: {"revision": rev, "lock_sha256": lock} for k, (rev, lock) in PINS.items()},
         "rustc": "1.100.1", "pyarrow": "27.0.0", "replays": 2,
-        "replay_sha256": "21a5be3511418ae707a2d40728e16640905e8794eb7f21e576b88e79ec44da52",
+        "replay_sha256": "57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638",
         "kairos": {
             "revision": twin.KAIROS_PINNED_REVISION, "lock_sha256": kairos.LOCK_SHA256, "rustc": "1.99.1",
             "events": 300, "protected_scheduled": False, "schema": "kairo_ecs.event_log.v2",
@@ -381,6 +445,9 @@ def receipt():
             "manifest_sha256": DIARY_RUN, "stream_sha256": EVENT_STREAM,
             "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e",
         },
+        "shared_areas": {"agents": 8, "households": 4, "protected": True, "diary_generated": False,
+                         "school_assignments": 1, "work_assignments": 2, "shared_assignments": 3},
+        "failed_fits_withheld": 4,
         "household_panels": 5, "cells_per_panel": 48, "integerisation_equivalent": False,
         "synthetic_agents": 100, "households": 50, "hourly_slots": 300, "protected_diary_generated": False,
         "epistemic_class": "modelled_scenario", "empirical_status": "not_estimable",
@@ -418,8 +485,9 @@ if __name__ == "__main__":
         parser.error("supply --provider-root and --kairos-root together")
     check(platform.python_version() == "3.15.1", "requires Python 3.15.1")
     if args.check_receipt is not None:
-        check(args.check_receipt.read_bytes() == (json.dumps(receipt(), indent=2) + "\n").encode(),
-              "cohort receipt mismatch")
+        raw = args.check_receipt.read_bytes()
+        check(raw == (json.dumps(receipt(), indent=2) + "\n").encode(), "cohort receipt mismatch")
+        print("Checked cohort receipt", digest(raw))
     elif args.wheel_pins:
         from tools.verify_python_wheels import locked_packages
         packages = locked_packages(ROOT)
