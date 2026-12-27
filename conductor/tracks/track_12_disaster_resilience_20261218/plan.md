@@ -286,7 +286,10 @@ integrator; this contribution updates Track 12 local records only.
   earlier catalogue differed twice, so the combined jobs failed.
 - [!] Recover the exact catalogue for 2023–24. Review any replacement
   separately. Keep the earlier qualification and both original locks.
-  - [~] Review the [other observed catalogue edition](../../../docs/archive-packet-checks.md#alternative-jasper-catalogue)
+  - [!] Review the [other observed catalogue edition](../../../docs/archive-packet-checks.md#alternative-jasper-catalogue)
     separately. Require its precise bytes, reporting year, issuer and a
     direct reference to the original report before checking that report
     on manual main. Do not substitute it in the historical replay.
+    [Both checks](../../verification/track12-catalogue-review-20261227/README.md)
+    received 25,337 bytes. Each digest differed from both registered
+    values and from the other run. Neither requested the PDF.
