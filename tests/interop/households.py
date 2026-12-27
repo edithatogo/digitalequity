@@ -13,6 +13,7 @@ VERSION = "dhe.household.exchange.v1"
 METHODS = {
     "synthesize_credal_ensemble_json": ("populate", 3, 4),
     "synthesize_ipf_json": ("populate", 3, 3),
+    "synthesize_ipu_json": ("populate", 4, 4),
     "synthesize_ipf_columnar_json": ("populate", 3, 3),
     "integerize_trs_json": ("populate", 1, 2),
     "build_agent_population_json": ("Syspop", 2, 4),

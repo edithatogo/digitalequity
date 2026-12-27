@@ -1505,6 +1505,8 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "tests/verify_track20_people.py",
+            "tests/test_track20_people.py",
             "tests/verify_track20_draws.py",
             "tests/interop/draws.schema.json",
             "tests/test_track20_draws.py",

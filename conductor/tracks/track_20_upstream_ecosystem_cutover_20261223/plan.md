@@ -133,6 +133,11 @@ passing interop parity receipt verified).
     to the paired welfare and information checks. Keep the 34 draw
     identities and both boundary cases separate from the 32-state
     decision comparison. Do not release either population.
+  - [~] Verify household and person margins together on two synthetic
+    areas with [iterative proportional updating](../../../docs/household-person-fit.md).
+    Check the exact integer solutions and assigned households under
+    the pinned providers. Withhold nonconvergent and ambiguous fits.
+    Keep the held examples out of diaries and scheduling.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.
