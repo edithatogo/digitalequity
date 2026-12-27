@@ -247,6 +247,25 @@ class Track17DapaneAndPr2aTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         wire.unpack(name, pin, packet, prior)
 
+    def test_all_ledger_digests_require_exactly_64_lowercase_hex_characters(self):
+        from frontier import dapane_exchange as wire
+
+        binary = "f" * 64
+        for method in wire.OPERATIONS:
+            for parent in (None, wire.ipc.digest({"test": 1})):
+                packet = wire.packet(method, binary, {"amount": "12.50"}, parent)
+                line, body = packet.split(b"\n", 1)
+                valid = json.loads(line)
+                validator = wire.validator()
+                validator.validate(valid)
+                for field in ("provider_binary_sha256", "ipc_sha256", "payload_sha256", "request_sha256"):
+                    for value in (valid[field] + "\n", "F" * 64, "f" * 63, "f" * 65, "g" * 64):
+                        bad = {**valid, field: value}
+                        with self.subTest(method=method, reply=bool(parent), field=field, value=value):
+                            self.assertFalse(validator.is_valid(bad))
+                            with self.assertRaises(ValueError):
+                                wire.unpack(method, binary, wire.ipc.encode(bad) + b"\n" + body, parent)
+
     def test_ledger_manifest_cannot_be_overridden_by_batch_metadata(self):
         import pyarrow as pa
         from frontier import dapane_exchange as wire
