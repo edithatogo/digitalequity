@@ -44,11 +44,12 @@ own counts of 2,183 and 1,899, respectively.
 
 For the [two-member households](../../../docs/household-person-fit.md)
 independent enumeration of all 128 labelled assignments produced 20
-pairs of child counts across two areas. Test each ordering of the four
-types. In the 24 cases with an acceptable fit, the counts had a unique
-whole solution. The population comparison checked all 336 person
-assignments. These rows were held and ephemeral. No diary or event
-scheduling followed.
+pairs of child counts across two areas. For each pair the driver tested
+the four household types in their original order and in reverse.
+Twelve pairs had a unique whole solution and passed in both orders,
+giving 24 accepted fits. The population comparison checked all 336
+person assignments. These rows were held and ephemeral. No diary or
+event scheduling followed.
 
 The 16 boundary fits missed the residual limit at 128 iterations,
 despite feasible whole counts. Conversely, a converged pooled fit
