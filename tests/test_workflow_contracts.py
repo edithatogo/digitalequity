@@ -71,11 +71,34 @@ class ContinuationContractTests(unittest.TestCase):
 
 
 class MaintenanceProfileTests(unittest.TestCase):
+    def test_study03_uses_the_verified_dapane_and_voiage_pair(self):
+        wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        for path in ("tools/study03_thresholds.py", "tests/test_study03_thresholds.py",
+                     "tests/verify_study03_investment.py",
+                     "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md"):
+            self.assertIn(path, flow["on"]["pull_request"]["paths"])
+        job = flow["jobs"]["discount-parity"]
+        self.assertEqual(job["env"]["DHE_VOIAGE_ROOT"], "${{ github.workspace }}/.provider-voiage")
+        scripts = [step["run"] for step in job["steps"] if "run" in step]
+        study, = [i for i, s in enumerate(scripts) if "tests/verify_study03_investment.py" in s]
+        for driver in ("tests/verify_track20_dapane_discount_interop.py", "tests/verify_track20_voiage_cli.py"):
+            index, = [i for i, s in enumerate(scripts) if driver in s]
+            self.assertLess(index, study)
+        for line in (
+            'export DHE_DAPANE_ROOT="$PWD/.provider-dapane"',
+            'export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"',
+            'export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d\' \' -f1)"',
+            'bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study03.json" stdout',
+            "python -I -B tests/verify_study03_investment.py --offline",
+        ):
+            self.assertIn(line, scripts[study])
+
     def test_parity_jobs_preserve_partial_results_and_diagnostics_on_failure(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         jobs = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]
         for name, outputs in (
-            ("discount-parity", ["dapane-discount", "voiage-evppi"]),
+            ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer"]),
             ("kairos-parity", ["kairos-schedules"]),
@@ -95,6 +118,36 @@ class MaintenanceProfileTests(unittest.TestCase):
                 check, = [s["run"] for s in steps if f"/track20-{label}.json" in s.get("run", "")]
                 self.assertIn("set -euo pipefail", check)
                 self.assertIn("bash tests/interop/record_parity.sh", check)
+
+    def test_voiage_cli_runs_the_pinned_synthetic_consumer(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        plan = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for name in ("frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
+                     "tests/verify_track20_voiage_cli.py"):
+            self.assertIn(name, plan["on"]["pull_request"]["paths"])
+        steps = plan["jobs"]["discount-parity"]["steps"]
+        checkout, = [s["with"] for s in steps if s.get("with", {}).get("repository") == "edithatogo/voiage"]
+        self.assertEqual(checkout["ref"], "e69341fa6e38c41a9f7fa4b8ea094c699041c24d")
+        command, = [s["run"] for s in steps if "tests/verify_track20_voiage_cli.py" in s.get("run", "")]
+        self.assertIn("python -I -B tests/test_track17_voiage_analytics.py -v", command)
+        self.assertIn("python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage",
+                      command)
+
+        job = plan["jobs"]["discount-parity"]
+        self.assertEqual(job["env"], {
+            "DHE_VOIAGE_ROOT": "${{ github.workspace }}/.provider-voiage",
+            "DHE_VOIAGE_REFERENCE": "${{ github.workspace }}/.reference-dapane",
+            "DHE_VOIAGE_CAPTURE_FRACTION": "0.25",
+        })
+        ref, = [s["with"] for s in steps if s.get("with", {}).get("path") == ".reference-dapane"]
+        self.assertEqual(ref["repository"], "edithatogo/digitalequity")
+        self.assertEqual(ref["ref"], "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e")
+        self.assertEqual(ref["persist-credentials"], "false")
+        sync, = [i for i, s in enumerate(steps) if "uv sync" in s.get("run", "")]
+        figures, = [i for i, s in enumerate(steps) if "test_track18_epistemic_figures.py" in s.get("run", "")]
+        self.assertGreater(figures, sync)
+        self.assertIn("python -I -B tests/test_track18_epistemic_figures.py", command)
+        self.assertIn("--only-binary=:all: --require-hashes -r requirements-outcomes.txt", command)
 
     def test_dapane_migration_keeps_an_independent_benchmark(self):
         wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
@@ -485,6 +538,121 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(upload["with"]["path"],
                          "${{ runner.temp }}/study01-support-evidence/")
 
+    def test_workforce_references_use_only_the_four_pinned_captures(self):
+        from dataclasses import replace
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        source = "conductor/verification/track-09-source-followup-20261220/workforce-research.json"
+        wf = verify.ROOT / ".github/workflows/publish-hf.yml"
+        flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        self.assertIn(source, flow["on"]["pull_request"]["paths"])
+        raw = (verify.ROOT / source).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), reader.WORKFORCE_SHA)
+        items = {row["id"]: row for row in json.loads(raw)["sources"]}
+        rows = reader.workforce_references()
+        self.assertEqual([r.name for r in rows], [
+            "HWD_RIGHTS", "NHWDS_METHODS", "HWD_MEDICAL_SUMMARY", "HWD_ALLPROFESSION_STATE"])
+        self.assertEqual([r.kind for r in rows], ["terms", "support", "support", "support"])
+        self.assertEqual([r.size for r in rows], [22182, 1274605, 29131, 37086])
+        for row in rows:
+            entry = items[row.name]
+            self.assertEqual((row.url, row.size, row.digest),
+                             (entry["url"], entry["captured_bytes"], entry["sha256"]))
+            args = reader.command(row, Path("response"))
+            self.assertTrue(row.url.startswith("https://hwd.health.gov.au/"))
+            self.assertEqual(args[args.index("--max-redirs") + 1], "0")
+        with (tempfile.TemporaryDirectory() as temp, patch.dict(reader.os.environ, {}, clear=True),
+              patch.object(reader, "fetch") as fetch):
+            root = Path(temp)
+            with self.assertRaises(ValueError):
+                reader.main("hwd-references")
+            for bad in (rows[::-1], rows[:-1], rows + rows[-1:], rows[1:],
+                        [*rows[:-1], replace(rows[-1], url="https://example.invalid")],
+                        [replace(rows[0], digest="a" * 64), *rows[1:]]):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt", {"source": "hwd-references"}, root)
+            with self.assertRaises(ValueError):
+                reader.observe(rows[-1], root, screen="hwd-references")
+            with patch.object(reader, "ROOT", root):
+                (root / source).parent.mkdir(parents=True)
+                (root / source).write_bytes(raw + b"\n")
+                with self.assertRaises(ValueError):
+                    reader.workforce_references()
+            fetch.assert_not_called()
+
+    def test_malformed_status_must_not_escape_the_transport(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        rows = reader.workforce_references()
+        for status in (b"not-a-status", b"\xff", b"", b"200\n", b"200:0", b"2 0", b"2000"):
+            with (self.subTest(status=status), tempfile.TemporaryDirectory() as temp,
+                  patch.object(reader, "fetch", return_value=subprocess.CompletedProcess([], 0, status)) as get):
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                self.assertEqual(reader.check(rows, receipt, {"source": "hwd-references"}, root), 1)
+                get.assert_called_once()
+                result = json.loads(receipt.read_bytes())
+                self.assertEqual(result["status"], "workforce_notice_unverified")
+                self.assertIs(result["terms_exact"], False)
+                self.assertIs(result["support_exact"], None)
+                self.assertEqual(len(result["observations"]), 1)
+                row = result["observations"][0]
+                self.assertEqual(row["error"], "invalid_http_summary")
+                self.assertNotIn("http_status", row)
+                self.assertNotIn("not-a-status", receipt.read_text())
+
+    def test_workforce_notice_precedes_three_opaque_document_checks(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        refs = reader.workforce_references()
+        contents = [f"synthetic reference {i}, with no staff data".encode() for i in range(4)]
+        rows = [reader.Asset(row.name, row.kind, "https://example.invalid/" + row.name,
+                             len(raw), hashlib.sha256(raw).hexdigest())
+                for row, raw in zip(refs, contents, strict=True)]
+        for failure in (None, "deadline", "changed", "error", "missing", 1, 2, 3):
+            calls = []
+
+            def fetch(row, output):
+                i = rows.index(row)
+                calls.append(i)
+                if i == 0 and failure == "deadline":
+                    raise subprocess.TimeoutExpired("curl", 1)
+                if i == 0 and failure == "error":
+                    return subprocess.CompletedProcess([], 22, b"403")
+                if i == 0 and failure == "missing":
+                    return subprocess.CompletedProcess([], 0, b"200")
+                altered = (i == 0 and failure == "changed") or i == failure
+                output.write_bytes((b"X" + contents[i][1:]) if altered else contents[i])
+                return subprocess.CompletedProcess([], 0, b"200")
+
+            with (self.subTest(failure=failure), tempfile.TemporaryDirectory() as temp,
+                  patch.object(reader, "workforce_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch)):
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                code = reader.check(rows, receipt, {"source": "hwd-references"}, root)
+                blocked = isinstance(failure, str)
+                self.assertEqual(calls, [0] if blocked else [0, 1, 2, 3])
+                self.assertEqual(list(root.iterdir()), [receipt])
+                text = receipt.read_text()
+                self.assertNotIn("synthetic reference", text)
+                self.assertNotIn("https://", text)
+                data = json.loads(text)
+                self.assertEqual(len(data["observations"]), len(calls))
+                self.assertIs(data["terms_exact"], not blocked)
+                self.assertIs(data["support_exact"], None if blocked else failure is None)
+                self.assertEqual(data["workforce_lock_sha256"], reader.WORKFORCE_SHA)
+                self.assertEqual(code, int(failure is not None))
+                self.assertEqual(data["status"], "workforce_notice_unverified" if blocked else
+                                 "workforce_references_only" if failure is None else "packet_incomplete_or_changed")
+                for field in ("source_exact", "analytical_admission", "publication_authorised",
+                              "redistribution_authorised", "staffing_estimated", "common_period_verified"):
+                    self.assertIs(data[field], False)
+                self.assertEqual(data["hub_bytes_uploaded"], 0)
+
     def test_jasper_annual_cli_agreement_still_requires_native_replay(self):
         from dataclasses import replace
         from unittest.mock import patch
@@ -625,7 +793,9 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
-                                             "adii-fnq", "adii-references", "qld-ed-editions", "jasper-health"])
+                                             "hwd-references",
+                                             "adii-fnq", "adii-references", "qld-ed-editions",
+                                             "qld-ed-layouts", "jasper-health"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -661,7 +831,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
-                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions", "jasper-health")) + ")")
+                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
+                                                    "qld-ed-layouts", "jasper-health")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -706,6 +877,21 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(files["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'qld-ed-editions'")
         self.assertEqual(files["run"], "python -I -B tools/verify_ed_editions.py")
         self.assertNotIn("env", files)
+        for watched in ("tools/verify_ed_layouts.py",
+                        "tests/test_ed_activity.py",
+                        "tools/ed_activity.py",
+                        "tools/edition_bytes.py",
+                        "conductor/verification/track22-ed-files-20261226/decision.json",
+                        "requirements-description.txt"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        layouts, = [s for s in steps if "tools/verify_ed_layouts.py" in s.get("run", "")]
+        self.assertEqual(layouts["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'qld-ed-layouts'")
+        self.assertNotIn("env", layouts)
+        self.assertEqual(layouts["run"].splitlines(), [
+            "set -euo pipefail",
+            "python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt",
+            "python -I -B tools/verify_ed_layouts.py",
+        ])
         report = "tools/verify_jasper_reports.py"
         for watched in ("tools/jasper_restoration.py",
                         "tools/edition_bytes.py",
