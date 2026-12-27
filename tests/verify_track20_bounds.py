@@ -16,8 +16,10 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from frontier import quasi_experimental_frontier as local
+from tests.interop.bounds_worker import read_file
 
 SCHEMA = ROOT / "tests/interop/bounds.schema.json"
+KNOWN = ROOT / "tests/interop/bounds-known.schema.json"
 WORKER = ROOT / "tests/interop/bounds_worker.py"
 LOCK = ROOT / "tests/interop/moderndid.lock"
 LOCK_SHA256 = "1240b102b6718c504c5f00ae6b2fcf50a836b3b473f0e0701f75ff5d3cce1813"
@@ -66,12 +68,42 @@ def enumerate_bounds(case):
     return [float(min(extremes)), float(max(extremes))]
 
 
-def compare(cases, answers):
+def known_path_radius(pair, row, radius):
+    """Check the least favourable Gaussian tail, conditional on a fixed pre-path."""
+    require(type(radius) is float and math.isfinite(radius) and radius > 0, "invalid radius")
+    left, right = pair
+    center, bias = (left + right) / 2, (right - left) / 2
+    # Standard error 1/8 and two-sided level .95. Evaluate the two
+    # excluded tails separately to avoid subtracting nearly equal CDFs.
+    sd = .125
+    def probability(r):
+        scale = sd * math.sqrt(2)
+        return 1 - .5 * (math.erfc((r - bias) / scale) + math.erfc((r + bias) / scale))
+
+    require(abs(probability(radius) - .95) < 1e-10, "wrong folded-normal probability")
+    # Tabulated standard normal quantile. This is the existing union
+    # interval for the two endpoints when the pre-path is known.
+    width = bias + sd * 1.959963984540054
+    for value, target in ((row["ci_lb"], center - width), (row["ci_ub"], center + width)):
+        require(type(value) is float and math.isfinite(value)
+                and abs(value - target) <= 1e-12, "wrong conditional endpoint")
+    excludes = (center - width > 0 or center + width < 0)
+    require(row["excludes_zero_ci"] is excludes, "wrong zero decision")
+    coverage = probability(width)
+    if bias == 0:
+        require(abs(width - radius) < 1e-10, "zero-bias radius mismatch")
+    else:
+        require(width > radius and coverage > .95, "positive bias must give a wider conservative interval")
+    return coverage, width - radius, bias == 0
+
+
+def compare(cases, answers, *, radii=None):
     require(encode(cases) == encode(design()) and type(answers) is list
             and len(answers) == len(cases), "incomplete or reordered design")
-    errors = []
+    require(radii is None or type(radii) is list and len(radii) == len(cases), "wrong radius inventory")
+    errors, checks = [], []
     empty = 0
-    for case, answer in zip(cases, answers, strict=True):
+    for index, (case, answer) in enumerate(zip(cases, answers, strict=True)):
         method, pre, post, horizon, m = case
         result = local.compute_honest_did_bounds(pre, post, .125, se_pre=0.,
                                                m_grid=[m], method=method, post_horizon=horizon)
@@ -85,19 +117,29 @@ def compare(cases, answers):
             require(answer is None and all(row[k] is None for k in (
                 "identified_set_lb", "identified_set_ub", "ci_lb", "ci_ub",
                 "excludes_zero_id_set", "excludes_zero_ci")), "incompatible pre-path has a set")
+            require(radii is None or radii[index] is None, "radius on incompatible path")
             empty += 1
             continue
+        if radii is not None:
+            checks.append(known_path_radius(expected, row, radii[index]))
         for pair in (answer, [row["identified_set_lb"], row["identified_set_ub"]]):
             require(type(pair) is list and len(pair) == 2
                     and all(type(x) in (int, float) and math.isfinite(x) for x in pair)
                     and pair[0] <= pair[1], "invalid endpoints")
             errors.extend(abs(x - y) for x, y in zip(pair, expected, strict=True))
     require(max(errors) <= 1e-9, "identified set differs from the path oracle")
-    return dict(sets=len(cases), empty_sets=empty, nonempty_sets=len(cases) - empty,
-                max_abs_error=max(errors), tolerance=1e-9)
+    result = dict(sets=len(cases), empty_sets=empty, nonempty_sets=len(cases) - empty,
+                  max_abs_error=max(errors), tolerance=1e-9)
+    if radii is not None:
+        coverage, differences, same = zip(*checks, strict=True)
+        result["known_path"] = dict(matches=sum(same), strictly_conservative=len(checks) - sum(same),
+                                    incompatible=empty, minimum_coverage=min(coverage),
+                                    maximum_coverage=max(coverage), largest_excess_radius=max(differences),
+                                    provider_probability_tolerance=1e-10, local_endpoint_tolerance=1e-12)
+    return result
 
 
-def request():
+def request(*, known_path=False):
     import pyarrow as pa
     require(pa.__version__ == "27.0.0", "consumer Arrow release changed")
     fields = pa.schema([
@@ -116,13 +158,18 @@ def request():
                   medallion_layer="gold", epistemic_class="modelled_scenario",
                   public_promotion_hold=True, design_sha256=digest(encode(cases)),
                   request_sha256=None, ipc_sha256=digest(data))
+    if known_path:
+        header.update(version=2, post_se=.125, confidence=.95, known_pre=True, response="identified_and_folded")
     return data, header
 
 
-def read_answers(table):
+def read_answers(table, *, known_path=False):
     import pyarrow as pa
-    schema = pa.schema([pa.field("id", pa.uint32(), nullable=False), pa.field("lower", pa.float64()),
-                        pa.field("upper", pa.float64())])
+    fields = [pa.field("id", pa.uint32(), nullable=False), pa.field("lower", pa.float64()),
+              pa.field("upper", pa.float64())]
+    if known_path:
+        fields.append(pa.field("folded_radius", pa.float64()))
+    schema = pa.schema(fields)
     require(table.schema.equals(schema, check_metadata=True)
             and table["id"].to_pylist() == list(range(len(design()))), "unexpected output schema or keys")
     result = []
@@ -130,10 +177,15 @@ def read_answers(table):
         lower, upper = row["lower"], row["upper"]
         require((lower is None) == (upper is None), "partially missing pair")
         result.append(None if lower is None else [lower, upper])
+    if known_path:
+        radii = table["folded_radius"].to_pylist()
+        require(all((p is None) == (r is None) for p, r in zip(result, radii, strict=True)),
+                "inconsistent radius nullability")
+        return result, radii
     return result
 
 
-def verify(source, python):
+def verify(source, python, *, known_path=False):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=source, text=True).strip()
 
@@ -147,10 +199,11 @@ def verify(source, python):
     import pyarrow as pa
     from jsonschema import Draft202012Validator
 
-    schema = json.loads(SCHEMA.read_bytes())
+    contract = KNOWN if known_path else SCHEMA
+    schema = json.loads(contract.read_bytes())
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
-    inputs, header = request()
+    inputs, header = request(known_path=known_path)
     validator.validate(header)
     with TemporaryDirectory() as folder:
         env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
@@ -158,7 +211,10 @@ def verify(source, python):
         path = Path(folder)
         (path / "input.arrow").write_bytes(inputs)
         (path / "request.json").write_bytes(encode(header))
-        completed = subprocess.run([python, "-I", "-B", WORKER], cwd=folder, env=env,
+        command = [python, "-I", "-B", WORKER]
+        if known_path:
+            command.append("--known-path-coverage")
+        completed = subprocess.run(command, cwd=folder, env=env,
                                    stdout=subprocess.PIPE, check=True, timeout=180)
         require(completed.stdout == encode(modules), "installed modules differ from pinned release")
         outputs = (path / "output.arrow").read_bytes()
@@ -166,15 +222,17 @@ def verify(source, python):
                         ipc_sha256=digest(outputs))
         validator.validate(response)
         require((path / "response.json").read_bytes() == encode(response), "detached response")
-        summary = compare(design(), read_answers(pa.ipc.open_file(pa.BufferReader(outputs)).read_all()))
-    return dict(status="passed", scope="synthetic_identified_sets_only", **HOLDS,
+        answers = read_answers(read_file(outputs), known_path=known_path)
+        summary = compare(design(), answers[0], radii=answers[1]) if known_path else compare(design(), answers)
+    scope = "synthetic_sets_and_known_path_coverage" if known_path else "synthetic_identified_sets_only"
+    return dict(status="passed", scope=scope, **HOLDS,
                 publication_authorised=False, source_admission=False, public_promotion_hold=True,
                 confidence_sets_compared=False, manski_provider_verified=False,
                 provider_retirement_authorised=False, provider="moderndid==0.4.1",
                 upstream_commit=PROVIDER, consumer_python="3.15.1", provider_python="3.14.10",
                 module_count=len(files), arrow=pa.__version__, request=header, response=response,
                 code_sha256={str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in
-                             (LOCK, WORKER, SCHEMA, Path(__file__).resolve(), Path(local.__file__))},
+                             (LOCK, WORKER, contract, Path(__file__).resolve(), Path(local.__file__))},
                 results=summary,
                 revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip())
 
@@ -185,8 +243,9 @@ if __name__ == "__main__":
     parser.add_argument("--provider-root", required=True, type=Path)
     parser.add_argument("--provider-python", required=True, type=Path)
     parser.add_argument("--check-receipt", type=Path)
+    parser.add_argument("--known-path-coverage", action="store_true")
     args = parser.parse_args()
-    result = verify(args.provider_root.resolve(), args.provider_python.absolute())
+    result = verify(args.provider_root.resolve(), args.provider_python.absolute(), known_path=args.known_path_coverage)
     receipt = json.dumps(result, indent=2, allow_nan=False) + "\n"
     if args.check_receipt:
         require(args.check_receipt.read_bytes() == receipt.encode(), "replay changed")

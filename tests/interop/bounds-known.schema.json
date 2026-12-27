@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic identified sets and folded-normal radii for known pre-treatment paths",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "role",
+    "rows",
+    "revision",
+    "medallion_layer",
+    "epistemic_class",
+    "public_promotion_hold",
+    "design_sha256",
+    "ipc_sha256",
+    "request_sha256",
+    "post_se",
+    "confidence",
+    "known_pre",
+    "response"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "role": {
+      "enum": [
+        "request",
+        "response"
+      ]
+    },
+    "rows": {
+      "const": 96
+    },
+    "revision": {
+      "const": "1c2b59220f6ccb8fbae15717136b0599396eacca"
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "design_sha256": {
+      "const": "d5e3e8cdfb3d9a5e1c928e96fe09f3f210e64d2986cfd2b98fcecf4ac51cd9cf"
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "request_sha256": {},
+    "post_se": {
+      "const": 0.125
+    },
+    "confidence": {
+      "const": 0.95
+    },
+    "known_pre": {
+      "const": true
+    },
+    "response": {
+      "const": "identified_and_folded"
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  },
+  "if": {
+    "properties": {
+      "role": {
+        "const": "request"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "request_sha256": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "request_sha256": {
+        "$ref": "#/$defs/digest"
+      }
+    }
+  }
+}

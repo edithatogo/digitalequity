@@ -122,6 +122,10 @@ passing interop parity receipt verified).
   and the local sensitivity routine. Retain empty smoothness sets when
   the pre-periods contradict the proposed restriction. This comparison
   leaves confidence set equivalence and Manski provider support open.
+  - [~] Check [known-path coverage](../../../docs/moderndid-bounds.md#known-path-coverage)
+    in the same 96 examples. Compare conservative intervals with
+    folded-normal critical values at a fixed standard error. Preserve
+    the different procedures, the 15 empty sets and all empirical holds.
   - [~] Check the [bounded treatment assumptions](../../../docs/manski-support.md)
     and missingness ranges against an independent four-mean enumeration.
     Preserve incompatible sets, protected inputs and the Stage A gate.

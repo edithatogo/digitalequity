@@ -593,6 +593,112 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     checks.compare(parameters, answers)
 
+    def test_known_pre_coverage_checks_each_folded_radius_and_local_interval(self):
+        from statistics import NormalDist
+        from tests import verify_track20_bounds as checks
+
+        cases = checks.design()
+        answers = [checks.enumerate_bounds(case) for case in cases]
+        radii = []
+        for pair in answers:
+            if pair is None:
+                radii.append(None)
+                continue
+            bias = (pair[1] - pair[0]) / 2
+            law = NormalDist(bias, 0.125)
+            lo, hi = 0., bias + 1.
+            for _ in range(64):
+                mid = (lo + hi) / 2
+                if law.cdf(mid) - law.cdf(-mid) < 0.95:
+                    lo = mid
+                else:
+                    hi = mid
+            radii.append(hi)
+        self.assertAlmostEqual(radii[0], 0.24499549806750675, places=13)
+        result = checks.compare(cases, answers, radii=radii)["known_path"]
+        self.assertEqual((result["matches"], result["strictly_conservative"], result["incompatible"]), (27, 54, 15))
+        self.assertAlmostEqual(result["minimum_coverage"], .95, places=12)
+        self.assertLessEqual(result["maximum_coverage"], .97500000001)
+        for wrong in (None, 0., -radii[0], radii[0] + 1e-6, True, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                checks.compare(cases, answers, radii=[wrong, *radii[1:]])
+        empty = radii.index(None)
+        for bad in ([], radii[:-1], radii[::-1], radii[:empty] + [0.] + radii[empty+1:]):
+            with self.assertRaises(ValueError):
+                checks.compare(cases, answers, radii=bad)
+        original = qef.compute_honest_did_bounds
+        for key, value in (("ci_lb", -1.), ("ci_ub", None), ("ci_lb", True), ("excludes_zero_ci", False)):
+            def alter(*args, **kwargs):
+                output = original(*args, **kwargs)
+                output["grid"][0][key] = value
+                return output
+            with mock.patch.object(qef, "compute_honest_did_bounds", side_effect=alter), self.assertRaises(ValueError):
+                checks.compare(cases, answers, radii=radii)
+
+    def test_bounds_interchange_requires_only_one_canonical_batch(self):
+        import pyarrow as pa
+        from tests import verify_track20_bounds as checks
+        from tests.interop import bounds_worker
+
+        def encode(table, mode):
+            labels = {"public_promotion_hold": "false", "epistemic_class": "observed"}
+            sink = pa.BufferOutputStream()
+            with pa.ipc.new_file(sink, table.schema, metadata=labels if mode == "file" else None) as writer:
+                if mode == "batch":
+                    writer.write_batch(table.to_batches()[0], custom_metadata=labels)
+                else:
+                    writer.write_table(table, max_chunksize=17 if mode == "split" else None)
+            return sink.getvalue().to_pybytes()
+
+        for known in (False, True):
+            request, _ = checks.request(known_path=known)
+            fields = [pa.field("id", pa.uint32(), nullable=False),
+                      pa.field("lower", pa.float64()), pa.field("upper", pa.float64())]
+            if known:
+                fields.append(pa.field("folded_radius", pa.float64()))
+            answers = pa.Table.from_pylist([{"id": i} for i in range(96)], schema=pa.schema(fields))
+            for read, raw in ((bounds_worker.read_file, request), (checks.read_file, encode(answers, ""))):
+                original = pa.ipc.open_file(raw).read_all()
+                self.assertTrue(read(raw).equals(original, check_metadata=True))
+                extra = original.replace_schema_metadata({"release": "approved"})
+                first = original.schema[0].with_metadata({"source": "observed"})
+                field = original.set_column(0, first, original.column(0))
+                for changed in (b"ignored?" + raw[8:], raw + b"suffix", encode(original, "file"),
+                                encode(extra, ""), encode(field, ""),
+                                encode(original, "batch"), encode(original, "split")):
+                    with self.subTest(known=known, columns=original.column_names,
+                                      digest=checks.digest(changed)), self.assertRaises(ValueError):
+                        read(changed)
+
+    def test_known_pre_exchange_has_a_separate_held_version(self):
+        import pyarrow as pa
+        from jsonschema import Draft202012Validator, ValidationError
+        from tests import verify_track20_bounds as checks
+
+        _, header = checks.request(known_path=True)
+        self.assertEqual(header["version"], 2)
+        spec = json.loads(checks.KNOWN.read_bytes())
+        Draft202012Validator.check_schema(spec)
+        validate = Draft202012Validator(spec).validate
+        validate(header)
+        for key, value in (("post_se", 0), ("known_pre", False), ("confidence", 0.9),
+                           ("public_promotion_hold", False), ("version", 1), ("rows", 81),
+                           ("response", "identified_only")):
+            with self.subTest(key=key), self.assertRaises(ValidationError):
+                validate({**header, key: value})
+        with self.assertRaises(ValidationError):
+            validate(checks.request()[1])
+        schema = pa.schema([pa.field("id", pa.uint32(), nullable=False), pa.field("lower", pa.float64()),
+                            pa.field("upper", pa.float64()), pa.field("folded_radius", pa.float64())])
+        table = pa.Table.from_pylist([{"id": i} for i in range(96)], schema=schema)
+        self.assertEqual(checks.read_answers(table, known_path=True), ([None] * 96, [None] * 96))
+        with self.assertRaises(ValueError):
+            checks.read_answers(table)
+        for invalid in (table.slice(1), table.remove_column(3), table.set_column(3, schema[3], pa.array([1.] * 96)),
+                        table.replace_schema_metadata({"promotion": "true"})):
+            with self.assertRaises(ValueError):
+                checks.read_answers(invalid, known_path=True)
+
     def test_scenario_exchange_is_typed_ordered_and_held(self):
         import pyarrow as pa
         from jsonschema import Draft202012Validator, ValidationError
