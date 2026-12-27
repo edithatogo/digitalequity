@@ -1,0 +1,31 @@
+{
+  "country_code": "AU",
+  "data_policy": "public_open_data_only",
+  "schema_version": 1,
+  "sources": [
+    {
+      "area_codes": [
+        "306011138"
+      ],
+      "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+      "bytes": 12635378,
+      "family": "abs_census_barriers",
+      "format": "gcp_2021_qld_sa2_short",
+      "id": "ABS_GCP2021_QLD_SA2_62f6f97abe65",
+      "licence": "CC BY 4.0",
+      "licence_scope": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+      "native_geography": "SA2:ASGS2021",
+      "original_retrieved_at": "2026-12-14T20:39:52.044070Z",
+      "path": "pack.zip",
+      "redistribution_status": "conditional",
+      "reference_period": "2021",
+      "sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "source_url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA2_for_QLD_short-header.zip",
+      "terms_bytes": 1988,
+      "terms_path": "terms.txt",
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "terms_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer"
+    }
+  ]
+}

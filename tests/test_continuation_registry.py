@@ -305,6 +305,78 @@ class ContinuationRegistryTests(unittest.TestCase):
 class PublicReceiptTests(unittest.TestCase):
     """Bind historical reviews to their Git source and unchanged receipt bytes."""
 
+    def test_queensland_census_intake_does_not_promote_failed_archives(self):
+        root = BASE / "verification/census-preflight-20261226"
+        self.check_current_files(root, {
+            "attempts.json": "f498a55ba3d1fe1fc2557772357c776054a20e0b5168fbf7a233e388c8af45c2",
+        })
+        decision = json.loads((root / "attempts.json").read_bytes())
+        self.assertEqual(decision["slice_id"], "TRACK-21-PR-2")
+        self.assertEqual(decision["verified_edition_count"], 0)
+        for field in ("real_batch_executed", "publication_authorised", "scientific_admission"):
+            self.assertIs(decision[field], False)
+        previous = ""
+        for run, expected in zip(decision["attempts"], (51961969430, 51969925330), strict=True):
+            self.assertEqual((run["run"], run["attempt"], run["trigger"]), (expected, 1, "workflow_dispatch"))
+            self.assertEqual((run["name"], run["conclusion"]), ("source-preflight", "failure"))
+            self.assertGreater(run["run_created_at"], previous)
+            self.assertGreater(run["job_completed_at"], run["run_created_at"])
+            previous = run["job_completed_at"]
+        result = decision["common_result"]
+        self.check_current_files(BASE, {"verification/track-00-source-availability.json":
+                                       result["foundation_sha256"]})
+        self.assertEqual((result["source"], result["status"]), ("abs-gcp-qld", "packet_incomplete_or_changed"))
+        for field in ("source_exact", "terms_exact", "publication_authorised", "analytical_admission"):
+            self.assertIs(result[field], False)
+        self.assertEqual(result["hub_bytes_uploaded"], 0)
+        item, = result["observations"]
+        self.assertEqual((item["id"], item["curl_exit"], item["http_status"]), ("ABS_GCP2021_QLD_SA2", 22, "503"))
+        self.assertIs(item["exact"], False)
+        self.assertNotIn("observed_sha256", item)
+        self.assertNotIn("embedded_terms", item)
+
+    def test_recorded_atlas_runs_bind_the_same_synthetic_tiles_and_report_late_checks(self):
+        root = BASE / "verification/atlas-execution-20261226"
+        self.check_current_files(root, {
+            "execution.json": "ea20cec432dc81b15f7d1086e9da752592afcf017e2fb696f2094488f12cbe6c",
+            "python.json": "db13c6f9cf66807f3547cb771ec92ee13c744ad7eee3c935f3dbd6552bd85159",
+        })
+        package = json.loads((root / "python.json").read_bytes())
+        self.assertEqual((package["groups"], package["wheels"]), (5, 36))
+        self.assertEqual(package["scope"], "linux_x86_64_cpython_3_15_1_only")
+        self.assertFalse(package["all_platforms_qualified"] or package["scheduled_workflow_admitted"])
+        self.assertEqual(package["receiving"]["required_success_after_merge"], [])
+        self.check_current_files(BASE.parent, package["input_sha256"])
+        atlas = json.loads((root / "execution.json").read_bytes())
+        self.check_current_files(BASE, {
+            "verification/tabular-replay-20261226/actions.json": atlas["previous_tabular_actions_sha256"]
+        })
+        self.assertEqual((atlas["slice_id"], atlas["scope"]), ("TRACK-21-PR-3", "software_only"))
+        self.assertEqual((atlas["tier_count"], atlas["writer_bytes"]), (3, 2496))
+        for field in ("atlas_synthetic_only", "remaining_track16_batch", "public_promotion_hold"):
+            self.assertIs(atlas[field], True)
+        for field in ("publication_authorised", "scientific_admission", "care_approval"):
+            self.assertIs(atlas[field], False)
+        attempts = atlas["first_attempt_pull_request_runs"]
+        self.assertEqual(len({r["run_id"] for r in attempts}), 3)
+        for name in ("reader.json", "writer.json"):
+            self.assertEqual(len({r["member_sha256"][name] for r in attempts}), 1)
+        for attempt, pr in zip(attempts[1:], ("178", "179"), strict=True):
+            receiving = atlas["receiving"][pr]
+            self.assertEqual(attempt["head_sha"], receiving["head_sha"])
+            self.assertEqual(len(set(receiving["required_success_after_merge"])), 11)
+            self.assertGreater(receiving["last_required_success_at"], receiving["merged_at"])
+        reader, build, browser = atlas["tile_reader"], atlas["offline_build"], atlas["browser"]
+        for check in (reader, build, browser):
+            self.assertEqual(check["status"], "passed")
+            self.assertIs(check["synthetic"], True)
+            self.assertIs(check["publication_authorised"], False)
+        self.assertEqual((reader["feature_instances"], reader["tiles"], reader["refusals"]), (18, 4, 17))
+        self.assertEqual(len(build["sha256"]), 13)
+        self.assertEqual(reader["archive_sha256"], build["sha256"]["synthetic-areas.pmtiles"])
+        self.assertEqual((browser["origin"], browser["metric_status_cases"], browser["refusals"],
+                          browser["remote_requests"]), ("disk", 10, 2, 0))
+
     def test_native_reception_is_bound_to_two_distinct_synthetic_builds(self):
         plan = json.loads((BASE / "architecture-plan.json").read_bytes())
         slices = {s["id"]: s for s in plan["pull_request_slices"]}
@@ -375,6 +447,41 @@ class PublicReceiptTests(unittest.TestCase):
                 self.assertTrue(path.resolve().is_relative_to(base.resolve()))
                 self.assertTrue(path.is_file() and not path.is_symlink())
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
+
+    def test_fnqroc_hosted_qualification_is_only_for_synthetic_software(self):
+        from tools import fnqroc_kmz
+
+        root = BASE / "verification/track-08-20261226"
+        self.check_current_files(root, {"software.json": "2c045cce82c4c6f859a5887eb0d4240195f902d7c52ece951368f0ca50cf3019"})
+        doc = json.loads((root / "software.json").read_bytes())
+        self.assertEqual(doc["work_package"], "TRACK-08-PR-2")
+        self.assertEqual(doc["disposition"], "hosted_software_verified_only")
+        self.assertIs(doc["synthetic"], True)
+        self.assertEqual(doc["python"], "3.15.1")
+        for key in ("original_source_replayed", "independent_original_review", "rights_cleared",
+                    "analytical_admission", "publication_authorised"):
+            self.assertIs(doc[key], False)
+        self.assertEqual((doc["unresolved_identities"], doc["timing_conflicts"]), (13, 5))
+        self.assertEqual((doc["eligible_new_exposures"], doc["new_first_service_intervals"]), (0, 0))
+        pins = doc["source_sha256"]
+        self.check_current_files(BASE.parent, {k: v for k, v in pins.items()
+                                               if k.startswith("conductor/") or "fnqroc_kmz" in k})
+        prior = json.loads((BASE / "verification/track-08-20261221/kmz-tool-qualification.json").read_bytes())
+        self.assertEqual(prior["source_archive_sha256"], fnqroc_kmz.KMZ_SHA)
+        self.assertEqual(prior["kml_member_sha256"], fnqroc_kmz.KML_SHA)
+        self.assertEqual(prior["code_sha256"], pins["tools/fnqroc_kmz.py"])
+        self.assertEqual(prior["test_sha256"], pins["tests/test_fnqroc_kmz.py"])
+        self.assertEqual(len(set(doc["cases"])), 5)
+        self.assertEqual([d["pr"] for d in doc["runs"]], [182, 183])
+        for key in ("run", "job", "archive", "archive_sha256", "checkout", "tree"):
+            self.assertEqual(len({d[key] for d in doc["runs"]}), 2)
+        for run in doc["runs"]:
+            self.assertEqual((run["name"], run["trigger"], run["attempt"], run["conclusion"]),
+                             ("continuation-contracts", "pull_request", 1, "success"))
+            self.assertLess(run["completed_at"], run["merge_utc"])
+            self.assertEqual((run["passed_checks"], run["artifact_count"]), (77, 76))
+            self.assertEqual(run["module"], "continuation/test_operating_observations")
+            self.assertEqual((run["passed_in_module"], run["map_tests_passed"]), (18, 5))
 
     def test_reviewed_public_replays_match_by_edition(self):
         folder = BASE / "verification/followup-20261219"
@@ -1317,15 +1424,63 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_frontier_roadmap.py", "tests/test_prepare_medallion_registration.py",
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
+            "tests/test_study02_joint_barriers.py", "tools/study02_joint_barriers.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
+            "tests/verify_track21_census.py",
+            "frontier/broadband_uomo_barriers.py",
+            "tests/test_track16_batch.py",
+            "tests/test_track16_broadband_uomo_barriers.py",
+            "conductor/protocols/track21-census/adapter.json",
+            "conductor/protocols/track21-census/batch.json",
+            "tests/qualify_public_pr3_5.py",
+            "tools/verify_adii_dashboard.py",
+            "tools/verify_adii_references.py",
+            "tools/verify_ed_editions.py",
+            "conductor/verification/track22-ed-labels-20261226/decision.json",
+            "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+            "tools/adii_lga.py",
+            "tests/test_adii_lga.py",
+            "conductor/protocols/track07-adii-2024-lock.json",
+            "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json",
+            "tools/verify_ookla_quarter.py",
+            "tests/test_track17_dapane_pr2a.py",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
+            "frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
+            "tests/verify_track20_voiage_cli.py",
+            "tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
+            "tests/interop/diary.rs", "tests/interop/diary.schema.json", "tests/verify_track20_kairos.py",
+            "tests/interop/kairos.rs", "frontier/kairos_populate_fnq_twin.py",
+            "tests/verify_track20_occupancy.py", "tests/interop/occupancy.rs", "tests/interop/occupancy.schema.json",
+            "tests/interop/bounds.schema.json",
+            "tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py", "tests/interop/moderndid.lock",
+            "tests/verify_track20_mars.py", "tests/interop/mars.schema.json", "tests/interop/mars_worker.py",
+            "tests/interop/mars-fit.schema.json",
+            "tests/test_track17_quasi_experimental.py", "frontier/quasi_experimental_frontier.py",
             "tools/study01_health.py",
+            "tools/australian-atlas/build_tiles.py", "tools/australian-atlas/verify-tiles.mjs",
+            "tools/australian-atlas/package.json", "tools/australian-atlas/package-lock.json",
+            "tests/test_track18_australian_atlas.py", "frontier/australian_atlas.py",
+            "tests/verify_track21_tiles.py",
+            "tools/australian-atlas/START.txt",
+            "tools/australian-atlas/THIRD-PARTY.txt",
+            "tools/australian-atlas/build-query.mjs",
+            "tools/australian-atlas/check-query.mjs",
+            "tools/australian-atlas/explore.css",
+            "tools/australian-atlas/explore.html",
+            "tools/australian-atlas/explore.mjs",
+            "tools/australian-atlas/index.html",
+            "tools/australian-atlas/page.js",
+            "tools/australian-atlas/atlas.js",
+            "tools/australian-atlas/query-worker.mjs",
+            "tools/temporal_graph.py", "tests/test_temporal_graph.py", "tests/verify_track26_projection.py",
+            "tools/temporal_lookup.py", "tests/verify_track26_lookup.py",
+            "tools/temporal_routes.py", "tools/temporal_routes.sql",
             ".github/workflows/study01-support-replay.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
@@ -2346,11 +2501,13 @@ class PublicReceiptTests(unittest.TestCase):
             "a39dbbff9c52421b44a4817ecf0fcba4257f0cd7a9a2f0d14141259dd9090378",
             revision=RECEIVING_BASELINE)
         current_driver = (BASE.parent / "tools/verify.py").read_bytes()
-        # Exactly five additional offline suites and one CLI check. Check the previous driver
+        # Keep the exact additional offline suites and one CLI check. Check the previous driver
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
                      b'    "test_study01_support.py",\n'
-                     b'    "test_python_wheels.py",\n')
+                     b'    "test_study02_joint_barriers.py",\n'
+                     b'    "test_python_wheels.py",\n'
+                     b'    "test_temporal_graph.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
         logging = b'            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),\n'
         self.assertEqual(current_driver.count(logging), 1)

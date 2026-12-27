@@ -40,6 +40,10 @@
       "sha256": "42fc49642757a5901e913e01e8f18297dbb4304a14a6a269ac923798bccc6ca2"
     },
     {
+      "path": "tools/australian-atlas/build_tiles.py",
+      "sha256": "3a4543fb69b37476dedf4d5cdda2589956358fe72c46d88aec6a54438dfcd400"
+    },
+    {
       "path": "tools/bitre_support.py",
       "sha256": "5093c3b517584b7719f008e48e47fb52a9f5824aa13e2cf665b02d5547130623"
     },
@@ -424,8 +428,24 @@
       "sha256": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe"
     },
     {
+      "path": "tools/study02_joint_barriers.py",
+      "sha256": "52efcc1cf54a1d3307739ba850531860c35f74cf9e0d09a4951e1e5da93fd059"
+    },
+    {
       "path": "tools/study_calendar.py",
       "sha256": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4"
+    },
+    {
+      "path": "tools/temporal_graph.py",
+      "sha256": "85940f7a97499a4661a9671e20349dc4be9f850deeac3a0c81381401a080f7b2"
+    },
+    {
+      "path": "tools/temporal_lookup.py",
+      "sha256": "22b37e2df49d75046f15ab1c5cce83315e4903caf95f63dc121c41bba1cd58ef"
+    },
+    {
+      "path": "tools/temporal_routes.py",
+      "sha256": "7644d35b75c1c38e0029b41de95f85d8bbf1f53baf53e6e8f5c58f8ad9458c82"
     },
     {
       "path": "tools/track07_release.py",
@@ -437,15 +457,31 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "fea4c13ead5ff4ca9abb5d875e1eecc9338241c9b4d15985081945d6ac4dfe46"
+      "sha256": "f586e063fae9ee445b069cb0e4687d93545a16cc82a7aa28f12f0c588076de3b"
+    },
+    {
+      "path": "tools/verify_adii_dashboard.py",
+      "sha256": "05e1cf1182aba1476b3848d43a45d4538cc40251a6fd4c27cae313e7a016e124"
+    },
+    {
+      "path": "tools/verify_adii_references.py",
+      "sha256": "bdd646d04ff53ef8cf84eb602f52016cb20ed3b0b4866c1adb42898e7199ad46"
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "a04a7937efabd6a14928243a178b4098d4209809102139baca4c72c9034a86d0"
+      "sha256": "587dd027a70380e800777fed03af109405b39f07acff7590f36914de71858c5f"
+    },
+    {
+      "path": "tools/verify_ed_editions.py",
+      "sha256": "7c684207a8983db842eb028b2219989ec3bb1c6b4f6af3adb946fdc0b116af06"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
       "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
+    },
+    {
+      "path": "tools/verify_ookla_quarter.py",
+      "sha256": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df"
     },
     {
       "path": "tools/verify_python_wheels.py",

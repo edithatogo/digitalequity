@@ -1,0 +1,14 @@
+{
+  "country_code": "AU",
+  "data_policy": "public_open_data_only",
+  "input_class": "public_source_candidate",
+  "jobs": [
+    {
+      "manifest_bytes": 1376,
+      "manifest_path": "adapter.json",
+      "manifest_sha256": "00b73582e30b18ba74d91834a4ff6d423da5d7efa04b12cf39b8038b244443bf",
+      "slice_id": "TRACK-16-PR-2"
+    }
+  ],
+  "schema_version": 1
+}

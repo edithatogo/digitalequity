@@ -3,9 +3,11 @@
 Status: **in_progress** (public-data-first, Australia-only).
 
 ## Slice 1 — `TRACK-21-PR-1`: Unified Python Packaging & Track 15 Admission
-- [~] Verify the [five groups and offline wheel set](../../../docs/verification.md#complete-python-wheelhouse)
+- [x] Verify the [five groups and offline wheel set](../../../docs/verification.md#complete-python-wheelhouse)
   against the existing individual requirements and isolate sibling runtimes.
   Keep the individual requirements for profile compatibility.
+  [Two offline installs](../../verification/atlas-execution-20261226/README.md#installation)
+  matched all 36 selected distributions on Linux x86-64.
 - [x] Admit `dhe::logging` CLI flags through the [Track 15 forward binding](https://github.com/edithatogo/digitalequity/pull/157).
   The original CLI hash stays bound to its verified Git edition. Exercise
   the binary's JSON output, precedence, invalid flags and offline refusal
@@ -44,21 +46,37 @@ Actual public-source execution occurs entirely within GitHub Actions.
   ran the ten batch checks and 31 native support tests on synthetic fixtures.
   The replay job uses PyArrow 27.0.0. The default offline installer need
   not provision this optional dependency for contract checks alone.
-- [ ] Once source intake supplies exact admitted inputs and reviewed format
-  mappings, run the shared batch in Actions and verify candidate Silver
-  materialisation. Admit outputs to the existing medallion catalogue only
-  with their source/run closure, schema, rights and CARE evidence.
+- [!] Recover the exact Track 00 Queensland Census archive and embedded
+  terms. The two [manual preflights](../../verification/census-preflight-20261226/attempts.json)
+  returned HTTP 503. Recheck through the
+  [Track 00 checks](../../../docs/archive-packet-checks.md#track-00-checks)
+  before any real batch replay.
+- [~] Verify one 2021 Queensland SA2 against the historical Track 00
+  Census checks. Require the original archive, its embedded terms, a
+  reviewed format mapping and a separately pinned Track 16 batch. Run
+  the real comparison only through trusted Actions after source receipt
+  review. Preserve unselected fields and withhold catalogue promotion.
 - [ ] Then qualify shared geography/temporal support and measure harmonisation,
   before downstream Gold analytical method families, graph projections or
   manuscript-specific execution. Independent oracles and scientific holds
   remain separate; no whole-track completion inferred from this increment.
 
 ## Slice 3 — `TRACK-21-PR-3`: Rust-First `dhe::tabular` Pipeline & Live Atlas
-- [~] Wire `dhe::tabular` (`polars-core`/`polars-arrow`) into Silver → Gold
+- [x] Wire `dhe::tabular` (`polars-core`/`polars-arrow`) into Silver → Gold
   Arrow IPC/Parquet transforms while keeping `cargo-audit` clean.
   Compare [Rust and Python contrasts](../../../docs/adii-report-replay.md#rust-tabular-cross-check)
   on synthetic panels and repeat on a verified report only in trusted
   Actions. Keep all real IPC and Parquet bytes ephemeral.
-- [ ] Enable real PMTiles generation and DuckDB-Wasm offline query execution in
+  [Two main runs](../../verification/tabular-replay-20261226/README.md)
+  at the received #162 revision agreed on all 44 published cells.
+  This covers the report transform only. The atlas remains separate.
+- [x] Enable real PMTiles generation and DuckDB-Wasm offline query execution in
   `tools/australian-atlas/` without adding a fourth storage tier to
   `src/medallion.rs`.
+  [The vector writer](../../../tools/australian-atlas/README.md#build-and-verify-a-complete-pmtiles-v3-archive)
+  checks a complete archive at three zoom levels on an invented layout.
+  The [offline explorer](../../../tools/australian-atlas/README.md#run-the-offline-area-explorer)
+  checks the embedded engine and archive, queries only the vector records
+  and tests file launch in network-disabled Chromium. [Hosted disk execution](../../verification/atlas-execution-20261226/README.md)
+  passed all ten combinations and both refusals. The 13 kit files matched
+  the hosted build hashes. Publication remains separate.

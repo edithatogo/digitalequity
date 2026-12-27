@@ -1,0 +1,215 @@
+{
+  "atlas_synthetic_only": true,
+  "browser": {
+    "areas": 6,
+    "engine": "v1.4.3",
+    "metric_status_cases": 10,
+    "origin": "disk",
+    "publication_authorised": false,
+    "refusals": 2,
+    "remote_requests": 0,
+    "status": "passed",
+    "synthetic": true
+  },
+  "care_approval": false,
+  "date_utc": "2026-12-26",
+  "emails_sent": 0,
+  "first_attempt_pull_request_runs": [
+    {
+      "archive": {
+        "artifact_id": 17918630006,
+        "bytes": 1193,
+        "name": "track21-atlas-evidence-51963261317-1",
+        "run_id": 51963261317,
+        "sha256": "43547be15ec9b962689b2905d366d4be3bba2caad9a915aa2bb0d1e900ef3687"
+      },
+      "head_sha": "ebfa41582840f8e3445f95838aa61020d0239ffb",
+      "job_completed_at": "2026-12-26T14:49:59Z",
+      "job_id": 160661136095,
+      "member_sha256": {
+        "reader.json": "4d47ebece39052fdc619c2f4e339cb045d433883707f354892fc8d0f6243e20a",
+        "writer.json": "eef212a7b7e9b59540d0c81955c39880368aa7394450dcb5d087a6a2e2cc0829"
+      },
+      "run_id": 51963261317
+    },
+    {
+      "archive": {
+        "artifact_id": 17918019513,
+        "bytes": 1193,
+        "name": "track21-atlas-evidence-51964285889-1",
+        "run_id": 51964285889,
+        "sha256": "7ea5222e32581f1464d08700ef8487552d3c7462727ffe5621eae74e82599dd7"
+      },
+      "head_sha": "8c4340ca3d55c4f0b0c64706bdd9429bfc3c62f5",
+      "job_completed_at": "2026-12-26T14:57:24Z",
+      "job_id": 160664356788,
+      "member_sha256": {
+        "reader.json": "4d47ebece39052fdc619c2f4e339cb045d433883707f354892fc8d0f6243e20a",
+        "writer.json": "eef212a7b7e9b59540d0c81955c39880368aa7394450dcb5d087a6a2e2cc0829"
+      },
+      "run_id": 51964285889
+    },
+    {
+      "archive": {
+        "artifact_id": 17919093961,
+        "bytes": 2281,
+        "name": "track21-atlas-evidence-51966156544-1",
+        "run_id": 51966156544,
+        "sha256": "ed652961826af42b150fbb10e5a25a516738000adcd25793b281d127c80084a8"
+      },
+      "head_sha": "ec4508cb09c3d800e791356e7c7b062a19651b4c",
+      "job_completed_at": "2026-12-26T15:31:03Z",
+      "job_id": 160670260581,
+      "member_sha256": {
+        "browser.json": "062da2158db3b68402b268c673ae05d4bec8ed59822e87b9b17818c6b22c3a1d",
+        "build.json": "ef2972dcb4e19d70b756d69c7d09cd62c7d91a6faf3a5035613a8c9615e5f195",
+        "reader.json": "4d47ebece39052fdc619c2f4e339cb045d433883707f354892fc8d0f6243e20a",
+        "writer.json": "eef212a7b7e9b59540d0c81955c39880368aa7394450dcb5d087a6a2e2cc0829"
+      },
+      "run_id": 51966156544
+    }
+  ],
+  "geography": "AU",
+  "offline_build": {
+    "engine": "DuckDB-Wasm 1.32.0",
+    "publication_authorised": false,
+    "sha256": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICES.txt": "1457d382e7de305edf58c0d44451ad8dfdf39aef65516495f0d24c798f56c59a",
+      "README.txt": "167947c4b03164774fb0662dc517bbb8a0c05a9a93a41d596485d5c96fdc1c6d",
+      "SHA256SUMS": "773e000608457b615e4b52f528e8a82890d06bf86128cfab8781de3ae4ffe703",
+      "engine.js": "8a1f7c651d1b050087cc927d631c15a8be81eaac394ecb7830de95351baa25dd",
+      "explore.css": "3db150a730b046247fca58f59ff885c9ef469de671e2421742756a1528546eb6",
+      "explore.js": "76a634e7230f2bca91f3c91dd889775f1fe1c64a074fc0f56c5e6a1ec090ac3c",
+      "index.html": "b9942fdd9759e5385ead7b6766027277949515942b0a7bd35cae3ea76642f7f8",
+      "inspector/atlas.js": "f9d0835d808529859125dca4d9599f3a5dc95898d5bfa35226f876c8b1fc95c4",
+      "inspector/index.html": "e629e3f983730c4371278de6f0a3eba47b173c34a4adc220b827bac33b923a67",
+      "inspector/page.js": "3803caafa5b4da1a11c324f53b20621adcc94c1597b867e9c2a1923afee95499",
+      "synthetic-areas.json": "6964511e12f377a1f4407a09b6d52f70fa2c88861b59c4ec2b6a41020aecb051",
+      "synthetic-areas.pmtiles": "c6bbeed3940b8f502fae96046152514efdd2726608bfad595b85863b9c37aa2a"
+    },
+    "status": "passed",
+    "synthetic": true
+  },
+  "previous_tabular_actions_sha256": "d5a4e6474edb169881752b1485a394561733ba86260b87e807e22af34a23e9ae",
+  "public_promotion_hold": true,
+  "publication_authorised": false,
+  "receiving": {
+    "178": {
+      "agent_panel_pass_utc_2026_12_26": [
+        "methods_review/atlas-20261226T145347Z",
+        "evidence_review/TRACK-21-PMTILES-EG-20261226-67",
+        "repro_review/20261226T145413Z"
+      ],
+      "base_sha": "07b8b6c25015e16cc22e4adf88be29c864308441",
+      "eventual_required_success": {
+        "continuation-contracts": 160664358522,
+        "contracts": 160664357323,
+        "coverage": 160664358972,
+        "estimator": 160664357210,
+        "evidence": 160666655675,
+        "lock-inventory": 160664359198,
+        "mutation": 160664358869,
+        "policy": 160664358975,
+        "privacy": 160664358907,
+        "rust-advisory / advisory-audit": 160664358777,
+        "source-contract": 160664358905
+      },
+      "eventual_successful_checks": 20,
+      "head_sha": "8c4340ca3d55c4f0b0c64706bdd9429bfc3c62f5",
+      "last_required_success_at": "2026-12-26T15:07:32Z",
+      "last_success_at": "2026-12-26T15:07:32Z",
+      "local": {
+        "artifact_hashes": 118,
+        "checks": 113,
+        "sha256": "54b1c4a674eff878c6b1a75a1fb04c7b6fb06dcdf7ab817674f79dab7df10e7f"
+      },
+      "merge_commit_sha": "323570525d59c1520d7b5c837f421a22c9747233",
+      "merged_at": "2026-12-26T14:57:17Z",
+      "required_success_after_merge": [
+        "continuation-contracts",
+        "contracts",
+        "coverage",
+        "estimator",
+        "evidence",
+        "lock-inventory",
+        "mutation",
+        "policy",
+        "privacy",
+        "rust-advisory / advisory-audit",
+        "source-contract"
+      ],
+      "tree": "c831e82ed4430a57e234b2edaab155ab9d67c826",
+      "url": "https://github.com/edithatogo/digitalequity/pull/178"
+    },
+    "179": {
+      "agent_panel_pass_utc_2026_12_26": [
+        "methods_review/wasm-20261226T150933Z",
+        "evidence_review/TRACK-21-WASM-EG-20261226-69",
+        "repro_review/20261226T150951Z"
+      ],
+      "base_sha": "323570525d59c1520d7b5c837f421a22c9747233",
+      "eventual_required_success": {
+        "continuation-contracts": 160670261696,
+        "contracts": 160670260330,
+        "coverage": 160670262187,
+        "estimator": 160670260731,
+        "evidence": 160678208796,
+        "lock-inventory": 160670262496,
+        "mutation": 160670262719,
+        "policy": 160670262635,
+        "privacy": 160670262415,
+        "rust-advisory / advisory-audit": 160670261799,
+        "source-contract": 160670261399
+      },
+      "eventual_successful_checks": 20,
+      "head_sha": "ec4508cb09c3d800e791356e7c7b062a19651b4c",
+      "last_required_success_at": "2026-12-26T15:43:50Z",
+      "last_success_at": "2026-12-26T15:43:50Z",
+      "local": {
+        "artifact_hashes": 118,
+        "checks": 113,
+        "sha256": "3014d949498a3c89eb0f12314bcb89ca81e1dfcb057364a6dc7306b32099222b"
+      },
+      "merge_commit_sha": "9ebbbb9f3cd8fe039fb19238047262dbdbc43bcc",
+      "merged_at": "2026-12-26T15:24:13Z",
+      "required_success_after_merge": [
+        "continuation-contracts",
+        "contracts",
+        "coverage",
+        "estimator",
+        "evidence",
+        "lock-inventory",
+        "mutation",
+        "policy",
+        "privacy",
+        "rust-advisory / advisory-audit",
+        "source-contract"
+      ],
+      "tree": "eb9632f4aa96b7d23ed39d0aa70c4e08d1f86cbf",
+      "url": "https://github.com/edithatogo/digitalequity/pull/179"
+    }
+  },
+  "remaining_track16_batch": true,
+  "scientific_admission": false,
+  "scope": "software_only",
+  "slice_id": "TRACK-21-PR-3",
+  "tier_count": 3,
+  "tile_reader": {
+    "archive_sha256": "c6bbeed3940b8f502fae96046152514efdd2726608bfad595b85863b9c37aa2a",
+    "feature_instances": 18,
+    "levels": [
+      6,
+      7,
+      8
+    ],
+    "publication_authorised": false,
+    "refusals": 17,
+    "status": "passed",
+    "synthetic": true,
+    "tiles": 4
+  },
+  "track_11_causal_status": "not_estimable",
+  "track_11_economic_status": "not_estimable",
+  "writer_bytes": 2496
+}

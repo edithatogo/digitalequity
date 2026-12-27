@@ -1025,8 +1025,8 @@
       "id": "TRACK-26",
       "conductor_track_id": "track_26_graph_projection_and_optional_retrieval_20261223",
       "title": "Versioned graph projection and optional hybrid retrieval",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
       "plan_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
       "pr_ids": [
@@ -2959,7 +2959,7 @@
       "id": "TRACK-20-PR-1",
       "track_id": "TRACK-20",
       "title": "Two-stage dapane & voiage upstream cutover",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-17-PR-1",
         "TRACK-17-PR-2"
@@ -2971,7 +2971,7 @@
       "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
       "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
-      "verification": "verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json",
+      "verification": "verification/track20-stage-b1/decision.json",
       "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing parity receipts in dapane (no standalone mchs) and voiage before Stage B retires frontier/dapane_adapter.py or frontier/voiage_decision_analytics.py mirrors."
     },
     {
@@ -3074,7 +3074,7 @@
       "id": "TRACK-21-PR-3",
       "track_id": "TRACK-21",
       "title": "Rust-first dhe::tabular pipeline and live PMTiles/DuckDB-Wasm Atlas",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-18-PR-2",
         "TRACK-21-PR-2"
@@ -3086,14 +3086,14 @@
       "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
       "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/atlas-execution-20261226/execution.json",
       "acceptance_note": "Wire polars-core/polars-arrow (no polars-io/object_store until quick-xml >= 0.41) into Silver->Gold transforms and enable real PMTiles/DuckDB-Wasm offline queries; src/medallion.rs stays 3-tier."
     },
     {
       "id": "TRACK-22-PR-1",
       "track_id": "TRACK-22",
       "title": "ACMA RRL/Radcomms snapshots and Ookla Open Data (non-commercial gated)",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-16-PR-2"
       ],
@@ -3129,7 +3129,7 @@
       "id": "TRACK-22-PR-3",
       "track_id": "TRACK-22",
       "title": "AER/Ergon/Powerlink SAIDI/SAIFI, DEA floods and RFDS/QLD ED summaries",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-16-PR-1",
         "TRACK-19-PR-3"
@@ -3280,7 +3280,7 @@
       "id": "TRACK-25-PR-4",
       "track_id": "TRACK-25",
       "title": "Double exclusion and conditional decision portfolio",
-      "status": "completed",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-25-PR-1",
         "TRACK-17-PR-2"
@@ -3297,14 +3297,14 @@
       "plan_path": "tracks/track_25_research_execution_and_manuscripts_20261223/plan.md",
       "spec_path": "tracks/track_25_research_execution_and_manuscripts_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_25_research_execution_and_manuscripts_20261223/spec.md",
-      "verification": "verification/track-25-20261226/pr4-portfolio-decision.json",
+      "verification": null,
       "acceptance_note": "Separate study feasibility protocols, scenario-only VOI, unchanged Track 11 empirical gates."
     },
     {
       "id": "TRACK-26-PR-1",
       "track_id": "TRACK-26",
       "title": "Minimal temporal graph contracts and projection",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-15-PR-6"
       ],
@@ -3317,14 +3317,14 @@
       "plan_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
       "spec_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track-26-20261226/pr1-projection-decision.json",
       "acceptance_note": "Versioned node/edge Parquet projection, source/temporal identity, deterministic fixtures and provenance."
     },
     {
       "id": "TRACK-26-PR-2",
       "track_id": "TRACK-26",
       "title": "Bounded graph research demonstration",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-26-PR-1"
       ],
@@ -3337,14 +3337,14 @@
       "plan_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
       "spec_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track-26-20261226/pr2-route-decision.json",
       "acceptance_note": "One research task against SQL baseline; accepted real or explicitly synthetic evidence, no duplicate Track 23 estimator."
     },
     {
       "id": "TRACK-26-PR-3",
       "track_id": "TRACK-26",
       "title": "Conditional hybrid retrieval benchmark and decision",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-26-PR-2"
       ],
@@ -3357,7 +3357,7 @@
       "plan_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
       "spec_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track-26-20261226/pr3-lookup-decision.json",
       "acceptance_note": "Compare SQL/lexical, explicit traversal and justified vector/hybrid variants; simplest passing or defer."
     }
   ],

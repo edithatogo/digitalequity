@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-26",
+  "scope": "Quarter labels in a fixed catalogue only",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-22-PR-3",
+  "software": {
+    "pr": 207,
+    "reviewed_head": "b3466f38587be6eb516131c2ad6268688c1cf8ed",
+    "base_commit": "db34458e6a883b0c0b911d26d2d1d56803e2856a",
+    "main_commit": "c88d2509081acb2fbf20f3f0bf40f247c10cb377",
+    "git_tree": "a9639d6246136b61b236a6f51d4f39b68da2588e",
+    "merged_at": "2026-12-26T21:58:24Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160822427541,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:54:06Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160822428363,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:52:16Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160822427410,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:52:12Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160822428740,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:51:55Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160822428665,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:51:48Z"
+      },
+      {
+        "name": "policy",
+        "job": 160822428902,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:51:47Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160822429089,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:51:47Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160822429174,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:51:52Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160822429162,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:53:57Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160822429105,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:51:53Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160823318651,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T21:54:16Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/ed-label-20261226T214907Z",
+        "scope": "Methods",
+        "evidence": "Nine focused tests, 20,800 label spellings, all 16 exact-link combinations and all 16 control subsets. Verified mixed labels, duplicates and missing links.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-22-ED-LABEL-EG-20261226-120",
+        "scope": "Evidence and governance",
+        "evidence": "Verified three locked references, four controls, four earlier failed runs, 106 active pins and nine direct tests. Checked 15,600 label tokens, 624 strict decisions and 64 receipt cases. No raw page text or links in receipts.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-120-214930",
+        "scope": "Reproducibility and integration",
+        "evidence": "Checked 31,200 variants, 96 synthetic packets, 16 control combinations and ten focused tests. Verified prior exact logic, workflow and locks, 106 pins, 120 tool hashes and all software outputs.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 114,
+      "artifacts": 119,
+      "receipt_sha256": "a928df6189a8515138819cf1940bf102f3abeffc38f01c55988b9c2040fc7900"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52014703123,
+      "attempt": 1,
+      "job": 160824964463,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "c88d2509081acb2fbf20f3f0bf40f247c10cb377",
+      "artifact_id": 17938455917,
+      "archive_sha256": "cd1ffa87f5b00f3a1bd405ad10d17ed59de043d8aabd2bf6d0f59487f1ca1f45",
+      "receipt_sha256": "d0c55619d776ed451de2b44f16084c8395c6ecf305fa4aa3382b240ad4f654c5",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "22bb23bc4819d0e349ed7e4ee0b4be8aeea76d1c8ccd779da1bc934f2d78af70",
+        "tools/verify_archive_packet.py": "956eb079b1c57b5e1166e7a8df55061314e7e07e192136f39a5f2f761f786ea8",
+        "conductor/verification/track-09-20261219/ed-activity/source-lock.json": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+        "conductor/verification/track22-source-rechecks-20261226/preflights.json": "c5728c7d88130560f513ac1d74be93781e8562dc62d603a4daa28b909d478524",
+        "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e"
+      },
+      "run_created_at": "2026-12-26T21:58:34Z",
+      "job_completed_at": "2026-12-26T21:58:56Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52014791805,
+      "attempt": 1,
+      "job": 160825256138,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "c88d2509081acb2fbf20f3f0bf40f247c10cb377",
+      "artifact_id": 17938311539,
+      "archive_sha256": "313c8de5e7f1508047967db1fc66fa886c9eedaa997e7adffbc74fd668b981e7",
+      "receipt_sha256": "54e22a6620d4e14de881e4991fb891a5f62e0d5f1873cf097c4c05924042d9c7",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "22bb23bc4819d0e349ed7e4ee0b4be8aeea76d1c8ccd779da1bc934f2d78af70",
+        "tools/verify_archive_packet.py": "956eb079b1c57b5e1166e7a8df55061314e7e07e192136f39a5f2f761f786ea8",
+        "conductor/verification/track-09-20261219/ed-activity/source-lock.json": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+        "conductor/verification/track22-source-rechecks-20261226/preflights.json": "c5728c7d88130560f513ac1d74be93781e8562dc62d603a4daa28b909d478524",
+        "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e"
+      },
+      "run_created_at": "2026-12-26T21:59:24Z",
+      "job_completed_at": "2026-12-26T21:59:52Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "calibration_authorised": false,
+    "catalogue_exact": true,
+    "ed_lock_sha256": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 32750,
+        "expected_sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0",
+        "http_status": "200",
+        "id": "cc4",
+        "kind": "terms",
+        "observed_bytes": 32750,
+        "observed_sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0"
+      },
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 13361,
+        "expected_sha256": "b2ed005825516754a8a3337ea56c6346922add0be34cd1fc1dcf9c88951bcbbe",
+        "http_status": "200",
+        "id": "dictionary",
+        "kind": "support",
+        "observed_bytes": 13361,
+        "observed_sha256": "b2ed005825516754a8a3337ea56c6346922add0be34cd1fc1dcf9c88951bcbbe",
+        "redirects": 1
+      },
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 62191,
+        "expected_sha256": "9423b587a6aa9a06ddfab32b8c97cdc0f06596262ccc52200e9fe926c7942ff5",
+        "http_status": "200",
+        "id": "catalogue",
+        "kind": "catalogue",
+        "observed_bytes": 62191,
+        "observed_sha256": "9423b587a6aa9a06ddfab32b8c97cdc0f06596262ccc52200e9fe926c7942ff5"
+      }
+    ],
+    "publication_authorised": false,
+    "quarter_label_check": {
+      "counts": {
+        "CSV": 15,
+        "XLS": 7,
+        "XLSX": 1
+      },
+      "known_csv_links": 4,
+      "mixed_labels": 0,
+      "other_or_unlabelled": 19,
+      "periods": {
+        "2022Q4": {
+          "count": 1,
+          "unique": {
+            "evidence": "both",
+            "format": "XLSX",
+            "id": "ca781f6d-e7ee-41bc-896a-4bc0009d2efc",
+            "url_sha256": "e39af759762a33afa909b2d0b8a3b5c8d026ee562958b91eefda62330dbd0d48"
+          }
+        },
+        "2023Q3": {
+          "count": 1,
+          "unique": {
+            "evidence": "title",
+            "format": "CSV",
+            "id": "400c41fe-9112-4023-aec3-c906393abd14",
+            "url_sha256": "e6992ddb967dc5d8932056292ea1f8b9a80dc44fb150bf155d70407248cb69a4"
+          }
+        },
+        "2023Q4": {
+          "count": 1,
+          "unique": {
+            "evidence": "both",
+            "format": "CSV",
+            "id": "fff38b0c-b6c3-4b73-8c4c-c43dd0d9797d",
+            "url_sha256": "0fbc11fbd2a6f70af1de59afee4d8d4b9842fc45b4031d872e0cf01e787564a6"
+          }
+        },
+        "2024Q1": {
+          "count": 1,
+          "unique": {
+            "evidence": "both",
+            "format": "CSV",
+            "id": "ce4b7a8c-11bd-489b-bf55-fc0872dc540f",
+            "url_sha256": "4651cd4023f77de577033e1e8528406ed3afe949588f93c845a999f75dfc8249"
+          }
+        }
+      },
+      "reference_period_verified": false,
+      "unexamined": 1
+    },
+    "quarter_resources": {
+      "2022Q4": null,
+      "2023Q3": null,
+      "2023Q4": null,
+      "2024Q1": null
+    },
+    "redistribution_authorised": false,
+    "source": "qld-ed-quarters",
+    "source_exact": false,
+    "status": "quarter_references_incomplete",
+    "support_exact": true,
+    "terms_exact": true
+  }
+}

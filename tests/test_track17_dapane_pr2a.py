@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+from unittest import mock
 import subprocess
 import sys
 import tempfile
@@ -19,8 +21,22 @@ from frontier import dapane_adapter as dapane
 from frontier import track11_pr2a_audit as pr2a
 
 
+SYNTHETIC = {"id": "invented-tower-case", "version": "1", "evidence": "synthetic",
+             "access": "public", "validation": "unvalidated"}
+FUNDING_INPUT = {"knowledge_cutoff": "2026-12-22", "nep_quote": {**dapane.IHACPA_NEP26_DEFAULT, "source": SYNTHETIC}}
+
+
+def _priced_inputs(data):
+    base = data.get("request", data)
+    for row in base["quotes"]:
+        row.update(kind="resource_use", source=dict(SYNTHETIC), components=[row["target"]])
+    for row in base["usage"] + data.get("intervals", []):
+        row.update(use_id=row["id"], kind="resource_use", source=dict(SYNTHETIC))
+    return data
+
+
 def _shared_tower_request() -> dict:
-    return {
+    return _priced_inputs({
         "run_id": "fnq-synthetic-tower-cost",
         "knowledge_cutoff": "2026-12-22",
         "policy": {
@@ -94,12 +110,12 @@ def _shared_tower_request() -> dict:
                 ],
             }
         ],
-    }
+    })
 
 
 def _rate_boundary_interval_request() -> dict:
     """Synthetic parity fixture matching dapane/fixtures/intervals/rate-boundary.json."""
-    return {
+    return _priced_inputs({
         "schema_version": "0.1",
         "request": {
             "schema_version": "0.2",
@@ -156,7 +172,7 @@ def _rate_boundary_interval_request() -> dict:
                 "exposure": "uniform_calendar_day",
             }
         ],
-    }
+    })
 
 
 def _synthetic_hpf76_csv() -> bytes:
@@ -197,6 +213,189 @@ def _write_file(root: Path, rel: str, content: bytes) -> tuple[str, int, str]:
 
 
 class Track17DapaneAndPr2aTests(unittest.TestCase):
+    def test_native_outputs_preserve_exact_record_and_cash_syntax(self):
+        req = _shared_tower_request()
+        req["run_id"] = "rounding-λ"
+        result = dapane.evaluate_conserving_ledger(req)
+        report = result["native_report"]
+        binary = result["valuation_execution"]["provider_binary_sha256"]
+        for key, value in (("output_digest", "sha256:" + "0" * 64),
+                           ("run_id", "changed"), ("input_digest", "sha256:" + "1" * 64)):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                dapane._valuation_execution({**report, key: value}, binary)
+        for bad in ("+3.00", "3", "-1.00", "3.0", "3.000", "03.00", "1e2", "3.00\n", 3.0, None):
+            with self.subTest(value=bad), self.assertRaises(ValueError):
+                dapane._cash(bad, 2)
+
+    def test_interval_has_a_native_scalar_replay_or_refuses(self):
+        for value in (None, False, {}, 0, "", "  ", " ill-spaced ", "a\nb", "x" * 129):
+            req = _rate_boundary_interval_request()
+            req["intervals"][0]["attribution_object_id"] = value
+            with self.subTest(target=value), self.assertRaises(ValueError):
+                dapane.evaluate_interval_schedule(req)
+        req = _rate_boundary_interval_request()
+        req["intervals"][0]["id"] = "x" * 123
+        with self.assertRaises(ValueError):
+            dapane.evaluate_interval_schedule(req)
+        req["intervals"][0]["id"] = "x" * 122
+        result = dapane.evaluate_interval_schedule(req)
+        scout = dapane.evaluate_conserving_ledger(result["replay_scalar_request"])
+        self.assertEqual(scout["totals"]["exact"], result["totals"]["exact"])
+        self.assertEqual(scout["native_report"]["totals"]["rounded"],
+                         result["totals"]["sum_of_rounded_segments"])
+
+    def test_rounding_large_products_does_not_relax_input_syntax(self):
+        quantity = "999999999999999"
+        with self.assertRaises(ValueError):
+            dapane.parse_exact_fraction(quantity + "0")
+        req = _shared_tower_request()
+        req["usage"][0]["quantity"] = quantity
+        self.assertEqual(dapane.evaluate_conserving_ledger(req)["totals"]["rounded"],
+                         "599999999999999403000.00")
+        req = _rate_boundary_interval_request()
+        req["intervals"][0]["quantity"] = quantity
+        self.assertEqual(dapane.evaluate_interval_schedule(req)["totals"]["sum_of_rounded_segments"],
+                         "109999999999999890.00")
+        result = dapane.evaluate_nwau_funding_view(
+            activities=[dict(id="a", service_date="2026-08-15", nwau=quantity, source=SYNTHETIC)],
+            **FUNDING_INPUT)
+        self.assertEqual(result["views"]["funding"]["total_funding_rounded_aud"],
+                         "7417999999999992582.00")
+
+    def test_replay_is_insulated_from_input_and_evaluator_changes(self):
+        def altered(request):
+            request["policy"]["basis"] = "financial_cost"
+            request["quotes"][0]["amount"] = "1"
+            request["usage"][0]["source"]["access"] = "restricted"
+            return {"totals": {"rounded": "603000.00"}}
+
+        req = _shared_tower_request()
+        with self.assertRaises(ValueError):
+            dapane.evaluate_conserving_ledger(req, evaluator=altered)
+        self.assertEqual(req["usage"][0]["source"]["access"], "public")
+        result = dapane.evaluate_conserving_ledger(req)
+        req["usage"][0]["source"]["access"] = "restricted"
+        self.assertEqual(dapane.evaluate_conserving_ledger(result["replay_ledger_request"]), result)
+
+        req = _rate_boundary_interval_request()
+        result = dapane.evaluate_interval_schedule(req)
+        req["request"]["policy"]["currency"] = "USD"
+        req["intervals"][0]["source"]["access"] = "restricted"
+        scalar = result["replay_scalar_request"]
+        self.assertEqual(scalar["policy"]["currency"], "AUD")
+        self.assertEqual(scalar["usage"][0]["source"]["access"], "public")
+        self.assertEqual(dapane.evaluate_conserving_ledger(scalar)["totals"]["exact"], "110")
+
+    def test_funding_does_not_relabel_conflicting_activity_or_quote_fields(self):
+        activity = dict(id="a", service_date="2026-08-15", nwau="1.0", source=SYNTHETIC)
+        quote = FUNDING_INPUT["nep_quote"]
+        for field, value in (("unit", "hours"), ("currency", "USD"), ("kind", "resource_use"),
+                             ("basis", "economic_cost"), ("price_year", 2022),
+                             ("price_year", 2026.0), ("pricing_edition", "other")):
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                dapane.evaluate_nwau_funding_view(
+                    activities=[{**activity, field: value}], **FUNDING_INPUT)
+        for field, value in (("kind", "resource_use"), ("basis", "financial_cost")):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                dapane.evaluate_nwau_funding_view(
+                    activities=[activity], nep_quote={**quote, field: value},
+                    knowledge_cutoff=FUNDING_INPUT["knowledge_cutoff"])
+
+    def test_rounding_and_replay_are_independent_of_the_decimal_context(self):
+        from decimal import localcontext
+        from fractions import Fraction
+
+        with localcontext() as context:
+            context.prec = 3
+            for value, scale, expected in (
+                (Fraction(10**32 + 1, 100), 2, "1" + "0" * 30 + ".01"),
+                (Fraction(245, 2), 0, "122"), (Fraction(-247, 2), 0, "-124"),
+                (Fraction(3, 2 * 10**8), 8, "0.00000002"),
+                (Fraction(-3, 200), 2, "-0.02"),
+            ):
+                with self.subTest(value=value, scale=scale):
+                    self.assertEqual(dapane.round_fraction_half_even(value, scale), expected)
+            cost = dapane.evaluate_conserving_ledger(_shared_tower_request())
+            self.assertEqual(cost["totals"]["rounded"], "603000.00")
+            interval = _rate_boundary_interval_request()
+            interval["request"]["quotes"][1]["amount"] = "120.03"
+            split = dapane.evaluate_interval_schedule(interval)
+            self.assertEqual(split["totals"]["sum_of_rounded_segments"], "110.02")
+
+    def test_only_a_replayed_resource_ledger_can_accompany_funding(self):
+        from copy import deepcopy
+
+        activities = [dict(id="test", nwau="1", service_date="2026-08-15", source=SYNTHETIC)]
+
+        def fund(ledger, **kwargs):
+            return dapane.evaluate_nwau_funding_view(
+                activities=activities, resource_cost_report=ledger, **{**FUNDING_INPUT, **kwargs})
+
+        report = dapane.evaluate_conserving_ledger(_shared_tower_request())
+        replay = fund(json.loads(json.dumps(report)))
+        self.assertEqual(replay["views"]["resource_cost"]["total_exact_aud"], "603000")
+        with self.assertRaises(ValueError):
+            fund({"totals": {"currency": "USD", "basis": "economic_cost", "exact": True, "rounded": 2.5}})
+        for field, value in (("currency", "USD"), ("basis", "financial_cost"),
+                             ("rounded", "0.00"), ("exact", False)):
+            altered = deepcopy(report)
+            altered["totals"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                fund(altered)
+        for key in ("native_report", "valuation_execution", "replay_ledger_request"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                fund({k: v for k, v in report.items() if k != key})
+        with self.assertRaises(ValueError):
+            fund(report, knowledge_cutoff="2026-12-21")
+        with self.assertRaises(ValueError):
+            fund(report, nep_quote={**FUNDING_INPUT["nep_quote"], "price_year": 2027})
+        with self.assertRaises(ValueError):
+            fund(report, nep_quote={k: v for k, v in FUNDING_INPUT["nep_quote"].items() if k != "pricing_edition"})
+
+    def test_no_silent_ledger_rate_funding_or_discount_fallback(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            operations = [
+                lambda: dapane.evaluate_conserving_ledger(_shared_tower_request()),
+                lambda: dapane.evaluate_interval_schedule(_rate_boundary_interval_request()),
+                lambda: dapane.evaluate_nwau_funding_view(
+                    activities=[dict(id="a", service_date="2026-09-01", nwau="1", source=SYNTHETIC)],
+                    **FUNDING_INPUT),
+                lambda: dapane.discount_cash_flows(["240"], real_rate="0.05"),
+                lambda: pr2a.compute_nep26_scenario_thresholds(
+                    scenario_id="test", annual_project_resource_costs_aud=["5000"]),
+            ]
+            for operation in operations:
+                with self.subTest(operation=operation), self.assertRaisesRegex(ValueError, "Dapane"):
+                    operation()
+            with self.assertRaises(ValueError):
+                dapane.evaluate_conserving_ledger(_shared_tower_request(),
+                    evaluator=lambda _: {"totals": {"rounded": "603000.00"}})
+
+    def test_actual_ledger_distinguishes_pool_cents_from_exact_shares(self):
+        req = _shared_tower_request()
+        req["quotes"][0]["amount"] = "0.045"
+        req["quotes"][1]["amount"] = "0.0002"
+        out = dapane.evaluate_conserving_ledger(req)
+        self.assertEqual(out["totals"]["exact"], "0.05")
+        self.assertEqual(out["totals"]["rounded"], "0.05")
+        self.assertEqual(out["object_views"]["SA3-30602"]["exact"], "0.02")
+        self.assertEqual(out["native_report"]["totals"]["rounded"], "0.04")
+        self.assertEqual(out["native_report"]["allocations"][0]["residual"], "0.00")
+        self.assertEqual(out["native_report"]["object_totals"][0]["total"], "0.01")
+        self.assertEqual(out["valuation_execution"]["mode"], "native_dapane_cli")
+        with self.assertRaises(ValueError):
+            dapane.evaluate_conserving_ledger(req, provider_root=Path(os.environ["DHE_DAPANE_ROOT"]))
+        for section in ("quotes", "usage"):
+            for change in (None, {**SYNTHETIC, "access": "restricted"}):
+                bad = _shared_tower_request()
+                bad[section][0]["source"] = change
+                with self.assertRaises(ValueError):
+                    dapane.evaluate_conserving_ledger(bad)
+        double = _shared_tower_request()
+        double["usage"][0]["attribution_object_id"] = "SA3-30602"
+        with self.assertRaises(ValueError):
+            dapane.evaluate_conserving_ledger(double)
+
     def test_conserving_shared_cost_allocation_charges_tower_once(self) -> None:
         req = _shared_tower_request()
         out = dapane.evaluate_conserving_ledger(req)
@@ -259,10 +458,10 @@ class Track17DapaneAndPr2aTests(unittest.TestCase):
                     "id": "pph-acute-synthetic-01",
                     "classification_code": "SYNTHETIC-PPH-DRG",
                     "service_date": "2026-08-15",
-                    "nwau": "1.25",
+                    "nwau": "1.25", "source": SYNTHETIC,
                 }
             ],
-            resource_cost_report=resource_report,
+            resource_cost_report=resource_report, **FUNDING_INPUT,
         )
         self.assertEqual(nwau_report["profile"], "dapane-mchs-atlas/0.1")
         self.assertTrue(nwau_report["standalone_mchs_deprecated"])
@@ -283,8 +482,8 @@ class Track17DapaneAndPr2aTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             dapane.evaluate_nwau_funding_view(
                 activities=[
-                    {"id": "bad-date", "service_date": "2025-08-15", "nwau": "1.0"}
-                ]
+                    {"id": "bad-date", "service_date": "2025-08-15", "nwau": "1.0", "source": SYNTHETIC}
+                ], **FUNDING_INPUT
             )
 
     def test_rejects_floats_booleans_nominal_real_mismatch_and_duplicate_keys(
@@ -505,9 +704,9 @@ class Track17DapaneAndPr2aTests(unittest.TestCase):
         fin_report = dapane.evaluate_conserving_ledger(fin_req)
         nwau_fin = dapane.evaluate_nwau_funding_view(
             activities=[
-                {"id": "fin-act-01", "service_date": "2026-08-15", "nwau": "1.0"}
+                {"id": "fin-act-01", "service_date": "2026-08-15", "nwau": "1.0", "source": SYNTHETIC}
             ],
-            resource_cost_report=fin_report,
+            resource_cost_report=fin_report, **FUNDING_INPUT,
         )
         self.assertEqual(
             nwau_fin["views"]["resource_cost"]["view_type"],

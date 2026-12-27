@@ -2,23 +2,77 @@
 
 Status: **in_progress** (public-data-first, Australia-only).
 
+- [x] Record [16 independent source checks](../../verification/track22-source-rechecks-20261226/README.md)
+  on the registered editions. Preserve the eight paired failures and
+  separate primary source access from implementation acceptance.
+
 ## Slice 1 — `TRACK-22-PR-1`: ACMA RRL Snapshots & Ookla Open Data
+- [x] [Match the ACMA terms and format dictionary](../../verification/track22-telecom-20261226/README.md#acma)
+  to the historical receipt. Keep technical archive access separate and
+  exclude client information.
 - [ ] Capture ACMA Radcomms / RRL historical snapshots with 700–3500 MHz site
   parameters and 3G 850/900 MHz decommissioning dates.
-- [ ] Register Ookla Open Data tiles (`CC BY-NC-SA 4.0`) behind the Platinum
-  non-commercial licence gate with SHA-256 provenance receipts.
+- [x] [Register the Ookla Q1 2025 mobile and fixed versions](../../verification/track22-telecom-20261226/README.md#speedtest-by-ookla)
+  behind the Platinum non-commercial licence gate. Two trusted runs
+  agreed on the SHA-256 receipts. Keep both global objects out of
+  analytical and publication layers.
+
+- [!] Verify [six January site editions](../../../docs/archive-packet-checks.md#carrier-annual-editions)
+  from Track 08 as an independent schema check for the shutdown study.
+  Do not substitute annual deployment metadata for ACMA technical records,
+  service dates or local 3G reliance. Both runs returned HTTP 503 for
+  all eight objects.
 
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
 - [x] Reproduce the locked ADII 2025 report at its published geography.
   [Both hosted runs](../../verification/public-replay-20261226/README.md)
   matched. Keep the dashboard and remaining source requirements separate.
-- [ ] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
+- [~] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
   ADII/GSS digital-ability/affordability tables.
-- [ ] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
+  - [!] Recheck the [2024 ADII dashboard](../../../docs/adii-regional-replay.md)
+    at its registered Queensland and Far North Queensland support.
+    Two acquisitions matched the script. Page digests differed from
+    the lock for terms, methods and help. The chart requests remain
+    on hold.
+    Keep these modelled labels separate from the report and GSS.
+  - [x] Compare the [four reference files](../../verification/track22-adii-references-20261226/README.md)
+    separately. Both repeats confirmed the later hashes and literal
+    indicators. Keep chart selection on hold pending review of the
+    changed terms, methods and help.
+- [~] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
   telehealth item groups across target windows (Healthdirect `NHSD_FHIR`
   remains deferred behind its existing access gate in `sources.md`).
+  - [!] Check the [Services Australia catalogue](../../../docs/archive-packet-checks.md#medicare-processing-months)
+    for monthly item listings around December 2023 and October 2024.
+    Only the deed matched on both runs. Preserve three HTTP 503
+    responses and two timeouts per run.
+    Retain the separate service-date, item, attribution and denominator
+    requirements. No item file or clinical interpretation follows.
 
 ## Slice 3 — `TRACK-22-PR-3`: Energy Reliability, DEA Floods & ED Calibration
-- [ ] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
-- [ ] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
+- [~] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
+  Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
+  - [!] All three Ergon requests timed out twice. Withhold estimates
+    pending source, rights, denominator and readback review.
+- [~] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
   public summaries to ground Cyclone Jasper twin calibration.
+  Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
+  for the Jasper quarter and three comparison periods first. Keep
+  attendance estimates and calibration on hold.
+  - [!] Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)
+    against the frozen primary and technical control windows. Keep missing
+    imagery, pixel support, flood extent and calibration distinct.
+    - [x] Check one HTTPS redirect per fixed search after two sets of
+      five HTTP 302 responses. Verify both subsequent failures. The same
+      response appeared for all five windows and the guide differed.
+  - [x] Recover the exact Queensland ED dictionary twice after one
+    HTTPS redirect. Both catalogues and licence texts also matched.
+  - [!] None of the four expected quarter links matched the frozen rule.
+    Keep emergency reporting and calibration held.
+  - [x] Check [catalogue labels and later controls](../../verification/track22-ed-labels-20261226/README.md)
+    twice. Four distinct leads survived. All exact quarter links
+    remain missing. Both jobs failed without requesting a data file.
+    Keep the independent edition and period checks open.
+  - [~] Observe [file identities](../../../docs/archive-packet-checks.md#four-candidate-file-editions)
+    behind the four reviewed alternative links. Require the exact catalogue, terms and dictionary again.
+    Keep reproduction, rights, period and calibration decisions separate.
