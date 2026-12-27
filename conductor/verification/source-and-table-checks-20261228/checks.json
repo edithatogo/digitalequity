@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "work_packages": [
+    "TRACK-22-PR-3",
+    "TRACK-21-PR-2",
+    "TRACK-25-PR-2"
+  ],
+  "date_brisbane": "2026-12-28",
+  "scope": "Synthetic annual feeder totals, replay of a retained batch and invented health source records",
+  "status": "in_progress",
+  "accepted": [
+    {
+      "pr": 301,
+      "base": "b241da22e099807db7c596a31a9e1c7c39a52f40",
+      "head": "09b0087790db48f28d12f389d7843ee2adfa6cc1",
+      "tree": "d03c44c15f0c97256189126fc93bda0ac2ac19ca",
+      "test_merge": "1f49b58310095df6ca4193f4cd4fabdd8e3a4fdb",
+      "main": "cd2551b8a4092e977ecf798b6972aae4c19ef1fb",
+      "merged_at": "2026-12-27T22:55:56Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-feeder-20261227T225324Z",
+          "scope": "Methods",
+          "evidence": "Independently reproduced both controls and 5,940 extra boundary probes. Confirmed weighted pooling at 0.028–0.034 minutes and 0.01 interruptions per customer. Equal annual indices can conceal zero or 60 customer-minutes in the six-day window. The 93 green continuation checks preserve the prior failure and all numerical expectations.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T22-FEEDER-EG-20261227-265",
+          "scope": "Evidence and governance",
+          "evidence": "Reproduced both reference hashes and all 23,540 display and boundary cases. Verified 14–17 customer-minutes and five interruptions across 500 invented customers, with whole-frame holds. The exception correction touched only test assertions and their pin. All 93 continuation cases passed. No workbook, event, rights or empirical acceptance.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-265-225324",
+          "scope": "Reproducibility and integration",
+          "evidence": "Reproduced the two digests, two-feeder calculation and 569,648 additional cases. All five source pins matched. The new suite preserves both attempt identities, with 93/93 passing in job 161363169098 after the correction. Verified the tested tree and all 11 required checks. No integration findings.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52182537599,
+          "job": 161363168081,
+          "checks_passed": 27,
+          "artifact_id": 18005371949,
+          "archive_bytes": 50650,
+          "archive_sha256": "a928147ac33a6c109ec3580c3424d67804a0437caa35474202454183eafa9904"
+        },
+        "continuation": {
+          "run": 52182537973,
+          "job": 161363169098,
+          "checks_passed": 93,
+          "artifact_id": 18004329923,
+          "archive_bytes": 74241,
+          "archive_sha256": "a0bff9c386351ac59480998f1dce9e6842bdc75182ca5ffb185ebaeaa54f4898"
+        },
+        "estimator": {
+          "run": 52182537593,
+          "job": 161363167889,
+          "checks_passed": 7,
+          "artifact_id": 18004329965,
+          "archive_bytes": 5880,
+          "archive_sha256": "89db30c186bdd023de28c7f612ed08e60d5e109ebf8e95ee315856a602a22d27"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "290fe0dce39790c77cb46ef34baa40cc388bcf32c2461786d37df94485e94a0a",
+        "frontier/feeder_reliability.py": "4eb6ec5165986d9c5a1a5c26a873170ff15b19d0160d9a349618ab6b4fcf4cf2",
+        "tests/test_continuation_registry.py": "39aa490bbac29dc78bae4054a0a46fb98e41f20e09442599fb0dde988bf18c21",
+        "tests/test_track22_feeder.py": "ed6f9371fe1fdd22726150470c83aeebb64b5d8a593348781d941e2ffb5e5199",
+        "tools/verify.py": "95468670257661eb60479f63b7d8de4610fdb144e38634a63aa90064826a048a"
+      }
+    },
+    {
+      "pr": 302,
+      "base": "cd2551b8a4092e977ecf798b6972aae4c19ef1fb",
+      "head": "0b8e546e0cb0517da9430da3c7e27013ed15fe6c",
+      "tree": "9a3b01f3ca7ea54024dc83ec35ebc9ac50589dbd",
+      "test_merge": "42cd0cc230cedad8ff86f18957f934c19dbb1363",
+      "main": "0a0ef6f00eb933b34b7d6d3bcdc47239cff41304",
+      "merged_at": "2026-12-27T23:30:16Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-retained-silver-recheck-20261227T232842Z",
+          "scope": "Methods",
+          "evidence": "Verified inputs, schemas, values, suppression and holds, full output inventory and canonical roots. Counted 14 families, 15 tables, 54 rows and five CARE holds. Silver 161376612430 and continuation 161376613912 passed. Job identity still requires independent evidence.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T21-BATCH-EG-20261227-267",
+          "scope": "Evidence and governance",
+          "evidence": "Reviewed all five bindings, manual-main scope, exact source and terms checks, path correction, 15 synthetic tables and five CARE holds. Silver 161376612430 passed 23 and continuation 161376613912 passed 93. No admission or promotion.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-267-232842",
+          "scope": "Reproducibility and integration",
+          "evidence": "Matched head and merge trees, checked all five pins and modelled 64 path combinations with zero discrepancies. Both nesting directions and valid siblings passed, prior finding resolved. Confirmed unchanged producer, 14 families and 54 rows.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52186693718,
+          "job": 161376612484,
+          "checks_passed": 27,
+          "artifact_id": 18005993513,
+          "archive_bytes": 50586,
+          "archive_sha256": "76acd77167b75593117c7a8b43a530c1ed746477d016612d9d65ccb6053b1945"
+        },
+        "continuation": {
+          "run": 52186694158,
+          "job": 161376613912,
+          "checks_passed": 93,
+          "artifact_id": 18006816361,
+          "archive_bytes": 74078,
+          "archive_sha256": "598fd4960bd7e8f70be8f7d72f845310ceecbd1382c451062fa1f6d3030c8131"
+        },
+        "estimator": {
+          "run": 52186693762,
+          "job": 161376612805,
+          "checks_passed": 7,
+          "artifact_id": 18006866148,
+          "archive_bytes": 5895,
+          "archive_sha256": "9cff54f2f8dc7206fc7f5138b86ae36bba5f405b08f4c5cffaea1c6b03b33409"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "164896cc7b8494ab207700b0bc0a8fb287de2ebffbc256e14e987f569523d32e",
+        "tests/test_continuation_registry.py": "75c75c3503fe4b737a8d606e41b440009968f887908f2531af4f75a0ca0e47b9",
+        "tests/test_track16_batch.py": "86b0ad1418a5417075bbab2c6953ebcc42286f6755ed3f83e17338b2041d62cb",
+        "tools/prepare_medallion_registration.py": "b935698f0a82f18becbd17590c47bd52c869cfdc00a83ee3a823f3e85f3d7cdf"
+      },
+      "replay": {
+        "name": "synthetic-silver",
+        "run": 52186693767,
+        "job": 161376612430,
+        "tests": 23,
+        "checkout": "42cd0cc230cedad8ff86f18957f934c19dbb1363",
+        "artifact_id": 18006269035,
+        "archive_sha256": "ef494af5ef7bbc85559f37dce4481d313cd16c629b898901b02cf5c79fd40443"
+      }
+    },
+    {
+      "pr": 303,
+      "base": "0a0ef6f00eb933b34b7d6d3bcdc47239cff41304",
+      "head": "16089e96990e77a625ed9694c98e1c553374269d",
+      "tree": "44b419ac23c126386acc5a7d7c888b8e118b811d",
+      "test_merge": "487a0dad6635a6577dbe664a8a09da683d5059d2",
+      "main": "07deba6ba433260d770ba7db04a95f16df0bd735",
+      "merged_at": "2026-12-27T23:45:40Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 18,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-study01-source-20261227T234353Z",
+          "scope": "Methods",
+          "evidence": "Reproduced both CP1252 row hashes, ordinals and physical lines, the four counts, type-7 contrasts and joint coverage of 2/6 and 85/340. Confirmed all reference and suppression controls. Support 161382175921 and continuation 161382178982 passed. Synthetic scope only.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T25-ZIP-EG-20261227-268",
+          "scope": "Evidence and governance",
+          "evidence": "Matched record identities, 5,782 and 292,922 observations, four coverage categories and exact quantiles. Verified unchanged protocol, source manifest, historical archive and terms locks. Original recovery, rights, CARE, real replay and disclosure remain open.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-268-234353",
+          "scope": "Reproducibility and integration",
+          "evidence": "Matched head and merge trees and test pin. Reproduced byte lengths, records 605 and 4 ending at lines 1,211 and 9 and contrasts retaining 10⁻¹⁸. Confirmed both registrations, line-ending and count refusals and all required checks. No empirical admission or release.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52188423695,
+          "job": 161382176213,
+          "checks_passed": 27,
+          "artifact_id": 18008245163,
+          "archive_bytes": 50601,
+          "archive_sha256": "800650a00f790ae57fec5d36fe2fa1198d331079176cb14af40aed2ebe4c3a50"
+        },
+        "continuation": {
+          "run": 52188424316,
+          "job": 161382178982,
+          "checks_passed": 93,
+          "artifact_id": 18005994991,
+          "archive_bytes": 74165,
+          "archive_sha256": "ea51dcd3ca24143ce9de1cc65a7a945e2bf952ca680268344b61ea0a4e2640c5"
+        },
+        "estimator": {
+          "run": 52188423727,
+          "job": 161382176027,
+          "checks_passed": 7,
+          "artifact_id": 18007880909,
+          "archive_bytes": 5885,
+          "archive_sha256": "9c3a5a4fc643e12f28ff52c1eb86f75b365ef57608dfc6575a556dbdff33729b"
+        }
+      },
+      "changed_software_sha256": {
+        "tests/test_study01_support.py": "515a18f500404a0dd575a5fef2f5f8562f64a9a58baac6e43b5f7b93aa0e9562"
+      },
+      "replay": {
+        "name": "support-replay",
+        "run": 52188423677,
+        "job": 161382175921,
+        "tests": 20,
+        "checkout": "487a0dad6635a6577dbe664a8a09da683d5059d2",
+        "artifact_id": 18007805673,
+        "archive_sha256": "f585dede9ba8f4f0aee36ce92555a290c2dd7949d3260c87860f18ba1943c401"
+      }
+    }
+  ],
+  "superseded": [
+    {
+      "pr": 301,
+      "head": "999c6b9efe96504f0fb5c994ab06daef38e2e086",
+      "base": "b241da22e099807db7c596a31a9e1c7c39a52f40",
+      "tree": "40def54cf196f56a0e47df5487763bc3723f8f97",
+      "test_merge": "1d57597a476511fddca224ef1f9080b4e66a4806",
+      "run": 52181935398,
+      "job": 161361225651,
+      "conclusion": "failure",
+      "artifact_id": 18003464890,
+      "archive_bytes": 74482,
+      "archive_sha256": "2bffe370f53733fdc91ff044f5fcf7baa8ccf16987f1725f7307f63cd22e34f7",
+      "failure_markers": [
+        "fail: continuation/test_track22_feeder"
+      ],
+      "retained_in_github": true,
+      "locally_extracted": false,
+      "action": "Match Python 3.15.1 TypeError and the locked field name in both replacement checks. Preserve all numerical assertions and implementation bytes."
+    },
+    {
+      "pr": 302,
+      "head": "69dfc7f5a6f1df4943fd2e0ba62fe64ddc2b0bd9",
+      "base": "cd2551b8a4092e977ecf798b6972aae4c19ef1fb",
+      "tree": "f436f43e1660b92197ffe9eb23d00f301d089513",
+      "test_merge": "25b60e98e7ce0a585a129c98189e2bc15b54500b",
+      "replay": {
+        "name": "synthetic-silver",
+        "run": 52184529237,
+        "job": 161369588503,
+        "tests": 21,
+        "checkout": "25b60e98e7ce0a585a129c98189e2bc15b54500b",
+        "artifact_id": 18004174659,
+        "archive_sha256": "852d12ccf660a8d884e98903a64706e6ef0112fb51becda704a48b889999e8b3"
+      },
+      "continuation": {
+        "job": 161369590260,
+        "profile": "continuation",
+        "checkout": "25b60e98e7ce0a585a129c98189e2bc15b54500b",
+        "run": 52184529544,
+        "id": 18004688804,
+        "bytes": 74162,
+        "name": "verification-continuation-52184529544-1",
+        "hash": "sha256:4f591760b6974b279f602304065d19eadee7230abea7ffb1ac4c57a7314f8fe0"
+      },
+      "date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-retained-silver-20261227T231107Z",
+          "scope": "Methods",
+          "evidence": "Independently matched 14 families, 15 tables, 54 rows and five held rows. Checked the pinned plan, source, terms, metadata and inventory against a disjoint replay. A changed table with an edited receipt fails. Silver job 161369588503 passed all 21 batch tests, and continuation passed 93. No material findings.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T21-BATCH-EG-20261227-266",
+          "scope": "Evidence and governance",
+          "evidence": "Verified five source bindings, both independent pins, the original input and terms checks and manual main restriction. The 15 tables over 14 families contained 54 rows including five in CARE-held partitions. All 21 batch and 93 continuation tests passed. Producer identity, real inputs, registration and release require separate review.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-266-231107",
+          "scope": "Reproducibility and integration",
+          "evidence": "Lexical comparisons let two Linux spellings of a nested directory look disjoint. Resolve both roots after the existing checks. Use physical Parquet output and verify the specific refusal.",
+          "disposition": "changes_required"
+        }
+      ],
+      "checks_passed": 19,
+      "disposition": "changes_required",
+      "reason": "Use canonical directory names and require a specific rejection for nested roots with a fully materialised batch."
+    }
+  ],
+  "independent_controls": {
+    "feeder_published_grid": {
+      "count": 133407,
+      "hits": 3545,
+      "failures": 6455,
+      "spans": 2354,
+      "panels": 10000,
+      "hash": "5b96e9b2985feed80e387da4b50ff1ea48a476cd79fe4c1556ba71bc0f509561"
+    },
+    "feeder_short_periods": {
+      "total": 13540,
+      "yes": 5200,
+      "hash": "7a1d8b95cdae40209c8b8c86dc5b9bef7798360f9a65cdb274abedfc7e7e5bd0"
+    },
+    "pph_and_medicare_ordered_fixtures": {
+      "keys": [
+        [
+          "pph",
+          605,
+          1211,
+          231,
+          "d4ca4aa197561bd6b48841bede89267e0c0c18efab34f9aaddd8255d6649d6a9"
+        ],
+        [
+          "medicare",
+          4,
+          9,
+          189,
+          "19233f7e79dea09b6eb1b4541ad24ef5b025d6a0cf2bf5a415214a0983e00f27"
+        ]
+      ],
+      "stats": [
+        {
+          "n": 6,
+          "available": 3,
+          "joint": 2,
+          "pop": 4,
+          "groups": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "difference_attounits": [
+            "1",
+            "500000000000001",
+            "1000000000000001",
+            "1500000000000001",
+            "2000000000000001"
+          ]
+        },
+        {
+          "n": 340,
+          "available": 170,
+          "joint": 85,
+          "pop": 170,
+          "groups": [
+            85,
+            85,
+            85,
+            85
+          ],
+          "difference_attounits": [
+            "1",
+            "42250000000000001",
+            "84500000000000001",
+            "126750000000000001",
+            "169000000000000001"
+          ]
+        }
+      ]
+    },
+    "real_edition_recovered": false,
+    "care_approval": false,
+    "synthetic": true
+  },
+  "separate_failed_source_retries": [
+    {
+      "source": "abs-gcp-qld",
+      "workflow": ".github/workflows/publish-hf.yml",
+      "main_commit": "3718ba895ae2e82a3c4452f662e6a56041290d31",
+      "trigger": "workflow_dispatch",
+      "run": 51969925330,
+      "original_job": 160682254986,
+      "original_archive": 17920059164,
+      "original_archive_sha256": "20900a7c44b961c57e0c928ca324cec970f81cbf6064e9fad0375829cc0478f3",
+      "attempt": 2,
+      "started_utc": "2026-12-27T20:11:43Z",
+      "completed_utc": "2026-12-27T20:12:11Z",
+      "job": 161306390833,
+      "conclusion": "failure",
+      "step": "Check the remaining originals and their own supporting editions",
+      "artifact_id": 17998016268,
+      "archive_bytes": 604,
+      "archive_sha256": "116cc67b6c59089f0678427a3519ca15c6ee8c22e3dc8e5ed9f6d0490ab89d11",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "c6d1e100d48ea5a2956b9f4e4b733fc4a4430f5492e29be290b59ea8596bbd07",
+        "tools/verify_archive_packet.py": "4a9357ae99bb5beb012c1814bd65dee5f65ecac856de5b4c739cbb2780a2a08a"
+      },
+      "archive_readback": false,
+      "original_completed_utc": "2026-12-26T15:47:39Z",
+      "original_receipt_sha256": "589e282c83cb75a3139f76b206f25a6670b27180f570ee4bdd6878b85df51548"
+    },
+    {
+      "source": "aer-ergon-rin",
+      "workflow": ".github/workflows/publish-hf.yml",
+      "main_commit": "c9a0f64ee1a0455da209ce82285dfae8d9ab7d48",
+      "trigger": "workflow_dispatch",
+      "run": 51975435641,
+      "original_job": 160699635542,
+      "original_archive": 17923175381,
+      "original_archive_sha256": "aa1b59d27db9c11d1d90e2da92e82daf8457aa00275b15a5f99d89e5b7e42972",
+      "attempt": 2,
+      "started_utc": "2026-12-27T20:13:00Z",
+      "completed_utc": "2026-12-27T20:16:02Z",
+      "job": 161306889732,
+      "conclusion": "failure",
+      "step": "Check the remaining originals and their own supporting editions",
+      "artifact_id": 17998805182,
+      "archive_bytes": 737,
+      "archive_sha256": "77364f44e337732f87c719539c8904fa36ec5ef7f2b383bb304c27067eff694e",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "c25ffbc3a08495bad091ebb06a474605dbbd0b8f121072836b46196629d7a12a",
+        "tools/verify_archive_packet.py": "36f9f3f1a9ddf185a64afd0f88611e46dff3e9f564fbf319ca847f00194e2499"
+      },
+      "archive_readback": false,
+      "original_completed_utc": "2026-12-26T16:31:49Z",
+      "original_receipt_sha256": "123ae9ecfb1f9a1176676dff7f797860148d4a7bfbed193793927c900b9147f7"
+    },
+    {
+      "source": "accc-site-years",
+      "workflow": ".github/workflows/publish-hf.yml",
+      "main_commit": "67e0394d13b242b7c7034e96163af55c31e15762",
+      "trigger": "workflow_dispatch",
+      "run": 51980479103,
+      "original_job": 160715548187,
+      "original_archive": 17924917166,
+      "original_archive_sha256": "bf613ff2cb1f6a81cbca0c0fbaf582e0a536151169894c3ce4de2ac6974b7fd8",
+      "attempt": 2,
+      "started_utc": "2026-12-27T20:16:43Z",
+      "completed_utc": "2026-12-27T20:18:00Z",
+      "job": 161308336889,
+      "conclusion": "failure",
+      "step": "Check the remaining originals and their own supporting editions",
+      "artifact_id": 17998476330,
+      "archive_bytes": 1031,
+      "archive_sha256": "0705ec40caba94ebaea70744f2601e901150ec03e394f92dee1ac18dcc73b175",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "9c3fb5dca7bded52fae6cc62f1e55cb26675b1255e40861b5a44169e27599900",
+        "tools/verify_archive_packet.py": "546c548f6d07f74e653d4d04222e950e69ee10adf8def5fad1c012941f87f3c9"
+      },
+      "archive_readback": false,
+      "original_completed_utc": "2026-12-26T17:12:57Z",
+      "original_receipt_sha256": "7eb5e2e47beb4090d658c8c14fb8c4df2fac91bf8c95213867724fdfe8f62674"
+    },
+    {
+      "source": "abs-geography",
+      "workflow": ".github/workflows/publish-hf.yml",
+      "main_commit": "a19a6398cb9ba502f307380de63a3c2fe033d915",
+      "trigger": "workflow_dispatch",
+      "run": 51940392541,
+      "original_job": 160589386085,
+      "original_archive": 17909705135,
+      "original_archive_sha256": "759892832147c4ae307ad5e4e730c395971ecb0cd7fd8e3153c9ce7ba7559eb0",
+      "attempt": 2,
+      "started_utc": "2026-12-27T20:20:28Z",
+      "completed_utc": "2026-12-27T20:23:59Z",
+      "job": 161309790375,
+      "conclusion": "failure",
+      "step": "Check the remaining originals and their own supporting editions",
+      "artifact_id": 17998800740,
+      "archive_bytes": 930,
+      "archive_sha256": "9966f95a9eeaad228dc003927c47caa6379f6d0be13266fb7f91efd24512da57",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "df106bcf228e9f309b5aee108f3b79069d05c6859b51e9f00c6b27b4ad13974c",
+        "tools/verify_archive_packet.py": "a04a7937efabd6a14928243a178b4098d4209809102139baca4c72c9034a86d0"
+      },
+      "archive_readback": false,
+      "original_completed_utc": "2026-12-26T11:21:41Z",
+      "original_receipt_sha256": "8ec66ba6dcbe43b2f245f9b2c13c95b176aa37fd1ac6ab74e93d84fd9d7343bf"
+    }
+  ],
+  "empirical_admission": false,
+  "public_promotion_hold": true,
+  "real_input_accepted": false,
+  "catalogue_registration": false,
+  "care_approval": false,
+  "publication_authorised": false,
+  "track_11_causal_status": "not_estimable",
+  "track_11_economic_status": "not_estimable"
+}
