@@ -100,6 +100,42 @@ absent terms, partial responses and document changes. To withdraw this
 check, revert the two choices, reader, tests and corresponding current
 source digests together. Preserve the Track 00 receipt and prior attempts.
 
+## SEIFA 2021 SA2 example
+
+The manual main option `abs-seifa-sa2` checks the one previously
+qualified SA2 IRSD example in
+[Track 00](../conductor/verification/track-00-source-availability.json).
+It uses the original 2021 workbook of **indices**. The separate
+`abs-seifa` choice covers SA3 population distributions. Their
+terms files have the same URL and length but different SHA-256
+values. Do not interchange these releases.
+
+The [check](../tools/verify_seifa_sa2.py) requests the exact SA2
+terms first. Only a direct HTTPS 200 response with the original
+length and digest permits a workbook request. The same conditions
+apply before reading the workbook. Use the locked description
+dependencies. Delete both temporary bodies. The receipt contains
+transport outcomes, file lengths, hashes and decision flags.
+It contains no extracted rows or workbook values.
+
+Use the [original reader's field positions](../src/covariates.rs).
+The registered area must appear once in column A of Table 2 and
+never in column A of Table 6. Compare the score in D against the
+six decimal places in the original record. Require an absolute
+difference below half a unit in the last reported place. Compare
+the national decile in G and the state decile in L separately.
+Reject missing, formula or non-numeric values. Withhold the result
+on duplicates or exclusions. A failure to retrieve an original
+does not establish a change in its contents.
+
+Based on Australian Bureau of Statistics data. Preserve CC BY 4.0,
+the original attribution, documented exceptions and conditional
+redistribution status. This check concerns one area and one index.
+It establishes no personal characteristics, additional indices,
+crosswalk, other geography or publication right. To withdraw it,
+revert the option, tests, guide, plan, explicit verification entry
+and current source bindings together.
+
 ## Radio register editions
 
 Use the existing manual main check `acma-rrl-editions` to ask whether

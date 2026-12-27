@@ -461,7 +461,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "5c27a336d3d770a30daa5a94bde9c9b0132311e4264f0a7d88f52b36ad044f69"
+      "sha256": "9dc632a458160f419e27a58c95bf36ee7cf0bc188661c70f0b6bc7013e794f1e"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
@@ -502,6 +502,10 @@
     {
       "path": "tools/verify_radio_editions.py",
       "sha256": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df"
+    },
+    {
+      "path": "tools/verify_seifa_sa2.py",
+      "sha256": "4dd7f4310cd28cbcf11fee7f0ff39e042a4525d2ac52a6a8d93b45be1a202330"
     }
   ],
   "findings": [
