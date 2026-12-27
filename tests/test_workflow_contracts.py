@@ -797,7 +797,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "adii-fnq", "adii-references", "qld-ed-editions",
                                              "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                              "abs-seifa-sa2", "aihw-hospital-resources",
-                                             "rfds-qld-references"])
+                                             "rfds-qld-references", "dea-sentinel-guide"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -836,7 +836,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
                                                     "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                                     "abs-seifa-sa2", "aihw-hospital-resources",
-                                                    "rfds-qld-references")) + ")")
+                                                    "rfds-qld-references", "dea-sentinel-guide")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -949,6 +949,14 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(rfds["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'rfds-qld-references'")
         self.assertNotIn("env", rfds)
         self.assertEqual(rfds["run"], "python -I -B " + retrieval)
+        sentinel = "tools/verify_sentinel_guide.py"
+        for name in (sentinel, "tests/test_sentinel_guide.py", "conductor/sources.json",
+                     "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        guide, = [s for s in steps if sentinel in s.get("run", "")]
+        self.assertEqual(guide["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'dea-sentinel-guide'")
+        self.assertNotIn("env", guide)
+        self.assertEqual(guide["run"], "python -I -B " + sentinel)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
