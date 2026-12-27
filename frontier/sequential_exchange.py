@@ -111,23 +111,32 @@ def response(sent, received):
     return result
 
 
-
 def libraries(root, args, names, env):
     records = subprocess.check_output(
         ["cargo", "build", "--offline", "--locked", "--lib", "--jobs", "2", "--message-format=json", *args],
         cwd=root, env=env, timeout=600)
-    artifacts = {}
-    for record in map(json.loads, records.splitlines()):
-        if record["reason"] != "compiler-artifact" or record["target"]["name"] not in names:
+    return library_paths(map(json.loads, records.splitlines()), names)
+
+
+def library_paths(records, names):
+    """Cargo may give every dependency its own build directory."""
+    artifacts, directories = {}, set()
+    for record in records:
+        if record["reason"] != "compiler-artifact":
             continue
+        libraries = [Path(f) for f in record["filenames"] if f.endswith(".rlib")]
+        for lib in libraries:
+            if not lib.is_absolute():
+                raise ValueError("relative Rust dependency")
+            directories.add(lib.parent)
         name = record["target"]["name"]
-        lib, = [Path(f) for f in record["filenames"] if f.endswith(".rlib")]
-        if name in artifacts or not lib.is_absolute():
-            raise ValueError("ambiguous Rust dependency")
-        artifacts[name] = lib
+        if name in names:
+            if name in artifacts or len(libraries) != 1:
+                raise ValueError("ambiguous Rust dependency")
+            artifacts[name] = libraries[0]
     if set(artifacts) != names:
         raise ValueError("incomplete sequential runner build")
-    return artifacts
+    return artifacts, directories
 
 
 def build(root, folder):
@@ -143,11 +152,13 @@ def build(root, folder):
     if (digest((folder / "rust/Cargo.lock").read_bytes()) != LOCK
             or subprocess.check_output(["rustc", "--version"], env=env).split()[1] != b"1.100.1"):
         raise ValueError("unexpected Voiage lock or compiler")
-    crates = libraries(ROOT, ["--features", "tabular"], {"polars_arrow", "sha2", "serde_json"}, env)
-    crates.update(libraries(folder / "rust", ["-p", "voiage-numerics"], {"voiage_domain", "voiage_numerics"}, env))
+    crates, consumer_dirs = libraries(ROOT, ["--features", "tabular"], {"polars_arrow", "sha2", "serde_json"}, env)
+    provider, provider_dirs = libraries(folder / "rust", ["-p", "voiage-numerics"],
+                                        {"voiage_domain", "voiage_numerics"}, env)
+    crates.update(provider)
     path = folder / "sequential"
     cmd = ["rustc", "--edition=2021", "-o", str(path), str(RUNNER)]
-    for parent in sorted({lib.parent for lib in crates.values()}):
+    for parent in sorted(consumer_dirs | provider_dirs):
         cmd.extend(["-L", f"dependency={parent}"])
     for name, lib in sorted(crates.items()):
         cmd.extend(["--extern", f"{name}={lib}"])

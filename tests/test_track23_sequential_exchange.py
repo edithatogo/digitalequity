@@ -24,6 +24,22 @@ def cases():
 
 
 class SequentialExchange(unittest.TestCase):
+    def test_linker_uses_transitive_directories_but_only_names_direct_libraries(self):
+        def record(name, leaf):
+            return dict(reason="compiler-artifact", target=dict(name=name), filenames=[leaf])
+        outer = record("voiage_numerics", "/build/debug/libvoiage_numerics.rlib")
+        inner = record("voiage_domain", "/build/debug/build/voiage-domain/0767/out/libvoiage_domain-0767.rlib")
+        other = record("serde", "/build/debug/build/serde/7890/out/libserde-7890.rlib")
+        records = [outer, inner, other, dict(reason="build-finished", success=True)]
+        direct = {"voiage_numerics", "voiage_domain"}
+        crates, directories = wire.library_paths(records, direct)
+        self.assertEqual(set(crates), direct)
+        self.assertEqual(directories, {Path("/build/debug"), Path("/build/debug/build/voiage-domain/0767/out"),
+                                       Path("/build/debug/build/serde/7890/out")})
+        for bad in (records[1:], records + [outer], records + [record("other", "out/libother.rlib")]):
+            with self.assertRaises(ValueError):
+                wire.library_paths(bad, direct)
+
     def test_transport_has_one_row_per_state_and_no_provider_specific_costs(self):
         packet = wire.request(cases())
         header, body = packet.split(b"\n", 1)
