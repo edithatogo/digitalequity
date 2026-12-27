@@ -410,9 +410,13 @@ class MaintenanceProfileTests(unittest.TestCase):
                      "tests/test_track20_households.py", "frontier/provider_ipc.py",
                      "frontier/kairos_populate_fnq_twin.py", "requirements-outcomes.txt"):
             self.assertIn(name, paths)
+        for path in ("tests/interop/dispatch.schema.json", "tests/interop/dispatch.py",
+                     "tests/interop/dispatch.rs", "tests/test_track20_dispatch.py"):
+            self.assertIn(path, paths)
         probe = "python -I -B tests/test_track20_households.py -v"
         prep, = [s["run"] for s in job["steps"] if probe in s.get("run", "")]
         self.assertLess(prep.index("--only-binary=:all: --require-hashes"), prep.index(probe))
+        self.assertLess(prep.index(probe), prep.index("python -I -B tests/test_track20_dispatch.py -v"))
         driver = "python -I -B tests/verify_track20_cohort.py"
         run, = [s["run"] for s in job["steps"] if driver + " --check-receipt" in s.get("run", "")]
         self.assertIn("CARGO_NET_OFFLINE=true", run)

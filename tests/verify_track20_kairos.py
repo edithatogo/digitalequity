@@ -58,8 +58,7 @@ def build(provider: Path, target: Path, *, source=RUST) -> Path:
     libraries = {"kairo_ecs_des", "kairo_ecs_types", "kairo_ecs_arrow"}
     if source in (RUST, OCCUPANCY):
         libraries.add("polars")
-    if source == RUST:
-        libraries.add("serde_json")
+    libraries.add("serde_json")
     log = run("cargo", "build", "--offline", "--locked", "--lib", "--jobs", "2",
               *flags, "--message-format=json")
     binary = target / source.stem

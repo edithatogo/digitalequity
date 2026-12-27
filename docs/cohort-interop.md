@@ -64,8 +64,10 @@ It qualifies these projections only.
    payload reference. The native record constructor returns a v1 record.
    Validate it before selecting the v2 column layout. Check the
    provider's v2 contract and read the frame back before writing.
-7. Require the reviewed event stream hash, then read the output
-   independently with PyArrow. Check the types, order and
+7. Check the [dispatch reply](household-occupancy.md#native-dispatch-messages)
+   against the exact diary request, provider, event schema, row count
+   and stream digest. Read the entire payload in PyArrow and require
+   the reviewed event stream hash. Check the types, order and
    all 14 fields on 300 records. For hour *t* and agent *i*, the row is
    (100t+i) and the insertion sequence is (3i+t), both zero based.
    Both event ID fields equal that sequence on this pin. At time zero
