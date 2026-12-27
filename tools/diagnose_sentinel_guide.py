@@ -38,7 +38,7 @@ def refusal(raw):
                 "unexpected document declaration": "declaration",
                 "nested heading or block in a heading": "heading_structure",
                 "ambiguous self-closing element": "self_closing",
-                "expected a complete guide with one heading": "heading_count",
+                "expected a complete guide with one heading": "incomplete_or_heading_count",
                 "error page or challenge": "challenge"}.get(str(exc), "other")
     raise ValueError("prior refusal not reproduced")
 
@@ -48,44 +48,56 @@ def inspect_tree(root):
     body = root.find("body")
     if body is None:
         raise ValueError("missing document body")
-    runs, headings, fragments = [], [], []
-    direct = False
+    runs, headings, fragments, ordered = [], [], [], []
+    direct = broken_heading = False
 
     def flush():
         if fragments:
-            runs.append(" ".join("".join(fragments).casefold().split()))
+            block = " ".join("".join(fragments).casefold().split())
+            ordered.append(block)
+            runs.append(block)
             fragments.clear()
 
-    def walk(node, depth, heading=None):
-        nonlocal direct
+    def walk(node, depth, heading=None, in_title=False):
+        nonlocal direct, broken_heading
         if depth > 128:
             raise ValueError("excessive tree depth")
         tag = node.tag
-        if not isinstance(tag, str) or tag.startswith("{") or tag in guide.Guide.inert | {"math"}:
+        if not isinstance(tag, str):
             return
-        if tag == "h1":
-            heading = []
-            headings.append(heading)
-        if tag == "a" and heading is None:
-            direct |= node.get("href") in (guide.LICENCE, guide.LICENCE+"deed.en", guide.LICENCE+"legalcode.en")
+        if heading is not None and tag not in guide.Guide.inline:
+            broken_heading = True
         boundary = tag in guide.Guide.blocks and tag not in guide.Guide.inline
         if boundary:
             flush()
+            if heading is not None:
+                heading.append(" ")
+        if tag.startswith("{") or tag in guide.Guide.inert | {"math"}:
+            return
+        in_title = in_title or tag in guide.Guide.titles
+        if tag == "h1":
+            heading = []
+            headings.append(heading)
+        if tag == "a" and not in_title:
+            direct |= node.get("href") in (guide.LICENCE, guide.LICENCE+"deed.en", guide.LICENCE+"legalcode.en")
         target = fragments if heading is None else heading
         target.append(node.text or "")
         for child in node:
-            walk(child, depth+1, heading)
+            walk(child, depth+1, heading, in_title)
             target.append(child.tail or "")
+        if tag == "h1":
+            ordered.append("".join(heading))
         if boundary:
             flush()
+            if heading is not None and tag != "h1":
+                heading.append(" ")
 
     walk(body, 0)
     flush()
     labels = [re.sub(r"\W+", " ", "".join(x).casefold()).strip() for x in headings]
-    return dict(body_headings=len(labels),
-                matching_heading=len(labels)==1 and re.fullmatch(guide.TITLE, labels[0]) is not None,
-                literal_link=direct,
-                challenge_signal=bool(guide.error_page(root.findtext("head/title", ""), runs+labels)),
+    exact = not broken_heading and len(labels)==1 and re.fullmatch(guide.TITLE, labels[0]) is not None
+    return dict(body_headings=len(labels), matching_heading=exact, literal_link=direct,
+                challenge_signal=bool(guide.error_page(root.findtext("head/title", ""), ordered)),
                 indicator_count=sum(any(re.search(expr, run) for run in runs) for expr in guide.MARKERS.values()))
 
 

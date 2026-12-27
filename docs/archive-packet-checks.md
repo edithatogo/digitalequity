@@ -437,7 +437,13 @@ Use [pinned HTML5 packages](../tests/interop/sentinel-html.lock)
 to parse a second time. Count structural errors reported by that
 parser, body H1 elements outside the excluded sections, and distinct
 text indicators. Check a matching H1, an error-page signal and a
-literal licence link separately. The second reader operates on a
+literal licence link outside headings separately. Preserve text
+order for error messages and block boundaries across excluded
+sections. A heading split by a break cannot match. The original
+check uses one error for incomplete pages or an unexpected H1
+count. Keep both possibilities in its label.
+
+The second reader operates on a
 parsed tree that may have undergone HTML error recovery. Its
 results cannot replace the original decision. The counts do not
 establish what a person sees in a browser.

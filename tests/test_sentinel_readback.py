@@ -86,6 +86,29 @@ class GuideReadback(unittest.TestCase):
                 self.assertIs(state["publication_authorised"], False)
                 self.assertEqual(list(root.iterdir()), [root/"result"])
 
+    def test_challenges_follow_document_order_and_licences_exclude_headings(self):
+        for first, last in (("Access", "denied"), ("Verify", "you are human"), ("Page", "not found")):
+            with self.subTest(first=first):
+                self.assertTrue(evidence(f"<h1>{first}</h1><p>{last}</p>")["challenge_signal"])
+                self.assertFalse(evidence(f"<h1>{last}</h1><p>{first}</p>")["challenge_signal"])
+                self.assertTrue(evidence(f"<p>{first}</p><h1>{last}</h1>")["challenge_signal"])
+                self.assertFalse(evidence(f"<p>{last}</p><h1>{first}</h1>")["challenge_signal"])
+        for level in range(1, 7):
+            self.assertFalse(evidence(f"<h{level}>{LINK}</h{level}>")["literal_link"])
+        self.assertEqual(diag.refusal(PAGE.replace(b"</html>", b"")), "incomplete_or_heading_count")
+
+    def test_inert_blocks_preserve_boundaries_and_h1_breaks_disqualify(self):
+        for tag in ("nav", "aside", "footer"):
+            sep = f"<{tag}>discard</{tag}>"
+            for phrase in ("da|ily", "pro|visional", "10|m", "14 March |2023", "unknown| accuracy"):
+                with self.subTest(tag=tag, phrase=phrase):
+                    self.assertEqual(evidence(phrase.replace("|", sep))["indicator_count"], 0)
+        for tag in ("<hr/>","<br/>","<img/>","<template>discard</template>","<div></div>"):
+            with self.subTest(tag=tag):
+                self.assertFalse(evidence(H1.replace("Observations", "Ob"+tag+"servations"))["matching_heading"])
+        self.assertTrue(evidence(H1.replace("Observations", "Ob<strong>ser</strong>vations"))["matching_heading"])
+        self.assertEqual(evidence("Bi<script>ignored</script>daily")["indicator_count"], 0)
+
     def test_check_keeps_the_original_result_separate(self):
         raw = PAGE.replace(b"main", b"custom")
         tree = evidence(BODY)
