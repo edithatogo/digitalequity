@@ -36,6 +36,88 @@ EARTH_CONSTRUCTOR_PARAMS = frozenset(
 
 
 class Track17QuasiExperimentalTests(unittest.TestCase):
+    def test_study04_predictions_span_all_eligible_designs_and_no_outcomes(self):
+        from tests import verify_track20_mars as t
+
+        points, models = t.study_panel()
+        self.assertEqual(len(points), 201)
+        self.assertEqual([p.access for p in points], [i/2 for i in range(201)])
+        self.assertTrue(all(p.outcome is None and p.year == 3 for p in points))
+        knots = ["linear", "d3", "d4", "d5", "d6", "d7",
+                 "d34", "d35", "d36", "d37", "d45", "d46", "d47", "d56", "d57", "d67"]
+        names = [k + "_" + choice for k in ("outer", "fold0", "fold1", "fold2", "fold3")
+                 for choice in knots]
+        self.assertEqual(list(models), names)
+        self.assertEqual(t.study_control(points, models), t.STUDY_CONTROL)
+        schema = json.loads(t.STUDY_SCHEMA.read_bytes())
+        self.assertEqual(schema["properties"]["cases"]["const"], names)
+        self.assertEqual(schema["properties"]["rows"]["const"], 201)
+        self.assertEqual(models["outer_d5"].knots, (47,))
+        self.assertEqual(models["fold0_d5"].knots, (48,))
+        self.assertEqual(models["fold3_d5"].knots, (46,))
+        for name, fit in models.items():
+            with self.subTest(model=name):
+                spec = t.study_export(fit, points[:1])
+                self.assertEqual(set(spec), set(t.PREDICTIVE))
+                self.assertEqual(set(spec["params"]), EARTH_CONSTRUCTOR_PARAMS)
+                self.assertEqual(spec["metrics"]["rss"], float(fit.rss))
+                self.assertEqual(spec["coefficients"], list(map(float, fit.coef)))
+                self.assertTrue(all(b["gcv_score"] is b["rss_score"] is None
+                                    for b in spec["basis_terms"]))
+
+    def test_study04_refuses_unpinned_holds_and_changed_provider_outputs(self):
+        from tests import verify_track20_mars as t
+
+        points, models = t.study_panel()
+        fit = models["outer_d34"]
+        full = t.grouped.export(fit, points[:1])
+        for key, value in {**{k: "changed" for k in t.HOLDS}, "synthetic": 1,
+                           "empirical_admission": True, "care_approval": True,
+                           "public_promotion_hold": False, "publication_authorised": True,
+                           "mars_pinned_revision": "other", "estimation": "forward"}.items():
+            with self.subTest(key=key), mock.patch.object(
+                    t.grouped, "export", return_value={**full, key: value}), self.assertRaises(ValueError):
+                t.study_export(fit, points[:1])
+        src = t.study_export(fit, points)
+        good = dict(src, module_version=None, basis_terms=[
+            dict(v, gcv_score=0., rss_score=0.) for v in src["basis_terms"]])
+        t.check_study_export(src, good)
+        with self.assertRaises(ValueError):
+            t.check_export(src, good)
+        self.assertTrue(all(term["rss_score"] is term["gcv_score"] is None for term in src["basis_terms"]))
+        with self.assertRaises(ValueError):
+            t.check_study_export({**good}, good)
+        for change in ({"module_version": "x"}, {"extra": True}, {"basis_terms": src["basis_terms"]},
+                       {"coefficients": good["coefficients"][::-1]},
+                       {"metrics": dict(good["metrics"], mse=0.)},
+                       {"params": dict(good["params"], penalty=3.)},
+                       {"feature_schema": dict(n_features=3, feature_names=["context", "access", "year"])}):
+            with self.subTest(key=list(change)), self.assertRaises(ValueError):
+                t.check_study_export(src, {**good, **change})
+        for name, v in (("rss_score", 0), ("gcv_score", None), ("knot_val", 33.),
+                        ("variable_idx", False), ("is_right_hinge", False)):
+            terms = [*good["basis_terms"][:-1], dict(good["basis_terms"][-1], **{name: v})]
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                t.check_study_export(src, dict(good, basis_terms=terms))
+
+    def test_study04_prediction_changes_cannot_pass_the_round_trip(self):
+        from tests import verify_track20_mars as t
+
+        points, models = t.study_panel()
+        fit = models["fold1_d57"]
+        source = t.study_export(fit, points)
+        returned = dict(source, module_version=None, basis_terms=[
+            dict(v, gcv_score=0., rss_score=0.) for v in source["basis_terms"]])
+        rows = [dict(access=float(p.access), context=float(p.context), year=float(p.year)) for p in points]
+        numbers = [float(fit.predict(p)) for p in points]
+        result = t.study_check(fit, points, rows, source, returned, numbers)
+        for key in ("original", "reimported", "native", "pair"):
+            self.assertLessEqual(result[key], 1e-9)
+        for changed in (numbers[::-1], numbers[1:], numbers + numbers[:1],
+                        *([*numbers[:-1], last] for last in (True, float("nan"), numbers[-1]+2e-9))):
+            with self.subTest(n=len(changed)), self.assertRaises(ValueError):
+                t.study_check(fit, points, rows, source, returned, changed)
+
     def test_mars_training_uses_withheld_interleaved_points_and_exact_hinges(self):
         from tests import verify_track20_mars as t
 

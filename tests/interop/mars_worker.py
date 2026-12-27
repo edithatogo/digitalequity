@@ -89,16 +89,21 @@ def run():
             raise ValueError("provider package version mismatch")
     if not pymars_runtime._IS_COMPILED:
         raise ValueError("compiled MARS provider required")
-    request = Path("request.json").read_bytes()
+    predict(Path("."), "mars.schema.json", ("drive_time", "irsd", "adii", "coverage_bandwidth"))
+    fit_curves()
+    predict(Path("study04"), "mars-study04.schema.json", ("access", "context", "year"))
+
+
+def predict(folder, schema_name, features):
+    request = (folder / "request.json").read_bytes()
     header = json.loads(request)
-    models = Path("input.json").read_bytes()
-    data = Path("input.arrow").read_bytes()
-    schema = json.loads(Path(__file__).with_name("mars.schema.json").read_bytes())
+    models = (folder / "input.json").read_bytes()
+    data = (folder / "input.arrow").read_bytes()
+    schema = json.loads(Path(__file__).with_name(schema_name).read_bytes())
     expected = {key: val["const"] for key, val in schema["properties"].items() if "const" in val}
     expected.update(role="request", models_sha256=digest(models), ipc_sha256=digest(data), request_sha256=None)
     if request != encode(expected):
         raise ValueError("unexpected manifest or changed model or table")
-    features = ("drive_time", "irsd", "adii", "coverage_bandwidth")
     table = pa.ipc.open_file(pa.BufferReader(data)).read_all()
     fields = [pa.field("id", pa.uint32(), nullable=False)]
     fields += [pa.field(name, pa.float64(), nullable=False) for name in features]
@@ -109,33 +114,34 @@ def run():
     if not np.isfinite(x).all():
         raise ValueError("non-finite features")
     cases = json.loads(models)
-    if set(cases) != set(header["cases"]):
+    if encode(cases) != models or set(cases) != set(header["cases"]):
         raise ValueError("wrong model set")
     output = {}
     columns = [table["id"]]
     for name in header["cases"]:
         spec = cases[name]
-        if spec["feature_schema"] != {"n_features": 4, "feature_names": list(features)}:
+        if spec["feature_schema"] != {"n_features": len(features), "feature_names": list(features)}:
             raise ValueError("feature order changed")
         model = spec_to_model(spec, Earth)
-        with patch.object(pymars_runtime, "predict_json", wraps=pymars_runtime.predict_json) as native:
+        runtime = pymars_runtime._native
+        with patch.object(runtime, "predict_json", wraps=runtime.predict_json) as native:
             pred = np.asarray(model.predict(x))
         native.assert_called_once()
-        if native.call_args.args[1] != x.tolist():
-            raise ValueError("provider did not evaluate the complete input matrix")
+        payload, rows = native.call_args.args
+        if rows != x.tolist() or encode(json.loads(payload)) != encode(model_to_spec(model)):
+            raise ValueError("provider did not evaluate this model and the complete input matrix")
         if pred.shape != (len(x),) or not np.isfinite(pred).all():
             raise ValueError("invalid prediction vector")
         output[name] = model_to_spec(model)
         columns.append(pa.array(pred, type=pa.float64()))
     result_fields = fields[:1] + [pa.field(k, pa.float64(), nullable=False) for k in header["cases"]]
     result = pa.Table.from_arrays(columns, schema=pa.schema(result_fields))
-    with pa.ipc.new_file("output.arrow", result.schema) as writer:
+    with pa.ipc.new_file(str(folder / "output.arrow"), result.schema) as writer:
         writer.write_table(result)
-    Path("output.json").write_bytes(encode(output))
+    (folder / "output.json").write_bytes(encode(output))
     header.update(role="response", models_sha256=digest(encode(output)),
-                  ipc_sha256=digest(Path("output.arrow").read_bytes()), request_sha256=digest(request))
-    Path("response.json").write_bytes(encode(header))
-    fit_curves()
+                  ipc_sha256=digest((folder / "output.arrow").read_bytes()), request_sha256=digest(request))
+    (folder / "response.json").write_bytes(encode(header))
 
 
 if __name__ == "__main__":

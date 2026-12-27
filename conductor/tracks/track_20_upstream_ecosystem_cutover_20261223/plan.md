@@ -152,6 +152,10 @@ passing interop parity receipt verified).
     with their known knots, each provider export and the 64 withheld
     points per curve. Keep empirical thresholds, confidence intervals
     and training equivalence outside this benchmark.
+  - [~] Verify [grouped predictions](../../../docs/mars-prediction.md#grouped-study-04-predictions)
+    from the fixed-design consumer across all eligible folds on
+    synthetic rows. Restrict the exchange to provider model fields,
+    metadata and unlabelled predictors. Keep the original absent scores.
   Compare the [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with exact enumerations
   and the local sensitivity routine. Retain empty smoothness sets when
   the pre-periods contradict the proposed restriction. This comparison

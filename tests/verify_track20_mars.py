@@ -19,6 +19,7 @@ HERE = ROOT / "tests/interop"
 SCHEMA = HERE / "mars.schema.json"
 WORKER = HERE / "mars_worker.py"
 sys.path.insert(0, str(ROOT))
+from frontier import grouped_hinges as grouped
 from frontier import quasi_experimental_frontier as qef
 
 FEATURES = ("drive_time", "irsd", "adii", "coverage_bandwidth")
@@ -316,55 +317,168 @@ def check_provider(provider, python):
             "installed Python sources differ from the pinned repository")
     return len(modules)
 
-def verify(provider, python):
-    modules = check_provider(provider, python)
+
+STUDY_SCHEMA = HERE / "mars-study04.schema.json"
+STUDY_CONTROL = "dcd35cdb1f3eef5ab6070b633dd15c76f3c612c84dea7f9bb783f49165dcd744"
+STUDY_FEATURES = ("access", "context", "year")
+
+
+def study_panel():
+    """Five frozen training designs. Keep all outcomes in the consumer."""
+    rows = []
+    for i in range(48):
+        x, c = 2 * i, Fraction((i*i + 1) % 13, 14)
+        for t in range(3):
+            y = 700 - x + 3 * c + 2 * t + 5 * max(0, x - 39)
+            rows.append(grouped.Row(i, i % 4, t, x, c, y))
+    training = grouped.select(rows)
+    folds = {"outer": training["full"]}
+    folds.update({f"fold{g}": v["fits"] for g, v in training["folds"].items()})
+    models = {}
+    for name, fits in folds.items():
+        for key, model in fits.items():
+            if model is not None:
+                choice = "d" + "".join(map(str, key)) if key else "linear"
+                models[f"{name}_{choice}"] = model
+    points = [grouped.Row(i, i % 4, 3, Fraction(i, 2), Fraction(i % 17, 19), None)
+              for i in range(201)]
+    return points, models
+
+
+def study_export(fit, points):
+    """Check retained metadata before sending only the provider fields."""
+    spec = grouped.export(fit, points)
+    required = dict(HOLDS, synthetic=True, public_promotion_hold=True, publication_authorised=False,
+                    care_approval=False, empirical_admission=False, estimation="fixed_design_ols",
+                    mars_pinned_revision=REVISION)
+    require(required.keys() <= spec.keys() and encode({k: spec[k] for k in required}) == encode(required),
+            "changed Study 04 scope or holds")
+    require(encode(spec["feature_schema"]) == encode(dict(n_features=3, feature_names=list(STUDY_FEATURES)))
+            and encode(spec["metrics"]) == encode(dict(rss=float(fit.rss), mse=None, gcv=None))
+            and encode(spec["coefficients"]) == encode(list(map(float, fit.coef))),
+            "changed Study 04 fit")
+    return {key: spec[key] for key in PREDICTIVE}
+
+
+def check_study_export(source, returned):
+    # Pinned BasisTermSpec.from_dict maps unavailable per-term scores to 0.0.
+    # Check that exact transformation on a copy. Never attach those zeros
+    # to the original model or interpret them as measured errors.
+    terms = source["basis_terms"]
+    require(set(source) == set(PREDICTIVE) and 4 <= len(terms) <= 6
+            and all(t["gcv_score"] is t["rss_score"] is None for t in terms),
+            "expected fixed-design terms without search scores")
+    expected = dict(source, basis_terms=[dict(t, rss_score=0., gcv_score=0.) for t in terms])
+    check_export(expected, returned)
+
+
+def study_check(fit, points, rows, source, returned, values):
+    check_study_export(source, returned)
+    # Retain exact rational predictions until differencing each returned value.
+    expected = [fit.predict(p) for p in points]
+
+    def error(numbers):
+        require(len(numbers) == len(expected) == 201, "incomplete prediction grid")
+        difference = max(abs(number(value) - y) for value, y in zip(numbers, expected, strict=True))
+        require(difference <= Fraction(1, 10**9), "inexact Study 04 predictions")
+        return float(difference)
+
+    first = qef.predict_mars_model_spec(source, rows)
+    replay = qef.predict_mars_model_spec(returned, rows)
+    return dict(native=error(values), original=error(first), reimported=error(replay),
+                pair=compare(values, first), prediction_sha256=digest(encode(values)))
+
+
+def study_control(points, fits):
+    """Bind exact knots, coefficients, RSS and predictions in manifest order."""
+    def ratio(x):
+        return f"{x.numerator}/{x.denominator}"
+
+    control = [[key, list(map(ratio, m.knots)), list(map(ratio, m.coef)), ratio(m.rss),
+                [ratio(m.predict(p)) for p in points]] for key, m in fits.items()]
+    return digest(encode(control))
+
+
+def prediction_fields(names):
+    import pyarrow as pa
+
+    return pa.schema([pa.field("id", pa.uint32(), nullable=False)] +
+                     [pa.field(k, pa.float64(), nullable=False) for k in names])
+
+
+def prediction_request(root, schema_path, features, rows, predictive):
     import pyarrow as pa
     from jsonschema import Draft202012Validator
 
-    require(pa.__version__ == "27.0.0", "unsupported consumer Arrow edition")
-    schema = json.loads(SCHEMA.read_bytes())
+    schema = json.loads(schema_path.read_bytes())
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
+    require(all(set(r) == set(features) for r in rows)
+            and all(set(m) == set(PREDICTIVE) for m in predictive.values()), "extra or missing fields")
+    table = pa.Table.from_pylist([dict(id=i, **r) for i, r in enumerate(rows)],
+                                 schema=prediction_fields(features))
+    with pa.ipc.new_file(str(root / "input.arrow"), table.schema) as writer:
+        writer.write_table(table)
+    (root / "input.json").write_bytes(encode(predictive))
+    request = dict(version=1, role="request", revision=REVISION, rows=len(rows), cases=list(predictive),
+                   medallion_layer="gold", epistemic_class="modelled_scenario", public_promotion_hold=True,
+                   models_sha256=digest(encode(predictive)), request_sha256=None,
+                   ipc_sha256=digest((root / "input.arrow").read_bytes()))
+    validator.validate(request)
+    (root / "request.json").write_bytes(encode(request))
+    return request, validator
+
+
+def prediction_results(root, request, validator):
+    import pyarrow as pa
+
+    output = (root / "output.arrow").read_bytes()
+    models = (root / "output.json").read_bytes()
+    response = dict(request, role="response", models_sha256=digest(models), ipc_sha256=digest(output),
+                    request_sha256=digest(encode(request)))
+    validator.validate(response)
+    require((root / "request.json").read_bytes() == encode(request)
+            and digest((root / "input.json").read_bytes()) == request["models_sha256"]
+            and digest((root / "input.arrow").read_bytes()) == request["ipc_sha256"]
+            and (root / "response.json").read_bytes() == encode(response), "response detached from request")
+    returned = json.loads(models)
+    require(models == encode(returned) and set(returned) == set(request["cases"]), "unexpected model set")
+    predictions = pa.ipc.open_file(pa.BufferReader(output)).read_all()
+    require(predictions.schema.equals(prediction_fields(request["cases"]), check_metadata=True)
+            and not any(c.null_count for c in predictions.columns)
+            and predictions["id"].to_pylist() == list(range(request["rows"])), "invalid prediction table")
+    return response, returned, predictions
+
+
+def verify(provider, python):
+    modules = check_provider(provider, python)
+    import pyarrow as pa
+
+    require(pa.__version__ == "27.0.0", "unsupported consumer Arrow edition")
     rows, cases = panel()
-    expected = {}
-    predictive = {}
+    require(list(cases) == CASES, "unexpected reference cases")
+    expected, predictive = {}, {}
     for name, spec in cases.items():
         expected[name] = oracle(spec, rows)
         compare(qef.predict_mars_model_spec(spec, rows), expected[name])
         predictive[name] = {key: spec[key] for key in PREDICTIVE}
 
-    def fields(names):
-        return pa.schema([pa.field("id", pa.uint32(), nullable=False)] +
-                         [pa.field(k, pa.float64(), nullable=False) for k in names])
-
+    points, fits = study_panel()
+    grid = [dict(access=float(p.access), context=float(p.context), year=float(p.year)) for p in points]
+    reference = study_control(points, fits)
+    require(reference == STUDY_CONTROL, "grouped fits or exact predictions changed")
+    exports = {k: study_export(fit, points) for k, fit in fits.items()}
     with TemporaryDirectory() as folder:
         root = Path(folder)
-        table = pa.Table.from_pylist([dict(id=i, **r) for i, r in enumerate(rows)], schema=fields(FEATURES))
-        with pa.ipc.new_file(str(root / "input.arrow"), table.schema) as writer:
-            writer.write_table(table)
-        (root / "input.json").write_bytes(encode(predictive))
-        request = dict(version=1, role="request", revision=REVISION, rows=len(rows), cases=CASES,
-                       medallion_layer="gold", epistemic_class="modelled_scenario", public_promotion_hold=True,
-                       models_sha256=digest(encode(predictive)), request_sha256=None,
-                       ipc_sha256=digest((root / "input.arrow").read_bytes()))
-        validator.validate(request)
-        (root / "request.json").write_bytes(encode(request))
-        env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MPLCONFIGDIR=str(root / "mpl"))
+        study = root / "study04"
+        study.mkdir()
+        request, validator = prediction_request(root, SCHEMA, FEATURES, rows, predictive)
+        study_request, study_validator = prediction_request(study, STUDY_SCHEMA, STUDY_FEATURES, grid, exports)
         training, fit_validator = training_request(root)
+        env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MPLCONFIGDIR=str(root / "mpl"))
         subprocess.run([python, "-I", "-B", WORKER], cwd=root, env=env, stdout=sys.stderr, check=True, timeout=120)
         curves = training_results(root, training, fit_validator)
-        output = (root / "output.arrow").read_bytes()
-        models = (root / "output.json").read_bytes()
-        response = dict(request, role="response", models_sha256=digest(models), ipc_sha256=digest(output),
-                        request_sha256=digest(encode(request)))
-        validator.validate(response)
-        require((root / "response.json").read_bytes() == encode(response), "response detached from request")
-        returned = json.loads(models)
-        require(models == encode(returned) and set(returned) == set(cases), "unexpected model set")
-        predictions = pa.ipc.open_file(pa.BufferReader(output)).read_all()
-        require(predictions.schema.equals(fields(CASES), check_metadata=True)
-                and not any(c.null_count for c in predictions.columns)
-                and predictions["id"].to_pylist() == list(range(len(rows))), "invalid prediction table")
+        response, returned, predictions = prediction_results(root, request, validator)
         results = {}
         for name, spec in cases.items():
             check_export(spec, returned[name])
@@ -373,13 +487,24 @@ def verify(provider, python):
             replay = qef.predict_mars_model_spec({**spec, **returned[name]}, rows)
             compare(replay, expected[name])
             results[name] = dict(rows=len(values), max_abs_error=error, output_sha256=digest(encode(values)))
+        reply, models, predictions = prediction_results(study, study_request, study_validator)
+        checks = {k: study_check(fit, points, grid, exports[k], models[k], predictions[k].to_pylist())
+                  for k, fit in fits.items()}
     require(check_provider(provider, python) == modules, "provider changed")
-    return dict(status="passed", scope="synthetic_prediction_export_and_five_hinge_fits", **HOLDS,
+    maximum = max(v[k] for v in checks.values() for k in ("native", "original", "reimported", "pair"))
+    require(len(checks) == 80 and len(grid) == 201, "incomplete Study 04 comparison")
+    study04 = dict(exact_sha256=reference, request=study_request, response=reply, cases=checks,
+                   max_abs_error=maximum, provider_trained=False, empirical_threshold_identified=False,
+                   models=len(checks), predictions=len(checks)*len(grid))
+    return dict(status="passed", scope="synthetic_prediction_export_five_hinge_fits_and_study04", **HOLDS,
                 public_promotion_hold=True, publication_authorised=False, source_admission=False,
                 consumer="3.15.1", provider="3.14.10", package="mars-earth==1.0.4", provider_locks=LOCKS,
-                native_prediction_calls=8, training=curves, python_modules_checked=modules, arrow="27.0.0", tolerance=1e-9, results=results,
+                native_prediction_calls=len(cases) + curves["compiled_predictions"] + len(checks),
+                training=curves, study04=study04, python_modules_checked=modules, arrow="27.0.0",
+                tolerance=1e-9, results=results,
                 code_sha256={str(p.relative_to(ROOT)): digest(p.read_bytes())
-                             for p in (SCHEMA, FIT_SCHEMA, WORKER, Path(__file__).resolve(), Path(qef.__file__))},
+                             for p in (SCHEMA, FIT_SCHEMA, STUDY_SCHEMA, WORKER, Path(__file__).resolve(),
+                                       Path(qef.__file__), Path(grouped.__file__))},
                 request=request, response=response,
                 revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip())
 
@@ -395,5 +520,12 @@ if __name__ == "__main__":
     encoded = json.dumps(report, indent=2, allow_nan=False) + "\n"
     if args.check_receipt:
         require(args.check_receipt.read_bytes() == encoded.encode(), "replay changed")
+        study = report["study04"]
+        print(f"Checked MARS receipt {digest(encoded.encode())} "
+              f"calls={report['native_prediction_calls']} study04_models={study['models']} "
+              f"study04_predictions={study['predictions']} max_error={study['max_abs_error']:.12g} "
+              f"request={study['response']['request_sha256']} predictions={study['response']['ipc_sha256']} "
+              f"exact={study['exact_sha256']}",
+              file=sys.stderr)
     else:
         sys.stdout.write(encoded)

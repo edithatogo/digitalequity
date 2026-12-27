@@ -1,4 +1,4 @@
-# A prediction check for three synthetic MARS models
+# Synthetic MARS prediction and fitting checks
 
 Track 20 PR 3 checks whether two implementations of multivariate adaptive
 regression splines (MARS) agree on a fixed prediction task. The previous
@@ -126,3 +126,60 @@ out-of-sample error. No threshold is estimated for an Australian area
 or population. The production consumer and its original fit stay in
 place. To withdraw this extension, remove the second exchange and
 its schema, tests and live checksums together.
+
+## Grouped Study 04 predictions
+
+The [grouped fitter](grouped-hinges.md) fits 48 invented areas over
+three years. Compare the full training set and each of four smaller
+training sets that exclude a jurisdiction. Each produces the linear
+model, five single hinges and ten pairs of hinges. Use all 80 eligible
+models. This is a software test. It does not select a model for an
+actual area.
+
+The [third manifest](../tests/interop/mars-study04.schema.json)
+identifies the ordered cases and 201 test rows. Each row has an
+unsigned index, Access equal to half the index, context share
+`(index % 17) / 19` and year index 3. Include points outside training support to exercise
+the predictor. They provide no validation scores. The training
+outcomes stay in the consumer. Only the three numerical predictors
+enter the compiled evaluator.
+
+Before provider execution, compare the knots, coefficients, residual
+sum of squares and exact predictions with an independent integer
+calculation. To reproduce the control, take training area `i = 0..47`,
+jurisdiction `i % 4`, Access `x = 2i`, context `c = ((i²+1) % 13)/14`
+and years `t = 0..2`. Set the outcome to
+`700 − x + 3c + 2t + 5 max(x − 39, 0)`. Compute the training deciles
+in each fold. Multiply Access and each right hinge by 10 and multiply
+context and the response by 14 to obtain integer columns. For each
+specification, solve the cross-product system by Cramer's rule,
+expanding determinants by cofactors. Undo the column scaling and
+evaluate each prediction directly as a fraction. The
+[control](../tests/verify_track20_mars.py) uses reduced
+`numerator/denominator` strings in manifest order and compact JSON
+with no trailing newline. Any change in that exact digest stops
+the comparison.
+
+For each model compare the following predictions with the original
+exact rational calculation to absolute tolerance `1e-9`.
+
+1. Evaluate the exported model in the existing Track 17 predictor.
+2. Load the model in the isolated provider and call the compiled
+   predictor once. Check the complete model argument, the entire
+   ordered matrix and the returned column. Compare this column
+   with the consumer's predictions as well.
+3. Export the provider model again and evaluate the result with
+   the Track 17 predictor. The pinned provider's
+   [term reader](https://github.com/edithatogo/mars/blob/dfc8a8c0139c00a55296e2994e97d1b1a029b202/pymars/_model_spec.py#L162-L168)
+   turns unavailable per-term GCV and RSS scores into `0.0`. Require
+   this exact change in the returned copy. Keep nulls on the
+   original and reject any other difference in the prediction
+   fields. The residual sum of squares for the whole fit is separate.
+
+The replay checks every byte of the receipt. It reports 88 compiled
+prediction calls across the three exchanges. The 80 grouped models
+account for 16,080 predictions. Keep the model digests, manifest
+links, case errors and maximum discrepancy. This exercise does not
+test provider training on the grouped data, establish an empirical
+threshold or authorise publication. To withdraw it, revert the third
+exchange, schema, path filters, tests and live source bindings together.

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic Study 04 training-fold predictions on a fixed Access grid",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "role",
+    "cases",
+    "rows",
+    "revision",
+    "medallion_layer",
+    "epistemic_class",
+    "public_promotion_hold",
+    "models_sha256",
+    "ipc_sha256",
+    "request_sha256"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "role": {
+      "enum": [
+        "request",
+        "response"
+      ]
+    },
+    "cases": {
+      "const": [
+        "outer_linear",
+        "outer_d3",
+        "outer_d4",
+        "outer_d5",
+        "outer_d6",
+        "outer_d7",
+        "outer_d34",
+        "outer_d35",
+        "outer_d36",
+        "outer_d37",
+        "outer_d45",
+        "outer_d46",
+        "outer_d47",
+        "outer_d56",
+        "outer_d57",
+        "outer_d67",
+        "fold0_linear",
+        "fold0_d3",
+        "fold0_d4",
+        "fold0_d5",
+        "fold0_d6",
+        "fold0_d7",
+        "fold0_d34",
+        "fold0_d35",
+        "fold0_d36",
+        "fold0_d37",
+        "fold0_d45",
+        "fold0_d46",
+        "fold0_d47",
+        "fold0_d56",
+        "fold0_d57",
+        "fold0_d67",
+        "fold1_linear",
+        "fold1_d3",
+        "fold1_d4",
+        "fold1_d5",
+        "fold1_d6",
+        "fold1_d7",
+        "fold1_d34",
+        "fold1_d35",
+        "fold1_d36",
+        "fold1_d37",
+        "fold1_d45",
+        "fold1_d46",
+        "fold1_d47",
+        "fold1_d56",
+        "fold1_d57",
+        "fold1_d67",
+        "fold2_linear",
+        "fold2_d3",
+        "fold2_d4",
+        "fold2_d5",
+        "fold2_d6",
+        "fold2_d7",
+        "fold2_d34",
+        "fold2_d35",
+        "fold2_d36",
+        "fold2_d37",
+        "fold2_d45",
+        "fold2_d46",
+        "fold2_d47",
+        "fold2_d56",
+        "fold2_d57",
+        "fold2_d67",
+        "fold3_linear",
+        "fold3_d3",
+        "fold3_d4",
+        "fold3_d5",
+        "fold3_d6",
+        "fold3_d7",
+        "fold3_d34",
+        "fold3_d35",
+        "fold3_d36",
+        "fold3_d37",
+        "fold3_d45",
+        "fold3_d46",
+        "fold3_d47",
+        "fold3_d56",
+        "fold3_d57",
+        "fold3_d67"
+      ]
+    },
+    "rows": {
+      "const": 201
+    },
+    "revision": {
+      "const": "dfc8a8c0139c00a55296e2994e97d1b1a029b202"
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "models_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "request_sha256": {}
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  },
+  "if": {
+    "properties": {
+      "role": {
+        "const": "request"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "request_sha256": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "request_sha256": {
+        "$ref": "#/$defs/digest"
+      }
+    }
+  }
+}
