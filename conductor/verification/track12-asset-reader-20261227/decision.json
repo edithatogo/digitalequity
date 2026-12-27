@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "The later Wujal Wujal asset evidence in two readers",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-12-PR-2",
+  "software": {
+    "pr": 245,
+    "reviewed_head": "f22cdb515806ab4092a7a82b1fd60add6f68fa05",
+    "base_commit": "db63196558ed1b22d753cdc7c5554041083fe83e",
+    "main_commit": "50a71a58074255adc9f0eb2a864fee1bbc90f862",
+    "git_tree": "81fb1afc040fd2153714f254040cc568937a5998",
+    "merged_at": "2026-12-27T07:38:22Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 161018956434,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:32:51Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 161018957595,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:31:57Z"
+      },
+      {
+        "name": "estimator",
+        "job": 161018956735,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:31:01Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 161018957804,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:31:31Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 161018957785,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:32:10Z"
+      },
+      {
+        "name": "policy",
+        "job": 161018957724,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:30:58Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 161018957937,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:31:44Z"
+      },
+      {
+        "name": "privacy",
+        "job": 161018957956,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:32:03Z"
+      },
+      {
+        "name": "coverage",
+        "job": 161018957972,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:34:23Z"
+      },
+      {
+        "name": "mutation",
+        "job": 161018957906,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:31:31Z"
+      },
+      {
+        "name": "evidence",
+        "job": 161020703362,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:37:56Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/methods-jasper-asset-20261227T072631Z",
+        "scope": "Methods",
+        "evidence": "Actual PDFium failure and eight other exceptions resulted in incomplete receipts and no comparison. Verified agreement on three invented reports, 804 refusal cases, wheel and evidence locks.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-12-JASPER-EG-20261227-185",
+        "scope": "Evidence and governance",
+        "evidence": "Nine failure types retained no sensitive details or approvals. Verified 93 refusals, both readers, notices, source locks, active bindings and manual selection. Interpretation and release are held.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-185-072614",
+        "scope": "Reproducibility and integration",
+        "evidence": "Original issue closed. Actual PDFium error and six other failures returned exit 1 and preserved all holds. Both readers agreed on 31 examples. Ten wrong page counts and three changed files were refused. Checked 152 source pins, 130 tool hashes and 71 wheel files.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 120,
+      "artifacts": 125,
+      "receipt_sha256": "20ef98402d1227fed8f77993f5192615379ff2cef46faf02fd99fd6de96f0f1e"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52076203533,
+      "attempt": 1,
+      "job": 161022076848,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "main_commit": "50a71a58074255adc9f0eb2a864fee1bbc90f862",
+      "artifact_id": 17963071069,
+      "archive_sha256": "529e7e39e4aece0abe8f8c50b1068ec6c1b6204891aae9020d2bd943188f8345",
+      "receipt_sha256": "58da6e2d6e576b9138f96fa59fac069880907ddc2b0032c2346444ba2eebdb66",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "60435239530b2019f11e9e178832dd8ed698de8f8a0e6c7b5f22b08dfb231afc",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-12-20261220/health-source-lock.json": "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62",
+        "conductor/verification/track-12-20261220/qualification.json": "23af92bcc9ce4507774c938fe1545143370140262617001a227bfa6ebad1ff5f",
+        "conductor/verification/track-12-20261221/asset-disposition-lock.json": "b6d8fa306015efe0ea94d01f0e5cc582e56045fc7644570cabd64cd4b82240fd",
+        "conductor/verification/track-12-20261221/qualification.json": "eb80c0e8db9eca7c38d34cf9840252a83d201d46b683ec94ac842c6c1cdf0c00",
+        "tests/interop/jasper-pdfium.lock": "3f3f0a7e2beaf691717f30906dfc95af6049907950ae9fa343c722fb25f8b041",
+        "tests/test_jasper_asset.py": "d63c6a8dbc5c419730a74c257ca7b7f690d8b7543f853d72ab8f25a757159b1f",
+        "tests/test_jasper_restoration.py": "32db1195f6a11ba6b1dd132186306a318b86fa65de2f7cdcda7700976c4b8ea2",
+        "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+        "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+        "tools/jasper_restoration.py": "71ffdc05a9a16555596760a238349a18fee73248f21e4a572326ab28156531ed",
+        "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+        "tools/verify_jasper_asset.py": "a7fe899b4c3734d7bfc17a73679b8693d74eb0f38a65525ea4a2450051a1869a",
+        "tools/verify_jasper_reports.py": "6f45779e8846e73f6b9ec7f512c1328f91ae038a1ec2ccd7455b8e304c6f26a8"
+      },
+      "run_created_at": "2026-12-27T07:38:35Z",
+      "job_completed_at": "2026-12-27T07:45:12Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52076921483,
+      "attempt": 1,
+      "job": 161024353942,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "main_commit": "50a71a58074255adc9f0eb2a864fee1bbc90f862",
+      "artifact_id": 17962094083,
+      "archive_sha256": "9bacb0d20b153f9e061a2fb8729e935e124b492a6a27e90da725ba0d0a728389",
+      "receipt_sha256": "4311f6a6b01df61566e64f2b186154d5ce35e2d873e67457ea66adcf755490c0",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "60435239530b2019f11e9e178832dd8ed698de8f8a0e6c7b5f22b08dfb231afc",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-12-20261220/health-source-lock.json": "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62",
+        "conductor/verification/track-12-20261220/qualification.json": "23af92bcc9ce4507774c938fe1545143370140262617001a227bfa6ebad1ff5f",
+        "conductor/verification/track-12-20261221/asset-disposition-lock.json": "b6d8fa306015efe0ea94d01f0e5cc582e56045fc7644570cabd64cd4b82240fd",
+        "conductor/verification/track-12-20261221/qualification.json": "eb80c0e8db9eca7c38d34cf9840252a83d201d46b683ec94ac842c6c1cdf0c00",
+        "tests/interop/jasper-pdfium.lock": "3f3f0a7e2beaf691717f30906dfc95af6049907950ae9fa343c722fb25f8b041",
+        "tests/test_jasper_asset.py": "d63c6a8dbc5c419730a74c257ca7b7f690d8b7543f853d72ab8f25a757159b1f",
+        "tests/test_jasper_restoration.py": "32db1195f6a11ba6b1dd132186306a318b86fa65de2f7cdcda7700976c4b8ea2",
+        "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+        "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+        "tools/jasper_restoration.py": "71ffdc05a9a16555596760a238349a18fee73248f21e4a572326ab28156531ed",
+        "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+        "tools/verify_jasper_asset.py": "a7fe899b4c3734d7bfc17a73679b8693d74eb0f38a65525ea4a2450051a1869a",
+        "tools/verify_jasper_reports.py": "6f45779e8846e73f6b9ec7f512c1328f91ae038a1ec2ccd7455b8e304c6f26a8"
+      },
+      "run_created_at": "2026-12-27T07:45:34Z",
+      "job_completed_at": "2026-12-27T07:47:40Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "care_approval": false,
+    "comparison": {
+      "matched": true,
+      "page_sha256": {
+        "asset": "b71437c5e7620a477803629a0fa0653e76c9f8e86f4b3a531ae650e0ae79e221",
+        "period": "d88f052cb157d3dcdc2c2530474e21bb3c80dfd4f8002f5e66be210c4af1356a",
+        "rights": "c811842a045019ab8c1278f658b82792c7b2b5dec052fc44bfdf13d053bbdf18",
+        "submission": "b480c3732dac7e0dfd559d6ccc1ff699424f6a11848903a861f3c224679f3260"
+      }
+    },
+    "empirical_validation": false,
+    "expected_cli_sha256": "76f83bbbd5b487ba4494cc1c06ed7fc3e5619cac2d3ec459b01cc7df469393e6",
+    "hub_bytes_uploaded": 0,
+    "lock_sha256": "b6d8fa306015efe0ea94d01f0e5cc582e56045fc7644570cabd64cd4b82240fd",
+    "observations": [
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 1809998,
+        "expected_sha256": "9e5a81e0330b9308bd6a1451995f50f4e32f2ff4fc1267a489b4e1a78b238074",
+        "http_status": "200",
+        "id": "tchhs2025",
+        "observed_bytes": 1809998,
+        "observed_sha256": "9e5a81e0330b9308bd6a1451995f50f4e32f2ff4fc1267a489b4e1a78b238074",
+        "redirects": 0
+      }
+    ],
+    "publication_authorised": false,
+    "reader": {
+      "pdfium": "153.0.7999.0",
+      "pypdfium2": "5.13.0"
+    },
+    "redistribution_authorised": false,
+    "restoration_time_identified": false,
+    "source": "jasper-asset-review",
+    "source_exact": true,
+    "status": "asset_comparison_only",
+    "terms_exact": true
+  }
+}

@@ -253,11 +253,16 @@ integrator; this contribution updates Track 12 local records only.
   Pass 20 unit tests, two native asset tests and the two prior healthcare tests
   under Python 3.15.1. The prior healthcare CLI output is byte-identical.
   Two software readers agree on 11 source anchors; this is not peer review.
-- [~] Repeat the [2024–25 asset check](../../../docs/archive-packet-checks.md#independent-check-of-the-later-report)
+- [x] Repeat the [2024–25 asset check](../../../docs/archive-packet-checks.md#independent-check-of-the-later-report)
   with a separately pinned PDFium reader on trusted manual main.
   Check the four physical pages and compare the reported facts and
   unobserved fields with the locked Poppler result. No clinical or
   network recovery time follows from the asset evidence.
+
+  [Both later-report runs](../../verification/track12-asset-reader-20261227/README.md)
+  matched the same report. Both reproduced the original reader output
+  and the same four PDFium page digests. Independent interpretation
+  of the underlying report and clinical restoration remain unresolved.
 - [!] Obtain independent review of the asset disposition
   evidence. The [original handoff](../../verification/track-12-20261221/qualification.json)
   predates the final receiving commit.
