@@ -21,6 +21,154 @@ def read(rows, selection=None):
     return ed.selected(rows, "Mar-26", selection or {"123": "Example"})
 
 
+class EditionLayoutTests(unittest.TestCase):
+    def test_two_failed_checks_bind_all_seven_identities(self):
+        from tools import verify_ed_layouts as check
+        from unittest.mock import patch
+        rows = check.prior()
+        self.assertEqual([r["id"] for r in rows],
+                         ["cc4", "dictionary", "catalogue", "2022Q4", "2023Q3", "2023Q4", "2024Q1"])
+        self.assertEqual(len({r["observed_sha256"] for r in rows}), 7)
+        self.assertEqual([r["shape_checked"] for r in rows[3:]], [True, False, False, False])
+        with patch.object(check, "LOCK", "0" * 64), self.assertRaises(ValueError):
+            check.prior()
+        with patch.dict(check.intake.os.environ, {}, clear=True), self.assertRaises(ValueError):
+            check.main()
+
+    def test_csv_diagnostic_is_separate_from_admission(self):
+        from tools import verify_ed_layouts as check
+        import json
+        from unittest.mock import patch
+        names = ["sensitive" + str(i) for i in range(15)]
+        fields = ["discard", "private", "Sep-23", "2", "private-number", *([""] * 10)]
+        def sample(columns, *rows):
+            return ("\r\n".join(",".join(row) for row in (columns, *rows)) + "\r\n").encode()
+        with patch.object(check.ed, "HEADER", check.files.digest(",".join(names).encode())):
+            for prefix in (b"", b"\xef\xbb\xbf"):
+                info = check.describe("2023Q3", prefix + sample(names, fields, fields))
+                self.assertTrue(info["header_exact"] and info["structure_match"] and info["period_column_matches"])
+                self.assertEqual(info["fields"], 15)
+                self.assertEqual(info["line_ending"], "CRLF")
+            for raw in (
+                b"", b"\xfe", b"\0\n", b"<html>", b"a" * 8193 + b"\n",
+                sample(names), sample(names, fields[:-1]),
+                sample(names, fields, fields[:2] + ["Dec-23"] + fields[3:]),
+                sample(names, fields, fields) + b"\x00",
+                sample(names[::-1], fields), sample(names[:14] + [""], fields),
+                sample(names[:14] + names[:1], fields), sample(names[:-1], fields[:-1]),
+                sample(names, fields) + b'"unterminated',
+            ):
+                with self.subTest(length=len(raw)):
+                    info = check.describe("2023Q3", raw)
+                    self.assertIs(info["structure_match"], False)
+                    for term in ("discard", "private", "sensitive", "Sep-23"):
+                        self.assertNotIn(term, json.dumps(info))
+            info = check.describe("2023Q3", sample(names[:-1], fields[:-1]))
+            self.assertEqual(info["fields"], 14)
+            self.assertTrue(info["period_column_matches"])
+            self.assertFalse(info["header_exact"])
+
+    def test_padding_can_be_explained_but_never_silently_removed(self):
+        from unittest.mock import patch
+        from tools import verify_ed_layouts as check
+
+        names = ["x" + str(i) for i in range(15)]
+        row = ["A", "B", "Dec-23"] + ["protected"] * 12
+        header = ",".join(names)
+        with patch.object(check.ed, "HEADER", check.files.digest(header.encode())):
+            for suffix, expected in ((",,", True), (",extra,", False), (",", False)):
+                raw = (header + ",,\r\n" + ",".join(row) + suffix + "\r\n").encode()
+                result = check.describe("2023Q4", raw)
+                self.assertEqual(result["fields"], 17)
+                self.assertEqual(result["empty_header_fields"], 2)
+                self.assertFalse(result["header_exact"])
+                self.assertTrue(result["period_column_matches"])
+                self.assertIs(result["right_padding_only"], expected)
+                self.assertFalse(result["structure_match"])
+                self.assertNotIn("protected", str(result))
+
+    def test_column_and_row_limits_apply_to_data_after_a_short_header(self):
+        from tools import verify_ed_layouts as check
+
+        col = b"a,b,c\n"
+        row = b"x,y,Sep-23"
+        for extra, count, reason in ((125, 1, None), (126, 1, "column_limit"),
+                                     (0, 8192, None), (0, 8193, "row_limit")):
+            raw = col + (row + b"," * extra + b"\n") * count
+            report = check.describe("2023Q3", raw)
+            self.assertIs(report["structure_match"], False)
+            self.assertEqual(report.get("error"), reason)
+            self.assertIs(report["period_column_matches"], reason is None)
+
+    def test_workbook_must_be_unambiguous(self):
+        from io import BytesIO
+        import openpyxl
+        from tools import verify_ed_layouts as check
+        from unittest.mock import patch
+        names = ["column" + str(i) for i in range(15)]
+        rows = [["discard", "discard", "Dec-22", "1", "secret", *(["x"] * 10)]]
+        def book(more=False, third="Dec-22"):
+            doc = openpyxl.Workbook()
+            doc.active.append(names)
+            doc.active.append(rows[0][:2] + [third] + rows[0][3:])
+            if more:
+                doc.create_sheet()
+            out = BytesIO()
+            doc.save(out)
+            doc.close()
+            return out.getvalue()
+
+        with patch.object(check.ed, "HEADER", check.files.digest(",".join(names).encode())):
+            self.assertTrue(check.describe("2022Q4", book())["structure_match"])
+            for raw in (b"", b"PK\x03\x04", book(True), book(third="Dec-23"), book(third='="Dec-22"')):
+                info = check.describe("2022Q4", raw)
+                self.assertFalse(info["structure_match"])
+                self.assertNotIn("secret", str(info))
+
+    def test_parse_only_after_seven_exact_replays(self):
+        from tools import verify_ed_layouts as check
+        from unittest.mock import patch
+        import json
+        import tempfile
+        bodies = {k: ("never-persist" + k).encode() for k in check.MONTHS}
+        records = check.prior()
+        for row in records[3:]:
+            raw = bodies[row["id"]]
+            row.update(observed_bytes=len(raw), observed_sha256=check.files.digest(raw))
+        for bad in [None, *(r["id"] for r in records), "body", "no_links", "old_header"]:
+            with self.subTest(bad=bad), tempfile.TemporaryDirectory() as d:
+                scratch = Path(d)
+                observed = {r["id"]: r for r in records}
+                links = dict.fromkeys(check.MONTHS, "never-persist") if bad != "no_links" else None
+
+                def reply(k):
+                    row = observed[k]
+                    return {**row, "observed_sha256": "f"*64} if k == bad else row
+
+                def candidate(period, url, scratch, *, buffers):
+                    buffers[period] = b"wrong" if bad == "body" else bodies[period]
+                    return reply(period)
+
+                with (patch.object(check, "prior", return_value=records),
+                      patch.object(check.intake, "observe", side_effect=lambda a, root: reply(a.name)),
+                      patch.object(check.files, "catalogue", return_value=(reply("catalogue"), links)),
+                      patch.object(check.files, "observe", side_effect=candidate) as request,
+                      patch.object(check, "describe", return_value={"structure_match": bad != "old_header"}) as parse):
+                    receipt = scratch / "receipt.json"
+                    status = check.check(scratch, receipt, {})
+                    outcome = json.loads(receipt.read_bytes())
+                self.assertEqual(status, int(bad is not None))
+                self.assertEqual(request.call_count, 0 if bad in {"cc4","dictionary","catalogue","no_links"} else 4)
+                self.assertEqual(parse.call_count, 4 if bad in (None, "old_header") else 0)
+                self.assertEqual(outcome["all_seven_reproduced"], bad in (None, "old_header"))
+                for flag in ("source_exact", "reference_period_verified", "care_approval", "analytical_admission",
+                             "publication_authorised", "redistribution_authorised", "calibration_authorised"):
+                    self.assertIs(outcome[flag], False)
+                self.assertEqual(outcome["hub_bytes_uploaded"], 0)
+                self.assertNotIn("never-persist", receipt.read_text())
+                self.assertEqual(list(scratch.iterdir()), [receipt])
+
+
 class ActivityTests(unittest.TestCase):
     def test_reads_published_all_only_with_locator(self):
         self.assertEqual(read(table()), {"123": {"line": 7, "attendances": 76}})

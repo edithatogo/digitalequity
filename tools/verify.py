@@ -269,7 +269,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
     if "continuation" in profiles:
         checks.append(locked_python("continuation", "requirements-description.txt"))
         checks += [test("continuation", name, ("continuation/python-dependencies",) if name in
-                        ("test_health_descriptive.py", "test_regional_equity.py", "test_seifa_reconciliation.py",
+                        ("test_ed_activity.py", "test_health_descriptive.py", "test_regional_equity.py", "test_seifa_reconciliation.py",
                          "test_national_geography.py", "test_phidu_atlas.py", "test_rogs_gp.py", "test_gp_billing.py",
                          "test_abs_telehealth.py", "test_workforce_verification.py", "test_pph_feasibility.py") else ()) for name in CONTINUATION_TESTS]
     if "automation" in profiles:

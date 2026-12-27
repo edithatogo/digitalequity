@@ -81,3 +81,8 @@ Status: **in_progress** (public-data-first, Australia-only).
     Only the workbook directory passed. Verify earlier layouts,
     reporting periods and reporting units before considering any
     attendance measure. Preserve the calibration hold.
+  - [~] Reproduce the seven exact responses and check the
+    [older table layouts](../../../docs/archive-packet-checks.md#earlier-table-layouts).
+    Compare header structure and third-field period labels separately.
+    No data values, reporting-unit identifiers or attendance totals
+    may appear in the evidence.
