@@ -78,3 +78,7 @@ by the presence of a working example.
   terminal payoff with [Dapane](../../../docs/credal-information.md#timing-the-hypothetical-studies).
   Compare all 38 complete policies per game and the three fixed
   prefixes. Keep the exercises separate from economic valuation.
+- [~] Exercise the [Study 07 health distributions](../../../docs/distributional-health.md)
+  on four synthetic paired draws through Dapane and Voiage. Check
+  resource costs, two displacement rules, group losses and welfare
+  reversals separately from transfer payments and economic estimates.
