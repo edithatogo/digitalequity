@@ -12,8 +12,9 @@ category covers more than one structural error. It does not
 identify a particular tag or a cause.
 
 On those same bytes, html5lib 1.1 reported 13 parse errors.
-Its recovered body contained one H1, which matched the product
-pattern. The reader found a literal licence link and five of the
+The reader counted one H1 outside excluded sections. It matched
+the product pattern. The total number of H1 elements in the body
+is unknown. The reader found a literal licence link and five of the
 six text indicators. It found no challenge signal under its
 rule. The aggregate count cannot say which indicator was absent,
 whether a term was negated or what a reader would see in a browser.
