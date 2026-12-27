@@ -64,6 +64,8 @@ on:
       - 'tests/interop/schedules.schema.json'
       - 'tests/test_track20_schedules.py'
       - 'tests/verify_track20_cohort.py'
+      - 'tests/verify_track20_people.py'
+      - 'tests/test_track20_people.py'
       - 'tests/interop/cohort.schema.json'
       - 'tests/interop/households.schema.json'
       - 'tests/interop/households.py'
@@ -554,6 +556,13 @@ jobs:
           rustup toolchain install 1.100.1 --profile minimal
           cargo fetch --locked --manifest-path .providers/populate/Cargo.toml
           cargo fetch --locked --manifest-path .providers/Syspop/Cargo.toml
+      - name: Verify synthetic household and person margins under both input orders
+        run: |
+          set -euo pipefail
+          export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
+          python -I -B tests/test_track20_people.py -v
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-people.json" stdout \
+            python -I -B tests/verify_track20_people.py --offline --provider-root .providers
       - name: Provision the native Kairos stream writer under its pinned toolchain
         env:
           RUSTUP_TOOLCHAIN: '1.99.1'
@@ -601,6 +610,8 @@ jobs:
           path: |
             ${{ runner.temp }}/track20-cohort.json
             ${{ runner.temp }}/track20-cohort.log
+            ${{ runner.temp }}/track20-people.json
+            ${{ runner.temp }}/track20-people.log
             ${{ runner.temp }}/track20-occupancy.json
             ${{ runner.temp }}/track20-occupancy.log
           if-no-files-found: error

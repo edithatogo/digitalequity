@@ -94,6 +94,30 @@ class MaintenanceProfileTests(unittest.TestCase):
         ):
             self.assertIn(line, scripts[study])
 
+    def test_two_member_households_use_offline_extensions_and_no_scheduler(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        plan = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for path in ("tests/test_track20_people.py", "tests/verify_track20_people.py",
+                     "tests/interop/households.py", "tests/interop/households.schema.json",
+                     "frontier/provider_ipc.py", "tests/verify_track20_cohort.py"):
+            self.assertIn(path, plan["on"]["pull_request"]["paths"])
+        steps = plan["jobs"]["cohort-parity"]["steps"]
+        run, = [s["run"] for s in steps if "tests/verify_track20_people.py" in s.get("run", "")]
+        body = "\n".join(s.get("run", "") for s in steps)
+        for name in ("populate", "Syspop"):
+            provider, = [s["with"] for s in steps
+                         if s.get("with", {}).get("repository") == f"edithatogo/{name}"]
+            self.assertEqual(provider["path"], ".providers/" + name)
+            self.assertEqual(provider["persist-credentials"], "false")
+            for command in (f"fetch --locked --manifest-path .providers/{name}/Cargo.toml",
+                            "--only-binary=:all: --require-hashes", "tests/test_track20_households.py"):
+                self.assertLess(body.index(command), body.index(run))
+        self.assertIn("CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0", run)
+        self.assertIn("tests/verify_track20_people.py --offline --provider-root .providers", run)
+        self.assertLess(run.index("python -I -B tests/test_track20_people.py -v"),
+                        run.index('bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-people.json" stdout'))
+        self.assertNotIn("kairos", run.lower())
+
     def test_cohort_draws_follow_the_verified_voiage_installation(self):
         flow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         plan = yaml.load(flow.read_text(), Loader=WorkflowLoader)
@@ -146,7 +170,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer", "linked", "study-timing"]),
             ("kairos-parity", ["kairos-schedules"]),
-            ("cohort-parity", ["cohort", "occupancy"]),
+            ("cohort-parity", ["cohort", "people", "occupancy"]),
             ("mars-parity", ["mars"]),
             ("bounds-parity", ["bounds"]),
         ):
