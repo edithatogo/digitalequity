@@ -1,10 +1,12 @@
 # TRACK-20 — Upstream Ecosystem Cutover & Mirror Retirement
 
 Status: **in_progress**. Slices 1 and 2 passed bounded Stage A parity.
-The [Dapane CLI](../../../docs/dapane-runtime.md) is required for cost
-ledgers, interval schedules, activity funding and discounted scenarios.
-The prior calculation remains a pinned offline test reference. Check
-the [plan](./plan.md) for the migration state of each other consumer.
+Slice 1 completed [Stage B](../../verification/track20-stage-b1/README.md).
+The [Dapane CLI](../../../docs/dapane-runtime.md) supplies cost ledgers,
+interval schedules, activity funding and discounted scenarios.
+[Voiage](../../../docs/voiage-runtime.md) supplies distributional,
+heterogeneity and gate calculations. Preserve the pinned test references
+and all empirical holds. Check the [plan](./plan.md) for other consumers.
 Slice 3 is checking the [Kairos scheduler](../../../docs/kairos-schedules.md) separately from the household scenarios.
 
 - [Specification](./spec.md)

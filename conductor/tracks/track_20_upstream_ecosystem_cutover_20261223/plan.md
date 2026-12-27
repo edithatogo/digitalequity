@@ -1,11 +1,16 @@
 # TRACK-20 — Plan
 
 Status: **in_progress**. Slices 1 and 2 completed bounded Stage A parity.
-Stage B consumption is in progress. Offline references remain available.
+Slice 1 completed Stage B. Slice 2 is in progress. Offline test controls remain available.
 
 No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
 passing interop parity receipt verified).
+
+- [ ] Verify the track-wide exchange requirement for versioned JSON
+  schemas and Arrow IPC or Parquet at each provider boundary.
+  The six default calculations below cover method agreement and
+  consumer-side tables only.
 
 ## Slice 1 — `TRACK-20-PR-1`: `dapane` & `voiage` Upstream Cutover
 - [x] **Stage A:** Six bounded capabilities qualified with merged, pinned upstream
@@ -14,33 +19,21 @@ passing interop parity receipt verified).
   EVPPI parity is against the versioned current cross-fitted implementation;
   historical in-sample differences remain preserved. Formal EVSI, observed costs,
   scientific promotion and production mirror retirement are not accepted by this gate.
-- [~] **Stage B (gated on Stage A)** began with the opt-in NEP26
-  discount comparison in [#145](https://github.com/edithatogo/digitalequity/pull/145).
-  The ledger and threshold callers now use the provider directly.
-  Retain the separate historical test reference and all Track 11 holds.
-  - [~] Require the [reviewed Dapane CLI](../../../docs/dapane-runtime.md) for interval boundaries,
-    funding, real discounting and allocating the shared cost ledger.
-    Preserve the Australian payer view, an explicit independent control
-    and exact conservation checks. Keep source, comparison and release holds.
-  The standard bundle requires the provider for distributional analysis,
-  finite heterogeneity and cross-fitted EVPPI. Check Figure 3 gate ranks,
-  missing formal ENBS, repeat SVG and PDF hashes, refusal cases and
-  hosted provider parity. Keep scenario and redistribution holds.
-  Roll back the renderer and its receiving assertions together.
-  - [~] Run the [default Australian scenario](../../../docs/voiage-runtime.md)
-    from the CLI against the reviewed Voiage environment. Require an
-    explicit capture fraction, checked replies to all 27 requests
-    across three methods and no fallback on failure. Retain scenario and
-    redistribution holds. Preserve the offline reference until
-    retirement is separately verified.
-  - [~] Retire the local DCEA, finite heterogeneity and cross-fitted
-    gate algorithms after the [Stage A check](../../verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json).
-    Retain the Australian payer view and CARE gate locally. Use the
-    pinned provider in the figure, scenario and CLI callers. Separate
-    heuristic capture assumptions from missing formal EVSI and ENBS.
-  Rewire callers to consume `dapane` and
-  `voiage` directly; retire duplicated mirror logic while preserving thin AU
-  payer/SA3 config and zero standalone `mchs` dependency.
+- [x] **Stage B** began with the opt-in NEP26 discount comparison in
+  [#145](https://github.com/edithatogo/digitalequity/pull/145). The
+  [six default routes](../../verification/track20-stage-b1/README.md)
+  now use the reviewed providers. Keep all Track 11 holds.
+  - [x] Require [Dapane](../../../docs/dapane-runtime.md) for interval
+    boundaries, funding, discounting and allocation of shared resources.
+    Preserve the Australian payer view and exact conservation checks.
+  - [x] Require [Voiage](../../../docs/voiage-runtime.md) for Atkinson
+    and Kolm comparisons, finite heterogeneity and cross-fitted gate
+    values. Check all 27 exchanges, preserve gate ranks in Figure 3
+    and require an explicit capture assumption. Keep formal EVSI and
+    ENBS missing. Preserve CARE, scenario and redistribution holds.
+  - [x] Retire these six production mirrors. Retain the historical
+    test controls, Australian configuration and zero standalone
+    `mchs` dependency. Reopen this decision with any provider change.
 
 ## Slice 2 — `TRACK-20-PR-2`: `innovate`, `paignia` & `UOGTO` Upstream Cutover
 - [x] **Stage A:** Confirm upstream PRs merged in `innovate-core`,
