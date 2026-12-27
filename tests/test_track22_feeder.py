@@ -104,9 +104,9 @@ class FeederChecks(unittest.TestCase):
         original = summarise(BASIS, FRAME, (A, B))
         self.assertEqual(summarise(BASIS, FRAME, iter((B, A))), original)
         self.assertIsNone(summarise(BASIS, FRAME, iter((A,))))
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(TypeError, "public_promotion_hold is declared with init=False"):
             replace(original, public_promotion_hold=False)
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(TypeError, "event_window_minutes is declared with init=False"):
             replace(original, event_window_minutes=60)
         # Do not try to parse a rate in any member of a withheld frame.
         masked = (replace(A, saidi="absent"), replace(B, protected=True))

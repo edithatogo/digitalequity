@@ -152,7 +152,7 @@
     "tests/test_track20_people.py": "a1ef08ec813e3af6bf57b7b595fce22e9f2b08574d71adcaa05ef2b4ead34358",
     "tests/test_track20_perturbation.py": "156a7c2dec2c63defc50315eaf911b211d2e59577c616de012ece4960d49fd99",
     "tests/test_track20_schedules.py": "492fd3ffbdc00681042ab82035232167f0f016c0e734f462539c277cc9a45f07",
-    "tests/test_track22_feeder.py": "9a0a1f9c35c26b3a3914e7db24c29bdd63835315b1fcc16983664d15d5ecefbf",
+    "tests/test_track22_feeder.py": "ed6f9371fe1fdd22726150470c83aeebb64b5d8a593348781d941e2ffb5e5199",
     "tests/test_track23_credal_information.py": "492c62b0c66207870b298eb169dffe4632104a3fd72b8a959c2cac4da1ef8cb5",
     "tests/test_track23_distribution.py": "c834563d2c13229393f49bf0c48d115470723c1b3f55cdc9ab959ae8171a75e0",
     "tests/test_track23_percolation_robust_voi.py": "566274fafe0cc4d19e85949b9be81af6eef0480476acaebf4a92ffc35c675a56",
