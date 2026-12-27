@@ -3169,7 +3169,7 @@
       "id": "TRACK-23-PR-2",
       "track_id": "TRACK-23",
       "title": "Continuous-dose and staggered DiD with spatial spillovers and HonestDiD/Manski",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-17-PR-3",
         "TRACK-22-PR-1",

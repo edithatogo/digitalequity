@@ -311,6 +311,16 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
              "frontier/quasi_experimental_frontier.py",),
             environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
         ))
+        checks.append(Check(
+            "estimator/shutdown-dose",
+            (*python, str(root / "tests/test_track23_shutdown_dose.py")),
+            ("estimator/python-dependencies",),
+            ("tests/test_track23_shutdown_dose.py",
+             "frontier/shutdown_dose.py",
+             "tools/outcomes_estimator.py",
+             "frontier/quasi_experimental_frontier.py",),
+            environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1"), ("POLARS_MAX_THREADS", "1")),
+        ))
     if "continuation" in profiles:
         checks.append(locked_python("continuation", "requirements-description.txt"))
         checks += [test("continuation", name, ("continuation/python-dependencies",) if name in

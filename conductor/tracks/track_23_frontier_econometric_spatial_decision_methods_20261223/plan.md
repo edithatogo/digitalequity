@@ -42,10 +42,13 @@ by the presence of a working example.
   cover training, outer comparison and compiled prediction.
 
 ## Slice 2 — `TRACK-23-PR-2`: Continuous-Dose & Staggered DiD with Spillovers
-- [ ] Implement `moderndid` + HonestDiD using RRL 3G-only reliance for the
-  Oct 2024 3G shutdown with spatial spillover controls and Manski partial-ID
-  bounds.
-- [ ] Preserve `TRACK-11` identification holds wherever assumptions fail.
+- [~] Check [one invented October 2024 shutdown scenario](../../../docs/shutdown-dose.md)
+  with two onset groups. Qualify the continuous dose curve, the common
+  event window, the comparison with exposed neighbours, the relative
+  magnitudes sensitivity and the separate binary Manski bounds.
+- [ ] Require admitted exposure and activity series under Track 22 PR 1
+  and PR 2. Licence records cannot establish reliance on 3G service.
+  Preserve all Track 11 identification and economic holds.
 
 ## Slice 3 — `TRACK-23-PR-3`: `N-k` Network Percolation & Dynamic/Robust VOI
 - [ ] Build `N-k` cascading reliability analysis across power, backhaul,
