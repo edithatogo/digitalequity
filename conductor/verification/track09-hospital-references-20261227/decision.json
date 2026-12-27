@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "Hospital workforce source availability only",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-09-PR-3",
+  "software": {
+    "pr": 235,
+    "reviewed_head": "e01453c668d0c9c04db406588e3d6ca3dad830a8",
+    "base_commit": "e98e27151e9075543b8d60877068c5e3fe0a8d7d",
+    "main_commit": "2ebfba5466916a925b18c252144ddd7a929a50ca",
+    "git_tree": "2d93610b46e976cbaf6355628003a21190e3be89",
+    "merged_at": "2026-12-27T04:59:03Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160968249052,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:56:19Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160968250046,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:53:40Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160968249381,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:53:28Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160968250275,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:53:13Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160968250291,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:53:11Z"
+      },
+      {
+        "name": "policy",
+        "job": 160968250542,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:53:07Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160968250527,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:53:08Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160968250538,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:53:20Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160968250531,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:55:36Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160968250580,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:53:14Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160969112363,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:55:55Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/hospital-clock-20261227T045018Z",
+        "scope": "Methods",
+        "evidence": "Seven clock settings produced identical workbooks. Verified all seven tests and 625 separate combinations. Checked the prior failure, fixed digests and continued workforce and rights holds.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-09-HOSPITAL-EG-20261227-169",
+        "scope": "Evidence and governance",
+        "evidence": "Six distinct digests on the original edition became one on this revision. Verified four reference identities, 143 current hashes, six tests and 625 combinations. All analytical, CARE and release holds remain.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-169-045040",
+        "scope": "Reproducibility and integration",
+        "evidence": "The clock regression is resolved across 1,001 timestamps. Passed ten tests and 625 combinations. Verified 143 pins, 127 tool hashes, four identities and manual-main isolation.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 117,
+      "artifacts": 122,
+      "receipt_sha256": "ce2074f00a0e0f795e920f9a04ec9eb90974582fb110666443095a7bc29d63db"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52059870503,
+      "attempt": 1,
+      "job": 160970227761,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "2ebfba5466916a925b18c252144ddd7a929a50ca",
+      "artifact_id": 17956445589,
+      "archive_sha256": "6e5c8c707577ebdf246b25c44103340f5e06a819e66d433073db55dfd4713225",
+      "receipt_sha256": "99604ae55204fbfd54bd6cd90784e25142cc18467984775bc6c1efb74f42341e",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "169513b521547db91d4e0f3dae33462522f64f6c6850ea8ecdb836dcc085fc7c",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-09-source-followup-20261220/workforce-research.json": "3a64b06a05b1f086185c00b896b4ccef2feebd47ae631c8c9286cae917e28310",
+        "tests/test_hospital_workforce.py": "8c88cf67d27a8b96efc757031e0cdf1b5af5286721fb330cb785b479ac51c131",
+        "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+        "tools/verify_ed_editions.py": "be4f6b125d2e90a1912e64c9d7608d7fab6f3441ac8366cb965530b900a395db",
+        "tools/verify_hospital_workforce.py": "ef9ef4fab0b17e7649c77375def5dcbb1d378e2e1f30f7e9bcc696c745949207"
+      },
+      "run_created_at": "2026-12-27T04:59:19Z",
+      "job_completed_at": "2026-12-27T04:59:48Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52059946275,
+      "attempt": 1,
+      "job": 160970474268,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "2ebfba5466916a925b18c252144ddd7a929a50ca",
+      "artifact_id": 17955318579,
+      "archive_sha256": "4318a0cf8f1456af71cdbe2c9a79a68ccb78fe3423aa6e826d40a5474ab9864c",
+      "receipt_sha256": "b2d6645c0265d1176fe99cd029e77e9423e7ca2142082e7b6c4325048a8e34c1",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "169513b521547db91d4e0f3dae33462522f64f6c6850ea8ecdb836dcc085fc7c",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-09-source-followup-20261220/workforce-research.json": "3a64b06a05b1f086185c00b896b4ccef2feebd47ae631c8c9286cae917e28310",
+        "tests/test_hospital_workforce.py": "8c88cf67d27a8b96efc757031e0cdf1b5af5286721fb330cb785b479ac51c131",
+        "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+        "tools/verify_ed_editions.py": "be4f6b125d2e90a1912e64c9d7608d7fab6f3441ac8366cb965530b900a395db",
+        "tools/verify_hospital_workforce.py": "ef9ef4fab0b17e7649c77375def5dcbb1d378e2e1f30f7e9bcc696c745949207"
+      },
+      "run_created_at": "2026-12-27T05:00:07Z",
+      "job_completed_at": "2026-12-27T05:00:29Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "care_approval": false,
+    "cell_values_extracted": false,
+    "conflict_resolved": false,
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "format_indicator": false,
+        "http_status": "403",
+        "id": "copyright",
+        "url_sha256": "ce21e62b89fe54d2c1f948fbdcb4ad87771aa3d8742b44d8227a7014f0f04a0e"
+      },
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "format_indicator": false,
+        "http_status": "403",
+        "id": "workforce",
+        "url_sha256": "02ee7b838dd82f39d649bb7c63f0622c4ac817d318dfe1873443729b2194b6e7"
+      },
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "format_indicator": false,
+        "http_status": "403",
+        "id": "appendix",
+        "url_sha256": "14a936b830a6f639fe124cf560aff224e5b04f3760f3ef46b6fd7cdbda6c73aa"
+      },
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "format_indicator": false,
+        "http_status": "403",
+        "id": "workbook",
+        "url_sha256": "fd5a79d8f4b55130d8fa5ab85f08aebdcc62971792af1f6d2d22ed005eb37f9b"
+      }
+    ],
+    "publication_authorised": false,
+    "redistribution_authorised": false,
+    "research_sha256": "3a64b06a05b1f086185c00b896b4ccef2feebd47ae631c8c9286cae917e28310",
+    "source": "aihw-hospital-resources",
+    "source_exact": false,
+    "status": "hospital_references_incomplete",
+    "terms_exact": false,
+    "workbook_terms_verified": false
+  }
+}
