@@ -31,6 +31,9 @@ on:
       - 'tests/test_rfds_references.py'
       - 'tools/verify_sentinel_guide.py'
       - 'tests/test_sentinel_guide.py'
+      - 'tools/verify_jasper_asset.py'
+      - 'tests/test_jasper_asset.py'
+      - 'tests/interop/jasper-pdfium.lock'
       - 'conductor/sources.json'
       - 'conductor/verification/track22-telecom-20261226/registration.json'
       - 'conductor/verification/track22-ed-labels-20261226/decision.json'
@@ -75,7 +78,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, jasper-health, acma-rrl-editions, abs-seifa-sa2, aihw-hospital-resources, rfds-qld-references, dea-sentinel-guide]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, jasper-health, acma-rrl-editions, abs-seifa-sa2, aihw-hospital-resources, rfds-qld-references, dea-sentinel-guide, jasper-asset-review]
 
 permissions:
   contents: read
@@ -435,6 +438,16 @@ jobs:
       - name: Match the legal code and check the registered Sentinel-2 water guide
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'dea-sentinel-guide'
         run: python -I -B tools/verify_sentinel_guide.py
+      - name: Compare two readers on the original TCHHS asset report
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-asset-review'
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext > /dev/null; then
+            sudo apt-get -q update
+            sudo apt-get -qy install --no-install-recommends poppler-utils
+          fi
+          python -I -B -m pip --isolated install --only-binary=:all: --no-deps --require-hashes -r tests/interop/jasper-pdfium.lock
+          python -I -B tools/verify_jasper_asset.py
       - name: Observe the non-commercial 2025 Q1 mobile and fixed versions
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'
         run: python -I -B tools/verify_ookla_quarter.py

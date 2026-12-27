@@ -828,7 +828,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "adii-fnq", "adii-references", "qld-ed-editions",
                                              "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                              "abs-seifa-sa2", "aihw-hospital-resources",
-                                             "rfds-qld-references", "dea-sentinel-guide"])
+                                             "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -867,7 +867,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
                                                     "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                                     "abs-seifa-sa2", "aihw-hospital-resources",
-                                                    "rfds-qld-references", "dea-sentinel-guide")) + ")")
+                                                    "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -946,6 +946,18 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("set -euo pipefail", annual["run"])
         self.assertIn("command -v pdftotext", annual["run"])
         self.assertTrue(annual["run"].endswith("python -I -B " + report + "\n"))
+        asset_reader = "tools/verify_jasper_asset.py"
+        pdfium_lock = "tests/interop/jasper-pdfium.lock"
+        for name in (asset_reader, pdfium_lock, "tests/test_jasper_asset.py"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        asset, = [s for s in steps if asset_reader in s.get("run", "")]
+        self.assertEqual(asset["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-asset-review'")
+        self.assertNotIn("env", asset)
+        self.assertEqual(asset["run"], annual["run"].replace(
+            "python -I -B " + report,
+            'python -I -B -m pip --isolated install --only-binary=:all: --no-deps --require-hashes -r '
+            + pdfium_lock + '\npython -I -B ' + asset_reader))
+        self.assertEqual((verify.ROOT / pdfium_lock).read_text(), "pypdfium2==5.13.0 --hash=sha256:81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8\n")
         radio = "tools/verify_radio_editions.py"
         for watched in (radio, "conductor/verification/track22-telecom-20261226/registration.json"):
             self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
