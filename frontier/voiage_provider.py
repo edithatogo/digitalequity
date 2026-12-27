@@ -14,6 +14,7 @@ PYTHON_FILES = "dfaea3b32e6ba618b9e2889f8ef8acec7e131854664d9d3ac7103cd23f044cf3
 RUNTIME = {"python": "3.15.2", "voiage": "3.1.0", "numpy": "2.5.5", "pyarrow": "26.0.1",
            "revision": PIN, "uv_lock_sha256": LOCK, "python_files_sha256": PYTHON_FILES}
 METHODS = ("evppi", "voh", "dcea")
+OPERATIONS = (*METHODS, "dcea_grid")
 
 
 def encode(value):
@@ -59,12 +60,21 @@ def check_extension(site, records):
 
 
 def checked_reply(method, request, reply):
-    if (method not in METHODS or not isinstance(reply, dict)
+    if (method not in OPERATIONS or not isinstance(reply, dict)
             or set(reply) != {"method", "input_sha256", "runtime", "result"}
             or reply["method"] != method or reply["runtime"] != RUNTIME
             or reply["input_sha256"] != digest(request) or not isinstance(reply["result"], dict)):
         raise ValueError("Voiage response does not match method, inputs or environment")
     return reply["result"]
+
+
+def verified_grid(queries, reply):
+    """Pair each provider result with its exact request and preserve order."""
+    if (not queries or not isinstance(reply, dict) or set(reply) != {"grid"}
+            or not isinstance(reply["grid"], list)
+            or len(reply["grid"]) != len(queries)):
+        raise ValueError("incomplete Voiage grid")
+    return [checked_reply("dcea", query, row) for query, row in zip(queries, reply["grid"], strict=True)]
 
 
 def evaluator(root: Path):
@@ -92,7 +102,7 @@ def evaluator(root: Path):
 
     def evaluate(method, payload):
         from frontier.voiage_decision_analytics import _strict_json_loads
-        if method not in METHODS:
+        if method not in OPERATIONS:
             raise ValueError("unsupported Voiage method")
         raw = run(str(python), "-I", "-B", str(Path(__file__).resolve()), "--offline", method,
                   data=encode(payload))
@@ -107,7 +117,7 @@ def provider(method):
     from importlib.metadata import files, version
     import sysconfig
 
-    if (method not in METHODS or not sys.flags.isolated or sys.version_info[:3] != (3, 15, 2)
+    if (method not in OPERATIONS or not sys.flags.isolated or sys.version_info[:3] != (3, 15, 2)
             or Path(sys.prefix).resolve() != (Path.cwd() / ".venv").resolve()
             or file_digest(Path("uv.lock")) != LOCK
             or any(version(name) != RUNTIME[name] for name in ("voiage", "numpy", "pyarrow"))):
@@ -130,7 +140,13 @@ def provider(method):
         result = heterogeneity_value_decomposition(request).to_contract_dict()
     else:
         from voiage.methods.dcea import dcea_atkinson_kolm
-        result = dcea_atkinson_kolm(**request).to_dict()
+        if method == "dcea_grid":
+            if set(request) != {"grid"} or not isinstance(request["grid"], list) or not request["grid"]:
+                raise ValueError("empty DCEA grid")
+            result = {"grid": [dict(method="dcea", input_sha256=digest(item), runtime=RUNTIME,
+                                    result=dcea_atkinson_kolm(**item).to_dict()) for item in request["grid"]]}
+        else:
+            result = dcea_atkinson_kolm(**request).to_dict()
     if digest(request) != identity:
         raise ValueError("provider changed its request")
     sys.stdout.buffer.write(encode(dict(method=method, input_sha256=identity, runtime=RUNTIME,

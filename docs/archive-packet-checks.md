@@ -358,6 +358,43 @@ Source admission, calibration and redistribution remain on hold.
 Revert the new choice, reader, tests and live bindings together if
 withdrawing this check.
 
+## Health Workforce Data references
+
+Select `hwd-references` on trusted manual main to compare the four
+[Track 09 fingerprints](../conductor/verification/track-09-source-followup-20261220/workforce-research.json)
+with the Australian Government Department of Health, Disability and
+Ageing's public pages. The historical files were lost. A digest checks
+identity against that record. It cannot recover custody or document
+what changed.
+
+Require the exact copyright notice before making the remaining three
+requests. If it changes or cannot be reached, record the attempt and
+stop. Otherwise check the GP workload methods PDF, the medical summary
+and the state summaries in order. Use direct HTTPS with no redirects.
+Record transport outcomes, lengths and hashes only. Discard a malformed
+status and return a generic transport error. Keep even matched
+documents out of the repository, receipts and published data. Do not
+parse a table, reconstruct a suppressed count or request a custom export.
+
+The notice allows specified unaltered internal non-commercial use with
+the original notices. A match gives no permission to redistribute or
+reformat these documents. The publicly available references provide
+a limited comparison with earlier editions.
+
+| Document | Limit on interpretation |
+| --- | --- |
+| GP methods | Survey FTE and claims-based workload use different definitions and locations. |
+| Medical summary | The earlier review identified 2025 as the latest year. Its headcount columns span several years. |
+| State summaries | The earlier review identified 2024 and recorded suppressed entries. Do not combine these tables with the later medical summary. |
+
+Even four matches leave `source_exact` false. A workforce rate for
+Far North Queensland still needs permitted local data, workforce and
+period definitions, a matched population denominator and independent
+verification. Neither site staffing nor appointment availability follows
+from a regional rate. To withdraw, remove this selector, its reference
+check and its tests, then restore the previous live bindings. Preserve
+all historical decisions.
+
 ## Medicare processing months
 
 Track 22 PR 2 asks whether the
@@ -447,3 +484,60 @@ governance or rights for analysis. Reproduce the bytes independently
 before seeking a separate period and schema review. To withdraw this
 option, revert the new reader, shared missing-file check, workflow
 step, tests and current bindings together. Keep the label and exact-link evidence.
+
+### Earlier table layouts
+
+Select `qld-ed-layouts` only on a trusted manual main run. It requires the
+[paired edition checks](../conductor/verification/track22-ed-files-20261226/README.md)
+and the [earlier source lock](../conductor/verification/track-09-20261219/ed-activity/source-lock.json).
+Retain attribution to the State of Queensland (Queensland Health).
+No chart, Hub access, new URL, lookup by title or manual override is involved.
+
+The [reader](../tools/verify_ed_layouts.py) independently requests the
+same three references. Any difference stops all four subsequent downloads.
+Check the entire observation record, including the HTTP result, redirect
+count, byte count and SHA-256 of each of the seven responses. Compare the
+four buffered files again with the reviewed digests. A changed file stops
+all table reads. The original first-seen flags remain in `observations`.
+Only `all_seven_reproduced` reports whether this run matched the earlier
+observations, including the three failed CSV checks.
+
+Use the locked workbook reader and one visible, unmerged worksheet.
+Check coordinates in the stored XML before reading any rows. Require
+consecutive row numbers and unique columns in increasing order within
+their own row. Accept only literal cells. Reject formulas, error cells,
+ambiguous values and workbook warnings. Accept only plain text in the
+standard shared string table. Compare it to the entire table resolved
+by the pinned reader and reject any text change. Suppress diagnostic
+text from the reader. Reject a directory with more than 128
+entries or 16 MiB in uncompressed members. For CSVs require strict UTF-8,
+an optional initial byte-order mark and a single LF or CRLF header line
+with at most 8,192 bytes before the terminator. Limit each table to
+128 columns and 8,192 data rows. Record structural checks only.
+
+Compare the first row to the ordered 15-field [Track 09 header](../tools/ed_activity.py).
+Require distinct nonblank strings without embedded commas, NUL or line
+breaks. Keep the same column count on every subsequent row. Check for a
+third-field string of `Dec-22`, `Sep-23`, `Dec-23` or `Mar-24` on every
+row of the respective table. A matching string remains a diagnostic
+when the header differs. Dates, other labels and missing cells do not
+qualify. Report any extra empty columns to the right of a matching
+header only if every row also carries the same empty padding. Padding
+still fails the check. Do not truncate, rename or fill columns.
+
+Require four complete structural matches for a passing job. Expect a
+failure on the frozen inputs. All three CSVs failed the earlier check,
+which already required a 15-field header. This stricter comparison can
+diagnose the disagreement while preserving those earlier failures. Release
+no rows, cell values, headers, workbook names, links, counts of patients
+or reporting-unit identifiers. A structural match cannot establish
+vintage, reporting coverage, absence of suppression, rights for new uses,
+an event-specific change, attendance rates or interruption. Keep all
+analytical, CARE, calibration and release gates closed.
+
+For an offline exercise, use Python 3.15.1 with the dependencies in
+`requirements-description.txt` and run
+`make verify VERIFY_PROFILES=continuation`. The new fixtures are invented.
+To withdraw the reader revert the workflow option, in-memory buffer,
+tests, dependency declaration and associated bindings together.
+Keep the original edition decisions.

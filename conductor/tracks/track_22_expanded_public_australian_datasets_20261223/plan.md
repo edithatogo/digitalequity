@@ -46,6 +46,10 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [~] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
   telehealth item groups across target windows (Healthdirect `NHSD_FHIR`
   remains deferred behind its existing access gate in `sources.md`).
+  - [~] Compare the [four Health Workforce Data references](../../../docs/archive-packet-checks.md#health-workforce-data-references)
+    with the 20 December Track 09 capture record. Require the same
+    rights notice before checking the methods and two different annual
+    summaries. Do not extract cells or estimate service capacity.
   - [!] Check the [Services Australia catalogue](../../../docs/archive-packet-checks.md#medicare-processing-months)
     for monthly item listings around December 2023 and October 2024.
     Only the deed matched on both runs. Preserve three HTTP 503
@@ -77,6 +81,16 @@ Status: **in_progress** (public-data-first, Australia-only).
     twice. Four distinct leads survived. All exact quarter links
     remain missing. Both jobs failed without requesting a data file.
     Keep the independent edition and period checks open.
-  - [~] Observe [file identities](../../../docs/archive-packet-checks.md#four-candidate-file-editions)
+  - [x] Observe [file identities](../../../docs/archive-packet-checks.md#four-candidate-file-editions)
     behind the four reviewed alternative links. Require the exact catalogue, terms and dictionary again.
-    Keep reproduction, rights, period and calibration decisions separate.
+    [Both runs](../../verification/track22-ed-files-20261226/README.md)
+    matched all seven response digests and sizes.
+  - [!] The three candidate CSVs failed the initial format check twice.
+    Only the workbook directory passed. Verify earlier layouts,
+    reporting periods and reporting units before considering any
+    attendance measure. Preserve the calibration hold.
+  - [~] Reproduce the seven exact responses and check the
+    [older table layouts](../../../docs/archive-packet-checks.md#earlier-table-layouts).
+    Compare header structure and third-field period labels separately.
+    No data values, reporting-unit identifiers or attendance totals
+    may appear in the evidence.

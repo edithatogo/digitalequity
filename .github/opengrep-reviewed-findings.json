@@ -432,6 +432,10 @@
       "sha256": "52efcc1cf54a1d3307739ba850531860c35f74cf9e0d09a4951e1e5da93fd059"
     },
     {
+      "path": "tools/study03_thresholds.py",
+      "sha256": "d498fdcd2ef0c6515955d5e0bd4898c7840b23f853eb4ba99b5042c8d4973e5f"
+    },
+    {
       "path": "tools/study_calendar.py",
       "sha256": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4"
     },
@@ -457,7 +461,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "f586e063fae9ee445b069cb0e4687d93545a16cc82a7aa28f12f0c588076de3b"
+      "sha256": "5c27a336d3d770a30daa5a94bde9c9b0132311e4264f0a7d88f52b36ad044f69"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
@@ -469,11 +473,15 @@
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "587dd027a70380e800777fed03af109405b39f07acff7590f36914de71858c5f"
+      "sha256": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6"
     },
     {
       "path": "tools/verify_ed_editions.py",
-      "sha256": "7c684207a8983db842eb028b2219989ec3bb1c6b4f6af3adb946fdc0b116af06"
+      "sha256": "be4f6b125d2e90a1912e64c9d7608d7fab6f3441ac8366cb965530b900a395db"
+    },
+    {
+      "path": "tools/verify_ed_layouts.py",
+      "sha256": "46394ca2f52efa0f802bf8f7c22005f82e261750618e811d0ca18a26337de585"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
