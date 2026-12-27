@@ -73,6 +73,12 @@ Retain attribution and the separate non-commercial and share-alike
 conditions. The source terms exclude logos. Keep the local research,
 redistribution, scientific and publication decisions separate.
 
+For every referenced JSON document the preparer and catalogue
+reader take one snapshot of at most 8 MiB. They check its SHA-256
+before decoding the same bytes. They reject invalid UTF-8, duplicate
+keys at any depth, non-finite numbers and non-object roots. The
+catalogue reader also rechecks file identities before returning.
+
 The [FNQ receipt](../conductor/verification/continuation-20261218/sources/track07-adii-fnq.json)
 covers four supporting files and four Queensland responses.
 The [national receipt](../conductor/verification/continuation-20261218/sources/track07-adii-national.json)

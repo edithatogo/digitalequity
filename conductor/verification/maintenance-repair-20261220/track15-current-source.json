@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "f077c34f0578c1b5c131f046cb30e70e5bc053e44cebe59425cd85289b31c0d3",
+    ".github/opengrep-reviewed-findings.json": "ebe677aa64431558cfc0393c298acce501a1525855b2781453c755ac6a24986e",
     ".github/workflows/publish-hf.yml": "f58a0437304206115e172a44031dde65d2a82e1d8896ed30c120f0e9698d487f",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "83c124f546298d2c813307fd2dda7dded73b9b1810a7d843377d7bef65f610d6",
@@ -119,9 +119,9 @@
     "tools/australian-atlas/verify-tiles.mjs": "f5667c323226616702c22f3dd12ebd7149431bd6cbbd63460f6ea55679daa192",
     "tools/ed_activity.py": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7",
     "tools/historical_source.py": "a05dede8bcf3fe78303901b075d8dc6b33e99ec9073e77c09dcea53bfff8253e",
-    "tools/medallion_python.py": "298da9868013050c05f9b5700c8faed062de16f25fcdfd4419cc69678379dce7",
+    "tools/medallion_python.py": "384191d0ee5b4bfcebab6d24ed448177aca9fab517d26637fcf247e2970cfe85",
     "tools/native_support.py": "05ad512d633e799bc09d4132a2e772f936d8df49e3865a1454c54037f15e1eba",
-    "tools/prepare_medallion_registration.py": "ce4a2bc71cc0393823c39ff02735ac12e35c3aa6c03bb22e5fdacee1ebd4f65b",
+    "tools/prepare_medallion_registration.py": "ec84aa1c6fb122e2359c59a3e6ab65f420163abd04d27f58396a18614523d429",
     "tools/study01_health.py": "ea0ceff08034516763e678ff1d7c7e527450d33f3dca3ce753cc3067d1c6fd10",
     "tools/study01_support.py": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe",
     "tools/study02_joint_barriers.py": "52efcc1cf54a1d3307739ba850531860c35f74cf9e0d09a4951e1e5da93fd059",

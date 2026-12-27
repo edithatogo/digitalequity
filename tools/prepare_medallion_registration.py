@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import copy
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -37,12 +36,7 @@ READBACK = "native-support-readback.json"
 
 def pinned_summary(path, digest):
     """Parse the same bounded bytes whose digest was checked."""
-    local = adapter.local_path(ROOT, str(path.absolute()))
-    with local.open("rb") as stream:
-        raw = stream.read(8 * 1024 * 1024 + 1)
-    require(len(raw) <= 8 * 1024 * 1024 and hashlib.sha256(raw).hexdigest() == digest,
-            "unrecognised public evidence")
-    return json.loads(raw)
+    return adapter.Files().document(ROOT, ref(path.absolute(), digest))[1]
 
 
 def reconcile_public(groups, editions):

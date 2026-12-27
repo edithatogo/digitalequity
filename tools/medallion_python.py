@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import stat
@@ -98,29 +100,59 @@ def local_path(base, supplied, directory=False):
     return current.resolve(strict=True)
 
 
+def parse_document(raw):
+    """Strict UTF-8 metadata, including finite numbers and unique nested keys."""
+    def unique(pairs):
+        value = dict(pairs)
+        require(len(value) == len(pairs), "duplicate JSON key")
+        return value
+
+    def finite(token):
+        number = float(token)
+        require(math.isfinite(number), "nonfinite JSON value")
+        return number
+
+    result = json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                        parse_float=finite, parse_constant=finite)
+    require(isinstance(result, dict), "expected JSON object")
+    return result
+
+
 class Files:
     def __init__(self):
         self.checked = {}
 
-    def check(self, base, reference, size=None):
+    def _verify(self, base, reference, size=None, *, document=False):
         fields(reference, {"path", "sha256"})
         digest = reference["sha256"]
         require(isinstance(digest, str) and readiness.SHA256.fullmatch(digest), "invalid SHA-256")
         path = local_path(base, reference["path"])
-        count = path.stat().st_size
-        if size is not None:
-            require(type(size) is int and size > 0 and count == size, "file byte count differs")
-        require(readiness.sha256(path) == digest, "file differs from pinned SHA-256")
+        raw = None
+        if document:
+            limit = 8 * 1024 * 1024
+            with path.open("rb") as stream:
+                raw = stream.read(limit + 1)
+            count = len(raw)
+            require(0 < count <= limit, "receipt exceeds bounded JSON size")
+            actual = hashlib.sha256(raw).hexdigest()
+        else:
+            count = path.stat().st_size
+            if size is not None:
+                require(type(size) is int and size > 0 and count == size, "file byte count differs")
+            actual = readiness.sha256(path)
+        require(actual == digest, "file differs from pinned SHA-256")
         result = {"path": str(path), "sha256": digest, "bytes": count}
         require(str(path) not in self.checked or self.checked[str(path)] == result,
                 "conflicting file identities")
         self.checked[str(path)] = result
-        return result
+        return result, raw
+
+    def check(self, base, reference, size=None):
+        return self._verify(base, reference, size)[0]
 
     def document(self, base, reference):
-        ref = self.check(base, reference)
-        require(0 < ref["bytes"] <= 8 * 1024 * 1024, "receipt exceeds bounded JSON size")
-        return ref, readiness.strict_json(Path(ref["path"]))
+        ref, raw = self._verify(base, reference, document=True)
+        return ref, parse_document(raw)
 
     def recheck(self):
         for ref in list(self.checked.values()):
@@ -394,7 +426,8 @@ def read_run(entry, base, files):
             "regional_equity.py": "tool_sha256", "source_readiness.py": "source_validator_sha256",
         })
         result["artifacts"] = artifacts(receipt, output_root, files, REGIONAL_OUTPUTS, list_form=True)
-        summary = readiness.strict_json(output_root / "summary.json")
+        pin = next(row["file"]["sha256"] for row in result["artifacts"] if row["name"] == "summary.json")
+        _, summary = files.document(output_root, {"path": "summary.json", "sha256": pin})
         require(receipt.get("summary") == summary and summary.get("scope") == scope
                 and "national_causal_estimate" in summary and summary["national_causal_estimate"] is None
                 and "fnq_digital_inclusion_estimate" in summary and summary["fnq_digital_inclusion_estimate"] is None,
