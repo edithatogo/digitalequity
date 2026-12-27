@@ -19,6 +19,140 @@ from frontier import paignia_credal_cofunding as pg
 from frontier import paignia_provider as provider
 
 
+class TypedGameExchange(unittest.TestCase):
+    def test_signed_payoffs_keep_binary64_bits_and_exclude_nonfinite_values(self):
+        import math
+        import struct
+        from frontier import paignia_exchange as exchange
+
+        game = {"row_payoffs": [[-0.0, -1.75], [1.0 / 3.0, math.nextafter(0.0, 1.0)]],
+                "column_payoffs": [[-1.0, 0.0], [3.0, 2.0]]}
+        data = {"operation": "optimize", "objective": "column_payoff", "game": game}
+        restored = exchange.unpack("optimize", exchange.packet("optimize", data))
+        self.assertEqual(data, restored)
+        native = exchange.native_request("optimize", restored)
+        for side, matrix in native["game"].items():
+            for i, row in enumerate(matrix):
+                for j, bits in enumerate(row):
+                    self.assertEqual(bits.to_bytes(8, "big"), struct.pack(">d", game[side][i][j]))
+        for value in (math.inf, -math.inf, math.nan):
+            game["column_payoffs"][0][1] = value
+            with self.assertRaises(ValueError):
+                exchange.packet("optimize", data)
+
+    def test_exact_hull_and_ontology_round_trip_separately(self):
+        from frontier import paignia_exchange as exchange
+        from frontier import provider_ipc as ipc
+
+        cases = (("enclose", {"operation": "enclose", "grid": 1, "vertices": [[-1, 2**62 + 3]]},
+                  {"shares": [[[0, 1], [1, 1]]], "retained": 1}),
+                 ("annotate", {"title": "Synthetic Δ", "players": []},
+                  {"@type": "uogto:NormalFormGame", "@id": "urn:example:synthetic"}))
+        for method, payload, answer in cases:
+            raw = exchange.packet(method, payload)
+            self.assertEqual(exchange.unpack(method, raw), payload)
+            reply = exchange.packet(method, answer, ipc.digest(payload))
+            self.assertEqual(exchange.unpack(method, reply, ipc.digest(payload)), answer)
+            for invalid in (b"{}", raw, reply + bytes(1), reply[:-1]):
+                with self.assertRaises(ValueError):
+                    exchange.unpack(method, invalid, ipc.digest(payload))
+            with self.assertRaises(ValueError):
+                exchange.unpack(method, reply, "0" * 64)
+
+    def test_unapproved_header_or_operation_stops_before_rust(self):
+        import json
+        from frontier import paignia_exchange as exchange
+        from frontier import provider_ipc as ipc
+
+        data = {"operation": "enclose", "grid": 8, "vertices": []}
+        raw = exchange.packet("enclose", data)
+        line, body = raw.split(b"\n", 1)
+        header = json.loads(line)
+        with mock.patch.object(exchange, "execute", side_effect=AssertionError("native reached")):
+            for key, value in (("public_promotion_hold", False), ("medallion_layer", "silver"),
+                               ("epistemic_class", "observed"), ("rows", float(header["rows"])),
+                               ("method", "optimize"), ("uogto_revision", "0" * 40),
+                               ("provider_revision", "0" * 40), ("payload_sha256", "0" * 64),
+                               ("unexpected", 1), ("direction", "reply"), ("schema_version", "next")):
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    altered = ipc.encode({**header, key: value}) + b"\n" + body
+                    exchange.dispatch(ROOT, "enclose", altered, ipc.digest(data))
+            changed = {**data, "grid": 16}
+            with self.assertRaises(ValueError):
+                exchange.dispatch(ROOT, "enclose", exchange.packet("enclose", changed), ipc.digest(data))
+            with self.assertRaises(ValueError):
+                exchange.dispatch(ROOT, "optimize", exchange.packet("optimize", data), ipc.digest(data))
+            with self.assertRaises(ValueError):
+                exchange.packet("other", data)
+
+    def test_transport_preserves_integer_pairs_signed_words_and_text(self):
+        """Stress only the transport. None of these arbitrary cells are used to fit a model."""
+        import json
+        import math
+        import random
+        import struct
+        import pyarrow as pa
+        from frontier import paignia_exchange as wire
+        from frontier import provider_ipc as ipc
+
+        rng = random.Random(226)
+
+        def number():
+            while True:
+                x, = struct.unpack(">d", rng.randbytes(8))
+                if math.isfinite(x):
+                    return x
+
+        def ratio():
+            return [rng.randrange(-(2**63), 2**63), rng.randrange(1, 2**63)]
+
+        frames = words = refusals = 0
+        for n in range(256):
+            sides = ("row_payoffs", "column_payoffs")
+            matrix = {s: [[number(), number()] for _ in range(2)] for s in sides}
+            corner = {s: [[ratio(), ratio()] for _ in range(2)] for s in sides}
+            # Empty and nonempty labels, extra lines, and non-ASCII text.
+            cases = {
+                "annotate": dict(title=f"case {n}\n Δ", actions=["", "action"],
+                                 uogto_revision=pg.UOGTO_PINNED_REVISION, epistemic_class="modelled_scenario"),
+                "enclose": dict(operation="enclose", grid=1+n%128, vertices=[corner]),
+                "optimize": dict(operation="optimize", objective="row_payoff", game=matrix),
+            }
+            for method, data in cases.items():
+                identity = ipc.digest({"example": n}) if n % 2 else None
+                msg = wire.packet(method, data, identity)
+                line, body = msg.split(b"\n", 1)
+                header = json.loads(line)
+                with pa.ipc.open_stream(body) as reader:
+                    table = reader.read_all()
+                    table.validate(full=True)
+                    self.assertEqual(table.num_rows, header["rows"])
+                value = wire.unpack(method, msg, identity)
+                self.assertEqual(ipc.encode(data), ipc.encode(value))
+                frames += 1
+                native = wire.native_request(method, value)
+                if method == "optimize":
+                    values = [x for x in table["real"].to_pylist() if x is not None]
+                    expected = [x for s in sorted(sides) for row in matrix[s] for x in row]
+                    self.assertEqual(struct.pack(">8d", *values), struct.pack(">8d", *expected))
+                    for s in sides:
+                        for old, new in zip(matrix[s], native["game"][s], strict=True):
+                            self.assertEqual(struct.pack(">dd", *old), struct.pack(">QQ", *new))
+                            words += 2
+                else:
+                    self.assertEqual(native, data)
+                for key, wrong in (("direction", "unknown"), ("public_promotion_hold", 1),
+                                   ("provider_revision", "e"*40), ("medallion_layer", "platinum"),
+                                   ("rows", table.num_rows+1), ("format", "json"), ("uogto_revision", "e"*40)):
+                    with self.assertRaises(ValueError):
+                        wire.unpack(method, ipc.encode({**header, key: wrong}) + b"\n" + body, identity)
+                    refusals += 1
+                with self.assertRaises(ValueError):
+                    wire.unpack(method, msg, None if identity else ipc.digest({"example": n}))
+                refusals += 1
+        self.assertEqual((frames, words, refusals), (768, 2048, 6144))
+
+
 class Track19PaigniaCofundingTests(unittest.TestCase):
     def test_native_credal_bounds_and_uncertified_decisions_refused(self):
         cfg = pg.default_australian_games()["commonwealth_state_cost_shifting"]
@@ -33,10 +167,22 @@ class Track19PaigniaCofundingTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 provider._enclosure({**data, **change}, cfg, 1)
         cert = dict(weights=[1, 0, 0, 0], objective=[13.25, 13.25], gains=[0, 0],
-                    gap=0, mass_error=0, stationarity=0, negative=0, dual_nonnegative=True)
+                    gap=0, mass_error=0, stationarity=0, negative=0, dual_nonnegative=True,
+                    mass_multiplier=13.25, nonnegativity=[0, 5.375, 4.625, 8.5], incentives=[0]*4)
         game = cfg["representative_ce_game"]
         self.assertEqual(provider._equilibrium(cert, game)["objective_value"], 13.25)
+        for key in cert:
+            with self.subTest(missing=key), self.assertRaises(ValueError):
+                provider._equilibrium({k: v for k, v in cert.items() if k != key}, game)
         for change in (dict(gap=1e-7), dict(gains=[1, 0]), dict(dual_nonnegative=1),
+                       dict(extra=True), dict(nonnegativity=[0, 5.375, 4.625, True]),
+                       dict(nonnegativity=[0, 5.375, 4.625, 8.500000000000002]),
+                       dict(mass_multiplier=13.250000000000002, stationarity=1e-9),
+                       dict(mass_multiplier=True), dict(mass_multiplier=float("inf")),
+                       dict(incentives=[0, 0, 0, -1e-15], stationarity=1e-9),
+                       dict(incentives=[0, 0, 0]), dict(incentives=[0, 0, 0, 1]),
+                       dict(incentives=[1, 0, 0, 0]), dict(incentives=[0, 1, 0, 0]),
+                       dict(incentives=[0, 0, 1, 0]),
                        dict(weights=[True, 0, 0, 0]), dict(weights=[0.9, 0, 0, 0]),
                        dict(weights=[0, 0, 0, 1], objective=[4.75, 4.75]),
                        dict(objective=[13.2500000000005]*2),

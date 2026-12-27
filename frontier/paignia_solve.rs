@@ -6,7 +6,9 @@ use paignia_solve::{
     CorrelatedEquilibriumStatus, InspectionRatio as Ratio,
 };
 use serde::Deserialize;
-use serde_json::json;
+use serde_json::{json, Value};
+
+type Error = Box<dyn std::error::Error>;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -16,44 +18,68 @@ struct Game<T> {
 }
 
 #[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Input {
-    grid: u16,
-    vertices: Vec<Game<[i64; 2]>>,
-    representative: Game<f64>,
+#[serde(tag = "operation", rename_all = "lowercase", deny_unknown_fields)]
+enum Request {
+    Enclose {
+        grid: u16,
+        vertices: Vec<Game<[i64; 2]>>,
+    },
+    Optimize {
+        objective: String,
+        game: Game<u64>,
+    },
 }
 
-fn rational([n, d]: [i64; 2]) -> Ratio {
-    Ratio::new(n, d).expect("invalid payoff fraction")
+fn matrix(raw: [[[i64; 2]; 2]; 2]) -> Result<[[Ratio; 2]; 2], Error> {
+    let ratio = |[n, d]: [i64; 2]| Ratio::new(n, d);
+    let [[a, b], [c, d]] = raw;
+    Ok([[ratio(a)?, ratio(b)?], [ratio(c)?, ratio(d)?]])
 }
 
 fn pair(q: Ratio) -> [i64; 2] {
     [q.numerator(), q.denominator()]
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let request: Input = serde_json::from_reader(std::io::stdin().lock())?;
-    let vertices: Vec<_> = request
-        .vertices
-        .iter()
-        .map(|g| Bimatrix2 {
-            row_payoffs: g.row_payoffs.map(|r| r.map(rational)),
-            column_payoffs: g.column_payoffs.map(|r| r.map(rational)),
-        })
-        .collect();
-    let enclosure = enclose_credal_nash(&vertices, request.grid)?;
-    let g = request.representative;
-    let row = g.row_payoffs.map(|r| r.to_vec());
-    let column = g.column_payoffs.map(|r| r.to_vec());
-    let welfare: Vec<Vec<f64>> = row
-        .iter()
-        .zip(&column)
-        .map(|(x, y)| x.iter().zip(y).map(|(a, b)| a + b).collect())
-        .collect();
+fn enclose(grid: u16, vertices: Vec<Game<[i64; 2]>>) -> Result<Value, Error> {
+    let mut games = Vec::with_capacity(vertices.len());
+    for vertex in vertices {
+        games.push(Bimatrix2 {
+            row_payoffs: matrix(vertex.row_payoffs)?,
+            column_payoffs: matrix(vertex.column_payoffs)?,
+        });
+    }
+    let enclosure = enclose_credal_nash(&games, grid)?;
+    Ok(json!({
+        "shares": enclosure.first_action_shares.map(|b| [pair(b.lower), pair(b.upper)]),
+        "payoffs": enclosure.payoffs.map(|b| [pair(b.lower), pair(b.upper)]),
+        "gain": pair(enclosure.max_deviation_gain),
+        "retained": enclosure.retained_cells, "total": enclosure.total_cells, "grid": enclosure.grid_divisions,
+    }))
+}
+
+fn numbers(words: [[u64; 2]; 2]) -> Vec<Vec<f64>> {
+    let [a, b] = words;
+    let decode = |r: [u64; 2]| r.map(f64::from_bits).to_vec();
+    vec![decode(a), decode(b)]
+}
+
+fn optimize(game: Game<u64>, objective: &str) -> Result<Value, Error> {
+    let row = numbers(game.row_payoffs);
+    let column = numbers(game.column_payoffs);
+    let target = match objective {
+        "row_payoff" => row.clone(),
+        "column_payoff" => column.clone(),
+        "social_welfare" => row
+            .iter()
+            .zip(&column)
+            .map(|(x, y)| x.iter().zip(y).map(|(a, b)| a + b).collect())
+            .collect(),
+        _ => return Err("unknown objective".into()),
+    };
     let result = solve_correlated_equilibrium(
         &row,
         &column,
-        &welfare,
+        &target,
         CorrelatedEquilibriumConfig::default(),
     )?;
     if result.status() != CorrelatedEquilibriumStatus::ApproximateOptimum {
@@ -67,16 +93,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if !(p.within_tolerance && d.within_tolerance) {
         return Err("Paignia primal or dual certificate rejected".into());
     }
-    let evidence = json!({
-        "shares": enclosure.first_action_shares.map(|b| [pair(b.lower), pair(b.upper)]),
-        "payoffs": enclosure.payoffs.map(|b| [pair(b.lower), pair(b.upper)]),
-        "gain": pair(enclosure.max_deviation_gain),
-        "retained": enclosure.retained_cells, "total": enclosure.total_cells, "grid": enclosure.grid_divisions,
+    Ok(json!({
         "weights": cand.raw_joint_weights, "objective": [p.objective.lower, p.objective.upper],
         "mass_error": p.mass_error_upper, "negative": p.maximum_negative_weight,
         "gains": p.maximum_weighted_gain_upper, "stationarity": d.stationarity_error_upper,
         "gap": d.objective_gap_abs_upper, "dual_nonnegative": d.dual_inequalities_nonnegative,
-    });
-    println!("{evidence}");
+        "mass_multiplier": cand.dual.mass, "nonnegativity": cand.dual.nonnegativity,
+        "incentives": cand.dual.incentives,
+    }))
+}
+
+fn main() -> Result<(), Error> {
+    let request: Request = serde_json::from_reader(std::io::stdin().lock())?;
+    let result = match request {
+        Request::Enclose { grid, vertices } => enclose(grid, vertices)?,
+        Request::Optimize { objective, game } => optimize(game, &objective)?,
+    };
+    println!("{result}");
     Ok(())
 }

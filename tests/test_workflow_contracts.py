@@ -538,6 +538,44 @@ class MaintenanceProfileTests(unittest.TestCase):
                 self.assertEqual(receipt.read_text(), output)
                 self.assertIn("driver_exit=0", receipt.with_suffix(".log").read_text())
 
+    def test_paignia_gate_checks_the_grid_controls_before_comparison(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for path in ("frontier/paignia_*", "frontier/paignia-exchange.schema.json", "frontier/provider_ipc.py",
+                     "tests/test_track19_paignia_cofunding.py", "tests/verify_track20_paignia_consumer.py",
+                     "tests/verify_track20_cohort.py", "tools/verify_python_wheels.py", "requirements-outcomes.txt"):
+            self.assertIn(path, spec["on"]["pull_request"]["paths"])
+        steps = spec["jobs"]["paignia-parity"]["steps"]
+        for path, repo, sha in (
+                (".reference-paignia", "digitalequity", "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"),
+                (".provider-paignia", "paignia", "f3170c59563fcb92e44c4daa74601c6e100aa62b"),
+                (".provider-uogto", "UOGTO", "846d6c3fd31d4630a4da2a0295b9bcba8b345e49")):
+            checkout, = [s["with"] for s in steps if s.get("with", {}).get("path") == path]
+            self.assertEqual(checkout["repository"], "edithatogo/" + repo)
+            self.assertEqual(checkout["ref"], sha)
+            self.assertEqual(checkout["persist-credentials"], "false")
+
+        def stage(token):
+            entry, = [s for s in steps if token in s.get("run", "")]
+            self.assertNotIn("if", entry)
+            return entry
+
+        pins = stage("paignia-wheels.txt")
+        self.assertIn("tests/verify_track20_cohort.py --wheel-pins", pins["run"])
+        self.assertIn("pip install --only-binary=:all: --require-hashes", pins["run"])
+        controls = stage("git -C .reference-paignia")
+        self.assertIn("for grid in 1 7 16 32", controls["run"])
+        self.assertIn("6112b06362c45e7a5f13e727250978936256024d5e41e68915ed69e248effee5", controls["run"])
+        self.assertIn("sha256sum --check", controls["run"])
+        unit = stage("tests/test_track19_paignia_cofunding.py")
+        compare = stage("tests/verify_track20_paignia_consumer.py")
+        self.assertIn('export DHE_PAIGNIA_REFERENCE_ROOT="$PWD/.reference-paignia"', compare["run"])
+        self.assertIn('export DHE_PAIGNIA_REFERENCES="$RUNNER_TEMP/paignia-control"', compare["run"])
+        self.assertIn("export CARGO_NET_OFFLINE=true", compare["run"])
+        self.assertLess(steps.index(pins), steps.index(unit))
+        self.assertLess(steps.index(controls), steps.index(compare))
+        self.assertLess(steps.index(unit), steps.index(compare))
+
     def test_innovate_series_transport_uses_locked_polars_and_schema(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)

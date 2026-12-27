@@ -1505,6 +1505,12 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "frontier/paignia_provider.py",
+            "frontier/paignia_solve.rs",
+            "tests/test_track19_paignia_cofunding.py",
+            "tests/verify_track20_paignia_consumer.py",
+            "frontier/paignia_exchange.py",
+            "frontier/paignia-exchange.schema.json",
             "tests/verify_track19_innovate_interop.py",
             "frontier/uomo_paradox_diffusion.py",
             "frontier/innovate_provider.py",
