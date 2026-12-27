@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-23-PR-1",
+  "status": "in_progress",
+  "date_brisbane": "2026-12-28",
+  "scope": "Synthetic conditional fit, equity and finite-prior posterior comparisons",
+  "accepted": [
+    {
+      "pr": 276,
+      "base": "01430bc3ce3ae0f0dc29a7265e0a6d3e240b7edc",
+      "head": "cf7a1ee122a2fe7a581b05b72d106accf01ef9ec",
+      "tree": "e2bb0bfe31d20cd7d0c652006aa8021e746b6e7b",
+      "test_merge": "38ab3383c32d1a3df2a3ace7ed2325ac0e9b81f2",
+      "main": "53b09ca6dc7c027917c5b0ad097e68f152a68619",
+      "merged_at": "2026-12-27T16:13:56Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-bym2-recheck-20261227T161049Z",
+          "scope": "Methods",
+          "evidence": "The overflow now stops the calculation and suppression is consistent. Independent scalar solutions agreed within 1.4e-12 for the finite examples. Job 161210608722 verified 28 graph cases and 3,072 rates. This covers conditional fits only.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-23-SPATIAL-EG-20261227-231",
+          "scope": "Evidence and governance",
+          "evidence": "Unsupported classifications are refused on leaves and parents. Withheld rates are null and a CARE shape cannot clear a hold. Checked the historical harness, all seven pins and both upload digests. No real area, identification or publication decision.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-231-161103",
+          "scope": "Reproducibility and integration",
+          "evidence": "All 15 paths and seven live hashes matched. The new plan test strips to the earlier harness with its ED change. Jobs 161210610885 and 161210608722 passed the 87 continuation and three estimator checks. Confirmed the three scalar rates, graph inventory, all required checks and absence of unresolved threads.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52135069155,
+          "job": 161210609136,
+          "checks_passed": 27,
+          "artifact_id": 17985999799,
+          "archive_bytes": 50360,
+          "archive_sha256": "f84dbb4e9a3b1e2103a0f672b754b4d7cbcb81259f57fbedb429aa5d7c2c09cc"
+        },
+        "continuation": {
+          "run": 52135069587,
+          "job": 161210610885,
+          "checks_passed": 87,
+          "artifact_id": 17986736003,
+          "archive_bytes": 69307,
+          "archive_sha256": "ad9d27ad7cca7365857b4b9c1c5f4a7198db030b68831d7885d833f95ea52e72"
+        },
+        "estimator": {
+          "run": 52135069067,
+          "job": 161210608722,
+          "checks_passed": 3,
+          "artifact_id": 17985044561,
+          "archive_bytes": 4378,
+          "archive_sha256": "596352d26ca4cbc1302d77c02931072c974a5cfe78fbb2b9c61ef37f89522348"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "4dd5b18fe412596fb52c5d78abb8a771f579a4d41b22ec4116d88247a08fcaba",
+        "frontier/spatial_equity_decomposition.py": "b825932939dd065e3bad4af259e0ada98c19ef867c355da2e38a8d90a64d43a9",
+        "tests/test_continuation_registry.py": "b8eb23441e1c19fb73df67cbf29cbab8519467bf36ce4d26575cac40e808635d",
+        "tests/test_track23_spatial_equity.py": "e5e8cb641eaef98f66e4bb8cd7b87cd737f34673696189cd69dd6e0d3da2f2bc",
+        "tests/test_verification_harness.py": "8bd8d320c816decb04f55dbbc4e21364629548c834f4fceb000c8b71e69005dd",
+        "tests/verify_track23_spatial_reference.py": "89df5f026948156f568092223a7fde21314c8dc1ffbbf42ae444c238d2bdf124",
+        "tools/verify.py": "da74df5386420dc37a730bcc3e77cde1d22acd0a5227b750615b573bddb31252"
+      }
+    },
+    {
+      "pr": 277,
+      "base": "53b09ca6dc7c027917c5b0ad097e68f152a68619",
+      "head": "7e05a4a4c45767dafafc7d847d5521700ca7ffb7",
+      "tree": "6ca1142f02506c00e4571582d60502d35b7dcf3d",
+      "test_merge": "b192ccd7adab17833661e6db5c483e735736842a",
+      "main": "3f4e988aa03621c589f0089328ea73523e526bb0",
+      "merged_at": "2026-12-27T16:27:02Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 17,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-equity-recheck-20261227T162259Z",
+          "scope": "Methods",
+          "evidence": "Exact rational projections restore zeros and the subnormal unit contribution. Confirmed the 9/64 gap, 634 ties, 70 withheld ratios, 9,204 comparisons and the protection-specific 2,160 refusals.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-23-EQUITY-EG-20261227-233",
+          "scope": "Evidence and governance",
+          "evidence": "Checked five precision cases and three zero slopes by integer calculations. The homogeneous ILOC and IARE checks preserve holds separately from mixed geography. All three source bindings and both numerical and continuation upload digests matched. No real-area, causal or publication result.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-233-162312",
+          "scope": "Reproducibility and integration",
+          "evidence": "All six paths and three hashes matched. The earlier counterexamples now return −1 and zero. Verified 31 focused tests in job 161215997101, numerical checks in 161215994762, the integer replay and the 11 required checks without unresolved threads.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52136740217,
+          "job": 161215994517,
+          "checks_passed": 27,
+          "artifact_id": 17986453007,
+          "archive_bytes": 50427,
+          "archive_sha256": "c3121c73299a68e4368476cb373cb5368f9c26a85aec7ec9496efd1532d3c51a"
+        },
+        "continuation": {
+          "run": 52136740883,
+          "job": 161215997101,
+          "checks_passed": 87,
+          "artifact_id": 17987071770,
+          "archive_bytes": 69558,
+          "archive_sha256": "4d1eee02eec68c86114e0486488a2f70c2fa76a5e5ea0a4a229fd387449a391f"
+        },
+        "estimator": {
+          "run": 52136740248,
+          "job": 161215994762,
+          "checks_passed": 3,
+          "artifact_id": 17986493224,
+          "archive_bytes": 4493,
+          "archive_sha256": "ea86a65e5d8f8b8aa2b3d84bf128e40a180da2ae120a9d013d87de235d0100eb"
+        }
+      },
+      "changed_software_sha256": {
+        "frontier/spatial_equity_decomposition.py": "ce7611f24eba41bdfa117f63c3794e79c9a35d99e4094d61c7b67e4a60c7b9f2",
+        "tests/test_track23_spatial_equity.py": "522bb82f498f09524eeed2c4f968fa72490a124204a4422c97a07ed257bc13ce",
+        "tests/verify_track23_spatial_reference.py": "fc94ffb0b7d8819e41f160af6bbcc7678e8b9ff667ceda079beb88413ea65bcc"
+      }
+    },
+    {
+      "pr": 278,
+      "base": "3f4e988aa03621c589f0089328ea73523e526bb0",
+      "head": "b0ee49018ebc1b542521a6fd13cdd81c59ed0d2c",
+      "tree": "14f0d746bc8267f1052e6853fd4eb8663c65dc07",
+      "test_merge": "e5609e17fa0e42586d52e8b1aa5a04c60af9fe8e",
+      "main": "0565f34d4f1f1caa97652dfb27c9e0f531f47d22",
+      "merged_at": "2026-12-27T16:45:28Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-bym2-posterior-r3-20261227T164255Z",
+          "scope": "Methods",
+          "evidence": "Verified the prior, summation order, unchanged tolerances and twelve exact layout comparisons. Independent integration gave parent mean 0.553179824365 and SD 0.145210372219. Direct and decomposed moments agreed within 9e-16 on four island controls.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-23-POSTERIOR-EG-20261227-236",
+          "scope": "Evidence and governance",
+          "evidence": "The five bindings and artifact digests matched. Implicit parent vintages remain null. An independent grid reproduced the parent moments. Suppression, CARE and publication controls remain. The exact earlier failure is unresolved.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-236-164314",
+          "scope": "Reproducibility and integration",
+          "evidence": "Matched the merged tree, five current pins and unchanged conditional solver. The prior nine tests and exact comparisons remain. Independent integration included parent covariance. Estimator 161224003632 passed 4/4 and continuation 161224005437 passed 87/87.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52139232909,
+          "job": 161224003748,
+          "checks_passed": 27,
+          "artifact_id": 17987613165,
+          "archive_bytes": 50403,
+          "archive_sha256": "cdb423a7bfca6cf3308c79c7f90b3deece2772bacf29ecc1394e7d7dd513a8f4"
+        },
+        "continuation": {
+          "run": 52139233262,
+          "job": 161224005437,
+          "checks_passed": 87,
+          "artifact_id": 17988140945,
+          "archive_bytes": 69607,
+          "archive_sha256": "30d01242f9978fe049b8a233bdaad267ed2f9586b196dd6ada6bc5d7c32444f7"
+        },
+        "estimator": {
+          "run": 52139232904,
+          "job": 161224003632,
+          "checks_passed": 4,
+          "artifact_id": 17988610032,
+          "archive_bytes": 4792,
+          "archive_sha256": "cbf3fc367150a1d0dac1bccd51b0542df6a5f5c4343790e7af25c4f7f97ce63a"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "2c3a3127ce74780cc4a2097bf57a414cd89a8a70fd3a96de38765e1adf1dd4be",
+        "frontier/spatial_posterior.py": "527dc93f0d1971f6adda12931e6454d07110f6432fe9328ed1d84bcaefd7c4f9",
+        "tests/test_continuation_registry.py": "2a6269f09cb0c6dd245f0a9fbd93b764856edf9c4d9d7fddf9df5c528e64ee53",
+        "tests/test_track23_spatial_posterior.py": "6919df19d866a730420d177fa5cd02a8b8436cbc7194fe6b7a081470e6f74bb7",
+        "tools/verify.py": "03290923b2d68f526e856e579350f4d152ad1258e7ad77d279b4695526add1e7"
+      }
+    }
+  ],
+  "superseded": [
+    {
+      "pr": 276,
+      "head": "45e212d530fcb22581bde547c6558b572e63c943",
+      "tree": "72182a049f16cda1fcfe402bb3e9c5ed861e95f3",
+      "test_merge": "2febc5d9325e36a4459be9b94bbfc6cfa5b70b35",
+      "jobs": [
+        {
+          "name": "continuation-contracts",
+          "job": 161206744442,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52133848591/job/161206744442",
+          "result": "failure"
+        },
+        {
+          "name": "estimator",
+          "job": 161206742535,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52133848243/job/161206742535",
+          "result": "success"
+        }
+      ],
+      "panel_disposition": "changes_required",
+      "reviewed_utc": "2026-12-27",
+      "corrections": [
+        "Methods `methods-bym2-20261227T160319Z` found a finite prior with an infinite Newton matrix that gave false convergence, and two definitions of suppression. Refuse nonfinite solves and distinguish holds from suppression in both outputs.",
+        "Governance `TRACK-23-SPATIAL-EG-20261227-230` found unrecognised suppression labels could silently pass. Enforce the list of allowed fields on both parents and children, including when the fixture marker is present.",
+        "Integration `repro-review-230-160337` verified the additional harness case accounts for the unexpected difference. Check the 871-byte case separately and continue checking the full original history with only its stated ED change."
+      ],
+      "failed_archive": {
+        "id": 17985243430,
+        "bytes": 69587,
+        "sha256": "216b33aa3ebc4bec205103360b2adc12bb0a0a9fa21f8c2c14bbb55c8a181b13"
+      }
+    },
+    {
+      "pr": 277,
+      "head": "bba5ae1a78eb711bbee28d948d79be63ddfcaa74",
+      "tree": "c2c6491f2eb2962e1ea60cf7545b8caa499081f0",
+      "test_merge": "fabdd210c82f1364b7f4fe1b8737185d1c044587",
+      "jobs": [
+        {
+          "name": "continuation-contracts",
+          "job": 161213493490,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52135957093/job/161213493490",
+          "result": "success"
+        },
+        {
+          "name": "estimator",
+          "job": 161213491886,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52135956727/job/161213491886",
+          "result": "success"
+        }
+      ],
+      "panel_disposition": "changes_required",
+      "reviewed_utc": "2026-12-27",
+      "corrections": [
+        "Methods `methods-equity-20261227T161639Z` found an exact zero slope produced a spurious contribution on a large mean gap. The earlier 2,160 refusals exercised mixed geography before protection.",
+        "Governance `TRACK-23-EQUITY-EG-20261227-232` showed that centring and rounding both predictors and outcomes could change unit contributions to zero or two thirds.",
+        "Integration `repro-review-232-161655` found the same precision loss with normal outcomes one representable step apart. A second exact zero slope gave a false contribution of −5⅓."
+      ]
+    },
+    {
+      "pr": 278,
+      "head": "9f0776bb54abfbce4401289272a7e59f2e71369d",
+      "tree": "419ed86b5108992ea546b4c7174f650a18580e26",
+      "test_merge": "140a83f81bd464c8cf614e1f6a1beef1b6f289ad",
+      "jobs": [
+        {
+          "name": "continuation-contracts",
+          "job": 161218774485,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52137601727/job/161218774485",
+          "result": "success"
+        },
+        {
+          "name": "estimator",
+          "job": 161218773354,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52137601473/job/161218773354",
+          "result": "success"
+        }
+      ],
+      "panel_disposition": "changes_required",
+      "reviewed_utc": "2026-12-27",
+      "corrections": [
+        "Methods `methods-bym2-posterior-20261227T162949Z` passed. Independent integration matched the paired and isolated examples within 4.5e-13.",
+        "Governance `TRACK-23-POSTERIOR-EG-20261227-234` required changes. An undeclared parent could acquire a boundary vintage from an unrelated area, even one excluded for licensing. Keep its vintage null unless a parent record supplies it.",
+        "Integration `repro-review-234-163006` passed. All eight paths and five pins matched. An independent rotated grid checked the six moments and twelve posterior weights."
+      ]
+    },
+    {
+      "pr": 278,
+      "head": "1c0b2b0b09d239362637bb1a29633ddf601534d4",
+      "tree": "e013dac019cb2182e87934ddedad47557e142ba5",
+      "test_merge": "932aece8c7b21e3ac2a9f6ba1e970d960bdba93b",
+      "jobs": [
+        {
+          "name": "continuation-contracts",
+          "job": 161220784823,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52138230332/job/161220784823",
+          "result": "success"
+        },
+        {
+          "name": "estimator",
+          "job": 161220782333,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52138229631/job/161220782333",
+          "result": "failure"
+        }
+      ],
+      "panel_disposition": "changes_required",
+      "reviewed_utc": "2026-12-27",
+      "corrections": [
+        "Methods `methods-bym2-posterior-r2-20261227T163537Z` required changes. The individual island with seven cases in twelve trials showed last-bit sensitivity to the order of summation. The parent metadata correction stands.",
+        "Governance `TRACK-23-POSTERIOR-EG-20261227-235` was blocked. Metadata replay gave null, null and 2021 for the parent with only one leaf eligible throughout. All five pins matched.",
+        "Integration `repro-review-235-163551` required changes. The Python environment and command matched the prior run, and the failed suite was well within its timeout. Retain its log for diagnosis."
+      ],
+      "failed_archive": {
+        "id": 17986359398,
+        "bytes": 5333,
+        "sha256": "6600455398c7e5a6c0bb260cdd3fccc4183e8f7a0ae1dc7fad855d04a0809124"
+      }
+    }
+  ],
+  "prerequisites_open": [
+    "TRACK-21-PR-2",
+    "TRACK-22-PR-2"
+  ],
+  "empirical_admission": false,
+  "track_11_causal_status": "not_estimable",
+  "track_11_economic_status": "not_estimable",
+  "publication_authorised": false,
+  "care_approval": false
+}

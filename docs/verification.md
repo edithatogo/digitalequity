@@ -121,13 +121,16 @@ profile commands above. Revert the checker, tests and active pins as a unit.
   - **Existing hosted job** `contracts`
 - **Profile** `estimator`
   - **Checks** Qualified dependency versions and the existing numerical,
-    clustered-inference and invalid-design suite
+    clustered-inference and invalid-design suite, the independent
+    [spatial and equity comparisons](spatial-equity.md) and the
+    [posterior integration checks](spatial-posterior.md)
   - **Existing hosted job** `estimator`
 - **Profile** `continuation`
   - **Checks** Source readiness, intervention history, health descriptors,
     regional equity, SEIFA reconciliation, native geography support, native
     ADII, public release checks, Medicare urgent-care records, exact overlap,
-    cohort calendars, Jasper scene coverage, calibration and review worklists
+    cohort calendars, Jasper scene coverage, calibration and review worklists,
+    and the [synthetic area tests](../tests/test_track23_spatial_equity.py)
   - **Existing hosted job** `continuation-contracts`
 - **Profile** `automation`
   - **Checks** Maintenance source bindings, their refusal tests, operational
