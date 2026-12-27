@@ -50,6 +50,13 @@ are verified. Do not infer new results from historical reference counts.
   Test both full frame sizes, null flags and precision at zero. No health
   reader, real replay or release is enabled by this software check.
 
+- [~] Check [selection from the two observation frames](../../../tools/study01_health.py)
+  in memory on invented records. Fix both code lists before reading
+  values. Keep FNQ and national results separate, match the regional
+  rows and direct national references across runs, and account for
+  exclusions. A passing check cannot replace upstream validation,
+  independent source-cell review or the two authorised runs.
+
 Full replay requires the exact admitted HPF76 and PHC19 archives and
 terms snapshots, the locked ABS and ADII inputs, and approved source
 intake/readback receipts. Preserve FNQ-before-national execution and

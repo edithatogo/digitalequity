@@ -67,6 +67,11 @@ Actual public-source execution occurs entirely within GitHub Actions.
   receipts to the original 36 inputs, terms, four historical helpers
   and eight published files. Require exact retained bytes before any
   catalogue action. Do not assign these areas to SA3.
+- [~] Verify the [retained ABS release](../../../docs/medallion-registration-handoff.md#abs-2021-geography-and-seifa)
+  against the two geography receipts and the two prior equity runs.
+  Require all archived inputs and both terms editions. Separate the
+  split crosswalk from its members, the duplicate population path
+  from a second estimate and supporting files from Silver.
 - [ ] Then qualify shared geography/temporal support and measure harmonisation,
   before downstream Gold analytical method families, graph projections or
   manuscript-specific execution. Independent oracles and scientific holds

@@ -89,7 +89,7 @@ def reconcile_public(groups, editions):
 
 def retained_adii_references():
     """Check fixed metadata only. This does not read any provider data files."""
-    edition = pinned_summary(PUBLIC_RELEASE, adapter.ADII_2024_RELEASE)["releases"]["adii"]
+    edition = pinned_summary(PUBLIC_RELEASE, adapter.PUBLIC_INVENTORY)["releases"]["adii"]
     lock = pinned_summary(ROOT / "conductor/protocols/track07-adii-2024-lock.json", adapter.ADII_2024_LOCK)
     regional, national = (pinned_summary(track07_release.producer("adii", scope), adapter.ADII_2024_RECEIPTS[scope])
                           for scope in ("fnq", "national"))
@@ -100,6 +100,36 @@ def retained_adii_references():
         "source_file_count": len(lock["sources"]), "regional_input_count": len(regional["input_sha256"]),
         "derivative_paths": list(layers.values()).count("silver"), "catalogue_registration": False,
         "retained_bytes_verified": False, "adii_sa3_allocation": False, "publication_authorised": False,
+    }
+
+
+ABS_PLAN = ROOT / "conductor/protocols/hf-raw-archive-intake-20261223.json"
+
+
+def retained_abs_references():
+    """Compare fixed ABS metadata without reading release or original data."""
+    edition = pinned_summary(PUBLIC_RELEASE, RELEASE_PIN)["releases"]["abs"]
+    intake = pinned_summary(ABS_PLAN, adapter.ABS_INTAKE)
+    receipts = [pinned_summary(track07_release.producer("abs", scope), adapter.ABS_GEO[scope])
+                for scope in ("fnq", "national")]
+    equity = [pinned_summary(PUBLIC_RELEASE.parent.parent / "description" / f"{scope}-execution.json",
+                             adapter.EQUITY_RUNS[scope]) for scope in ("fnq", "national")]
+    regional_lock = pinned_summary(ROOT / "conductor/protocols/continuation-20261218-source-lock.json", adapter.EQUITY_LOCK)
+    sources = {r["id"]: r for r in regional_lock["sources"]}
+    for receipt in equity:
+        original = {row["id"]: row for row in receipt["source_receipts"]}
+        for name in ("ABS_TERMS", "ABS_SEIFA_SA3_2021"):
+            require(all(original[name][k] == sources[name][k] for k in ("sha256", "bytes")),
+                    "regional ABS source differs")
+    layers = adapter.abs_release_plan(edition, intake, *receipts, *equity)
+    rows = track07_release.inventory("abs", edition)
+    derivatives = [rows[k]["sha256"] for k, v in layers.items() if v == "silver"]
+    return {
+        "source_file_count": len(receipts[0]["sources"]), "prior_equity_runs": len(equity),
+        "terms_editions": 2, "derivative_paths": len(derivatives), "distinct_derivatives": len(set(derivatives)),
+        "reconciliation_paths": 1, "supporting_paths": len(rows) - len(derivatives) - 1,
+        "retained_bytes_verified": False, "catalogue_registration": False, "spatial_geometry_qualified": False,
+        "publication_authorised": False, "scientific_admission_granted": False,
     }
 
 
@@ -257,8 +287,7 @@ def prepare(base_path, base_pin, packet_pin, retained_root, health_lock_path,
     return write_verified_inventory(inventory, entries, files, output)
 
 
-def prepare_adii(base_path, base_pin, retained_root, output):
-    """Extend an existing inventory only after both release and source verification."""
+def provider_base(base_path, base_pin, retained_root, output):
     adapter.require_provider_main()
     require(sys.version_info[:3] == (3, 15, 1) and sys.implementation.name == "cpython",
             "existing medallion runtime requires CPython 3.15.1")
@@ -270,9 +299,43 @@ def prepare_adii(base_path, base_pin, retained_root, output):
             "new inventory must be an unused sibling of the existing inventory")
     files = adapter.Files()
     _, inventory = files.document(parent, ref(base_path, base_pin))
+    return files, inventory, retained_root, output
+
+
+def prepare_abs(base_path, base_pin, retained_root, output):
+    """Require registered equity runs as well as the original ABS geography inputs."""
+    files, inventory, root, output = provider_base(base_path, base_pin, retained_root, output)
+    retained_abs_references()
+    release = external(root / "release", directory=True)
+    edition = pinned_summary(PUBLIC_RELEASE, RELEASE_PIN)["releases"]["abs"]
+    track07_release.verify("abs", release, edition)
+    national = pinned_summary(track07_release.producer("abs", "national"), adapter.ABS_GEO["national"])
+    parents = {}
+    dependencies = []
+    for scope, digest in adapter.EQUITY_RUNS.items():
+        parent, = [r for r in inventory["python"]["runs"] if r["receipt"]["sha256"] == digest]
+        require(parent["adapter"] == "regional-equity/1.0.0", "wrong upstream adapter")
+        parents[scope] = parent["receipt"]
+        dependencies.append(parent["id"])
+    entry = {
+        "id": "abs-native-geography-2021", "adapter": adapter.ABS_PROVIDER,
+        "receipt": ref(release / "geography/national/receipt.json", adapter.ABS_GEO["national"]),
+        "source_lock": ref(ABS_PLAN, adapter.ABS_INTAKE),
+        "source_root": str(root / "sources"), "output_root": str(release),
+        "release_inventory": ref(PUBLIC_RELEASE, RELEASE_PIN),
+        "equity_receipts": parents, "dependencies": dependencies,
+        "producer_files": {"national_geography.py": ref(
+            root / "producers/national_geography.py", national["tool_sha256"])},
+    }
+    return write_verified_inventory(inventory, [entry], files, output)
+
+
+def prepare_adii(base_path, base_pin, retained_root, output):
+    """Extend an existing inventory only after both release and source verification."""
+    files, inventory, retained_root, output = provider_base(base_path, base_pin, retained_root, output)
     retained_adii_references()
     release = external(retained_root / "release", directory=True)
-    edition = pinned_summary(PUBLIC_RELEASE, adapter.ADII_2024_RELEASE)["releases"]["adii"]
+    edition = pinned_summary(PUBLIC_RELEASE, adapter.PUBLIC_INVENTORY)["releases"]["adii"]
     track07_release.verify("adii", release, edition)
     national = pinned_summary(track07_release.producer("adii", "national"), adapter.ADII_2024_RECEIPTS["national"])
     code = national["identity"]["code_sha256"]
@@ -280,7 +343,7 @@ def prepare_adii(base_path, base_pin, retained_root, output):
         "id": "adii-2024-provider-areas", "adapter": adapter.ADII_PROVIDER,
         "receipt": ref(release / "national/receipt.json", adapter.ADII_2024_RECEIPTS["national"]),
         "source_lock": ref(ROOT / "conductor/protocols/track07-adii-2024-lock.json", adapter.ADII_2024_LOCK),
-        "release_inventory": ref(PUBLIC_RELEASE, adapter.ADII_2024_RELEASE),
+        "release_inventory": ref(PUBLIC_RELEASE, adapter.PUBLIC_INVENTORY),
         "source_root": str(retained_root / "sources"), "output_root": str(release),
         "producer_files": {name: ref(retained_root / "producers" / name, digest) for name, digest in code.items()},
     }
@@ -310,7 +373,8 @@ def write_verified_inventory(inventory, entries, files, output):
         "inventory_sha256": digest,
         "prepared_run_count": len(entries),
         "python_run_count": len(verified["runs"]),
-        "public_release_adapter_pending": True,
+        "public_release_adapter_pending": not {adapter.ABS_PROVIDER, adapter.ADII_PROVIDER}.issubset(
+            run["adapter"] for run in verified["runs"]),
         "scientific_admission_granted": False,
         "publication_authorised": False,
     }
@@ -318,16 +382,18 @@ def write_verified_inventory(inventory, entries, files, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    if sys.argv[1:2] == ["--prepare-adii"]:
-        for name in ("--prepare-adii", "--base-inventory", "--base-sha256", "--output"):
+    if sys.argv[1:2] in (["--prepare-adii"], ["--prepare-abs"]):
+        option = sys.argv[1]
+        for name in (option, "--base-inventory", "--base-sha256", "--output"):
             parser.add_argument(name, action="append", type=str if name == "--base-sha256" else Path,
                                 required=True)
         args = parser.parse_args()
         if any(len(values) != 1 for values in vars(args).values()):
             parser.error("supply each provider argument once")
         try:
-            report = prepare_adii(args.base_inventory[0], args.base_sha256[0],
-                                  args.prepare_adii[0], args.output[0])
+            function = prepare_adii if option == "--prepare-adii" else prepare_abs
+            report = function(args.base_inventory[0], args.base_sha256[0],
+                              getattr(args, option[2:].replace("-", "_"))[0], args.output[0])
         except (ValueError, KeyError, TypeError, OSError):
             parser.error("retained provider closure could not be verified on trusted manual main")
         print(json.dumps(report, sort_keys=True))
