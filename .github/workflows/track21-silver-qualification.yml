@@ -52,6 +52,7 @@ on:
       - 'tools/regional_equity.py'
       - 'tests/test_adii_context.py'
       - 'conductor/protocols/continuation-20261218-source-lock.json'
+      - 'conductor/protocols/track07-adii-2024-lock.json'
       - 'tools/native_support.py'
       - 'tools/national_geography.py'
       - 'tools/track07_release.py'

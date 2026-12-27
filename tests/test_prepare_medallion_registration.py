@@ -76,6 +76,214 @@ class RegistrationTests(unittest.TestCase):
             health_source_ids(duplicate, requirements)
 
 
+class RetainedProviderAreaTests(unittest.TestCase):
+    def metadata(self):
+        import json
+        from tools import prepare_medallion_registration as check
+
+        def read(path):
+            return json.loads(path.read_bytes())
+
+        root = check.PUBLIC_RELEASE.parent
+        return [read(check.PUBLIC_RELEASE)["releases"]["adii"],
+                read(ROOT / "conductor/protocols/track07-adii-2024-lock.json"),
+                read(root / "track07-adii-fnq.json"), read(root / "track07-adii-national.json")]
+
+    def test_held_originals_cannot_be_inspected_outside_trusted_main(self):
+        from tools import medallion_python as adapter, prepare_medallion_registration as check
+
+        import os
+        from unittest.mock import patch
+        self.enterContext(patch.dict(os.environ, {}, clear=True))
+        entry = {"id": "fixed", "adapter": adapter.ADII_PROVIDER, "receipt": {},
+                 "output_root": "missing", "source_lock": {}, "source_root": "missing",
+                 "producer_files": {}, "release_inventory": {}}
+        with self.assertRaisesRegex(ValueError, "trusted manual main"):
+            adapter.read_run(entry, ROOT, adapter.Files())
+        with self.assertRaisesRegex(ValueError, "trusted manual main"):
+            check.prepare_adii(Path("/missing"), "0" * 64, Path("/missing"), Path("/missing"))
+        with self.assertRaises(ValueError):
+            adapter.read_run({**entry, "adapter": "source-readiness/1.0.0"}, ROOT, adapter.Files())
+
+    def test_provider_entry_only_accepts_the_three_fixed_document_pins(self):
+        from tools import medallion_python as adapter
+
+        pinned = {"receipt": adapter.ADII_2024_RECEIPTS["national"],
+                  "release_inventory": adapter.ADII_2024_RELEASE, "source_lock": adapter.ADII_2024_LOCK}
+        entry = {"id": "retained", "adapter": adapter.ADII_PROVIDER,
+                 "source_root": "/sources", "output_root": "/release", "producer_files": {},
+                 **{k: {"path": k, "sha256": v} for k, v in pinned.items()}}
+        adapter.check_provider_entry(entry)
+        for key in pinned:
+            with self.assertRaises(ValueError):
+                adapter.check_provider_entry({**entry, key: {"path": key, "sha256": "0" * 64}})
+        for key in entry:
+            with self.assertRaises(ValueError):
+                adapter.check_provider_entry({k: v for k, v in entry.items() if k != key})
+        for key in ("source_ids", "study_protocol", "dependencies", "permission"):
+            with self.assertRaises(ValueError):
+                adapter.check_provider_entry({**entry, key: {}})
+
+    def test_release_files_are_checked_even_when_they_are_supporting_only(self):
+        import hashlib
+        import tempfile
+        from tools import medallion_python as adapter
+
+        layers = adapter.adii_release_plan(*self.metadata())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = []
+            for name in layers:
+                path = root / name
+                path.parent.mkdir(exist_ok=True, parents=True)
+                sample = ("fictional " + name).encode()
+                path.write_bytes(sample)
+                rows.append({"path": name, "bytes": len(sample), "sha256": hashlib.sha256(sample).hexdigest()})
+            seen = adapter.Files()
+            result = adapter.provider_artifacts(root, seen, rows, layers)
+            self.assertEqual({r["name"]: r["layer"] for r in result}, layers)
+            self.assertEqual(len(seen.checked), 8)
+            seen.recheck()
+            for row in rows:
+                path = root / row["path"]
+                original = path.read_bytes()
+                path.write_bytes(b"!" + original[1:])
+                with self.subTest(row=row["path"]), self.assertRaises(ValueError):
+                    adapter.provider_artifacts(root, adapter.Files(), rows, layers)
+                path.write_bytes(original)
+            with self.assertRaises(ValueError):
+                adapter.provider_artifacts(root, adapter.Files(), rows + rows[:1], layers)
+            copy_path = root / "copy"
+            path.rename(copy_path)
+            path.symlink_to(copy_path)
+            with self.assertRaises(ValueError):
+                adapter.provider_artifacts(root, adapter.Files(), rows, layers)
+
+    def test_public_adapter_is_watched_and_refuses_incomplete_commands(self):
+        import os
+        import subprocess
+        from tools import prepare_medallion_registration as check
+
+        text = (ROOT / ".github/workflows/track21-silver-qualification.yml").read_text()
+        for name in ("conductor/protocols/track07-adii-2024-lock.json",
+                     "conductor/verification/continuation-20261218/sources/track07-*.json",
+                     "tools/prepare_medallion_registration.py", "tools/medallion_python.py"):
+            self.assertIn("      - '" + name + "'", text)
+        options = ["--prepare-adii", "private-path", "--base-inventory", "inventory",
+                   "--base-sha256", "0" * 64, "--output", "out"]
+        for extra in [[], ["--base-sha256", "1" * 64], ["--output", "other"]]:
+            run = subprocess.run([sys.executable, "-I", "-B", check.__file__, *options, *extra],
+                                 env={k: v for k, v in os.environ.items() if not k.startswith("GITHUB_")},
+                                 text=True, check=False, capture_output=True)
+            self.assertEqual(run.returncode, 2)
+            self.assertEqual(run.stdout, "")
+            self.assertNotIn("private-path", run.stderr)
+            self.assertIn("once" if extra else "trusted manual main", run.stderr)
+
+    def test_verified_output_preserves_prior_synthetic_entries_and_rechecks_files(self):
+        import hashlib
+        import json
+        import tempfile
+        from tools import prepare_medallion_registration as check
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            executable = Path(sys.executable).resolve()
+            verifier = check.adapter.Files()
+            old = {"schema_version": "1.1.0", "sources": [], "runs": [], "python": {
+                "schema_version": "1.0.0", "runs": [], "interpreter": {
+                    "path": str(executable), "sha256": check.adapter.readiness.sha256(executable),
+                    "version": "3.15.1"}}}
+            def document(name, data):
+                path = root / name
+                path.write_text(json.dumps(data))
+                return check.ref(name, check.adapter.readiness.sha256(path))
+
+            def entry(name):
+                study = {"schema_version": "1.0.0", "study_id": name}
+                readiness = {"schema_version": "1.0.0", "mode": "offline_preparation_check",
+                             "study": check.adapter.readiness.study_readiness(study)}
+                return {"id": name, "adapter": "source-readiness/1.0.0",
+                        "study_protocol": document(name + "-protocol.json", study),
+                        "receipt": document(name + "-receipt.json", readiness)}
+
+            old["python"]["runs"].append(entry("prior"))
+            source = root / "base.json"
+            source.write_text(json.dumps(old))
+            verifier.check(root, check.ref(source, check.adapter.readiness.sha256(source)))
+            entries = [entry("fictional")]
+            target = root / "new.json"
+            props = check.write_verified_inventory(old, entries, verifier, target)
+            self.assertEqual(props["inventory_sha256"], hashlib.sha256(target.read_bytes()).hexdigest())
+            self.assertEqual(json.loads(target.read_bytes()), check.compose_inventory(old, entries))
+            self.assertEqual(json.loads(source.read_bytes()), old)
+            with self.assertRaises(FileExistsError):
+                check.write_verified_inventory(old, entries, verifier, source)
+            self.assertEqual(json.loads(source.read_bytes()), old)
+            source.write_text("{}")
+            with self.assertRaises(ValueError):
+                check.write_verified_inventory(old, entries, verifier, root / "stale.json")
+            self.assertFalse((root / "stale.json").exists())
+
+    def test_reviewed_provider_release_has_one_exact_regional_ancestor(self):
+        from tools import medallion_python as adapter
+
+        reviewed = adapter.adii_release_plan(*self.metadata())
+        self.assertEqual(sorted(k for k, layer in reviewed.items() if layer == "silver"),
+                         ["fnq/adii_lga.csv", "national/adii_lga.csv"])
+        self.assertEqual(list(reviewed.values()).count(None), 6)
+        self.assertEqual(adapter.ADII_2024_PRODUCERS, {
+            "adii_lga.py", "source_readiness.py", "acquire_mbsp_inventory.py", "intervention_history.py"})
+        self.assertIn("adii-provider-areas/1", adapter.ADAPTERS)
+
+    def test_cannot_swap_regional_and_national_provenance(self):
+        from tools import medallion_python as adapter
+
+        for index, keys in ((0, ["revision", "license", "repository", "visibility"]),
+                            (2, ["scope", "status", "dataset_id"]),
+                            (3, ["scope", "status", "dataset_id", "regional_receipt_sha256"])):
+            for key in keys:
+                record = self.metadata()
+                record[index][key] = "other"
+                with self.subTest(index=index, key=key), self.assertRaises(ValueError):
+                    adapter.adii_release_plan(*record)
+        for i in (2, 3):
+            for key in ("source_arrays_executed", "native_runtime_qualified"):
+                record = self.metadata()
+                record[i][key] = True
+                with self.assertRaises(ValueError):
+                    adapter.adii_release_plan(*record)
+            for key in ("input_sha256", "outputs"):
+                for name in self.metadata()[i][key]:
+                    record = self.metadata()
+                    record[i][key][name] = "0" * 64
+                    with self.subTest(i=i, name=name), self.assertRaises(ValueError):
+                        adapter.adii_release_plan(*record)
+            for name in self.metadata()[i]["identity"]["code_sha256"]:
+                record = self.metadata()
+                record[i]["identity"]["code_sha256"][name] = "0" * 64
+                with self.assertRaises(ValueError):
+                    adapter.adii_release_plan(*record)
+        for key in ("sources", "responses"):
+            record = self.metadata()
+            record[1][key].pop()
+            with self.assertRaises(ValueError):
+                adapter.adii_release_plan(*record)
+
+    def test_provider_checks_refuse_unreviewed_inventory_or_originals(self):
+        from tools import prepare_medallion_registration as check
+
+        spec = check.retained_adii_references()
+        self.assertEqual(spec["producer_revision"], "896afcb6140159d91999b5067e5b68a242a05ffa")
+        self.assertEqual(spec["source_file_count"], 36)
+        self.assertEqual(spec["regional_input_count"], 8)
+        self.assertEqual(spec["derivative_paths"], 2)
+        self.assertFalse(spec["catalogue_registration"])
+        self.assertFalse(spec["retained_bytes_verified"])
+        self.assertFalse(spec["adii_sa3_allocation"])
+        self.assertFalse(spec["publication_authorised"])
+
+
 class PublicReadbackTests(unittest.TestCase):
     def test_only_the_reviewed_paths_are_silver_candidates(self):
         from tools import prepare_medallion_registration as check
