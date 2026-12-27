@@ -30,13 +30,16 @@ class SequentialExchange(unittest.TestCase):
         outer = record("voiage_numerics", "/build/debug/libvoiage_numerics.rlib")
         inner = record("voiage_domain", "/build/debug/build/voiage-domain/0767/out/libvoiage_domain-0767.rlib")
         other = record("serde", "/build/debug/build/serde/7890/out/libserde-7890.rlib")
-        records = [outer, inner, other, dict(reason="build-finished", success=True)]
+        derive = record("serde_derive", "/build/debug/build/serde_derive/4567/out/libserde_derive-4567.so")
+        records = [outer, inner, other, derive, dict(reason="build-finished", success=True)]
         direct = {"voiage_numerics", "voiage_domain"}
         crates, directories = wire.library_paths(records, direct)
         self.assertEqual(set(crates), direct)
         self.assertEqual(directories, {Path("/build/debug"), Path("/build/debug/build/voiage-domain/0767/out"),
-                                       Path("/build/debug/build/serde/7890/out")})
-        for bad in (records[1:], records + [outer], records + [record("other", "out/libother.rlib")]):
+                                       Path("/build/debug/build/serde/7890/out"),
+                                       Path("/build/debug/build/serde_derive/4567/out")})
+        for bad in (records[1:], records + [outer], records + [record("other", "out/libother.rlib")],
+                    records + [record("proc", "out/libproc.so")]):
             with self.assertRaises(ValueError):
                 wire.library_paths(bad, direct)
 

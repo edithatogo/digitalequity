@@ -124,13 +124,17 @@ def library_paths(records, names):
     for record in records:
         if record["reason"] != "compiler-artifact":
             continue
-        libraries = [Path(f) for f in record["filenames"] if f.endswith(".rlib")]
-        for lib in libraries:
-            if not lib.is_absolute():
+        # A linked library can re-export a procedural macro. Rustc also
+        # needs the dynamic library for it on the dependency search path.
+        paths = [Path(f) for f in record["filenames"]]
+        for path in paths:
+            if not path.is_absolute():
                 raise ValueError("relative Rust dependency")
-            directories.add(lib.parent)
+            if path.suffix in (".rlib", ".rmeta", ".so", ".dylib", ".dll"):
+                directories.add(path.parent)
         name = record["target"]["name"]
         if name in names:
+            libraries = [path for path in paths if path.suffix == ".rlib"]
             if name in artifacts or len(libraries) != 1:
                 raise ValueError("ambiguous Rust dependency")
             artifacts[name] = libraries[0]
