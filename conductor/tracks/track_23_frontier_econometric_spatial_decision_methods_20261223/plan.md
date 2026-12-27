@@ -68,6 +68,8 @@ by the presence of a working example.
 - [~] Verify [sequential information](../../../docs/sequential-information.md)
   and minimax regret on an exact finite benchmark. Keep the timing of
   learning and charges separate from the earlier staged heuristic.
-- [ ] Verify the link from joint Paignia payoff scenarios to Voiage
-  distributional and information results. Keep provider checks separate
-  from any real policy valuation.
+- [~] Check the link from the two [Paignia payoff boxes](../../../docs/credal-information.md)
+  to fixed and optional information purchases and welfare calculations.
+  Keep the exercise separate from population health and public costs.
+- [ ] Verify the staged values and eight welfare comparisons through
+  pinned Paignia, UOGTO and Voiage providers.
