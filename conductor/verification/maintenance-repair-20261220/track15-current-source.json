@@ -145,7 +145,7 @@
     "tests/test_track19_paignia_cofunding.py": "6f175be6581f2499502e1aa9ae0f0d541730ddabda2c24bc2fb982230b7d123d",
     "tests/test_track19_uomo_paradox.py": "dad847b84f3cf13437f698ee3998752e9af85e938d27f16e493a2d3abb3fab34",
     "tests/test_track20_dispatch.py": "694f820e2d492a7d4492603130e78b66a20f024abc082bece615988371cb2895",
-    "tests/test_track20_draws.py": "d6b4884fed6d43d213394ad1fca86838382e169f04904ac147799ab877a7d6f1",
+    "tests/test_track20_draws.py": "3fb34cde8b22edafe079595efa1cb9a3d66ffa667e629a3a6af7fef2a0953398",
     "tests/test_track20_households.py": "6296d1b1292d3138a998eb759c28f4c8db1887716ea3cebfb5fde319ccc9102b",
     "tests/test_track20_schedules.py": "492fd3ffbdc00681042ab82035232167f0f016c0e734f462539c277cc9a45f07",
     "tests/test_track23_credal_information.py": "492c62b0c66207870b298eb169dffe4632104a3fd72b8a959c2cac4da1ef8cb5",

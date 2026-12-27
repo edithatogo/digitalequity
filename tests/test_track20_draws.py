@@ -31,7 +31,7 @@ class TestDraws(unittest.TestCase):
                 draws.exchange(altered)
 
     def test_larger_group_decides_the_sign_without_reordering(self):
-        sample = [(10., 20.), (90., 80.)] + [(30., 70.), (20., 60.), (70., 30.), (60., 20.)] * 8
+        sample = [(10., 20.), (90., 80.)] + [(30., 70.), (20., 60.), (70., 30.), (75., 25.)] * 8
         rows = [dict(draw_id=i, a=a, b=b) for i, (a, b) in enumerate(sample)]
         decision, ids = draws.gate(rows)
         self.assertEqual(ids, list(range(2, 34)))
@@ -40,7 +40,8 @@ class TestDraws(unittest.TestCase):
         for altered in (rows[:-1], rows[::-1], rows[:2] + rows[2:3]*32):
             with self.assertRaises(ValueError):
                 draws.gate(altered)
-        for change in (dict(a=10.), dict(b=80.), dict(a=60., b=60.), dict(draw_id=True),
+        for change in (dict(a=10.), dict(a=90.), dict(b=20.), dict(b=80.),
+                       dict(a=60., b=60.), dict(draw_id=True),
                        dict(a=float("nan")), dict(a=24), dict(a=60.001, b=60.)):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 draws.gate(rows[:3] + [rows[3] | change] + rows[4:])
