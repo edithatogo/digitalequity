@@ -14,6 +14,10 @@ on:
       - 'frontier/voiage_provider.py'
       - 'tests/test_track17_voiage_analytics.py'
       - 'tests/verify_track20_voiage_cli.py'
+      - 'tools/study03_thresholds.py'
+      - 'tests/test_study03_thresholds.py'
+      - 'tests/verify_study03_investment.py'
+      - 'conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md'
       - 'frontier/epistemic_figures.py'
       - 'tests/test_track18_epistemic_figures.py'
       - 'tests/verify_track20_voiage_evppi_interop.py'
@@ -152,6 +156,14 @@ jobs:
           python -I -B tests/test_track18_epistemic_figures.py -v
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-voiage-cli.json" stdout \
             python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage
+      - name: Compare synthetic Study 03 costs and investment thresholds
+        run: |
+          set -euo pipefail
+          export DHE_DAPANE_ROOT="$PWD/.provider-dapane"
+          export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"
+          export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study03.json" stdout \
+            python -I -B tests/verify_study03_investment.py --offline
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -163,6 +175,8 @@ jobs:
             ${{ runner.temp }}/track20-voiage-evppi.log
             ${{ runner.temp }}/track20-voiage-cli.json
             ${{ runner.temp }}/track20-voiage-cli.log
+            ${{ runner.temp }}/track20-study03.json
+            ${{ runner.temp }}/track20-study03.log
           if-no-files-found: error
           retention-days: 14
 
