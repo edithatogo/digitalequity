@@ -33,6 +33,71 @@ def expected_agents():
 
 
 class HouseholdBoundary(unittest.TestCase):
+    def test_cohort_reopens_reviewed_files_and_refuses_changes(self):
+        from tempfile import TemporaryDirectory
+        from interop import shared_cohort as files
+
+        cells = [("A", "child", 3), ("A", "adult", 1), ("B", "child", 1), ("B", "adult", 3)]
+        rows = [dict(stratum_id=a + "-" + g, area_id=a, age_group=g, count=n) for a, g, n in cells]
+        header = dict(**driver.TAGS, producer="populate-core", seed=42, draw_id=0, row_count=4,
+                      total_weight=8., public_promotion_hold=True, iterations=1, converged=True,
+                      max_marginal_residual=0., srmse=0., privacy_budget=None,
+                      dimensions=["area_id", "age_group"], integerized=True,
+                      arrow_payload_path="cohort.arrow",
+                      input_sha256="70396529f7c72179eca79859be34635bed149b66849b58e8a14e672f34094ded",
+                      output_sha256="dc72823e67d54af1b9cefd4a44308920a7d23b98f36788a85ffb751092d4f4aa")
+        with TemporaryDirectory() as temp:
+            directory = Path(temp)
+            files.write(directory, "cohort", header, rows)
+            self.assertEqual(files.read(directory, "cohort"), (header, rows))
+            path = directory / "cohort.json"
+            original = path.read_bytes()
+            for key, changed in (("arrow_payload_path", "../cohort.arrow"), ("converged", False),
+                                 ("public_promotion_hold", False), ("row_count", 4.0), ("seed", 10),
+                                 ("draw_id", 1), ("total_weight", 9.), ("output_sha256", "0"*64)):
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    path.write_bytes(ipc.encode({**header, key: changed}))
+                    files.read(directory, "cohort")
+            path.write_bytes(original)
+            data = directory / "cohort.arrow"
+            raw = data.read_bytes()
+            for changed in (raw + b"extra", raw[:-1], raw[:50] + bytes([raw[50] ^ 2]) + raw[51:]):
+                data.write_bytes(changed)
+                with self.assertRaises(ValueError):
+                    files.read(directory, "cohort")
+
+    def test_held_population_preserves_parent_order_and_unassigned_places(self):
+        from tempfile import TemporaryDirectory
+        from interop import shared_cohort as files
+
+        rows = expected_agents()
+        parent = files.BINDINGS["cohort"]["manifest_sha256"]
+        header = dict(**driver.TAGS, upstream_cohort_sha256=parent, seed=42, agent_count=8,
+                      household_count=4, assigned_layers=["base_pop", "household", "school",
+                                                         "work", "shared_space", "address"],
+                      public_promotion_hold=True, arrow_payload_path="agent_population.arrow",
+                      output_sha256=sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest())
+        name = "agent_population"
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            files.write(root, name, header, rows)
+            self.assertEqual(files.read(root, name), (header, rows))
+            for key, changed in (("upstream_cohort_sha256", "a"*64), ("public_promotion_hold", False),
+                                 ("arrow_payload_path", "cohort.arrow"), ("agent_count", 8.0),
+                                 ("household_count", 5), ("assigned_layers", ["base_pop"])):
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    files.write(root, name, {**header, key: changed}, rows)
+                    files.read(root, name)
+            changed_rows = expected_agents()
+            changed_rows[1]["school_id"] = "school-one"
+            for changed in (rows[::-1], rows[:-1], changed_rows):
+                files.write(root, name, header, changed)
+                with self.assertRaises(ValueError):
+                    files.read(root, name)
+            pins = dict(driver.PINS, Syspop=driver.PINS["populate"])
+            with self.assertRaisesRegex(ValueError, "provider"):
+                files.transfer(root, pins, name, header, rows)
+
     def test_nonconvergence_always_holds_promotion(self):
         receipt = {"converged": False, "public_promotion_hold": True}
         driver.verify_failed({"receipt": receipt})

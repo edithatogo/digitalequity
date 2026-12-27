@@ -106,6 +106,10 @@ passing interop parity receipt verified).
     Syspop revisions. Verify counts in the held cohort before assigning
     agents across strata in the same area. Check capacity limits and
     keep failed fits, diaries and public promotion on hold.
+  - [~] Validate both provider manifests against the pinned schemas.
+    Reopen their two temporary Arrow files before use. Bind the
+    producer revision, exact path, verified bytes and protected status.
+    Retain only aggregate evidence after the comparison.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.
