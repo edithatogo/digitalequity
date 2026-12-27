@@ -422,6 +422,34 @@ changing the asset decision. The reporting agency, licence notice and
 attribution in the later report do not authorise redistribution through
 this workflow.
 
+## Sentinel guide readback
+
+The [two earlier jobs](../conductor/verification/track22-sentinel-guide-20261227/README.md)
+could not identify the page. Select `dea-sentinel-readback` on
+trusted manual main to diagnose just that response. Recheck the
+same legal code first. Use the original direct URL, response size
+limit, timeouts, HTTPS and redirect rules. The two readers run only
+after the exact size and SHA-256 from the earlier decision match.
+Each reader uses those same bytes. No link is followed.
+
+Require the original refusal again and record its category.
+Use [pinned HTML5 packages](../tests/interop/sentinel-html.lock)
+to parse a second time. Count structural errors reported by that
+parser, body H1 elements outside the excluded sections, and distinct
+text indicators. Check a matching H1, an error-page signal and a
+literal licence link separately. The second reader operates on a
+parsed tree that may have undergone HTML error recovery. Its
+results cannot replace the original decision. The counts do not
+establish what a person sees in a browser.
+
+A successful run means only that the comparison finished. A changed
+page, different legal code, missing original refusal or absent
+diagnosis must fail. Retain only identities, counts, a bounded reason
+code and flags. Never return page content, parse messages or links.
+The page, its licence applicability and its suitability for research
+remain unverified. No catalogue request, imagery, coverage estimate,
+scientific approval or release follows.
+
 ## Sentinel-2 water guide
 
 Select `dea-sentinel-guide` on trusted manual main. The

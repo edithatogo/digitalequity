@@ -178,7 +178,7 @@ def fetch(path):
     return subprocess.run(command(path), timeout=45, capture_output=True, check=False)
 
 
-def observe(base, scratch):
+def observe(base, scratch, *, reader=screen):
     with TemporaryDirectory(dir=scratch) as d:
         path = Path(d) / "response"
         try:
@@ -199,7 +199,7 @@ def observe(base, scratch):
             return {**row, "error": "unexpected_size"}, None
         row.update(observed_sha256=sha256(raw).hexdigest(), observed_bytes=len(raw))
         try:
-            return row, screen(raw)
+            return row, reader(raw)
         except (ValueError, AssertionError, RecursionError):
             return {**row, "error": "unrecognised_page"}, None
 

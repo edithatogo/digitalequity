@@ -124,6 +124,10 @@
       "sha256": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f"
     },
     {
+      "path": "tools/diagnose_sentinel_guide.py",
+      "sha256": "5e41a54a9fb57046668976c8264a2070c943d735d9630c68151830d6e3f67e6c"
+    },
+    {
       "path": "tools/economic_support.py",
       "sha256": "32e840b2ee6dabb862303f61f4320075a2acc3b622296e665075f3467f67126c"
     },
@@ -461,7 +465,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "cbfb8783f860d6f503ce5bba65f2789ec6dcdeedeba7cfce884d4800d22e6309"
+      "sha256": "77b09af1c6233fa2f12c0d01a97c1302127f978c5155fd8c9d255f2b1e86b71e"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
@@ -521,7 +525,7 @@
     },
     {
       "path": "tools/verify_sentinel_guide.py",
-      "sha256": "028aae73d91b790c6fb1a7d9a498ee095e81e687b55b34e758a8ad771fb3d73a"
+      "sha256": "669bdbe2271915270f32c4378352e4438f22528893e7c3e28f717a5525a12da2"
     }
   ],
   "findings": [
