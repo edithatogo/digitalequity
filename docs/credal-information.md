@@ -59,7 +59,11 @@ with an equity loss is `efficiency_tradeoff`. A loss in the mean with
 an equity gain is `equity_tradeoff`. Two losses give `lose_lose` and
 two gains give `win_win`. A change of at most 10⁻¹² in magnitude on
 either dimension gives `neutral`. In particular (8, 8) improves the
-mean while keeping inequality at zero.
+mean while keeping inequality at zero. Require the same classification
+from the reported differences, differences reconstructed from both
+arms and the independent formulas. Check all three against each other
+with absolute errors below 10⁻¹². A relative error test alone could
+accept a change on the wrong side of the tie threshold.
 
 The [tests](../tests/test_track23_credal_information.py) reconstruct both
 boxes from explicit limits, verify the five possible study purchase

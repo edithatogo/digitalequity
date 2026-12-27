@@ -150,6 +150,16 @@ class TestInformation(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     link.compare_information(case, fewer, box)
 
+    def test_welfare_tolerance_is_absolute_on_each_axis(self):
+        for near in (0., 1e-12, -1e-12):
+            for clear in (1., -1.):
+                self.assertEqual(link._quadrant(near, clear), "neutral")
+                self.assertEqual(link._quadrant(clear, near), "neutral")
+        beyond = math.nextafter(1e-12, math.inf)
+        for mean, equity, label in ((beyond, beyond, "win_win"), (-beyond, beyond, "equity_tradeoff"),
+                                    (beyond, -beyond, "efficiency_tradeoff"), (-beyond, -beyond, "lose_lose")):
+            self.assertEqual(link._quadrant(mean, equity), label)
+
     def test_all_welfare_values_and_mismatched_context(self):
         for name, box in boxes().items():
             case = link.design(name, box)
@@ -184,6 +194,23 @@ class TestInformation(unittest.TestCase):
                             invalid[arm][field] = v
                             with self.subTest(arm=arm, changed=field), self.assertRaises(ValueError):
                                 link.check_welfare([x, y], invalid)
+                if x == y == 8:
+                    for family in expected:
+                        delta = "delta_" + family + "_edeh"
+                        equity = "delta_" + family + "_equity"
+                        label = "equity_efficiency_quadrant_" + family
+                        for signed in (3.999999999998, 4.000000000002):
+                            for classification in ("neutral", "efficiency_tradeoff", "win_win"):
+                                crossed = report | {delta: signed, equity: signed-4, label: classification}
+                                with self.subTest(change=signed, kind=family), self.assertRaises(ValueError):
+                                    link.check_welfare([x, y], crossed)
+                        # Individually tiny changes to the reported arm values
+                        # can also put their difference outside the tie region.
+                        altered = deepcopy(report)
+                        altered["baseline"][family+"_edeh"] += 8e-13
+                        altered["intervention"][family+"_edeh"] -= 8e-13
+                        with self.assertRaises(ValueError):
+                            link.check_welfare([x, y], altered)
                 bad = deepcopy(report)
                 bad["intervention"]["kolm_edeh"] += 0.01
                 bad["delta_kolm_edeh"] += 0.01

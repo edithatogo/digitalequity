@@ -68,6 +68,18 @@ def compare_information(case, rows, enclosure):
     pg.require(_encode(rows) == _encode(expected), "wrong gross values or incomplete branch count")
 
 
+def _quadrant(mean, equity):
+    """Pinned Voiage labels the improving dimension in a trade-off."""
+    if abs(mean) <= 1e-12 or abs(equity) <= 1e-12:
+        return "neutral"
+    return {
+        (True, True): "win_win",
+        (False, True): "equity_tradeoff",
+        (True, False): "efficiency_tradeoff",
+        (False, False): "lose_lose",
+    }[mean > 0, equity > 0]
+
+
 def check_welfare(pair, report):
     """Use the paired welfare functions only on dimensionless fictional scores."""
     pg.require(type(pair) in (tuple, list) and len(pair) == 2 and
@@ -94,17 +106,17 @@ def check_welfare(pair, report):
             for field, target in (("mean_health", avg), (label + "_inequality_index", loss)):
                 value = metrics._finite_number(report[arm][field], field)
                 pg.require(abs(value - target) < 1e-12, "wrong mean or inequality index")
-        # Voiage labels the improving dimension in a trade-off.
-        # An effectively zero change in either dimension is neutral.
-        efficiency, equity = mean - 4, expected - mean
-        quadrant = "neutral"
-        if abs(efficiency) > 1e-12 and abs(equity) > 1e-12:
-            quadrant = {
-                (True, True): "win_win",
-                (False, True): "equity_tradeoff",
-                (True, False): "efficiency_tradeoff",
-                (False, False): "lose_lose",
-            }[efficiency > 0, equity > 0]
-        pg.require(row["upstream_quadrant"] == quadrant, "wrong welfare quadrant")
+        # Check absolute error as well as classification. A relative
+        # tolerance can cross the provider's absolute tie boundary.
+        reference = (mean - 4, expected - 4, expected - mean)
+        reported = (row["delta_mean"], row["delta_edeh"], row["delta_equity"])
+        arm_mean = report["intervention"]["mean_health"] - report["baseline"]["mean_health"]
+        arm_ede = row["strategy_edeh"] - row["baseline_edeh"]
+        from_arms = (arm_mean, arm_ede, arm_ede - arm_mean)
+        for left, right in ((reported, reference), (from_arms, reference), (reported, from_arms)):
+            pg.require(all(abs(a - b) < 1e-12 for a, b in zip(left, right, strict=True)),
+                       "inconsistent welfare changes")
+        for efficiency, _, equity in (reference, reported, from_arms):
+            pg.require(_quadrant(efficiency, equity) == row["upstream_quadrant"], "wrong welfare quadrant")
         results[label] = row["strategy_edeh"]
     return results
