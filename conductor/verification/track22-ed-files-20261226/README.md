@@ -10,7 +10,9 @@ on both attempts.
 
 After one HTTPS redirect, each of the [four alternative links](../track22-ed-labels-20261226/README.md)
 returned HTTP 200 twice. Both runs recorded the same four different
-digests and byte counts. None matched a reference file.
+digests and byte counts. Each file differed from the three reference
+objects above. There was no previous verified digest for any of the four
+quarterly files. Their `exact` flags remain false on first observation.
 
 | Catalogue label | Format | Bytes | Initial format check |
 | --- | --- | ---: | --- |
