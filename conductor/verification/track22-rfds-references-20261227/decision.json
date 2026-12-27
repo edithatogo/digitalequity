@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "Summary references on the RFDS Queensland service page",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-22-PR-3",
+  "software": {
+    "pr": 239,
+    "reviewed_head": "3517717dca57f995c8dc2c17bb1fcd176bbfb5f2",
+    "base_commit": "b5c6bf6319e064b997862e6abe0841b093df7dab",
+    "main_commit": "aaa700be91b843b820c0a8664d098f4dc5e93444",
+    "git_tree": "d80d63e06c5750868c0aac7269bb34d115c67221",
+    "merged_at": "2026-12-27T05:49:54Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160984433744,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:46:13Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160984434738,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:44:09Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160984433422,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:44:07Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160984434492,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:43:42Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160984434786,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:43:35Z"
+      },
+      {
+        "name": "policy",
+        "job": 160984434766,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:43:38Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160984434935,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:43:33Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160984435000,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:43:45Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160984434929,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:45:50Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160984434974,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:43:42Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160985229874,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T05:46:09Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/methods-rfds-20261227T053957Z",
+        "scope": "Methods",
+        "evidence": "All prior findings resolved. Passed 1,784 independent checks including duplicate targets, formatting and prior false positives. A reference cannot establish activity, time coverage or scientific admission.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-22-RFDS-EG-20261227-175",
+        "scope": "Evidence and governance",
+        "evidence": "All prior findings resolved. Verified 12 tests, 1,161 word boundaries, 72 invalid heading combinations, 720 permutations, 48 responses and 273 hashes. Confirmed one manual page request, aggregate receipts and retained holds.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-175-054012",
+        "scope": "Reproducibility and integration",
+        "evidence": "All prior findings resolved. Verified 16 focused tests, 1,776 word-boundary examples, 108 malformed headings, 924 error refusals, 180 transport cases and 57 unique targets. Checked workflow isolation, 145 pins and 128 tool hashes.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 118,
+      "artifacts": 123,
+      "receipt_sha256": "3ef6ec33165938c08d7fc21cbcbba0bf4eae2935cb035cded4bdacb4f3ef9fc3"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52065031113,
+      "attempt": 1,
+      "job": 160986579750,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "aaa700be91b843b820c0a8664d098f4dc5e93444",
+      "artifact_id": 17957444466,
+      "archive_sha256": "e368713ce74653d9beaf6a05ecf6bbb89cbd67fbc69237b7af94f5ab4f534266",
+      "receipt_sha256": "1ae94de39118603dede92d6caa2a6fabdb47a1ff8c6e4af4f57578d40d43730c",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "c2bbee1e3927b59e8f42dfb9d75b4e2aa40d80850ea68bf219407dcf43861052",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/sources.json": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93",
+        "tests/test_rfds_references.py": "284a47078d568ae47d282ad2df458eb9e9d981d9e7714abef77b443326e6a8c7",
+        "tools/verify_rfds_references.py": "85b230edf1af41b0a8601ba674377713bcfef6ee62a23565a2f3468456e052aa"
+      },
+      "run_created_at": "2026-12-27T05:50:06Z",
+      "job_completed_at": "2026-12-27T05:50:29Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52065100693,
+      "attempt": 1,
+      "job": 160986789256,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "aaa700be91b843b820c0a8664d098f4dc5e93444",
+      "artifact_id": 17957807226,
+      "archive_sha256": "6caf3aae44b8da69086190ab1bf1e0da50fea596c7fc5ce4ae2d5ece419d25ad",
+      "receipt_sha256": "6f2eeb04c3ededc2b168b23c86d4d5d1cbcafa408b98eafb428df20c4d7fe75a",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "c2bbee1e3927b59e8f42dfb9d75b4e2aa40d80850ea68bf219407dcf43861052",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/sources.json": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93",
+        "tests/test_rfds_references.py": "284a47078d568ae47d282ad2df458eb9e9d981d9e7714abef77b443326e6a8c7",
+        "tools/verify_rfds_references.py": "85b230edf1af41b0a8601ba674377713bcfef6ee62a23565a2f3468456e052aa"
+      },
+      "run_created_at": "2026-12-27T05:50:46Z",
+      "job_completed_at": "2026-12-27T05:51:18Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "calibration_authorised": false,
+    "care_approval": false,
+    "dispatch_verified": false,
+    "hub_bytes_uploaded": 0,
+    "linked_requests": 0,
+    "observations": [
+      {
+        "curl_exit": 0,
+        "exact": false,
+        "http_status": "200",
+        "id": "RFDS_RETRIEVAL",
+        "observed_bytes": 161540,
+        "observed_sha256": "2e244f8377b3c4c8a3e63ee1df5abfa958f048e4e7f6ef6234d2a21793bdce6b",
+        "url_sha256": "294c897b27833823ab181e4965e4c2519faaa54831d83cae00bbed5d796a13bb"
+      }
+    ],
+    "period_verified": false,
+    "publication_authorised": false,
+    "redistribution_authorised": false,
+    "register_sha256": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93",
+    "screen": {
+      "candidate_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidates": 0,
+      "indicators": {
+        "december_2023": 0,
+        "jasper": 0,
+        "year_2023_24": 0
+      },
+      "pdf_targets": 0
+    },
+    "source": "rfds-qld-references",
+    "source_exact": false,
+    "status": "summary_reference_unverified",
+    "terms_exact": false
+  }
+}
