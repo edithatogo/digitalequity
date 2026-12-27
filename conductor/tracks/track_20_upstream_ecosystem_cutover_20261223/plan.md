@@ -11,12 +11,15 @@ passing interop parity receipt verified).
   schemas and Arrow IPC or Parquet at each provider boundary.
   The six default calculations below cover method agreement and
   consumer-side tables only.
-  - [~] Exchange requests and replies at the Voiage worker boundary
+  - [x] Exchange requests and replies at the Voiage worker boundary
     using versioned manifests and typed Arrow data. Preserve the
     provider edition, scenario outputs and independent JSON comparator.
-  - [~] Carry the three [Dapane CLI operations](../../../docs/dapane-runtime.md#typed-request-and-response)
+  - [x] Carry the three [Dapane CLI operations](../../../docs/dapane-runtime.md#typed-request-and-response)
     through a versioned Arrow IPC bridge. Keep the pinned command's
     JSON interface, original monetary precision and independent tests.
+  The [receiving evidence](../../verification/track20-worker-exchanges-20261227/README.md)
+  distinguishes the worker and bridge from the JSON comparisons
+  and records the four provider jobs that finished after #256 merged.
 
 ## Slice 1 — `TRACK-20-PR-1`: `dapane` & `voiage` Upstream Cutover
 - [x] **Stage A:** Six bounded capabilities qualified with merged, pinned upstream

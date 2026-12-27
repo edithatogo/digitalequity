@@ -1,0 +1,171 @@
+{
+  "scope": "track20_slice1_consumer_exchanges",
+  "date_utc": "2026-12-27",
+  "contracts": {
+    "schema": "2020-12",
+    "format": "arrow_ipc_stream",
+    "medallion_layer": "gold",
+    "epistemic_class": "modelled_scenario",
+    "public_promotion_hold": true,
+    "voiage": {
+      "manifest": "dhe.voiage.exchange.v1",
+      "revision": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d",
+      "methods": [
+        "evppi",
+        "dcea",
+        "dcea_grid",
+        "voh"
+      ]
+    },
+    "dapane": {
+      "manifest": "dhe.dapane.exchange.v1",
+      "revision": "1be40cbb801e3ce589ea06f138e09b5736688f0b",
+      "methods": [
+        "evaluate",
+        "evaluate-discount",
+        "evaluate-intervals"
+      ]
+    }
+  },
+  "comparisons": {
+    "voiage": {
+      "typed_pairs": 4,
+      "packet_hashes": 8,
+      "independent_calls": 27,
+      "paired_dcea_calls": 25,
+      "consumer_runs": 2,
+      "plain_json_worker_request_rejected": true,
+      "control": "json",
+      "formal_evsi_qualified": false
+    },
+    "dapane": {
+      "direct_replays": 44,
+      "pairs": {
+        "evaluate": 17,
+        "evaluate-discount": 25,
+        "evaluate-intervals": 2
+      },
+      "native_transport": "native_cli_json"
+    }
+  },
+  "scientific_admission": false,
+  "publication_authorised": false,
+  "care_approval": false,
+  "other_boundaries_qualified_by_this_record": false,
+  "git_blobs": {
+    "voiage_worker_at_255": {
+      "frontier/voiage_provider.py": "3d88c6f02da65448545cc8b07226cc6bd5386824",
+      "frontier/voiage-exchange.schema.json": "46d784851a35eb0bb084e3c82c2eec2d8bfebafd",
+      "tests/verify_track20_voiage_cli.py": "4dcda67714d6a411005b4432218aca2a7e3a02c7",
+      "tests/interop/record_parity.sh": "fbbffba9b8bb112767c12cc81a5750c541ef2754"
+    },
+    "shared_reader_and_consumers_at_256_261_262": {
+      "frontier/provider_ipc.py": "1530bfd68f57badff26d7b86111467410a03ac09",
+      "frontier/voiage_provider.py": "3df10e4699a494510a50d6fbd1fbdc7cedfdcd2f",
+      "frontier/voiage-exchange.schema.json": "46d784851a35eb0bb084e3c82c2eec2d8bfebafd",
+      "tests/verify_track20_voiage_cli.py": "6deaa22b33fc592f09fdb79e301c2c1e49ffea83",
+      "frontier/dapane_exchange.py": "c0859bb3958ef2122b76339ff37de7f3f30f86c2",
+      "frontier/dapane_adapter.py": "f00001218f071f0b989929cebbe4019ef40482c2",
+      "frontier/dapane-exchange.schema.json": "2ecf60e1899b00b47311e4a667db6be60cfa73c4",
+      "tests/verify_track20_dapane_discount_interop.py": "8a125b768457c92dca55e34b90acf0fe653e2759",
+      "tests/interop/record_parity.sh": "fbbffba9b8bb112767c12cc81a5750c541ef2754"
+    }
+  },
+  "receiving": [
+    {
+      "pr": 255,
+      "base": "e9c759d33231660e9ab0a94d4383784b21d6ef80",
+      "head": "74a7791225340b0a7e15f9413b926ad5d47b6274",
+      "test_merge": "88ce30d0266c71596dae5c5c62fccdd0e3958cc5",
+      "main": "808bc9952a016d7a1b901a35fa63e6ed1f0159b1",
+      "tree": "d6b08df4ee69b5cd23b8e81cd3f1429a29c37efa",
+      "merged_at": "2026-12-27T10:39:43Z",
+      "run": 52095290326,
+      "attempt": 1,
+      "job": 161083347181,
+      "job_name": "discount-parity",
+      "conclusion": "success",
+      "completed_at": "2026-12-27T10:35:42Z",
+      "archive": 17970826730,
+      "archive_bytes": 26451,
+      "archive_sha256": "5fe5799039a620b735fa7a4ec3159b9dc5e93e1841d1089b60066e693c104a8a",
+      "provider_jobs_completed_after_merge": [],
+      "latest_required_check_completed_at": "2026-12-27T10:35:50Z",
+      "required_checks_passed": 11,
+      "local": {
+        "checks": 124,
+        "artifacts": 129,
+        "receipt_sha256": "d8e54f6102a05d83c9cc31791b6a337158e1126c14e1786fc8852b5fe417ecb3"
+      }
+    },
+    {
+      "pr": 256,
+      "base": "808bc9952a016d7a1b901a35fa63e6ed1f0159b1",
+      "head": "aeef38d90b5add60ba5a4efda5323f4f135f8f70",
+      "test_merge": "9421d13e0fcc1294711e3fefb93e676a0ab3c0cd",
+      "main": "edff961785539b084640a91184b05823cbd7af80",
+      "tree": "261495f7a7c7034a2b5619fab8a73f5bf5c5a892",
+      "merged_at": "2026-12-27T10:54:29Z",
+      "run": 52097509546,
+      "attempt": 1,
+      "job": 161090498459,
+      "job_name": "discount-parity",
+      "conclusion": "success",
+      "completed_at": "2026-12-27T10:55:04Z",
+      "archive": 17971258821,
+      "archive_bytes": 26942,
+      "archive_sha256": "9ec5d91eb76480d90376cdc08d45e6dcf82510413e52b8eeec60e89341cb77c9",
+      "provider_jobs_completed_after_merge": [
+        {
+          "name": "cohort-parity",
+          "completed_at": "2026-12-27T10:57:28Z"
+        },
+        {
+          "name": "discount-parity",
+          "completed_at": "2026-12-27T10:55:04Z"
+        },
+        {
+          "name": "innovate-parity",
+          "completed_at": "2026-12-27T10:56:17Z"
+        },
+        {
+          "name": "kairos-parity",
+          "completed_at": "2026-12-27T10:57:42Z"
+        }
+      ],
+      "latest_required_check_completed_at": "2026-12-27T10:54:26Z",
+      "required_checks_passed": 11,
+      "local": {
+        "checks": 124,
+        "artifacts": 129,
+        "receipt_sha256": "d0bf2c73da70a2f6510a5093eba857addfb1ac67d4dcf2d2e526d98ae2b65c40"
+      }
+    },
+    {
+      "pr": 261,
+      "base": "8e36e654ffedd543e8c3fd3500ffde0f85a64c66",
+      "head": "7a22de6c159d0d80c54bcf75a344728ad4fcc298",
+      "test_merge": "e7e328752580fd91ac49fafe96b93f065a5d519d",
+      "main": "8e21f0d8a9a93168fe195458792a9ea8114f9c61",
+      "tree": "3b60ebd3041fd9928f2a79e7fcee5f1edd13a7ae",
+      "merged_at": "2026-12-27T12:56:26Z",
+      "run": 52110123792,
+      "attempt": 1,
+      "job": 161130938325,
+      "job_name": "discount-parity",
+      "conclusion": "success",
+      "completed_at": "2026-12-27T12:47:03Z",
+      "archive": 17976587189,
+      "archive_bytes": 26940,
+      "archive_sha256": "7ca17633a832226db2ea95a6c1cf583f5c184fcdf806c83d3d3dcb60e4d3de8e",
+      "provider_jobs_completed_after_merge": [],
+      "latest_required_check_completed_at": "2026-12-27T12:45:12Z",
+      "required_checks_passed": 11,
+      "local": {
+        "checks": 124,
+        "artifacts": 129,
+        "receipt_sha256": "7416bdc630db33ed63e2c2259d856f6e28e53842ec56ac46754142e3317d9c2f"
+      }
+    }
+  ]
+}
