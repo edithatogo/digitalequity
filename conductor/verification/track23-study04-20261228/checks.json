@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "work_packages": [
+    "TRACK-23-PR-1",
+    "TRACK-20-PR-3"
+  ],
+  "status": "in_progress",
+  "date_brisbane": "2026-12-28",
+  "scope": "Synthetic Study 04 training, holdouts and grouped MARS predictions",
+  "accepted": [
+    {
+      "pr": 280,
+      "base": "e2c0aadde031c54007cf27167e02e1032e74d08c",
+      "head": "cc9233c6c1c0822c24946b19a9b661bdfe69f33a",
+      "tree": "8aaca296ed37b9dc0ca4dd80cf7b56df4bb50e0d",
+      "test_merge": "931d25edf6b141cb3393f6ca87e740347054d372",
+      "main": "aec2b07815ecf8e88673c87d885b5f13f5e18c16",
+      "merged_at": "2026-12-27T16:59:44Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-study04-training-20261227T165444Z",
+          "scope": "Methods",
+          "evidence": "Independent QR replay reproduced 6,624 candidates, 3,164 refusals, 494 eligible pooled scores, coefficients (700, −1, 3, 2, 5) and fold medians (40, 39, 39, 38). Training support, equal-area loss, exact ties and export controls agree with the protocol.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-23-STUDY04-EG-20261227-238",
+          "scope": "Evidence and governance",
+          "evidence": "Reproduced the counts and 68 out-of-range validation rows. All six source bindings and the Track 17 predictor matched. The caller must exclude outer areas before training. Year 3 is rejected in fitting. Approval excludes outer testing, threshold, governance and publication decisions.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-238-165458",
+          "scope": "Reproducibility and integration",
+          "evidence": "Checked nine changed paths, six source hashes, the unchanged predictor and historical driver. Independent seeded QR comparison reproduced the counts. Continuation 161228948502 passed 88/88 and estimator 161228946561 passed 5/5.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52140768775,
+          "job": 161228946093,
+          "checks_passed": 27,
+          "artifact_id": 17987954425,
+          "archive_bytes": 50414,
+          "archive_sha256": "5864516b075de77d7ed011a1c1148a9e102b0cd531b39342cf78e4d37308c283"
+        },
+        "continuation": {
+          "run": 52140769294,
+          "job": 161228948502,
+          "checks_passed": 88,
+          "artifact_id": 17988184705,
+          "archive_bytes": 70109,
+          "archive_sha256": "adb9fbacbb9f8e417b1e459b1fe1b0e43de30d0a9c6743857d42bf3c010a15c8"
+        },
+        "estimator": {
+          "run": 52140768845,
+          "job": 161228946561,
+          "checks_passed": 5,
+          "artifact_id": 17987998305,
+          "archive_bytes": 5159,
+          "archive_sha256": "310af286f40383c2f0ec2f24fcec3666eaf69255c132df3d7af49086ef63dc52"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "19f49e9bfaba1312721323c9b712fd346232e55a98dd417f391c95bf84c858d0",
+        "frontier/grouped_hinges.py": "491a30d4b6e0e9352f1d738ed21a7ab47512fa9ed3554fb8ac59742f5b497d6a",
+        "tests/test_continuation_registry.py": "c73126683746785a81377197b79d59bb624a5a4eff4b206cb072f205c1cfc01d",
+        "tests/test_study04.py": "5ff844958fe0f3bd066b8393f053479a527beb159bf0f6e43cbfe81e03e9abfe",
+        "tests/verify_study04_fits.py": "8b6d599dc828e3df9938424c62a3018108e81ca4b8093be2095a7074b25c72d1",
+        "tools/verify.py": "fae601c0f1b55b647ada11fea39c74a2afbd2af8b4891b64df0451c8413703e2"
+      }
+    },
+    {
+      "pr": 281,
+      "base": "aec2b07815ecf8e88673c87d885b5f13f5e18c16",
+      "head": "2b6ed665bfab8605ca42b7fd3b3ffabefc1b7d21",
+      "tree": "4e2ba3f30e38b1145ceab6c38d697f05ac9b2fe7",
+      "test_merge": "db6ad913bae7bad91f4c30fa4db3fa1a02a84ef8",
+      "main": "131bb09ae87d5edac54eab70f3394ec6bcf70388",
+      "merged_at": "2026-12-27T17:07:20Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-study04-outer-20261227T170144Z",
+          "scope": "Methods",
+          "evidence": "Nested QR replay reproduced all six counts. The known hinge panel chose the fifth decile in five jurisdictions with 65 primary and 55 central observations. Year and jurisdiction filters, paired losses, anchor counting and stability thresholds follow the protocol.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-23-STUDY04-EG-20261227-239",
+          "scope": "Evidence and governance",
+          "evidence": "1,840 roster observations gave 430 complete areas and 1,720 paired predictions. Both models use the same rows. Linear fits stay in the stability denominator. Matched six changed bindings and both predictors. No empirical, CARE or release approval.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-239-170159",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified nine paths, six hashes, three unchanged dependencies, eight preserved training tests and eight new controls. Independent QR replay matched the inventory including 63 extrapolations and one pooled hold. Continuation 161231707943 passed 88/88 and estimator 161231706159 passed 6/6.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52141615912,
+          "job": 161231708117,
+          "checks_passed": 27,
+          "artifact_id": 17988629785,
+          "archive_bytes": 50396,
+          "archive_sha256": "5927616bd0fd469a25bedace352febfe79979b011826230a9623ad42a39c0aef"
+        },
+        "continuation": {
+          "run": 52141616348,
+          "job": 161231707943,
+          "checks_passed": 88,
+          "artifact_id": 17989371208,
+          "archive_bytes": 70542,
+          "archive_sha256": "c2638d61eb59e78e9ec6155b916304c6d9fa5a7d312ed409441c6a6789bd4477"
+        },
+        "estimator": {
+          "run": 52141615955,
+          "job": 161231706159,
+          "checks_passed": 6,
+          "artifact_id": 17988283066,
+          "archive_bytes": 5571,
+          "archive_sha256": "7c5df8f94a6775dc6266c8b498025afee0feb87d69d2c8ba9578b3cf65400e05"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "018502e1d96d8d3363648365edd568a4f110264d9cec6d9195b7195832093df5",
+        "frontier/outer_holdouts.py": "c67f597a5b034d3b391c6ba8c3fd72b8a1739ede80172dc6c8259ef52634f545",
+        "tests/test_continuation_registry.py": "80d4fd71ce595874c988d778e399bfb9e42f218ddb30cc3ca8a35b15b8f6fdb3",
+        "tests/test_study04.py": "fdd3ad2d3470bbbb6bd615dcfc1645373fa7b6d22b70757826f5637d8bd3b5f4",
+        "tests/verify_study04_holdouts.py": "54c9352030e9932688516efe2f436abec24b2217c5ca388fa95a1012bd7b97e0",
+        "tools/verify.py": "ed449d50f51bc6eeac0615ae94f551d94a55c810fee0186379e960d0a73ced40"
+      }
+    },
+    {
+      "pr": 282,
+      "base": "131bb09ae87d5edac54eab70f3394ec6bcf70388",
+      "head": "7a2d03d0f7a92dac07676672adb5766d616050d4",
+      "tree": "6873a1b6bf699d99770d5aefe2a41b634db4570e",
+      "test_merge": "d08757c34608ab29eec0b1194cb95c787263c353",
+      "main": "08836e2256a981ef91e90acbeeb8d8edf6d3c725",
+      "merged_at": "2026-12-27T17:19:14Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "mars-parity",
+        "run": 52142586873,
+        "job": 161234763201,
+        "completed_at": "2026-12-27T17:10:00Z",
+        "archive": 17988634263,
+        "archive_sha256": "fba24427b096dc4687c94dc706ec440061537c48c410b45b07cfe713e1b40693",
+        "archive_bytes": 8741,
+        "receipt_sha256": "da5cdea2f07819210fd5902db13f60645f913ebbf9ae53ee63080b413d213e37",
+        "reference_sha256": "dcd35cdb1f3eef5ab6070b633dd15c76f3c612c84dea7f9bb783f49165dcd744",
+        "request_sha256": "123e6245ac4ccd9a7c3d9729bc831cf030bd331f49fa17cd2a3506b5fa0b1965",
+        "predictions_ipc_sha256": "3e927cb8131d115ec45bea84352d630a960ff3b51da6ce066d3d9c87cd8ed55c",
+        "max_abs_error_reported": "2.68904614827e-13",
+        "consumer_tests": 45,
+        "compiled_prediction_calls": 88,
+        "grouped_models": 80,
+        "predictions": 16080
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-study04-mars-20261227T171030Z",
+          "scope": "Methods",
+          "evidence": "Independent integer elimination reproduced 16 eligible models per design, 80 in total, and the 550,288-byte exact control. Independent binary64 evaluation matched the hosted maximum 2.68904614827e-13. All prior cases remain covered.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK20-S04-EG-20261227-240",
+          "scope": "Evidence and governance",
+          "evidence": "Independently reproduced 80 models, 16,080 predictions and the exact control. Checked provider fallback handling and required compiled invocation. The worker receives no outcome rows. Only the returned copy carries zero term scores. Approval excludes grouped provider training, real use, release and mirror retirement.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-240-171045",
+          "scope": "Reproducibility and integration",
+          "evidence": "Checked seven source hashes, both path filters, locks, compiled calls and score conversion. Independent integer arithmetic matched the control. MARS 161234763201 passed 45 tests and identical replay, continuation passed 88/88 and estimator 6/6.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52142586892,
+          "job": 161234762833,
+          "checks_passed": 27,
+          "artifact_id": 17989610555,
+          "archive_bytes": 50402,
+          "archive_sha256": "027ca856e64eb9b853179465dee664630d9dd4d751e1a6f38c4c1e8f0a0cdcf2"
+        },
+        "continuation": {
+          "run": 52142587284,
+          "job": 161234765055,
+          "checks_passed": 88,
+          "artifact_id": 17988817694,
+          "archive_bytes": 70381,
+          "archive_sha256": "72a8969ca4dad7a51bfec9c770f4a2159e57715ac5e54d7c5753f1efe8332cde"
+        },
+        "estimator": {
+          "run": 52142586851,
+          "job": 161234762586,
+          "checks_passed": 6,
+          "artifact_id": 17989337909,
+          "archive_bytes": 5573,
+          "archive_sha256": "e416b928a82e633f1b18bddcfa0e562d41c8e4d77f4c6e1e08e9516f5ac7719c"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "5089de2286d730ff04f73e52b92aae0ca657db043aa881a5745db3ba085ef14a",
+        "tests/interop/mars-study04.schema.json": "2932bfb49d8295f4344f33ffcc6a0879cb2320015aade67bf2e7790129db4d06",
+        "tests/interop/mars_worker.py": "91523601931ec118a7d48b8f9885cc78c1bb14553250801102026c3401640161",
+        "tests/test_continuation_registry.py": "7e98c942a63a839816ea2d0c7e21b1fe54783cd82b1cd54706c44ab876a5f20d",
+        "tests/test_track17_quasi_experimental.py": "8de5a88d05c58de2cd564814749be6d59f78bb226b136784bacff2418f53c352",
+        "tests/test_workflow_contracts.py": "729ad9d710ace87b99538812cf1a984bccb83c335fb096a7256e7e61db601cb4",
+        "tests/verify_track20_mars.py": "af5e0d8c556b815058f438a0da63493ba66df7498724e7c5b8d9495a11d8c8d8"
+      }
+    }
+  ],
+  "superseded": [],
+  "prerequisites_open": [
+    "TRACK-21-PR-2",
+    "TRACK-22-PR-2"
+  ],
+  "empirical_admission": false,
+  "threshold_identified": false,
+  "track_11_causal_status": "not_estimable",
+  "track_11_economic_status": "not_estimable",
+  "publication_authorised": false,
+  "care_approval": false
+}

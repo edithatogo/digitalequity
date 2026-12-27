@@ -29,15 +29,17 @@ by the presence of a working example.
   governance and disclosure decisions before any application beyond
   the invented examples.
 
-- [~] Exercise the [Study 04 grouped fitter](../../../docs/grouped-hinges.md)
+- [x] Exercise the [Study 04 grouped fitter](../../../docs/grouped-hinges.md)
   with invented Access scores. Keep the linear model, all eligible
   and rejected decile models, training-only knots, validation support
   and equal-area loss. Verify portable predictions separately.
-- [~] Verify [jurisdiction and year holdouts](../../../docs/outer-holdouts.md)
+- [x] Verify [jurisdiction and year holdouts](../../../docs/outer-holdouts.md)
   on invented panels. Compare the same observations, report missing
   support and test the descriptive stability rule. Preserve the
   empirical and publication holds. No longitudinal Access series
   is admitted for the [Study 04 protocol](../track_25_research_execution_and_manuscripts_20261223/portfolio/study-04.md).
+  The [Study 04 checks](../../verification/track23-study04-20261228/README.md)
+  cover training, outer comparison and compiled prediction.
 
 ## Slice 2 — `TRACK-23-PR-2`: Continuous-Dose & Staggered DiD with Spillovers
 - [ ] Implement `moderndid` + HonestDiD using RRL 3G-only reliance for the
