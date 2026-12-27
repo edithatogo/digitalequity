@@ -55,6 +55,8 @@ submitted rows with at most 12 available leaves, all on one level, 20
 trials per leaf and three leaves per connected component. The supplied
 SA1 → SA2 → SA3 → PHN links are an invented hierarchy. Only submitted
 children contribute. A parent total never adds a likelihood term.
+If a parent is identified only by a child link, leave its vintage null.
+Only the parent's own record can supply that metadata.
 Reuse the existing CARE, suppression and missing-support exclusions
 before building the graph. A held area has no mean or standard deviation.
 With no eligible leaves, return no posterior or refinement diagnostic.

@@ -107,7 +107,8 @@ def integrate_bym2(areas, adjacency):
     spatial._require(all(len(group) <= 3 for group in spatial._components(graph)),
                      "expected at most three connected leaves")
 
-    rows = {k: dict(geography_type=levels[k], geography_vintage=vintages.get(levels[k]),
+    rows = {k: dict(geography_type=levels[k],
+                    geography_vintage=vintages[levels[k]] if k in by_id else None,
                     value_status=held.get(k, "submitted_children_only" if k in children else "observed"),
                     mean=None, sd=None) for k in sorted(levels)}
     result = dict(slice_id=spatial.SLICE_ID, geography=spatial.GEOGRAPHY, synthetic=True,

@@ -155,6 +155,21 @@ class SpatialPosteriorTests(unittest.TestCase):
                 self.assertIsNone(fit["quadrature_order"])
                 self.assertTrue(all(r["mean"] is r["sd"] is None for r in fit["areas"].values()))
 
+    def test_only_a_declared_parent_can_have_a_vintage(self):
+        child = cell("a", 1, 2, parent_id="p", vintage=2016)
+        first = posterior.integrate_bym2([child], {})
+        other = cell("x", None, None, geography_level="SA2", value_status="not_licensed", vintage=2021)
+        held = posterior.integrate_bym2([other, child], {})
+        self.assertEqual(held["areas"]["x"]["value_status"], "not_licensed")
+        self.assertEqual(held["areas"]["x"]["geography_vintage"], "2021")
+        self.assertEqual(held["areas"]["p"], first["areas"]["p"])
+        self.assertIsNone(held["areas"]["p"]["geography_vintage"])
+        self.assertEqual(held["hyperparameters"], first["hyperparameters"])
+        parent = cell("p", 1, 2, geography_level="SA2", vintage=2021)
+        declared = posterior.integrate_bym2([other, child, parent], {})
+        self.assertEqual(declared["areas"]["p"], dict(first["areas"]["p"], geography_vintage="2021"))
+        self.assertEqual(declared["areas"]["a"]["geography_vintage"], "2016")
+
     def test_reject_unmarked_out_of_scope_or_inconsistent_inputs(self):
         a = cell("a", 1, 2)
         unmarked = a.copy()
