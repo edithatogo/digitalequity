@@ -50,12 +50,14 @@ are verified. Do not infer new results from historical reference counts.
   Test both full frame sizes, null flags and precision at zero. No health
   reader, real replay or release is enabled by this software check.
 
-- [~] Check [selection from the two observation frames](../../../tools/study01_health.py)
+- [x] Check [selection from the two observation frames](../../../tools/study01_health.py)
   in memory on invented records. Fix both code lists before reading
   values. Keep FNQ and national results separate, match the regional
   rows and direct national references across runs, and account for
-  exclusions. A passing check cannot replace upstream validation,
-  independent source-cell review or the two authorised runs.
+  exclusions. The [selection checks](../../verification/track25-observation-selection-20261227/README.md)
+  also cover the complete companion dimensions. A passing check
+  cannot replace upstream validation, independent source-cell review
+  or the two authorised runs.
 
 Full replay requires the exact admitted HPF76 and PHC19 archives and
 terms snapshots, the locked ABS and ADII inputs, and approved source
@@ -63,7 +65,9 @@ intake/readback receipts. Preserve FNQ-before-national execution and
 the separate source-rights and publication holds.
 
 - [!] The [original AIHW intake](https://github.com/edithatogo/digitalequity/actions/runs/51924994433/job/160540856703)
-  received four HTTP 403 responses. Regenerate FNQ then national health
+  and the [next-day repeat](../../verification/track25-observation-selection-20261227/README.md#health-source-check-on-27-december)
+  each received four HTTP 403 responses. Both used the same request
+  step and packet. Regenerate FNQ then national health
   inputs only after exact archive and terms recovery, approved readback
   and source-cell, denominator and sensitivity review.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
