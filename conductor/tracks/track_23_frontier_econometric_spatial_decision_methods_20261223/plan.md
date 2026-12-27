@@ -60,6 +60,9 @@ by the presence of a working example.
 - [~] Verify [timed failures](../../../docs/timed-access.md) of
   power, road, backhaul and tower backup across two synthetic route
   configurations. Exercise the static contingency rules separately.
+- [~] Compare [paired service loss](../../../docs/jasper-outage-time.md)
+  on a fixed six-day Jasper clock. Keep alternatives on identical
+  service windows and bracket remote and joint outages separately.
 - [ ] Require verified dependency links, service histories and Track 22
   PR 3 reliability data before any real network analysis.
 - [ ] Implement multi-period/staged EVSI and minimax-regret robust
