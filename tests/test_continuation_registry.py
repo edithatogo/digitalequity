@@ -305,6 +305,93 @@ class ContinuationRegistryTests(unittest.TestCase):
 class PublicReceiptTests(unittest.TestCase):
     """Bind historical reviews to their Git source and unchanged receipt bytes."""
 
+    def test_december_readback_distinguishes_protection_and_two_original_schedules(self):
+        from tools import operational_acceptance as OPS
+
+        ROOT = BASE.parent
+        POLICY = json.loads((ROOT / OPS.POLICY).read_bytes())
+        directory = ROOT / "conductor/verification/operational-readback-20261226"
+        data = (directory / "receipt.json").read_bytes()
+        self.assertEqual(OPS.sha256(data), "a9cc9d82010398bd222dc434aabb380d18e5f9b5d476cb967e26556e2d56e685")
+        result = json.loads(data)
+        self.assertEqual(result["policy_sha256"], OPS.sha256((ROOT / OPS.POLICY).read_bytes()))
+        self.assertEqual(result["collection_status"], "completed")
+        self.assertEqual(result["acceptance_status"], "hold")
+        self.assertEqual(result["required_checks"]["reasons"], ["bypass_actors_present"])
+        self.assertEqual(result["actor_counts"], {"pull_request": 1})
+        self.assertEqual(result["required_checks"]["ruleset_id"], 30015852)
+        self.assertTrue(result["rules_effective"] and result["strict"] and result["thread_resolution"])
+        expected, = [r for r in POLICY["ruleset"]["rules"] if r["type"] == "required_status_checks"]
+        self.assertEqual(result["contexts"], sorted(c["context"] for c in
+                         expected["parameters"]["required_status_checks"]))
+        self.assertEqual(result["provider_app"], 15368)
+        self.assertFalse(result["publication_authorised"] or result["scientific_admission_granted"])
+
+        natural = result["scheduled_workflows"]
+        first, second = natural
+        for run, target in zip(natural, POLICY["scheduled_workflows"], strict=True):
+            self.assertEqual(run["status"], "hold")
+            self.assertTrue(run["natural_event_observed"])
+            self.assertIn("scheduled_workflow_differs_from_reviewed_source", run["reasons"])
+            self.assertEqual(run["workflow_id"], target["id"])
+            self.assertEqual(run["cron"], target["cron"])
+            self.assertEqual(run["run"]["event"], "schedule")
+            self.assertEqual(run["run"]["run_attempt"], 1)
+            self.assertNotEqual(run["workflow_sha256"], run["current_workflow_sha256"])
+        self.assertEqual(first["run"]["conclusion"], "success")
+        self.assertEqual(second["run"]["conclusion"], "failure")
+        self.assertEqual([run["run"]["id"] for run in natural], [50689537702, 50690804293])
+        self.assertEqual({j["name"] for j in second["jobs"] if j["conclusion"] == "failure"},
+                         {"privacy", "evidence"})
+
+        repair = result["manual_repair"]
+        self.assertEqual(repair["run"]["id"], 50934365925)
+        self.assertEqual(repair["run"]["event"], "workflow_dispatch")
+        self.assertEqual(repair["run"]["conclusion"], "success")
+        self.assertTrue(repair["profile_passed"])
+        self.assertEqual(repair["profile_sha256"], "c1e27832717c67ae6d3cea33c3773c732933d055259a71de4a0e5dd223af3ffb")
+        self.assertEqual(repair["archive_sha256"], "b7d4d8a4cfe3b1572aedd97374553ff2d71c21c51e7da04ddf831ae522d51116")
+        self.assertEqual(repair["job_counts"], {"success": 16, "skipped": 3})
+        self.assertFalse(repair["qualifies_schedule"])
+        self.assertFalse(result["controller_accepted"])
+        self.assertFalse(result["settings_changed"])
+
+    def test_december_manual_repair_traces_both_merged_sources(self):
+        folder = BASE / "verification/operational-readback-20261226"
+        prior = (folder / "receipt.json").read_bytes()
+        original = json.loads(prior)
+        raw = (folder / "binding-20261227.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "342bd13e01e95d05a24a3868a3263bec00ded290e2073ac4b4701393ac7564b0")
+        info = json.loads(raw)
+        self.assertEqual(info["prior_readback_sha256"], hashlib.sha256(prior).hexdigest())
+        self.assertEqual(info["required_checks"], original["required_checks"])
+        self.assertEqual(info["acceptance_status"], "hold")
+        self.assertTrue(info["same_ruleset_and_natural_results"])
+        self.assertEqual(info["checks"], {"producer": original["producer"], "managed_drift": []})
+        self.assertEqual(info["observations"], 15)
+        self.assertEqual(info["manual_run"], original["manual_repair"]["run"]["id"])
+        installation = (BASE.parent / info["earlier_installation"]).read_bytes()
+        self.assertEqual(hashlib.sha256(installation).hexdigest(), info["earlier_installation_sha256"])
+        consumer = json.loads(installation)["consumer"]
+        self.assertEqual(info["installed_sha256"], consumer["candidate_sha256"])
+        self.assertEqual(info["pins"], consumer["pin_occurrences"])
+        self.assertEqual(sum(info["pins"].values()), 28)
+        first, second = info["pull_requests"]
+        self.assertEqual((first["pr"], second["pr"]), (102, 103))
+        self.assertEqual(second["base"], first["main"])
+        self.assertEqual(second["main"], original["manual_repair"]["run"]["head_sha"])
+        for row in (first, second):
+            jobs = row["current_required_names"]
+            self.assertEqual(sorted(j["name"] for j in jobs), original["contexts"])
+            self.assertTrue(all(j["completed_at"] < row["merged_at"] for j in jobs))
+            self.assertEqual(row["completed_later"], ["Analyze (rust)"])
+            self.assertLess(row["merged_at"], row["late_rust"]["completed_at"])
+            self.assertFalse(row["effective_protection_at_merge_verified"])
+        for key in ("qualifies_new_schedule", "controller_accepted", "settings_changed",
+                    "publication_authorised"):
+            self.assertIs(info[key], False)
+
     def test_queensland_census_intake_does_not_promote_failed_archives(self):
         root = BASE / "verification/census-preflight-20261226"
         self.check_current_files(root, {
@@ -1457,6 +1544,13 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_adii_lga.py",
             "conductor/protocols/track07-adii-2024-lock.json",
             "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json",
+            "conductor/verification/continuation-20261218/sources/track07-adii-national.json",
+            "conductor/verification/continuation-20261218/sources/track07-geography-fnq.json",
+            "conductor/verification/continuation-20261218/sources/track07-geography-national.json",
+            "conductor/verification/continuation-20261218/description/fnq-execution.json",
+            "conductor/verification/continuation-20261218/description/national-execution.json",
+            "conductor/protocols/hf-raw-archive-intake-20261223.json",
+            "conductor/protocols/continuation-20261218-source-lock.json",
             "tools/verify_ookla_quarter.py",
             "tests/test_track17_dapane_pr2a.py",
             "conductor/verification/track-09-source-followup-20261220/workforce-research.json",
@@ -1464,6 +1558,9 @@ class PublicReceiptTests(unittest.TestCase):
             "conductor/verification/track-12-20261220/qualification.json",
             "conductor/verification/track-12-20261221/qualification.json",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
+            "tools/verify_seifa_sa2.py", "tests/test_seifa_sa2.py",
+            "tools/verify_hospital_workforce.py", "tests/test_hospital_workforce.py",
+            "tools/verify_rfds_references.py", "tests/test_rfds_references.py",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
@@ -2534,9 +2631,12 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_study02_joint_barriers.py",\n'
                      b'    "test_study03_thresholds.py",\n'
                      b'    "test_python_wheels.py",\n'
-                     b'    "test_temporal_graph.py",\n')
+                     b'    "test_temporal_graph.py",\n'
+                     b'    "test_seifa_sa2.py",\n'
+                     b'    "test_hospital_workforce.py",\n'
+                     b'    "test_rfds_references.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
-        readers = b'("test_ed_activity.py", "test_health_descriptive.py",'
+        readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
         self.assertEqual(current_driver.count(readers), 1)
         current_driver = current_driver.replace(readers, b'("test_health_descriptive.py",', 1)
         logging = b'            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),\n'

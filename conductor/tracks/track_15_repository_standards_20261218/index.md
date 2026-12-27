@@ -12,7 +12,9 @@
 
 The [two main runs](../../verification/native-reception-20261226/README.md)
 complete PR-6 for the catalogue and the seven synthetic Linux families.
-PR-5 retains the separate operational requirements.
+PR-5 retains the separate operational requirements. See the
+[current readback](../../verification/operational-readback-20261226/README.md)
+for the ruleset discrepancy and the original schedules.
 
 ## Infrastructure priority — 20 December 2026
 

@@ -265,7 +265,7 @@
     },
     {
       "path": "tools/medallion_python.py",
-      "sha256": "0c545a2c469e3a4c94ca1ed721aae3c9c12af89aa8fbb452716226a8dbccc047"
+      "sha256": "50a4a373aa2dad5d66c6ac866a5069e7d7a2a6007236a4fcc342029f4ad2dfa0"
     },
     {
       "path": "tools/medicare_source_extract.py",
@@ -353,7 +353,7 @@
     },
     {
       "path": "tools/prepare_medallion_registration.py",
-      "sha256": "ebaed70ccc9866947f2ca9895a5269bd1de6bc4b7ce57afc16e819f2528d44c0"
+      "sha256": "b29abcd8495e5ce5f8e104d7a551fc2d397eeb518e2b8144ab8758ecce3a6326"
     },
     {
       "path": "tools/priority_links.py",
@@ -421,7 +421,7 @@
     },
     {
       "path": "tools/study01_health.py",
-      "sha256": "ea0ceff08034516763e678ff1d7c7e527450d33f3dca3ce753cc3067d1c6fd10"
+      "sha256": "4bcaff62f3e0bddae53c3094c3c8ec833ae144f638058e53331b9a0125adc691"
     },
     {
       "path": "tools/study01_support.py",
@@ -461,7 +461,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "5c27a336d3d770a30daa5a94bde9c9b0132311e4264f0a7d88f52b36ad044f69"
+      "sha256": "e7fd6027dae55d198cb6db3ebe07f9cb1177c6d2c74bd41a9f8e77ba5b2448de"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
@@ -484,6 +484,10 @@
       "sha256": "7e3bfa66063a31224036dc39866e3f5043bc79e4596cdb7736410e6e7f3e4056"
     },
     {
+      "path": "tools/verify_hospital_workforce.py",
+      "sha256": "ef9ef4fab0b17e7649c77375def5dcbb1d378e2e1f30f7e9bcc696c745949207"
+    },
+    {
       "path": "tools/verify_jasper_reports.py",
       "sha256": "6f45779e8846e73f6b9ec7f512c1328f91ae038a1ec2ccd7455b8e304c6f26a8"
     },
@@ -502,6 +506,14 @@
     {
       "path": "tools/verify_radio_editions.py",
       "sha256": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df"
+    },
+    {
+      "path": "tools/verify_rfds_references.py",
+      "sha256": "85b230edf1af41b0a8601ba674377713bcfef6ee62a23565a2f3468456e052aa"
+    },
+    {
+      "path": "tools/verify_seifa_sa2.py",
+      "sha256": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe"
     }
   ],
   "findings": [

@@ -291,8 +291,11 @@ metadata, guidance and bounded source-review receipts.
   passed. Re-run both on candidate a98e4d27 and pass all 50 registry tests after
   provisioning full Git history. Retain interrupted, ENOSPC and shallow-history
   failures alongside the 121 passing tests.
-- [!] The integrator must receive applicable hosted checks on the actual
-  candidate; local targeted tests do not replace those gates.
+- [x] Verify the [receiving tree and hosted continuation checks](../../verification/track-08-reception-20261227/README.md)
+  for PR 74 separately from the local runs. All 68 checks passed on
+  the same tree that reached main.
+- [!] The Rust analysis job completed 128 seconds after merge. Preserve
+  the timing exception in the record of that handover.
 - [x] Independently verify all nine retained provider source bodies, replay the
   existing Vodafone and Optus qualifiers, and reproduce NBN membership and
   review flags. Save new outputs separately; distinguish the retained NBN

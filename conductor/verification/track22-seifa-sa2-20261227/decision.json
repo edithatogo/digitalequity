@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "Two bounded checks of the registered 2021 SA2 workbook and its terms",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-22-PR-2",
+  "software": {
+    "pr": 229,
+    "reviewed_head": "994f8d768b9ddc43649273be5b9d5daa8578910c",
+    "base_commit": "ad680a501242026f4f2da82f3aced6b30479660b",
+    "main_commit": "edf18a1681021f86074af386a290254be5eae09c",
+    "git_tree": "d5cdd5a0140aa84a32ba989c46173f292c0d6ad5",
+    "merged_at": "2026-12-27T03:41:36Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160943025126,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:37:26Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160943026584,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:35:46Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160943024978,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:35:49Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160943026386,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:35:21Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160943026577,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:35:25Z"
+      },
+      {
+        "name": "policy",
+        "job": 160943026779,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:35:19Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160943026768,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:35:19Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160943026927,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:35:33Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160943026826,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:37:52Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160943026570,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:35:22Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160943985627,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T03:38:11Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/sa2-20261227T033224Z",
+        "scope": "Methods",
+        "evidence": "Reran 11 tests, 291 ordinary and 190 decimal cases. Confirmed all earlier findings resolved, valid rich text, the deciles and separate SA2 terms.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-22-SA2-EG-20261227-159",
+        "scope": "Evidence and governance",
+        "evidence": "Checked the 134 live bindings and 126 inventory files, 11 tests and 291 synthetic cases. Verified 88 malformed text refusals, four valid controls, diagnostic silence and acquisition limits.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-159-033331",
+        "scope": "Reproducibility and integration",
+        "evidence": "Verified workflow choices, reader dependency, suite registration, 14 focused checks, 52 decimal decisions, six rich text controls and 82 malformed cell or text refusals.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 116,
+      "artifacts": 121,
+      "receipt_sha256": "94b105be3aee4774a63dc20fc182f9198660a88957bf096d02428189ef0e04ea"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52052077697,
+      "attempt": 1,
+      "job": 160945257640,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "edf18a1681021f86074af386a290254be5eae09c",
+      "artifact_id": 17952199403,
+      "archive_sha256": "916125c9dcfe7b6446b68052c413b3071bff400c34a8df409a3bb2d8467f6f3a",
+      "receipt_sha256": "9002af1eca27a45aaccb6c6204374b1d75a46a29b2220bca069d49e3bb8c7e7c",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "f58a0437304206115e172a44031dde65d2a82e1d8896ed30c120f0e9698d487f",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-00-source-availability.json": "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d",
+        "src/covariates.rs": "12394eb7dd6407d8b579c711bfa2103cb49b6612d2c343633d31a20324e658ff",
+        "tests/test_seifa_sa2.py": "1548c745b84e0bbdb7673e5fdd1bfa0f0adbe78c9d3cba6f59ace1e206281add",
+        "tools/verify_seifa_sa2.py": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe"
+      },
+      "run_created_at": "2026-12-27T03:41:45Z",
+      "job_completed_at": "2026-12-27T03:42:25Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52052182457,
+      "attempt": 1,
+      "job": 160945601778,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "edf18a1681021f86074af386a290254be5eae09c",
+      "artifact_id": 17952637215,
+      "archive_sha256": "8e5b00444f7fb4b6d2d625042634ffc736ace8550a52332f616119f8fafe13ea",
+      "receipt_sha256": "8fdbd9033f7452d35e946ad82392cbb6009e47ac20e13ce7827a8ee824f24f9e",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "f58a0437304206115e172a44031dde65d2a82e1d8896ed30c120f0e9698d487f",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-00-source-availability.json": "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d",
+        "src/covariates.rs": "12394eb7dd6407d8b579c711bfa2103cb49b6612d2c343633d31a20324e658ff",
+        "tests/test_seifa_sa2.py": "1548c745b84e0bbdb7673e5fdd1bfa0f0adbe78c9d3cba6f59ace1e206281add",
+        "tools/verify_seifa_sa2.py": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe"
+      },
+      "run_created_at": "2026-12-27T03:42:49Z",
+      "job_completed_at": "2026-12-27T03:43:23Z"
+    }
+  ],
+  "common_result": {
+    "additional_indices_admitted": false,
+    "analytical_admission": false,
+    "attempted": false,
+    "care_approval": false,
+    "foundation_sha256": "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d",
+    "hub_bytes_uploaded": 0,
+    "individual_inference": false,
+    "matched": false,
+    "observations": [
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "expected_bytes": 98540,
+        "expected_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+        "http_status": "503",
+        "id": "terms",
+        "kind": "terms"
+      }
+    ],
+    "publication_authorised": false,
+    "redistribution_authorised": false,
+    "source": "abs-seifa-sa2",
+    "source_exact": false,
+    "status": "sa2_input_changed_or_unavailable",
+    "terms_exact": false
+  }
+}

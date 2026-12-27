@@ -35,6 +35,11 @@ Status: **in_progress** (public-data-first, Australia-only).
   matched. Keep the dashboard and remaining source requirements separate.
 - [~] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
   ADII/GSS digital-ability/affordability tables.
+  - [!] Recheck the [bounded SA2 IRSD example](../../../docs/archive-packet-checks.md#seifa-2021-sa2-example)
+    from Track 00. The [two checks on main](../../verification/track22-seifa-sa2-20261227/README.md)
+    received HTTP 503 for the required terms. Neither requested the
+    workbook. Preserve the separate SA3 terms edition and withhold
+    the comparison pending recovery of both registered SA2 inputs.
   - [!] Recheck the [2024 ADII dashboard](../../../docs/adii-regional-replay.md)
     at its registered Queensland and Far North Queensland support.
     Two acquisitions matched the script. Page digests differed from
@@ -66,6 +71,15 @@ Status: **in_progress** (public-data-first, Australia-only).
   Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
   - [!] All three Ergon requests timed out twice. Withhold estimates
     pending source, rights, denominator and readback review.
+- [!] Check the [RFDS Queensland service page](../../../docs/archive-packet-checks.md#queensland-aeromedical-retrieval)
+  for direct links to a Queensland retrieval summary referring to
+  December 2023, Cyclone Jasper or the 2023–24 reporting year.
+  No linked files, operational records or flight data are requested.
+  Keep the event, denominator, geography and reuse decisions open.
+
+  [Both runs](../../verification/track22-rfds-references-20261227/README.md)
+  matched the same service page and found no direct PDF targets under
+  the specified rule. Neither verified a period summary.
 - [~] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
   public summaries to ground Cyclone Jasper twin calibration.
   Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
