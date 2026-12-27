@@ -141,6 +141,46 @@ crosswalk, other geography or publication right. To withdraw it,
 revert the option, tests, guide, plan, explicit verification entry
 and current source bindings together.
 
+## Measuring Broadband Australia catalogue
+
+Select `accc-mba-reference` only from a trusted manual main run.
+This [Track 21 check](../tools/verify_broadband_reference.py)
+asks whether one fixed Australian Government catalogue query yields
+a single public lead for the
+[Track 16 broadband adapter](../frontier/broadband_uomo_barriers.py).
+
+First match the portal's [about page](https://data.gov.au/about)
+against `data_terms` in the
+[existing reference lock](../conductor/verification/track-09-20261219/mbs-modality/source-lock.json).
+Reuse only the government portal notice. No Medicare licence, item or
+resource is relevant to the broadband check. Stop on a missing or
+changed notice. No redirect is permitted on either request.
+
+The [fixed CKAN search](https://data.gov.au/data/api/3/action/package_search?q=title%3A%22Measuring%20Broadband%20Australia%22&rows=20&start=0)
+asks for the phrase in the title. Accept at most 2 MiB and the complete
+result set in one response of up to twenty records. Reject inconsistent
+counts, duplicate identifiers, incomplete responses, and inactive,
+private or unlabelled datasets. Each listed resource must be active,
+carry a nonempty URL field and belong to its dataset. No returned
+URL is opened or retained.
+
+Count datasets with at least one listed resource, a title starting
+with the whole phrase and an organisation title of “Australian
+Competition and Consumer Commission” optionally followed by “(ACCC)”.
+Ignore case and collapse whitespace. Keep the counts. For a single
+match, also keep the SHA-256 of the package identifier, the resource
+count and whether a licence identifier was present. A zero, multiple
+matches or an unsuccessful request leave identification unresolved.
+The query does not test other titles or spellings.
+
+The presence of an identifier cannot establish permitted use.
+Keep terms verification and source admission false. Check the exact
+archive, programme editions, licence and attribution, native units,
+sample frame and column mapping independently before using a file.
+No service performance, substitution, representativeness, geographic
+coverage or programme end date follows. No publication, redistribution,
+CARE decision or upload is authorised.
+
 ## Radio register editions
 
 Use the existing manual main check `acma-rrl-editions` to ask whether

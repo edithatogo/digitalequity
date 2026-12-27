@@ -829,7 +829,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "adii-fnq", "adii-references", "qld-ed-editions",
                                              "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                              "abs-seifa-sa2", "aihw-hospital-resources",
-                                             "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review"])
+                                             "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review", "accc-mba-reference"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -868,7 +868,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
                                                     "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                                     "abs-seifa-sa2", "aihw-hospital-resources",
-                                                    "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review")) + ")")
+                                                    "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review", "accc-mba-reference")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -994,6 +994,15 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(job_step["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'aihw-hospital-resources'")
         self.assertNotIn("env", job_step)
         self.assertEqual(job_step["run"], "python -I -B " + hospital)
+        broadband = "tools/verify_broadband_reference.py"
+        for name in (broadband, "tests/test_broadband_reference.py", "tools/verify_archive_packet.py",
+                     "tools/intervention_history.py", "tools/acquire_mbsp_inventory.py",
+                     "conductor/verification/track-09-20261219/mbs-modality/source-lock.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        fixed_line, = [s for s in steps if broadband in s.get("run", "")]
+        self.assertEqual(fixed_line["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'accc-mba-reference'")
+        self.assertNotIn("env", fixed_line)
+        self.assertEqual(fixed_line["run"], "python -I -B " + broadband)
         retrieval = "tools/verify_rfds_references.py"
         for name in (retrieval, "tests/test_rfds_references.py", "conductor/sources.json"):
             self.assertIn(name, workflow["on"]["pull_request"]["paths"])
