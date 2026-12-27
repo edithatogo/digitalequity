@@ -10,7 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -22,7 +22,7 @@ def examples():
     memory = BytesIO()
     with ZipFile(memory, "w") as z:
         for name in ("[Content_Types].xml", "xl/workbook.xml", "xl/worksheets/sheet1.xml"):
-            z.writestr(name, b"<stub/>")
+            z.writestr(ZipInfo(name), b"<stub/>")
     return {
         "copyright": b"<html>AIHW copyright</html>",
         "workforce": b"<html>AIHW hospital workforce</html>",
@@ -32,6 +32,12 @@ def examples():
 
 
 class HospitalWorkforce(unittest.TestCase):
+    def test_workbook_bytes_are_independent_of_zip_clock_ticks(self):
+        with patch("zipfile.time.time", return_value=1732600000):
+            before = examples()["workbook"]
+        with patch("zipfile.time.time", return_value=1732600002):
+            self.assertEqual(examples()["workbook"], before)
+
     def test_only_the_four_recorded_locations_and_direct_requests(self):
         origin = "https://www.aihw.gov.au/"
         sources = screen.references()
