@@ -152,13 +152,17 @@ def check_indices():
         compare(result["total_gap"], aa-bb)
         compare(result["composition_effect"], (aa-ba+ab-bb)/2)
         compare(result["rate_effect"], (aa-ab+ba-bb)/2)
-        a[0]["geography_level"] = "ILOC"
+        # Hold the level fixed so only the protection check can reject these.
+        for row in a + b:
+            row["geography_level"] = ("ILOC", "IARE")[trial % 2]
         for method, args in ((production.kitagawa_decomposition, (a, b)),
                              (production.kakwani_index, (a,)),
                              (production.slope_relative_inequality, (a,))):
             try:
                 method(*args)
-            except ValueError:
+            except ValueError as error:
+                if "protected strata" not in str(error):
+                    raise
                 refused += 1
             else:
                 raise ValueError("accepted a protected input")

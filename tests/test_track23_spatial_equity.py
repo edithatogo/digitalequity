@@ -493,6 +493,45 @@ class EquityIndexTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 sed.kitagawa_decomposition(rows, self.rows)
 
+    def test_homogeneous_protected_groups_are_independently_rejected(self):
+        for level in ("ILOC", "IARE"):
+            rows = [dict(row, geography_level=level) for row in self.rows]
+            for method, args in ((self.methods[0], (rows,)), (self.methods[1], (rows,)),
+                                 (sed.kitagawa_decomposition, (rows, rows))):
+                with self.subTest(level=level, method=method):
+                    with self.assertRaisesRegex(ValueError, "protected strata"):
+                        method(*args)
+        for change in (dict(geography_level="SA3"), dict(geography_vintage=2021)):
+            mixed = [{**self.rows[0], **change}, *self.rows[1:]]
+            with self.assertRaisesRegex(ValueError, "share geography and vintage"):
+                sed.kakwani_index(mixed)
+
+    def test_subnormal_centring_and_exact_orthogonality(self):
+        # The first example uses two normal outcomes one subnormal unit apart.
+        minimum, step = 2.**-1022, 2.**-1074
+        for xa, ya, xb, target in [
+            ([0., 2.**-80], [minimum, minimum+step], [0., 2.**995], -1.),
+            ([-minimum, minimum], [0., step], [0., 2.**54], -1.),
+            ([0., 2.**-1000], [0., step], [2.**73, 3*2.**73], -1.),
+            ([0., 1.], [0., step], [1.e300, 2.e300], -1.5e300*step),
+            ([0., 0., step], [0., 0., 2.**-74], [0., 2.**-999], -1.),
+        ]:
+            with self.subTest(xa=xa):
+                result = sed.oaxaca_blinder_twofold(
+                    [[x] for x in xa], ya, [[x] for x in xb], [0., 0.], feature_names=["x"])
+                self.assertAlmostEqual(result["endowment_effect"]/target, 1., places=13)
+                self.assertAlmostEqual(result["coefficient_effect"]/target, -1., places=13)
+        # Both centred cross products vanish exactly, even after rescaling x.
+        for xa, ya, xb, yb in [
+            ([0, 1, 5], [9, 0, 6], [99999999, 100000001], [5, 5]),
+            ([0, 1, 5], [9, 0, 6], [0, 2**54], [5, 5]),
+            ([v*2.**-55 for v in (3, 3, -4, -1, -1)], [15, 0, 20, -35, 0], [0, 2], [0, 0]),
+        ]:
+            fit = sed.oaxaca_blinder_twofold(
+                [[x] for x in xa], ya, [[x] for x in xb], yb, feature_names=["x"])
+            self.assertEqual(fit["endowment_by_feature"]["x"], 0.)
+            self.assertEqual(fit["coefficient_effect"], 0.)
+
     def test_known_three_factor_decomposition(self):
         result = sed.run_spatial_equity_pipeline()["oaxaca_blinder"]
         self.assertEqual(result["reference_group"], "A")

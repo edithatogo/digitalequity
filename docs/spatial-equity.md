@@ -153,11 +153,14 @@ For the twofold Oaxaca–Blinder calculation, use group A coefficients.
 For feature j the endowment term equals the difference in feature means
 times the group A slope. The coefficient term compares the A prediction
 at the B means with B's actual mean. Fit both groups with an intercept.
-Keep the ratio of each fitted coefficient to its column scale as a
-fraction until it has been multiplied by the mean difference. This
-prevents rounding a very small slope to zero before the multiplication.
-Reject constant columns and a residual column norm at or below
-`1e-10` during orthogonalisation of the centred, unit-length columns.
+Use exact fractions for the centred columns, their orthogonal
+projections and the contributions. Round only the reported numbers.
+The design must have more rows than features. Reject constant columns
+and any feature with a residual length at or below `1e-10` times its
+original centred length after removing earlier columns. Compare
+squared lengths so the rank check needs no rounding or square roots.
+The calculation targets small synthetic designs. A ratio, gap or
+contribution outside the finite output range stops the calculation.
 
 The synthetic example varies infrastructure, affordability and digital
 ability over the full two-level factorial. Group A shifts their means
@@ -172,3 +175,8 @@ decomposition. Separate tests compare the indices and decomposition
 with pairwise contrasts and both orders of replacing distributions
 and rates. The 720 designs include 634 with ties. Require 9,204 finite
 comparisons, 70 withheld ratios and 2,160 protected-input refusals.
+For each design, repeat all three stratum calculations on a single
+protected level, alternating between ILOC and IARE. Check the reason
+for refusal. A separate test rejects mixed geographies. Exact
+zero-slope controls and inputs one floating-point step apart check
+that the regression does not introduce or erase a contribution.

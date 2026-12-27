@@ -469,47 +469,40 @@ def kitagawa_decomposition(
 
 
 def _centred(values):
-    # Use the exact mean of the submitted values before converting deviations.
-    # A very large offset can otherwise erase the variation in a column.
     values = list(map(_quantity, values))
     mean = sum(values) / len(values)
-    return mean, [_finite(v-mean) for v in values]
+    return mean, [v-mean for v in values]
 
 
 def _group_fit(rows, outcomes):
+    """Exact orthogonalisation on the small synthetic designs, including centring."""
     mean_y, centred_y = _centred(outcomes)
     means, columns = zip(*(_centred(col) for col in zip(*rows, strict=True)), strict=True)
     k = len(columns)
-    basis, scales = [], []
-    upper = [[0.] * k for _ in range(k)]
+    basis, squares = [], []
+    upper = [[0] * k for _ in range(k)]
 
-    def dot(a, b):
-        try:
-            return _finite(math.fsum(u*v for u, v in zip(a, b, strict=True)))
-        except OverflowError as exc:
-            raise ValueError("non-finite regression sum") from exc
+    def dot(left, right):
+        return sum(x*y for x, y in zip(left, right, strict=True))
 
-    # Reorthogonalised QR on centred and scaled columns.
+    # Use unnormalised orthogonal columns and a unit triangular factor.
+    # All projections are rational. Compare squared lengths to avoid a
+    # square root and preserve the relative rank threshold.
     for j, column in enumerate(columns):
-        scale = _finite(math.hypot(*column))
-        _require(scale > 0, "constant regressor")
-        scales.append(scale)
-        residual = [v / scale for v in column]
-        for _ in range(2):
-            for i, q in enumerate(basis):
-                factor = dot(q, residual)
-                upper[i][j] += factor
-                residual = [v - factor*u for v, u in zip(residual, q, strict=True)]
-        norm = _finite(math.hypot(*residual))
-        _require(norm > 1e-10, "singular or poorly conditioned design matrix")
-        upper[j][j] = norm
-        basis.append([v / norm for v in residual])
-    scaled = [0.] * k
+        original = dot(column, column)
+        _require(original > 0, "constant regressor")
+        residual = column
+        for i, q in enumerate(basis):
+            factor = dot(q, residual) / squares[i]
+            upper[i][j] = factor
+            residual = [x-factor*y for x, y in zip(residual, q, strict=True)]
+        length = dot(residual, residual)
+        _require(length * 10**20 > original, "singular or poorly conditioned design matrix")
+        squares.append(length)
+        basis.append(residual)
+    slopes = [0] * k
     for j in reversed(range(k)):
-        scaled[j] = _finite((dot(basis[j], centred_y) - dot(upper[j], scaled)) / upper[j][j])
-    # A representable contribution can involve a slope that would
-    # underflow if divided in binary64 before multiplying by a mean gap.
-    slopes = [Fraction(b)/Fraction(scale) for b, scale in zip(scaled, scales, strict=True)]
+        slopes[j] = dot(basis[j], centred_y) / squares[j] - dot(upper[j], slopes)
     return slopes, means, mean_y
 
 
