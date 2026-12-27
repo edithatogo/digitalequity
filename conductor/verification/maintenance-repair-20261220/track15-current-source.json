@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "17592a2a1a9bfdca77d4d93c6f4685471799a94f772f8e17662ecfeffdfc8f78",
+    ".github/opengrep-reviewed-findings.json": "7bc9569c2c3d6d5e068680e4e59db9bb1a48863ae51685eaf958366bcbd90a68",
     ".github/workflows/publish-hf.yml": "287a97ddf1748755d7d305228d94306eecdaeb884944da6edbb091309245134e",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "83c124f546298d2c813307fd2dda7dded73b9b1810a7d843377d7bef65f610d6",
@@ -80,7 +80,7 @@
     "tests/test_track17_voiage_analytics.py": "e761e54720ed8c8849e5cf9ad3f5211e3150d8b35cc879a1b904d8f480f56c3e",
     "tests/test_track18_australian_atlas.py": "49f9e984397c48e534b97a0b253a2a79001e83dac37cbd1fceb305c333cf2521",
     "tests/test_verification_harness.py": "071f1f0788e3a21f353ce71d7b4bbc17250d919e9ba0c04eae9e762c18c7e5ee",
-    "tests/test_workflow_contracts.py": "810108286fd148d8f6a0510b1bd9f78ccaeaa07cb73f4edeec2fc3d4b74aa8e0",
+    "tests/test_workflow_contracts.py": "9f47f06a5ceed9ef31489b4b68eb71418336314188a2363338dccd681170437f",
     "tests/verify_study03_investment.py": "6a297a0574fa470341c3abadf268264b2af72a38e8ff695ab2ec58dfc9b42016",
     "tests/verify_track20_bounds.py": "58ffc84b84e70d3e69b8e2d9c06ce25f1cbffb2c30571f70b94030b13240d2dc",
     "tests/verify_track20_cohort.py": "82af26a85f48c43c101456a7cdcb31d7e4537b8ccd9fc2ef576600aef2c2dd7f",
@@ -132,7 +132,7 @@
     "tools/verify_jasper_reports.py": "6f45779e8846e73f6b9ec7f512c1328f91ae038a1ec2ccd7455b8e304c6f26a8",
     "tools/verify_ookla_quarter.py": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df",
     "tools/verify_python_wheels.py": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a",
-    "tools/verify_radio_editions.py": "5aa79b765eded7e1145a4bbfff4436c490dc8ab63969a7c6b3f7afdcb5c26372",
+    "tools/verify_radio_editions.py": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df",
     "uv.lock": "c05e9ad80aad3c3a2434558aebc28730f8c21ebbf09a6685dce420ded836429c"
   },
   "scientific_acceptance": false,

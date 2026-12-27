@@ -117,7 +117,11 @@ Keep the bespoke licensing conditions and attribution, “Based on Australian
 Communications and Media Authority information.”
 
 The [reader](../tools/verify_radio_editions.py) requires a register label
-in page text. It counts distinct direct HTTPS anchors below the ACMA
+in page text. It ignores template, script, fallback and other raw text
+and refuses ambiguous self-closing anchors or excluded elements. The
+label and ZIP extension use ASCII case matching. This is a static
+markup check with no browser rendering or visibility test.
+It counts distinct direct HTTPS anchors below the ACMA
 `cdn.acma.gov.au/offline-rrl/` path. It omits query strings, fragments,
 encoded paths, alternate hosts, relative URLs and names outside the
 allowed pattern. Only ZIP filenames with one full calendar date in

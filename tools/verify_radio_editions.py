@@ -46,14 +46,26 @@ def reviewed():
 class RadioPage(HTMLParser):
     """Collect only direct ZIP anchors in the public RRL directory."""
 
+    excluded = frozenset(("script", "style", "xmp", "iframe", "noembed", "noframes",
+                          "textarea", "title", "template", "noscript"))
+
     def __init__(self):
         super().__init__()
         self.skip = []
         self.words = []
         self.paths = set()
 
+    def handle_startendtag(self, tag, attrs):
+        # HTML ignores the slash on non-void tags. Do not let the default
+        # start/end callback pair expose a label or links inside a raw block.
+        if tag in self.excluded or tag == "a":
+            raise ValueError("ambiguous self-closing element")
+        super().handle_startendtag(tag, attrs)
+
     def handle_starttag(self, tag, attrs):
-        if tag in ("template", "script", "style", "noscript", "textarea", "title"):
+        if tag == "plaintext":
+            raise ValueError("unbounded raw text")
+        if tag in self.excluded:
             self.skip.append(tag)
         if tag != "a" or self.skip:
             return
@@ -62,7 +74,7 @@ class RadioPage(HTMLParser):
             return
         link = links[0]
         if re.fullmatch(r"https://cdn\.acma\.gov\.au/offline-rrl/(?:[a-zA-Z0-9_-]+/)*"
-                        r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*\.(?i:zip)", link):
+                        r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*\.(?ai:zip)", link):
             self.paths.add(link)
 
     def handle_endtag(self, tag):
@@ -78,8 +90,9 @@ def screen(raw):
     reader = RadioPage()
     reader.feed(raw.decode("utf-8-sig"))
     reader.close()
-    text = " ".join(" ".join(reader.words).casefold().split())
-    if reader.skip or not re.search(r"\b(?:radiocommunications licence data|register of radiocommunications licences)\b", text):
+    text = " ".join(" ".join(reader.words).split())
+    label = r"\b(?ai:radiocommunications licence data|register of radiocommunications licences)\b"
+    if reader.skip or not re.search(label, text):
         raise ValueError("unrecognised register page")
     by_month = dict.fromkeys(PERIODS, 0)
     for link in reader.paths:

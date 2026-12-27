@@ -2338,6 +2338,35 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reader.screen(bad)
 
+    def test_radio_registration_label_and_anchors_exclude_inert_content(self):
+        from tools import verify_radio_editions as reader
+
+        title = "Register of Radiocommunications Licences"
+        links = [f'<a href="https://cdn.acma.gov.au/offline-rrl/2024{month}01.zip">link</a>'
+                 for month in ("09", "11", "10")]
+        pair = "".join(links[:2])
+        heading = f"<h1>{title}</h1>"
+        for tag in ("iframe", "noembed", "noframes", "xmp", "template", "script", "style",
+                    "noscript", "textarea", "title", "plaintext"):
+            with self.subTest(tag=tag, case="label"), self.assertRaises(ValueError):
+                reader.screen(f"<{tag}>{title}</{tag}>{pair}{links[2]}".encode())
+            for content, rest in [(title, pair + links[2]), (links[2], heading + pair)]:
+                with self.subTest(tag=tag, case=content), self.assertRaises(ValueError):
+                    reader.screen(f"{rest}<{tag}/>{content}</{tag}>".encode())
+
+    def test_radio_extensions_and_labels_use_ascii_case_only(self):
+        from tools import verify_radio_editions as reader
+
+        heading = "Radiocommunications licence data"
+        anchor = '<a href="https://cdn.acma.gov.au/offline-rrl/2024{}01.{}">test</a>'
+        pair = anchor.format("09", "Zip") + anchor.format("11", "ziP")
+        for suffix in ("zİp", "zıp"):
+            result = reader.screen((heading + pair + anchor.format("10", suffix)).encode())
+            self.assertEqual(result["zip_paths"], 2)
+            self.assertFalse(result["three_months_present"])
+        with self.assertRaises(ValueError):
+            reader.screen((heading.replace("s", "ſ") + pair + anchor.format("10", "zip")).encode())
+
     def test_radio_references_are_document_only_and_have_no_location_handoffs(self):
         from tools import verify_radio_editions as reader
         from unittest.mock import patch

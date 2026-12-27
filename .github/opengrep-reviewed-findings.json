@@ -501,7 +501,7 @@
     },
     {
       "path": "tools/verify_radio_editions.py",
-      "sha256": "5aa79b765eded7e1145a4bbfff4436c490dc8ab63969a7c6b3f7afdcb5c26372"
+      "sha256": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df"
     }
   ],
   "findings": [
