@@ -79,7 +79,8 @@ Status: **in_progress** (public-data-first, Australia-only).
 
   [Both runs](../../verification/track22-rfds-references-20261227/README.md)
   matched the same service page and found no direct PDF targets under
-  the specified rule. Neither verified a period summary.- [~] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
+  the specified rule. Neither verified a period summary.
+- [~] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
   public summaries to ground Cyclone Jasper twin calibration.
   Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
   for the Jasper quarter and three comparison periods first. Keep
