@@ -1585,6 +1585,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/interop/usage_rates.py",
             "tests/verify_track20_occupancy.py", "tests/interop/occupancy.rs", "tests/interop/occupancy.schema.json",
             "tests/interop/bounds.schema.json", "tests/interop/bounds-known.schema.json",
+            "tests/interop/flci.py", "tests/interop/flci.schema.json",
             "tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py", "tests/interop/moderndid.lock",
             "tests/verify_track20_mars.py", "tests/interop/mars.schema.json", "tests/interop/mars_worker.py",
             "tests/interop/mars-fit.schema.json",

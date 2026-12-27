@@ -129,6 +129,10 @@ passing interop parity receipt verified).
   - [~] Check the [bounded treatment assumptions](../../../docs/manski-support.md)
     and missingness ranges against an independent four-mean enumeration.
     Preserve incompatible sets, protected inputs and the Stage A gate.
+  - [~] Check the pinned optimizer for [two noisy pre-periods](../../../docs/moderndid-bounds.md#two-noisy-pre-periods)
+    against an independent calculation. Report numerical tolerances
+    and distinguish the conservative local interval from the provider
+    interval under a fixed Gaussian error model. Keep the empirical hold.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.

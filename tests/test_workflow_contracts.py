@@ -198,6 +198,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         paths = spec["on"]["pull_request"]["paths"]
         for name in ["tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py",
                      "tests/interop/bounds.schema.json", "tests/interop/bounds-known.schema.json",
+                     "tests/interop/flci.py", "tests/interop/flci.schema.json",
                      "tests/interop/moderndid.lock", "tests/test_track17_quasi_experimental.py",
                      "frontier/quasi_experimental_frontier.py"]:
             self.assertIn(name, paths)
@@ -208,7 +209,10 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("--only-binary=:all: --require-hashes", provision)
         check, = [s["run"] for s in job["steps"] if "record_parity.sh" in s.get("run", "")]
         self.assertIn("python -I -B tests/verify_track20_bounds.py", check)
-        self.assertIn("provider=(--known-path-coverage --provider-root", check)
+        self.assertIn("provider=(--known-path-coverage --noisy-pre-coverage", check)
+        self.assertIn("test_two_noisy_pre_periods_require_the_complete_held_design", check)
+        self.assertIn("test_flci_compares_coefficients_and_coverage_without_equating_methods", check)
+        self.assertIn("test_noisy_pre_exchange_rejects_incomplete_and_unordered_answers", check)
         self.assertIn("test_known_pre_coverage_checks_each_folded_radius_and_local_interval", check)
         self.assertIn("test_known_pre_exchange_has_a_separate_held_version", check)
         self.assertIn("--check-receipt", check)

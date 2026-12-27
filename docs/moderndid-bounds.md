@@ -135,3 +135,87 @@ receipt replay. To withdraw the extra check, restore the earlier
 worker and its consumer together, remove the second schema and
 restore the previous tests, receiving call and current bindings.
 Preserve both the original and the extended evidence.
+
+## Two noisy pre-periods
+
+The optional `--noisy-pre-coverage` check also requires
+`--known-path-coverage`. It adds one [separate exchange](../tests/interop/flci.schema.json).
+Keep the 96 earlier paths and their two versions unchanged. The new
+request fixes two pre-treatment coefficients at −0.5 and −0.125
+and a single post-treatment coefficient at 0.625. These are invented
+estimates. The omitted period at zero has coefficient zero. The three
+estimates have jointly normal errors with known standard deviation
+1/8 and common pairwise correlation −0.25, 0 or 0.5. Check seven limits
+on absolute second differences from 0 to 1. The observed curvature
+is 0.25. Twelve plug-in sets are therefore empty. The corresponding
+confidence intervals still account for sampling uncertainty.
+
+### Independent optimum
+
+Compare the ModernDiD `compute_flci` solution with an
+[independent calculation](../tests/interop/flci.py). Give the post
+estimate weight 1. Every affine estimator cancelling an arbitrary
+linear trend then has pre-period weights `u` and `1 − 2u`. An intercept
+cannot improve the worst absolute bias because the restrictions are
+symmetric. The remaining trend contribution is the sum of the last
+second difference and `u` times the first. With smoothness limit M,
+correlation ρ, worst absolute bias b and standard error s,
+
+```text
+b = M (1 + |u|)
+s² = [(5 − 4ρ)u² − 4u + 2 + 2ρ] / 64
+```
+
+For a given u use bisection in the preceding coverage formula
+with s replacing 0.125 to find the half-width r at 95% coverage.
+Neither bias nor standard error decreases beyond the minimum
+variance weight `2 / (5 − 4ρ)`. Both are at least as large for
+negative u as at zero. Search only between those weights.
+
+The derivative of r with respect to b is `tanh(rb/s²)` by implicit
+differentiation. It increases with b, so r is convex in b at fixed s.
+Since r is homogeneous in b and s, it is the convex perspective of
+the unit-noise function. It increases with s, with derivative
+`(r − b tanh(rb/s²)) / s`. Composing with b and s, both convex in u,
+gives a convex objective in u. Bisect its slope on the positive
+interval, including a possible minimum at either boundary.
+
+### Numerical limits and the local rule
+
+The provider sends the raw weights, half-width and endpoints.
+Require optimal status, unit post weight, a trend residual no larger
+than 1e−9, endpoint reconstruction within 1e−12, first weight within
+1e−4 of the independent optimum and half-width within 1e−6.
+Apply these limits to exact fractions of the decoded binary64 values
+and the decimal thresholds. Round only the reported maxima. Retain
+the raw response digest and largest residual. Any nonzero
+residual can matter for an unbounded linear trend. No claim of uniform
+coverage attaches to those raw floating-point weights.
+
+For the independent interval, round u to a multiple of 2⁻³².
+Set the second weight to 1 − 2u, verify exact trend cancellation as
+a rational identity and recompute the half-width. Use the upper
+bisection limit plus 1e−12. Require both endpoints to move by at most
+1e−6 and the numerical worst-case coverage to lie between 0.95
+and 0.95 + 1e−10. Hold a decision if an original endpoint is within
+1e−4 of zero or this correction changes whether the interval covers
+zero. The recorded coverage is calculated under the stated model.
+
+Track 17 uses u = 0 and a conservative standard error of 1/4 under
+unknown correlation. Its half-width is M plus 1.959963984540054 / 4.
+Check its complete result, including the method, uncertainty, holds
+and classification. An empty plug-in set has a null decision about
+zero. Compare the one grid row with its summary and require the same
+restriction, confidence limits and decisions as the independent rule.
+Each run checks its source hashes before and after the comparison.
+Combine the two receipts only when the common fields and source hashes
+agree and each source inventory still matches the files on disk.
+The local interval is wider in each of the 21 examples. Counting the
+differences in zero inclusion makes the consequences of the distinct
+assumptions visible. Keep `confidence_sets_compared` false for the
+general problem. This benchmark leaves empirical coverage, adoption,
+the shared Manski implementation and model retirement open.
+
+Revert the additional command option, independent calculation, worker
+changes, version 3 manifest, receiving step, tests and active bindings
+together. Keep both earlier exchange versions available.

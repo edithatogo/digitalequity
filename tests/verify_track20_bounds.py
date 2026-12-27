@@ -16,17 +16,15 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from frontier import quasi_experimental_frontier as local
-from tests.interop.bounds_worker import read_file
+from tests.interop.bounds_worker import HOLDS, encode, read_file
 
 SCHEMA = ROOT / "tests/interop/bounds.schema.json"
+NOISY = ROOT / "tests/interop/flci.schema.json"
 KNOWN = ROOT / "tests/interop/bounds-known.schema.json"
 WORKER = ROOT / "tests/interop/bounds_worker.py"
 LOCK = ROOT / "tests/interop/moderndid.lock"
 LOCK_SHA256 = "1240b102b6718c504c5f00ae6b2fcf50a836b3b473f0e0701f75ff5d3cce1813"
 PROVIDER = "1c2b59220f6ccb8fbae15717136b0599396eacca"
-HOLDS = dict(track_11_causal_status="not_estimable", track_11_economic_status="not_estimable",
-             empirical_design_accepted=False, economic_model_accepted=False, causal_effect=None,
-             qaly_gain=None, icer=None, emails_sent=0)
 
 
 def require(ok, reason):
@@ -36,10 +34,6 @@ def require(ok, reason):
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
-
-
-def encode(value):
-    return json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
 
 
 def design():
@@ -139,7 +133,8 @@ def compare(cases, answers, *, radii=None):
     return result
 
 
-def request(*, known_path=False):
+def request(*, known_path=False, noisy=False):
+    require(not (known_path and noisy), "select one experiment per exchange")
     import pyarrow as pa
     require(pa.__version__ == "27.0.0", "consumer Arrow release changed")
     fields = pa.schema([
@@ -147,7 +142,12 @@ def request(*, known_path=False):
         pa.field("pre", pa.list_(pa.float64()), nullable=False),
         pa.field("post", pa.float64(), nullable=False), pa.field("horizon", pa.int32(), nullable=False),
         pa.field("m", pa.float64(), nullable=False)])
-    cases = design()
+    if noisy:
+        from tests.interop import flci
+        fields = fields.append(pa.field("rho", pa.float64(), nullable=False))
+        cases = flci.design()
+    else:
+        cases = design()
     table = pa.Table.from_pylist([dict(zip(fields.names, [i, *row], strict=True))
                                  for i, row in enumerate(cases)], schema=fields)
     memory = pa.BufferOutputStream()
@@ -160,6 +160,9 @@ def request(*, known_path=False):
                   request_sha256=None, ipc_sha256=digest(data))
     if known_path:
         header.update(version=2, post_se=.125, confidence=.95, known_pre=True, response="identified_and_folded")
+    if noisy:
+        header.update(version=3, post_se=.125, pre_se=.125, confidence=.95, known_pre=False,
+                      covariance="equicorrelated", response="affine_intervals")
     return data, header
 
 
@@ -185,7 +188,34 @@ def read_answers(table, *, known_path=False):
     return result
 
 
-def verify(source, python, *, known_path=False):
+def code_digests(contract, *extra):
+    paths = (LOCK, WORKER, contract, *extra, Path(__file__).resolve(), Path(local.__file__))
+    return {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in paths}
+
+
+def combine(known, noisy):
+    """Only combine both experiments from the same checkout and provider."""
+    from tests.interop import flci
+
+    require(known["scope"] == "synthetic_sets_and_known_path_coverage"
+            and noisy["scope"] == "synthetic_fixed_length_intervals", "wrong comparison scopes")
+    require(known["code_sha256"] == code_digests(KNOWN)
+            and noisy["code_sha256"] == code_digests(NOISY, Path(flci.__file__)), "comparison sources changed")
+    shared = known["code_sha256"].keys() & noisy["code_sha256"].keys()
+    require(all(known["code_sha256"][k] == noisy["code_sha256"][k] for k in shared),
+            "shared sources differ")
+
+    def common(run):
+        return encode({k: v for k, v in run.items()
+                       if k not in ("scope", "code_sha256", "request", "response", "results")})
+
+    require(common(known) == common(noisy), "comparison identity or holds changed")
+    return dict(known, scope="synthetic_sets_known_and_noisy_pre_coverage",
+                fixed_length_intervals_compared=True, code_sha256={**known["code_sha256"], **noisy["code_sha256"]},
+                noisy_pre={k: noisy[k] for k in ("request", "response", "results")})
+
+
+def verify(source, python, *, known_path=False, noisy=False):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=source, text=True).strip()
 
@@ -199,11 +229,16 @@ def verify(source, python, *, known_path=False):
     import pyarrow as pa
     from jsonschema import Draft202012Validator
 
-    contract = KNOWN if known_path else SCHEMA
+    contract = NOISY if noisy else (KNOWN if known_path else SCHEMA)
+    extra = ()
+    if noisy:
+        from tests.interop import flci
+        extra = (Path(flci.__file__),)
+    sources = code_digests(contract, *extra)
     schema = json.loads(contract.read_bytes())
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
-    inputs, header = request(known_path=known_path)
+    inputs, header = request(known_path=known_path, noisy=noisy)
     validator.validate(header)
     with TemporaryDirectory() as folder:
         env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
@@ -214,6 +249,8 @@ def verify(source, python, *, known_path=False):
         command = [python, "-I", "-B", WORKER]
         if known_path:
             command.append("--known-path-coverage")
+        if noisy:
+            command.append("--noisy-pre-coverage")
         completed = subprocess.run(command, cwd=folder, env=env,
                                    stdout=subprocess.PIPE, check=True, timeout=180)
         require(completed.stdout == encode(modules), "installed modules differ from pinned release")
@@ -222,17 +259,22 @@ def verify(source, python, *, known_path=False):
                         ipc_sha256=digest(outputs))
         validator.validate(response)
         require((path / "response.json").read_bytes() == encode(response), "detached response")
-        answers = read_answers(read_file(outputs), known_path=known_path)
-        summary = compare(design(), answers[0], radii=answers[1]) if known_path else compare(design(), answers)
-    scope = "synthetic_sets_and_known_path_coverage" if known_path else "synthetic_identified_sets_only"
+        table = read_file(outputs)
+        if noisy:
+            summary = flci.read(table)
+            scope = "synthetic_fixed_length_intervals"
+        else:
+            answers = read_answers(table, known_path=known_path)
+            summary = compare(design(), answers[0], radii=answers[1]) if known_path else compare(design(), answers)
+            scope = "synthetic_sets_and_known_path_coverage" if known_path else "synthetic_identified_sets_only"
+    require(sources == code_digests(contract, *extra), "consumer sources changed during replay")
     return dict(status="passed", scope=scope, **HOLDS,
                 publication_authorised=False, source_admission=False, public_promotion_hold=True,
                 confidence_sets_compared=False, manski_provider_verified=False,
                 provider_retirement_authorised=False, provider="moderndid==0.4.1",
                 upstream_commit=PROVIDER, consumer_python="3.15.1", provider_python="3.14.10",
                 module_count=len(files), arrow=pa.__version__, request=header, response=response,
-                code_sha256={str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in
-                             (LOCK, WORKER, contract, Path(__file__).resolve(), Path(local.__file__))},
+                code_sha256=sources,
                 results=summary,
                 revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip())
 
@@ -244,8 +286,13 @@ if __name__ == "__main__":
     parser.add_argument("--provider-python", required=True, type=Path)
     parser.add_argument("--check-receipt", type=Path)
     parser.add_argument("--known-path-coverage", action="store_true")
+    parser.add_argument("--noisy-pre-coverage", action="store_true")
     args = parser.parse_args()
+    require(not args.noisy_pre_coverage or args.known_path_coverage, "repeat the known-path check too")
     result = verify(args.provider_root.resolve(), args.provider_python.absolute(), known_path=args.known_path_coverage)
+    if args.noisy_pre_coverage:
+        extra = verify(args.provider_root.resolve(), args.provider_python.absolute(), noisy=True)
+        result = combine(result, extra)
     receipt = json.dumps(result, indent=2, allow_nan=False) + "\n"
     if args.check_receipt:
         require(args.check_receipt.read_bytes() == receipt.encode(), "replay changed")
