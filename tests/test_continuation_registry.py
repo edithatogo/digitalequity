@@ -1560,6 +1560,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
             "tools/verify_seifa_sa2.py", "tests/test_seifa_sa2.py",
             "tools/verify_hospital_workforce.py", "tests/test_hospital_workforce.py",
+            "tools/verify_rfds_references.py", "tests/test_rfds_references.py",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
@@ -2631,7 +2632,8 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_python_wheels.py",\n'
                      b'    "test_temporal_graph.py",\n'
                      b'    "test_seifa_sa2.py",\n'
-                     b'    "test_hospital_workforce.py",\n')
+                     b'    "test_hospital_workforce.py",\n'
+                     b'    "test_rfds_references.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
         readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
         self.assertEqual(current_driver.count(readers), 1)

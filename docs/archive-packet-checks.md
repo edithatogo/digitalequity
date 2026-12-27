@@ -478,6 +478,53 @@ from a regional rate. To withdraw, remove this selector, its reference
 check and its tests, then restore the previous live bindings. Preserve
 all historical decisions.
 
+## Queensland aeromedical retrieval
+
+Choose `rfds-qld-references` on trusted manual main. The
+[RFDS Queensland register entry](../conductor/sources.md#rfds_retrieval--rfds-queensland-aeromedical-retrieval)
+describes a public service page. Operational data rights remain unresolved.
+The [reader](../tools/verify_rfds_references.py) checks the exact register
+hash and makes one direct HTTPS request of up to 4 MiB. It follows no
+redirects or document links, runs no scripts and stores no response body.
+
+Require a single heading reading “Aeromedical retrieval” or “Aeromedical
+retrievals”. Check plain anchor labels for Queensland or QLD, retrieval
+or retrievals, and at least one of these indicators in the same label.
+
+- December 2023 or Dec 2023
+- Cyclone Jasper
+- 2023–24 or 2023–2024, also accepting a hyphen or slash
+
+Only simple root-relative and absolute PDF links on the same HTTPS site
+count. Exclude query strings, fragments and external hosts. Require
+balanced anchors and headings (H1 through H6) outside ignored content.
+Across element boundaries, join word fragments only through the inline
+tags `b`, `i`, `em`, `strong`, `span`, `small`, `mark`, `u`,
+`abbr`, `cite` and `s`. Treat other elements as word boundaries.
+Check for common error messages in the original markup
+and decoded title and page text, allowing for intervening spaces or
+formatting. This conservative check may discard valid pages that quote
+an error. It does not interpret CSS or execute scripts.
+
+Deduplicate by absolute target. A target can
+match several indicators. The receipt contains counts and a fingerprint
+of the sorted candidate targets. It omits their names, addresses and text.
+
+A match supplies a lead for independent review. A failed run leaves the
+summary unverified. Neither establishes the presence or absence of
+flights, coverage of a specific period or disruption to service. The
+screen can miss other dates, document formats, unlabeled links, other
+headings or dynamically loaded content. It cannot verify the scope or
+accessibility of a linked document.
+
+Before any use, obtain an independently reviewed public summary, its
+terms, the applicable geography and the event and reporting windows.
+Keep aircraft availability, dispatch, retrieval duration, airport
+suitability and hospital presentations separate. The household scenario
+remains synthetic. This check grants no calibration, analytical, CARE,
+redistribution or publication approval. To roll back, revert the manual
+option, reader, tests, documentation and updated software hashes together.
+
 ## Public hospital workforce
 
 Choose `aihw-hospital-resources` on trusted manual main. The

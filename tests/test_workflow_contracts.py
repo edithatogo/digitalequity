@@ -796,7 +796,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "hwd-references",
                                              "adii-fnq", "adii-references", "qld-ed-editions",
                                              "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
-                                             "abs-seifa-sa2", "aihw-hospital-resources"])
+                                             "abs-seifa-sa2", "aihw-hospital-resources",
+                                             "rfds-qld-references"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -834,7 +835,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
                                                     "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
-                                                    "abs-seifa-sa2", "aihw-hospital-resources")) + ")")
+                                                    "abs-seifa-sa2", "aihw-hospital-resources",
+                                                    "rfds-qld-references")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -940,6 +942,13 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(job_step["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'aihw-hospital-resources'")
         self.assertNotIn("env", job_step)
         self.assertEqual(job_step["run"], "python -I -B " + hospital)
+        retrieval = "tools/verify_rfds_references.py"
+        for name in (retrieval, "tests/test_rfds_references.py", "conductor/sources.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        rfds, = [s for s in steps if retrieval in s.get("run", "")]
+        self.assertEqual(rfds["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'rfds-qld-references'")
+        self.assertNotIn("env", rfds)
+        self.assertEqual(rfds["run"], "python -I -B " + retrieval)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
