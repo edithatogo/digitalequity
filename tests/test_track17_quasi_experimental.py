@@ -616,6 +616,97 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bridge.request(noisy=True, known_path=True)
 
+    @staticmethod
+    def _affine_answers():
+        from tests.interop import flci
+
+        answers = []
+        for i, (_, pre, post, h, m, rho) in enumerate(flci.design()):
+            u, radius = flci.optimum(m, rho)
+            v = 1 - 2*u
+            center = pre[0]*u + pre[1]*v + post
+            answers.append(dict(id=i, first=u, last=v, effect=1., radius=radius,
+                                lower=center-radius, upper=center+radius))
+        return answers
+
+    def test_noisy_pre_checks_local_holds_restriction_and_decisions(self):
+        from tests.interop import flci
+
+        answers = self._affine_answers()
+        original = qef.compute_honest_did_bounds
+        labels = dict(track_11_causal_status="accepted", track_11_economic_status="accepted",
+                      empirical_design_accepted=0, economic_model_accepted=0, causal_effect=0.,
+                      qaly_gain=0., icer=0., emails_sent=False, epistemic_class="observed",
+                      method="relative_magnitudes", se_pre_used=0., post_horizon=True)
+        changes = [(0., "result", key, value) for key, value in labels.items()] + [
+            (0., "grid", "m", 999.), (0., "grid", "m", False),
+            (0., "grid", "excludes_zero_id_set", False),
+            (.25, "grid", "excludes_zero_id_set", False),
+            (.5, "grid", "excludes_zero_id_set", True),
+            (.5, "grid", "identified_set_lb", False), (0., "grid", "max_bias_ci", 1.),
+            (0., "summary", "ci_ub", 7.)]
+        for m, part, key, value in changes:
+            def altered(*args, **kwargs):
+                result = original(*args, **kwargs)
+                if kwargs["se_pre"] == .125 and kwargs["m_grid"] == [m]:
+                    if part == "result":
+                        result[key] = value
+                    elif part == "grid":
+                        result["grid"][0][key] = value
+                        result["max_m_summary"][key] = value
+                    else:
+                        result["max_m_summary"] = {**result["max_m_summary"], key: value}
+                return result
+            with self.subTest(m=m, part=part, key=key, value=value), \
+                    mock.patch.object(qef, "compute_honest_did_bounds", side_effect=altered), \
+                    self.assertRaises(ValueError):
+                flci.compare(answers)
+
+    def test_noisy_pre_uses_exact_wire_values_at_acceptance_boundaries(self):
+        from tests.interop import flci
+
+        answers = self._affine_answers()
+        # Each exact error exceeds the limit even though cancellation in
+        # binary64 arithmetic can move the comparison inside the boundary.
+        for i, u, v, r, lo, hi in (
+            (16, .5574729114915019, -.11494582398300383, .369026213991035,
+             -.008394441738910519, .7296579862431596),
+            (3, .2380072330487858, .5239855339024284, .348497103736103,
+             .09200108800170059, .7889952954749065),
+        ):
+            corrupted = {**answers[i], "first": u, "last": v, "radius": r, "lower": lo, "upper": hi}
+            with self.subTest(i=i), self.assertRaises(ValueError):
+                flci.compare([*answers[:i], corrupted, *answers[i+1:]])
+
+    def test_noisy_pre_binds_both_runs_to_one_source_inventory(self):
+        from tests import verify_track20_bounds as c
+        from tests.interop import flci
+
+        shared = [c.LOCK, c.WORKER, Path(qef.__file__), Path(c.__file__)]
+
+        def names(*paths):
+            return {str(p.relative_to(ROOT)): c.digest(p.read_bytes()) for p in paths}
+
+        known = dict(revision="a"*40, code_sha256=names(*shared, c.KNOWN),
+                     scope="synthetic_sets_and_known_path_coverage", request={}, response={}, results={})
+        extra = dict(known, code_sha256=names(*shared, Path(flci.__file__), c.NOISY),
+                     scope="synthetic_fixed_length_intervals")
+        joined = c.combine(known, extra)
+        self.assertEqual(joined["code_sha256"], {**known["code_sha256"], **extra["code_sha256"]})
+        self.assertEqual(len(known["code_sha256"]), 5)
+        for key in extra["code_sha256"]:
+            for value in (None, "a"*64):
+                files = dict(extra["code_sha256"])
+                if value is None:
+                    del files[key]
+                else:
+                    files[key] = value
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    c.combine(known, dict(extra, code_sha256=files))
+        for changes in (dict(revision="b"*40), dict(scope=known["scope"]), dict(publication_authorised=True)):
+            with self.assertRaises(ValueError):
+                c.combine(known, dict(extra, **changes))
+
     def test_flci_compares_coefficients_and_coverage_without_equating_methods(self):
         from statistics import NormalDist
         from tests.interop import flci
@@ -624,13 +715,7 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         u, radius = flci.optimum(m, rho)
         self.assertAlmostEqual(u, .4, places=13)
         self.assertAlmostEqual(radius, NormalDist().inv_cdf(.975)*(1.2**.5)/8, places=13)
-        answers = []
-        for i, (_, pre, post, h, m, rho) in enumerate(flci.design()):
-            u, radius = flci.optimum(m, rho)
-            v = 1 - 2*u
-            center = pre[0]*u + pre[1]*v + post
-            answers.append(dict(id=i, first=u, last=v, effect=1., radius=radius,
-                                lower=center-radius, upper=center+radius))
+        answers = self._affine_answers()
         summary = flci.compare(answers)
         self.assertEqual(summary["cases"], 21)
         self.assertTrue(summary["all_local_intervals_wider"])

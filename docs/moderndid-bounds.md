@@ -186,7 +186,9 @@ The provider sends the raw weights, half-width and endpoints.
 Require optimal status, unit post weight, a trend residual no larger
 than 1e−9, endpoint reconstruction within 1e−12, first weight within
 1e−4 of the independent optimum and half-width within 1e−6.
-Retain the raw response digest and largest residual. Any nonzero
+Apply these limits to exact fractions of the decoded binary64 values
+and the decimal thresholds. Round only the reported maxima. Retain
+the raw response digest and largest residual. Any nonzero
 residual can matter for an unbounded linear trend. No claim of uniform
 coverage attaches to those raw floating-point weights.
 
@@ -201,7 +203,13 @@ zero. The recorded coverage is calculated under the stated model.
 
 Track 17 uses u = 0 and a conservative standard error of 1/4 under
 unknown correlation. Its half-width is M plus 1.959963984540054 / 4.
-Check its endpoints, plug-in feasibility and decision separately.
+Check its complete result, including the method, uncertainty, holds
+and classification. An empty plug-in set has a null decision about
+zero. Compare the one grid row with its summary and require the same
+restriction, confidence limits and decisions as the independent rule.
+Each run checks its source hashes before and after the comparison.
+Combine the two receipts only when the common fields and source hashes
+agree and each source inventory still matches the files on disk.
 The local interval is wider in each of the 21 examples. Counting the
 differences in zero inclusion makes the consequences of the distinct
 assumptions visible. Keep `confidence_sets_compared` false for the

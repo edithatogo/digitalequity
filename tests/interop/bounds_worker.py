@@ -9,6 +9,11 @@ from pathlib import Path
 import sys
 
 
+HOLDS = dict(track_11_causal_status="not_estimable", track_11_economic_status="not_estimable",
+             empirical_design_accepted=False, economic_model_accepted=False, causal_effect=None,
+             qaly_gain=None, icer=None, emails_sent=0)
+
+
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
