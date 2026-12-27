@@ -99,6 +99,31 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
             with self.subTest(position=pos, field=field), self.assertRaises(ValueError):
                 native.unpack("voh", native.encode(manifest) + b"\n" + other)
 
+    def test_voiage_exchange_refuses_metadata_outside_the_manifest(self):
+        import hashlib
+        import pyarrow as pa
+        from frontier import voiage_provider as native
+
+        validator = native.manifest_validator()
+        for method in ("evppi", "dcea", "dcea_grid", "voh"):
+            for reply in (None, native.digest({"test": method})):
+                raw = native.packet(method, {"values": [True, None, 2.25]}, reply)
+                line, ipc = raw.split(b"\n", 1)
+                batch, = pa.ipc.open_stream(ipc)
+                for extra in ({}, {"public_promotion_hold": "false"}, {"epistemic_class": "observed"}):
+                    out = pa.BufferOutputStream()
+                    with pa.ipc.new_stream(out, batch.schema) as writer:
+                        writer.write_batch(batch, custom_metadata=extra)
+                    other = out.getvalue().to_pybytes()
+                    self.assertNotEqual(ipc, other)
+                    manifest = {**json.loads(line), "ipc_sha256": hashlib.sha256(other).hexdigest()}
+                    validator.validate(manifest)
+                    for check in (None, validator):
+                        with self.subTest(method=method, reply=reply, extra=extra, schema=check is not None):
+                            with self.assertRaises(ValueError):
+                                native.unpack(method, native.encode(manifest) + b"\n" + other,
+                                              reply, validator=check)
+
     def test_voiage_exchange_refuses_ambiguous_inputs(self):
         from frontier import voiage_provider as native
 

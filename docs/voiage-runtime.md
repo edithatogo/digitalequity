@@ -135,7 +135,8 @@ each manifest against JSON Schema 2020-12. The isolated worker reconstructs
 and checks the exact fields without a second schema installation. Both
 check the method, direction, provider edition, original request digest,
 payload digest, IPC digest, row count and promotion hold. Descriptive
-metadata stays on the manifest. No temporary files are required.
+metadata stays on the manifest. Readers reject attached batch metadata,
+including an empty metadata map. No temporary files are required.
 
 The stream contains one batch. In preorder, write one row per object,
 array or scalar. An object's children carry text keys in sorted order.

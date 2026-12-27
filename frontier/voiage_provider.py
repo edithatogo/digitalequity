@@ -169,7 +169,9 @@ def unpack(method, raw, reply_to=None, *, validator=None):
         with pa.ipc.open_stream(stream) as reader:
             if not reader.schema.equals(arrow_schema(), check_metadata=True):
                 raise ValueError("wrong Voiage column types")
-            batch, = reader
+            (batch, metadata), = reader.iter_batches_with_custom_metadata()
+            if metadata is not None:
+                raise ValueError("unexpected IPC batch metadata")
             batch.validate(full=True)
             if batch.num_rows != manifest["rows"] or stream.tell() != len(ipc):
                 raise ValueError("wrong Voiage row or byte count")
