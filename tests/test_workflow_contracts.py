@@ -538,6 +538,121 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(upload["with"]["path"],
                          "${{ runner.temp }}/study01-support-evidence/")
 
+    def test_workforce_references_use_only_the_four_pinned_captures(self):
+        from dataclasses import replace
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        source = "conductor/verification/track-09-source-followup-20261220/workforce-research.json"
+        wf = verify.ROOT / ".github/workflows/publish-hf.yml"
+        flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        self.assertIn(source, flow["on"]["pull_request"]["paths"])
+        raw = (verify.ROOT / source).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), reader.WORKFORCE_SHA)
+        items = {row["id"]: row for row in json.loads(raw)["sources"]}
+        rows = reader.workforce_references()
+        self.assertEqual([r.name for r in rows], [
+            "HWD_RIGHTS", "NHWDS_METHODS", "HWD_MEDICAL_SUMMARY", "HWD_ALLPROFESSION_STATE"])
+        self.assertEqual([r.kind for r in rows], ["terms", "support", "support", "support"])
+        self.assertEqual([r.size for r in rows], [22182, 1274605, 29131, 37086])
+        for row in rows:
+            entry = items[row.name]
+            self.assertEqual((row.url, row.size, row.digest),
+                             (entry["url"], entry["captured_bytes"], entry["sha256"]))
+            args = reader.command(row, Path("response"))
+            self.assertTrue(row.url.startswith("https://hwd.health.gov.au/"))
+            self.assertEqual(args[args.index("--max-redirs") + 1], "0")
+        with (tempfile.TemporaryDirectory() as temp, patch.dict(reader.os.environ, {}, clear=True),
+              patch.object(reader, "fetch") as fetch):
+            root = Path(temp)
+            with self.assertRaises(ValueError):
+                reader.main("hwd-references")
+            for bad in (rows[::-1], rows[:-1], rows + rows[-1:], rows[1:],
+                        [*rows[:-1], replace(rows[-1], url="https://example.invalid")],
+                        [replace(rows[0], digest="a" * 64), *rows[1:]]):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt", {"source": "hwd-references"}, root)
+            with self.assertRaises(ValueError):
+                reader.observe(rows[-1], root, screen="hwd-references")
+            with patch.object(reader, "ROOT", root):
+                (root / source).parent.mkdir(parents=True)
+                (root / source).write_bytes(raw + b"\n")
+                with self.assertRaises(ValueError):
+                    reader.workforce_references()
+            fetch.assert_not_called()
+
+    def test_malformed_status_must_not_escape_the_transport(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        rows = reader.workforce_references()
+        for status in (b"not-a-status", b"\xff", b"", b"200\n", b"200:0", b"2 0", b"2000"):
+            with (self.subTest(status=status), tempfile.TemporaryDirectory() as temp,
+                  patch.object(reader, "fetch", return_value=subprocess.CompletedProcess([], 0, status)) as get):
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                self.assertEqual(reader.check(rows, receipt, {"source": "hwd-references"}, root), 1)
+                get.assert_called_once()
+                result = json.loads(receipt.read_bytes())
+                self.assertEqual(result["status"], "workforce_notice_unverified")
+                self.assertIs(result["terms_exact"], False)
+                self.assertIs(result["support_exact"], None)
+                self.assertEqual(len(result["observations"]), 1)
+                row = result["observations"][0]
+                self.assertEqual(row["error"], "invalid_http_summary")
+                self.assertNotIn("http_status", row)
+                self.assertNotIn("not-a-status", receipt.read_text())
+
+    def test_workforce_notice_precedes_three_opaque_document_checks(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        refs = reader.workforce_references()
+        contents = [f"synthetic reference {i}, with no staff data".encode() for i in range(4)]
+        rows = [reader.Asset(row.name, row.kind, "https://example.invalid/" + row.name,
+                             len(raw), hashlib.sha256(raw).hexdigest())
+                for row, raw in zip(refs, contents, strict=True)]
+        for failure in (None, "deadline", "changed", "error", "missing", 1, 2, 3):
+            calls = []
+
+            def fetch(row, output):
+                i = rows.index(row)
+                calls.append(i)
+                if i == 0 and failure == "deadline":
+                    raise subprocess.TimeoutExpired("curl", 1)
+                if i == 0 and failure == "error":
+                    return subprocess.CompletedProcess([], 22, b"403")
+                if i == 0 and failure == "missing":
+                    return subprocess.CompletedProcess([], 0, b"200")
+                altered = (i == 0 and failure == "changed") or i == failure
+                output.write_bytes((b"X" + contents[i][1:]) if altered else contents[i])
+                return subprocess.CompletedProcess([], 0, b"200")
+
+            with (self.subTest(failure=failure), tempfile.TemporaryDirectory() as temp,
+                  patch.object(reader, "workforce_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch)):
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                code = reader.check(rows, receipt, {"source": "hwd-references"}, root)
+                blocked = isinstance(failure, str)
+                self.assertEqual(calls, [0] if blocked else [0, 1, 2, 3])
+                self.assertEqual(list(root.iterdir()), [receipt])
+                text = receipt.read_text()
+                self.assertNotIn("synthetic reference", text)
+                self.assertNotIn("https://", text)
+                data = json.loads(text)
+                self.assertEqual(len(data["observations"]), len(calls))
+                self.assertIs(data["terms_exact"], not blocked)
+                self.assertIs(data["support_exact"], None if blocked else failure is None)
+                self.assertEqual(data["workforce_lock_sha256"], reader.WORKFORCE_SHA)
+                self.assertEqual(code, int(failure is not None))
+                self.assertEqual(data["status"], "workforce_notice_unverified" if blocked else
+                                 "workforce_references_only" if failure is None else "packet_incomplete_or_changed")
+                for field in ("source_exact", "analytical_admission", "publication_authorised",
+                              "redistribution_authorised", "staffing_estimated", "common_period_verified"):
+                    self.assertIs(data[field], False)
+                self.assertEqual(data["hub_bytes_uploaded"], 0)
+
     def test_hf_intake_keeps_real_recovery_read_only_and_distinct_from_pr_checks(self):
         path = verify.ROOT / ".github/workflows/publish-hf.yml"
         workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)
@@ -548,6 +663,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
+                                             "hwd-references",
                                              "adii-fnq", "adii-references", "qld-ed-editions",
                                              "qld-ed-layouts"])
         self.assertEqual(choice["type"], "choice")

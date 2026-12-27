@@ -26,6 +26,7 @@ on:
       - 'tests/test_mbs_modality_support.py'
       - 'tools/health_atlas_readiness.py'
       - 'conductor/verification/track-09-20261219/mbs-modality/source-lock.json'
+      - 'conductor/verification/track-09-source-followup-20261220/workforce-research.json'
       - 'tools/jasper_water.py'
       - 'tools/dea_water.py'
       - 'tests/test_jasper_water.py'
@@ -55,7 +56,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts]
 
 permissions:
   contents: read
@@ -369,7 +370,7 @@ jobs:
           inputs.source == 'abs-gcp-qld' || inputs.source == 'acma-rrl-docs' ||
           inputs.source == 'aer-ergon-rin' || inputs.source == 'accc-site-years' ||
           inputs.source == 'qld-ed-quarters' || inputs.source == 'dea-jasper' ||
-          inputs.source == 'sa-mbs-months')
+          inputs.source == 'sa-mbs-months' || inputs.source == 'hwd-references')
         env:
           GROUP: ${{ inputs.source }}
         run: python -I -B tools/verify_archive_packet.py "$GROUP"
