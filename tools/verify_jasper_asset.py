@@ -131,7 +131,7 @@ def check(scratch, receipt, identity):
             save("asset_reader_pending")
             try:
                 report["comparison"] = compare(later, folder)
-            except (ValueError, OSError, KeyError, subprocess.TimeoutExpired, ImportError):
+            except (ValueError, OSError, LookupError, RuntimeError, subprocess.TimeoutExpired, ImportError):
                 save("asset_review_incomplete")
                 return 1
             report["terms_exact"] = True

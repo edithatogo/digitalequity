@@ -84,6 +84,30 @@ class AssetComparison(unittest.TestCase):
             self.assertEqual(report["hub_bytes_uploaded"], 0)
             self.assertIsNone(report["comparison"])
 
+    def test_reader_errors_finish_with_a_failed_receipt(self):
+        # The optional PDFium dependency reports malformed documents via a RuntimeError subclass.
+        class MalformedPdf(RuntimeError):
+            pass
+
+        for err in (MalformedPdf("discarded diagnostic"), ValueError(), ImportError(), OSError(), IndexError()):
+            with self.subTest(error=type(err).__name__), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                with patch.object(reader.annual, "identify", return_value={"exact": True}), \
+                        patch.object(reader, "compare", side_effect=err):
+                    self.assertEqual(reader.check(root, root/"receipt", {}), 1)
+                raw = (root/"receipt").read_bytes()
+                report = json.loads(raw)
+                self.assertEqual(list(root.iterdir()), [root/"receipt"])
+                self.assertNotIn(b"discarded diagnostic", raw)
+                self.assertEqual(report["status"], "asset_review_incomplete")
+                self.assertIs(report["source_exact"], True)
+                self.assertIsNone(report["comparison"])
+                for field in ("terms_exact", "care_approval", "restoration_time_identified",
+                              "analytical_admission", "empirical_validation", "publication_authorised",
+                              "redistribution_authorised"):
+                    self.assertIs(report[field], False)
+                self.assertEqual(report["hub_bytes_uploaded"], 0)
+
     def test_wrong_original_output_never_reaches_the_alternate_reader(self):
         with patch.object(reader.annual, "replay") as replay, patch.object(reader, "decode") as alt:
             replay.return_value.returncode = 0

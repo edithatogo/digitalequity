@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "d73bf72deae97220bf691af532900757d8cf4b5ed64e97926d823e192ec9c099",
+    ".github/opengrep-reviewed-findings.json": "57b965d0695dd1b0b80a35ea981ae82896a4b1cafb0f590bd103b4c25156bfc8",
     ".github/workflows/publish-hf.yml": "60435239530b2019f11e9e178832dd8ed698de8f8a0e6c7b5f22b08dfb231afc",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "63d5083b27f7c5ca3796c5003f08f6c91a49e41cde95b3cc56b0d83ef7dd37cc",
@@ -80,7 +80,7 @@
     "tests/test_ed_activity.py": "f2efae72dea60049b8174f45f7b4adee855ee0c0fe295d3d338b5bf11c6eb195",
     "tests/test_frontier_roadmap.py": "c90bff9c36279e4c71ce49bc231bcb7823bdfee0d91ca0b80b04a0ff1fbcf8b1",
     "tests/test_hospital_workforce.py": "8c88cf67d27a8b96efc757031e0cdf1b5af5286721fb330cb785b479ac51c131",
-    "tests/test_jasper_asset.py": "5490d81c0105703ad6eb97b1a8c60260275e283ea1e1946e1d787aeb1105a624",
+    "tests/test_jasper_asset.py": "d63c6a8dbc5c419730a74c257ca7b7f690d8b7543f853d72ab8f25a757159b1f",
     "tests/test_prepare_medallion_registration.py": "440274087a559066da8a1cf3e47c64dc7b71aa7ec6c9e775ef49a2a405b9731c",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
     "tests/test_rfds_references.py": "284a47078d568ae47d282ad2df458eb9e9d981d9e7714abef77b443326e6a8c7",
@@ -151,7 +151,7 @@
     "tools/verify_ed_editions.py": "be4f6b125d2e90a1912e64c9d7608d7fab6f3441ac8366cb965530b900a395db",
     "tools/verify_ed_layouts.py": "7e3bfa66063a31224036dc39866e3f5043bc79e4596cdb7736410e6e7f3e4056",
     "tools/verify_hospital_workforce.py": "ef9ef4fab0b17e7649c77375def5dcbb1d378e2e1f30f7e9bcc696c745949207",
-    "tools/verify_jasper_asset.py": "da0e83f2fd938f39dce4780565b97f10c157ffa36e8d64851ede7ceb1c68855c",
+    "tools/verify_jasper_asset.py": "a7fe899b4c3734d7bfc17a73679b8693d74eb0f38a65525ea4a2450051a1869a",
     "tools/verify_jasper_reports.py": "6f45779e8846e73f6b9ec7f512c1328f91ae038a1ec2ccd7455b8e304c6f26a8",
     "tools/verify_ookla_quarter.py": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df",
     "tools/verify_python_wheels.py": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a",
