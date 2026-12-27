@@ -77,6 +77,16 @@ Status: **in_progress** (public-data-first, Australia-only).
     twice. Four distinct leads survived. All exact quarter links
     remain missing. Both jobs failed without requesting a data file.
     Keep the independent edition and period checks open.
-  - [~] Observe [file identities](../../../docs/archive-packet-checks.md#four-candidate-file-editions)
+  - [x] Observe [file identities](../../../docs/archive-packet-checks.md#four-candidate-file-editions)
     behind the four reviewed alternative links. Require the exact catalogue, terms and dictionary again.
-    Keep reproduction, rights, period and calibration decisions separate.
+    [Both runs](../../verification/track22-ed-files-20261226/README.md)
+    matched all seven response digests and sizes.
+  - [!] The three candidate CSVs failed the initial format check twice.
+    Only the workbook directory passed. Verify earlier layouts,
+    reporting periods and reporting units before considering any
+    attendance measure. Preserve the calibration hold.
+  - [~] Reproduce the seven exact responses and check the
+    [older table layouts](../../../docs/archive-packet-checks.md#earlier-table-layouts).
+    Compare header structure and third-field period labels separately.
+    No data values, reporting-unit identifiers or attendance totals
+    may appear in the evidence.

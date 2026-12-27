@@ -107,7 +107,7 @@ def download(period, url, output):
     return subprocess.run(command(period, url, output), capture_output=True, timeout=53, check=False)
 
 
-def observe(period, url, scratch):
+def observe(period, url, scratch, *, buffers=None):
     ref = reviewed()[period]
     result = dict(id=period, kind="candidate", resource_id=ref["id"], format=ref["format"],
                   url_sha256=ref["url_sha256"], exact=False, shape_checked=False)
@@ -131,6 +131,8 @@ def observe(period, url, scratch):
             return {**result, "error": "unexpected_size"}
         result.update(observed_bytes=len(raw), observed_sha256=digest(raw),
                       shape_checked=shape(ref["format"], raw))
+        if buffers is not None:
+            buffers[period] = raw
         return result
 
 

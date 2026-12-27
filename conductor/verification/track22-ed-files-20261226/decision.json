@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-26",
+  "scope": "First observation of candidate file identities only",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-22-PR-3",
+  "software": {
+    "pr": 210,
+    "reviewed_head": "0719609360a6b4660ff27e32616aa7e63cff5a3f",
+    "base_commit": "6d8a279a56c30892b6339d83bc70e30e276f5011",
+    "main_commit": "3cea2bf6b7c99020e51123dedea1d9ce682715fe",
+    "git_tree": "e58ef1708a19df5fb30ef703e1773502b28fb019",
+    "merged_at": "2026-12-26T22:48:53Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160836280806,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:40:29Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160836280696,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:38:19Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160836279440,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:37:56Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160836280826,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:38:00Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160836281029,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:38:06Z"
+      },
+      {
+        "name": "policy",
+        "job": 160836281065,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:38:21Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160836281270,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:37:55Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160836281483,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:38:28Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160836281387,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:40:29Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160836281491,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:38:22Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160840477997,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T22:46:05Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/ed-files-20261226T222652Z",
+        "scope": "Methods",
+        "evidence": "Closed the dictionary duplication issue. Checked both prior failure receipts, 15 focused tests, eight reference duplicates, 128 missing-body combinations, 70 shared-reader cases across 11 groups, CSV limits and 408 unsupported workbook versions.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-22-ED-EDITIONS-EG-20261226-124",
+        "scope": "Evidence and governance",
+        "evidence": "Verified six prior failures, 108 active pins and 121 tool hashes. Sixteen direct tests and 2,426 independent synthetic cases confirmed the privacy and governance boundaries, header limits, absent responses, directories and duplicate refusals.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-124-222713",
+        "scope": "Reproducibility and integration",
+        "evidence": "Closed both prior findings. Verified 720 catalogue orders, 603 altered links, 256 failure combinations and seven interruptions. Both historical receipts and all bindings matched. The workflow remains read-only and limited to trusted manual main.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 114,
+      "artifacts": 119,
+      "receipt_sha256": "1251b221ae4b62acac859b0f479d1b6b1a0d81bc3cbafefa2cffe53e3b5ac28a"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52020517832,
+      "attempt": 1,
+      "job": 160843562869,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "3cea2bf6b7c99020e51123dedea1d9ce682715fe",
+      "artifact_id": 17940558176,
+      "archive_sha256": "df21af0056fa986163ee665b2e1decb2885fc9364e6a8aaa9cb7a9b5e86d995d",
+      "receipt_sha256": "1fa89b1c19685c35559a153fdda1ab364c036c7ec84cc5e53335a45da34d56ec",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "5f238cb14504fbd11f6d17ace932fc4815dcb5d8315bb7b912d898371b92b1cd",
+        "tools/verify_archive_packet.py": "587dd027a70380e800777fed03af109405b39f07acff7590f36914de71858c5f",
+        "conductor/verification/track-09-20261219/ed-activity/source-lock.json": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+        "conductor/verification/track22-ed-labels-20261226/decision.json": "764f87b0e8883d4d6976a902565291e6d2791131c3a26a7570b86565c8e0e4ea",
+        "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+        "tools/verify_ed_editions.py": "7c684207a8983db842eb028b2219989ec3bb1c6b4f6af3adb946fdc0b116af06"
+      },
+      "run_created_at": "2026-12-26T22:49:07Z",
+      "job_completed_at": "2026-12-26T22:57:29Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52021502162,
+      "attempt": 1,
+      "job": 160846722104,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "3cea2bf6b7c99020e51123dedea1d9ce682715fe",
+      "artifact_id": 17940629872,
+      "archive_sha256": "df8a9bfb59dbf9c99759d97207dc70a5b597a68ac288ce86ef5bf252299a7529",
+      "receipt_sha256": "1db85e4573e87c827cfc9bc22f227f1e1b2dfad55042b952953dcc3ac372d17f",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "5f238cb14504fbd11f6d17ace932fc4815dcb5d8315bb7b912d898371b92b1cd",
+        "tools/verify_archive_packet.py": "587dd027a70380e800777fed03af109405b39f07acff7590f36914de71858c5f",
+        "conductor/verification/track-09-20261219/ed-activity/source-lock.json": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+        "conductor/verification/track22-ed-labels-20261226/decision.json": "764f87b0e8883d4d6976a902565291e6d2791131c3a26a7570b86565c8e0e4ea",
+        "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+        "tools/verify_ed_editions.py": "7c684207a8983db842eb028b2219989ec3bb1c6b4f6af3adb946fdc0b116af06"
+      },
+      "run_created_at": "2026-12-26T22:58:02Z",
+      "job_completed_at": "2026-12-26T23:07:28Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "care_approval": false,
+    "catalogue_exact": true,
+    "compared_runs": [
+      52014703123,
+      52014791805
+    ],
+    "decision_sha256": "764f87b0e8883d4d6976a902565291e6d2791131c3a26a7570b86565c8e0e4ea",
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 32750,
+        "expected_sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0",
+        "http_status": "200",
+        "id": "cc4",
+        "kind": "terms",
+        "observed_bytes": 32750,
+        "observed_sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0"
+      },
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 13361,
+        "expected_sha256": "b2ed005825516754a8a3337ea56c6346922add0be34cd1fc1dcf9c88951bcbbe",
+        "http_status": "200",
+        "id": "dictionary",
+        "kind": "support",
+        "observed_bytes": 13361,
+        "observed_sha256": "b2ed005825516754a8a3337ea56c6346922add0be34cd1fc1dcf9c88951bcbbe",
+        "redirects": 1
+      },
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 62191,
+        "expected_sha256": "9423b587a6aa9a06ddfab32b8c97cdc0f06596262ccc52200e9fe926c7942ff5",
+        "http_status": "200",
+        "id": "catalogue",
+        "kind": "catalogue",
+        "observed_bytes": 62191,
+        "observed_sha256": "9423b587a6aa9a06ddfab32b8c97cdc0f06596262ccc52200e9fe926c7942ff5"
+      },
+      {
+        "curl_exit": 0,
+        "exact": false,
+        "format": "XLSX",
+        "http_status": "200",
+        "id": "2022Q4",
+        "kind": "candidate",
+        "observed_bytes": 69622,
+        "observed_sha256": "ba60a501bf3fe6ae88562bc8a1413ad79e45906b1129489045d6af89ffaf6e9f",
+        "redirects": 1,
+        "resource_id": "ca781f6d-e7ee-41bc-896a-4bc0009d2efc",
+        "shape_checked": true,
+        "url_sha256": "e39af759762a33afa909b2d0b8a3b5c8d026ee562958b91eefda62330dbd0d48"
+      },
+      {
+        "curl_exit": 0,
+        "exact": false,
+        "format": "CSV",
+        "http_status": "200",
+        "id": "2023Q3",
+        "kind": "candidate",
+        "observed_bytes": 41865,
+        "observed_sha256": "bad7588a75ad1c1008284a3f639f2332ee35aa0dfbe88752d97a39e0ccc34e12",
+        "redirects": 1,
+        "resource_id": "400c41fe-9112-4023-aec3-c906393abd14",
+        "shape_checked": false,
+        "url_sha256": "e6992ddb967dc5d8932056292ea1f8b9a80dc44fb150bf155d70407248cb69a4"
+      },
+      {
+        "curl_exit": 0,
+        "exact": false,
+        "format": "CSV",
+        "http_status": "200",
+        "id": "2023Q4",
+        "kind": "candidate",
+        "observed_bytes": 43352,
+        "observed_sha256": "af1abae575c83855b75b6b19639a453359a06a4b6aaec84b32f86cb2ff787bc4",
+        "redirects": 1,
+        "resource_id": "fff38b0c-b6c3-4b73-8c4c-c43dd0d9797d",
+        "shape_checked": false,
+        "url_sha256": "0fbc11fbd2a6f70af1de59afee4d8d4b9842fc45b4031d872e0cf01e787564a6"
+      },
+      {
+        "curl_exit": 0,
+        "exact": false,
+        "format": "CSV",
+        "http_status": "200",
+        "id": "2024Q1",
+        "kind": "candidate",
+        "observed_bytes": 43448,
+        "observed_sha256": "3bb27d49cb35137d0d8779ee8cc4efd6335de1f3e3c914caa28b65cee281df9c",
+        "redirects": 1,
+        "resource_id": "ce4b7a8c-11bd-489b-bf55-fc0872dc540f",
+        "shape_checked": false,
+        "url_sha256": "4651cd4023f77de577033e1e8528406ed3afe949588f93c845a999f75dfc8249"
+      }
+    ],
+    "publication_authorised": false,
+    "redistribution_authorised": false,
+    "reference_lock_sha256": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+    "reference_period_verified": false,
+    "source": "qld-ed-editions",
+    "source_exact": false,
+    "status": "file_identity_or_format_incomplete",
+    "support_exact": true,
+    "terms_exact": true
+  }
+}
