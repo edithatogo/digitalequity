@@ -13,8 +13,12 @@ by the presence of a working example.
   at fixed hyperparameters. Check the covariance scale, independent
   reference solver, population rollups and missingness and disclosure
   rules. Keep ILOC and IARE outside the fitted sample.
-- [ ] Qualify the weighted inequality indices, tied payment ranks and
+- [~] Qualify the weighted inequality indices, tied payment ranks and
   counterfactual decompositions separately from spatial smoothing.
+  The SII, RII and Kakwani comparisons use ordered strata. The
+  [decomposition checks](../../../docs/spatial-equity.md#equity-indices)
+  require matching categories and compare a known three-factor design.
+  No factor is interpreted as a cause.
 - [ ] Quantify posterior uncertainty and require admitted source
   support, boundary reconciliation, governance and disclosure decisions
   before any application beyond the invented examples.

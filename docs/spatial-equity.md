@@ -118,3 +118,57 @@ These tests do not establish a real geography, source rights, disclosure
 clearance or model validation for policy use. Withdraw the model and
 its associated tests, verification bindings and planning records together.
 Preserve the original evidence.
+
+## Equity indices
+
+For each synthetic stratum supply the support fields above and the
+relevant values of `outcome`, `ability`, `payment`, `category` and `rate`.
+Identifiers, event counts and parent links belong only to the spatial
+example. Reject any unrecognised field to avoid dropping a hold.
+
+Use groups ordered from most to least disadvantaged for the slope
+index. Each midpoint rank is the midpoint of the stratum's cumulative
+population interval. The mean rank is one half. Fit a population-weighted
+line and report its slope (SII) and the predicted value at rank zero.
+Report the predicted rank-one to rank-zero ratio (RII) only when both
+predictions are positive. A withheld ratio is null.
+
+For Kakwani progressivity, order the rows from lowest to highest ability
+to pay. Pool equal abilities before integrating the payment concentration
+curve. Subtract the ability Gini. Swapping tied rows cannot change the
+result. For either inequality index, report how many observations were
+lost to suppression and other missingness. Any loss puts the result on
+hold. Refuse protected strata. The indices refer to the observed support.
+
+Kitagawa's decomposition requires the same categories on both sides
+with positive populations and complete support. Its composition term
+weights the change in shares by the mean rate. Its rate term weights
+the change in rates by the mean share. All three calculations use
+rational arithmetic on the submitted numbers until the final conversion
+to binary64. The precision of an input float is unchanged.
+
+### Counterfactual means
+
+For the twofold Oaxaca–Blinder calculation, use group A coefficients.
+For feature j the endowment term equals the difference in feature means
+times the group A slope. The coefficient term compares the A prediction
+at the B means with B's actual mean. Fit both groups with an intercept.
+Keep the ratio of each fitted coefficient to its column scale as a
+fraction until it has been multiplied by the mean difference. This
+prevents rounding a very small slope to zero before the multiplication.
+Reject constant columns and a residual column norm at or below
+`1e-10` during orthogonalisation of the centred, unit-length columns.
+
+The synthetic example varies infrastructure, affordability and digital
+ability over the full two-level factorial. Group A shifts their means
+by 1/8, 1/4 and -1/8. Its known slopes are 1/4, 1/4 and 1/8. The three
+endowment contributions sum to 5/64. The coefficient contribution is
+1/16. Together they explain a difference in model means of 9/64.
+These are arithmetic contributions to an invented gap. There is no
+attribution of causal effects.
+
+The numerical profile above also compares 36 designs by singular value
+decomposition. Separate tests compare the indices and decomposition
+with pairwise contrasts and both orders of replacing distributions
+and rates. The 720 designs include 634 with ties. Require 9,204 finite
+comparisons, 70 withheld ratios and 2,160 protected-input refusals.
