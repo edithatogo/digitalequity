@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kairos synthetic schedule qualification, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "dhe.kairos.schedule.v1"
+    },
+    "provider_revision": {
+      "const": "9cae22be79cd1eb103263bc1796fd174d6974378"
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "format": {
+      "const": "arrow_ipc_stream"
+    },
+    "cases": {
+      "const": 603
+    },
+    "direction": {
+      "enum": [
+        "request",
+        "reply"
+      ]
+    },
+    "rows": {
+      "type": "integer"
+    },
+    "request_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "direction": {
+          "const": "request"
+        },
+        "rows": {
+          "const": 3605
+        }
+      }
+    },
+    {
+      "properties": {
+        "direction": {
+          "const": "reply"
+        },
+        "rows": {
+          "const": 2285
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    }
+  },
+  "required": [
+    "schema_version",
+    "provider_revision",
+    "medallion_layer",
+    "epistemic_class",
+    "public_promotion_hold",
+    "format",
+    "cases",
+    "direction",
+    "rows",
+    "request_sha256",
+    "ipc_sha256"
+  ]
+}

@@ -19,13 +19,16 @@ exit log describes the recorded command only.
 ## Reproduce
 
 In a separate, clean checkout of that Kairos commit, provision Rust 1.99.1
-and the dependencies for `cargo build --locked --lib -p kairo-ecs-des`.
-Return to this repository with a fresh evidence location outside Git.
+and the pinned scheduler and Arrow features together. Use
+`cargo build --locked --lib -p kairo-ecs-des -p kairo-ecs-arrow --features kairo-ecs-arrow/polars-native`.
+Return to this repository with the [locked wheels](verification.md#complete-python-wheelhouse)
+installed and a fresh evidence location outside Git.
 
 ```sh
 set -eu
 test "$(.venv/bin/python --version)" = "Python 3.15.1"
 .venv/bin/python -I -B tests/test_track19_kairos_populate_fnq_twin.py
+.venv/bin/python -I -B tests/test_track20_schedules.py
 .venv/bin/python -I -B tests/verify_track20_kairos.py \
   --provider-root /absolute/path/to/kairos > /external/fresh-kairos-result.json
 .venv/bin/python -I -B tests/verify_track20_kairos.py \
@@ -48,6 +51,25 @@ tie-breaker used object addresses, which can vary across runs. Stable
 sorting retains enqueue order. A separate regression verifies that reusing
 and mutating a submitted event cannot change a pending dispatch or move
 the clock backwards.
+
+## Schedule messages
+
+Each direction now carries one [manifest](../tests/interop/schedules.schema.json)
+and one Arrow IPC stream. Position zero is a case header, even when
+there are no events or the dispatch budget is zero. The request header
+row gives the budget. The reply header row gives the number scheduled
+and the final clock. Event rows use positive positions and carry ticks,
+signed priority and code. Unused fields are null.
+
+The 603 cases occupy 3,605 input rows and 2,285 output rows. The runner
+checks the entire fixed input before decoding. The consumer checks both
+stream identities, the manifests, column types, row counts and order.
+It reconstructs the historical numeric fingerprints below from the
+typed rows. Those fingerprints describe the schedules independently of
+the transport. The per-message SHA-256 values in the receipt cover
+the IPC bytes. This test has no live input mode. Withdrawing the typed
+transport requires reverting the runner, consumer, schema, tests,
+provisioning and source bindings together.
 
 ## Evidence and limits on 26 December 2026 UTC
 

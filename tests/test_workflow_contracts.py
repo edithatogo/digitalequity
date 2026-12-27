@@ -389,7 +389,18 @@ class MaintenanceProfileTests(unittest.TestCase):
 
     def test_kairos_step_refuses_success_with_incomplete_or_unbound_receipt(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
-        steps = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]["kairos-parity"]["steps"]
+        packet = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for path in ("tests/interop/schedules.schema.json", "tests/test_track20_schedules.py",
+                     "tests/verify_track20_cohort.py", "tests/interop/kairos.rs"):
+            self.assertIn(path, packet["on"]["pull_request"]["paths"])
+        steps = packet["jobs"]["kairos-parity"]["steps"]
+        prep, = [s for s in steps if "test_track20_schedules.py" in s.get("run", "")]
+        self.assertNotIn("if", prep)
+        self.assertNotIn("continue-on-error", prep)
+        stages = ["tests/verify_track20_cohort.py --wheel-pins", "--only-binary=:all: --require-hashes",
+                  "tests/test_track20_schedules.py", "-p kairo-ecs-arrow", "kairo-ecs-arrow/polars-native"]
+        locations = [prep["run"].index(step) for step in stages]
+        self.assertEqual(locations, sorted(locations))
         check, = [s["run"] for s in steps if "verify_track20_kairos.py" in s.get("run", "")]
         for output in ("{}", '{"status":', '{"status":"passed","cases":603}'):
             with self.subTest(output=output), tempfile.TemporaryDirectory() as temp:
