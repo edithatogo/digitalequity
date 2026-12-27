@@ -122,3 +122,47 @@ described in the [verification guide](verification.md). Withdraw the
 comparison, tests, plan entry and verification bindings together.
 No actual game, joint distribution, intervention, empirical effect,
 CARE decision or policy recommendation is established.
+
+## Timing the hypothetical studies
+
+[Check the choice to stop](../tests/verify_track23_timing.py) after the
+paired game comparison. The following calculation applies only to the
+two fixed examples above. Require the exact 17,105-byte output. Bind the
+provider evidence, both games and scientific holds to the accepted value
+digest. Recheck the consuming revision and all 23 source bindings against
+the checkout. Reject a one-bit alteration at every byte position. Retain the output and the
+execution log even if the timing comparison fails.
+
+At either first observation a policy can choose one of two actions
+or take another observation and specify one of four possible response
+rules. This gives 36 policies that sample first and two that stop
+immediately. Enumerate all 38 in each game. Evaluate every path forward
+under the four equal prior masses. The first observation identifies the
+correct pair three quarters of the time. The second reveals
+the parity of the state number, starting at zero. No random draw is
+needed.
+
+Use [Dapane](dapane-runtime.md) to price each distinct charge stream
+and the value of one unit paid at the start of year three. Use a 5%
+test rate. The first study requires eight units today. Each of its two
+outcomes has probability one half. A second study takes 16 more units
+a year later, so the expected second charge is zero, eight or 16.
+Compare the three fixed prefixes with the gross Voiage results. Check
+that the adaptive rule attains the highest net score over all 38
+possibilities. Perform every comparison with exact fractions and
+repeat the five native valuations. No dollar, health or service
+interpretation follows.
+
+With the pinned Dapane environment active and the earlier comparison
+in `$evidence`, use a fresh destination.
+
+```sh
+.venv/bin/python --version
+.venv/bin/python -I -B tests/test_track23_timing.py
+bash tests/interop/record_parity.sh "$evidence/track20-study-timing.json" stdout \
+  .venv/bin/python -I -B tests/verify_track23_timing.py \
+  --linked "$evidence/track20-linked.json"
+```
+
+To withdraw this comparison remove only the additional timing reader,
+tests, job steps and active bindings. Retain the earlier controls.
