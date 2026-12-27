@@ -353,7 +353,7 @@
     },
     {
       "path": "tools/prepare_medallion_registration.py",
-      "sha256": "7f76960815af2103303b37196eb07ab65dc71a63e3f228776e3c85e7dbeded99"
+      "sha256": "ebaed70ccc9866947f2ca9895a5269bd1de6bc4b7ce57afc16e819f2528d44c0"
     },
     {
       "path": "tools/priority_links.py",

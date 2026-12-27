@@ -76,5 +76,88 @@ class RegistrationTests(unittest.TestCase):
             health_source_ids(duplicate, requirements)
 
 
+class PublicReadbackTests(unittest.TestCase):
+    def test_only_the_reviewed_paths_are_silver_candidates(self):
+        from tools import prepare_medallion_registration as check
+
+        result = check.public_plan()
+        self.assertEqual(result["roles"], {
+            "abs": {"materialised_derivative": 18, "supporting_evidence": 10, "reconciliation_evidence": 1},
+            "adii": {"materialised_derivative": 2, "supporting_evidence": 6}})
+        self.assertEqual(result["paths"], 37)
+        self.assertEqual(result["distinct_file_digests"], 36)
+        self.assertEqual(result["distinct_candidate_digests"], 19)
+        self.assertEqual(result["candidate_files"], 20)
+        self.assertFalse(result["catalogue_registration"])
+        for k in ("originals_verified", "producer_closure_verified", "native_dhe_qualification",
+                  "scientific_admission_granted", "publication_authorised", "adii_sa3_allocation"):
+            self.assertIs(result[k], False)
+        self.assertNotIn("paths_by_role", result)
+
+    def test_manifest_and_purpose_must_agree_even_when_totals_match(self):
+        from tools import prepare_medallion_registration as check
+        import json
+
+        packet = json.loads(check.PACKET.read_bytes())
+        editions = json.loads(check.PUBLIC_RELEASE.read_bytes())["releases"]
+        self.assertEqual(check.reconcile_public(packet["public_releases"], editions)["paths"], 37)
+        for index in range(2):
+            for field in ("repository", "revision", "license", "kind"):
+                changed = copy.deepcopy(packet["public_releases"])
+                changed[index][field] = "other"
+                with self.assertRaises(ValueError):
+                    check.reconcile_public(changed, editions)
+            for field in ("candidate_layer", "purpose", "path", "sha256", "bytes", "storage", "oid"):
+                changed = copy.deepcopy(packet["public_releases"])
+                docs = changed[index]["files"]
+                a, b = [next(i for i, row in enumerate(docs) if row["candidate_layer"] == label)
+                        for label in (None, "silver")]
+                if docs[a][field] == docs[b][field]:
+                    docs[a][field] = "invalid"
+                else:
+                    docs[a][field], docs[b][field] = docs[b][field], docs[a][field]
+                with self.assertRaises(ValueError):
+                    check.reconcile_public(changed, editions)
+            for mutation in ("omit", "repeat"):
+                changed = copy.deepcopy(packet["public_releases"])
+                docs = changed[index]["files"]
+                if mutation == "omit":
+                    docs.pop()
+                else:
+                    docs.append(copy.deepcopy(docs[0]))
+                with self.assertRaises(ValueError):
+                    check.reconcile_public(changed, editions)
+        for changed in ([], packet["public_releases"] * 2, packet["public_releases"][:1]):
+            with self.assertRaises(ValueError):
+                check.reconcile_public(changed, editions)
+
+    def test_public_readback_does_not_silently_ignore_a_requested_receipt(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        from unittest.mock import patch
+        from tools import prepare_medallion_registration as check
+
+        args = ["prepare", "--check-public-readback", "first", "--check-public-readback", "second"]
+        with (patch.object(sys, "argv", args), patch.object(check, "check_public_readback") as reader,
+              redirect_stderr(StringIO()), self.assertRaises(SystemExit) as err):
+            check.main()
+        self.assertEqual(err.exception.code, 2)
+        reader.assert_not_called()
+
+    def test_public_readback_rejects_substitute_evidence_and_drift(self):
+        from tools import prepare_medallion_registration as check
+        import tempfile
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "invented.json"
+            fixture.write_text('{"kind": "native_support_readback", "status": "passed"}')
+            with self.assertRaises(ValueError):
+                check.check_public_readback(fixture)
+            for name in ("PACKET", "PUBLIC_RELEASE", "PAIRED_RUNS"):
+                with self.subTest(name=name), patch.object(check, name, fixture), self.assertRaises(ValueError):
+                    check.public_plan()
+
+
 if __name__ == "__main__":
     unittest.main()

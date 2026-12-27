@@ -2758,6 +2758,18 @@ class MaintenanceProfileTests(unittest.TestCase):
                      "tools/qualify_native_suite.py", "tools/verify.py",
                      "tests/test_temporal_graph.py", "tests/verify_track26_projection.py"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        readback, = [s for s in steps if "tools/native_support.py --offline" in s.get("run", "")]
+        handoff, = [s for s in steps if "--check-public-readback" in s.get("run", "")]
+        self.assertLess(steps.index(readback), steps.index(handoff))
+        self.assertEqual(handoff["if"], "github.event_name == 'workflow_dispatch'")
+        self.assertIn("set -euo pipefail", handoff["run"])
+        self.assertIn('tools/prepare_medallion_registration.py --check-public-readback '
+                      '"$evidence/native-support-readback.json"', handoff["run"])
+        self.assertIn('> "$evidence/registration-readback.json"', handoff["run"])
+        for path in ("tools/prepare_medallion_registration.py", "tests/test_prepare_medallion_registration.py",
+                     "conductor/verification/public-replay-20261226/actions.json",
+                     "conductor/verification/track-21-20261223/medallion-registration-handoff.json"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
         report, = [s for s in steps if "tools/adii_context.py --offline" in s.get("run", "")]
         self.assertEqual(report["if"], "github.event_name == 'workflow_dispatch'")
         script = report["run"]
