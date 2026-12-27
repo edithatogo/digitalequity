@@ -67,6 +67,9 @@ passing interop parity receipt verified).
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
+  - [~] Check the 603 schedules through typed Arrow IPC in both
+    directions with versioned manifests. Preserve exact dispatch order
+    and the earlier independent input and result fingerprints.
   [Household fitting](../../../docs/household-fitting.md) checks the local
   count margins, convergence and integer allocation before a provider
   comparison. Preserve distinct integerisation policies.
