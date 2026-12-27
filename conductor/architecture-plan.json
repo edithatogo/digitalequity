@@ -93,7 +93,7 @@
       "gap_id": "GAP-02",
       "title": "Clinical facilities, workforce and care access",
       "status": "archived",
-      "metadata_status": "completed",
+      "metadata_status": "archived",
       "spec_path": "archive/track_02_care_access_20261214/spec.md",
       "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "pr_ids": [

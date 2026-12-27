@@ -237,6 +237,41 @@ class HistoricalSourceTests(unittest.TestCase):
 
 
 class ContinuationRegistryTests(unittest.TestCase):
+    def test_queue_has_one_owner_and_matches_each_metadata_file(self):
+        plan = json.loads((BASE / "architecture-plan.json").read_bytes())
+        queue = (BASE / "stacked-prs.md").read_text().splitlines()
+        ids = [s["id"] for s in plan["pull_request_slices"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        rows = [[field.strip() for field in r.split("|")[1:-1]] for r in queue if r.startswith("| TRACK-")]
+        self.assertCountEqual([r[0] for r in rows], ids)
+        positions = {key: (needs, detail) for key, _, needs, detail in rows}
+        owners = {t["id"] for t in plan["tracks"]}
+        self.assertEqual(len(owners), len(plan["tracks"]))
+        self.assertEqual(owners, {s["track_id"] for s in plan["pull_request_slices"]})
+        for track in plan["tracks"]:
+            with self.subTest(track=track["id"]):
+                folder = (BASE / track["plan_path"]).parent
+                owner = json.loads((folder / "metadata.json").read_bytes())
+                self.assertEqual(owner["display_id"], track["id"])
+                # The archive can preserve a completed execution status.
+                # Compare the metadata field with the actual lifecycle.
+                self.assertEqual(track["metadata_status"], owner["status"])
+                self.assertEqual(folder.parent == BASE / "archive", owner["status"] == "archived")
+                parts = [s for s in plan["pull_request_slices"] if s["track_id"] == track["id"]]
+                self.assertCountEqual(track["pr_ids"], [s["id"] for s in parts])
+                self.assertEqual(owner["planned_pr_count"], len(parts))
+                for part in parts:
+                    with self.subTest(package=part["id"]):
+                        needs, detail = positions[part["id"]]
+                        # A first package can list track-level prerequisites.
+                        expected = part["depends_on"] or track["depends_on"]
+                        self.assertCountEqual([] if needs == "Independent" else needs.split(", "), expected)
+                        if re.match(r"TRACK-0[0-6](?:-|$)", track["id"]):
+                            self.assertEqual(part["status"], "completed")
+                            self.assertEqual(detail, f'[Plan](./{track["plan_path"]})')
+                        else:
+                            self.assertEqual(detail.split(";", 1)[0].split()[0], part["status"])
+
     def test_public_queue_matches_owning_plans(self):
         plan = json.loads((BASE / "architecture-plan.json").read_bytes())
         registry = (BASE / "tracks.md").read_text()

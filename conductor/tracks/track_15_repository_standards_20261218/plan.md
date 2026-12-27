@@ -4,6 +4,14 @@ Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice
 owns one concrete contract and retains independent evidence. Mark only executed
 and verified work complete.
 
+## Registry review on 28 December 2026
+
+- [~] Reconcile the current [register](../../stacked-prs.md) and
+  [roadmap](../../roadmap.md) with each package's own status. Check
+  archived records and active work against the same inventory.
+  Verify each dependency list and each status or archived plan link.
+  Preserve prior reviews and the separate operational requirements.
+
 ## Current reception, 26 and 27 December 2026
 
 This [readback](../../verification/operational-readback-20261226/README.md)

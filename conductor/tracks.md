@@ -91,7 +91,7 @@ estimate effects only when its evidence gates pass.
   PR-6 is complete for the [catalogue and native profiles](./verification/native-reception-20261226/README.md)
   at two verified revisions. PR-5 remains open for operational acceptance.
 
-## Planned public-data frontier — Australia-first (22 December 2026)
+## Australian public data, providers and methods
 
 Sequenced in [roadmap.md](./roadmap.md). Active scope is **Australia only**
 and **public/open data only** (zero external outreach). Standalone `mchs` NWAU
@@ -136,10 +136,10 @@ fourth Rust tier in `src/medallion.rs` yet).
   has a local comparison only. Stage A remains open.
 - [~] **TRACK-21 — Rust-first runtime convergence, packaging, and real public-data execution** —
   [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).
-  Unified `pyproject.toml` + `uv.lock`, reviewed Track 15 admission for
-  `dhe::logging` CLI flags and `conductor-cycle.yml`, real `TRACK-16` public
-  archive Bronze→Silver→Gold execution, `dhe::tabular` Arrow/Parquet wiring, and
-  live PMTiles/DuckDB-Wasm Atlas.
+  The [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md)
+  records the unified wheel set, CLI logging, tabular replay and offline
+  atlas checks. The controller workflow is deferred. Real Track 16
+  execution still requires qualified originals and terms.
 - [~] **TRACK-22 — Expanded public Australian datasets (AU-only, zero outreach)** —
   [index](./tracks/track_22_expanded_public_australian_datasets_20261223/index.md).
   ACMA RRL/Radcomms snapshots, Ookla Open Data (non-commercial gated), ABS
@@ -174,7 +174,7 @@ Both tracks began at the planning stage. The entries below record subsequent wor
 ## Verified continuation results
 
 The [19 December review](./verification/continuation-20261219/review.md)
-covers the seven open tracks. The
+covers the seven tracks open at the time. The
 [per-slice decisions](./verification/continuation-20261219/dispositions.json)
 link the accepted checks and the evidence still needed for each open item.
 

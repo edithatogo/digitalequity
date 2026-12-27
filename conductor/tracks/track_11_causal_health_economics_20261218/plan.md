@@ -292,9 +292,19 @@ ICER or value-of-information estimate.
   and null effect, QALY and ICER outputs. Recommended next public-data step:
   `PR-2a` (national AIHW HPF76 SA3 suppression audit, IHACPA NEP26
   scenario-only threshold framing, and agent-reviewed governance freeze).
-- [ ] Public-data-first follow-on sequencing (22 December 2026): standalone
-  `mchs` NWAU is deprecated in favour of `dapane` (`providers/mchs/`).
-  `PR-2a`, `dapane` integration, and `voiage` scenario-tagged VOI are planned
-  in [`TRACK-17`](../track_17_dapane_voiage_decision_analytics_20261222/index.md)
-  and [roadmap.md](../../roadmap.md); `TRACK-11` empirical holds remain
-  unchanged.
+- [x] Route the 22 December follow-on to
+  [Track 17](../track_17_dapane_voiage_decision_analytics_20261222/plan.md).
+  Its [PR-2a receipt](../../verification/track-17-20261222/pr1-dapane-and-pr2a.json)
+  covers synthetic HPF76 suppression checks, NEP26 scenario framing
+  and the three protocol choices. Dapane supersedes standalone
+  `mchs`. The [current provider checks](../../verification/track20-stage-b1/README.md)
+  cover Dapane and Voiage on bounded examples.
+
+## Evidence status on 28 December 2026
+
+The [two health intake attempts](../../verification/track25-observation-selection-20261227/README.md)
+did not recover the required originals and terms. Keep all nine
+causal and eight economic gates unresolved. Neither the
+[shutdown comparison](../../verification/track23-shutdown-20261228/README.md)
+nor the [synthetic decisions](../../verification/track23-timing-20261228/README.md)
+provide an observed treatment effect or a project cost.
