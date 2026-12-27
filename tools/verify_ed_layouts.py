@@ -80,7 +80,30 @@ SHEET = "xl/worksheets/sheet1.xml"
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
-def literal_sheet(raw):
+def plain_text(node):
+    if (len(node) != 1 or node[0].tag != NS + "t" or len(node[0])
+            or (node.text or "").strip() or (node[0].tail or "").strip()):
+        raise ValueError("ambiguous string")
+    return node[0].text or ""
+
+
+def shared_literals(archive):
+    """Compare this table with the one the pinned reader actually resolved."""
+    types = ET.fromstring(archive.read("[Content_Types].xml"))
+    kind = "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"
+    parts = [child.get("PartName") for child in types if child.get("ContentType") == kind]
+    path = "xl/sharedStrings.xml"
+    if not parts and path not in archive.namelist():
+        return []
+    if parts != ["/" + path]:
+        raise ValueError("unexpected string table")
+    table = ET.fromstring(archive.read(path))
+    if table.tag != NS + "sst" or any(item.tag != NS + "si" for item in table):
+        raise ValueError("unexpected string table")
+    return [plain_text(item) for item in table]
+
+
+def literal_sheet(raw, shared):
     """Check the stored coordinates and values before a reader can collapse them."""
     from openpyxl.utils import get_column_letter
 
@@ -105,17 +128,20 @@ def literal_sheet(raw):
             kind = cell.get("t", "n")
             if kind not in {"n", "s", "str", "inlineStr", "b", "d"} or len(cell) > 1:
                 raise ValueError("literal cells only")
+            if (cell.text or "").strip() or any((child.tail or "").strip() for child in cell):
+                raise ValueError("mixed literal content")
             if len(cell) == 0:
                 if kind not in {"n", "inlineStr"}:
                     raise ValueError("missing literal")
                 continue
             value = cell[0]
             if kind == "inlineStr":
-                if (value.tag != NS + "is" or len(value) != 1
-                        or value[0].tag != NS + "t" or len(value[0])):
+                if value.tag != NS + "is":
                     raise ValueError("inline text")
+                plain_text(value)
             elif (value.tag != NS + "v" or len(value)
-                  or (kind == "s" and not re.fullmatch(r"0|[1-9][0-9]*", value.text or ""))
+                  or (kind == "s" and (not re.fullmatch(r"0|[1-9][0-9]*", value.text or "")
+                                       or int(value.text) >= len(shared)))
                   or (kind == "b" and value.text not in {"0", "1"})):
                 raise ValueError("literal value")
     if (sum(1 for _ in root.iter(NS + "row")) != len(data)
@@ -132,7 +158,8 @@ def workbook_layout(report, raw, period):
         items = archive.infolist()
         if len(items) > 128 or sum(x.file_size for x in items) > 16 * 1024 * 1024:
             return {**report, "error": "workbook_limit"}
-        literal_sheet(archive.read(SHEET))
+        shared = shared_literals(archive)
+        literal_sheet(archive.read(SHEET), shared)
     book = load_workbook(BytesIO(raw), read_only=True, data_only=False, keep_links=False)
     try:
         if len(book.sheetnames) != 1 or len(book.worksheets) != 1:
@@ -140,6 +167,8 @@ def workbook_layout(report, raw, period):
         sheet = book.worksheets[0]
         if sheet.sheet_state != "visible" or sheet._worksheet_path != SHEET:
             return {**report, "error": "hidden_or_unchecked_sheet"}
+        if sheet._shared_strings != shared:
+            raise ValueError("changed shared text")
         sheet.reset_dimensions()
         return columns(report.copy(), sheet.iter_rows(values_only=True), period)
     finally:

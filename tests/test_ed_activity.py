@@ -184,6 +184,53 @@ class EditionLayoutTests(unittest.TestCase):
                     self.assertNotIn("8742348912", str(result))
                     self.assertNotIn("private", str(result))
 
+    def test_shared_text_must_be_literal_and_survive_readback(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from zipfile import ZipFile
+        import openpyxl
+        from tools import verify_ed_layouts as check
+
+        names = ["x" + str(i) for i in range(15)]
+        doc = openpyxl.Workbook()
+        doc.active.append(names)
+        doc.active.append(["a", "b", "Dec-22"] + ["x"] * 12)
+        source = BytesIO()
+        doc.save(source)
+        doc.close()
+
+        def shared(xml, address="C2", part="xl/sharedStrings.xml", index="0"):
+            out = BytesIO()
+            with ZipFile(source) as book, ZipFile(out, "w") as dest:
+                for member in book.namelist():
+                    raw = book.read(member)
+                    if member == "[Content_Types].xml":
+                        extra = (f'<Override PartName="/{part}" ContentType="application/vnd.openxmlformats-'
+                                 'officedocument.spreadsheetml.sharedStrings+xml"/>')
+                        raw = raw.replace(b"</Types>", extra.encode() + b"</Types>")
+                    if member == "xl/worksheets/sheet1.xml":
+                        text = "Dec-22" if address == "C2" else "x0"
+                        cell = f'<c r="{address}" t="inlineStr"><is><t>{text}</t></is></c>'.encode()
+                        self.assertEqual(raw.count(cell), 1)
+                        raw = raw.replace(cell, f'<c r="{address}" t="s"><v>{index}</v></c>'.encode())
+                    dest.writestr(member, raw)
+                dest.writestr(part, '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                                    f'<si>{xml}</si></sst>')
+            return out.getvalue()
+
+        literal = "<t>Dec-22</t>"
+        with patch.object(check.ed, "HEADER", check.files.digest(",".join(names).encode())):
+            for data in (shared(literal), shared("<t>x0</t>", "A1")):
+                self.assertTrue(check.describe("2022Q4", data)["structure_match"])
+            for data in (shared("<t>Nov-22</t>"), shared("<t>Decx005F_-22</t>"),
+                         shared("<t>x005F_x0</t>", "A1"), shared("<t>private</t>" + literal),
+                         shared(literal + "<f>private</f>"), shared("<t>Dec-</t><r><t>22</t></r>"),
+                         shared(literal, part="xl/other.xml"), shared(literal, index="-1"),
+                         shared(literal, index="1")):
+                info = check.describe("2022Q4", data)
+                self.assertFalse(info["structure_match"])
+                self.assertNotIn("private", str(info))
+
     def test_parse_only_after_seven_exact_replays(self):
         from tools import verify_ed_layouts as check
         from unittest.mock import patch

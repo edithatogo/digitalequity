@@ -435,8 +435,10 @@ Use the locked workbook reader and one visible, unmerged worksheet.
 Check coordinates in the stored XML before reading any rows. Require
 consecutive row numbers and unique columns in increasing order within
 their own row. Accept only literal cells. Reject formulas, error cells,
-ambiguous values and workbook warnings. Suppress diagnostic text from
-the reader. Reject a directory with more than 128
+ambiguous values and workbook warnings. Accept only plain text in the
+standard shared string table. Compare it to the entire table resolved
+by the pinned reader and reject any text change. Suppress diagnostic
+text from the reader. Reject a directory with more than 128
 entries or 16 MiB in uncompressed members. For CSVs require strict UTF-8,
 an optional initial byte-order mark and a single LF or CRLF header line
 with at most 8,192 bytes before the terminator. Limit each table to
