@@ -50,13 +50,24 @@ are verified. Do not infer new results from historical reference counts.
   Test both full frame sizes, null flags and precision at zero. No health
   reader, real replay or release is enabled by this software check.
 
+- [x] Check [selection from the two observation frames](../../../tools/study01_health.py)
+  in memory on invented records. Fix both code lists before reading
+  values. Keep FNQ and national results separate, match the regional
+  rows and direct national references across runs, and account for
+  exclusions. The [selection checks](../../verification/track25-observation-selection-20261227/README.md)
+  also cover the complete companion dimensions. A passing check
+  cannot replace upstream validation, independent source-cell review
+  or the two authorised runs.
+
 Full replay requires the exact admitted HPF76 and PHC19 archives and
 terms snapshots, the locked ABS and ADII inputs, and approved source
 intake/readback receipts. Preserve FNQ-before-national execution and
 the separate source-rights and publication holds.
 
 - [!] The [original AIHW intake](https://github.com/edithatogo/digitalequity/actions/runs/51924994433/job/160540856703)
-  received four HTTP 403 responses. Regenerate FNQ then national health
+  and the [next-day repeat](../../verification/track25-observation-selection-20261227/README.md#health-source-check-on-27-december)
+  each received four HTTP 403 responses. Both used the same request
+  step and packet. Regenerate FNQ then national health
   inputs only after exact archive and terms recovery, approved readback
   and source-cell, denominator and sensitivity review.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
@@ -75,11 +86,21 @@ Prerequisites: `TRACK-25-PR-1`, `TRACK-17-PR-2`.
 The [conditional portfolio](./portfolio/README.md) proposes six separate
 protocols. Its [feasibility record](./portfolio/feasibility.json) binds
 the candidate rules, prerequisites and open evidence requirements.
-No study has permission to estimate empirical causal or economic results.
+The [receiving decision](../../verification/track-25-20261226/pr4-portfolio-decision.json)
+records three independent reviews, the corrected evidence bindings and
+the eleven required checks for #167. The decision covers the protocols
+and feasibility record. The [combined decision](../../verification/track25-portfolio/README.md)
+also verifies the two exercises below. No study has permission to
+estimate empirical causal or economic results.
 
-- [~] Exercise [Study 02 classification arithmetic](../../../docs/study02-feasibility.md)
+- [x] Exercise [Study 02 classification arithmetic](../../../docs/study02-feasibility.md)
   on invented month counts and score ranks only. Check common and
   available pairs, sensitivity, missing weights and full-frame bounds.
   Keep the boundary, operating service, journey and connectivity holds.
-- [~] Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite.
-- [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [x] Test [Study 03 break-even capital costs](../../../docs/study03-thresholds.md) and forgone value on an
+  invented one-year project. Compare the same independent joint states
+  under full resource costs and half recovery. Keep payer cash separate.
+  Require held-out comparisons and preserve the decision against empirical
+  EVSI and net sampling benefit.
+- [x] Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite.
+- [x] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.

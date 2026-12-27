@@ -51,14 +51,23 @@ It qualifies these projections only.
    fixed invented population and diary. The [consumer manifest](../tests/interop/diary.schema.json)
    binds this input, the hourly time step and the four-column IPC
    projection under JSON Schema 2020-12. Use its digest as the run ID.
-   The [provider runner](../tests/interop/diary.rs) reads the stream,
-   submits one event per slot and writes the dispatched event log with
+   Send the canonical UTF-8 JSON, a single newline and the Arrow
+   stream together. The [native reader](../tests/interop/diary.rs)
+   accepts at most 65,536 bytes. It checks both reviewed hashes
+   before decoding or scheduling. It rejects any command-line
+   argument, including a caller-supplied run ID. Nine refusal cases per
+   replay cover those arguments, holds, publication authority, number
+   types, framing, truncation, changed bytes and trailing content.
+   The reader submits one event per slot and writes the event log with
    the native Polars Arrow writer. Locations home, school, work and
    shared space use codes 1 to 4. Preserve place identity in the
    payload reference. The native record constructor returns a v1 record.
    Validate it before selecting the v2 column layout. Check the
    provider's v2 contract and read the frame back before writing.
-7. Read the stream independently with PyArrow. Check the types, order and
+7. Check the [dispatch reply](household-occupancy.md#native-dispatch-messages)
+   against the exact diary request, provider, event schema, row count
+   and stream digest. Read the entire payload in PyArrow and require
+   the reviewed event stream hash. Check the types, order and
    all 14 fields on 300 records. For hour *t* and agent *i*, the row is
    (100t+i) and the insertion sequence is (3i+t), both zero based.
    Both event ID fields equal that sequence on this pin. At time zero
@@ -72,6 +81,33 @@ and native stream digest detect byte drift across both replays.
 The consumer projection carries no general permission to export diaries
 or to read arbitrary Syspop files. The older 603-schedule check remains
 independent.
+
+## Typed household calls
+
+Each replay makes 36 calls to two locked providers. Ten row fits,
+ten column fits and thirteen seeded integerisations use Populate.
+Syspop builds two populations and one activity diary. An independent
+trace of the original direct calls fixes the ordered method and the
+canonical SHA-256 digests of the arguments and result of every call.
+The SHA-256 of that full sequence is
+`6a9519fb260ae9a4a6c6953f3d06cdb3ea4bb15d0acb8f4acb845c8c5f71eade`.
+
+On the consumer side, each request and reply has a canonical JSON
+[manifest](../tests/interop/households.schema.json), a line feed and
+one Arrow IPC stream. Its batch represents arrays and ordered object
+keys with explicit child counts and separate scalar types. The
+[adapter](../tests/interop/households.py) reads the stream back,
+checks the provider revision and lock against the method, and compares
+the received value with the original before use. Replies must name the
+matching request. The existing PyO3 entry points still take JSON and
+primitive arguments. The adapter translates only at those calls.
+
+All transport envelopes keep a public promotion hold. The provider's
+internal protected-strata flag independently determines whether a
+synthetic population may enter the diary comparison. A successful
+round trip confers no eligibility for publication or calibration.
+The receipt carries the sequence digest and the source hashes.
+The raw exchanges are transient.
 
 ## Reproduction
 
@@ -95,6 +131,7 @@ CARGO_TARGET_DIR="$evidence/provision" CARGO_PROFILE_DEV_DEBUG=0 RUSTUP_TOOLCHAI
   --features kairo-ecs-arrow/polars-native --manifest-path "$providers/kairos/Cargo.toml"
 
 export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
+.venv/bin/python -I -B tests/test_track20_households.py -v
 bash tests/interop/record_parity.sh "$evidence/cohort.json" stdout \
   .venv/bin/python -I -B "$driver" --provider-root "$providers" --kairos-root "$providers/kairos"
 .venv/bin/python -I -B "$driver" --check-receipt "$evidence/cohort.json"

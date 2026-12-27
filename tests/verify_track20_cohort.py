@@ -25,6 +25,10 @@ DIARY_SCHEMA = HERE.parent / "interop/diary.schema.json"
 sys.path[:0] = [str(ROOT), str(HERE.parent)]
 import verify_track20_kairos as kairos
 from frontier import kairos_populate_fnq_twin as twin
+from interop import dispatch
+from interop import households as wire
+
+TRACE = "6a9519fb260ae9a4a6c6953f3d06cdb3ea4bb15d0acb8f4acb845c8c5f71eade"
 
 PINS = {
     "populate": ("677760ec781889c6d6b6b6cc4a09969dab4b9602",
@@ -84,17 +88,17 @@ def build(name, root, target):
     return module
 
 
-def fits(pop, rows, margins, total, *, protected=False, limit=100):
-    config = encode(dict(schema_version=1, max_iterations=limit, seed=SEED, tolerance=1e-9,
-                         total_population_target=total, protected_strata_present=protected))
+def fits(pop, rows, margins, total, *, trace, protected=False, limit=100):
+    config = dict(schema_version=1, max_iterations=limit, seed=SEED, tolerance=1e-9,
+                  total_population_target=total, protected_strata_present=protected)
     dims = [dict(dimensions=[dim], targets=[dict(keys=[k], target=n) for k, n in items.items()])
             for dim, items in margins.items()]
     columns = dict(n_rows=len(rows), cardinalities={k: len(v) for k, v in margins.items()},
                    columns={k: [list(v).index(r[k]) for r in rows] for k, v in margins.items()})
     targets = [dict(dimension=k, targets=list(v.values())) for k, v in margins.items()]
     return [
-        json.loads(pop.synthesize_ipf_json(encode(rows), encode(dims), config)),
-        json.loads(pop.synthesize_ipf_columnar_json(encode(columns), encode(targets), config)),
+        wire.call(PINS, trace, pop, "synthesize_ipf_json", rows, dims, config),
+        wire.call(PINS, trace, pop, "synthesize_ipf_columnar_json", columns, targets, config),
     ]
 
 
@@ -106,7 +110,7 @@ def verify_fit(result, expected, protected):
     check(all(abs(w - exact) <= 1e-8 for w, exact in zip(weights, expected, strict=True)), "cell mismatch")
 
 
-def household_checks(pop):
+def household_checks(pop, trace):
     # Closed-form product margins are independent of either implementation's sweeps.
     parts = {
         "age_band": dict(zip(("0_14", "15_24", "25_64", "65_plus"), (220, 130, 1050, 400))),
@@ -127,24 +131,23 @@ def household_checks(pop):
         check([c["dimensions"] for c in local] == rows
               and [c["household_count"] for c in local] == counts, "largest remainder mismatch")
         margins = {d: {k: n * v / sum(m.values()) for k, v in m.items()} for d, m in parts.items()}
-        for fitted in fits(pop, rows, margins, n):
+        for fitted in fits(pop, rows, margins, n, trace=trace):
             verify_fit(fitted, expected, False)
-            raw = encode(fitted["weights"])
-            trs = json.loads(pop.integerize_trs_json(raw, SEED))
+            trs = wire.call(PINS, trace, pop, "integerize_trs_json", fitted["weights"], SEED)
             check(sum(trs) == n and all(type(c) is int and int(w) <= c <= math.ceil(w)
                                         for c, w in zip(trs, fitted["weights"], strict=True)), "TRS total")
             tested.append([n, fitted, trs, counts])
 
     sparse = [dict(a=a, b=b) for a, b in (("x", "m"), ("x", "n"), ("y", "n"))]
     margins = dict(a=dict(x=6, y=4), b=dict(m=2, n=8))
-    for fit in fits(pop, sparse, margins, 10):
+    for fit in fits(pop, sparse, margins, 10, trace=trace):
         verify_fit(fit, [2, 4, 4], False)
         tested.append(fit)
     for subset, limit in [(sparse, 1), (sparse[::2], 4)]:
-        for fit in fits(pop, subset, margins, 10, limit=limit):
+        for fit in fits(pop, subset, margins, 10, trace=trace, limit=limit):
             check(fit["receipt"]["converged"] is False, "false convergence")
             tested.append(fit)
-    check(json.loads(pop.integerize_trs_json("[1.9,2.1,1.9,2.1]", SEED)) == [1, 2, 2, 3],
+    check(wire.call(PINS, trace, pop, "integerize_trs_json", [1.9, 2.1, 1.9, 2.1], SEED) == [1, 2, 2, 3],
           "seeded TRS drift")
     return stamp(tested)
 
@@ -172,10 +175,45 @@ def event_schema():
     ])
 
 
-def compare_events(raw, key, slots):
-    import pyarrow as pa
+DIARY_RUN = "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a"
+EVENT_STREAM = "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338"
+NATIVE_REFUSALS = 9
 
-    result = pa.ipc.open_stream(raw).read_all()
+
+def diary_header(manifest):
+    header = encode(manifest).encode()
+    check(digest(header) == DIARY_RUN, "unexpected diary manifest")
+    return header
+
+
+def refuse_changed_diaries(binary, manifest, payload):
+    header = diary_header(manifest)
+
+    def packet(**changes):
+        return encode({**manifest, **changes}).encode() + b"\n" + payload
+
+    original = packet()
+    bad = [
+        ([DIARY_RUN], original),  # a caller cannot supply the identity
+        ([], packet(public_promotion_hold=True)),
+        ([], packet(publication_authorised=True)),
+        ([], packet(seed=42.0)),
+        ([], header + payload),
+        ([], original[:-1]),
+        ([], original + b"\x00"),
+        ([], original[:-1] + bytes([original[-1] ^ 1])),
+        ([], original + payload),
+    ]
+    check(len(bad) == NATIVE_REFUSALS, "diary refusal count")
+    for args, content in bad:
+        process = subprocess.run([binary, *args], input=content, capture_output=True)
+        check(process.returncode == 1 and not process.stdout
+              and process.stderr == b'Error: "unverified diary"\n', "diary refusal failed")
+
+
+def compare_events(message, key, slots):
+    raw, result = dispatch.unpack(message, key, dispatch.EVENT, len(slots))
+    check(key == DIARY_RUN and digest(raw) == EVENT_STREAM, "unexpected native diary response")
     check(result.schema.equals(event_schema(), check_metadata=True) and result.num_rows == 300, "unexpected log")
     # All 100 agents are present at tick zero. Each hour ties break in insertion order.
     events = result.to_pylist()
@@ -187,7 +225,7 @@ def compare_events(raw, key, slots):
                             entity_id_index=agent, entity_id_gen=0, time_ticks_hi=0, time_ticks_lo=tick,
                             time_scale="ticks", priority=0, sequence=seq, event_kind=f"custom:{slot['location_code']}",
                             status="dispatched", payload_ref=slot["location_id"]), "dispatched event mismatch")
-    return stamp(events)
+    return digest(raw), stamp(events)
 
 
 def schedule_diary(population, diary, binary):
@@ -209,12 +247,16 @@ def schedule_diary(population, diary, binary):
     spec = json.loads(DIARY_SCHEMA.read_bytes())
     Draft202012Validator.check_schema(spec)
     Draft202012Validator(spec).validate(manifest)
-    key = stamp(manifest)
-    raw = subprocess.check_output([binary, key], input=payload, env=dict(os.environ, POLARS_MAX_THREADS="1"))
-    return {"manifest_sha256": key, "stream_sha256": digest(raw), "replay_sha256": compare_events(raw, key, rows)}
+    header = diary_header(manifest)
+    refuse_changed_diaries(binary, manifest, payload)
+    raw = subprocess.check_output([binary], input=header + b"\n" + payload,
+                                  env=dict(os.environ, POLARS_MAX_THREADS="1"))
+    key = digest(header)
+    stream, replayed = compare_events(raw, key, rows)
+    return {"manifest_sha256": key, "stream_sha256": stream, "replay_sha256": replayed}
 
 
-def exchange(pop, simulator, protected, binary):
+def exchange(pop, simulator, protected, binary, trace):
     import pyarrow as pa
     from jsonschema import Draft202012Validator
 
@@ -222,11 +264,11 @@ def exchange(pop, simulator, protected, binary):
     rows = [dict(origin=a, age=b) for a, b in product("AB", ("child", "adult"))]
     margins = dict(origin=dict(A=40, B=60), age=dict(child=30, adult=70))
     expected = [12, 28, 18, 42]
-    row, col = fits(pop, rows, margins, 100, protected=protected)
+    row, col = fits(pop, rows, margins, 100, trace=trace, protected=protected)
     for fit in row, col:
         verify_fit(fit, expected, protected)
         check(fit["weights"] == expected, "nonintegral fixture")
-    counts = json.loads(pop.integerize_trs_json(encode(row["weights"]), SEED))
+    counts = wire.call(PINS, trace, pop, "integerize_trs_json", row["weights"], SEED)
     check(counts == expected, "integral counts changed")
     # Four distinct partitions. Syspop restarts household indices per stratum.
     strata = [dict(stratum_id=f"sX{i}", area_id=f"X{i}", age_group=r["age"], count=n)
@@ -251,7 +293,7 @@ def exchange(pop, simulator, protected, binary):
                   public_promotion_hold=manifest["public_promotion_hold"])
     facilities = [dict(facility_id=k+s["area_id"], kind=k, area_id=s["area_id"], capacity=100)
                   for s, k in product(strata, ["school", "work", "shared_space"])]
-    population = json.loads(simulator.build_agent_population_json(encode(cohort), encode(facilities), 2, SEED))
+    population = wire.call(PINS, trace, simulator, "build_agent_population_json", cohort, facilities, 2, SEED)
     agents, meta = population["agents"], population["manifest"]
     check(meta.items() >= TAGS.items() and meta["upstream_cohort_sha256"] == key
           and meta["public_promotion_hold"] is protected and meta["seed"] == SEED
@@ -275,7 +317,8 @@ def exchange(pop, simulator, protected, binary):
         # The diary has no governance flag. Stop before producing any such derivative.
         return {"manifest": key, "held": True, "population": stamp(population)}
     expected_slots = reference_diary(agents)
-    diary = json.loads(simulator.build_activity_diary_json(encode(agents), meta["output_sha256"], SEED, 60, 3.0))
+    diary = wire.call(PINS, trace, simulator, "build_activity_diary_json", agents,
+                      meta["output_sha256"], SEED, 60, 3.0)
     info = diary["manifest"]
     check(info.items() >= TAGS.items() and info["upstream_population_sha256"] == meta["output_sha256"]
           and info["agent_count"] == 100 and info["seed"] == SEED
@@ -298,22 +341,27 @@ def reference_diary(agents):
 
 
 def replay(pop, simulator, binary):
-    open_case = exchange(pop, simulator, False, binary)
+    trace = []
+    open_case = exchange(pop, simulator, False, binary, trace)
     events = open_case.pop("events")
     # Exercise the real protected fit and population. Neither diary nor dispatch may run.
     module = sys.modules[__name__]
     with (patch.object(module, "reference_diary", wraps=reference_diary) as local,
           patch.object(module, "schedule_diary", wraps=schedule_diary) as dispatch,
           patch.object(simulator, "build_activity_diary_json", wraps=simulator.build_activity_diary_json) as native):
-        held = exchange(pop, simulator, True, binary)
+        held = exchange(pop, simulator, True, binary, trace)
         local.assert_not_called()
         native.assert_not_called()
         dispatch.assert_not_called()
-    return dict(fitting=household_checks(pop), open_case=open_case, protected=held), events
+    fitted = household_checks(pop, trace)
+    check(len(trace) == 36 and stamp(trace) == TRACE, "household request or response changed")
+    return dict(fitting=fitted, open_case=open_case, protected=held), events
 
 
 def receipt():
-    sources = [HERE, SCHEMA, DIARY_SCHEMA, kairos.HERE, kairos.DIARY, ROOT / "frontier/kairos_populate_fnq_twin.py"]
+    sources = [*dispatch.SOURCES, HERE, SCHEMA, DIARY_SCHEMA, kairos.HERE, kairos.DIARY,
+               ROOT / "frontier/kairos_populate_fnq_twin.py", ROOT / "frontier/provider_ipc.py",
+               HERE.parent / "test_track20_households.py", Path(wire.__file__), wire.SCHEMA]
     for path in sources:
         committed = subprocess.check_output(["git", "show", "HEAD:" + str(path.relative_to(ROOT))], cwd=ROOT)
         check(committed == path.read_bytes(), "cohort receipt mismatch with committed driver or inputs")
@@ -321,14 +369,16 @@ def receipt():
         "status": "passed", "slice_id": "TRACK-20-PR-3",
         "consumer_revision": revision(ROOT), "consumer_python": platform.python_version(),
         "source_sha256": {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in sources},
+        "household_exchange": {"schema": wire.VERSION, "calls_per_replay": 36, "trace_sha256": TRACE,
+                               "format": "arrow_ipc_stream", "public_promotion_hold": True},
         "providers": {k: {"revision": rev, "lock_sha256": lock} for k, (rev, lock) in PINS.items()},
         "rustc": "1.100.1", "pyarrow": "27.0.0", "replays": 2,
         "replay_sha256": "21a5be3511418ae707a2d40728e16640905e8794eb7f21e576b88e79ec44da52",
         "kairos": {
             "revision": twin.KAIROS_PINNED_REVISION, "lock_sha256": kairos.LOCK_SHA256, "rustc": "1.99.1",
             "events": 300, "protected_scheduled": False, "schema": "kairo_ecs.event_log.v2",
-            "manifest_sha256": "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a",
-            "stream_sha256": "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338",
+            "native_refusals_per_replay": NATIVE_REFUSALS, "dispatch_schema": dispatch.VERSION,
+            "manifest_sha256": DIARY_RUN, "stream_sha256": EVENT_STREAM,
             "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e",
         },
         "household_panels": 5, "cells_per_panel": 48, "integerisation_equivalent": False,

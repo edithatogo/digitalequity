@@ -1,11 +1,22 @@
 # TRACK-20 — Plan
 
 Status: **in_progress**. Slices 1 and 2 completed bounded Stage A parity.
-Stage B consumption is in progress. Offline references remain available.
+Slice 1 completed Stage B. Slice 2 is in progress. Offline test controls remain available.
 
 No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
 passing interop parity receipt verified).
+
+- [~] Verify the track-wide exchange requirement for versioned JSON
+  schemas and Arrow IPC or Parquet at each provider boundary.
+  The six default calculations below cover method agreement and
+  consumer-side tables only.
+  - [~] Exchange requests and replies at the Voiage worker boundary
+    using versioned manifests and typed Arrow data. Preserve the
+    provider edition, scenario outputs and independent JSON comparator.
+  - [~] Carry the three [Dapane CLI operations](../../../docs/dapane-runtime.md#typed-request-and-response)
+    through a versioned Arrow IPC bridge. Keep the pinned command's
+    JSON interface, original monetary precision and independent tests.
 
 ## Slice 1 — `TRACK-20-PR-1`: `dapane` & `voiage` Upstream Cutover
 - [x] **Stage A:** Six bounded capabilities qualified with merged, pinned upstream
@@ -14,23 +25,21 @@ passing interop parity receipt verified).
   EVPPI parity is against the versioned current cross-fitted implementation;
   historical in-sample differences remain preserved. Formal EVSI, observed costs,
   scientific promotion and production mirror retirement are not accepted by this gate.
-- [~] **Stage B (gated on Stage A)** began with the opt-in NEP26
-  discount comparison in [#145](https://github.com/edithatogo/digitalequity/pull/145).
-  The ledger and threshold callers now use the provider directly.
-  Retain the separate historical test reference and all Track 11 holds.
-  - [~] Require the [reviewed Dapane CLI](../../../docs/dapane-runtime.md) for interval boundaries,
-    funding, real discounting and allocating the shared cost ledger.
-    Preserve the Australian payer view, an explicit independent control
-    and exact conservation checks. Keep source, comparison and release holds.
-  The DCEA, heterogeneity and cross-fitted
-  EVPPI increments retain opt-in execution. Figure 3 now needs to preserve
-  provider gate ranks and show missing formal ENBS even when heuristic
-  benefits are supplied. Require synthetic refusal cases, repeat SVG/PDF
-  hashes and hosted provider parity. Retain scenario and redistribution
-  holds. Roll back the renderer and its receiving assertions together.
-  Rewire callers to consume `dapane` and
-  `voiage` directly; retire duplicated mirror logic while preserving thin AU
-  payer/SA3 config and zero standalone `mchs` dependency.
+- [x] **Stage B** began with the opt-in NEP26 discount comparison in
+  [#145](https://github.com/edithatogo/digitalequity/pull/145). The
+  [six default routes](../../verification/track20-stage-b1/README.md)
+  now use the reviewed providers. Keep all Track 11 holds.
+  - [x] Require [Dapane](../../../docs/dapane-runtime.md) for interval
+    boundaries, funding, discounting and allocation of shared resources.
+    Preserve the Australian payer view and exact conservation checks.
+  - [x] Require [Voiage](../../../docs/voiage-runtime.md) for Atkinson
+    and Kolm comparisons, finite heterogeneity and cross-fitted gate
+    values. Check all 27 exchanges, preserve gate ranks in Figure 3
+    and require an explicit capture assumption. Keep formal EVSI and
+    ENBS missing. Preserve CARE, scenario and redistribution holds.
+  - [x] Retire these six production mirrors. Retain the historical
+    test controls, Australian configuration and zero standalone
+    `mchs` dependency. Reopen this decision with any provider change.
 
 ## Slice 2 — `TRACK-20-PR-2`: `innovate`, `paignia` & `UOGTO` Upstream Cutover
 - [x] **Stage A:** Confirm upstream PRs merged in `innovate-core`,
@@ -57,23 +66,46 @@ passing interop parity receipt verified).
   `mars-earth`, and `moderndid`, pin SHAs, and record passing parity receipts
   against `frontier/kairos_populate_fnq_twin.py` and
   `frontier/quasi_experimental_frontier.py`.
+  [Seven matched receipts](../../verification/track20-provider-checks-20261227/README.md)
+  cover the bounded simulations, identified sets and hinge examples
+  below. The integerisation policies differ. The shared Manski
+  implementation and full Stage A gate remain open.
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
+  - [~] Check the 603 schedules through typed Arrow IPC in both
+    directions with versioned manifests. Preserve exact dispatch order
+    and the earlier independent input and result fingerprints.
   [Household fitting](../../../docs/household-fitting.md) checks the local
   count margins, convergence and integer allocation before a provider
   comparison. Preserve distinct integerisation policies.
-  - [~] Compare [row and column fitting](../../../docs/cohort-interop.md) against known fractional cells,
+  - [x] Compare [row and column fitting](../../../docs/cohort-interop.md) against known fractional cells,
     check the seeded integer totals separately and verify a small
     synthetic population and diary with the pinned Syspop provider.
     Keep all generated rows ephemeral and require the protected hold.
-  - [~] Pass the verified, unheld hourly diary through the pinned Kairos
+  - [x] Pass the verified, unheld hourly diary through the pinned Kairos
     scheduler. Compare the entire native v2 Arrow log twice and stop
     protected records before scheduling. Keep cascade and valuation
     qualification separate.
-  - [~] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
+  - [~] Bind the native diary reader to the same reviewed manifest
+    and Arrow stream as the Python producer. Reject a different
+    population, protected status, run identity or trailing data before
+    dispatch. Retain the original event and replay fingerprints.
+  - [~] Verify the [Populate and Syspop exchanges](../../../docs/cohort-interop.md#typed-household-calls)
+    on both paths through fitting, rounding and population construction.
+    Keep a protected population out of diary generation and scheduling.
+    Retain both integerisation policies and all Stage A requirements.
+  - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.
+  - [~] Reconcile the four resource quantities from each of the
+    [Kairos streams](../../../docs/household-occupancy.md) with Dapane
+    using separate, invented test rates. Preserve the source ledger as
+    unpriced and do not add costs across overlapping resource types.
+    Withhold valuation and all economic conclusions.
+  - [~] Bind the [native occupancy request and all dispatch replies](../../../docs/household-occupancy.md#native-dispatch-messages)
+    to the reviewed manifests. Preserve the six prior refusals, both
+    protected paths and every earlier event and quantity digest.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
   units and replay for the local example. Provider valuation and policy
   outcomes remain unqualified.
@@ -82,7 +114,7 @@ passing interop parity receipt verified).
   synthetic inputs, hinge and interaction model specifications, and
   return predictions through Arrow IPC. Keep the Track 11 holds in the
   consumer and treat fitting and threshold discovery as separate gates.
-  - [~] Compare five [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
+  - [x] Compare five [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
     with their known knots, each provider export and the 64 withheld
     points per curve. Keep empirical thresholds, confidence intervals
     and training equivalence outside this benchmark.

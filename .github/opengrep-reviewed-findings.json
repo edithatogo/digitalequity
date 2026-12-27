@@ -124,6 +124,10 @@
       "sha256": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f"
     },
     {
+      "path": "tools/diagnose_sentinel_guide.py",
+      "sha256": "90aed7844656e821a48609b46a58455ef640787283a481b577acf97b85201fb8"
+    },
+    {
       "path": "tools/economic_support.py",
       "sha256": "32e840b2ee6dabb862303f61f4320075a2acc3b622296e665075f3467f67126c"
     },
@@ -208,6 +212,10 @@
       "sha256": "83295cf3aa64b9075b6208d9d56fadd17b373b04eb341712a6f6ef17327ff9fd"
     },
     {
+      "path": "tools/jasper_rainfall.py",
+      "sha256": "83c3708f7880a18015b04b09d370c7b9b8ad67872ce9fb3088dbbd53bd98b70f"
+    },
+    {
       "path": "tools/jasper_restoration.py",
       "sha256": "71ffdc05a9a16555596760a238349a18fee73248f21e4a572326ab28156531ed"
     },
@@ -265,7 +273,7 @@
     },
     {
       "path": "tools/medallion_python.py",
-      "sha256": "0c545a2c469e3a4c94ca1ed721aae3c9c12af89aa8fbb452716226a8dbccc047"
+      "sha256": "50a4a373aa2dad5d66c6ac866a5069e7d7a2a6007236a4fcc342029f4ad2dfa0"
     },
     {
       "path": "tools/medicare_source_extract.py",
@@ -353,7 +361,7 @@
     },
     {
       "path": "tools/prepare_medallion_registration.py",
-      "sha256": "7f76960815af2103303b37196eb07ab65dc71a63e3f228776e3c85e7dbeded99"
+      "sha256": "b29abcd8495e5ce5f8e104d7a551fc2d397eeb518e2b8144ab8758ecce3a6326"
     },
     {
       "path": "tools/priority_links.py",
@@ -421,7 +429,7 @@
     },
     {
       "path": "tools/study01_health.py",
-      "sha256": "ea0ceff08034516763e678ff1d7c7e527450d33f3dca3ce753cc3067d1c6fd10"
+      "sha256": "4bcaff62f3e0bddae53c3094c3c8ec833ae144f638058e53331b9a0125adc691"
     },
     {
       "path": "tools/study01_support.py",
@@ -430,6 +438,10 @@
     {
       "path": "tools/study02_joint_barriers.py",
       "sha256": "52efcc1cf54a1d3307739ba850531860c35f74cf9e0d09a4951e1e5da93fd059"
+    },
+    {
+      "path": "tools/study03_thresholds.py",
+      "sha256": "d498fdcd2ef0c6515955d5e0bd4898c7840b23f853eb4ba99b5042c8d4973e5f"
     },
     {
       "path": "tools/study_calendar.py",
@@ -457,7 +469,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "f586e063fae9ee445b069cb0e4687d93545a16cc82a7aa28f12f0c588076de3b"
+      "sha256": "16591f650bd90ad8e119274b542934d1d510c2b714f1e03a4c914269819417b5"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
@@ -469,11 +481,35 @@
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "587dd027a70380e800777fed03af109405b39f07acff7590f36914de71858c5f"
+      "sha256": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6"
+    },
+    {
+      "path": "tools/verify_broadband_reference.py",
+      "sha256": "2ace7816a7ec9e8de59d8e27748713ba1450c63c7646d1d69328f81459f8037d"
     },
     {
       "path": "tools/verify_ed_editions.py",
-      "sha256": "7c684207a8983db842eb028b2219989ec3bb1c6b4f6af3adb946fdc0b116af06"
+      "sha256": "be4f6b125d2e90a1912e64c9d7608d7fab6f3441ac8366cb965530b900a395db"
+    },
+    {
+      "path": "tools/verify_ed_layouts.py",
+      "sha256": "7e3bfa66063a31224036dc39866e3f5043bc79e4596cdb7736410e6e7f3e4056"
+    },
+    {
+      "path": "tools/verify_hospital_workforce.py",
+      "sha256": "ef9ef4fab0b17e7649c77375def5dcbb1d378e2e1f30f7e9bcc696c745949207"
+    },
+    {
+      "path": "tools/verify_jasper_asset.py",
+      "sha256": "a7fe899b4c3734d7bfc17a73679b8693d74eb0f38a65525ea4a2450051a1869a"
+    },
+    {
+      "path": "tools/verify_jasper_catalogue.py",
+      "sha256": "aa2fd8375a9b74c5c2568f3644d2e500c1289ecbf38a648b14fc26cc34b01458"
+    },
+    {
+      "path": "tools/verify_jasper_reports.py",
+      "sha256": "fd58d3acc14c0081e7c00010b2e59d93bb53828d02279d5fa7244e75b56629ac"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
@@ -486,6 +522,22 @@
     {
       "path": "tools/verify_python_wheels.py",
       "sha256": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a"
+    },
+    {
+      "path": "tools/verify_radio_editions.py",
+      "sha256": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df"
+    },
+    {
+      "path": "tools/verify_rfds_references.py",
+      "sha256": "85b230edf1af41b0a8601ba674377713bcfef6ee62a23565a2f3468456e052aa"
+    },
+    {
+      "path": "tools/verify_seifa_sa2.py",
+      "sha256": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe"
+    },
+    {
+      "path": "tools/verify_sentinel_guide.py",
+      "sha256": "669bdbe2271915270f32c4378352e4438f22528893e7c3e28f717a5525a12da2"
     }
   ],
   "findings": [

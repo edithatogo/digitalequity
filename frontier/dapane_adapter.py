@@ -17,7 +17,6 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 from collections.abc import Callable
 from copy import deepcopy
 from datetime import date
@@ -977,32 +976,13 @@ def _native_dapane_json(
     provider_root: Path | None,
     provider_binary_sha256: str | None,
 ) -> dict[str, Any]:
-    """Use the explicitly provisioned, digest-bound CLI; never fall back."""
-    require(command in {"evaluate-discount", "evaluate-intervals", "evaluate"},
-            "unsupported native valuation operation")
-    require(isinstance(provider_root, Path) and isinstance(provider_binary_sha256, str),
-            "native valuation requires checkout and qualified binary digest")
-    root = provider_root.resolve()
-    binary = root / "target/debug/dapane"
-    require(SHA256_RE.fullmatch(provider_binary_sha256) is not None,
-            "expected qualified Dapane binary SHA-256")
-    revision = subprocess.run(
-        ["git", "-C", str(root), "rev-parse", "HEAD"],
-        capture_output=True, text=True, timeout=20, check=False,
-    )
-    require(revision.returncode == 0 and revision.stdout.strip() == DAPANE_PINNED_REVISION,
-            "Dapane checkout does not match pinned revision")
-    require(binary.is_file() and hashlib.sha256(binary.read_bytes()).hexdigest() == provider_binary_sha256,
-            "Dapane binary does not match qualified digest")
-    execution = subprocess.run(
-        [str(binary), command, "-"],
-        input=json.dumps(request, allow_nan=False).encode("utf-8"),
-        capture_output=True, timeout=20, check=False,
-    )
-    require(execution.returncode == 0, "native Dapane refused valuation request")
-    report = parse_strict_json(execution.stdout)
-    require(isinstance(report, dict), "native Dapane report must be an object")
-    return report
+    """Require an exact provider response to the typed, digest-bound request."""
+    from . import dapane_exchange as wire
+
+    raw = wire.packet(command, provider_binary_sha256, request)
+    identity = wire.ipc.digest(request)
+    response = wire.dispatch(command, provider_binary_sha256, provider_root, raw, identity)
+    return wire.unpack(command, provider_binary_sha256, response, identity)
 
 
 def _valuation_execution(report: dict[str, Any], binary_sha256: str) -> dict[str, Any]:

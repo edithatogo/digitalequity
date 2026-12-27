@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "Diagnostic comparison on a previously refused Sentinel guide response",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-22-PR-3",
+  "software": {
+    "pr": 246,
+    "reviewed_head": "65714a18ba55317fa43a45020409429075038abc",
+    "base_commit": "50a71a58074255adc9f0eb2a864fee1bbc90f862",
+    "main_commit": "1e548bbe973d5e468e1d6613573c828b6bf99cff",
+    "git_tree": "9adc21f57436c592bf95b7abbf3410f4c5a0955d",
+    "merged_at": "2026-12-27T08:02:06Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 161027762423,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:59:04Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 161027763119,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:57:48Z"
+      },
+      {
+        "name": "estimator",
+        "job": 161027761709,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:57:13Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 161027762874,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:56:54Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 161027763193,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:57:27Z"
+      },
+      {
+        "name": "policy",
+        "job": 161027763314,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:57:37Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 161027763299,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:57:40Z"
+      },
+      {
+        "name": "privacy",
+        "job": 161027763197,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:57:22Z"
+      },
+      {
+        "name": "coverage",
+        "job": 161027762999,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:59:43Z"
+      },
+      {
+        "name": "mutation",
+        "job": 161027763446,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:57:48Z"
+      },
+      {
+        "name": "evidence",
+        "job": 161028963064,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:01:45Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/methods-sentinel-readback-20261227T074928Z",
+        "scope": "Methods",
+        "evidence": "Resolved all earlier findings including 48 nested failures. Verified 288 nested and 700 boundary and order cases, 384 ordinary pages, 40 changed refusals, both historical receipts and 155 source pins.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-22-SENTINEL-EG-20261227-188",
+        "scope": "Evidence and governance",
+        "evidence": "Verified 672 independent order cases, 543 additional examples and eight tests. Reconstructed the historical receipts and verified nine pins. Terms, edition, refusal and aggregate-only checks remain intact.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-188-074937",
+        "scope": "Reproducibility and integration",
+        "evidence": "All earlier findings resolved. Verified 20 tests and 4,488 HTML5 cases including 1,536 nested headings, 600 changed responses refused, deterministic replay, both historical receipts, 155 current source pins and 131 tool hashes.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 121,
+      "artifacts": 126,
+      "receipt_sha256": "89413882c009cf55b452435c1afcdec0f2535da83cb6205ab66f099ead40781e"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52078648943,
+      "attempt": 1,
+      "job": 161029883463,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "main_commit": "1e548bbe973d5e468e1d6613573c828b6bf99cff",
+      "artifact_id": 17963234606,
+      "archive_sha256": "13e8d7a66b34765b3dd596c6668e5cd5c9b725d56838a8a0036abb6844694070",
+      "receipt_sha256": "b74f1bda87b90184726074ae42da1fd539cf99cf0ef3b91ac45f1fd87f9b61d5",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "dae0d3391291ef2631965aee82b354cc286fc9247ee937656e8979727de0bb2a",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/sources.json": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93",
+        "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json": "1bea18bcd935175266a465fe3819cfeee000c4b9b7e29b358ff0b992b2314640",
+        "conductor/verification/track22-sentinel-guide-20261227/decision.json": "e8c940b43c99fe2150202c879afa504cf51b378c8ebab1c1bb9dc8ed931782f4",
+        "tests/interop/sentinel-html.lock": "e2b89cdba9a03397d4831a245141477a17001977ca3e10c2ae7da7b3eb3c6b55",
+        "tests/test_sentinel_guide.py": "623989fe04318d4bb85fc4a16eac77af994828c8b8d0d66441eb2d06ebc073c7",
+        "tests/test_sentinel_readback.py": "afb37786ac37408c3c70ca09cd6c701484c6f1455af49b18b410f601f34b689e",
+        "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+        "tools/diagnose_sentinel_guide.py": "90aed7844656e821a48609b46a58455ef640787283a481b577acf97b85201fb8",
+        "tools/jasper_water.py": "0294e4ff9a40e4573d6e72c0328d8463cf3ef828f7be0de8d0159371b8f1e849",
+        "tools/verify_sentinel_guide.py": "669bdbe2271915270f32c4378352e4438f22528893e7c3e28f717a5525a12da2"
+      },
+      "run_created_at": "2026-12-27T08:02:20Z",
+      "job_completed_at": "2026-12-27T08:04:10Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52078889378,
+      "attempt": 1,
+      "job": 161030663497,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "main_commit": "1e548bbe973d5e468e1d6613573c828b6bf99cff",
+      "artifact_id": 17963417495,
+      "archive_sha256": "6000c5ca308ded1ff26cc00a9baf4095c28ba2f985fbc484e49ac7912cb3c851",
+      "receipt_sha256": "875ae1391c1afbac1dddd952ad033504df4ac0b15611c5d0c64ae80f01f0ce46",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "dae0d3391291ef2631965aee82b354cc286fc9247ee937656e8979727de0bb2a",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/sources.json": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93",
+        "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json": "1bea18bcd935175266a465fe3819cfeee000c4b9b7e29b358ff0b992b2314640",
+        "conductor/verification/track22-sentinel-guide-20261227/decision.json": "e8c940b43c99fe2150202c879afa504cf51b378c8ebab1c1bb9dc8ed931782f4",
+        "tests/interop/sentinel-html.lock": "e2b89cdba9a03397d4831a245141477a17001977ca3e10c2ae7da7b3eb3c6b55",
+        "tests/test_sentinel_guide.py": "623989fe04318d4bb85fc4a16eac77af994828c8b8d0d66441eb2d06ebc073c7",
+        "tests/test_sentinel_readback.py": "afb37786ac37408c3c70ca09cd6c701484c6f1455af49b18b410f601f34b689e",
+        "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+        "tools/diagnose_sentinel_guide.py": "90aed7844656e821a48609b46a58455ef640787283a481b577acf97b85201fb8",
+        "tools/jasper_water.py": "0294e4ff9a40e4573d6e72c0328d8463cf3ef828f7be0de8d0159371b8f1e849",
+        "tools/verify_sentinel_guide.py": "669bdbe2271915270f32c4378352e4438f22528893e7c3e28f717a5525a12da2"
+      },
+      "run_created_at": "2026-12-27T08:04:34Z",
+      "job_completed_at": "2026-12-27T08:05:54Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "calibration_authorised": false,
+    "care_approval": false,
+    "catalogue_requests": 0,
+    "diagnostic": {
+      "original_refusal": "structure",
+      "parse_errors": 13,
+      "tree": {
+        "body_headings": 1,
+        "challenge_signal": false,
+        "indicator_count": 5,
+        "literal_link": true,
+        "matching_heading": true
+      }
+    },
+    "guide_verified": false,
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 49542,
+        "expected_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+        "http_status": "200",
+        "id": "CC_BY_4_TERMS",
+        "kind": "terms",
+        "observed_bytes": 49542,
+        "observed_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e"
+      },
+      {
+        "curl_exit": 0,
+        "expected_bytes": 70678,
+        "expected_sha256": "80d348e6cbf03382c6432cdc05d457884c3261672161b5c162ec1ab5f242ee10",
+        "http_status": "200",
+        "id": "DEA_WATER_SENTINEL_NRT",
+        "observed_bytes": 70678,
+        "observed_sha256": "80d348e6cbf03382c6432cdc05d457884c3261672161b5c162ec1ab5f242ee10",
+        "requested": true,
+        "url_sha256": "6c01fd494d54b8d17535926d4c3d1cf662d176b5ad185fe318087439bec4dedc"
+      }
+    ],
+    "parser": "html5lib 1.1",
+    "prior_decision_sha256": "e8c940b43c99fe2150202c879afa504cf51b378c8ebab1c1bb9dc8ed931782f4",
+    "publication_authorised": false,
+    "raster_requests": 0,
+    "redistribution_authorised": false,
+    "source": "dea-sentinel-readback",
+    "source_exact": false,
+    "status": "readback_diagnostics_only",
+    "terms_exact": true
+  }
+}

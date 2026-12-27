@@ -71,11 +71,34 @@ class ContinuationContractTests(unittest.TestCase):
 
 
 class MaintenanceProfileTests(unittest.TestCase):
+    def test_study03_uses_the_verified_dapane_and_voiage_pair(self):
+        wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        for path in ("tools/study03_thresholds.py", "tests/test_study03_thresholds.py",
+                     "tests/verify_study03_investment.py",
+                     "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md"):
+            self.assertIn(path, flow["on"]["pull_request"]["paths"])
+        job = flow["jobs"]["discount-parity"]
+        self.assertEqual(job["env"]["DHE_VOIAGE_ROOT"], "${{ github.workspace }}/.provider-voiage")
+        scripts = [step["run"] for step in job["steps"] if "run" in step]
+        study, = [i for i, s in enumerate(scripts) if "tests/verify_study03_investment.py" in s]
+        for driver in ("tests/verify_track20_dapane_discount_interop.py", "tests/verify_track20_voiage_cli.py"):
+            index, = [i for i, s in enumerate(scripts) if driver in s]
+            self.assertLess(index, study)
+        for line in (
+            'export DHE_DAPANE_ROOT="$PWD/.provider-dapane"',
+            'export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"',
+            'export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d\' \' -f1)"',
+            'bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study03.json" stdout',
+            "python -I -B tests/verify_study03_investment.py --offline",
+        ):
+            self.assertIn(line, scripts[study])
+
     def test_parity_jobs_preserve_partial_results_and_diagnostics_on_failure(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         jobs = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]
         for name, outputs in (
-            ("discount-parity", ["dapane-discount", "voiage-evppi"]),
+            ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer"]),
             ("kairos-parity", ["kairos-schedules"]),
@@ -96,10 +119,54 @@ class MaintenanceProfileTests(unittest.TestCase):
                 self.assertIn("set -euo pipefail", check)
                 self.assertIn("bash tests/interop/record_parity.sh", check)
 
+    def test_voiage_cli_runs_the_pinned_synthetic_consumer(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        plan = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for name in ("frontier/voiage-exchange.schema.json", "tests/verify_track20_cohort.py",
+                     "frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
+                     "tests/verify_track20_voiage_cli.py"):
+            self.assertIn(name, plan["on"]["pull_request"]["paths"])
+        steps = plan["jobs"]["discount-parity"]["steps"]
+        checkout, = [s["with"] for s in steps if s.get("with", {}).get("repository") == "edithatogo/voiage"]
+        self.assertEqual(checkout["ref"], "e69341fa6e38c41a9f7fa4b8ea094c699041c24d")
+        command, = [s["run"] for s in steps if "tests/verify_track20_voiage_cli.py" in s.get("run", "")]
+        self.assertIn("python -I -B tests/test_track17_voiage_analytics.py -v", command)
+        install = 'python -m pip install --only-binary=:all: --require-hashes -r '
+        pins = 'python -I -B tests/verify_track20_cohort.py --wheel-pins > "$RUNNER_TEMP/decision-wheels.txt"'
+        wheels = install + '"$RUNNER_TEMP/decision-wheels.txt"'
+        prepare, = [s for s in steps if install + "requirements-outcomes.txt" in s.get("run", "")]
+        self.assertNotIn("if", prepare)
+        self.assertIn("set -euo pipefail", prepare["run"])
+        self.assertLess(prepare["run"].index(pins), prepare["run"].index(wheels))
+        for consumer in ("verify_track20_voiage_evppi_interop.py", "verify_track20_dapane_discount_interop.py",
+                         "test_track17_dapane_pr2a.py", "test_track17_voiage_analytics.py",
+                         "verify_track20_voiage_cli.py", "verify_study03_investment.py"):
+            call, = [s for s in steps if f"tests/{consumer}" in s.get("run", "")]
+            self.assertLess(steps.index(prepare), steps.index(call), consumer)
+        self.assertIn("python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage",
+                      command)
+
+        job = plan["jobs"]["discount-parity"]
+        self.assertEqual(job["env"], {
+            "DHE_VOIAGE_ROOT": "${{ github.workspace }}/.provider-voiage",
+            "DHE_VOIAGE_REFERENCE": "${{ github.workspace }}/.reference-dapane",
+            "DHE_VOIAGE_CAPTURE_FRACTION": "0.25",
+        })
+        ref, = [s["with"] for s in steps if s.get("with", {}).get("path") == ".reference-dapane"]
+        self.assertEqual(ref["repository"], "edithatogo/digitalequity")
+        self.assertEqual(ref["ref"], "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e")
+        self.assertEqual(ref["persist-credentials"], "false")
+        sync, = [i for i, s in enumerate(steps) if "uv sync" in s.get("run", "")]
+        figures, = [i for i, s in enumerate(steps) if "test_track18_epistemic_figures.py" in s.get("run", "")]
+        self.assertGreater(figures, sync)
+        self.assertIn("python -I -B tests/test_track18_epistemic_figures.py", command)
+
     def test_dapane_migration_keeps_an_independent_benchmark(self):
         wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
-        for path in ("frontier/track11_pr2a_audit.py", "tests/test_track17_dapane_pr2a.py"):
+        for path in ("frontier/track11_pr2a_audit.py", "tests/test_track17_dapane_pr2a.py",
+                     "frontier/provider_ipc.py", "frontier/dapane_exchange.py",
+                     "frontier/dapane-exchange.schema.json"):
             self.assertIn(path, flow["on"]["pull_request"]["paths"])
         steps = flow["jobs"]["discount-parity"]["steps"]
         old, = [s for s in steps if s.get("with", {}).get("path") == ".reference-dapane"]
@@ -177,6 +244,71 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("python -I -B tests/verify_track20_mars.py", check)
         self.assertIn("--check-receipt", check)
         self.assertNotIn("uv sync", check)
+
+    def test_native_quantities_use_separate_test_tariffs_only_after_verification(self):
+        import runpy
+
+        folder = verify.ROOT / "tests"
+        api = runpy.run_path(str(folder / "verify_track20_occupancy.py"))
+        prices = runpy.run_path(str(folder / "interop/usage_rates.py"))
+        prepare = prices["prepare"]
+        seen = []
+        for seed in api["FIXTURES"]:
+            model = api["twin"].run_twin_pipeline(seed=seed)
+            cells = api["accepted_cells"](model)
+            _, stream, _ = api["expected_outputs"](model, cells)
+            before = json.dumps(stream)
+            requests = prepare(seed, stream)
+            self.assertEqual(len(requests), 4)
+            self.assertEqual(json.dumps(stream), before)
+            for record in requests:
+                self.assertEqual(len(record["usage"]), 1)
+                quote, = record["quotes"]
+                row, = record["usage"]
+                self.assertEqual(row["target"], quote["target"])
+                self.assertEqual(row["unit"], quote["unit"])
+                self.assertEqual(row["source"]["evidence"], "synthetic")
+                self.assertNotIn("household_id", json.dumps(record))
+                seen.append((seed, quote["target"], int(row["quantity"]), quote["amount"]))
+            for bad in ([], stream * 2, stream[1:], list(reversed(stream)),
+                        [{**stream[0], "quantity": float(stream[0]["quantity"])}, *stream[1:]],
+                        [{**stream[0], "duration": True}, *stream[1:]],
+                        [{**stream[0], "unit": "minute"}, *stream[1:]],
+                        [{**stream[0], "released": True}, *stream[1:]]):
+                with self.assertRaises(ValueError):
+                    prepare(seed, bad)
+            for bad in (True, float(seed), "1", 0, seed + 1):
+                with self.assertRaises(ValueError):
+                    prepare(bad, stream)
+        self.assertEqual(len(seen), 16)
+        self.assertEqual([sum(q for _, name, q, _ in seen if name == k) for _, k in api["USAGE"].values()],
+                         [88595, 29701, 107159, 1085])
+        self.assertEqual({amount for *_, amount in seen}, {"0.07", "0.11", "0.13", "0.17"})
+
+    def test_rate_comparison_binds_twice_verified_native_quantities_to_one_result(self):
+        import runpy
+        from unittest import mock
+
+        path = verify.ROOT / "tests/verify_track20_occupancy.py"
+        api = runpy.run_path(str(path))
+        with mock.patch.dict("os.environ", {"DHE_DAPANE_ROOT": "", "DHE_DAPANE_BINARY_SHA256": ""}):
+            with self.assertRaises(ValueError):
+                api["rate_receipt"]()
+        result = subprocess.run([sys.executable, "-I", "-B", str(path), "--help"],
+                                cwd=verify.ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("--with-test-rates", result.stdout)
+        spec = yaml.load((verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml").read_text(),
+                         Loader=WorkflowLoader)
+        self.assertIn("tests/interop/usage_rates.py", spec["on"]["pull_request"]["paths"])
+        steps = spec["jobs"]["cohort-parity"]["steps"]
+        run, = [s["run"] for s in steps if "verify_track20_occupancy.py" in s.get("run", "")]
+        self.assertEqual(run.count("--with-test-rates"), 2)
+        self.assertIn('export DHE_DAPANE_ROOT="$PWD/.providers/dapane"', run)
+        self.assertIn("export DHE_DAPANE_BINARY_SHA256=", run)
+        self.assertIn("CARGO_NET_OFFLINE=true", run)
+        provision, = [s for s in steps if s.get("working-directory") == ".providers/dapane"]
+        self.assertIn("cargo +1.100.1 build --locked -p dapane-cli", provision["run"])
 
     def test_weighted_occupancy_runs_offline_and_rejects_unverified_ledgers(self):
         import runpy
@@ -261,6 +393,25 @@ class MaintenanceProfileTests(unittest.TestCase):
                   self.assertRaises(ValueError)):
                 driver["expected_outputs"](bundle, cells)
 
+    def test_native_diary_manifest_is_the_exact_reviewed_projection(self):
+        import runpy
+
+        driver = verify.ROOT / "tests/verify_track20_cohort.py"
+        functions = runpy.run_path(str(driver))
+        schema = json.loads(functions["DIARY_SCHEMA"].read_bytes())
+        self.assertEqual(set(schema["required"]), set(schema["properties"]))
+        manifest = {name: item["const"] for name, item in schema["properties"].items()}
+        header = functions["diary_header"]
+        proof = functions["receipt"]()["kairos"]
+        self.assertEqual(hashlib.sha256(header(manifest)).hexdigest(), proof["manifest_sha256"])
+        self.assertEqual(proof["native_refusals_per_replay"], 9)
+        for field, value in (("seed", 42.0), ("agents", True), ("slots", 299),
+                             ("ipc_sha256", "0" * 64), ("public_promotion_hold", True),
+                             ("public_promotion_hold", 0), ("publication_authorised", True),
+                             ("population_sha256", "1" * 64), ("extra", "")):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "diary manifest"):
+                header({**manifest, field: value})
+
     def test_kairos_consumes_only_an_unheld_diary_with_exact_native_evidence(self):
         import runpy
 
@@ -290,7 +441,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertFalse(result["kairos"]["protected_scheduled"])
         with tempfile.TemporaryDirectory() as temp:
             candidate = Path(temp) / "bad.json"
-            for key, value in (("events", 299), ("protected_scheduled", 0), ("replay_sha256", "0" * 64),
+            for key, value in (("native_refusals_per_replay", 0), ("events", 299),
+                               ("protected_scheduled", 0), ("replay_sha256", "0" * 64),
                                ("revision", "f" * 40), ("rustc", "1.100.1")):
                 bad = dict(result, kairos={**result["kairos"], key: value})
                 candidate.write_text(json.dumps(bad, indent=2) + "\n")
@@ -308,7 +460,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertNotIn("permissions", job)
         sources = {"edithatogo/populate": "677760ec781889c6d6b6b6cc4a09969dab4b9602",
                    "edithatogo/Syspop": "1a926b52de175fbb2d93ef0aba8c5693b0475997",
-                   "edithatogo/kairos": "9cae22be79cd1eb103263bc1796fd174d6974378"}
+                   "edithatogo/kairos": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                   "edithatogo/dapane": "1be40cbb801e3ce589ea06f138e09b5736688f0b"}
         pins = {}
         for step in job["steps"][:-1]:
             self.assertNotIn("if", step)
@@ -316,14 +469,23 @@ class MaintenanceProfileTests(unittest.TestCase):
                 opts = step["with"]
                 self.assertEqual(opts["persist-credentials"], "false")
                 if "repository" in opts:
-                    if opts["repository"] != "edithatogo/kairos":
+                    if opts["repository"] in ("edithatogo/populate", "edithatogo/Syspop"):
                         self.assertEqual(opts["sparse-checkout"], "crates")
                     pins[opts["repository"]] = opts["ref"]
         self.assertEqual(pins, sources)
         paths = spec["on"]["pull_request"]["paths"]
         for name in ("tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
+                     "tests/interop/households.py", "tests/interop/households.schema.json",
+                     "tests/test_track20_households.py", "frontier/provider_ipc.py",
                      "frontier/kairos_populate_fnq_twin.py", "requirements-outcomes.txt"):
             self.assertIn(name, paths)
+        for path in ("tests/interop/dispatch.schema.json", "tests/interop/dispatch.py",
+                     "tests/interop/dispatch.rs", "tests/test_track20_dispatch.py"):
+            self.assertIn(path, paths)
+        probe = "python -I -B tests/test_track20_households.py -v"
+        prep, = [s["run"] for s in job["steps"] if probe in s.get("run", "")]
+        self.assertLess(prep.index("--only-binary=:all: --require-hashes"), prep.index(probe))
+        self.assertLess(prep.index(probe), prep.index("python -I -B tests/test_track20_dispatch.py -v"))
         driver = "python -I -B tests/verify_track20_cohort.py"
         run, = [s["run"] for s in job["steps"] if driver + " --check-receipt" in s.get("run", "")]
         self.assertIn("CARGO_NET_OFFLINE=true", run)
@@ -339,7 +501,18 @@ class MaintenanceProfileTests(unittest.TestCase):
 
     def test_kairos_step_refuses_success_with_incomplete_or_unbound_receipt(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
-        steps = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]["kairos-parity"]["steps"]
+        packet = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for path in ("tests/interop/schedules.schema.json", "tests/test_track20_schedules.py",
+                     "tests/verify_track20_cohort.py", "tests/interop/kairos.rs"):
+            self.assertIn(path, packet["on"]["pull_request"]["paths"])
+        steps = packet["jobs"]["kairos-parity"]["steps"]
+        prep, = [s for s in steps if "test_track20_schedules.py" in s.get("run", "")]
+        self.assertNotIn("if", prep)
+        self.assertNotIn("continue-on-error", prep)
+        stages = ["tests/verify_track20_cohort.py --wheel-pins", "--only-binary=:all: --require-hashes",
+                  "tests/test_track20_schedules.py", "-p kairo-ecs-arrow", "kairo-ecs-arrow/polars-native"]
+        locations = [prep["run"].index(step) for step in stages]
+        self.assertEqual(locations, sorted(locations))
         check, = [s["run"] for s in steps if "verify_track20_kairos.py" in s.get("run", "")]
         for output in ("{}", '{"status":', '{"status":"passed","cases":603}'):
             with self.subTest(output=output), tempfile.TemporaryDirectory() as temp:
@@ -488,6 +661,252 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(upload["with"]["path"],
                          "${{ runner.temp }}/study01-support-evidence/")
 
+    def test_workforce_references_use_only_the_four_pinned_captures(self):
+        from dataclasses import replace
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        source = "conductor/verification/track-09-source-followup-20261220/workforce-research.json"
+        wf = verify.ROOT / ".github/workflows/publish-hf.yml"
+        flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        self.assertIn(source, flow["on"]["pull_request"]["paths"])
+        raw = (verify.ROOT / source).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), reader.WORKFORCE_SHA)
+        items = {row["id"]: row for row in json.loads(raw)["sources"]}
+        rows = reader.workforce_references()
+        self.assertEqual([r.name for r in rows], [
+            "HWD_RIGHTS", "NHWDS_METHODS", "HWD_MEDICAL_SUMMARY", "HWD_ALLPROFESSION_STATE"])
+        self.assertEqual([r.kind for r in rows], ["terms", "support", "support", "support"])
+        self.assertEqual([r.size for r in rows], [22182, 1274605, 29131, 37086])
+        for row in rows:
+            entry = items[row.name]
+            self.assertEqual((row.url, row.size, row.digest),
+                             (entry["url"], entry["captured_bytes"], entry["sha256"]))
+            args = reader.command(row, Path("response"))
+            self.assertTrue(row.url.startswith("https://hwd.health.gov.au/"))
+            self.assertEqual(args[args.index("--max-redirs") + 1], "0")
+        with (tempfile.TemporaryDirectory() as temp, patch.dict(reader.os.environ, {}, clear=True),
+              patch.object(reader, "fetch") as fetch):
+            root = Path(temp)
+            with self.assertRaises(ValueError):
+                reader.main("hwd-references")
+            for bad in (rows[::-1], rows[:-1], rows + rows[-1:], rows[1:],
+                        [*rows[:-1], replace(rows[-1], url="https://example.invalid")],
+                        [replace(rows[0], digest="a" * 64), *rows[1:]]):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt", {"source": "hwd-references"}, root)
+            with self.assertRaises(ValueError):
+                reader.observe(rows[-1], root, screen="hwd-references")
+            with patch.object(reader, "ROOT", root):
+                (root / source).parent.mkdir(parents=True)
+                (root / source).write_bytes(raw + b"\n")
+                with self.assertRaises(ValueError):
+                    reader.workforce_references()
+            fetch.assert_not_called()
+
+    def test_malformed_status_must_not_escape_the_transport(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        rows = reader.workforce_references()
+        for status in (b"not-a-status", b"\xff", b"", b"200\n", b"200:0", b"2 0", b"2000"):
+            with (self.subTest(status=status), tempfile.TemporaryDirectory() as temp,
+                  patch.object(reader, "fetch", return_value=subprocess.CompletedProcess([], 0, status)) as get):
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                self.assertEqual(reader.check(rows, receipt, {"source": "hwd-references"}, root), 1)
+                get.assert_called_once()
+                result = json.loads(receipt.read_bytes())
+                self.assertEqual(result["status"], "workforce_notice_unverified")
+                self.assertIs(result["terms_exact"], False)
+                self.assertIs(result["support_exact"], None)
+                self.assertEqual(len(result["observations"]), 1)
+                row = result["observations"][0]
+                self.assertEqual(row["error"], "invalid_http_summary")
+                self.assertNotIn("http_status", row)
+                self.assertNotIn("not-a-status", receipt.read_text())
+
+    def test_workforce_notice_precedes_three_opaque_document_checks(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        refs = reader.workforce_references()
+        contents = [f"synthetic reference {i}, with no staff data".encode() for i in range(4)]
+        rows = [reader.Asset(row.name, row.kind, "https://example.invalid/" + row.name,
+                             len(raw), hashlib.sha256(raw).hexdigest())
+                for row, raw in zip(refs, contents, strict=True)]
+        for failure in (None, "deadline", "changed", "error", "missing", 1, 2, 3):
+            calls = []
+
+            def fetch(row, output):
+                i = rows.index(row)
+                calls.append(i)
+                if i == 0 and failure == "deadline":
+                    raise subprocess.TimeoutExpired("curl", 1)
+                if i == 0 and failure == "error":
+                    return subprocess.CompletedProcess([], 22, b"403")
+                if i == 0 and failure == "missing":
+                    return subprocess.CompletedProcess([], 0, b"200")
+                altered = (i == 0 and failure == "changed") or i == failure
+                output.write_bytes((b"X" + contents[i][1:]) if altered else contents[i])
+                return subprocess.CompletedProcess([], 0, b"200")
+
+            with (self.subTest(failure=failure), tempfile.TemporaryDirectory() as temp,
+                  patch.object(reader, "workforce_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch)):
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                code = reader.check(rows, receipt, {"source": "hwd-references"}, root)
+                blocked = isinstance(failure, str)
+                self.assertEqual(calls, [0] if blocked else [0, 1, 2, 3])
+                self.assertEqual(list(root.iterdir()), [receipt])
+                text = receipt.read_text()
+                self.assertNotIn("synthetic reference", text)
+                self.assertNotIn("https://", text)
+                data = json.loads(text)
+                self.assertEqual(len(data["observations"]), len(calls))
+                self.assertIs(data["terms_exact"], not blocked)
+                self.assertIs(data["support_exact"], None if blocked else failure is None)
+                self.assertEqual(data["workforce_lock_sha256"], reader.WORKFORCE_SHA)
+                self.assertEqual(code, int(failure is not None))
+                self.assertEqual(data["status"], "workforce_notice_unverified" if blocked else
+                                 "workforce_references_only" if failure is None else "packet_incomplete_or_changed")
+                for field in ("source_exact", "analytical_admission", "publication_authorised",
+                              "redistribution_authorised", "staffing_estimated", "common_period_verified"):
+                    self.assertIs(data[field], False)
+                self.assertEqual(data["hub_bytes_uploaded"], 0)
+
+    def test_jasper_annual_cli_agreement_still_requires_native_replay(self):
+        from dataclasses import replace
+        from unittest.mock import patch
+        from tools import verify_jasper_reports as reports
+
+        reply = b"synthetic result\n"
+        return_value = subprocess.CompletedProcess([], 0, reply, b"")
+        for item, option in zip(reports.editions(), ("--health-source-root", "--disposition-source-root"),
+                                strict=True):
+            with self.subTest(edition=item.mode), tempfile.TemporaryDirectory() as root:
+                doc = replace(item, verified_output=hashlib.sha256(reply).hexdigest())
+                self.assertEqual(reports.test_command(doc, Path(root)), [
+                    sys.executable, "-I", "-B", str(verify.ROOT / "tests/test_jasper_restoration.py"),
+                    option, root])
+                with self.assertRaises(ValueError):
+                    reports.test_command(replace(doc, mode="unknown"), Path(root))
+                with patch.object(reports, "replay", return_value=return_value):
+                    for result in (subprocess.CompletedProcess([], 1, b"secret", b"secret"),
+                                   subprocess.TimeoutExpired("private", 2)):
+                        with patch.object(reports, "native", side_effect=[result]):
+                            audit = reports.compare(doc, Path(root))
+                            self.assertFalse(audit["matched"])
+                            self.assertTrue(audit["cli_matched"])
+                            self.assertNotIn("secret", str(audit))
+                            self.assertNotIn("private", str(audit))
+
+    def test_jasper_annual_reader_requires_the_reviewed_documents_and_main(self):
+        from dataclasses import replace
+        from unittest.mock import patch
+        from tools import verify_jasper_reports as reports
+
+        docs = reports.editions()
+        self.assertEqual([item.mode for item in docs], ["health-recovery", "health-disposition"])
+        self.assertEqual([[row["id"] for row in d.sources] for d in docs],
+                         [["tchhs", "catalogue"], ["tchhs2025"]])
+        self.assertEqual([d.verified_output for d in docs], [
+            "7e0f1572ffd145a174b0ffc0f3de3fcb607c8bdb9ec96d2ff7c70d8fcbf0b173",
+            "76f83bbbd5b487ba4494cc1c06ed7fc3e5619cac2d3ec459b01cc7df469393e6"])
+        for edition in docs:
+            for row in edition.sources:
+                command = reports.command(row, Path("where"))
+                self.assertEqual(command[-2:], ["--", row["url"]])
+                self.assertTrue(row["url"].startswith("https://www.publications.qld.gov.au/"))
+                for flag, value in (("--max-redirs", "1"), ("--max-filesize", str(row["bytes"])),
+                                    ("--proto", "=https"), ("--proto-redir", "=https"),
+                                    ("--write-out", "%{http_code}:%{num_redirects}")):
+                    self.assertEqual(command[command.index(flag) + 1], value)
+                for field, bad in (("url", "https://example.invalid"), ("bytes", row["bytes"] + 1),
+                                   ("id", "foreign"), ("sha256", "0" * 64)):
+                    with self.subTest(field=field), self.assertRaises(ValueError):
+                        reports.command({**row, field: bad}, Path("where"))
+        with (tempfile.TemporaryDirectory() as temp, patch.dict(reports.intake.os.environ, {}, clear=True),
+              patch.object(reports.subprocess, "run") as request):
+            with self.assertRaises(ValueError):
+                reports.main()
+            with self.assertRaises(ValueError):
+                reports.fetch(docs[1].sources[0], Path(temp) / "out")
+            with self.assertRaises(ValueError):
+                reports.replay(replace(docs[0], mode="anything"), Path(temp))
+            request.assert_not_called()
+
+    def test_jasper_annual_replay_keeps_editions_failures_and_restrictions_separate(self):
+        from dataclasses import replace
+        from itertools import product
+        from unittest.mock import patch
+        from tools import verify_jasper_reports as reports
+
+        replies = {"tchhs": b"one", "catalogue": b"support", "tchhs2025": b"two"}
+        expected = b"private fixture output\n"
+        docs = []
+        for d in reports.editions():
+            rows = [{**r, "url": "https://example.invalid/", "bytes": len(replies[r["id"]]),
+                     "sha256": hashlib.sha256(replies[r["id"]]).hexdigest()} for r in d.sources]
+            docs.append(replace(d, sources=rows, verified_output=hashlib.sha256(expected).hexdigest()))
+
+        def get(row, path, *, direct=False):
+            self.assertFalse(direct)
+            i = row["id"]
+            if failures.get(i) == "timeout":
+                raise subprocess.TimeoutExpired("example", 1)
+            if failures.get(i) != "missing":
+                path.write_bytes(b"changed" if failures.get(i) == "changed" else replies[i])
+            return subprocess.CompletedProcess([], 0, {"redirect": b"200:2", "status": b"404:0",
+                                                       "malformed": b"200"}.get(failures.get(i), b"200:1"))
+
+        def offline(edition, path):
+            seen.append(edition.mode)
+            self.assertEqual({p.name for p in path.iterdir()}, {r["path"] for r in edition.sources})
+            error = failures.get(edition.mode)
+            if error == "timeout":
+                raise subprocess.TimeoutExpired("private", 3)
+            return subprocess.CompletedProcess([], int(error == "exit"), b"bad" if error == "output" else expected,
+                                               b"private warning" if error == "diagnostic" else b"")
+
+        options = [{k: "changed" for k, flag in zip(replies, mask, strict=True) if flag}
+                   for mask in product((False, True), repeat=3)]
+        options += [{name: reason} for name in replies
+                    for reason in ("timeout", "missing", "redirect", "status", "malformed")]
+        options += [{d.mode: reason} for d in docs for reason in ("timeout", "exit", "output", "diagnostic")]
+        with patch.object(reports, "editions", return_value=docs), patch.object(
+                reports, "fetch", side_effect=get), patch.object(reports, "replay", side_effect=offline), \
+                patch.object(reports, "native", return_value=subprocess.CompletedProcess([], 0)):
+            for failures in options:
+                seen = []
+                with self.subTest(failures=failures), tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    receipt = root / "receipt.json"
+                    rc = reports.check(root, receipt, {})
+                    self.assertEqual(list(root.iterdir()), [receipt])
+                    raw = receipt.read_text()
+                    self.assertNotIn("https://", raw)
+                    self.assertNotIn("private", raw)
+                    data = json.loads(raw)
+                    self.assertEqual(len(data["observations"]), 3)
+                    names = [d.mode for d in docs if not any(r["id"] in failures for r in d.sources)]
+                    self.assertEqual(seen, names)
+                    self.assertEqual(data["source"], "jasper-health")
+                    self.assertEqual(rc, int(bool(failures)))
+                    self.assertEqual(data["status"], "annual_replay_incomplete" if failures else
+                                     "annual_report_outputs_reproduced_only")
+                    self.assertIs(data["source_exact"], len(names) == 2)
+                    self.assertIs(data["terms_exact"], not failures)
+                    for d in docs:
+                        row = data["replays"][d.mode]
+                        self.assertIs(row["matched"], d.mode in names and d.mode not in failures)
+                        self.assertEqual(row["expected_sha256"], d.verified_output)
+                    for flag in ("analytical_admission", "publication_authorised", "redistribution_authorised",
+                                 "empirical_validation", "restoration_time_identified", "care_approval"):
+                        self.assertIs(data[flag], False)
+                    self.assertEqual(data["hub_bytes_uploaded"], 0)
+
     def test_hf_intake_keeps_real_recovery_read_only_and_distinct_from_pr_checks(self):
         path = verify.ROOT / ".github/workflows/publish-hf.yml"
         workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)
@@ -498,7 +917,11 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
-                                             "adii-fnq", "adii-references", "qld-ed-editions"])
+                                             "hwd-references",
+                                             "adii-fnq", "adii-references", "qld-ed-editions",
+                                             "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
+                                             "abs-seifa-sa2", "aihw-hospital-resources",
+                                             "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review", "accc-mba-reference"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -534,7 +957,10 @@ class MaintenanceProfileTests(unittest.TestCase):
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
-                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions")) + ")")
+                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
+                                                    "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
+                                                    "abs-seifa-sa2", "aihw-hospital-resources",
+                                                    "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review", "accc-mba-reference")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -579,6 +1005,125 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(files["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'qld-ed-editions'")
         self.assertEqual(files["run"], "python -I -B tools/verify_ed_editions.py")
         self.assertNotIn("env", files)
+        for watched in ("tools/verify_ed_layouts.py",
+                        "tests/test_ed_activity.py",
+                        "tools/ed_activity.py",
+                        "tools/edition_bytes.py",
+                        "conductor/verification/track22-ed-files-20261226/decision.json",
+                        "conductor/verification/track22-ed-layouts-20261227/decision.json",
+                        "requirements-description.txt"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        layouts, = [s for s in steps if "tools/verify_ed_layouts.py" in s.get("run", "")]
+        self.assertEqual(layouts["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'qld-ed-layouts'")
+        self.assertNotIn("env", layouts)
+        self.assertEqual(layouts["run"].splitlines(), [
+            "set -euo pipefail",
+            "python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt",
+            "python -I -B tools/verify_ed_layouts.py",
+        ])
+        report = "tools/verify_jasper_reports.py"
+        for watched in ("tools/jasper_restoration.py",
+                        "tools/edition_bytes.py",
+                        "tools/source_readiness.py",
+                        "tools/dea_water.py",
+                        "tests/test_jasper_restoration.py",
+                        "conductor/verification/track-12-20261220/health-source-lock.json",
+                        "conductor/verification/track-12-20261221/asset-disposition-lock.json",
+                        "tools/verify_jasper_reports.py",
+                        "conductor/verification/track-12-20261220/qualification.json",
+                        "conductor/verification/track-12-20261221/qualification.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        annual, = [s for s in steps if report in s.get("run", "")]
+        self.assertEqual(annual["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-health'")
+        self.assertNotIn("env", annual)
+        self.assertIn("set -euo pipefail", annual["run"])
+        self.assertIn("command -v pdftotext", annual["run"])
+        self.assertTrue(annual["run"].endswith("python -I -B " + report + "\n"))
+        alternate = "tools/verify_jasper_catalogue.py"
+        for path in (alternate, "tests/test_jasper_catalogue.py",
+                     "conductor/verification/track12-annual-checks-20261227/decision.json"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        catalogue_check, = [s for s in steps if alternate in s.get("run", "")]
+        self.assertEqual(catalogue_check["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-catalogue-review'")
+        self.assertEqual(catalogue_check["run"], annual["run"].replace("tools/verify_jasper_reports.py", alternate))
+        self.assertNotIn("env", catalogue_check)
+        asset_reader = "tools/verify_jasper_asset.py"
+        pdfium_lock = "tests/interop/jasper-pdfium.lock"
+        for name in (asset_reader, pdfium_lock, "tests/test_jasper_asset.py"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        asset, = [s for s in steps if asset_reader in s.get("run", "")]
+        self.assertEqual(asset["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-asset-review'")
+        self.assertNotIn("env", asset)
+        self.assertEqual(asset["run"], annual["run"].replace(
+            "python -I -B " + report,
+            'python -I -B -m pip --isolated install --only-binary=:all: --no-deps --require-hashes -r '
+            + pdfium_lock + '\npython -I -B ' + asset_reader))
+        self.assertEqual((verify.ROOT / pdfium_lock).read_text(), "pypdfium2==5.13.0 --hash=sha256:81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8\n")
+        radio = "tools/verify_radio_editions.py"
+        for watched in (radio, "conductor/verification/track22-telecom-20261226/registration.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        links, = [s for s in steps if radio in s.get("run", "")]
+        self.assertEqual(links["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'acma-rrl-editions'")
+        self.assertEqual(links["run"], "python -I -B tools/verify_radio_editions.py")
+        self.assertNotIn("env", links)
+        reader = "tools/verify_seifa_sa2.py"
+        for name in (reader, "tests/test_seifa_sa2.py", "requirements-description.txt",
+                     "conductor/verification/track-00-source-availability.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        sa2, = [s for s in steps if reader in s.get("run", "")]
+        self.assertEqual(sa2["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'abs-seifa-sa2'")
+        self.assertNotIn("env", sa2)
+        self.assertEqual(sa2["run"].splitlines(), [
+            "set -euo pipefail",
+            "python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt",
+            "python -I -B " + reader,
+        ])
+        hospital = "tools/verify_hospital_workforce.py"
+        for name in (hospital, "tests/test_hospital_workforce.py", "tools/verify_ed_editions.py",
+                     "conductor/verification/track-09-source-followup-20261220/workforce-research.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        job_step, = [s for s in steps if hospital in s.get("run", "")]
+        self.assertEqual(job_step["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'aihw-hospital-resources'")
+        self.assertNotIn("env", job_step)
+        self.assertEqual(job_step["run"], "python -I -B " + hospital)
+        broadband = "tools/verify_broadband_reference.py"
+        for name in (broadband, "tests/test_broadband_reference.py", "tools/verify_archive_packet.py",
+                     "tools/intervention_history.py", "tools/acquire_mbsp_inventory.py",
+                     "conductor/verification/track-09-20261219/mbs-modality/source-lock.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        fixed_line, = [s for s in steps if broadband in s.get("run", "")]
+        self.assertEqual(fixed_line["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'accc-mba-reference'")
+        self.assertNotIn("env", fixed_line)
+        self.assertEqual(fixed_line["run"], "python -I -B " + broadband)
+        retrieval = "tools/verify_rfds_references.py"
+        for name in (retrieval, "tests/test_rfds_references.py", "conductor/sources.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        rfds, = [s for s in steps if retrieval in s.get("run", "")]
+        self.assertEqual(rfds["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'rfds-qld-references'")
+        self.assertNotIn("env", rfds)
+        self.assertEqual(rfds["run"], "python -I -B " + retrieval)
+        sentinel = "tools/verify_sentinel_guide.py"
+        for name in (sentinel, "tests/test_sentinel_guide.py", "conductor/sources.json",
+                     "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        guide, = [s for s in steps if sentinel in s.get("run", "")]
+        self.assertEqual(guide["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'dea-sentinel-guide'")
+        self.assertNotIn("env", guide)
+        self.assertEqual(guide["run"], "python -I -B " + sentinel)
+        diagnostic = "tools/diagnose_sentinel_guide.py"
+        wheels = "tests/interop/sentinel-html.lock"
+        for path in (diagnostic, wheels, "tests/test_sentinel_readback.py",
+                     "conductor/verification/track22-sentinel-guide-20261227/decision.json"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        comparison, = [s for s in steps if diagnostic in s.get("run", "")]
+        self.assertEqual(comparison["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'dea-sentinel-readback'")
+        self.assertNotIn("env", comparison)
+        self.assertEqual(comparison["run"].splitlines(), [
+            "set -euo pipefail",
+            "python -I -B -m pip --isolated install --only-binary=:all: --no-deps --require-hashes -r " + wheels,
+            "python -I -B " + diagnostic])
+        self.assertEqual(hashlib.sha256((verify.ROOT/wheels).read_bytes()).hexdigest(),
+                         "e2b89cdba9a03397d4831a245141477a17001977ca3e10c2ae7da7b3eb3c6b55")
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
@@ -1966,6 +2511,143 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertNotIn(withheld, receipt.read_bytes())
                 self.assertEqual(list(root.iterdir()), [receipt])
 
+    def test_radio_months_require_distinct_direct_dated_paths(self):
+        from tools import verify_radio_editions as reader
+
+        base = "https://cdn.acma.gov.au/offline-rrl/"
+        files = ["2024-09-30.zip", "daily/part_20241018.zip", "RRL.2024_11_01.ZIP"]
+        def page(names):
+            links = "".join(f'<a href="{base}{name}">example</a>' for name in names)
+            return f"<html><h1>Radiocommunications licence data</h1>{links}</html>".encode()
+
+        result = reader.screen(page(files))
+        self.assertEqual(result["dated_paths"], {"2024-09": 1, "2024-10": 1, "2024-11": 1})
+        self.assertTrue(result["three_months_present"])
+        self.assertEqual(result, reader.screen(page(files[::-1] + files)))
+        self.assertNotIn("part_", json.dumps(result))
+        names = [files[0], files[2], "daily_20241032.zip", "20240310_20241001.zip",
+                 "rrl_202410.zip", "rrl_2024-10_21.zip", "2024.10.13.zip", "rrl.zip"]
+        result = reader.screen(page(names))
+        self.assertEqual(result["dated_paths"]["2024-10"], 0)
+        self.assertFalse(result["three_months_present"])
+        self.assertEqual(result["zip_paths"], len(names))
+        for extra in ("../20241020.zip", "20241020.zip?download", "20241020.zip#here",
+                      "%2F20241020.zip", "20241020.zip/extra", "20241020.zip.exe", "a//20241020.zip"):
+            self.assertEqual(reader.screen(page(names + [extra])), result)
+        anchor = f'<a href="{base}rrl-20241020.zip">2024</a>'
+        for other in (anchor.replace("https:", "http:"), anchor.replace(".au/", ".au.example/"),
+                      anchor.replace("cdn.", "prefix@cdn."), anchor.replace("offline-rrl/", "other/"),
+                      anchor.replace("a href", "a href='x' href"), anchor.replace("<a ", "<link "),
+                      *(f"<{tag}>{anchor}</{tag}>" for tag in ("template", "script", "style", "noscript"))):
+            self.assertEqual(reader.screen(page(names).replace(b"</html>", other.encode() + b"</html>")), result)
+        for bad in (b"", b"<html>Unavailable</html>", b"\xff", page(files) + b"<template>"):
+            with self.assertRaises(ValueError):
+                reader.screen(bad)
+
+    def test_radio_registration_label_and_anchors_exclude_inert_content(self):
+        from tools import verify_radio_editions as reader
+
+        title = "Register of Radiocommunications Licences"
+        links = [f'<a href="https://cdn.acma.gov.au/offline-rrl/2024{month}01.zip">link</a>'
+                 for month in ("09", "11", "10")]
+        pair = "".join(links[:2])
+        heading = f"<h1>{title}</h1>"
+        for tag in ("iframe", "noembed", "noframes", "xmp", "template", "script", "style",
+                    "noscript", "textarea", "title", "plaintext"):
+            with self.subTest(tag=tag, case="label"), self.assertRaises(ValueError):
+                reader.screen(f"<{tag}>{title}</{tag}>{pair}{links[2]}".encode())
+            for content, rest in [(title, pair + links[2]), (links[2], heading + pair)]:
+                with self.subTest(tag=tag, case=content), self.assertRaises(ValueError):
+                    reader.screen(f"{rest}<{tag}/>{content}</{tag}>".encode())
+
+    def test_radio_extensions_and_labels_use_ascii_case_only(self):
+        from tools import verify_radio_editions as reader
+
+        heading = "Radiocommunications licence data"
+        anchor = '<a href="https://cdn.acma.gov.au/offline-rrl/2024{}01.{}">test</a>'
+        pair = anchor.format("09", "Zip") + anchor.format("11", "ziP")
+        for suffix in ("zİp", "zıp"):
+            result = reader.screen((heading + pair + anchor.format("10", suffix)).encode())
+            self.assertEqual(result["zip_paths"], 2)
+            self.assertFalse(result["three_months_present"])
+        with self.assertRaises(ValueError):
+            reader.screen((heading.replace("s", "ſ") + pair + anchor.format("10", "zip")).encode())
+
+    def test_radio_references_are_document_only_and_have_no_location_handoffs(self):
+        from tools import verify_radio_editions as reader
+        from unittest.mock import patch
+
+        self.assertEqual(reader.PAGE, "https://www.acma.gov.au/radiocomms-licence-data")
+        self.assertIn(f"]({reader.PAGE})", (verify.ROOT / "conductor/sources.md").read_text())
+        command = reader.page_command(Path("scratch.html"))
+        self.assertEqual(command[:2], ["curl", "-q"])
+        self.assertEqual(command[-2:], ["--", reader.PAGE])
+        self.assertNotIn("--location", command)
+        self.assertEqual(command[command.index("--max-filesize") + 1], str(1 << 20))
+        self.assertEqual(command[command.index("--proto") + 1], "=https")
+        docs, reference = reader.reviewed()
+        self.assertEqual([a.name for a in docs], ["rrl-terms.txt", "rrl-format.xlsx"])
+        self.assertEqual(len(reference), 2)
+        with patch.dict("os.environ", {}, clear=True), patch.object(reader, "fetch_page") as network, self.assertRaises(ValueError):
+            reader.main()
+        network.assert_not_called()
+        with patch.object(reader.intake, "foundation", return_value=docs[::-1]), self.assertRaises(ValueError):
+            reader.reviewed()
+
+    def test_radio_stops_on_changed_documents_or_an_incomplete_three_month_screen(self):
+        from tools import verify_radio_editions as reader
+        from unittest.mock import patch
+
+        docs, refs = reader.reviewed()
+        for fault in ("terms", "support", "status", "timeout", "empty", "large", "wrong", "missing", "sparse", None):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as tmp:
+                scratch = Path(tmp)
+                receipt = scratch / "receipt.json"
+                seen = []
+
+                def observe(row, folder):
+                    self.assertEqual(folder, scratch)
+                    seen.append(row)
+                    result = dict(refs[docs.index(row)])
+                    if row.kind == fault:
+                        result["observed_bytes"] += 1
+                    return result
+
+                def synthetic(path):
+                    self.assertEqual(seen, docs)
+                    self.assertFalse(path.exists())
+                    if fault == "timeout":
+                        raise subprocess.TimeoutExpired(["fixture"], 1)
+                    html = "<h1>Register of Radiocommunications Licences</h1>"
+                    for month in ["09", "10"] + ([] if fault == "sparse" else ["11"]):
+                        html += f'<a href="https://cdn.acma.gov.au/offline-rrl/part-2024{month}01.zip">excluded</a>'
+                    if fault != "missing":
+                        body = {"empty": b"", "large": b"x" * ((1 << 20) + 1), "wrong": b"unavailable"}
+                        path.write_bytes(body.get(fault, html.encode()))
+                    return subprocess.CompletedProcess([], 0, b"302" if fault == "status" else b"200", b"")
+
+                with patch.object(reader.intake, "observe", side_effect=observe), \
+                        patch.object(reader, "fetch_page", side_effect=synthetic) as network:
+                    status = reader.check(scratch, receipt, {"event": "offline_fixture"})
+                expected_calls = int(fault not in ("terms", "support"))
+                self.assertEqual(network.call_count, expected_calls)
+                self.assertEqual(seen, docs[:1] if fault == "terms" else docs)
+                self.assertEqual(status, int(fault is not None))
+                self.assertEqual(list(scratch.iterdir()), [receipt])
+                raw = receipt.read_bytes()
+                self.assertNotIn(b"part-", raw)
+                self.assertNotIn(b"excluded", raw)
+                result = json.loads(raw)
+                self.assertEqual(result["archive_requests"], 0)
+                for field in ("client_downloaded", "source_exact", "technical_archive_checked",
+                              "decommissioning_verified", "analytical_admission", "redistribution_authorised",
+                              "publication_authorised", "care_approval"):
+                    self.assertIs(result[field], False)
+                self.assertEqual(result["hub_bytes_uploaded"], 0)
+                self.assertEqual(result["status"] == "dated_links_only", fault is None)
+                if fault == "sparse":
+                    self.assertEqual(result["page"]["screen"]["dated_paths"]["2024-11"], 0)
+
     def test_radio_document_matches_never_count_as_an_original_registry_match(self):
         from tools import verify_archive_packet as reader
         from unittest.mock import patch
@@ -2281,6 +2963,18 @@ class MaintenanceProfileTests(unittest.TestCase):
                      "tools/bootstrap_native_qualification.py", "tools/pin_runtime.py",
                      "tools/qualify_native_suite.py", "tools/verify.py",
                      "tests/test_temporal_graph.py", "tests/verify_track26_projection.py"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        readback, = [s for s in steps if "tools/native_support.py --offline" in s.get("run", "")]
+        handoff, = [s for s in steps if "--check-public-readback" in s.get("run", "")]
+        self.assertLess(steps.index(readback), steps.index(handoff))
+        self.assertEqual(handoff["if"], "github.event_name == 'workflow_dispatch'")
+        self.assertIn("set -euo pipefail", handoff["run"])
+        self.assertIn('tools/prepare_medallion_registration.py --check-public-readback '
+                      '"$evidence/native-support-readback.json"', handoff["run"])
+        self.assertIn('> "$evidence/registration-readback.json"', handoff["run"])
+        for path in ("tools/prepare_medallion_registration.py", "tests/test_prepare_medallion_registration.py",
+                     "conductor/verification/public-replay-20261226/actions.json",
+                     "conductor/verification/track-21-20261223/medallion-registration-handoff.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
         report, = [s for s in steps if "tools/adii_context.py --offline" in s.get("run", "")]
         self.assertEqual(report["if"], "github.event_name == 'workflow_dispatch'")

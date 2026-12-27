@@ -14,7 +14,8 @@ ROOT = HERE.parents[1]
 SCHEMA = HERE.parent / "interop/occupancy.schema.json"
 sys.path[:0] = [str(ROOT), str(HERE.parent)]
 import verify_track20_kairos as kairos
-from verify_track20_cohort import check, digest, stamp, event_schema
+from verify_track20_cohort import check, digest, stamp, event_schema, encode
+from interop import dispatch
 from frontier import kairos_populate_fnq_twin as twin
 
 FIXTURES = {
@@ -115,22 +116,35 @@ def expected_outputs(bundle, cells):
     return log, usage, amounts
 
 
-def refusals(binary, payload, first_id):
-    run = FIXTURES[42]
+REFUSALS = 12
+
+
+def refusals(binary, manifest, payload, first_id):
+    def packet(**changes):
+        return encode({**manifest, **changes}).encode() + b"\n" + payload
+
     original = first_id.encode()
     altered = payload.replace(original, b"x" + original[1:], 1)
     check(altered != payload, "missing cell identifier")
-    cases = [(run, 2, payload), (run, 1, payload), ("0" * 64, 42, payload),
-             (run, 42, altered), (run, 42, payload[:-1]), (run, 42, payload + b"x")]
+    valid = packet()
+    cases = [
+        ([], packet(seed=2)), ([], packet(seed=1)), ([], packet(fixture_sha256="0" * 64)),
+        ([], valid[:-len(payload)] + altered), ([], valid[:-1]), ([], valid + b"x"),
+        ([], packet(seed=42.0)), ([], packet(public_promotion_hold=True)),
+        ([], packet(publication_authorised=True)), ([], payload),
+        (["extra"], valid), ([FIXTURES[42], "42"], payload),
+    ]
+    check(len(cases) == REFUSALS, "occupancy refusal count")
     with TemporaryDirectory() as temp:
         output = Path(temp) / "unexpected.arrow"
-        for ref, seed, data in cases:
-            result = subprocess.run([binary, ref, str(seed), output], input=data, capture_output=True, timeout=15)
-            check(result.returncode != 0 and not result.stdout and not output.exists(),
+        for args, data in cases:
+            result = subprocess.run([binary, *args, output], input=data, capture_output=True, timeout=15)
+            check(result.returncode == 1 and not result.stdout and not output.exists()
+                  and result.stderr == b'Error: "unverified occupancy"\n',
                   "native helper accepted unregistered input")
 
 
-def scenario(seed, binary):
+def scenario(seed, binary, comparisons=None):
     import pyarrow as pa
     from jsonschema import Draft202012Validator
 
@@ -153,26 +167,41 @@ def scenario(seed, binary):
     schema = json.loads(SCHEMA.read_bytes())
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema).validate(manifest)
+    request = stamp(manifest)
     if seed == 42:
-        refusals(binary, payload, cells[0]["household_id"])
+        refusals(binary, manifest, payload, cells[0]["household_id"])
     with TemporaryDirectory() as temp:
         target = Path(temp) / "unpriced.arrow"
-        raw = subprocess.check_output([binary, FIXTURES[seed], str(seed), target], input=payload)
+        message = encode(manifest).encode() + b"\n" + payload
+        events = subprocess.check_output([binary, target], input=message, timeout=15)
         check(target.is_file() and not target.is_symlink() and target.stat().st_nlink == 1, "usage output")
-        stored = target.read_bytes()
+        output = target.read_bytes()
     items = pa.schema([("payload_ref", pa.large_string()), ("quantity", pa.uint64()),
                        ("unit", pa.large_string()), ("duration", pa.uint64())])
-    for data, layout, expected in ((raw, event_schema(), log), (stored, items, usage)):
-        table = pa.ipc.open_stream(data).read_all()
-        check(table.schema.equals(layout, check_metadata=True) and table.to_pylist() == expected,
+
+    def checked_stream(message, layout, role, expected):
+        raw, table = dispatch.unpack(message, request, role, len(expected))
+        rows = table.to_pylist()
+        check(table.schema.equals(layout, check_metadata=True) and rows == expected,
               "native events or unpriced usage differ")
+        return raw, rows
+
+    raw, _ = checked_stream(events, event_schema(), dispatch.EVENT, log)
+    stored, verified_usage = checked_stream(output, items, dispatch.USAGE, usage)
+    if comparisons is not None:
+        from interop import usage_rates
+        comparisons.extend(usage_rates.check_native(seed, verified_usage))
     return dict(seed=seed, manifest_sha256=stamp(manifest), log_sha256=digest(raw), usage_sha256=digest(stored),
                 events=len(log), entries=len(usage), totals=dict(amounts),
                 presentation_lines=sum(row["unit"] == "presentation" for row in usage))
 
 
-def replay(binary):
-    results = [scenario(seed, binary) for seed in FIXTURES]
+def replay(binary, costs=None):
+    comparisons = [] if costs is not None else None
+    results = [scenario(seed, binary, comparisons) for seed in FIXTURES]
+    if costs is not None:
+        check(len(comparisons) == costs["calls_per_replay"] and
+              stamp(comparisons) == costs["comparisons_sha256"], "Dapane test amounts changed")
     return dict(scenarios=len(results), events=sum(row["events"] for row in results),
                 usage_entries=sum(row["entries"] for row in results),
                 presentation_lines=sum(row["presentation_lines"] for row in results),
@@ -182,13 +211,40 @@ def replay(binary):
                 replay_sha256=stamp(results))
 
 
-def receipt():
+def rate_receipt():
+    """Require the exact installed binary on readback as well as execution."""
+    import os
+    from frontier import dapane_adapter as dapane
+    from interop import usage_rates as rates
+
+    root = Path(os.environ.get("DHE_DAPANE_ROOT", ""))
+    expected = os.environ.get("DHE_DAPANE_BINARY_SHA256")
+    check(root.is_absolute() and expected, "explicit Dapane installation required")
+    binary = root / "target/debug/dapane"
+    check(dapane.DAPANE_PINNED_REVISION == rates.PIN
+          and binary.is_file() and not binary.is_symlink() and digest(binary.read_bytes()) == expected
+          and subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == rates.PIN,
+          "unqualified Dapane binary")
+    return dict(provider_revision=rates.PIN, provider_binary_sha256=expected, calls_per_replay=16,
+                assumed_cents_by_stage={k: v for k, (_, v) in rates.CENTS.items()},
+                illustrated_price_year=2026, overlap_combined=False, empirical_valuation=False,
+                comparisons_sha256="c981f9f6926849e77e21741c54c89b5ae8711cd7f07c062ad4e899c6b782c1d6")
+
+
+def receipt(*, with_rates=False):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT)
 
     hashes = {}
-    for path in (HERE, SCHEMA, kairos.OCCUPANCY, kairos.HERE, HERE.parent / "verify_track20_cohort.py",
-                 ROOT / "frontier/kairos_populate_fnq_twin.py"):
+    inputs = [*dispatch.SOURCES, HERE, SCHEMA, kairos.OCCUPANCY, kairos.HERE, HERE.parent / "verify_track20_cohort.py",
+              ROOT / "frontier/kairos_populate_fnq_twin.py"]
+    extra = {}
+    if with_rates:
+        inputs.extend([HERE.parent / "interop/usage_rates.py", ROOT / "frontier/dapane_adapter.py",
+                       ROOT / "frontier/dapane_exchange.py", ROOT / "frontier/provider_ipc.py",
+                       ROOT / "frontier/dapane-exchange.schema.json"])
+        extra["separate_test_rates"] = rate_receipt()
+    for path in inputs:
         key = str(path.relative_to(ROOT))
         data = path.read_bytes()
         check(data == git("show", "HEAD:" + key), "occupancy receipt mismatch with source")
@@ -199,26 +255,30 @@ def receipt():
         "consumer_python": "3.15.1", "rustc": "1.99.1", "pyarrow": "27.0.0",
         "provider_revision": twin.KAIROS_PINNED_REVISION, "lock_sha256": kairos.LOCK_SHA256,
         "scenarios": 4, "events": 1937, "usage_entries": 1024, "presentation_lines": 95,
-        "presentations": 1085, "replays": 2, "native_refusals_per_replay": 6,
+        "presentations": 1085, "replays": 2, "native_refusals_per_replay": REFUSALS,
+        "dispatch_schema": dispatch.VERSION,
         "household_ticks": {"residential_power_outage": 88595, "mnhp_battery_depletion": 29701,
                             "aeromedical_retrieval_delay": 107159},
         "replay_sha256": "6fd5200d82bc2aceec19598a57feb74dcd18de5aa9ed2fb8870ce6555afc2f84",
         "ledger_sha256": {str(seed): h for seed, h in LEDGERS.items()},
         "pricing_status": "unpriced", "empirical_status": "not_estimable", "epistemic_class": "modelled_scenario",
-        "mirror_retired": False, "publication_authorised": False, "care_approval": False,
+        "mirror_retired": False, "publication_authorised": False, "care_approval": False, **extra,
     }
 
 
-def verify(root):
+def verify(root, *, with_rates=False):
     import pyarrow as pa
 
     check(pa.__version__ == "27.0.0", "unexpected Arrow version")
-    result = receipt()
+    result = receipt(with_rates=with_rates)
+    costs = result.get("separate_test_rates")
     kairos.checked_provider(root)
     with TemporaryDirectory() as temp:
         runner = kairos.build(root, Path(temp), source=kairos.OCCUPANCY)
-        first = replay(runner)
-        second = replay(runner)
+        first = replay(runner, costs)
+        second = replay(runner, costs)
+    if costs is not None:
+        check(rate_receipt() == costs, "changed test provider")
     kairos.checked_provider(root)
     keys = ("scenarios", "events", "usage_entries", "presentation_lines",
             "presentations", "household_ticks", "replay_sha256")
@@ -231,10 +291,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--provider-root", type=Path)
     mode.add_argument("--check-receipt", type=Path)
+    parser.add_argument("--with-test-rates", action="store_true",
+                        help="separately check invented Dapane rates after native usage verification")
     args = parser.parse_args()
     check(platform.python_version() == "3.15.1", "requires Python 3.15.1")
     if args.check_receipt is not None:
-        check(args.check_receipt.read_bytes() == (json.dumps(receipt(), indent=2) + "\n").encode(),
+        check(args.check_receipt.read_bytes() == (json.dumps(receipt(with_rates=args.with_test_rates), indent=2) + "\n").encode(),
               "occupancy receipt mismatch")
     else:
-        print(json.dumps(verify(args.provider_root.resolve()), indent=2))
+        print(json.dumps(verify(args.provider_root.resolve(), with_rates=args.with_test_rates), indent=2))

@@ -1,0 +1,515 @@
+{
+  "schema_version": "1.0.0",
+  "slice_id": "TRACK-25-PR-4",
+  "repository": "edithatogo/digitalequity",
+  "scope": "Six conditional protocols plus two bounded software exercises with invented inputs",
+  "decision": "Accepted after independent review, hosted checks and protected reception of this record",
+  "date_utc": "2026-12-27",
+  "protocol": {
+    "pr": 167,
+    "path": "conductor/verification/track-25-20261226/pr4-portfolio-decision.json",
+    "sha256": "3b550a51013960b65febbd408c07c45d534662d3ef9f9ad8e5ef3e89eb0a7963"
+  },
+  "study_02": {
+    "software": {
+      "pr": 206,
+      "reviewed_head": "470bdeda2588c3fd0ed53063244f1524f25beb58",
+      "base_commit": "13edbb61360915aadd734ef8e9b91698a7e03701",
+      "main_commit": "db34458e6a883b0c0b911d26d2d1d56803e2856a",
+      "git_tree": "7e4278d5cef38c81efc480e74080c38bcaca81bc",
+      "merged_at": "2026-12-26T21:48:46Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 19,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160819608668,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:45:54Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160819610154,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:44:34Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160819608355,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:44:30Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160819609962,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:44:09Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160819610347,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:44:06Z"
+        },
+        {
+          "name": "policy",
+          "job": 160819610206,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:44:03Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160819610609,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:44:06Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160819610435,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:44:13Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160819610445,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:46:45Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160819610432,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:44:05Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160820705185,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T21:47:05Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/joint-20261226T214137Z",
+          "scope": "Methods",
+          "evidence": "Ten focused tests. Independently checked 42 tables, 2,700 travel cases, 1,680 quantiles, 1,296 weighting cases and nine reference withdrawals. Confirmed withholding of national weighted bounds and the three regional denominators.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-25-STUDY02-EG-20261226-119",
+          "scope": "Evidence and governance",
+          "evidence": "Recomputed all 42 comparisons and full weights. Verified nine withdrawals, 106 active pins, 17 protocol references, both failed jobs and all four source hashes in #204. Producer and workflows unchanged.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-119-214157",
+          "scope": "Reproducibility and integration",
+          "evidence": "Reproduced 42 comparisons, 168 tables, 84 bounds, 18 withdrawals and 1,400 extra weighting cases. Verified 12 focused tests, 106 current pins and 120 tool hashes. Checked #204 against the exact prior Git lines.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 114,
+        "artifacts": 119,
+        "receipt_sha256": "6d02b219aa68d3450665987852d66cdbd940e3c16b987228901ae9ed98014af7"
+      },
+      "review_date_utc": "2026-12-26"
+    },
+    "earlier_attempt": {
+      "pr": 204,
+      "head": "e97bc893a95ae77260f71a446cfe6fad7645d0c0",
+      "closed_without_merge": true,
+      "findings": 4,
+      "source_identities": 2,
+      "required_failures": [
+        "evidence",
+        "privacy"
+      ],
+      "failed_jobs": {
+        "evidence": 160809520897,
+        "privacy": 160808746080
+      },
+      "explanation": "Four public current-source digests in two commits. See docs/study02-feasibility.md. Retain both failed jobs."
+    },
+    "synthetic": {
+      "epistemic_class": "modelled_scenario",
+      "comparisons": 42,
+      "dimensions": 3,
+      "definitions": 7,
+      "frames": 2,
+      "primary_access_example": {
+        "region": {
+          "all_areas": 4,
+          "unresolved_areas": 1,
+          "available": {
+            "areas": {
+              "denominator": 3,
+              "counts": {
+                "dual": 1,
+                "physical_only": 1,
+                "digital_only": 1,
+                "neither": 0
+              }
+            },
+            "resident_months": {
+              "denominator": 4200,
+              "counts": {
+                "dual": 1200,
+                "physical_only": 2400,
+                "digital_only": 600,
+                "neither": 0
+              }
+            }
+          },
+          "common_to_all_definitions": {
+            "areas": {
+              "denominator": 2,
+              "counts": {
+                "dual": 1,
+                "physical_only": 1,
+                "digital_only": 0,
+                "neither": 0
+              }
+            },
+            "resident_months": {
+              "denominator": 3600,
+              "counts": {
+                "dual": 1200,
+                "physical_only": 2400,
+                "digital_only": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all_resident_months": 5400,
+          "unresolved_resident_months": 1200,
+          "dual_area_interval": {
+            "low": 1,
+            "high": 2,
+            "denominator": 4
+          },
+          "dual_resident_month_interval": {
+            "low": 1200,
+            "high": 2400,
+            "denominator": 5400
+          }
+        },
+        "national": {
+          "all_areas": 10,
+          "unresolved_areas": 4,
+          "available": {
+            "areas": {
+              "denominator": 6,
+              "counts": {
+                "dual": 1,
+                "physical_only": 2,
+                "digital_only": 1,
+                "neither": 2
+              }
+            },
+            "resident_months": {
+              "denominator": 9000,
+              "counts": {
+                "dual": 1200,
+                "physical_only": 3600,
+                "digital_only": 600,
+                "neither": 3600
+              }
+            }
+          },
+          "common_to_all_definitions": {
+            "areas": {
+              "denominator": 5,
+              "counts": {
+                "dual": 1,
+                "physical_only": 2,
+                "digital_only": 0,
+                "neither": 2
+              }
+            },
+            "resident_months": {
+              "denominator": 8400,
+              "counts": {
+                "dual": 1200,
+                "physical_only": 3600,
+                "digital_only": 0,
+                "neither": 3600
+              }
+            }
+          },
+          "all_resident_months": null,
+          "unresolved_resident_months": null,
+          "dual_area_interval": {
+            "low": 1,
+            "high": 5,
+            "denominator": 10
+          },
+          "dual_resident_month_interval": null,
+          "reason": "Missing weight for one invented area."
+        }
+      },
+      "replay": "Sum the four cell counts within each paired denominator. Divide the dual count by the full frame for the lower bound. Include all unresolved units for the upper bound. Unavailable resident totals withdraw the weighted bound."
+    },
+    "inputs": {
+      "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-02.md": "897f17c0f89cd20244aa876100047024478004d9cb917b346ad3fec777a0bc53",
+      "docs/study02-feasibility.md": "0c8555050e835525e32f44d13476cd3012a90689a4d80f12ff549978e074f601",
+      "tests/test_study02_joint_barriers.py": "6fc68af9159f51381fd9d0ce13af09ae08f841e398aeb4716c8678b7f8eee681",
+      "tools/study02_joint_barriers.py": "52efcc1cf54a1d3307739ba850531860c35f74cf9e0d09a4951e1e5da93fd059"
+    },
+    "conservative_bounds": {
+      "bounds_available": 63,
+      "bounds_withheld": 21,
+      "scope": "Primary Access example on four invented areas",
+      "area": "C",
+      "score": 30,
+      "strictly_below_cut": false,
+      "travel_unresolved": true,
+      "unresolved_resident_months_within_C": 60,
+      "possible_distant_totals_checked": 61,
+      "fixed_dual_area_fraction": "1/4",
+      "fixed_dual_resident_month_fraction": "2/9",
+      "registered_upper_endpoints_attainable": false
+    },
+    "interpretation_review": {
+      "head": "493861de0763e057823176fb231fb469c71ce575",
+      "run_id": "/root/methods_review/port-proof-20261227T002446Z",
+      "finding": "The registered upper bounds include every unresolved pair and need not be attainable. Clarified both regional primary Access bounds without changing the comparison rule."
+    }
+  },
+  "study_03": {
+    "software": {
+      "pr": 214,
+      "reviewed_head": "6ee6149b806b1f6ed129145e252db139471087fa",
+      "base_commit": "ab38706a871910093f5f6521653a5c49a4c739e1",
+      "main_commit": "28202873eac757003a1fec8b358bbef4091b2008",
+      "git_tree": "4de45a81508d99acc3bf25ab8caca79b8c8a0119",
+      "merged_at": "2026-12-27T00:24:03Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 28,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160874519336,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:18:42Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160874521294,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:16:39Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160874519964,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:16:24Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160874521002,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:16:03Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160874521407,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:16:03Z"
+        },
+        {
+          "name": "policy",
+          "job": 160874521643,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:16:00Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160874521452,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:15:56Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160874521481,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:16:05Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160874521476,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:18:37Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160874521229,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:16:04Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160875574961,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-27T00:18:55Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/threshold-20261227T001317Z",
+          "scope": "Methods",
+          "evidence": "Reproduced the native receipt, ten thresholds, four payer splits, 360 rules, 60 ridge fits and 960 held-out choices. Verified zero total gain across the 16 tie departures. Six study tests and 216 focused checks passed.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-25-STUDY03-EG-20261227-134",
+          "scope": "Evidence and governance",
+          "evidence": "An exact rational check confirmed the 16 tie departures. Matched the native receipt, 114 source pins and ten provider exchanges. Rejected 400 added claims and confirmed the empirical, sampling, CARE and publication holds.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-134-001339",
+          "scope": "Reproducibility and integration",
+          "evidence": "Reproduced the paired native receipts and all 960 choices from the model formula. Verified 360 rules, six study tests, 114 live bindings, 122 tool hashes, 306 altered-response refusals and diagnostic retention.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 115,
+        "artifacts": 120,
+        "receipt_sha256": "4d9409cd8a5a7eb9bce28b8ca74183d3b27223db6a8eb18e83481f75bdab8bbd"
+      },
+      "review_date_utc": "2026-12-27"
+    },
+    "hosted": {
+      "reviewed_commit": "6ee6149b806b1f6ed129145e252db139471087fa",
+      "receiving_merge": "8e49dda62832eb637a6d33cace73fc02d5b16db4",
+      "job": {
+        "workflow": ".github/workflows/track20-dapane-discount-receiving.yml",
+        "run": 52030191351,
+        "attempt": 1,
+        "job": 160874520568,
+        "name": "discount-parity",
+        "trigger": "pull_request",
+        "conclusion": "success",
+        "completed_at": "2026-12-27T00:20:50Z"
+      },
+      "archive_id": 17944590524,
+      "name": "track20-dapane-discount-evidence-52030191351-1",
+      "archive_sha256": "d4b20fc08344611d95faa9f1817f98ad1eed83124a66811ada0a53f0db1575d1",
+      "members": {
+        "track20-dapane-discount": {
+          "receipt_sha256": "30bf5191d4213a39ba55f8c1ae858714eeafabe5a351ebd95ee79f84aba1bf8d",
+          "log_sha256": "8540e075c9bc81e116ae4d14b4214b0b07b00c63854d3bbfa3e7a52016471e59"
+        },
+        "track20-voiage-cli": {
+          "receipt_sha256": "6f055a987ba583a3576972c5608d5233e5a93270b3c64ec1839580f08fc0caba",
+          "log_sha256": "8540e075c9bc81e116ae4d14b4214b0b07b00c63854d3bbfa3e7a52016471e59"
+        },
+        "track20-study03": {
+          "receipt_sha256": "4c7e756fed0b09b772b77f7faf339d2388bbf540b6132760464cae8a3637983b",
+          "log_sha256": "8540e075c9bc81e116ae4d14b4214b0b07b00c63854d3bbfa3e7a52016471e59"
+        }
+      },
+      "receiving_tree": "4de45a81508d99acc3bf25ab8caca79b8c8a0119"
+    },
+    "local_receipt_sha256": "01278db262fc015ff90f7bbf182586a34d6f3dd20f572ca2342757749c27b999",
+    "local_replays": 2,
+    "local_build": "a7d48f705ca42eb526e6bc13aaa1714c03063f78c7dc61156f6bf79921fe8ef6",
+    "hosted_build": "e38f150cc23e56de78791481de0636286c959d2b09186c42fd87291bc8bb9a7d",
+    "checkout_replaced_by_reviewed_head": true,
+    "build_references_verified_and_removed": 4,
+    "normalized_sha256": "d14f0ee32e3aeae734f5c2fde44a4c5cb1cf506a38993fb0412e85a87d29be0a",
+    "synthetic": {
+      "independent_observation_rules": 360,
+      "expected_decisions": {
+        "trajectory": 5,
+        "ties": 1,
+        "build": 5
+      },
+      "paired_draws_sha256": "f74fea114bd4a30057255d2c1161879c431e2eae0b21907cc1d4666b9a176ba6",
+      "prices": 4,
+      "states": 32,
+      "folds": 2,
+      "assumptions": 10,
+      "dimensions": [
+        "cost",
+        "effect",
+        "uptake"
+      ],
+      "scenario_only": true,
+      "evsi_qualified": false,
+      "empirical_investment_value": false
+    },
+    "inputs": {
+      "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md": "8c35c54d7637c4f752059aed55e6a0ddaff78869335c2b0cdde6e082e0286ea9",
+      "docs/study03-thresholds.md": "2614dccc5f76c2e15db3d497f15eaabb4d0b30bafdd60437d7de50700da97743",
+      "frontier/dapane_adapter.py": "13934a2b9c013519bc799dc96f5bfd366b4cac8b382f5264867c8abc9731ca54",
+      "frontier/voiage_provider.py": "0edb5bbeee415d6296593315e10337f9000175f3871b2a7d460ed68450d3a9ca",
+      "tests/test_study03_thresholds.py": "db9ca48eedcb1ce65978cda45c3e81cd60fc0f829745964301dc0449740b4776",
+      "tests/verify_study03_investment.py": "6a297a0574fa470341c3abadf268264b2af72a38e8ff695ab2ec58dfc9b42016",
+      "tools/study03_thresholds.py": "d498fdcd2ef0c6515955d5e0bd4898c7840b23f853eb4ba99b5042c8d4973e5f"
+    },
+    "conditional_choices": {
+      "derived_from": "symmetric finite design and nominal ridge penalty",
+      "provider_exports_choices": false,
+      "state_axis_cases": 960,
+      "departures_at_ties": 16,
+      "departures_net_aud": 0,
+      "per_point_aud": 70000,
+      "recovery_percent": 0,
+      "effect": 1,
+      "conditional_mean_aud": 0,
+      "formula_prediction_aud": "420000/16000001",
+      "group_action": "trajectory",
+      "formula_action": "build",
+      "same_aggregate_partial_value": true
+    },
+    "earlier_review": {
+      "head": "44d6aac1c321bb04c5cf837368fb0363ed84644f",
+      "methods_review": "/root/methods_review/threshold-20261227T000949Z",
+      "finding": "Equal aggregate values do not identify fitted choices. Clarified the conditional tie and added a regression."
+    }
+  },
+  "later_studies": "Protocols and feasibility conditions only",
+  "empirical_design_accepted": false,
+  "observed_costs": false,
+  "funding_decision": false,
+  "formal_evsi_qualified": false,
+  "causal_effect": null,
+  "qaly_gain": null,
+  "icer": null,
+  "care_approval": false,
+  "scientific_admission": false,
+  "real_data_executed": false,
+  "publication_authorised": false,
+  "external_outreach": false
+}

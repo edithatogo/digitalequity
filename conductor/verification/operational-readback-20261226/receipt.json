@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "observed_at": "2026-12-26T13:50:42.377438+00:00",
+  "default_branch_head": "c04c37f95e96c13e5717c4d78866d534dff62d40",
+  "policy_sha256": "b4ea9a57e45b0c2671406e8f95e656b28ab8be5d6bb504d967ff04bb00ee74ad",
+  "collection_status": "completed",
+  "acceptance_status": "hold",
+  "scope": "native required-check configuration and natural scheduled workflows only",
+  "scientific_admission_granted": false,
+  "publication_authorised": false,
+  "required_checks": {
+    "reasons": [
+      "bypass_actors_present"
+    ],
+    "ruleset_id": 30015852,
+    "scope": "native active rules and declared no-bypass configuration; no merge canary",
+    "status": "hold"
+  },
+  "scheduled_workflows": [
+    {
+      "cron": "23 19 * * 0",
+      "current_workflow_sha256": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 156413339456,
+          "name": "source-contract",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156413339720,
+          "name": "ci-observation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156413339759,
+          "name": "continuation-contracts",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156413339791,
+          "name": "rust-advisory / advisory-audit",
+          "status": "completed"
+        }
+      ],
+      "natural_event_observed": true,
+      "path": ".github/workflows/repository-maintenance.yml",
+      "reasons": [
+        "scheduled_workflow_differs_from_reviewed_source"
+      ],
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-12-20T22:37:01Z",
+        "event": "schedule",
+        "head_branch": "main",
+        "head_sha": "18a210007c084ed0e3a915f95b96efcc67b5a973",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50689537702",
+        "id": 50689537702,
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-12-20T22:37:54Z",
+        "workflow_id": 458930804
+      },
+      "status": "hold",
+      "workflow_id": 458930804,
+      "workflow_sha256": "99c0c9de92c38999e60fc7fd71ba14216a62e17e20bf5a8e39ce6159dd52e0ce"
+    },
+    {
+      "cron": "47 19 * * 0",
+      "current_workflow_sha256": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 156417419402,
+          "name": "intake",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419600,
+          "name": "lock-inventory",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419631,
+          "name": "coverage",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419687,
+          "name": "zizmor",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419725,
+          "name": "mutation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419731,
+          "name": "dependency-policy / dependency-policy",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419750,
+          "name": "alint",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419756,
+          "name": "scorecard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419757,
+          "name": "conductor / configuration",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419765,
+          "name": "community",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419790,
+          "name": "universal-health",
+          "status": "completed"
+        },
+        {
+          "conclusion": "failure",
+          "id": 156417419851,
+          "name": "privacy",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419876,
+          "name": "opengrep / OpenGrep SAST (Python)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417419951,
+          "name": "conflicts / reconcile",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 156417420424,
+          "name": "policy",
+          "status": "completed"
+        },
+        {
+          "conclusion": "skipped",
+          "id": 156417420774,
+          "name": "dependency-review",
+          "status": "completed"
+        },
+        {
+          "conclusion": "skipped",
+          "id": 156417499971,
+          "name": "conductor / cycle",
+          "status": "completed"
+        },
+        {
+          "conclusion": "skipped",
+          "id": 156418005185,
+          "name": "codecov",
+          "status": "completed"
+        },
+        {
+          "conclusion": "failure",
+          "id": 156418027568,
+          "name": "evidence",
+          "status": "completed"
+        }
+      ],
+      "natural_event_observed": true,
+      "path": ".github/workflows/standards-automation.yml",
+      "reasons": [
+        "scheduled_run_not_successful",
+        "scheduled_workflow_differs_from_reviewed_source",
+        "missing_successful_job_group:privacy",
+        "missing_successful_job_group:evidence",
+        "nonpassing_job:privacy",
+        "nonpassing_job:evidence"
+      ],
+      "run": {
+        "conclusion": "failure",
+        "created_at": "2026-12-20T22:49:26Z",
+        "event": "schedule",
+        "head_branch": "main",
+        "head_sha": "18a210007c084ed0e3a915f95b96efcc67b5a973",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50690804293",
+        "id": 50690804293,
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-12-20T22:51:34Z",
+        "workflow_id": 458993732
+      },
+      "status": "hold",
+      "workflow_id": 458993732,
+      "workflow_sha256": "9386418c70fba7ad3e091fed9128ff9c30aa524ce63dac3fbbcaabe689d5484d"
+    }
+  ],
+  "work_package": "TRACK-15-PR-5",
+  "observer_sha256": "e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59",
+  "collection_queries": 15,
+  "private_observation_sha256": "68e2e966bfda742da3fe989f4575a831819dd958c5f7183dbd9dd2d7480ecc16",
+  "producer": "44a0142a952b3829d3a6fd3a3cad492c93413879",
+  "ruleset_updated_at": "2026-12-25T05:08:09.129Z",
+  "actor_counts": {
+    "pull_request": 1
+  },
+  "rules_effective": true,
+  "strict": true,
+  "thread_resolution": true,
+  "contexts": [
+    "continuation-contracts",
+    "contracts",
+    "coverage",
+    "estimator",
+    "evidence",
+    "lock-inventory",
+    "mutation",
+    "policy",
+    "privacy",
+    "rust-advisory / advisory-audit",
+    "source-contract"
+  ],
+  "provider_app": 15368,
+  "settings_changed": false,
+  "controller_accepted": false,
+  "whole_history_cleared": false,
+  "manual_repair": {
+    "run": {
+      "conclusion": "success",
+      "created_at": "2026-12-22T00:22:44Z",
+      "event": "workflow_dispatch",
+      "head_branch": "main",
+      "head_sha": "ee852394e135850abafdfc0892ab0111186aa1ff",
+      "id": 50934365925,
+      "path": ".github/workflows/standards-automation.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-12-22T00:24:51Z"
+    },
+    "profile_passed": true,
+    "profile_sha256": "c1e27832717c67ae6d3cea33c3773c732933d055259a71de4a0e5dd223af3ffb",
+    "artifact_id": 17493943662,
+    "archive_sha256": "b7d4d8a4cfe3b1572aedd97374553ff2d71c21c51e7da04ddf831ae522d51116",
+    "managed_sha256": {
+      ".github/workflows/standards-automation.yml": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+      ".github/workflows/standards-events.yml": "a20befe06da86fc739799bd057ba98f86888f493e05ec725f8d50b414325cbec"
+    },
+    "job_counts": {
+      "success": 16,
+      "skipped": 3
+    },
+    "qualifies_schedule": false,
+    "jobs": [
+      {
+        "name": "privacy",
+        "id": 157234454227,
+        "conclusion": "success"
+      },
+      {
+        "name": "universal-health",
+        "id": 157234454231,
+        "conclusion": "success"
+      },
+      {
+        "name": "evidence",
+        "id": 157235429730,
+        "conclusion": "success"
+      }
+    ]
+  }
+}

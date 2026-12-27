@@ -10,6 +10,12 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [x] [Match the ACMA terms and format dictionary](../../verification/track22-telecom-20261226/README.md#acma)
   to the historical receipt. Keep technical archive access separate and
   exclude client information.
+- [!] Check direct references to dated ZIP files around October 2024
+  on the [registered ACMA page](../../../docs/archive-packet-checks.md#radio-register-editions).
+  Keep the radio licence and format checks mandatory. Keep all ZIP
+  requests out of this screen. [Both checks](../../verification/track22-radio-editions-20261227/README.md)
+  matched the two reference documents, then timed out on the page.
+  All three months remain unknown.
 - [ ] Capture ACMA Radcomms / RRL historical snapshots with 700–3500 MHz site
   parameters and 3G 850/900 MHz decommissioning dates.
 - [x] [Register the Ookla Q1 2025 mobile and fixed versions](../../verification/track22-telecom-20261226/README.md#speedtest-by-ookla)
@@ -29,6 +35,11 @@ Status: **in_progress** (public-data-first, Australia-only).
   matched. Keep the dashboard and remaining source requirements separate.
 - [~] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
   ADII/GSS digital-ability/affordability tables.
+  - [!] Recheck the [bounded SA2 IRSD example](../../../docs/archive-packet-checks.md#seifa-2021-sa2-example)
+    from Track 00. The [two checks on main](../../verification/track22-seifa-sa2-20261227/README.md)
+    received HTTP 503 for the required terms. Neither requested the
+    workbook. Preserve the separate SA3 terms edition and withhold
+    the comparison pending recovery of both registered SA2 inputs.
   - [!] Recheck the [2024 ADII dashboard](../../../docs/adii-regional-replay.md)
     at its registered Queensland and Far North Queensland support.
     Two acquisitions matched the script. Page digests differed from
@@ -42,6 +53,12 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [~] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
   telehealth item groups across target windows (Healthdirect `NHSD_FHIR`
   remains deferred behind its existing access gate in `sources.md`).
+  - [x] Compare the [four Health Workforce Data references](../../../docs/archive-packet-checks.md#health-workforce-data-references)
+    with the 20 December Track 09 capture record. Require the same
+    rights notice before checking the methods and two different annual
+    summaries. [Both runs](../../verification/track22-workforce-20261227/README.md)
+    matched all four historical fingerprints. No cells were extracted.
+    Keep the separate workforce rate and service capacity questions open.
   - [!] Check the [Services Australia catalogue](../../../docs/archive-packet-checks.md#medicare-processing-months)
     for monthly item listings around December 2023 and October 2024.
     Only the deed matched on both runs. Preserve three HTTP 503
@@ -54,11 +71,39 @@ Status: **in_progress** (public-data-first, Australia-only).
   Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
   - [!] All three Ergon requests timed out twice. Withhold estimates
     pending source, rights, denominator and readback review.
+- [!] Check the [RFDS Queensland service page](../../../docs/archive-packet-checks.md#queensland-aeromedical-retrieval)
+  for direct links to a Queensland retrieval summary referring to
+  December 2023, Cyclone Jasper or the 2023–24 reporting year.
+  No linked files, operational records or flight data are requested.
+  Keep the event, denominator, geography and reuse decisions open.
+
+  [Both runs](../../verification/track22-rfds-references-20261227/README.md)
+  matched the same service page and found no direct PDF targets under
+  the specified rule. Neither verified a period summary.
 - [~] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
   public summaries to ground Cyclone Jasper twin calibration.
   Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
   for the Jasper quarter and three comparison periods first. Keep
   attendance estimates and calibration on hold.
+  - [!] Recheck the [registered Sentinel-2 water guide](../../../docs/archive-packet-checks.md#sentinel-2-water-guide)
+    only after the locked CC BY 4.0 legal code matches. Compare editions,
+    direct licence references and literal documentation indicators.
+    Keep provisional coverage, accuracy, scene timing and the separate
+    Landsat calendar unresolved. Do not request a raster or a catalogue.
+
+    [Both runs](../../verification/track22-sentinel-guide-20261227/README.md)
+    matched the legal code and received the same response. Neither
+    established the identity of the guide. Retain the two failures.
+    - [x] Diagnose [that exact page](../../../docs/archive-packet-checks.md#sentinel-guide-readback)
+      with a separate HTML5 parser after rechecking the legal code.
+      [Both comparisons](../../verification/track22-sentinel-readback-20261227/README.md)
+      reproduced the structural refusal. A second reader found the
+      heading and a licence link after reporting 13 parse errors.
+      Keep the original rule and every admission decision unchanged.
+  - [~] Verify [Brisbane calendar-day bounds](../../../docs/jasper-rainfall.md)
+    with synthetic daily rain totals at a single station. Keep the
+    original data, terms, AWS identity, instrument history, observation
+    time, quality convention and site continuity unverified.
   - [!] Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)
     against the frozen primary and technical control windows. Keep missing
     imagery, pixel support, flood extent and calibration distinct.
@@ -73,6 +118,32 @@ Status: **in_progress** (public-data-first, Australia-only).
     twice. Four distinct leads survived. All exact quarter links
     remain missing. Both jobs failed without requesting a data file.
     Keep the independent edition and period checks open.
-  - [~] Observe [file identities](../../../docs/archive-packet-checks.md#four-candidate-file-editions)
+  - [x] Observe [file identities](../../../docs/archive-packet-checks.md#four-candidate-file-editions)
     behind the four reviewed alternative links. Require the exact catalogue, terms and dictionary again.
-    Keep reproduction, rights, period and calibration decisions separate.
+    [Both runs](../../verification/track22-ed-files-20261226/README.md)
+    matched all seven response digests and sizes.
+  - [!] The three candidate CSVs failed the initial format check twice.
+    Only the workbook directory passed. Verify earlier layouts,
+    reporting periods and reporting units before considering any
+    attendance measure. Preserve the calibration hold.
+  - [x] Reproduce the seven exact responses and check the
+    [older table layouts](../../../docs/archive-packet-checks.md#earlier-table-layouts).
+    Compare header structure and third-field period labels separately.
+    No data values, reporting-unit identifiers or attendance totals
+    may appear in the evidence.
+  - [!] Both [layout checks](../../verification/track22-ed-layouts-20261227/README.md)
+    failed. Each CSV had 16 named columns and the expected literal
+    period labels. The workbook had 15 columns but failed both header
+    and period checks. Do not remove fields or assume equivalent
+    definitions, periods or reporting units.
+  - [x] After reproducing the retained layout checks exactly, compare
+    the three complete CSV headers. Test whether their first five
+    positions survive an ordered, one-field difference against the
+    locked header. Check the workbook period representation separately.
+    [Both comparisons](../../verification/track22-ed-comparison-20261227/README.md)
+    found the same 16 names in order. No single omission reproduced
+    the locked header. The first row and at least one later row
+    failed the workbook month test.
+  - [!] Keep both failures. Verify reporting-unit identity, period
+    coverage and definitions independently before any use. Do not
+    edit any table or promote a comparison into a mapping.

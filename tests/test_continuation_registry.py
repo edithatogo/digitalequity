@@ -305,6 +305,93 @@ class ContinuationRegistryTests(unittest.TestCase):
 class PublicReceiptTests(unittest.TestCase):
     """Bind historical reviews to their Git source and unchanged receipt bytes."""
 
+    def test_december_readback_distinguishes_protection_and_two_original_schedules(self):
+        from tools import operational_acceptance as OPS
+
+        ROOT = BASE.parent
+        POLICY = json.loads((ROOT / OPS.POLICY).read_bytes())
+        directory = ROOT / "conductor/verification/operational-readback-20261226"
+        data = (directory / "receipt.json").read_bytes()
+        self.assertEqual(OPS.sha256(data), "a9cc9d82010398bd222dc434aabb380d18e5f9b5d476cb967e26556e2d56e685")
+        result = json.loads(data)
+        self.assertEqual(result["policy_sha256"], OPS.sha256((ROOT / OPS.POLICY).read_bytes()))
+        self.assertEqual(result["collection_status"], "completed")
+        self.assertEqual(result["acceptance_status"], "hold")
+        self.assertEqual(result["required_checks"]["reasons"], ["bypass_actors_present"])
+        self.assertEqual(result["actor_counts"], {"pull_request": 1})
+        self.assertEqual(result["required_checks"]["ruleset_id"], 30015852)
+        self.assertTrue(result["rules_effective"] and result["strict"] and result["thread_resolution"])
+        expected, = [r for r in POLICY["ruleset"]["rules"] if r["type"] == "required_status_checks"]
+        self.assertEqual(result["contexts"], sorted(c["context"] for c in
+                         expected["parameters"]["required_status_checks"]))
+        self.assertEqual(result["provider_app"], 15368)
+        self.assertFalse(result["publication_authorised"] or result["scientific_admission_granted"])
+
+        natural = result["scheduled_workflows"]
+        first, second = natural
+        for run, target in zip(natural, POLICY["scheduled_workflows"], strict=True):
+            self.assertEqual(run["status"], "hold")
+            self.assertTrue(run["natural_event_observed"])
+            self.assertIn("scheduled_workflow_differs_from_reviewed_source", run["reasons"])
+            self.assertEqual(run["workflow_id"], target["id"])
+            self.assertEqual(run["cron"], target["cron"])
+            self.assertEqual(run["run"]["event"], "schedule")
+            self.assertEqual(run["run"]["run_attempt"], 1)
+            self.assertNotEqual(run["workflow_sha256"], run["current_workflow_sha256"])
+        self.assertEqual(first["run"]["conclusion"], "success")
+        self.assertEqual(second["run"]["conclusion"], "failure")
+        self.assertEqual([run["run"]["id"] for run in natural], [50689537702, 50690804293])
+        self.assertEqual({j["name"] for j in second["jobs"] if j["conclusion"] == "failure"},
+                         {"privacy", "evidence"})
+
+        repair = result["manual_repair"]
+        self.assertEqual(repair["run"]["id"], 50934365925)
+        self.assertEqual(repair["run"]["event"], "workflow_dispatch")
+        self.assertEqual(repair["run"]["conclusion"], "success")
+        self.assertTrue(repair["profile_passed"])
+        self.assertEqual(repair["profile_sha256"], "c1e27832717c67ae6d3cea33c3773c732933d055259a71de4a0e5dd223af3ffb")
+        self.assertEqual(repair["archive_sha256"], "b7d4d8a4cfe3b1572aedd97374553ff2d71c21c51e7da04ddf831ae522d51116")
+        self.assertEqual(repair["job_counts"], {"success": 16, "skipped": 3})
+        self.assertFalse(repair["qualifies_schedule"])
+        self.assertFalse(result["controller_accepted"])
+        self.assertFalse(result["settings_changed"])
+
+    def test_december_manual_repair_traces_both_merged_sources(self):
+        folder = BASE / "verification/operational-readback-20261226"
+        prior = (folder / "receipt.json").read_bytes()
+        original = json.loads(prior)
+        raw = (folder / "binding-20261227.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "342bd13e01e95d05a24a3868a3263bec00ded290e2073ac4b4701393ac7564b0")
+        info = json.loads(raw)
+        self.assertEqual(info["prior_readback_sha256"], hashlib.sha256(prior).hexdigest())
+        self.assertEqual(info["required_checks"], original["required_checks"])
+        self.assertEqual(info["acceptance_status"], "hold")
+        self.assertTrue(info["same_ruleset_and_natural_results"])
+        self.assertEqual(info["checks"], {"producer": original["producer"], "managed_drift": []})
+        self.assertEqual(info["observations"], 15)
+        self.assertEqual(info["manual_run"], original["manual_repair"]["run"]["id"])
+        installation = (BASE.parent / info["earlier_installation"]).read_bytes()
+        self.assertEqual(hashlib.sha256(installation).hexdigest(), info["earlier_installation_sha256"])
+        consumer = json.loads(installation)["consumer"]
+        self.assertEqual(info["installed_sha256"], consumer["candidate_sha256"])
+        self.assertEqual(info["pins"], consumer["pin_occurrences"])
+        self.assertEqual(sum(info["pins"].values()), 28)
+        first, second = info["pull_requests"]
+        self.assertEqual((first["pr"], second["pr"]), (102, 103))
+        self.assertEqual(second["base"], first["main"])
+        self.assertEqual(second["main"], original["manual_repair"]["run"]["head_sha"])
+        for row in (first, second):
+            jobs = row["current_required_names"]
+            self.assertEqual(sorted(j["name"] for j in jobs), original["contexts"])
+            self.assertTrue(all(j["completed_at"] < row["merged_at"] for j in jobs))
+            self.assertEqual(row["completed_later"], ["Analyze (rust)"])
+            self.assertLess(row["merged_at"], row["late_rust"]["completed_at"])
+            self.assertFalse(row["effective_protection_at_merge_verified"])
+        for key in ("qualifies_new_schedule", "controller_accepted", "settings_changed",
+                    "publication_authorised"):
+            self.assertIs(info[key], False)
+
     def test_queensland_census_intake_does_not_promote_failed_archives(self):
         root = BASE / "verification/census-preflight-20261226"
         self.check_current_files(root, {
@@ -1422,11 +1509,17 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/historical_source.py", ".github/opengrep-reviewed-findings.json",
             "tools/verify.py", "tools/medallion_python.py", "tools/adii_context.py",
             "tests/test_frontier_roadmap.py", "tests/test_prepare_medallion_registration.py",
+            "tools/prepare_medallion_registration.py", "tools/track07_release.py", "tools/native_support.py",
+            "conductor/verification/track-21-20261223/medallion-registration-handoff.json",
+            "conductor/verification/continuation-20261218/sources/track07-public-releases.json",
+            "conductor/verification/public-replay-20261226/actions.json",
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
             "tests/test_study02_joint_barriers.py", "tools/study02_joint_barriers.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
+            "tools/study03_thresholds.py", "tests/test_study03_thresholds.py",
+            "tests/verify_study03_investment.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
             "tests/verify_track21_census.py",
             "frontier/broadband_uomo_barriers.py",
@@ -1438,22 +1531,58 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/verify_adii_dashboard.py",
             "tools/verify_adii_references.py",
             "tools/verify_ed_editions.py",
+            "tools/verify_ed_layouts.py",
+            "tests/test_ed_activity.py", "tests/test_verification_harness.py",
+            "tools/ed_activity.py",
+            "conductor/verification/track22-ed-files-20261226/decision.json",
+            "conductor/verification/track22-ed-layouts-20261227/decision.json",
+            "tools/verify_radio_editions.py",
+            "conductor/verification/track22-telecom-20261226/registration.json",
             "conductor/verification/track22-ed-labels-20261226/decision.json",
             "conductor/verification/track22-source-rechecks-20261226/preflights.json",
             "tools/adii_lga.py",
             "tests/test_adii_lga.py",
             "conductor/protocols/track07-adii-2024-lock.json",
             "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json",
+            "conductor/verification/continuation-20261218/sources/track07-adii-national.json",
+            "conductor/verification/continuation-20261218/sources/track07-geography-fnq.json",
+            "conductor/verification/continuation-20261218/sources/track07-geography-national.json",
+            "conductor/verification/continuation-20261218/description/fnq-execution.json",
+            "conductor/verification/continuation-20261218/description/national-execution.json",
+            "conductor/protocols/hf-raw-archive-intake-20261223.json",
+            "conductor/protocols/continuation-20261218-source-lock.json",
             "tools/verify_ookla_quarter.py",
             "tests/test_track17_dapane_pr2a.py",
+            "conductor/verification/track-09-source-followup-20261220/workforce-research.json",
+            "tools/verify_jasper_reports.py",
+            "conductor/verification/track-12-20261220/qualification.json",
+            "conductor/verification/track-12-20261221/qualification.json",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
+            "tools/verify_seifa_sa2.py", "tests/test_seifa_sa2.py",
+            "tools/verify_hospital_workforce.py", "tests/test_hospital_workforce.py",
+            "tools/verify_rfds_references.py", "tests/test_rfds_references.py",
+            "tools/verify_sentinel_guide.py", "tests/test_sentinel_guide.py",
+            "tools/verify_jasper_asset.py", "tests/test_jasper_asset.py", "tests/interop/jasper-pdfium.lock",
+            "tools/verify_broadband_reference.py", "tests/test_broadband_reference.py",
+            "tools/jasper_rainfall.py", "tests/test_jasper_rainfall.py",
+            "tools/verify_jasper_catalogue.py", "tests/test_jasper_catalogue.py",
+            "tools/diagnose_sentinel_guide.py", "tests/test_sentinel_readback.py", "tests/interop/sentinel-html.lock",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
+            "frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
+            "tests/verify_track20_voiage_cli.py", "frontier/voiage-exchange.schema.json",
+            "frontier/dapane-exchange.schema.json", "frontier/provider_ipc.py", "frontier/dapane_exchange.py",
             "tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
             "tests/interop/diary.rs", "tests/interop/diary.schema.json", "tests/verify_track20_kairos.py",
+            "tests/interop/schedules.schema.json", "tests/test_track20_schedules.py",
+            "tests/interop/households.py", "tests/interop/households.schema.json",
+            "tests/test_track20_households.py",
+            "tests/interop/dispatch.schema.json", "tests/interop/dispatch.py",
+            "tests/interop/dispatch.rs", "tests/test_track20_dispatch.py",
             "tests/interop/kairos.rs", "frontier/kairos_populate_fnq_twin.py",
+            "tests/interop/usage_rates.py",
             "tests/verify_track20_occupancy.py", "tests/interop/occupancy.rs", "tests/interop/occupancy.schema.json",
             "tests/interop/bounds.schema.json", "tests/interop/bounds-known.schema.json",
             "tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py", "tests/interop/moderndid.lock",
@@ -1536,8 +1665,16 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertTrue(evolved.issubset(record["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
-            if name not in evolved | {"tests/test_workflow_contracts.py", "tools/medallion_python.py", "src/main.rs"}
+            if name not in evolved | {"tests/test_workflow_contracts.py", "tools/medallion_python.py", "src/main.rs",
+                                      "tests/test_verification_harness.py"}
         })
+        harness = "tests/test_verification_harness.py"
+        before = read_historical_source(BASE.parent, harness, record["current_source_sha256"][harness], STAGE_B_MAIN)
+        # The ED exercise now also loads a synthetic workbook with the locked reader.
+        clause = b'if name == "gp_billing" else ()'
+        self.assertEqual(before.count(clause), 1)
+        self.assertEqual((BASE.parent / harness).read_bytes(),
+                         before.replace(clause, b'if name in ("gp_billing", "ed_activity") else ()'))
         for name in ("tools/medallion_python.py", "src/main.rs"):
             read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
         forward = json.loads((BASE / "verification/maintenance-repair-20261220/implementation.json").read_bytes())
@@ -2504,9 +2641,22 @@ class PublicReceiptTests(unittest.TestCase):
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
                      b'    "test_study01_support.py",\n'
                      b'    "test_study02_joint_barriers.py",\n'
+                     b'    "test_study03_thresholds.py",\n'
                      b'    "test_python_wheels.py",\n'
-                     b'    "test_temporal_graph.py",\n')
+                     b'    "test_temporal_graph.py",\n'
+                     b'    "test_seifa_sa2.py",\n'
+                     b'    "test_hospital_workforce.py",\n'
+                     b'    "test_rfds_references.py",\n'
+                     b'    "test_sentinel_guide.py",\n'
+                     b'    "test_jasper_asset.py",\n'
+                     b'    "test_sentinel_readback.py",\n'
+                     b'    "test_jasper_catalogue.py",\n'
+                     b'    "test_jasper_rainfall.py",\n'
+                     b'    "test_broadband_reference.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
+        readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
+        self.assertEqual(current_driver.count(readers), 1)
+        current_driver = current_driver.replace(readers, b'("test_health_descriptive.py",', 1)
         logging = b'            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),\n'
         self.assertEqual(current_driver.count(logging), 1)
         current_driver = current_driver.replace(logging, b"", 1)
