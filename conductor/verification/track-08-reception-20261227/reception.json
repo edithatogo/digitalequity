@@ -1,0 +1,132 @@
+{
+  "pull_request": 74,
+  "base": "992e1046642026cc1f6ba5d66fc90bd9b44886dc",
+  "candidate": "a07f94d00e71fc88aaabdf5bc887f2494ae6468e",
+  "temporary_merge": "3208bc9ca5ca4c71ffad0384c3a2b7ee193ea987",
+  "received": "b9948ed6a791588675c418e4de89a2c0c73df60f",
+  "tree": "b73cd4c53d2ddaa0f4e06f1254e0dee5998da27d",
+  "received_at": "2026-12-21T00:23:03Z",
+  "changed_paths": 8,
+  "skipped": 12,
+  "neutral": [
+    "CodeQL"
+  ],
+  "successful_jobs": [
+    {
+      "name": "dependency-review",
+      "job": 156446813931,
+      "completed": "2026-12-21T00:20:05Z"
+    },
+    {
+      "name": "policy",
+      "job": 156446814273,
+      "completed": "2026-12-21T00:20:13Z"
+    },
+    {
+      "name": "rust-advisory / advisory-audit",
+      "job": 156446814359,
+      "completed": "2026-12-21T00:20:18Z"
+    },
+    {
+      "name": "lock-inventory",
+      "job": 156446814218,
+      "completed": "2026-12-21T00:20:23Z"
+    },
+    {
+      "name": "source-contract",
+      "job": 156446813927,
+      "completed": "2026-12-21T00:20:30Z"
+    },
+    {
+      "name": "privacy",
+      "job": 156446814123,
+      "completed": "2026-12-21T00:20:30Z"
+    },
+    {
+      "name": "mutation",
+      "job": 156446814199,
+      "completed": "2026-12-21T00:20:30Z"
+    },
+    {
+      "name": "continuation-contracts",
+      "job": 156446814375,
+      "completed": "2026-12-21T00:20:38Z"
+    },
+    {
+      "name": "Analyze (actions)",
+      "job": 156446809894,
+      "completed": "2026-12-21T00:20:39Z"
+    },
+    {
+      "name": "estimator",
+      "job": 156446811897,
+      "completed": "2026-12-21T00:20:44Z"
+    },
+    {
+      "name": "Analyze (javascript-typescript)",
+      "job": 156446810241,
+      "completed": "2026-12-21T00:20:46Z"
+    },
+    {
+      "name": "Analyze (python)",
+      "job": 156446810211,
+      "completed": "2026-12-21T00:21:01Z"
+    },
+    {
+      "name": "coverage",
+      "job": 156446814344,
+      "completed": "2026-12-21T00:21:27Z"
+    },
+    {
+      "name": "evidence",
+      "job": 156447361614,
+      "completed": "2026-12-21T00:21:47Z"
+    },
+    {
+      "name": "contracts",
+      "job": 156446811833,
+      "completed": "2026-12-21T00:22:59Z"
+    },
+    {
+      "name": "Analyze (rust)",
+      "job": 156446810277,
+      "completed": "2026-12-21T00:25:11Z"
+    }
+  ],
+  "late_job": 156446810277,
+  "late_by_seconds": 128,
+  "app": 15368,
+  "run": 50700121783,
+  "job": 156446814375,
+  "artifact": 17396017583,
+  "archive_sha256": "dcb3e2865bfd7f7c9e950e237d742233f80b5bf582db71de1c81ee100a458f90",
+  "verification_receipt_sha256": "bf2dd4a6eed8c953e13ddc7be14462f4db2ed0ff67de734ff87eda7a400b18ab",
+  "checks": 68,
+  "artifacts": 67,
+  "python": "3.15.1",
+  "focused_tests": {
+    "intervention_history": {
+      "tests": 62,
+      "log": "03-continuation-test_intervention_history.log",
+      "sha256": "c7fc57202d779f1b0998a563ead4d6be3d916373c7a1868d8e6892ab6767f570"
+    },
+    "intervention_windows": {
+      "tests": 9,
+      "log": "15-continuation-test_intervention_windows.log",
+      "sha256": "4b028a5fc58ef0c5e06b9ed3724010c202b26fcfbd2c839a0e0237bedb3c6016"
+    },
+    "continuation_registry": {
+      "tests": 52,
+      "log": "65-continuation-test_continuation_registry.log",
+      "sha256": "08a633e5399fd0e10f327e76f458c8b2b91352819964da429d84978e77204516"
+    },
+    "operating_observations": {
+      "tests": 13,
+      "log": "16-continuation-test_operating_observations.log",
+      "sha256": "0dedb3a1b0c0bf74d8d5786c6adb50f7ffebcd5db16f49d483ed00662e2cbd26"
+    }
+  },
+  "all_jobs_passed_before_merge": false,
+  "scientific_admission": false,
+  "source_acquisition": false
+}
