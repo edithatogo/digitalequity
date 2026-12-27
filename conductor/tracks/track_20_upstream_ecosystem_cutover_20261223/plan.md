@@ -172,10 +172,15 @@ passing interop parity receipt verified).
   tags and `TRACK-11` empirical holds.
 
 ## Slice 4 — `TRACK-20-PR-4`: Shared Epistemic Publication & Governance Crate Extraction
-- [ ] **Stage A:** Confirm shared `edithatogo` epistemic publication and
+- [~] **Stage A:** Confirm shared `edithatogo` epistemic publication and
   governance crate/package published and pinned with passing parity receipts
   for VSUP rendering, complementary suppression auditing, PMTiles v3 bounds
   validation, and four-gate Platinum promotion checks.
+  - [x] Record the [local synthetic comparison](../../verification/track20-publication-20261226/README.md) and both review rounds.
+    Recheck all four historical reference hashes, including the old
+    Voiage dependency. Preserve the hold on all structural passes.
+  - [ ] Receive the upstream package, pin the reviewed revision and
+    repeat the comparison in the receiving environment.
 - [ ] **Stage B (gated on Stage A):** Consume the upstream crate and slim
   `frontier/epistemic_figures.py` and `frontier/australian_atlas.py` to
   AU-specific data bindings.

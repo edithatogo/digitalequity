@@ -3017,7 +3017,7 @@
       "id": "TRACK-20-PR-4",
       "track_id": "TRACK-20",
       "title": "Two-stage shared epistemic publication & governance crate extraction",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-18-PR-1",
         "TRACK-18-PR-2"
@@ -3029,7 +3029,7 @@
       "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
       "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track20-publication-20261226/summary.json",
       "acceptance_note": "Stage A must confirm the shared edithatogo epistemic publication/governance crate is published, pinned, and parity-verified before Stage B slims frontier/epistemic_figures.py and frontier/australian_atlas.py."
     },
     {

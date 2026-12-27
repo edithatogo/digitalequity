@@ -20,6 +20,8 @@ Two [household checks](../../verification/track20-held-cohort/README.md) verify
 shared capacity, held file formats and an unchanged unheld diary.
 Causal and economic admission remain on hold. The providers differ on
 integer allocation and interval construction. Keep the local references.
+Slice 4 has a [local publication comparison](../../verification/track20-publication-20261226/README.md).
+There is no accepted upstream release. Keep both Australian modules.
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)
