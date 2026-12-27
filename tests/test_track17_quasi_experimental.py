@@ -593,6 +593,94 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     checks.compare(parameters, answers)
 
+    def test_two_noisy_pre_periods_require_the_complete_held_design(self):
+        import pyarrow as pa
+        from jsonschema import Draft202012Validator
+        from tests import verify_track20_bounds as bridge
+        from tests.interop import flci
+
+        data, header = bridge.request(noisy=True)
+        schema = Draft202012Validator(json.loads(bridge.NOISY.read_bytes()))
+        schema.validate(header)
+        self.assertEqual(header["version"], 3)
+        self.assertFalse(header["known_pre"])
+        self.assertTrue(header["public_promotion_hold"])
+        self.assertEqual(header["rows"], 21)
+        rows = pa.ipc.open_file(pa.BufferReader(data)).read_all().to_pylist()
+        self.assertEqual([list(r.values())[1:] for r in rows], flci.design())
+        self.assertEqual([r["id"] for r in rows], list(range(21)))
+        for key, value in (("post_se", 0), ("pre_se", 0), ("known_pre", True), ("confidence", 0.9),
+                           ("public_promotion_hold", False), ("rows", 20), ("version", 2),
+                           ("design_sha256", "0"*64), ("additional", None)):
+            self.assertFalse(schema.is_valid({**header, key: value}))
+        with self.assertRaises(ValueError):
+            bridge.request(noisy=True, known_path=True)
+
+    def test_flci_compares_coefficients_and_coverage_without_equating_methods(self):
+        from statistics import NormalDist
+        from tests.interop import flci
+
+        m, rho = 0., 0.
+        u, radius = flci.optimum(m, rho)
+        self.assertAlmostEqual(u, .4, places=13)
+        self.assertAlmostEqual(radius, NormalDist().inv_cdf(.975)*(1.2**.5)/8, places=13)
+        answers = []
+        for i, (_, pre, post, h, m, rho) in enumerate(flci.design()):
+            u, radius = flci.optimum(m, rho)
+            v = 1 - 2*u
+            center = pre[0]*u + pre[1]*v + post
+            answers.append(dict(id=i, first=u, last=v, effect=1., radius=radius,
+                                lower=center-radius, upper=center+radius))
+        summary = flci.compare(answers)
+        self.assertEqual(summary["cases"], 21)
+        self.assertTrue(summary["all_local_intervals_wider"])
+        self.assertEqual(summary["empty_plugin_sets"], 12)
+        self.assertGreater(summary["zero_decision_changes"], 0)
+        self.assertGreaterEqual(summary["minimum_projected_coverage"], .95)
+        self.assertLess(summary["max_projection_change"], 1e-6)
+        self.assertFalse(summary["raw_coverage_certified"])
+        self.assertEqual(summary["projection_denominator"], 1 << 32)
+        for error in (-2e-10, 2e-10, 2e-9):
+            altered = dict(answers[0])
+            altered["last"] += error
+            for key in ("lower", "upper"):
+                altered[key] -= .125 * error
+            if abs(error) > 1e-9:
+                with self.assertRaises(ValueError):
+                    flci.compare([altered, *answers[1:]])
+            else:
+                new = flci.compare([altered, *answers[1:]])
+                self.assertGreater(new["max_provider_trend_residual"], 1e-10)
+                self.assertEqual(new["minimum_projected_coverage"], summary["minimum_projected_coverage"])
+        for bad in (answers[:-1], answers + answers[-1:], answers[::-1]):
+            with self.assertRaises(ValueError):
+                flci.compare(bad)
+        for k in answers[0]:
+            for value in (None, False, float("nan"), float("inf"), answers[0][k] + .02):
+                with self.subTest(key=k), self.assertRaises(ValueError):
+                    flci.compare([{**answers[0], k: value}, *answers[1:]])
+
+    def test_noisy_pre_exchange_rejects_incomplete_and_unordered_answers(self):
+        import pyarrow as pa
+        from tests.interop import flci
+
+        fields = pa.schema([pa.field("id", pa.uint32(), nullable=False)] + [
+            pa.field(k, pa.float64(), nullable=False)
+            for k in ("first", "last", "effect", "radius", "lower", "upper")])
+        rows = []
+        for i, (_, pre, post, _, m, rho) in enumerate(flci.design()):
+            u, h = flci.optimum(m, rho)
+            v = 1 - 2*u
+            center = pre[0]*u + pre[1]*v + post
+            rows.append(dict(id=i, first=u, last=v, effect=1., radius=h, lower=center-h, upper=center+h))
+        table = pa.Table.from_pylist(rows, schema=fields)
+        self.assertEqual(flci.read(table), flci.compare(rows))
+        for bad in (table.slice(1), table.drop(["first"]), table.take(list(range(20, -1, -1))),
+                    table.replace_schema_metadata({"unexpected":"1"}), pa.Table.from_pylist(rows),
+                    table.set_column(3, "effect", pa.nulls(21, pa.float64()))):
+            with self.assertRaises(ValueError):
+                flci.read(bad)
+
     def test_known_pre_coverage_checks_each_folded_radius_and_local_interval(self):
         from statistics import NormalDist
         from tests import verify_track20_bounds as checks
@@ -650,13 +738,19 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
                     writer.write_table(table, max_chunksize=17 if mode == "split" else None)
             return sink.getvalue().to_pybytes()
 
-        for known in (False, True):
-            request, _ = checks.request(known_path=known)
+        for known, noisy in ((False, False), (True, False), (False, True)):
+            request, _ = checks.request(known_path=known, noisy=noisy)
             fields = [pa.field("id", pa.uint32(), nullable=False),
                       pa.field("lower", pa.float64()), pa.field("upper", pa.float64())]
             if known:
                 fields.append(pa.field("folded_radius", pa.float64()))
-            answers = pa.Table.from_pylist([{"id": i} for i in range(96)], schema=pa.schema(fields))
+            if noisy:
+                names = ("first", "last", "effect", "radius", "lower", "upper")
+                fields = [fields[0]] + [pa.field(k, pa.float64(), nullable=False) for k in names]
+                rows = [dict(id=i, **dict.fromkeys(names, 0.)) for i in range(21)]
+            else:
+                rows = [{"id": i} for i in range(96)]
+            answers = pa.Table.from_pylist(rows, schema=pa.schema(fields))
             for read, raw in ((bounds_worker.read_file, request), (checks.read_file, encode(answers, ""))):
                 original = pa.ipc.open_file(raw).read_all()
                 self.assertTrue(read(raw).equals(original, check_metadata=True))
@@ -666,7 +760,7 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
                 for changed in (b"ignored?" + raw[8:], raw + b"suffix", encode(original, "file"),
                                 encode(extra, ""), encode(field, ""),
                                 encode(original, "batch"), encode(original, "split")):
-                    with self.subTest(known=known, columns=original.column_names,
+                    with self.subTest(known=known, noisy=noisy, columns=original.column_names,
                                       digest=checks.digest(changed)), self.assertRaises(ValueError):
                         read(changed)
 
