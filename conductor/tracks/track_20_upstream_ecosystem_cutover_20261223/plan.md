@@ -1,7 +1,8 @@
 # TRACK-20 — Plan
 
 Status: **in_progress**. Slices 1 and 2 completed bounded Stage A parity.
-Slice 1 completed Stage B. Slice 2 is in progress. Offline test controls remain available.
+Slices 1 and 2 completed Stage B for the specified synthetic comparisons.
+Offline test controls remain available. Slices 3 and 4 remain open.
 
 No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
@@ -49,33 +50,33 @@ passing interop parity receipt verified).
   `paignia-solve`/`paignia-io`, and `UOGTO`, pin SHAs, and record passing
   parity receipts via `verify_track19_innovate_interop.py` and
   `verify_track19_paignia_uogto_interop.py`.
-- [~] **Stage B (gated on Stage A):** Exercise the direct
-  [Innovate consumer](../../../docs/innovate-runtime.md) across all three
-  scenarios. Keep the fixed test control during qualification. Complete the
-  Paignia and UOGTO consumer separately before deciding mirror retirement.
-  - [~] Exchange the 15 [Innovate calls](../../../docs/innovate-runtime.md#numerical-exchange)
+- [x] **Stage B:** The [receiving decision](../../verification/track20-stage-b2/README.md)
+  records the default Innovate and Paignia consumers, the pinned UOGTO
+  annotation check, retired production solvers and retained historical
+  controls. The standalone game helper requires an exact rational proof.
+  - [x] Exchange the 15 [Innovate calls](../../../docs/innovate-runtime.md#numerical-exchange)
     as versioned manifests and typed numerical streams. Check the bytes
     handed to and from the worker with an independent reader. Freeze a
-    pre-cutover control for subsequent solver retirement.
-  - [~] Require the verified Innovate environment for predictions and
+    pre-cutover control for solver retirement.
+  - [x] Require the verified Innovate environment for predictions and
     temporal calibration. Remove the local diffusion solvers, recheck
     all scenarios against the frozen control, and fail closed when
     the configured worker or control cannot be verified.
-  - [~] Run the two Australian games through [pinned Paignia](../../../docs/paignia-runtime.md) solve and
+  - [x] Run the two Australian games through [pinned Paignia](../../../docs/paignia-runtime.md) solve and
     export crates. Check the released UOGTO namespace and the two complete
     enclosures, numerical certificates and annotations against the
     synthetic benchmarks. Keep ontology membership and scientific holds
     distinct from successful JSON-LD serialization.
-  - [~] Compare three typed Paignia operations on two synthetic games.
+  - [x] Compare three typed Paignia operations on two synthetic games.
     Preserve rational bounds and binary64 payoffs. Verify all four
     incentive constraints and the dual certificate, then replay each
     request directly with the pinned Rust examples. Keep the earlier
     test control independent of the consumer.
-  - [~] Require Paignia and UOGTO for the two default synthetic games.
+  - [x] Require Paignia and UOGTO for the two default synthetic games.
     Keep the historical solver as an external test control. Verify the
     standalone rational witness, native certificates, mixed and pure
     equilibrium enclosures and JSON-LD identities before retirement.
-- [~] Retain the output and diagnostic log for each attempted synthetic
+- [x] Retain the output and diagnostic log for each attempted synthetic
   comparison, including earlier successes when a later provider fails.
   Exercise this shared receiving rule on both jobs from
   [#159](https://github.com/edithatogo/digitalequity/pull/159).

@@ -129,6 +129,9 @@ fourth Rust tier in `src/medallion.rs` yet).
   passing parity receipt (Stage A).
   [Six routes](./verification/track20-stage-b1/README.md) use Dapane
   and Voiage by default. All six retain their scientific holds.
+  The [three diffusion scenarios and two games](./verification/track20-stage-b2/README.md)
+  use Innovate, Paignia and the pinned UOGTO core. Retain the historical
+  reference files as test controls. No ontology entailment is claimed.
 - [~] **TRACK-21 — Rust-first runtime convergence, packaging, and real public-data execution** —
   [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).
   Unified `pyproject.toml` + `uv.lock`, reviewed Track 15 admission for
