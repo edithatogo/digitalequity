@@ -1,6 +1,10 @@
 # Stacked PR register
 
-**All 37 review slices are complete.** This includes the original 33 slices,
+The [current position](./index.md#current-position-on-28-december-2026)
+covers the full register of 98 slices. The first 37 link directly to
+archived plans. The remaining rows give each slice's current status.
+
+**The first 37 review slices are complete.** This includes the original 33 slices,
 two source extensions, offline inventory verification and bounded Medicare
 source admission, all archived (16 December 2026). TRACK-00–06 are completed,
 reviewed and archived. All four TRACK-05 and all four TRACK-06 slices are
@@ -198,10 +202,10 @@ as independently reviewable changes. Merge their actual prerequisites before
 dependent integration. Never infer full-track completion from a bounded
 execution.
 
-## Planned public-data frontier: Tracks 16–19
+## Public data for Tracks 16–19
 
-Added 22 December 2026; see [roadmap.md](./roadmap.md). All slices are
-Australia-only, public-data-only, and start with `status: new`. Standalone
+The [22 December plan](./roadmap.md) covers Australian public data.
+The completed receipts below specify the tests and limits. Standalone
 `mchs` NWAU is deprecated in favour of `dapane`.
 
 | Slice | Review contract | Prerequisites | Status and acceptance |
@@ -218,10 +222,10 @@ Australia-only, public-data-only, and start with `status: new`. Standalone
 | TRACK-19-PR-2 | `paignia` + `UOGTO` credal Nash and co-funding equilibrium | TRACK-17-PR-1 | completed; [receipt](./verification/track-19-20261222/pr2-paignia-credal-cofunding.json) |
 | TRACK-19-PR-3 | `kairos` + `populate` FNQ Cyclone Jasper twin -> `dapane`/`voiage` | TRACK-16-PR-1, TRACK-17-PR-2 | completed; [receipt](./verification/track-19-20261222/pr3-kairos-populate-fnq-twin.json) |
 
-## Planned upstream cutover, runtime maturity, and expanded frontier: Tracks 20–23
+## Providers, runtime, sources and methods for Tracks 20–23
 
-Added 23 December 2026; see [roadmap.md](./roadmap.md). All slices are
-Australia-only, public-data-only, and start with `status: new`. Under
+The [23 December plan](./roadmap.md) retains the restrictions to
+Australian public data and the existing research holds. Under
 `TRACK-20`, current capabilities in `frontier/*.py` **must only be removed
 after Stage A upstream confirmation** (merged PR, pinned SHA, and passing
 parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`.
@@ -244,8 +248,8 @@ parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`.
 
 ## Research execution and optional graph: Tracks 25–26
 
-See [dated audit](./verification/research-readiness-20261223/audit.md). All new slices are planned, and
-require the named accepted bounded receipts. TRACK-24 is not assigned here.
+Each slice requires its named receipts. The [dated audit](./verification/research-readiness-20261223/audit.md)
+records the initial position. Track 24 remains unassigned here.
 
 | Slice | Review contract | Prerequisites | Status and acceptance |
 | --- | --- | --- | --- |

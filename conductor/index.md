@@ -1,5 +1,57 @@
 # Project Context — Australian Digital Health Equity
 
+## Current position on 28 December 2026
+
+The [work register](./stacked-prs.md) contains **98 slices**. Of these,
+75 are complete, 13 are in progress, nine are blocked and one is
+planned. The [machine-readable plan](./architecture-plan.json) includes
+the four source and inventory slices under Track 06. Its three extension
+records do not add numbered tracks.
+
+Of the 26 numbered tracks, 14 are complete or archived. Tracks 08, 15,
+20, 21, 22, 23 and 25 are active. Tracks 07, 09, 11, 12 and 13 are blocked.
+Track 24 remains unassigned here. See the [registry](./tracks.md) for
+the scope of each decision.
+
+- The [first study](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md)
+  has an accepted protocol and partial replay. Its health inputs and
+  terms are still unavailable. The full snapshot precedes the draft
+  release package. No submission or release has been authorised.
+- The [offline atlas](./verification/atlas-execution-20261226/README.md)
+  runs on invented features. The [spatial](./verification/track23-spatial-20261228/README.md),
+  [training](./verification/track23-study04-20261228/README.md),
+  [shutdown](./verification/track23-shutdown-20261228/README.md)
+  and [service comparisons](./verification/track23-timing-20261228/README.md)
+  use synthetic inputs. Source checks and scientific review still
+  govern any use on actual areas.
+- The [Track 11 plan](./tracks/track_11_causal_health_economics_20261218/plan.md)
+  keeps causal and economic results `not_estimable`. The
+  [maintenance plan](./tracks/track_15_repository_standards_20261218/plan.md)
+  distinguishes software checks from scheduled and operational acceptance.
+
+### What remains in the 23 open packages
+
+The numbers in the second column refer to packages in the linked
+track plan. Those plans define the full acceptance criteria.
+Each row highlights the next evidence or decision needed.
+
+| Track | Packages | Outstanding work |
+| --- | --- | --- |
+| [07](./tracks/track_07_national_sources_20261218/plan.md) | 3 blocked | Confirm reuse terms and match mobile observations to the surveyed roads and the correct prediction edition. |
+| [08](./tracks/track_08_intervention_history_20261218/plan.md) | 2 active, 3 blocked | Resolve 13 identity discrepancies and five first-service conflicts. Validate outage timing, service links and observation coverage separately. |
+| [09](./tracks/track_09_health_atlas_20261218/plan.md) | 3 blocked | Verify the original workforce tables, operating sites, service availability, geographic units and population denominators. |
+| [11](./tracks/track_11_causal_health_economics_20261218/plan.md) | 2 blocked, 3 blocked | Check nine causal and eight economic requirements against verified originals. Identification, resource use and utility mapping remain open. |
+| [12](./tracks/track_12_disaster_resilience_20261218/plan.md) | 2 blocked, 3 blocked | Match disruptions to provider episodes and recovery logs. Verify the population and emergency care available during each event. |
+| [13](./tracks/track_13_empirical_calibration_20261218/plan.md) | 2 blocked, 3 blocked | Obtain permitted independent measurements and compare predictions on held-out places and times. |
+| [15](./tracks/track_15_repository_standards_20261218/plan.md) | 5 active | Reconcile the bypass entry, review original scheduled evidence and verify the separate controller decision. |
+| [20](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) | 3 active, 4 active | Resolve integer allocation and shared outcome bounds. Receive the shared publication checks upstream before retiring the remaining local implementations. |
+| [21](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) | 1 active, 2 active | Keep the controller cycle deferred. Verify the original files and terms, then replay and register the public data products. |
+| [22](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) | 1 active, 2 active, 3 active | Verify historical radio and shutdown records, equity and health releases, power reliability, flood and emergency care series. Keep each source's terms separate. |
+| [23](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) | 1 active, 2 active, 3 active | Verify geographic support, exposure histories, outcomes and network dependencies before applying the synthetic methods to real areas. |
+| [25](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) | 2 active, 3 planned | Recover the two health archives and terms, verify the other inputs and replay regional results before national results. The release package depends on that snapshot. |
+
+## Historical position on 22 December 2026
+
 Status: **TRACK-00–06, TRACK-10, TRACK-14, source extensions, offline inventory
 verification and bounded Medicare source admission reviewed and archived**.
 Original source

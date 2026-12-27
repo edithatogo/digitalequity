@@ -1,6 +1,10 @@
 # Roadmap and Public-Data Frontier — Australia
 
-Status date: **23 December 2026** (Australia/Brisbane).
+For the [28 December 2026 status](./index.md#current-position-on-28-december-2026)
+use the [work register](./stacked-prs.md). The dated baseline and
+priority order below describe the earlier plan.
+
+Baseline date: **23 December 2026** (Australia/Brisbane).
 Baseline revision: `51fdf87` (includes PRs #72–#99, #102).
 
 This roadmap reconciles completed and open work, records the Australia-only
@@ -92,8 +96,10 @@ four checks:
 
 ## 4. Public-Data-First Frontier Tracks (`TRACK-16`–`TRACK-19`)
 
-All four new tracks start with `status: "new"`, use existing Rust/Polars/Arrow
-contracts and sibling libraries, and preserve `TRACK-07`–`15` invariants.
+Tracks 16 to 19 have completed their bounded software checks.
+The [registry](./tracks.md) links to their scope and receipts. The
+descriptions below record the original objectives. Public source
+admission, empirical identification and publication remain separate.
 
 - [`TRACK-16`](./tracks/track_16_public_telemetry_and_outcomes_20261222/index.md)
   — **Public Australian Telemetry, Broadband & Health Outcomes** (3 PRs):
