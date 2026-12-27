@@ -77,7 +77,7 @@
     "tests/test_continuation_registry.py": "23229f68d290c90aa1308e632c8fd555cb352dad97479e54972074a650c946f2",
     "tests/test_ed_activity.py": "f2efae72dea60049b8174f45f7b4adee855ee0c0fe295d3d338b5bf11c6eb195",
     "tests/test_frontier_roadmap.py": "c90bff9c36279e4c71ce49bc231bcb7823bdfee0d91ca0b80b04a0ff1fbcf8b1",
-    "tests/test_prepare_medallion_registration.py": "26fce401916c383d66189d12cec6e3afe23d45ac3c6db1c3ce222c85a5a2c207",
+    "tests/test_prepare_medallion_registration.py": "440274087a559066da8a1cf3e47c64dc7b71aa7ec6c9e775ef49a2a405b9731c",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
     "tests/test_seifa_sa2.py": "1548c745b84e0bbdb7673e5fdd1bfa0f0adbe78c9d3cba6f59ace1e206281add",
     "tests/test_study01_support.py": "c6a235add620107d9ff550c57160cc7fcbfd9d94d9b9efd81a9eef9890a36de3",

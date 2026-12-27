@@ -319,7 +319,7 @@ class RetainedProviderAreaTests(unittest.TestCase):
         from tools import medallion_python as adapter
 
         pinned = {"receipt": adapter.ADII_2024_RECEIPTS["national"],
-                  "release_inventory": adapter.ADII_2024_RELEASE, "source_lock": adapter.ADII_2024_LOCK}
+                  "release_inventory": adapter.PUBLIC_INVENTORY, "source_lock": adapter.ADII_2024_LOCK}
         entry = {"id": "retained", "adapter": adapter.ADII_PROVIDER,
                  "source_root": "/sources", "output_root": "/release", "producer_files": {},
                  **{k: {"path": k, "sha256": v} for k, v in pinned.items()}}
