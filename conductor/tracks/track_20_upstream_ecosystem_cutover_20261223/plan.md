@@ -98,6 +98,11 @@ passing interop parity receipt verified).
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.
+  - [~] Reconcile the four resource quantities from each of the
+    [Kairos streams](../../../docs/household-occupancy.md) with Dapane
+    using separate, invented test rates. Preserve the source ledger as
+    unpriced and do not add costs across overlapping resource types.
+    Withhold valuation and all economic conclusions.
   - [~] Bind the [native occupancy request and all dispatch replies](../../../docs/household-occupancy.md#native-dispatch-messages)
     to the reviewed manifests. Preserve the six prior refusals, both
     protected paths and every earlier event and quantity digest.

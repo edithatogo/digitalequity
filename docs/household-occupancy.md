@@ -118,3 +118,45 @@ each comparison. No new approval for Dapane valuation, Voiage outcomes,
 causal identification, CARE release, publication or mirror retirement
 follows. Revert only this runner, job increment and corresponding tests
 and bindings to restore the preceding diary comparison.
+
+## Independent scale checks on synthetic quantities
+
+The additional `--with-test-rates` switch checks the adapter on each
+verified Arrow usage stream. It requires the pinned Dapane CLI and
+current source hashes. The default command above still produces only
+unpriced quantities. Neither execution edits the source ledger.
+
+The [test adapter](../tests/interop/usage_rates.py) accepts the four
+known streams with exact hashes. It groups quantities by resource and
+unit **after** comparing each row with the original ledger. For each
+seed and resource it sends Dapane a single aggregate, one invented
+quote and one artificial accounting date. No household record, cell
+key, area or time of an actual event is sent. The currency and date
+fields exercise the application interface. The date 1 January 2026
+has no connection to an event date.
+
+| Resource | Quantity unit | Assumed cents per unit |
+| --- | --- | ---: |
+| Power | household-tick | 7 |
+| Battery | household-tick | 11 |
+| Retrieval | household-tick | 13 |
+| Emergency presentation | presentation | 17 |
+
+The different prime numbers help expose swapped units or resources.
+They have no economic basis. A tick has no duration in physical units.
+The adapter checks the exact and rounded amounts for each call with
+rational arithmetic. It never adds the amounts for overlapping windows.
+There is no total cost, reimbursement, clinical consequence or investment
+recommendation. Keep the source valuation, admission and release holds.
+
+Use a separately checked out Dapane at
+`1be40cbb801e3ce589ea06f138e09b5736688f0b`, built from the locked
+workspace using Rust 1.100.1. Set `DHE_DAPANE_ROOT` to the absolute
+checkout and `DHE_DAPANE_BINARY_SHA256` to the verified build digest.
+Append `--with-test-rates` to both commands above and keep the receipt
+in its own fresh directory. Two complete replays must each match the
+same digest of 16 calls, including the paired provider input and output
+hashes. Readback also checks the binary identity and the exact
+consumer files. Revert the optional path and its receiving step, tests
+and live pins together if a comparison changes. Retain the earlier
+unpriced check.

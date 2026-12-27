@@ -53,6 +53,7 @@ on:
       - 'tests/interop/diary.schema.json'
       - 'tests/verify_track20_occupancy.py'
       - 'tests/interop/occupancy.schema.json'
+      - 'tests/interop/usage_rates.py'
       - 'tests/interop/occupancy.rs'
       - 'tests/verify_track20_bounds.py'
       - 'tests/interop/bounds_worker.py'
@@ -380,13 +381,28 @@ jobs:
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-cohort.json" stdout \
             python -I -B tests/verify_track20_cohort.py --provider-root .providers --kairos-root .providers/kairos
           python -I -B tests/verify_track20_cohort.py --check-receipt "$RUNNER_TEMP/track20-cohort.json"
-      - name: Compare synthetic weighted dispatch and unpriced quantities offline
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/dapane
+          ref: 1be40cbb801e3ce589ea06f138e09b5736688f0b
+          path: .providers/dapane
+          persist-credentials: false
+          submodules: false
+      - name: Build the pinned Dapane CLI for the separate rate checks
+        working-directory: .providers/dapane
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 1be40cbb801e3ce589ea06f138e09b5736688f0b
+          cargo +1.100.1 build --locked -p dapane-cli
+      - name: Compare synthetic quantities and check each test rate offline
         run: |
           set -euo pipefail
           export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
+          export DHE_DAPANE_ROOT="$PWD/.providers/dapane"
+          export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-occupancy.json" stdout \
-            python -I -B tests/verify_track20_occupancy.py --provider-root .providers/kairos
-          python -I -B tests/verify_track20_occupancy.py --check-receipt "$RUNNER_TEMP/track20-occupancy.json"
+            python -I -B tests/verify_track20_occupancy.py --provider-root .providers/kairos --with-test-rates
+          python -I -B tests/verify_track20_occupancy.py --check-receipt "$RUNNER_TEMP/track20-occupancy.json" --with-test-rates
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

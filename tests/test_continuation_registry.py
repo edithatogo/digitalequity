@@ -1582,6 +1582,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/interop/dispatch.schema.json", "tests/interop/dispatch.py",
             "tests/interop/dispatch.rs", "tests/test_track20_dispatch.py",
             "tests/interop/kairos.rs", "frontier/kairos_populate_fnq_twin.py",
+            "tests/interop/usage_rates.py",
             "tests/verify_track20_occupancy.py", "tests/interop/occupancy.rs", "tests/interop/occupancy.schema.json",
             "tests/interop/bounds.schema.json",
             "tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py", "tests/interop/moderndid.lock",

@@ -242,6 +242,71 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("--check-receipt", check)
         self.assertNotIn("uv sync", check)
 
+    def test_native_quantities_use_separate_test_tariffs_only_after_verification(self):
+        import runpy
+
+        folder = verify.ROOT / "tests"
+        api = runpy.run_path(str(folder / "verify_track20_occupancy.py"))
+        prices = runpy.run_path(str(folder / "interop/usage_rates.py"))
+        prepare = prices["prepare"]
+        seen = []
+        for seed in api["FIXTURES"]:
+            model = api["twin"].run_twin_pipeline(seed=seed)
+            cells = api["accepted_cells"](model)
+            _, stream, _ = api["expected_outputs"](model, cells)
+            before = json.dumps(stream)
+            requests = prepare(seed, stream)
+            self.assertEqual(len(requests), 4)
+            self.assertEqual(json.dumps(stream), before)
+            for record in requests:
+                self.assertEqual(len(record["usage"]), 1)
+                quote, = record["quotes"]
+                row, = record["usage"]
+                self.assertEqual(row["target"], quote["target"])
+                self.assertEqual(row["unit"], quote["unit"])
+                self.assertEqual(row["source"]["evidence"], "synthetic")
+                self.assertNotIn("household_id", json.dumps(record))
+                seen.append((seed, quote["target"], int(row["quantity"]), quote["amount"]))
+            for bad in ([], stream * 2, stream[1:], list(reversed(stream)),
+                        [{**stream[0], "quantity": float(stream[0]["quantity"])}, *stream[1:]],
+                        [{**stream[0], "duration": True}, *stream[1:]],
+                        [{**stream[0], "unit": "minute"}, *stream[1:]],
+                        [{**stream[0], "released": True}, *stream[1:]]):
+                with self.assertRaises(ValueError):
+                    prepare(seed, bad)
+            for bad in (True, float(seed), "1", 0, seed + 1):
+                with self.assertRaises(ValueError):
+                    prepare(bad, stream)
+        self.assertEqual(len(seen), 16)
+        self.assertEqual([sum(q for _, name, q, _ in seen if name == k) for _, k in api["USAGE"].values()],
+                         [88595, 29701, 107159, 1085])
+        self.assertEqual({amount for *_, amount in seen}, {"0.07", "0.11", "0.13", "0.17"})
+
+    def test_rate_comparison_binds_twice_verified_native_quantities_to_one_result(self):
+        import runpy
+        from unittest import mock
+
+        path = verify.ROOT / "tests/verify_track20_occupancy.py"
+        api = runpy.run_path(str(path))
+        with mock.patch.dict("os.environ", {"DHE_DAPANE_ROOT": "", "DHE_DAPANE_BINARY_SHA256": ""}):
+            with self.assertRaises(ValueError):
+                api["rate_receipt"]()
+        result = subprocess.run([sys.executable, "-I", "-B", str(path), "--help"],
+                                cwd=verify.ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("--with-test-rates", result.stdout)
+        spec = yaml.load((verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml").read_text(),
+                         Loader=WorkflowLoader)
+        self.assertIn("tests/interop/usage_rates.py", spec["on"]["pull_request"]["paths"])
+        steps = spec["jobs"]["cohort-parity"]["steps"]
+        run, = [s["run"] for s in steps if "verify_track20_occupancy.py" in s.get("run", "")]
+        self.assertEqual(run.count("--with-test-rates"), 2)
+        self.assertIn('export DHE_DAPANE_ROOT="$PWD/.providers/dapane"', run)
+        self.assertIn("export DHE_DAPANE_BINARY_SHA256=", run)
+        self.assertIn("CARGO_NET_OFFLINE=true", run)
+        provision, = [s for s in steps if s.get("working-directory") == ".providers/dapane"]
+        self.assertIn("cargo +1.100.1 build --locked -p dapane-cli", provision["run"])
+
     def test_weighted_occupancy_runs_offline_and_rejects_unverified_ledgers(self):
         import runpy
 
@@ -392,7 +457,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertNotIn("permissions", job)
         sources = {"edithatogo/populate": "677760ec781889c6d6b6b6cc4a09969dab4b9602",
                    "edithatogo/Syspop": "1a926b52de175fbb2d93ef0aba8c5693b0475997",
-                   "edithatogo/kairos": "9cae22be79cd1eb103263bc1796fd174d6974378"}
+                   "edithatogo/kairos": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                   "edithatogo/dapane": "1be40cbb801e3ce589ea06f138e09b5736688f0b"}
         pins = {}
         for step in job["steps"][:-1]:
             self.assertNotIn("if", step)
@@ -400,7 +466,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                 opts = step["with"]
                 self.assertEqual(opts["persist-credentials"], "false")
                 if "repository" in opts:
-                    if opts["repository"] != "edithatogo/kairos":
+                    if opts["repository"] in ("edithatogo/populate", "edithatogo/Syspop"):
                         self.assertEqual(opts["sparse-checkout"], "crates")
                     pins[opts["repository"]] = opts["ref"]
         self.assertEqual(pins, sources)
