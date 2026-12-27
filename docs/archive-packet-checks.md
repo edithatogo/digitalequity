@@ -337,7 +337,8 @@ Require the exact copyright notice before making the remaining three
 requests. If it changes or cannot be reached, record the attempt and
 stop. Otherwise check the GP workload methods PDF, the medical summary
 and the state summaries in order. Use direct HTTPS with no redirects.
-Record transport outcomes, lengths and hashes only. Keep even matched
+Record transport outcomes, lengths and hashes only. Discard a malformed
+status and return a generic transport error. Keep even matched
 documents out of the repository, receipts and published data. Do not
 parse a table, reconstruct a suppressed count or request a custom export.
 

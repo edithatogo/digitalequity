@@ -581,6 +581,28 @@ class MaintenanceProfileTests(unittest.TestCase):
                     reader.workforce_references()
             fetch.assert_not_called()
 
+    def test_malformed_status_must_not_escape_the_transport(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        rows = reader.workforce_references()
+        for status in (b"not-a-status", b"\xff", b"", b"200\n", b"200:0", b"2 0", b"2000"):
+            with (self.subTest(status=status), tempfile.TemporaryDirectory() as temp,
+                  patch.object(reader, "fetch", return_value=subprocess.CompletedProcess([], 0, status)) as get):
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                self.assertEqual(reader.check(rows, receipt, {"source": "hwd-references"}, root), 1)
+                get.assert_called_once()
+                result = json.loads(receipt.read_bytes())
+                self.assertEqual(result["status"], "workforce_notice_unverified")
+                self.assertIs(result["terms_exact"], False)
+                self.assertIs(result["support_exact"], None)
+                self.assertEqual(len(result["observations"]), 1)
+                row = result["observations"][0]
+                self.assertEqual(row["error"], "invalid_http_summary")
+                self.assertNotIn("http_status", row)
+                self.assertNotIn("not-a-status", receipt.read_text())
+
     def test_workforce_notice_precedes_three_opaque_document_checks(self):
         from tools import verify_archive_packet as reader
         from unittest.mock import patch

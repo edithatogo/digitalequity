@@ -473,7 +473,7 @@
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "105c523129929128be42f0a20e630b395e91db9d0f316bcdac3c4bbe265d29de"
+      "sha256": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6"
     },
     {
       "path": "tools/verify_ed_editions.py",

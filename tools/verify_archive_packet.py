@@ -605,6 +605,8 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None,
                 return {**outcome, "curl_exit": response.returncode, "error": "invalid_handoff_summary"}
             status = parsed[1]
             outcome["redirects"] = int(parsed[2])
+        elif not re.fullmatch(rb"[0-9]{3}", status):
+            return {**outcome, "curl_exit": response.returncode, "error": "invalid_http_summary"}
         outcome.update(curl_exit=response.returncode, http_status=status.decode("ascii"))
         if response.returncode or status != b"200":
             return outcome
