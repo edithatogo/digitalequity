@@ -56,6 +56,45 @@ class GuideTests(unittest.TestCase):
         neg = PAGE.replace(CONTENT, b"<p>110 m, 14 March 2024. Bidaily observations</p>")
         self.assertFalse(any(v for k, v in guide.screen(neg).items() if k != "licence_link"))
 
+    def test_inline_formatting_preserves_words_and_blocks_separate_fields(self):
+        for tag in (b"span", b"em", b"b", b"strong", b"i", b"small", b"mark", b"abbr", b"u", b"code"):
+            with self.subTest(tag=tag):
+                def wrap(part):
+                    return b"<"+tag+b">"+part+b"</"+tag+b">"
+                wrong = (b"Bi"+wrap(b"daily")+b" 1"+wrap(b"10 m")+b" 0."+wrap(b"10 m")
+                         +b" 14 March 2023"+wrap(b"0")+b" semi"+wrap(b"provisional")
+                         +b" non"+wrap(b"unvalidated")+b" unknown accuracy"+wrap(b"abc")+b" ")
+                correct = (b"Da"+wrap(b"ily")+b" 1"+wrap(b"0 m")+b" 14 Mar"+wrap(b"ch")+b" 2023 "
+                           +b"pro"+wrap(b"visional")+b" un"+wrap(b"validated")+b" unknown accu"+wrap(b"racy")+b" ")
+                all_true = guide.screen(PAGE)
+                self.assertEqual(guide.screen(PAGE.replace(CONTENT, correct)), all_true)
+                self.assertEqual(guide.screen(PAGE.replace(CONTENT, wrong)),
+                                 {k: k=="licence_link" for k in all_true})
+        for boundary in (b"</p><p>", b"</td><td>", b"</li><li>", b"</div><div>"):
+            group = boundary.split(b">")[0][2:]
+            data = b"<"+group+b">"+boundary.join([b"14", b"March 2023", b"10", b"m",
+                                                     b"unknown", b"accuracy"])+b"</"+group+b">"
+            self.assertEqual(sum(guide.screen(PAGE.replace(CONTENT, data)).values()), 1)
+        comment = b"Bi<!-- -->daily 1<!-- -->10 m 14 March 2023<!-- -->0"
+        self.assertEqual(sum(guide.screen(PAGE.replace(CONTENT, comment)).values()), 1)
+
+    def test_ambiguous_title_link_or_error_page_cannot_establish_support(self):
+        bad = [PAGE.replace(b"Sentinel-2", b"Sentinel-<h2>2</h2>"),
+               PAGE.replace(b"Sentinel-2", b"Sentinel-<b>2").replace(b"</h1>", b"</h1></b>"),
+               PAGE.replace(b"</a>", b""), PAGE.replace(b">Attribution</a>", b"/>"),
+               PAGE.replace(b"</a>", LINK+b"</a>"), PAGE.replace(b"href=", b'href="x" href='),
+               PAGE.replace(LINK, b"<script/>"+LINK+b"</script>"),
+               PAGE.replace(LINK, b"<template/>"+LINK+b"</template>"),
+               PAGE.replace(LINK, b"<footer/>"+LINK+b"</footer>")]
+        for marker in (b"Access denied", b"404 Page not found", b"403 Forbidden",
+                       b"Verify you are human", b"Just a moment...", b"Service unavailable",
+                       b"Checking your browser", b"Bad gateway", b"Request blocked"):
+            bad.append(PAGE.replace(CONTENT, b"<p>"+marker+b"</p>"+CONTENT))
+            bad.append(PAGE.replace(b"<body>", b"<head><title>"+marker+b"</title></head><body>"))
+        for i, data in enumerate(bad):
+            with self.subTest(index=i), self.assertRaises(ValueError):
+                guide.screen(data)
+
     def test_mismatched_terms_stop_before_product_page(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
@@ -71,7 +110,7 @@ class GuideTests(unittest.TestCase):
 
     def test_closed_responses_are_digested_without_content_retention(self):
         for code, status, body in ((0, b"200", PAGE), (0, b"200", PAGE.replace(LINK, b"")),
-                                   (0, b"200", b"bad"), (1, b"200", PAGE), (0, b"302", PAGE),
+                                   (0, b"200", PAGE.replace(CONTENT, b"")), (0, b"200", b"bad"), (1, b"200", PAGE), (0, b"302", PAGE),
                                    (0, b"200more", PAGE), (0, b"200", b""), (0, b"200", None),
                                    (0, b"200", b"x"*(guide.LIMIT+1)), (28, b"000", PAGE)):
             def fetch(path):

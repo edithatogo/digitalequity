@@ -404,8 +404,11 @@ product request. The only other request is for the registered
 Require direct HTTPS, HTTP 200 and at most 2 MiB for that guide.
 No links are followed.
 
-Require one matching product heading and a literal direct licence
-link in the page body. Report six other text indicators separately.
+Require balanced markup, one matching product heading, a literal
+direct licence link in the page body and at least one of the six text
+indicators below. Reject common error and challenge messages. Keep
+words together across inline tags and comments. Require phrases to
+occur in the same text block or table cell. Record indicators separately.
 Look for “daily”, “14 March 2023”, “10 m”, “provisional”,
 “unvalidated” and “unknown accuracy”. Short month and metre variants
 are accepted. A word may be negated or describe a different edition.

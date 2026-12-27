@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "677373fb9c34400b1b756a71848854eca27cffe51e6bdd81cd269e6af054d98a",
+    ".github/opengrep-reviewed-findings.json": "c1fa78240220abd7d8fc6880d00b3740608c44edfea6443ca54dde868126dde6",
     ".github/workflows/publish-hf.yml": "efa5d4efc3e786b82cadaea429f481b515f18c4048bbba9b21e3b4e3ec98a750",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "63d5083b27f7c5ca3796c5003f08f6c91a49e41cde95b3cc56b0d83ef7dd37cc",
@@ -83,7 +83,7 @@
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
     "tests/test_rfds_references.py": "284a47078d568ae47d282ad2df458eb9e9d981d9e7714abef77b443326e6a8c7",
     "tests/test_seifa_sa2.py": "1548c745b84e0bbdb7673e5fdd1bfa0f0adbe78c9d3cba6f59ace1e206281add",
-    "tests/test_sentinel_guide.py": "7536e48fe3e9e9523a69ae8141ec2fd9f8e677c067a1be8f9238269d157ba038",
+    "tests/test_sentinel_guide.py": "c6d0736796bd4b328e97ff9bbaad0d505700cff95e26d583191d2d1cddcc6141",
     "tests/test_study01_support.py": "326af08af18dcb538d214e88c90b5c78b7758d12d0aeed2b1897ffe47e66f234",
     "tests/test_study02_joint_barriers.py": "6fc68af9159f51381fd9d0ce13af09ae08f841e398aeb4716c8678b7f8eee681",
     "tests/test_study03_thresholds.py": "db9ca48eedcb1ce65978cda45c3e81cd60fc0f829745964301dc0449740b4776",
@@ -155,7 +155,7 @@
     "tools/verify_radio_editions.py": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df",
     "tools/verify_rfds_references.py": "85b230edf1af41b0a8601ba674377713bcfef6ee62a23565a2f3468456e052aa",
     "tools/verify_seifa_sa2.py": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe",
-    "tools/verify_sentinel_guide.py": "b750164dd95e7bd8b8ca5d27dfb80c4014fd7d6f6c0ab8ba0f310f05bd4095f1",
+    "tools/verify_sentinel_guide.py": "17228e16e165316cbbeee42791b028d03a9fa1529ea6d5dabe927366ec88771d",
     "uv.lock": "c05e9ad80aad3c3a2434558aebc28730f8c21ebbf09a6685dce420ded836429c"
   },
   "scientific_acceptance": false,

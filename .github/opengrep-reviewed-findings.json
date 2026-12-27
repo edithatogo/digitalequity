@@ -517,7 +517,7 @@
     },
     {
       "path": "tools/verify_sentinel_guide.py",
-      "sha256": "b750164dd95e7bd8b8ca5d27dfb80c4014fd7d6f6c0ab8ba0f310f05bd4095f1"
+      "sha256": "17228e16e165316cbbeee42791b028d03a9fa1529ea6d5dabe927366ec88771d"
     }
   ],
   "findings": [
