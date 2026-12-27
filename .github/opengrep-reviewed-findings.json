@@ -265,7 +265,7 @@
     },
     {
       "path": "tools/medallion_python.py",
-      "sha256": "384191d0ee5b4bfcebab6d24ed448177aca9fab517d26637fcf247e2970cfe85"
+      "sha256": "50a4a373aa2dad5d66c6ac866a5069e7d7a2a6007236a4fcc342029f4ad2dfa0"
     },
     {
       "path": "tools/medicare_source_extract.py",
@@ -353,7 +353,7 @@
     },
     {
       "path": "tools/prepare_medallion_registration.py",
-      "sha256": "ec84aa1c6fb122e2359c59a3e6ab65f420163abd04d27f58396a18614523d429"
+      "sha256": "b29abcd8495e5ce5f8e104d7a551fc2d397eeb518e2b8144ab8758ecce3a6326"
     },
     {
       "path": "tools/priority_links.py",

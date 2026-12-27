@@ -53,6 +53,7 @@ on:
       - 'tests/test_adii_context.py'
       - 'conductor/protocols/continuation-20261218-source-lock.json'
       - 'conductor/protocols/track07-adii-2024-lock.json'
+      - 'conductor/protocols/hf-raw-archive-intake-20261223.json'
       - 'tools/native_support.py'
       - 'tools/national_geography.py'
       - 'tools/track07_release.py'
