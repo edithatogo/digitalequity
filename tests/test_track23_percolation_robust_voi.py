@@ -8,6 +8,145 @@ import unittest
 from frontier import percolation_robust_voi as prv
 
 
+class TestFiniteInformation(unittest.TestCase):
+    payoff = [[12, 0], [0, 12]]
+    screen = [[1, 1], [0, 2]]
+    perfect = [[1, 0], [0, 1]]
+
+    def test_screen_then_confirm(self):
+        from fractions import Fraction
+
+        result = prv.run_percolation_robust_voi_pipeline()["sequential_information"]
+        self.assertTrue(result["synthetic"] and result["public_promotion_hold"])
+        self.assertFalse(result["publication_authorised"] or result["economic_model_accepted"])
+        self.assertEqual(result["track_11_economic_status"], "not_estimable")
+        self.assertEqual(result["track_11_causal_status"], "not_estimable")
+        self.assertEqual((result["current_value"], result["evpi"]), ("6", "6"))
+        self.assertEqual([x["evsi"] for x in result["fixed"]], ["0", "3", "6"])
+        self.assertEqual(result["fixed"][2]["net_pv"], "259/121")
+        policy = result["adaptive"]
+        self.assertEqual(policy["net_pv"], "314/121")
+        self.assertEqual(policy["evsi"], "6")
+        self.assertEqual(policy["cost_pv"], "26/11")
+        self.assertEqual(policy["tree"]["choice"], "sample")
+        first, second = policy["tree"]["children"]
+        self.assertEqual((first["choice"], first["action"], first["mass"]), ("stop", 0, "1/4"))
+        self.assertEqual((second["choice"], second["mass"]), ("sample", "3/4"))
+        self.assertEqual([leaf["action"] for leaf in second["children"]], [0, 1])
+        self.assertGreater(Fraction(policy["net_pv"]), Fraction(result["fixed"][2]["net_pv"]))
+
+    def test_all_deterministic_two_stage_policies(self):
+        # Score all 38 strategies forwards under each latent state.
+        from fractions import Fraction as F
+        from itertools import product
+
+        first = [[2, 3], [4, 1]]
+        second = [[2, 1], [1, 2]]
+        terminal = (0, 1, *product(range(2), repeat=2))
+        for prior, values, prices, bps in product(
+            ([1, 1], [2, 1]), (self.payoff, [[0, -18], [-15, -2]]),
+            ([0, 0], [1, 2], [0, 7], [99, 0]), (0, 250, 3000),
+        ):
+            df = F(10000, 10000 + bps)
+            def score(plan):
+                total = 0
+                for state, x, y in product(range(2), repeat=3):
+                    probability = F(prior[state], sum(prior)) * F(first[state][x] * second[state][y], 15)
+                    cost, action = 0, plan
+                    if isinstance(action, tuple):
+                        cost, action = prices[0], action[x]
+                        if isinstance(action, tuple):
+                            cost, action = cost + prices[1] * df, action[y]
+                    total += probability * (values[state][action] * df**2 - cost)
+                return total
+
+            base = max(score(0), score(1))
+            plans = [0, 1, *product(terminal, repeat=2)]
+            self.assertEqual(len(plans), 38)
+            result = prv.sequential_evsi(prior, values, [first, second], prices, rate_bps=bps)
+            self.assertEqual(F(result["adaptive"]["net_pv"]), max(map(score, plans)) - base)
+            expected = (0, max(map(score, product(range(2), repeat=2))) - base,
+                        max(map(score, product(terminal[2:], repeat=2))) - base)
+            self.assertEqual(tuple(F(row["net_pv"]) for row in result["fixed"]), expected)
+            self.assertLessEqual(F(result["adaptive"]["evsi"]), F(result["evpi"]))
+
+    def test_ties_impossible_outcomes_and_degenerate_prior(self):
+        flat = [[1, 0], [1, 0]]
+        result = prv.sequential_evsi([1, 1], self.payoff, [flat], [0])
+        self.assertEqual(result["fixed"][1]["evsi"], "0")
+        self.assertEqual(result["adaptive"]["tree"], {"choice": "stop", "action": 0, "mass": "1"})
+        known = prv.sequential_evsi([0, 7], self.payoff, [self.perfect], [0])
+        self.assertEqual((known["evpi"], known["adaptive"]["tree"]["action"]), ("0", 1))
+        signal = [[0, 1, 0], [0, 0, 1]]
+        report = prv.sequential_evsi([1, 1], self.payoff, [signal], [0])
+        self.assertIsNone(report["adaptive"]["tree"]["children"][0])
+        self.assertEqual(report["fixed"][1]["evsi"], "6")
+
+    def test_invalid_design_refused(self):
+        ok = dict(prior=[1, 1], payoffs=self.payoff, signals=[self.perfect], costs=[0])
+        for name, malformed in {
+            "prior": ([0, 0], [-1, 1], [1], [True, 0], [0, 10**30]),
+            "payoffs": ([[1, 2]], [[1, 2], [1]], [[1, 2], [1, 0.1]], [[], []]),
+            "signals": ([], [[[1], [0]]], [[[1, 1]]], [[[1, 1], [2]]],
+                        [[[1, 1], [-1, 2]]], [[[1, 1], [0, False]]]),
+            "costs": ([True], [1, 2], [float("nan")], [-1]),
+            "rate_bps": (True, 0.5, -1, 10**30),
+        }.items():
+            for value in malformed:
+                with self.subTest(name=name, value=value), self.assertRaises(ValueError):
+                    prv.sequential_evsi(**{**ok, name: value})
+        with self.assertRaisesRegex(ValueError, "budget"):
+            prv.sequential_evsi([1, 1], self.payoff, [[[1]*8, [1]*8]]*6, [0]*6)
+
+    def test_intervals_are_rectangular_and_joint_vertices_preserve_dependence(self):
+        # Within each vertex, strategy A dominates B by one. Marginals overlap.
+        paired = prv.minimax_regret_decision({"a": {"x": (2, 2), "y": (9, 9)},
+                                               "b": {"x": (1, 1), "y": (8, 8)}})
+        box = prv.minimax_regret_decision({"a": {"all": (2, 9)}, "b": {"all": (1, 8)}})
+        self.assertEqual(paired["max_regret_by_strategy"], {"a": 0, "b": 1})
+        self.assertEqual(box["max_regret_by_strategy"], {"a": 6, "b": 8})
+        self.assertEqual(box["uncertainty"], "rectangular_within_scenario")
+        for pair in ((True, 2), (1, float("inf")), (3, 1), (-1e308, 1), (1,), "12"):
+            with self.subTest(bounds=pair), self.assertRaises(ValueError):
+                prv.minimax_regret_decision({"a": {"x": pair}, "b": {"x": (1, 1e308)}})
+        for value in (True, float("inf"), float("nan"), 10**500):
+            with self.assertRaises(ValueError):
+                prv.staged_evsi([value], [1])
+        with self.assertRaises(ValueError):
+            prv.staged_evsi([1e308, 1e308], [0, 0])
+
+    def test_regret_uses_joint_scenarios_before_rounding(self):
+        # Subtracting a float endpoint directly from an integer can
+        # erase a one-unit difference beyond 2**53.
+        a = float(2**53)
+        b = 2**53 + 1
+        out = prv.minimax_regret_decision({"first": {"w": (a, a)}, "second": {"w": (b, b)}})
+        self.assertEqual(out["max_regret_by_strategy"], {"first": 1., "second": 0.})
+        self.assertEqual(out["recommended_strategy"], "second")
+        self.assertEqual(out["exact_max_regret"], {"first": "1", "second": "0"})
+        for invalid in (None, [], {}, {"": {"w": (1, 2)}, "x": {"w": (1, 2)}},
+                        {"a": {}, "b": {}}, {"a": {"w": [1, 2]}, "b": {"v": (0, 1)}}):
+            with self.subTest(case=invalid), self.assertRaises(ValueError):
+                prv.minimax_regret_decision(invalid)
+        with self.assertRaises(ValueError):
+            prv.staged_evsi([0, 0, 1], [0, 0, 0], discount_rate=1e308)
+
+    def test_many_stages_and_tied_actions_stay_deterministic(self):
+        report = prv.sequential_evsi([1, 2, 1], [[0, 0, 9], [6, 6, 2], [5, 5, 3]],
+                                     [[[1], [1], [1]]] * 7 + [[[0, 2], [1, 0], [1, 0]]],
+                                     [0] * 8)
+        self.assertEqual(report["horizon"], 8)
+        self.assertEqual(report["current_value"], "17/4")
+        self.assertEqual(report["evpi"], "9/4")
+        self.assertEqual([row["evsi"] for row in report["fixed"]], ["0"]*8 + ["9/4"])
+        branch = report["adaptive"]["tree"]
+        for _ in range(7):
+            self.assertEqual(branch["choice"], "sample")
+            branch, = branch["children"]
+        self.assertEqual(branch["choice"], "sample")
+        self.assertEqual([(c["action"], c["mass"]) for c in branch["children"]], [(0, "3/4"), (2, "1/4")])
+
+
 class TestTimedAccess(unittest.TestCase):
     @staticmethod
     def expected(phase, failed, hours):

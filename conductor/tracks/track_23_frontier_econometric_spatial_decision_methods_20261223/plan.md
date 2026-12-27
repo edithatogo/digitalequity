@@ -65,5 +65,9 @@ by the presence of a working example.
   service windows and bracket remote and joint outages separately.
 - [ ] Require verified dependency links, service histories and Track 22
   PR 3 reliability data before any real network analysis.
-- [ ] Implement multi-period/staged EVSI and minimax-regret robust
-  decision-making linking `paignia` credal payoff hulls into `voiage` DCEA/VOI.
+- [~] Verify [sequential information](../../../docs/sequential-information.md)
+  and minimax regret on an exact finite benchmark. Keep the timing of
+  learning and charges separate from the earlier staged heuristic.
+- [ ] Verify the link from joint Paignia payoff scenarios to Voiage
+  distributional and information results. Keep provider checks separate
+  from any real policy valuation.
