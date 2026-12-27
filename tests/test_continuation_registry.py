@@ -1505,6 +1505,9 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "frontier/grouped_hinges.py",
+            "tests/test_study04.py",
+            "tests/verify_study04_fits.py",
             "frontier/spatial_posterior.py",
             "tests/test_track23_spatial_posterior.py",
             "frontier/spatial_equity_decomposition.py",
@@ -2685,7 +2688,8 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_jasper_catalogue.py",\n'
                      b'    "test_jasper_rainfall.py",\n'
                      b'    "test_broadband_reference.py",\n'
-                     b'    "test_track23_spatial_equity.py",\n')
+                     b'    "test_track23_spatial_equity.py",\n'
+                     b'    "test_study04.py",\n')
         spatial_posterior = b'''        checks.append(Check(
             "estimator/spatial-posterior",
             (*python, str(root / "tests/test_track23_spatial_posterior.py")),
@@ -2707,6 +2711,18 @@ class PublicReceiptTests(unittest.TestCase):
 '''
         self.assertEqual(current_driver.count(spatial_reference), 1)
         current_driver = current_driver.replace(spatial_reference, b"", 1)
+        study04_fits = b'''        checks.append(Check(
+            "estimator/study04-fits",
+            (*python, str(root / "tests/verify_study04_fits.py")),
+            ("estimator/python-dependencies",),
+            ("tests/verify_study04_fits.py",
+             "frontier/grouped_hinges.py",
+             "frontier/quasi_experimental_frontier.py",),
+            environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
+        ))
+'''
+        self.assertEqual(current_driver.count(study04_fits), 1)
+        current_driver = current_driver.replace(study04_fits, b"", 1)
         self.assertEqual(current_driver.count(extension), 1)
         readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
         self.assertEqual(current_driver.count(readers), 1)

@@ -469,7 +469,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "03290923b2d68f526e856e579350f4d152ad1258e7ad77d279b4695526add1e7"
+      "sha256": "fae601c0f1b55b647ada11fea39c74a2afbd2af8b4891b64df0451c8413703e2"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
