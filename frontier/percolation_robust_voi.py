@@ -222,6 +222,117 @@ def timed_access() -> dict[str, Any]:
                 causal_effect=None, qaly_gain=None, icer=None, emails_sent=0)
 
 
+def sequential_evsi(
+    prior: list[int],
+    payoffs: list[list[int]],
+    signals: list[list[list[int]]],
+    costs: list[int],
+    *,
+    rate_bps: int = 0,
+) -> dict[str, Any]:
+    """Exact finite EVSI and optimal stopping with one optional test per stage.
+
+    States index prior weights, payoff rows and rows of each experiment.
+    Conditional on state the signal draws are independent. Within each row
+    the entries are relative weights on outcomes. Each study is paid for at
+    its start. All actions, including early commitments, pay at the horizon.
+    Values are serialized as exact fractions in hypothetical utility units.
+    """
+    from fractions import Fraction
+
+    def integers(row, low=0):
+        return (type(row) is list and 1 <= len(row) <= 16
+                and all(type(v) is int and low <= v <= 10**9 for v in row))
+
+    def matrix(rows, low=0):
+        return (type(rows) is list and len(rows) == len(prior)
+                and all(integers(row, low) and len(row) == len(rows[0]) for row in rows))
+
+    def probabilities(row):
+        total = sum(row)
+        _require(total > 0, "zero probability mass")
+        return [Fraction(weight, total) for weight in row]
+
+    _require(integers(prior), "invalid prior weights")
+    _require(matrix(payoffs, -(10**9)) and len(payoffs[0]) >= 2, "invalid payoff matrix")
+    _require(type(signals) is list and 1 <= len(signals) <= 8 and integers(costs)
+             and len(costs) == len(signals), "invalid study schedule")
+    _require(type(rate_bps) is int and 0 <= rate_bps <= 100_000, "invalid rate in basis points")
+    channels = []
+    leaves = 1
+    for stage in signals:
+        _require(matrix(stage), "invalid observation weights")
+        leaves *= len(stage[0])
+        _require(leaves <= 4096, "outcome budget exceeded")
+        channels.append(list(zip(*map(probabilities, stage), strict=True)))
+    weights = probabilities(prior)
+    horizon = len(signals)
+    discount = Fraction(10_000, 10_000 + rate_bps)
+    terminal = discount**horizon
+    actions = list(zip(*payoffs, strict=True))
+    totals = [Fraction(0)] * (horizon + 1)
+
+    def integrate(mass, values):
+        return sum(p * value for p, value in zip(mass, values, strict=True))
+
+    def visit(depth, mass):
+        # Use joint prior × path masses. Children add without normalising.
+        chance = sum(mass)
+        values = [integrate(mass, action) for action in actions]
+        stop = max(values)
+        totals[depth] += stop
+        if depth < horizon:
+            gross = Fraction(0)
+            price = chance * costs[depth] * discount**depth
+            children = []
+            for outcome in channels[depth]:
+                child = [p * q for p, q in zip(mass, outcome, strict=True)]
+                if not any(child):
+                    children.append(None)
+                    continue
+                gain, cost, tree = visit(depth + 1, child)
+                gross += gain
+                price += cost
+                children.append(tree)
+            if (gross - stop) * terminal > price:
+                return gross, price, dict(choice="sample", mass=str(chance), children=children)
+        return stop, Fraction(0), dict(choice="stop", mass=str(chance), action=values.index(stop))
+
+    selected, charges, tree = visit(0, weights)
+    current = totals[0]
+    perfect = integrate(weights, map(max, payoffs))
+    _require(totals == sorted(totals) and current <= selected <= totals[-1] <= perfect,
+             "invalid information order")
+
+    def summary(value, cost):
+        gain = value - current
+        return dict(evsi=str(gain), cost_pv=str(cost), net_pv=str(gain * terminal - cost))
+
+    fixed = []
+    price = Fraction(0)
+    for depth, value in enumerate(totals):
+        if depth:
+            price += costs[depth - 1] * discount**(depth - 1)
+        fixed.append(dict(studies=depth, **summary(value, price)))
+    _require((selected - current) * terminal - charges >= max(Fraction(row["net_pv"]) for row in fixed),
+             "adaptive policy worse than a fixed prefix")
+    return dict(metric="exact_sequential_evsi", horizon=horizon, rate_bps=rate_bps,
+                current_value=str(current), evpi=str(perfect - current), fixed=fixed,
+                adaptive=dict(tree=tree, **summary(selected, charges)),
+                geography=GEOGRAPHY, epistemic_class=EPISTEMIC_CLASS,
+                synthetic=True, track_11_causal_status=TRACK_11_STATUS,
+                track_11_economic_status=TRACK_11_STATUS, economic_model_accepted=False,
+                empirical_admission=False, care_approval=False, causal_effect=None, icer=None,
+                publication_authorised=False, public_promotion_hold=True, emails_sent=0)
+
+
+def _finite(value):
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def minimax_regret_decision(
     payoff_bounds: dict[str, dict[str, tuple[float, float]]],
 ) -> dict[str, Any]:
@@ -231,34 +342,44 @@ def minimax_regret_decision(
     ``paignia`` credal payoff hulls). Worst-case regret for strategy ``s`` in
     scenario ``w`` is ``max_{s' != s} high(s', w) - low(s, w)``, clamped >= 0.
     """
-    _require(len(payoff_bounds) >= 2, "at least two strategies are required")
+    _require(type(payoff_bounds) is dict and len(payoff_bounds) >= 2
+             and all(type(key) is str and key.strip() and type(row) is dict
+                     and all(type(w) is str and w.strip() for w in row)
+                     for key, row in payoff_bounds.items()), "invalid strategies or scenarios")
     strategies = sorted(payoff_bounds)
     scenarios = sorted(payoff_bounds[strategies[0]])
     _require(bool(scenarios), "at least one scenario is required")
     for s in strategies:
         _require(set(payoff_bounds[s]) == set(scenarios), "scenario mismatch")
         for w in scenarios:
-            lo, hi = payoff_bounds[s][w]
-            _require(
-                math.isfinite(lo) and math.isfinite(hi) and lo <= hi, "invalid bounds"
-            )
+            pair = payoff_bounds[s][w]
+            _require(type(pair) in (tuple, list) and len(pair) == 2 and all(map(_finite, pair))
+                     and pair[0] <= pair[1], "invalid bounds")
 
-    max_regrets: dict[str, float] = {}
+    from fractions import Fraction
+
+    # Compare the supplied endpoints exactly, before rendering this
+    # decision as ordinary numbers for the existing JSON consumer.
+    exact = {}
     for s in strategies:
-        worst = 0.0
+        worst = Fraction()
         for w in scenarios:
-            best_other_hi = max(payoff_bounds[o][w][1] for o in strategies if o != s)
-            regret = max(0.0, best_other_hi - payoff_bounds[s][w][0])
-            worst = max(worst, regret)
-        max_regrets[s] = worst
-
-    chosen = min(strategies, key=lambda s: (max_regrets[s], s))
+            high = max(payoff_bounds[o][w][1] for o in strategies if o != s)
+            worst = max(worst, Fraction(high) - Fraction(payoff_bounds[s][w][0]))
+        exact[s] = worst
+    chosen = min(strategies, key=lambda s: (exact[s], s))
+    try:
+        max_regrets = {k: float(v) for k, v in exact.items()}
+    except OverflowError as exc:
+        raise ValueError("regret overflow") from exc
     return {
         "epistemic_class": EPISTEMIC_CLASS,
         "criterion": "minimax_regret",
+        "uncertainty": "rectangular_within_scenario",
         "recommended_strategy": chosen,
         "minimax_regret": max_regrets[chosen],
         "max_regret_by_strategy": max_regrets,
+        "exact_max_regret": {k: str(v) for k, v in exact.items()},
     }
 
 
@@ -274,22 +395,27 @@ def staged_evsi(
     preposterior EVSI.
     """
     _require(
-        len(stage_values) == len(stage_costs) and len(stage_values) > 0,
+        type(stage_values) is list and type(stage_costs) is list
+        and len(stage_values) == len(stage_costs) and len(stage_values) > 0,
         "stage_values and stage_costs must be non-empty and equal length",
     )
     _require(
-        discount_rate >= 0.0 and math.isfinite(discount_rate), "invalid discount_rate"
+        _finite(discount_rate) and discount_rate >= 0.0, "invalid discount_rate"
     )
     pv_value = 0.0
     pv_cost = 0.0
     stages: list[dict[str, float]] = []
     for idx, (val, cost) in enumerate(zip(stage_values, stage_costs, strict=True)):
-        _require(val >= 0.0 and cost >= 0.0, "stage values/costs must be non-negative")
+        _require(_finite(val) and _finite(cost) and val >= 0.0 and cost >= 0.0,
+                 "stage values/costs must be finite and non-negative")
         df = math.exp(-idx * math.log1p(discount_rate))
         pv_v = val * df
         pv_c = cost * df
+        _require(df > 0 and (not val or pv_v > 0) and (not cost or pv_c > 0),
+                 "discount underflow")
         pv_value += pv_v
         pv_cost += pv_c
+        _require(_finite(pv_value) and _finite(pv_cost), "stage totals overflow")
         stages.append(
             {
                 "stage": float(idx),
@@ -343,4 +469,8 @@ def run_percolation_robust_voi_pipeline() -> dict[str, Any]:
         "percolation": perc,
         "robust_decision": rob,
         "staged_voi": voi,
+        "sequential_information": sequential_evsi(
+            [1, 1], [[12, 0], [0, 12]], [[[1, 1], [0, 2]], [[1, 0], [0, 1]]], [1, 2],
+            rate_bps=1000,
+        ),
     }
