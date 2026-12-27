@@ -122,7 +122,8 @@ class MaintenanceProfileTests(unittest.TestCase):
     def test_voiage_cli_runs_the_pinned_synthetic_consumer(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         plan = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
-        for name in ("frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
+        for name in ("frontier/voiage-exchange.schema.json", "tests/verify_track20_cohort.py",
+                     "frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
                      "tests/verify_track20_voiage_cli.py"):
             self.assertIn(name, plan["on"]["pull_request"]["paths"])
         steps = plan["jobs"]["discount-parity"]["steps"]
@@ -130,6 +131,9 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(checkout["ref"], "e69341fa6e38c41a9f7fa4b8ea094c699041c24d")
         command, = [s["run"] for s in steps if "tests/verify_track20_voiage_cli.py" in s.get("run", "")]
         self.assertIn("python -I -B tests/test_track17_voiage_analytics.py -v", command)
+        install = 'python -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/voiage.txt"'
+        self.assertIn('python -I -B tests/verify_track20_cohort.py --wheel-pins > "$RUNNER_TEMP/voiage.txt"', command)
+        self.assertLess(command.index(install), command.index("tests/test_track17_voiage_analytics.py"))
         self.assertIn("python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage",
                       command)
 

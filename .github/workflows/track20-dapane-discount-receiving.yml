@@ -12,6 +12,7 @@ on:
       - 'tests/test_track17_dapane_pr2a.py'
       - 'frontier/voiage_decision_analytics.py'
       - 'frontier/voiage_provider.py'
+      - 'frontier/voiage-exchange.schema.json'
       - 'tests/test_track17_voiage_analytics.py'
       - 'tests/verify_track20_voiage_cli.py'
       - 'tools/study03_thresholds.py'
@@ -154,6 +155,8 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --only-binary=:all: --require-hashes -r requirements-outcomes.txt
+          python -I -B tests/verify_track20_cohort.py --wheel-pins > "$RUNNER_TEMP/voiage.txt"
+          python -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/voiage.txt"
           python -I -B tests/test_track17_voiage_analytics.py -v
           python -I -B tests/test_track18_epistemic_figures.py -v
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-voiage-cli.json" stdout \

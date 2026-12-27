@@ -158,6 +158,7 @@ def main():
     digests = {}
     for path in (Path(__file__).resolve(), Path(project.__file__).resolve(),
                  ROOT / "frontier/dapane_adapter.py", ROOT / "frontier/voiage_provider.py",
+                 ROOT / "frontier/voiage-exchange.schema.json",
                  ROOT / "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md"):
         key = path.relative_to(ROOT).as_posix()
         data = path.read_bytes()

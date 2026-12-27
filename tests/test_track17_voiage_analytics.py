@@ -21,6 +21,94 @@ from frontier import voiage_decision_analytics as vda
 
 
 class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
+    def test_voiage_exchange_uses_typed_ipc_and_a_closed_manifest_both_ways(self):
+        import pyarrow as pa
+        from frontier import voiage_provider as native
+
+        data = {"strategy": "Α/one", "empty": {}, "rows": [[-0.0, 4, False, True, None], []]}
+        for method in ("evppi", "voh", "dcea", "dcea_grid"):
+            for reply_to in (None, native.digest({"case": method})):
+                raw = native.packet(method, data, reply_to)
+                self.assertEqual(raw, native.packet(method, data, reply_to))
+                header, body = raw.split(b"\n", 1)
+                meta = json.loads(header)
+                native.manifest_validator().validate(meta)
+                self.assertEqual(meta["method"], method)
+                self.assertEqual(meta["direction"], "request" if reply_to is None else "reply")
+                self.assertEqual(meta["request_sha256"], reply_to or native.digest(data))
+                self.assertEqual(meta["payload_sha256"], native.digest(data))
+                self.assertEqual(meta["medallion_layer"], "gold")
+                self.assertIs(meta["public_promotion_hold"], True)
+                table = pa.ipc.open_stream(body).read_all()
+                self.assertEqual(table.num_rows, meta["rows"])
+                self.assertEqual(table["integer"].drop_null().to_pylist(), [4])
+                self.assertEqual(table["real"].drop_null().to_pylist(), [-0.0])
+                self.assertEqual(table["boolean"].drop_null().to_pylist(), [False, True])
+                self.assertEqual(native.encode(native.unpack(method, raw, reply_to)), native.encode(data))
+                for changed in (raw[:-1], raw + b"extra", body, native.encode(data),
+                                header + b"\n" + body[:-20] + body[-19:]):
+                    with self.assertRaises(ValueError):
+                        native.unpack(method, changed, reply_to)
+                with self.assertRaises(ValueError):
+                    native.unpack("voh" if method == "evppi" else "evppi", raw, reply_to)
+                with self.assertRaises(ValueError):
+                    native.unpack(method, raw, "0" * 64)
+                for key in meta:
+                    for invalid in ({**meta, key: None}, {k: v for k, v in meta.items() if k != key},
+                                    {**meta, "extra": True}):
+                        with self.subTest(key=key), self.assertRaises(ValueError):
+                            native.unpack(method, native.encode(invalid) + b"\n" + body, reply_to)
+
+    def test_voiage_manifests_require_canonical_field_types_and_packet_ends(self):
+        import hashlib
+        from frontier import voiage_provider as native
+
+        payload = {"x": [0.0, 1]}
+        raw = native.packet("evppi", payload)
+        line, ipc = raw.split(b"\n", 1)
+        good = json.loads(line)
+        for invalid in ({**good, "rows": float(good["rows"])}, {**good, "rows": True},
+                        {**good, "public_promotion_hold": 1}, {**good, "method": "voh"}):
+            with self.assertRaises(ValueError):
+                native.unpack("evppi", native.encode(invalid) + b"\n" + ipc)
+        for other in (ipc + ipc, ipc + b"\xff" * 4 + bytes(4), ipc[:-8]):
+            resealed = {**good, "ipc_sha256": hashlib.sha256(other).hexdigest()}
+            with self.assertRaises(ValueError):
+                native.unpack("evppi", native.encode(resealed) + b"\n" + other)
+
+    def test_voiage_exchange_checks_records_after_recomputing_the_ipc_hash(self):
+        import hashlib
+        import pyarrow as pa
+        from frontier import voiage_provider as native
+
+        raw = native.packet("voh", {"groups": [1, 2], "held": True})
+        line, body = raw.split(b"\n", 1)
+        table = pa.ipc.open_stream(body).read_all()
+        for pos, field, changed in ((0, "length", -1), (0, "key", "extra"), (1, "length", 1),
+                                    (2, "key", "index"), (2, "integer", 3), (3, "integer", None),
+                                    (3, "text", "extra"), (3, "kind", "unknown"), (4, "key", "groups"),
+                                    (4, "boolean", False), (4, "length", 0)):
+            rows = table.to_pylist()
+            self.assertNotEqual(rows[pos][field], changed)
+            rows[pos][field] = changed
+            out = pa.BufferOutputStream()
+            with pa.ipc.new_stream(out, table.schema) as writer:
+                writer.write_batch(pa.RecordBatch.from_pylist(rows, schema=table.schema))
+            other = out.getvalue().to_pybytes()
+            manifest = {**json.loads(line), "ipc_sha256": hashlib.sha256(other).hexdigest()}
+            with self.subTest(position=pos, field=field), self.assertRaises(ValueError):
+                native.unpack("voh", native.encode(manifest) + b"\n" + other)
+
+    def test_voiage_exchange_refuses_ambiguous_inputs(self):
+        from frontier import voiage_provider as native
+
+        for bad in (False, [], {}, {"x": math.nan}, {"x": math.inf}, {"x": 2**63},
+                    {"x": b"bytes"}, {"x": {2: True}}, {"x": {"nested": [float("-inf")]}}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                native.packet("evppi", bad)
+        with self.assertRaises(ValueError):
+            native.packet("other", {"a": []})
+
     def test_subnormal_discount_scale_is_rejected_before_calling_the_provider(self):
         x = [-1.0] * 10 + [1.0] * 10
         draws = [[0.0, v] for v in x]
