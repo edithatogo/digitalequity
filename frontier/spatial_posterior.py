@@ -65,11 +65,21 @@ def _moments(keys, graph, cells, projection, order):
             covariance[np.ix_(ix, ix)] = cov
             score += log_z
         scores.append(score)
-        means.append(projection @ means_by_leaf)
-        variances.append(np.diag(projection @ covariance @ projection.T))
+        # Reduce each row in a fixed order, independent of the number of
+        # visible reports. A masked parent must not change a leaf's last bit.
+        means.append([math.fsum(w * m for w, m in zip(row, means_by_leaf, strict=True))
+                      for row in projection])
+        variances.append([math.fsum(x * y * covariance[i, j]
+                                    for i, x in enumerate(row) for j, y in enumerate(row))
+                          for row in projection])
     posterior = np.exp(np.asarray(scores) - logsumexp(scores))
-    mean = posterior @ means
-    variance = posterior @ (np.array(variances) + (np.array(means) - mean)**2)
+
+    def average(values):
+        return np.array([math.fsum(w * v for w, v in zip(posterior, col, strict=True))
+                         for col in zip(*values, strict=True)])
+
+    mean = average(means)
+    variance = average(np.array(variances) + (np.array(means) - mean)**2)
     return mean, np.sqrt(variance), posterior
 
 

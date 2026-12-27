@@ -39,7 +39,9 @@ joint second moments. For any submitted parent let `w` denote the vector
 of leaf population shares. For conditional means `m` and covariance
 `V`, the posterior variance of its rate is the posterior average of
 `wᵀ V w` plus the posterior variance of `wᵀ m`. This retains dependence
-through both the spatial effects and the shared triple.
+through both the spatial effects and the shared triple. Compute each
+reported mean and variance with a fixed summation order. Hiding a
+parent row must not affect the final bit of a supported child estimate.
 
 Use 12, 20, 32, 48 and at most 64 nodes per dimension. Stop at the first
 successive pair whose largest absolute change across all means, standard

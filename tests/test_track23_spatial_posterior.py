@@ -155,6 +155,27 @@ class SpatialPosteriorTests(unittest.TestCase):
                 self.assertIsNone(fit["quadrature_order"])
                 self.assertTrue(all(r["mean"] is r["sd"] is None for r in fit["areas"].values()))
 
+    def test_island_estimates_are_identical_across_reporting_layouts(self):
+        # A shared parent may become unavailable when another child is held.
+        # The fitted leaf and the entire hyperparameter vector must be identical.
+        for events, size in ((1, 2), (0, 4), (7, 12), (18, 20)):
+            single = cell("a", events, size)
+            linked = dict(single, parent_id="p")
+            paths = [[linked],
+                     [linked, cell("p", events, size, geography_level="SA2", parent_id="q")],
+                     [linked, cell("b", None, None, value_status="suppressed", parent_id="p")]]
+            base = posterior.integrate_bym2([single], {})
+            for path in paths:
+                with self.subTest(events=events, path=path):
+                    other = posterior.integrate_bym2(path, {})
+                    self.assertEqual(other["areas"]["a"], base["areas"]["a"])
+                    self.assertEqual(other["hyperparameters"], base["hyperparameters"])
+                    self.assertEqual(other["quadrature_order"], base["quadrature_order"])
+                    for key, row in other["areas"].items():
+                        if row["mean"] is not None:
+                            self.assertEqual(row["mean"], base["areas"]["a"]["mean"])
+                            self.assertEqual(row["sd"], base["areas"]["a"]["sd"])
+
     def test_only_a_declared_parent_can_have_a_vintage(self):
         child = cell("a", 1, 2, parent_id="p", vintage=2016)
         first = posterior.integrate_bym2([child], {})
