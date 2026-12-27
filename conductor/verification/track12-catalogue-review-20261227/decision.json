@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "Separate observed catalogue and the locked 2023–24 annual report",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-12-PR-2",
+  "software": {
+    "pr": 249,
+    "reviewed_head": "c330e3e07462bddaae5cbaa9cde1b60a8f6530e1",
+    "base_commit": "ffaca0e643f509466c73cdc0f47fa9ed867b04ea",
+    "main_commit": "42a66a6588ce53ac7a1d80bd4a67dc9da718fb3d",
+    "git_tree": "0740b21470be20a9bd85f87b3c8329986c0a3071",
+    "merged_at": "2026-12-27T08:54:57Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 161045367878,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:51:06Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 161045368343,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:48:03Z"
+      },
+      {
+        "name": "estimator",
+        "job": 161045367773,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:47:52Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 161045368766,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:47:31Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 161045368555,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:46:58Z"
+      },
+      {
+        "name": "policy",
+        "job": 161045369365,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:49:13Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 161045369000,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:46:57Z"
+      },
+      {
+        "name": "privacy",
+        "job": 161045369230,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:47:14Z"
+      },
+      {
+        "name": "coverage",
+        "job": 161045369218,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:51:32Z"
+      },
+      {
+        "name": "mutation",
+        "job": 161045369458,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:50:02Z"
+      },
+      {
+        "name": "evidence",
+        "job": 161047130670,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T08:54:41Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/methods-jasper-catalogue-20261227T084356Z",
+        "scope": "Methods",
+        "evidence": "Verified 1,440 headings, issuer and year conflicts, 4,000 split codes and 16 outside-body cases. An independent PDF matched, 24 altered copies failed.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-12-JASPER-EG-20261227-193",
+        "scope": "Evidence and governance",
+        "evidence": "Verified original receipts, 157 source pins, 132 tool hashes, 1,152 valid and 1,728 conflicting labels, 421 error cases and 32 altered evidence fields. Holds persist.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-193-084411",
+        "scope": "Reproducibility and integration",
+        "evidence": "Reproduced 14 tests, 960 valid and 7,680 conflicting headings, 4,000 split error codes and 12 transport refusals. Original commands and previous findings checked.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 122,
+      "artifacts": 127,
+      "receipt_sha256": "0d5f64e85f90b7676cd192326adf25af9ce4e263f08fb12cc53bfb6ca18fd9f6"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52084386765,
+      "attempt": 1,
+      "job": 161048372499,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "42a66a6588ce53ac7a1d80bd4a67dc9da718fb3d",
+      "artifact_id": 17966251023,
+      "archive_sha256": "fc7b6588ab290a7ddebcabb7396b052ee28b5b6805c1c148c3222eb9aa55e056",
+      "receipt_sha256": "942c70f5a680077d3406ed3daab94073557854c7358566ba8132cbcddc83452f",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "0e74c3ce466748c6f5d55b4ad5ea7af11e0c041307211373d26c7789a6cdaadd",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-12-20261220/health-source-lock.json": "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62",
+        "conductor/verification/track-12-20261220/qualification.json": "23af92bcc9ce4507774c938fe1545143370140262617001a227bfa6ebad1ff5f",
+        "conductor/verification/track-12-20261221/asset-disposition-lock.json": "b6d8fa306015efe0ea94d01f0e5cc582e56045fc7644570cabd64cd4b82240fd",
+        "conductor/verification/track-12-20261221/qualification.json": "eb80c0e8db9eca7c38d34cf9840252a83d201d46b683ec94ac842c6c1cdf0c00",
+        "conductor/verification/track12-annual-checks-20261227/decision.json": "f4f0acf222341e69ac900e218c6af5cfce45834c9d2b9ae9664c0c24c5c22d35",
+        "tests/test_jasper_catalogue.py": "eb40d24dac462d6c09e5bf0b0195b7e06d813d4e713da2c6d4b562104d2deb70",
+        "tests/test_jasper_restoration.py": "32db1195f6a11ba6b1dd132186306a318b86fa65de2f7cdcda7700976c4b8ea2",
+        "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+        "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+        "tools/jasper_restoration.py": "71ffdc05a9a16555596760a238349a18fee73248f21e4a572326ab28156531ed",
+        "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+        "tools/verify_jasper_catalogue.py": "aa2fd8375a9b74c5c2568f3644d2e500c1289ecbf38a648b14fc26cc34b01458",
+        "tools/verify_jasper_reports.py": "fd58d3acc14c0081e7c00010b2e59d93bb53828d02279d5fa7244e75b56629ac",
+        "tools/verify_sentinel_guide.py": "669bdbe2271915270f32c4378352e4438f22528893e7c3e28f717a5525a12da2"
+      },
+      "result": {
+        "alternative": {
+          "bytes": 25337,
+          "sha256": "70a06f8bd20fd5c45aaba67e0ecd9ce45debe43d9824e6ffb4b099e8be86e257"
+        },
+        "alternative_matched": false,
+        "analytical_admission": false,
+        "care_approval": false,
+        "clinical_restoration_identified": false,
+        "decision_sha256": "f4f0acf222341e69ac900e218c6af5cfce45834c9d2b9ae9664c0c24c5c22d35",
+        "earlier_lock_sha256": "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62",
+        "empirical_validation": false,
+        "evidence_sha256": null,
+        "historical_replay": false,
+        "hub_bytes_uploaded": 0,
+        "observations": [
+          {
+            "curl_exit": 0,
+            "exact": false,
+            "expected_bytes": 25337,
+            "expected_sha256": "f4f7774c4ecc0c1be8d344e12efcf70f532b22a742b9c3e8563ece19c4ec25f9",
+            "http_status": "200",
+            "id": "catalogue",
+            "observed_bytes": 25337,
+            "observed_sha256": "4b9c157e37cb7685a0b5ae890e1e72ef55740cf61b27cfb6db451eaf4e8fcc75",
+            "redirects": 0
+          }
+        ],
+        "publication_authorised": false,
+        "redistribution_authorised": false,
+        "reference": null,
+        "report_requested": false,
+        "source": "jasper-catalogue-review",
+        "source_exact": false,
+        "status": "alternative_not_matched",
+        "terms_exact": false
+      },
+      "run_created_at": "2026-12-27T08:55:05Z",
+      "job_completed_at": "2026-12-27T08:56:37Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52084603549,
+      "attempt": 1,
+      "job": 161049076195,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "42a66a6588ce53ac7a1d80bd4a67dc9da718fb3d",
+      "artifact_id": 17965734062,
+      "archive_sha256": "99d1769d467fdf92bfd0b8741833b11a63e4a4bb4b419f1797aa2f0eb44b026d",
+      "receipt_sha256": "f4cc0a7149c03aed341dc51f0d717bb04ba138393de52617e84e1c71b654ef65",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "0e74c3ce466748c6f5d55b4ad5ea7af11e0c041307211373d26c7789a6cdaadd",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-12-20261220/health-source-lock.json": "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62",
+        "conductor/verification/track-12-20261220/qualification.json": "23af92bcc9ce4507774c938fe1545143370140262617001a227bfa6ebad1ff5f",
+        "conductor/verification/track-12-20261221/asset-disposition-lock.json": "b6d8fa306015efe0ea94d01f0e5cc582e56045fc7644570cabd64cd4b82240fd",
+        "conductor/verification/track-12-20261221/qualification.json": "eb80c0e8db9eca7c38d34cf9840252a83d201d46b683ec94ac842c6c1cdf0c00",
+        "conductor/verification/track12-annual-checks-20261227/decision.json": "f4f0acf222341e69ac900e218c6af5cfce45834c9d2b9ae9664c0c24c5c22d35",
+        "tests/test_jasper_catalogue.py": "eb40d24dac462d6c09e5bf0b0195b7e06d813d4e713da2c6d4b562104d2deb70",
+        "tests/test_jasper_restoration.py": "32db1195f6a11ba6b1dd132186306a318b86fa65de2f7cdcda7700976c4b8ea2",
+        "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+        "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+        "tools/jasper_restoration.py": "71ffdc05a9a16555596760a238349a18fee73248f21e4a572326ab28156531ed",
+        "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+        "tools/verify_jasper_catalogue.py": "aa2fd8375a9b74c5c2568f3644d2e500c1289ecbf38a648b14fc26cc34b01458",
+        "tools/verify_jasper_reports.py": "fd58d3acc14c0081e7c00010b2e59d93bb53828d02279d5fa7244e75b56629ac",
+        "tools/verify_sentinel_guide.py": "669bdbe2271915270f32c4378352e4438f22528893e7c3e28f717a5525a12da2"
+      },
+      "result": {
+        "alternative": {
+          "bytes": 25337,
+          "sha256": "70a06f8bd20fd5c45aaba67e0ecd9ce45debe43d9824e6ffb4b099e8be86e257"
+        },
+        "alternative_matched": false,
+        "analytical_admission": false,
+        "care_approval": false,
+        "clinical_restoration_identified": false,
+        "decision_sha256": "f4f0acf222341e69ac900e218c6af5cfce45834c9d2b9ae9664c0c24c5c22d35",
+        "earlier_lock_sha256": "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62",
+        "empirical_validation": false,
+        "evidence_sha256": null,
+        "historical_replay": false,
+        "hub_bytes_uploaded": 0,
+        "observations": [
+          {
+            "curl_exit": 0,
+            "exact": false,
+            "expected_bytes": 25337,
+            "expected_sha256": "f4f7774c4ecc0c1be8d344e12efcf70f532b22a742b9c3e8563ece19c4ec25f9",
+            "http_status": "200",
+            "id": "catalogue",
+            "observed_bytes": 25337,
+            "observed_sha256": "f1efe598a1078245289d76288131713d7184ca4669ceaa339262af4686a1969e",
+            "redirects": 0
+          }
+        ],
+        "publication_authorised": false,
+        "redistribution_authorised": false,
+        "reference": null,
+        "report_requested": false,
+        "source": "jasper-catalogue-review",
+        "source_exact": false,
+        "status": "alternative_not_matched",
+        "terms_exact": false
+      },
+      "run_created_at": "2026-12-27T08:57:07Z",
+      "job_completed_at": "2026-12-27T08:57:44Z"
+    }
+  ]
+}
