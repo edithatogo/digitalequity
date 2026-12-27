@@ -1505,6 +1505,8 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "frontier/spatial_posterior.py",
+            "tests/test_track23_spatial_posterior.py",
             "frontier/spatial_equity_decomposition.py",
             "tests/test_track23_spatial_equity.py",
             "tests/verify_track23_spatial_reference.py",
@@ -2684,6 +2686,17 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_jasper_rainfall.py",\n'
                      b'    "test_broadband_reference.py",\n'
                      b'    "test_track23_spatial_equity.py",\n')
+        spatial_posterior = b'''        checks.append(Check(
+            "estimator/spatial-posterior",
+            (*python, str(root / "tests/test_track23_spatial_posterior.py")),
+            ("estimator/python-dependencies",),
+            ("tests/test_track23_spatial_posterior.py", "frontier/spatial_posterior.py",
+             "frontier/spatial_equity_decomposition.py"),
+            environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
+        ))
+'''
+        self.assertEqual(current_driver.count(spatial_posterior), 1)
+        current_driver = current_driver.replace(spatial_posterior, b"", 1)
         spatial_reference = b'''        checks.append(Check(
             "estimator/spatial-reference",
             (*python, str(root / "tests/verify_track23_spatial_reference.py")),

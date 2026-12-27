@@ -283,6 +283,14 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
             ("tests/verify_track23_spatial_reference.py", "frontier/spatial_equity_decomposition.py"),
             environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
         ))
+        checks.append(Check(
+            "estimator/spatial-posterior",
+            (*python, str(root / "tests/test_track23_spatial_posterior.py")),
+            ("estimator/python-dependencies",),
+            ("tests/test_track23_spatial_posterior.py", "frontier/spatial_posterior.py",
+             "frontier/spatial_equity_decomposition.py"),
+            environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
+        ))
     if "continuation" in profiles:
         checks.append(locked_python("continuation", "requirements-description.txt"))
         checks += [test("continuation", name, ("continuation/python-dependencies",) if name in
