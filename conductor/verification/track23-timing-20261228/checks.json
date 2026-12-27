@@ -1,0 +1,785 @@
+{
+  "schema_version": 1,
+  "work_packages": [
+    "TRACK-23-PR-3"
+  ],
+  "date_brisbane": "2026-12-28",
+  "scope": "Synthetic service histories, access, utility and health comparisons",
+  "status": "in_progress",
+  "accepted": [
+    {
+      "pr": 287,
+      "base": "96ca42ec4b9548d9639c9e68b64b33902d502e7b",
+      "head": "8ddd2b1b5dfd556ba1a7a7c0b13713fe4a13735d",
+      "tree": "c67a19a22009ba385e08bfa811d5ea52cd48a290",
+      "test_merge": "82f6ef741641090dbf4ea18d5ebf5de82295857a",
+      "main": "577176975f669b5eea2d55359c673bbedc2926a3",
+      "merged_at": "2026-12-27T18:01:40Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-timed-access-20261227T175716Z",
+          "scope": "Methods",
+          "evidence": "Independent traversal reproduced the 64-cell digest, 306 contingencies, 4,896 route statuses, 18 strata and all four area counts. Confirmed backup expiry, exchange failure, alternative supplies and 1,824 cuts on 72 graphs. No material methods concerns on the synthetic comparison.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T23-ROUTE-EG-20261227-247",
+          "scope": "Evidence and governance",
+          "evidence": "Checked all twelve files, source and terms hashes, Track 26 decisions and job evidence. Reproduced all area and route results and both closure examples. Empirical reliability, causal and economic use, CARE, publication and dynamic information decisions remain open.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-247-175729",
+          "scope": "Reproducibility and integration",
+          "evidence": "Reproduced the route digest, all 306 cases, 4,896 route statuses and four area counts on the tested tree. Verified five source pins, ten registered tests, graph refusal limits, expiry and 1,824 graph checks. Continuation 161253184186 passed 90/90, estimator 161253182894 passed 7/7 and all eleven required checks passed.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52148341130,
+          "job": 161253183421,
+          "checks_passed": 27,
+          "artifact_id": 17991536232,
+          "archive_bytes": 50376,
+          "archive_sha256": "7adb4fe4dc7aa9502d323564cb70f709a786f924e800633ed803dd58cbeaca26"
+        },
+        "continuation": {
+          "run": 52148341297,
+          "job": 161253184186,
+          "checks_passed": 90,
+          "artifact_id": 17991711494,
+          "archive_bytes": 71863,
+          "archive_sha256": "afa25cad435f78cd510bbcc7d14e366e351762fe39d6ee2d0141bf16572a2bb9"
+        },
+        "estimator": {
+          "run": 52148341031,
+          "job": 161253182894,
+          "checks_passed": 7,
+          "artifact_id": 17991931168,
+          "archive_bytes": 5897,
+          "archive_sha256": "8c75da6f9858f4249a9a6fe0586db49c41d857edd60734e4736c685125cfa73d"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "bd2ba7ae092d95144ee3dbd44ead8093c4ccd106e3d328f0f7a39a76f69bfe63",
+        "frontier/percolation_robust_voi.py": "38bf6711a38f53506d7cde9a57fae411d63d694b6b552bec847f14890f5e37ed",
+        "tests/test_continuation_registry.py": "1814c1e0c39238a8de941082270d722489736a085c3969e3e2918b0dea168782",
+        "tests/test_track23_percolation_robust_voi.py": "449bd854b6e759357926c917ba286678fd65f64b38e02484eff6cca100768b5d",
+        "tools/verify.py": "6ed2dbde47e573eccdbd39d20aaf3ff7044762173282bd60e8b0044bd997170b"
+      }
+    },
+    {
+      "pr": 288,
+      "base": "577176975f669b5eea2d55359c673bbedc2926a3",
+      "head": "e48503db71a69ee953ec046d82f0fdcbd2e510f5",
+      "tree": "eb579bbbd4120ba8eebfbbb242e0e652d2f5e9c7",
+      "test_merge": "4a705b2d0a7a5270e2e2fe3f1a6890704fcbf948",
+      "main": "b591f42d75c518f3a207dfa4bad6dfe84bda7824",
+      "merged_at": "2026-12-27T18:08:40Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-jasper-20261227T180402Z",
+          "scope": "Methods",
+          "evidence": "Reproduced the calendar, design, 1,231,200 at-risk pair-seconds, 2,880 totals and 18 matched summaries. The four-hour grid-only median change runs from −16,981/120 to −16,379/120 minutes per pair. Denominators, overlap and conservative arm bounds follow Study 05.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T23-JASPER-EG-20261227-248",
+          "scope": "Evidence and governance",
+          "evidence": "Verified all eight files, protocol, source bindings and governance controls. Reproduced both windows, the design and the digest covering 2,880 totals with correct medians. The archives match the hosted logs. Observed disruption, calibration, inference, CARE and publication remain held.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-248-180416",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified the seeded design, at-risk periods, 288 paired comparisons and 18 summaries. An independent calculation matched the digest of all totals. Checked five source pins, ten tests, 500 extra schedules with reversals, unchanged dependencies and all eleven required checks. Continuation 161255954418 passed 91/91 and estimator 161255952953 passed 7/7.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52149218168,
+          "job": 161255952790,
+          "checks_passed": 27,
+          "artifact_id": 17992226554,
+          "archive_bytes": 50434,
+          "archive_sha256": "6e1e14caf7af137d106f5cdd31806fddd0789fa2ef294b7e676be52db7811776"
+        },
+        "continuation": {
+          "run": 52149218666,
+          "job": 161255954418,
+          "checks_passed": 91,
+          "artifact_id": 17992256124,
+          "archive_bytes": 72726,
+          "archive_sha256": "ef09b3874282e3ac86a6fbb9738beb13d793e6d0494813907319158dedf0d0b2"
+        },
+        "estimator": {
+          "run": 52149218192,
+          "job": 161255952953,
+          "checks_passed": 7,
+          "artifact_id": 17991529382,
+          "archive_bytes": 5897,
+          "archive_sha256": "149027ff0db4c2a63033f8ddef4dc5ecb89df636552ec6481f3da5ae34248ae6"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "1d7831904b4791567a8789867f42a831dcf3422fbc2caf4ba63b3657e25e28b3",
+        "frontier/jasper_outage.py": "8c79199243274c39ae3d6c5694af3a5ff8bf7304b7f5665cb81f38206e3fb792",
+        "tests/test_continuation_registry.py": "28ea9efff23ca49d7ba4a820a22c4e270358965215457ee7ec45357a5abdd5c0",
+        "tests/test_study05.py": "92787364df859fdb4d8bfbddf2ece278cdf8e66ae69c1e6a9264621a2a74f477",
+        "tools/verify.py": "d742757c013e4f2dffaaa57bbdaff4cfb496c8b8f09a53cadcc672d2b76cbcc9"
+      }
+    },
+    {
+      "pr": 289,
+      "base": "b591f42d75c518f3a207dfa4bad6dfe84bda7824",
+      "head": "42c9dfdf8db2ac8ab94cf870f5720058bbac8326",
+      "tree": "92b68dfe71e19f68a1359a24be1512f07e138a1e",
+      "test_merge": "69d550daa24c2561fb7caba1fc752bf28bc535bf",
+      "main": "c3f31c468436d690430ab2e28f5dddc500b068c5",
+      "merged_at": "2026-12-27T18:15:35Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 17,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-sequential-20261227T181045Z",
+          "scope": "Methods",
+          "evidence": "Confirmed 1,824 policy scores, the eight-stage example, joint versus rectangular regret and net gains of 179/121, 259/121 and 314/121. Discount timing, ties, impossible branches and precision guards were sound.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T23-SEQUENTIAL-EG-20261227-249",
+          "scope": "Evidence and governance",
+          "evidence": "Reviewed all five files, two pins, protocol limits, job logs and archive identities. Reproduced the finite grid, separate worked net values and regret examples. The earlier heuristic remains labelled. Provider linkage, empirical valuation, CARE and publication remain held.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-249-181058",
+          "scope": "Reproducibility and integration",
+          "evidence": "Confirmed the 48 design optima and strict improvement in the separate screening example. Verified regret ordering beyond 2⁵³, both updated source hashes, seven new tests and retention of ten earlier controls. Continuation 161258728552 passed 91/91 and estimator 161258726972 passed 7/7.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52150081688,
+          "job": 161258726622,
+          "checks_passed": 27,
+          "artifact_id": 17992382406,
+          "archive_bytes": 50395,
+          "archive_sha256": "357be9a34ea7af1b88c8b84445650f2f53078ef44f5065871058ea20cc7094b0"
+        },
+        "continuation": {
+          "run": 52150082111,
+          "job": 161258728552,
+          "checks_passed": 91,
+          "artifact_id": 17992321599,
+          "archive_bytes": 72710,
+          "archive_sha256": "7a2e5b5fbc1e815e0b11e19859c205f2a3a0a7c7aca894f4ee361d9553e6d4dc"
+        },
+        "estimator": {
+          "run": 52150081690,
+          "job": 161258726972,
+          "checks_passed": 7,
+          "artifact_id": 17992535791,
+          "archive_bytes": 5884,
+          "archive_sha256": "38a13ea943c32764983172fdec9cba85588f532981185244696bb25cf9cfa425"
+        }
+      },
+      "changed_software_sha256": {
+        "frontier/percolation_robust_voi.py": "9af6f97b0933b1f91ccf13d2105ac9e2a5a6dcf8970627942b6d005fafe89aa5",
+        "tests/test_track23_percolation_robust_voi.py": "566274fafe0cc4d19e85949b9be81af6eef0480476acaebf4a92ffc35c675a56"
+      }
+    },
+    {
+      "pr": 290,
+      "base": "c3f31c468436d690430ab2e28f5dddc500b068c5",
+      "head": "fce61ac7d808eeaff878eb05685ef5c86b12ca8e",
+      "tree": "c8bad9303b90ab035958218ace24403ea24a27c3",
+      "test_merge": "d012e5a1df9bcee0b4acfe1dc12b3ef9a31d8eec",
+      "main": "6b50c85f7fa55d01174c6b3f976e53798de165a2",
+      "merged_at": "2026-12-27T18:38:35Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-credal-20261227T183617Z",
+          "scope": "Methods",
+          "evidence": "Reproduced 32,768 grid evaluations, both enclosures, optimal gains 5704/147 and zero and 16 welfare classifications. Repeating the provider subtractions exactly resolves the prior findings. Independently refused both signs of the near ties, 96 single-step changes and 64 wrong labels.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T23-CREDAL-EG-20261227-253",
+          "scope": "Evidence and governance",
+          "evidence": "Matched the two welfare measures and 49 threshold cases. All four combined changes, 96 single-step alterations and 64 alternative labels failed. Both archive digests matched. Confirmed decision reconstruction, source identities and holds.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-253-183617",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified the test tree, five changed source and five dependency hashes and explicit registration. Independent calculations reproduced the two enclosures, stopping results and all 16 welfare comparisons within 1.78 × 10⁻¹⁵. Confirmed provider subtraction order and all previous counterexamples. Live provider acceptance is separate.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52153192620,
+          "job": 161268688920,
+          "checks_passed": 27,
+          "artifact_id": 17993352796,
+          "archive_bytes": 50430,
+          "archive_sha256": "053c813ea7b4f114fe2417503bc87b41e9109b320c95be84d701bbc1647f39bf"
+        },
+        "continuation": {
+          "run": 52153192883,
+          "job": 161268690386,
+          "checks_passed": 92,
+          "artifact_id": 17993441330,
+          "archive_bytes": 73308,
+          "archive_sha256": "f0c6734fcce6c4542a35783e8eb8b38733e6b70fa9aad171aa9508d33c3bb68c"
+        },
+        "estimator": {
+          "run": 52153192617,
+          "job": 161268689197,
+          "checks_passed": 7,
+          "artifact_id": 17992803295,
+          "archive_bytes": 5875,
+          "archive_sha256": "e461e44cd5c584f22e9bd1997657115c1e9f7e72c3de8e4a8f364262fdc729f5"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "ac4f9c2fcc10d97b633cd7a09c8e497a41c2a485facefb8cb413278721ab7279",
+        "frontier/credal_information.py": "1af6f87c971beecfb8e55cc884363200d925ad32e10d27ca5e18f4007e3f6b8a",
+        "tests/test_continuation_registry.py": "1dda2b5460dacca3be202ffee7f645900f5057bc4388b8d11fc306f98d72fed1",
+        "tests/test_track23_credal_information.py": "492c62b0c66207870b298eb169dffe4632104a3fd72b8a959c2cac4da1ef8cb5",
+        "tools/verify.py": "fc4963034dc90ef49bcc50ce88715deb523c74bde65a68246643f622a4276f2a"
+      }
+    },
+    {
+      "pr": 291,
+      "base": "6b50c85f7fa55d01174c6b3f976e53798de165a2",
+      "head": "d08b9eab408baf1248e9f8e84674dad6a67b0e39",
+      "tree": "ab28930951ced14619933706ee33f090b4ac0d4d",
+      "test_merge": "4ddf94671b33da5a7c8ddc9aad03801e90396594",
+      "main": "81fc9f070162756e4c44033728bb4866e69ccb4a",
+      "merged_at": "2026-12-27T19:20:40Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "paignia-parity",
+        "run": 52155804731,
+        "job": 161277071657,
+        "completed_at": "2026-12-27T19:00:22Z",
+        "archive": 17994342077,
+        "archive_sha256": "638a34dca901c6a36b79f0b00a1c9ce511093c53033ab89c9ab07ff266d1f4d2",
+        "archive_bytes": 10355,
+        "receipt_sha256": "77c3cfac17146848b84a611d1a2017aa110c228abfd8aa8fed89657d0591579f",
+        "paignia_consumer_receipt_sha256": "50c739f6b422fb3e2cb1aaf406feae1d9640cc68fc26110b3bb5b6e6ee21726c"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-linked-20261227T191907Z",
+          "scope": "Methods",
+          "evidence": "Independent enumeration recovered all 32,768 evaluations, both cell counts (1,024 and 42), gross gains (0, 16, 64) and (0, 0, 29/2), branch counts (0, 2, 6), eight paired reports and 16 classifications. Jobs 161277071657 and 161277072595 confirm replay and refusals. No outstanding findings. Keep timing and costs with the consumer. No joint support, inference or valuation was established.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T23-LINKED-EG-20261227-254",
+          "scope": "Evidence and governance",
+          "evidence": "Reviewed the 11 files, provider pins, exchange identity and holds. Reproduced the six gross gains, eight welfare comparisons and both regret choices. Job 161277071657 verified both replays and all three refusal counts. Continuation 161277072595 passed 92/92. Both failed Rust builds remain recorded. No material findings for synthetic tests. No empirical, clinical, CARE or publication clearance.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-254-190907",
+          "scope": "Reproducibility and integration",
+          "evidence": "Confirmed the test tree and both parents, the 23 source identities, invocation, locks and procedural macro discovery. Independently reconstructed six gross prefixes, eight welfare reports and the 17,105-byte receipt with matching SHA-256. Job 161277071657 passed 27 focused tests and continuation 161277072595 passed 92/92. All seven provider jobs passed. Used source and public logs without extracting the archives. No remaining integration findings in scope.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52155804725,
+          "job": 161277071331,
+          "checks_passed": 27,
+          "artifact_id": 17994388810,
+          "archive_bytes": 50434,
+          "archive_sha256": "8b13ee2e25f4f8db6d9277dbd42bf9ae4f71037c10746942ae901f4236307d48"
+        },
+        "continuation": {
+          "run": 52155805120,
+          "job": 161277072595,
+          "checks_passed": 92,
+          "artifact_id": 17994038052,
+          "archive_bytes": 73304,
+          "archive_sha256": "b355e10f979f3a0020d875431e6d6480caff7ea38e4c9a82882f91762ef8eb60"
+        },
+        "estimator": {
+          "run": 52155804721,
+          "job": 161277070986,
+          "checks_passed": 7,
+          "artifact_id": 17994199484,
+          "archive_bytes": 5895,
+          "archive_sha256": "471f94c670b322029e58b2b8e548ba1bc4fb4c422ddc0d6356dde0bfb58e8182"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "2e943be57c2a54ee2cc2f8b4ed1b8c03e7741838a77e1f62d034922556beaaea",
+        "frontier/sequential-exchange.schema.json": "3c2f339550f7dbb93b540935f2987091f3e76bb263a4f38508aeb58154c8336d",
+        "frontier/sequential_exchange.py": "9ed33de50ffa9e74f6a5ccd28722b5f81cd91c24dc68b0f111f14f6affce3f3f",
+        "frontier/voiage_sequential.rs": "980e50aaa0f1500af0d9827137bbde35dc5f1f4b924802460ce64cb8a6d26403",
+        "tests/test_continuation_registry.py": "86e68ecf71a70e893df57ea4be9daa0e88cd162c77b046f34926c8448958fce3",
+        "tests/test_track23_sequential_exchange.py": "c9102a230ef14e2fd7040ef21fc89941a42c54cf6ab393811ac813e38657382e",
+        "tests/test_workflow_contracts.py": "1c876a43dee83dc6a9472a7a962385698d03bf4746de4b757311c678b186575f",
+        "tests/verify_track23_linked.py": "e1853b7bb57db3a34cf5f52b29fe255159dde4a8ca4c20009bfc7cf3ea07280b"
+      }
+    },
+    {
+      "pr": 292,
+      "base": "81fc9f070162756e4c44033728bb4866e69ccb4a",
+      "head": "a9cf08dd07fec12628662ffed22dde2bd285cbc4",
+      "tree": "2dff8d1f62b0f03dbde6e66d940a46310ceddf81",
+      "test_merge": "dae2bee901da743b96a905d70aaa4f1d87b26b89",
+      "main": "a7ebd3c1e0ea31aced3048f5f7877e1d02424b80",
+      "merged_at": "2026-12-27T19:40:00Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "paignia-parity",
+        "run": 52158930188,
+        "job": 161287014715,
+        "completed_at": "2026-12-27T19:26:00Z",
+        "archive": 17996315335,
+        "archive_sha256": "b291845ee9a84db5a94361c093b7779cf8fe782cd27007e6100120c9df2c7635",
+        "archive_bytes": 13251,
+        "receipt_sha256": "56d80dd6954400f7c18178cb736cb13a310f7062aceb5fc2d0234cdfb3bdab78",
+        "paignia_consumer_receipt_sha256": "d3a07bd7469cce786237e93e50febddfeadde785c0155abe9cbeaeeb465cd160"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-timing-20261227T193713Z",
+          "scope": "Methods",
+          "evidence": "Recomputed all 76 policies, five prices, stopping trees and net values. Confirmed the 1760/441 advantage and the 1088/441 loss in the second game's best paid option. Independently reproduced the 6,220-byte receipt from the 28 source and hosted identities. Jobs 161287014715 and 161287016254 passed. The earlier 328/21 error remains recorded. No material findings or valuation approval.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T23-TIMING-EG-20261227-255",
+          "scope": "Evidence and governance",
+          "evidence": "Independently reconstructed the 76 policies, both choices, 28 source identities and the exact 6,220-byte receipt. Jobs 161287014715 and 161287016254 passed, including 17,105 refusals and 92 continuation checks. Confirmed the earlier 328/21 failure and corrected readback. No material governance findings for the synthetic comparison. Empirical admission, CARE, economic interpretation and publication remain held.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-255-193713",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified the head, signed base and test tree. Reconstructed both receipts, all 28 source hashes, 76 policies and net optima. Confirmed the earlier rational readback failure and its correction. Job 161287014715 passed six timing tests, both replays and 17,105 refusals. Continuation 161287016254 passed 92/92. No material findings for hypothetical utility.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52158930208,
+          "job": 161287014478,
+          "checks_passed": 27,
+          "artifact_id": 17995981945,
+          "archive_bytes": 50473,
+          "archive_sha256": "3689f78cf7c8c9c2ce77fc60ca53a963243c81211b97ccf60945de84eabf4e42"
+        },
+        "continuation": {
+          "run": 52158930586,
+          "job": 161287016254,
+          "checks_passed": 92,
+          "artifact_id": 17995053144,
+          "archive_bytes": 73319,
+          "archive_sha256": "e2575f163866ea362a9db8f423745cc7a0d5b36c969bb7dac2bab4b62ccadcc4"
+        },
+        "estimator": {
+          "run": 52158930210,
+          "job": 161287014255,
+          "checks_passed": 7,
+          "artifact_id": 17996285329,
+          "archive_bytes": 5901,
+          "archive_sha256": "f2d12c9b0865427cbc3a8f62464379ea528f6bd13ef180875787f5a389ad4050"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "0d9d07bd5a1c225ba6de987a5704c0e990d387af87a06fd42589ad27355c524d",
+        "tests/test_continuation_registry.py": "883b35b9e2dd593fc4f5c3260395a415b7cdde477985255ac5d4771638a2e319",
+        "tests/test_track23_timing.py": "3423858326ecd8a4cd415e164bcffc9af579f9ed98816f16c17b6431b8dc15e2",
+        "tests/test_workflow_contracts.py": "0808140060e64ca66c2861d396677104e33b85cc343362357aa5ecea3e380b76",
+        "tests/verify_track23_timing.py": "3a4562da5b4dd642ac128a5abf355a38a28954b261cba2990200f7ef26f87b96"
+      }
+    },
+    {
+      "pr": 293,
+      "base": "a7ebd3c1e0ea31aced3048f5f7877e1d02424b80",
+      "head": "85c8d4997d0596799ca7db84b93eb604098dc949",
+      "tree": "c79d78d31cf1b1de3ea924feed5eae330723c384",
+      "test_merge": "9c9de096b1227ca9381b0725da454cc956ee3660",
+      "main": "03d5100e41b4c6e3c49d468515d6ae90d35ce4ba",
+      "merged_at": "2026-12-27T19:59:12Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "discount-parity",
+        "run": 52161240826,
+        "job": 161294436267,
+        "completed_at": "2026-12-27T19:44:45Z",
+        "archive": 17997165029,
+        "archive_sha256": "588a336c98029a8a541b6d39e274362b67828a16f0e0e7111b55a33a4ac04a9c",
+        "archive_bytes": 30355,
+        "receipt_sha256": "38154ebd7d80b2f9b9e643478b335088fd7b63cb24a9b319ba57a3cf58aa8604"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-distribution-20261227T195607Z",
+          "scope": "Methods",
+          "evidence": "Independently reproduced the 48 requests and 60 paired statistics to 1.83 × 10⁻¹⁶ or better, both hashes, the mean of −AUD 3,750 and the single average reversal. Verified transfers, displacement, ties and overlapping holds. Jobs 161294436267 and 161294437769 passed. Both replays refused all 1,120 altered responses. No outstanding findings for synthetic arithmetic. No empirical QALYs, ICERs, causal inference or publication approval.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T23-STUDY07-EG-20261227-256",
+          "scope": "Evidence and governance",
+          "evidence": "Verified the Study 07 protocol, provider revisions, 11 source identities and jobs 161294436267 and 161294437769. Reconstructed 48 requests, 60 paired values (maximum discrepancy below 1.55 × 10⁻¹⁶), losses, sole aggregate reversal and exact 12,361-byte receipt. All 192 protected or suppressed variants withheld overlapping totals. Both replays refused all 1,120 changes. No outstanding findings for invented scenarios. Empirical effects, QALYs, ICERs, CARE clearance and publication remain withheld.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-256-195607",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified the signed base, head and test tree, independently reproduced all 48 requests, 60 paired changes, group losses and the reversal at aversion two. Reconstructed the 12,361-byte receipt with the hosted identities and 11 source hashes. Job 161294436267 passed 14 tests, two replays and 1,120 refusals per replay. Continuation 161294437769 passed 92/92. No material findings. Costs, transfers and displacement stay separate. All scientific and publication holds remain intact.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52161240810,
+          "job": 161294436453,
+          "checks_passed": 27,
+          "artifact_id": 17995968665,
+          "archive_bytes": 50500,
+          "archive_sha256": "84d4eac35f61e4c263a514da719c331c8957833907db17dc1b9351cb97cefd8a"
+        },
+        "continuation": {
+          "run": 52161241115,
+          "job": 161294437769,
+          "checks_passed": 92,
+          "artifact_id": 17997016179,
+          "archive_bytes": 73429,
+          "archive_sha256": "d6fff6722d6db3903887d9b34233286cf901499b3a08ca4f1de20ae97039e040"
+        },
+        "estimator": {
+          "run": 52161240845,
+          "job": 161294436565,
+          "checks_passed": 7,
+          "artifact_id": 17995808255,
+          "archive_bytes": 5885,
+          "archive_sha256": "4f61a3be7b8c2c11d68e22c0d24f75823aecfc3cc1882e68005490bccba1f7b6"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "14bec9ffac74aa940a26d9e17bd8d41d5fb8ae12415293b10cdecc5bd7f6f769",
+        "tests/test_continuation_registry.py": "913c0e3413edda190344d8229d5101648788f990693d8cb79c8b723f694794de",
+        "tests/test_track23_distribution.py": "c834563d2c13229393f49bf0c48d115470723c1b3f55cdc9ab959ae8171a75e0",
+        "tests/test_workflow_contracts.py": "a09003dde8633836d932af35f1ab302f46da2891e03db3a6e994ccd03ac95245",
+        "tests/verify_track23_distribution.py": "3ad802a94754bb57424fdb5d40281bec606f899b4f347349d904906d9bdd3b34"
+      }
+    }
+  ],
+  "superseded": [
+    {
+      "pr": 290,
+      "head": "81d7774c320d078b4a1da4ee35de7c6ea1ee45c5",
+      "tree": "884781f16719dd138abda0d03261028f388542be",
+      "test_merge": "a9510175bcb4bea9bd0cf3eadefc66f9a83d3eb3",
+      "jobs": [
+        {
+          "name": "continuation-contracts",
+          "job": 161261564831,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52150972533/job/161261564831",
+          "result": "success",
+          "archive_id": 17992771088,
+          "archive_bytes": 73399,
+          "archive_sha256": "f483bcd8685b5a4f266d64eb0edff6df663b0fee16b0020f91c5602db71ec5bc"
+        },
+        {
+          "name": "estimator",
+          "job": 161261563462,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52150972229/job/161261563462",
+          "result": "success",
+          "archive_id": 17993115272,
+          "archive_bytes": 5898,
+          "archive_sha256": "db03810be8592fed35baefe07734de64114674f4c46da0255fceb13f70c655df"
+        }
+      ],
+      "panel_disposition": "changes_required",
+      "reviewed_utc": "2026-12-27",
+      "corrections": [
+        "Methods `methods-credal-20261227T181750Z` required correct provider quadrants, wrong-label refusals and numeric checks for the aversion parameters. Twelve of the sixteen constructed labels were wrong.",
+        "Evidence and governance `T23-CREDAL-EG-20261227-250` confirmed the label and Boolean problems. It also identified the mutable reference and missing checks on the game, study and holds.",
+        "Reproducibility `repro-review-250-181805` confirmed six incorrectly labelled corner reports, and called for the complete arm means and indices. The payoff and stopping results reproduced."
+      ]
+    },
+    {
+      "pr": 290,
+      "head": "4db355a79fd5abd0ee9ed2c357c32370fd144ff5",
+      "tree": "9b2c5b3372cc587b87b695a3f076bb68f923384d",
+      "test_merge": "03da35481e19f4232fa72881c9c31bd53b3e9549",
+      "jobs": [
+        {
+          "name": "continuation-contracts",
+          "job": 161263639465,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52151621918/job/161263639465",
+          "result": "success",
+          "archive_id": 17993156551,
+          "archive_bytes": 73480,
+          "archive_sha256": "d6887ccf30e2fcc20373b99d0cc77321d2b90af6a00e85803a7a09a4bbc9fee9"
+        },
+        {
+          "name": "estimator",
+          "job": 161263637999,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52151621558/job/161263637999",
+          "result": "success",
+          "archive_id": 17993011300,
+          "archive_bytes": 5891,
+          "archive_sha256": "a4dfc9036a2d1084a2f46a249a716e1662f27722a91797d85151d8f1e367f9fb"
+        }
+      ],
+      "panel_disposition": "changes_required",
+      "reviewed_utc": "2026-12-27",
+      "corrections": [
+        "Methods `methods-credal-20261227T182257Z` confirmed resolution of the first issues and required a further change. At (8, 8) the relative tolerance could accept a reported equity change below −10⁻¹² under a neutral label.",
+        "Evidence and governance `T23-CREDAL-EG-20261227-251` passed the rebuilt decision and holds, all 16 classifications, 64 refusal checks and all earlier numerical controls.",
+        "Integration `repro-review-251-182309` passed the 64 label refusals, 240 nested mutations, numeric guards, all prior payoff checks and five updated hashes."
+      ]
+    },
+    {
+      "pr": 290,
+      "head": "02504627afbff2e9072db48c26079d79b5749f11",
+      "tree": "442660d077c148a86f9e33a635f1f02b4a045bf0",
+      "test_merge": "043ce12861c955cc292fcf14d492241b3ee320e6",
+      "jobs": [
+        {
+          "name": "continuation-contracts",
+          "job": 161266446939,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52152497242/job/161266446939",
+          "result": "success",
+          "archive_id": 17992642710,
+          "archive_bytes": 73297,
+          "archive_sha256": "da660541d4ba6c44231c58bde9709e83d61eb316a60107118a3c48e96647e844"
+        },
+        {
+          "name": "estimator",
+          "job": 161266445668,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52152496923/job/161266445668",
+          "result": "success",
+          "archive_id": 17993456668,
+          "archive_bytes": 5880,
+          "archive_sha256": "426d14cd9604ed10b5de409419d851096d20882099aac67070495c1b5af990f1"
+        }
+      ],
+      "panel_disposition": "changes_required",
+      "reviewed_utc": "2026-12-27",
+      "corrections": [
+        "Methods `methods-credal-20261227T183054Z` passed the 32,768 integer checks, stopping, welfare, prior near-tie example and its positive counterpart.",
+        "Evidence and governance `T23-CREDAL-EG-20261227-252` reproduced 49 threshold classifications and required changes. Individually small errors in the reported differences 4.0000000000008 and 3.9999999999992 could imply an equity loss exceeding the threshold despite a neutral label.",
+        "Integration `repro-review-252-183111` passed both enclosure identities, decisions, 16 welfare and 49 threshold comparisons, 64 label and 14 tolerance refusals and active source and suite bindings."
+      ]
+    },
+    {
+      "pr": 291,
+      "head": "09fc66b83d06490dff96a416245544719069f69e",
+      "tree": "4182896aad78ec82a1253e077fcaec61ff01c6a5",
+      "test_merge": "f35d8cd1e27f0ba07a592d5c6ef3e17c787aaf62",
+      "run": 52153806380,
+      "job": 161270680519,
+      "result": "failure",
+      "archive_id": 17992644503,
+      "archive_sha256": "7dbe591970149bafc0d05ea474ceaa69f2ca665162202fd32ab0bf6132c7380e",
+      "archive_bytes": 6980,
+      "disposition": "superseded_before_panel",
+      "scope": "Paignia receiving job. All six welfare tests and three transport tests passed. Rust compiler error E0463 on the linked comparison. Only five direct library directories were supplied to rustc. Include the transitive library directories from both Cargo inventories and test the split layout."
+    },
+    {
+      "pr": 291,
+      "head": "d6af5372f5cd483e19b35d6c6746b24db3309d50",
+      "tree": "fdad0af614ff0e0f226a53b4580e2e712ec94d49",
+      "test_merge": "824fbe80d436edcb34c83f0164fc1817f25ede8e",
+      "run": 52154729724,
+      "job": 161273649509,
+      "result": "failure",
+      "archive_id": 17994028729,
+      "archive_sha256": "bc117226b5c77a26f8a8af5a3b17eb5e2d0148b58eccf6fac819f2c7f103ba45",
+      "archive_bytes": 10128,
+      "disposition": "superseded_before_panel",
+      "scope": "Rust compiler error E0463 on the linked comparison after the four transport tests passed. The transitive search included static libraries only. Include the procedural macro directories and reproduce the split layout with a shared library."
+    },
+    {
+      "pr": 292,
+      "head": "cf4e3bdc204a628af3a83761d586b7fdcc01dac6",
+      "tree": "27c94c53a82118a1f8765b201ea21441a8f49e08",
+      "test_merge": "9818fccccfb519a3e5cce1e8ca5ecbda09cea427",
+      "run": 52157154553,
+      "job": 161281368715,
+      "result": "failure",
+      "archive_id": 17995375718,
+      "archive_sha256": "999d3ab32a46e90015edf0df09e56db15bcf38452e4ec4cf8cc5befbc47d0d78",
+      "archive_bytes": 11087,
+      "disposition": "superseded_before_panel",
+      "scope": "The preliminary branch comparison passed five arithmetic tests and refused the first recurring price. The reader sent the display string 328/21 into a decimal parser. Read the exact pair and verify the separately rendered value."
+    }
+  ],
+  "independent_controls": {
+    "timed_cases": 306,
+    "area_counts": {
+      "available": 983,
+      "unknown": 52,
+      "suppressed": 113,
+      "blocked": 76
+    },
+    "study05_design_sha256": "3a8d54c46f661924638059bdccc152ab236ec6f5ed3ac7cc57d890fdf6ab9436",
+    "study05_sums_sha256": "d2b36029629c60893eac2b0ccfd9f44381328289550f4c536db6a27e43ba712a",
+    "policies_scored": 1824,
+    "enclosures_sha256": {
+      "commonwealth_state_cost_shifting": "cebafc8e1b537362348b3bc340ac3483e7247bb1d7a8288498ce05223c803be3",
+      "mbsp_uomo_coinvestment_disclosure": "d5ffd16e8ef5f8e066c224bb3c3f43edfbc529e043c87627a8365b4e7e1a2ca6"
+    },
+    "pinned_dcea_source_sha256": "293f219f66415a49bed4c663b4291f32e6b4a8eced63195aec10006fb96dd412",
+    "games_sha256": "ba078fec1d43d407c39825d7ef82c605758173e8872a9e5ba70984cf53ca1c2d",
+    "policies_compared": 76,
+    "study07_grid_sha256": "9bf2e390d1fdaa448a2dbd25f45f321c8d5646c0abd9022900ec78f4d1c01b1a"
+  },
+  "provider_outputs": {
+    "linked": {
+      "n": 291,
+      "job": 161277071657,
+      "head": "d08b9eab408baf1248e9f8e84674dad6a67b0e39",
+      "ref": "4ddf94671b33da5a7c8ddc9aad03801e90396594",
+      "receipt": "77c3cfac17146848b84a611d1a2017aa110c228abfd8aa8fed89657d0591579f",
+      "values": "e995e373e679b72979fe930c1eadd1809a6cddf83949fbcbfb6a08e877a0faad",
+      "size": 17105,
+      "game": "c660a6b4681821c8595afab56a168c69631a7076a766dcc0932b1b4e98a991a0",
+      "request": "f312b5796e3d1b9d76301af1c6f2b158f69aff53c0d66fa6d7026cc25a785246",
+      "response": "d8b1086f10cca3bd6fc8ba36ec2e3d55250deb0048625d1da4376093ab29000b",
+      "welfare": "b581b3aec63e1e06f19881d29422252eb132aacdbcf60976da60a8cb0b185e0f",
+      "refusals": [
+        2183,
+        1899,
+        18
+      ],
+      "counts": [
+        17,
+        6,
+        4
+      ]
+    },
+    "linked_with_timing": {
+      "n": 292,
+      "job": 161287014715,
+      "head": "a9cf08dd07fec12628662ffed22dde2bd285cbc4",
+      "ref": "dae2bee901da743b96a905d70aaa4f1d87b26b89",
+      "receipt": "565a1622df05b6bc16d1ff407ed1d2425d57b3844d9a1c9dcf1d0d40b72e756b",
+      "values": "e995e373e679b72979fe930c1eadd1809a6cddf83949fbcbfb6a08e877a0faad",
+      "size": 17105,
+      "game": "c660a6b4681821c8595afab56a168c69631a7076a766dcc0932b1b4e98a991a0",
+      "request": "f312b5796e3d1b9d76301af1c6f2b158f69aff53c0d66fa6d7026cc25a785246",
+      "response": "d8b1086f10cca3bd6fc8ba36ec2e3d55250deb0048625d1da4376093ab29000b",
+      "welfare": "b581b3aec63e1e06f19881d29422252eb132aacdbcf60976da60a8cb0b185e0f",
+      "refusals": [
+        2183,
+        1899,
+        18
+      ],
+      "counts": [
+        17,
+        6,
+        4,
+        6
+      ]
+    },
+    "timing": {
+      "n": 292,
+      "job": 161287014715,
+      "head": "a9cf08dd07fec12628662ffed22dde2bd285cbc4",
+      "ref": "dae2bee901da743b96a905d70aaa4f1d87b26b89",
+      "receipt": "56d80dd6954400f7c18178cb736cb13a310f7062aceb5fc2d0234cdfb3bdab78",
+      "linked": "565a1622df05b6bc16d1ff407ed1d2425d57b3844d9a1c9dcf1d0d40b72e756b",
+      "binary": "e38f150cc23e56de78791481de0636286c959d2b09186c42fd87291bc8bb9a7d",
+      "games": "ba078fec1d43d407c39825d7ef82c605758173e8872a9e5ba70984cf53ca1c2d",
+      "refused": 17105,
+      "policies": 76,
+      "net": [
+        "5704/147",
+        "0"
+      ],
+      "gain": [
+        "1760/441",
+        "0"
+      ]
+    },
+    "health": {
+      "n": 293,
+      "job": 161294436267,
+      "head": "85c8d4997d0596799ca7db84b93eb604098dc949",
+      "ref": "9c9de096b1227ca9381b0725da454cc956ee3660",
+      "receipt": "38154ebd7d80b2f9b9e643478b335088fd7b63cb24a9b319ba57a3cf58aa8604",
+      "grid": "9bf2e390d1fdaa448a2dbd25f45f321c8d5646c0abd9022900ec78f4d1c01b1a",
+      "reply": "1d0d77180288603c3073a8cf6060f63c3a5ff17e7a04486865d0543f58429887",
+      "binary": "e38f150cc23e56de78791481de0636286c959d2b09186c42fd87291bc8bb9a7d",
+      "cases": 48,
+      "refused": 1120,
+      "err": 1.8214596497756474e-16,
+      "counts": [
+        22,
+        29,
+        12,
+        14
+      ],
+      "paired_values": 60
+    },
+    "timing_reconstructed_sha256": "56d80dd6954400f7c18178cb736cb13a310f7062aceb5fc2d0234cdfb3bdab78",
+    "health_reconstructed_sha256": "38154ebd7d80b2f9b9e643478b335088fd7b63cb24a9b319ba57a3cf58aa8604",
+    "health_receipt_bytes": 12361,
+    "health_ledger_input": "sha256:708a842f51af04bc2430b6528d2fadbfbd87784b5ed218064b1f32828f39d480",
+    "health_ledger_output": "sha256:62b727da08ec89e7bcfa3d86b2ec2865ba84c51d8696983ee507cc5e4a6a5391"
+  },
+  "prerequisites_open": [
+    "TRACK-22-PR-3"
+  ],
+  "empirical_admission": false,
+  "empirical_design_accepted": false,
+  "track_11_causal_status": "not_estimable",
+  "track_11_economic_status": "not_estimable",
+  "publication_authorised": false,
+  "care_approval": false
+}

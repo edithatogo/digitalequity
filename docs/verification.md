@@ -134,8 +134,13 @@ profile commands above. Revert the checker, tests and active pins as a unit.
     ADII, public release checks, Medicare urgent-care records, exact overlap,
     cohort calendars, Jasper scene coverage, calibration and review worklists,
     the [synthetic area tests](../tests/test_track23_spatial_equity.py),
-    [Study 04 grouped training and prediction](../tests/test_study04.py)
-    and [Study 06 group support](shutdown-frame.md)
+    [Study 04 grouped training and prediction](../tests/test_study04.py),
+    [Study 06 group support](shutdown-frame.md),
+    [timed access](timed-access.md), [Study 05 interruptions](jasper-outage-time.md),
+    [sequential decisions](sequential-information.md) and the
+    [payoff arithmetic](credal-information.md). The separate
+    [native comparisons](../conductor/verification/track23-timing-20261228/README.md) exercise Voiage,
+    Paignia, UOGTO and Dapane, including Study 07.
   - **Existing hosted job** `continuation-contracts`
 - **Profile** `automation`
   - **Checks** Maintenance source bindings, their refusal tests, operational
