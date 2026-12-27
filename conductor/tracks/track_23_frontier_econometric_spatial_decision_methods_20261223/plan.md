@@ -9,20 +9,22 @@ by the presence of a working example.
 - [x] Retain the initial synthetic smoothing and decomposition examples
   as the baseline. The neighbour iteration did not establish a scaled
   BYM2 fit or full support through the parent chain.
-- [~] Fit a [conditional binomial model](../../../docs/spatial-equity.md)
+- [x] Fit a [conditional binomial model](../../../docs/spatial-equity.md)
   at fixed hyperparameters. Check the covariance scale, independent
   reference solver, population rollups and missingness and disclosure
   rules. Keep ILOC and IARE outside the fitted sample.
-- [~] Qualify the weighted inequality indices, tied payment ranks and
+- [x] Qualify the weighted inequality indices, tied payment ranks and
   counterfactual decompositions separately from spatial smoothing.
   The SII, RII and Kakwani comparisons use ordered strata. The
   [decomposition checks](../../../docs/spatial-equity.md#equity-indices)
   require matching categories and compare a known three-factor design.
   No factor is interpreted as a cause.
-- [~] Compare [posterior rates](../../../docs/spatial-posterior.md)
+- [x] Compare [posterior rates](../../../docs/spatial-posterior.md)
   against independent integration on a small synthetic graph.
   Include the covariance of siblings and shared parameter uncertainty.
   Retain convergence diagnostics and withhold unsupported estimates.
+  The [three comparisons](../../verification/track23-spatial-20261228/README.md)
+  cover synthetic calculations and their independent checks.
 - [ ] Require admitted source support, boundary reconciliation,
   governance and disclosure decisions before any application beyond
   the invented examples.

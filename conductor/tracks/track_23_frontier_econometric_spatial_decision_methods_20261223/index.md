@@ -6,6 +6,7 @@ The [spatial benchmark](../../../docs/spatial-equity.md) uses synthetic
 inputs. Track 21 and 22 prerequisites, Track 11 identification and the
 CARE and disclosure decisions remain open for any actual application.
 
+- [Conditional, posterior and equity checks](../../verification/track23-spatial-20261228/README.md)
 - [Specification](./spec.md)
 - [Plan](./plan.md)
 - [Metadata](./metadata.json)
