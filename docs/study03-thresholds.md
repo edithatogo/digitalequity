@@ -69,12 +69,26 @@ each individual quantity. Test these properties explicitly.
 
 Compare the value of decisions made from the other fold's group means
 with exact enumeration. Keep this comparison unbounded. Compare both
-with Voiage's reported cross-fitted polynomial ridge result. Voiage
-bounds the reported value between zero and EVPI. Its report cannot
-establish the raw regression value before bounding. Reject disagreements,
-nonfinite values, mismatched gates or changed decisions. Check the
-complete reply. Expect descending partial values and alphabetical gate
-identifiers at ties. This deterministic tie rule conveys no study priority.
+values with Voiage's reported cross-fitted polynomial ridge result.
+Voiage bounds the reported partial value between zero and EVPI. Its
+reply gives the current action and aggregate values. It does not give
+the raw regression value before bounding or individual fitted choices.
+
+**Equal values can conceal different choices.** At $70,000 per point
+with zero recovery and one point per bundle, expected incremental value
+is 6 × $70,000 − $20,000 − $400,000 = $0. The group rule retains the
+trajectory in all 16 such states. Ridge favours building. In each
+training fold the standardised effect is −1 or +1. The intercept is
+$420,000 and the slope shrinks by the factor 16 / (16 + 0.000001).
+The low-effect prediction is therefore $420,000 / 16,000,001, about
+2.6 cents above zero. The gains in those 16 states sum to zero, so
+both rules give zero EVPPI for effect. The regression test derives
+these choices separately from the model formula on the balanced grid.
+
+Reject disagreements in the current action or reported values, nonfinite
+values and mismatched gates. Check the complete reply. Expect descending
+partial values and alphabetical gate identifiers at ties. This
+deterministic tie rule conveys no study priority.
 Set the illustrative study cost and assumed capture fraction to zero.
 Require zero heuristic value and net benefit, a false
 `positive_heuristic_enbs` flag and a null benefit-cost ratio.

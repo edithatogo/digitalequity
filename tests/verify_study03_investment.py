@@ -15,21 +15,28 @@ sys.path.insert(0, str(ROOT))
 from tools import study03_thresholds as project
 
 METHOD = "cross_fitted_polynomial_ridge_evppi_with_capture_fraction_heuristic"
+RIDGE = 1e-6
+
+
+def group_actions(gains, axis):
+    """Use the opposite fold at each level. Keep the trajectory on ties."""
+    decisions = tuple(zip(project.STATES, gains, strict=True))
+    choices = []
+    for i, (state, _) in enumerate(decisions):
+        training = [gain for s, gain in decisions[1 - i % 2::2] if state[axis] == s[axis]]
+        if not training:
+            raise ValueError("empty training group")
+        choices.append(sum(training) > 0)
+    return choices
 
 
 def holdout(gains):
     """Separate unbounded, out-of-fold group-mean oracle for the balanced grid."""
-    decisions = tuple(zip(project.STATES, gains, strict=True))
     result = {}
     for axis, name in enumerate(project.AXES):
-        value = 0
-        for i, (state, observed) in enumerate(decisions):
-            training = [gain for s, gain in decisions[1 - i % 2::2] if state[axis] == s[axis]]
-            if not training:
-                raise ValueError("empty training group")
-            if sum(training) > 0:
-                value += observed
-        result[name] = Fraction(value - max(0, sum(gains)), len(decisions))
+        actions = group_actions(gains, axis)
+        value = sum(gain for gain, build in zip(gains, actions, strict=True) if build)
+        result[name] = Fraction(value - max(0, sum(gains)), len(gains))
     return result
 
 
@@ -97,6 +104,7 @@ def ledger(price):
                                      quantity=str(qty), quote_id=quote, attribution_object_id="project"))
     return request
 
+
 def exercise():
     from frontier import dapane_adapter as dapane
     from frontier import voiage_provider as voiage
@@ -125,11 +133,11 @@ def exercise():
                       for u, e, price in project.STATES)
         reference = project.evaluate(value, recovery)
         if gains != project.increments(value, recovery) or holdout(gains) != reference["evppi"]:
-            raise ValueError("Dapane or raw held-out policy differs from exact support")
+            raise ValueError("Dapane gains or held-out values differ from exact support")
         request = {
             "strategy_names": ["trajectory", "build"], "nb_matrix": [[0., float(g)] for g in gains],
             "parameter_samples": columns, "population": 1., "time_horizon_years": 1.,
-            "discount_rate": 0., "n_folds": 2, "ridge": 1e-6,
+            "discount_rate": 0., "n_folds": 2, "ridge": RIDGE,
             "gate_definitions": [dict(gate_id=k, parameters=[k], study_cost=0.,
                                       expected_evppi_capture_fraction=0.) for k in project.AXES],
         }

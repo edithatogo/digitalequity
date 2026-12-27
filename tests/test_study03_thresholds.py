@@ -64,6 +64,36 @@ class InvestmentTests(unittest.TestCase):
                              money["resource_cost"])
             self.assertEqual(project.evaluate(35000, 50)["net_benefit"], 200000)
 
+    def test_equal_information_value_can_hide_a_different_tie_choice(self):
+        import verify_study03_investment as check
+
+        self.assertEqual(check.RIDGE, 1e-6)
+        # Symmetric standardised levels. The exact conditional mean is linear
+        # in each input. Ridge leaves the intercept alone, shrinks the slope,
+        # and gives zero to the square. Each training fold has 16 rows.
+        shrinkage = Fraction(16, 1) / (16 + Fraction(str(check.RIDGE)))
+        departures = []
+        for value, recovery in project.CASES:
+            gains = project.increments(value, recovery)
+            average = Fraction(sum(gains), 32)
+            for axis in range(3):
+                actions = check.group_actions(gains, axis)
+                self.assertEqual(len(actions), 32)
+                for state, actual, delta in zip(project.STATES, actions, gains, strict=True):
+                    u, e, price = state
+                    points = (2 * u, 6 * e, 12)[axis]
+                    capital = price if axis == 2 else 400000
+                    conditional = points * value - 20000 - capital * (100 - recovery) // 100
+                    self.assertIs(actual, conditional > 0)
+                    fitted = average + (conditional - average) * shrinkage
+                    if (fitted > 0) != actual:
+                        self.assertEqual((value, recovery, axis, e), (70000, 0, 1, 1))
+                        self.assertEqual(conditional, 0)
+                        self.assertEqual(fitted, Fraction(420000, 16000001))
+                        departures.append(delta)
+        self.assertEqual(len(departures), 16)
+        self.assertEqual(sum(departures), 0)
+
     def test_raw_holdout_and_provider_checks(self):
         import verify_study03_investment as check
 
