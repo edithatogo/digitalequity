@@ -147,8 +147,7 @@ class CompleteSelection(unittest.TestCase):
     """Invented values and coordinates in the full, reviewed sets of dimensions."""
 
     @staticmethod
-    def companions(dataset, scope, names):
-        from hashlib import sha256
+    def records(dataset, scope, names):
         from itertools import product
         import health_descriptive as source
 
@@ -192,12 +191,20 @@ class CompleteSelection(unittest.TestCase):
                 else:
                     row.update(ServiceLevel="Level 1", Service=label)
                     member = "aihw-phc-19-csv_file_" + ("2425" if y == "2024-25" else "2324") + ".csv"
-                parsed = source.selected_row(dataset, row, scope)
-                # Stand-ins for physical positions and raw record hashes. No publisher files.
-                parsed.update(source_member=member, source_record_ordinal=ordinal,
-                              source_physical_line_end=ordinal+1,
-                              source_record_sha256=sha256(f"synthetic/{member}/{ordinal}".encode()).hexdigest())
-                yield parsed
+                yield member, ordinal, row
+
+    @staticmethod
+    def companions(dataset, scope, names):
+        from hashlib import sha256
+        import health_descriptive as source
+
+        for member, ordinal, row in CompleteSelection.records(dataset, scope, names):
+            parsed = source.selected_row(dataset, row, scope)
+            # Stand-ins for physical positions and raw record hashes. No publisher files.
+            parsed.update(source_member=member, source_record_ordinal=ordinal,
+                          source_physical_line_end=ordinal+1,
+                          source_record_sha256=sha256(f"synthetic/{member}/{ordinal}".encode()).hexdigest())
+            yield parsed
 
     def test_companions_and_direct_references_in_both_scopes(self):
         from health_descriptive import FNQ, validate_selection
@@ -250,6 +257,155 @@ class CompleteSelection(unittest.TestCase):
                         used = 0 if expected is None else n//2
                         self.assertEqual(entry[metric], dict(eligible=used, missing=n-used,
                                          five_number=[expected]*5 if used else None, iqr="0" if used else None))
+
+
+class SourceArchives(unittest.TestCase):
+    """Pass generated CSV records through the ordinary ZIP and observation readers."""
+
+    @staticmethod
+    def archive(dataset, names):
+        import csv
+        import io
+        import zipfile
+        from hashlib import sha256
+        import health_descriptive as source
+
+        spec = source.SOURCES[dataset]
+        number = {code: i for i, code in enumerate(names)}
+        common = ("Code DataSource Name Worksheet Year StateTerritory GeographicUnit "
+                  "GeographicCode GeographicAreaName GeographicGroup")
+        tail = ("DemographicGroup PPHGroup PPHCondition MeasureName" if dataset == "pph" else
+                "ServiceLevel Service MeasureName DemographicGroup")
+        fields = (common + " " + tail + " MeasureValue Flag FlagExplanation").split()
+        streams = {name: io.StringIO(newline="") for name in spec["csv"]}
+        writers = {name: csv.DictWriter(stream, fields, quoting=csv.QUOTE_ALL)
+                   for name, stream in streams.items()}
+        # A row outside the selected tables occupies the first record.
+        # Every record spans two physical lines. Labels use the original codec.
+        tags = dict(DataSource="Invented", Name='Field, "a"\r\nb')
+        for writer in writers.values():
+            writer.writeheader()
+            writer.writerow({**tags, "Worksheet": "Other"})
+        count = len(writers)
+        for member, _, row in CompleteSelection.records(dataset, "national", names):
+            if dataset == "pph" and row["Year"] == "2023-24":
+                row["Year"] = "2023–24"
+                if (row["PPHGroup"] == "Total PPH" and row["DemographicGroup"] == "All persons"
+                        and row["MeasureName"].endswith("(age-standardised)") and not row["Flag"]):
+                    if row["GeographicUnit"] == "NAT":
+                        row["MeasureValue"] = "1,000"
+                    elif row["GeographicUnit"] == "SA3" and row["GeographicCode"] in number:
+                        j = number[row["GeographicCode"]] // 2
+                        row["MeasureValue"] = f"1,000.{j:03}000000000000001"
+            writers[member].writerow({**tags, **row})
+            count += 1
+        files = {}
+        for name, stream in streams.items():
+            files[name] = stream.getvalue().encode("cp1252")
+            stream.close()
+        edition = dict(spec, csv={k: sha256(v).hexdigest() for k, v in files.items()},
+                       support={}, record_count=count)
+        # The member reader needs selected fields only. Never present the
+        # historical archive, terms or support hashes as fixture digests.
+        edition = {k: edition[k] for k in ("years", "subgroups", "csv", "support", "record_count")}
+        target = io.BytesIO()
+        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+            for name, data in files.items():
+                archive.writestr(name, data)
+        return target.getvalue(), edition
+
+    @staticmethod
+    def inspect_member(screen, dataset, scope):
+        from io import BytesIO
+        from unittest.mock import patch
+        import health_descriptive as source
+
+        data, edition = screen
+        with patch.dict(source.SOURCES, {dataset: edition}):
+            return source.read_source(dataset, BytesIO(data), scope)
+
+    def test_archive_identity_and_line_endings(self):
+        from hashlib import sha256
+        from io import BytesIO
+        import health_descriptive as source
+        import zipfile
+
+        data, edition = self.archive("pph", source.FNQ)
+        name, = edition["csv"]
+        with zipfile.ZipFile(BytesIO(data)) as archive:
+            raw = archive.read(name)
+        changed = raw.replace(b"\r\n", b"\n")
+        self.assertNotEqual(changed, raw)
+        target = BytesIO()
+        with zipfile.ZipFile(target, "w") as archive:
+            archive.writestr(name, changed)
+        with self.assertRaisesRegex(ValueError, "integrity"):
+            self.inspect_member((target.getvalue(), edition), "pph", "fnq")
+        with self.assertRaisesRegex(ValueError, "record count"):
+            self.inspect_member((data, edition | {"record_count": 1}), "pph", "fnq")
+        other = edition | {"csv": {name: sha256(changed).hexdigest()}}
+        first, _ = self.inspect_member((data, edition), "pph", "fnq")
+        second, _ = self.inspect_member((target.getvalue(), other), "pph", "fnq")
+        self.assertEqual(len(first), 4900)
+        a, b = first[603], second[603]
+        self.assertEqual((a["source_record_ordinal"], a["source_physical_line_end"]), (605, 1211))
+        self.assertEqual(a["value"], "1000.000000000000000001")
+        self.assertEqual(b["value"], a["value"])
+        self.assertNotEqual(a["source_record_sha256"], b["source_record_sha256"])
+
+    def test_archive_to_paired_frames(self):
+        from health_descriptive import FNQ
+        from study01_health import paired_frames
+
+        names = {**FNQ, **{f"{i:05}": f"Synthetic {i}" for i in range(1, 335)}}
+        profiles = [area(code, name, 1, 5) if i % 4 < 2 else area(code, name, 0, 0)
+                    for i, (code, name) in enumerate(names.items())]
+        files = {key: self.archive(key, names) for key in ("pph", "medicare")}
+        # Independent constants use the literal quoted, CP1252 record bytes.
+        examples = {
+            "pph": (605, 1211, "d4ca4aa197561bd6b48841bede89267e0c0c18efab34f9aaddd8255d6649d6a9"),
+            "medicare": (4, 9, "19233f7e79dea09b6eb1b4541ad24ef5b025d6a0cf2bf5a415214a0983e00f27"),
+        }
+        frames = {}
+        for scope, sizes in (("fnq", (4900, 882)), ("national", (249200, 43722))):
+            frames[scope] = []
+            for key, size in zip(("pph", "medicare"), sizes, strict=True):
+                rows, summary = self.inspect_member(files[key], key, scope)
+                self.assertEqual(len(rows), size)
+                self.assertEqual(summary["source_record_count"], 249201 if key == "pph" else 43724)
+                ordinal, line, digest = examples[key]
+                record, = (row for row in rows if row["source_record_ordinal"] == ordinal
+                           and (key == "pph" or "2425" in row["source_member"]))
+                self.assertEqual(record["source_physical_line_end"], line)
+                self.assertEqual(record["source_record_sha256"], digest)
+                self.assertEqual(record["geography_code"], "30601")
+                self.assertEqual(record["status"], "observed" if key == "pph" else "estimated")
+                frames[scope].extend(rows)
+        result = paired_frames(tuple(names), {"fnq": profiles[:6], "national": profiles}, frames)
+        self.assertIs(result["scientific_admission"], False)
+        self.assertIs(result["publication_authorised"], False)
+        for scope, n, joint, scored in (("fnq", 6, 2, 4), ("national", 340, 85, 170)):
+            with self.subTest(scope=scope):
+                group = result["summaries"][scope]
+                self.assertEqual(group["all"]["cells"], {
+                    "H+S+": 4*joint, "H+S-": 4*(n//2-joint), "H-S+": 4*(scored-joint),
+                    "H-S-": 4*(n//2-scored+joint)})
+                self.assertEqual(group["all"]["joint"], str(F(joint, n)))
+                self.assertEqual(group["all"]["among_scored"], str(F(joint, scored)))
+                results = group["outcomes"]
+                # Valid values are an arithmetic progression. The equal-area
+                # quartiles therefore have this closed form, including the
+                # increment too small to survive rounding to binary64 first.
+                q = [F(1, 10**18) + F(k*(n//2-1), 4000) for k in range(5)]
+                for metric, values in (("value", [1000 + x for x in q]),
+                                       ("difference", q), ("ratio", [1 + x / 1000 for x in q])):
+                    self.assertEqual(results["total_pph"][metric], dict(
+                        eligible=n//2, missing=n//2, five_number=list(map(str, values)),
+                        iqr=str(values[3] - values[1])))
+                self.assertEqual(results["gp_attendances"]["reference_issue"], "zero")
+                self.assertIsNone(results["gp_attendances"]["ratio"]["five_number"])
+                self.assertEqual(results["specialist_attendances"]["reference_issue"], "suppressed")
+                self.assertEqual(results["allied_health_attendances"]["ratio"]["five_number"], ["1/2"]*5)
 
 
 class ObservationSelection(unittest.TestCase):
