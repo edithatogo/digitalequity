@@ -232,6 +232,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         paths = spec["on"]["pull_request"]["paths"]
         for rel in ("tests/verify_track20_mars.py", "tests/interop/mars.schema.json",
                     "tests/interop/mars_worker.py", "tests/interop/mars-fit.schema.json",
+                    "tests/interop/mars-study04.schema.json", "frontier/grouped_hinges.py",
                     "tests/test_track17_quasi_experimental.py",
                     "tests/verify_track17_pymars_interop.py", "frontier/quasi_experimental_frontier.py"):
             self.assertIn(rel, paths)
