@@ -51,14 +51,21 @@ It qualifies these projections only.
    fixed invented population and diary. The [consumer manifest](../tests/interop/diary.schema.json)
    binds this input, the hourly time step and the four-column IPC
    projection under JSON Schema 2020-12. Use its digest as the run ID.
-   The [provider runner](../tests/interop/diary.rs) reads the stream,
-   submits one event per slot and writes the dispatched event log with
+   Send the canonical UTF-8 JSON, a single newline and the Arrow
+   stream together. The [native reader](../tests/interop/diary.rs)
+   accepts at most 65,536 bytes. It checks both reviewed hashes
+   before decoding or scheduling. It rejects any command-line
+   argument, including a caller-supplied run ID. Nine refusal cases per
+   replay cover those arguments, holds, publication authority, number
+   types, framing, truncation, changed bytes and trailing content.
+   The reader submits one event per slot and writes the event log with
    the native Polars Arrow writer. Locations home, school, work and
    shared space use codes 1 to 4. Preserve place identity in the
    payload reference. The native record constructor returns a v1 record.
    Validate it before selecting the v2 column layout. Check the
    provider's v2 contract and read the frame back before writing.
-7. Read the stream independently with PyArrow. Check the types, order and
+7. Require the reviewed event stream hash, then read the output
+   independently with PyArrow. Check the types, order and
    all 14 fields on 300 records. For hour *t* and agent *i*, the row is
    (100t+i) and the insertion sequence is (3i+t), both zero based.
    Both event ID fields equal that sequence on this pin. At time zero

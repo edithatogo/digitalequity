@@ -311,6 +311,25 @@ class MaintenanceProfileTests(unittest.TestCase):
                   self.assertRaises(ValueError)):
                 driver["expected_outputs"](bundle, cells)
 
+    def test_native_diary_manifest_is_the_exact_reviewed_projection(self):
+        import runpy
+
+        driver = verify.ROOT / "tests/verify_track20_cohort.py"
+        functions = runpy.run_path(str(driver))
+        schema = json.loads(functions["DIARY_SCHEMA"].read_bytes())
+        self.assertEqual(set(schema["required"]), set(schema["properties"]))
+        manifest = {name: item["const"] for name, item in schema["properties"].items()}
+        header = functions["diary_header"]
+        proof = functions["receipt"]()["kairos"]
+        self.assertEqual(hashlib.sha256(header(manifest)).hexdigest(), proof["manifest_sha256"])
+        self.assertEqual(proof["native_refusals_per_replay"], 9)
+        for field, value in (("seed", 42.0), ("agents", True), ("slots", 299),
+                             ("ipc_sha256", "0" * 64), ("public_promotion_hold", True),
+                             ("public_promotion_hold", 0), ("publication_authorised", True),
+                             ("population_sha256", "1" * 64), ("extra", "")):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "diary manifest"):
+                header({**manifest, field: value})
+
     def test_kairos_consumes_only_an_unheld_diary_with_exact_native_evidence(self):
         import runpy
 
@@ -340,7 +359,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertFalse(result["kairos"]["protected_scheduled"])
         with tempfile.TemporaryDirectory() as temp:
             candidate = Path(temp) / "bad.json"
-            for key, value in (("events", 299), ("protected_scheduled", 0), ("replay_sha256", "0" * 64),
+            for key, value in (("native_refusals_per_replay", 0), ("events", 299),
+                               ("protected_scheduled", 0), ("replay_sha256", "0" * 64),
                                ("revision", "f" * 40), ("rustc", "1.100.1")):
                 bad = dict(result, kairos={**result["kairos"], key: value})
                 candidate.write_text(json.dumps(bad, indent=2) + "\n")
@@ -389,7 +409,18 @@ class MaintenanceProfileTests(unittest.TestCase):
 
     def test_kairos_step_refuses_success_with_incomplete_or_unbound_receipt(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
-        steps = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]["kairos-parity"]["steps"]
+        packet = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for path in ("tests/interop/schedules.schema.json", "tests/test_track20_schedules.py",
+                     "tests/verify_track20_cohort.py", "tests/interop/kairos.rs"):
+            self.assertIn(path, packet["on"]["pull_request"]["paths"])
+        steps = packet["jobs"]["kairos-parity"]["steps"]
+        prep, = [s for s in steps if "test_track20_schedules.py" in s.get("run", "")]
+        self.assertNotIn("if", prep)
+        self.assertNotIn("continue-on-error", prep)
+        stages = ["tests/verify_track20_cohort.py --wheel-pins", "--only-binary=:all: --require-hashes",
+                  "tests/test_track20_schedules.py", "-p kairo-ecs-arrow", "kairo-ecs-arrow/polars-native"]
+        locations = [prep["run"].index(step) for step in stages]
+        self.assertEqual(locations, sorted(locations))
         check, = [s["run"] for s in steps if "verify_track20_kairos.py" in s.get("run", "")]
         for output in ("{}", '{"status":', '{"status":"passed","cases":603}'):
             with self.subTest(output=output), tempfile.TemporaryDirectory() as temp:

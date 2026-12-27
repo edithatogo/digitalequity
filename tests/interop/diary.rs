@@ -2,6 +2,7 @@
 //! Run the fixed, unheld three-hour diary on the provider's discrete-event scheduler.
 use kairo_ecs_arrow::{
     arrow_c_data::validate_v2_dataframe,
+    compute_sha256_hex,
     polars_interop::{
         dataframe_to_records, read_ipc_stream, records_to_dataframe, write_ipc_stream,
     },
@@ -11,11 +12,30 @@ use kairo_ecs_des::{DESContext, TrajectoryRequest, TrajectoryStep};
 use kairo_ecs_types::{EntityId, EventKind, SimTime};
 use std::io::{self, Cursor, Read};
 
-fn main() {
-    let run_id = std::env::args().nth(1).unwrap();
+const RUN_ID: &str = "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a";
+const DIARY_IPC: &str = "5ae303089d325f56a66f32bd71059bf1a2da6b31dec7c152df84f9470b0cc13c";
+const INVALID: &str = "unverified diary";
+
+fn main() -> Result<(), &'static str> {
+    // This worker accepts one reviewed, invented diary. Its manifest is
+    // canonical JSON on one line, followed by exactly one Arrow stream.
+    if std::env::args_os().len() != 1 {
+        return Err(INVALID);
+    }
     let mut input = Vec::new();
-    io::stdin().read_to_end(&mut input).unwrap();
-    let diary = read_ipc_stream(Cursor::new(input)).unwrap();
+    io::stdin()
+        .take(65_537)
+        .read_to_end(&mut input)
+        .map_err(|_| INVALID)?;
+    let end = input.iter().position(|&b| b == b'\n').ok_or(INVALID)?;
+    let payload = &input[end + 1..];
+    if input.len() > 65_536
+        || compute_sha256_hex(&input[..end]) != RUN_ID
+        || compute_sha256_hex(payload) != DIARY_IPC
+    {
+        return Err(INVALID);
+    }
+    let diary = read_ipc_stream(Cursor::new(payload)).unwrap();
     assert_eq!(diary.shape(), (300, 4));
     let agents = diary.column("agent_id").unwrap().u64().unwrap();
     let steps = diary.column("step").unwrap().u64().unwrap();
@@ -43,7 +63,7 @@ fn main() {
     assert_eq!(events.final_time().ticks(), 2);
     let mut records = Vec::new();
     for event in events.dispatched() {
-        let mut record = EventLogRecord::dispatched(&run_id, *event);
+        let mut record = EventLogRecord::dispatched(RUN_ID, *event);
         record.payload_ref = Some(places.get(record.sequence as usize).unwrap().to_owned());
         record.validate().unwrap();
         // dispatched() builds the legacy record. The native columnar writer requires v2.
@@ -54,4 +74,5 @@ fn main() {
     validate_v2_dataframe(&frame).unwrap();
     assert_eq!(dataframe_to_records(&frame).unwrap(), records);
     write_ipc_stream(&mut frame, io::stdout().lock()).unwrap();
+    Ok(())
 }

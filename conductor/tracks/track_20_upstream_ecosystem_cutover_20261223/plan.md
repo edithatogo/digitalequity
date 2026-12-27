@@ -67,6 +67,9 @@ passing interop parity receipt verified).
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
+  - [~] Check the 603 schedules through typed Arrow IPC in both
+    directions with versioned manifests. Preserve exact dispatch order
+    and the earlier independent input and result fingerprints.
   [Household fitting](../../../docs/household-fitting.md) checks the local
   count margins, convergence and integer allocation before a provider
   comparison. Preserve distinct integerisation policies.
@@ -78,6 +81,10 @@ passing interop parity receipt verified).
     scheduler. Compare the entire native v2 Arrow log twice and stop
     protected records before scheduling. Keep cascade and valuation
     qualification separate.
+  - [~] Bind the native diary reader to the same reviewed manifest
+    and Arrow stream as the Python producer. Reject a different
+    population, protected status, run identity or trailing data before
+    dispatch. Retain the original event and replay fingerprints.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.
