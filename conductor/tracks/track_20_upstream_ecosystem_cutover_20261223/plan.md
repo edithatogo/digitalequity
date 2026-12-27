@@ -129,24 +129,27 @@ passing interop parity receipt verified).
     producer revision, exact path, verified bytes and protected status.
     Retain only aggregate evidence after the comparison. Keep the
     [failed checks and corrected aggregate](../../verification/track20-held-cohort/README.md#why-the-two-summaries-differ) with the original reference.
-  - [~] Pass only the unheld [synthetic weight draws](../../../docs/cohort-draws.md)
+  - [x] Pass only the unheld [synthetic weight draws](../../../docs/cohort-draws.md)
     to the paired welfare and information checks. Keep the 34 draw
     identities and both boundary cases separate from the 32-state
     decision comparison. Do not release either population.
-  - [~] Verify household and person margins together on two synthetic
+  - [x] Verify household and person margins together on two synthetic
     areas with [iterative proportional updating](../../../docs/household-person-fit.md).
     Check the exact integer solutions and assigned households under
     the pinned providers. Withhold nonconvergent and ambiguous fits.
     Keep the held examples out of diaries and scheduling.
-  - [~] Exercise [perturbation and fitting](../../../docs/protected-margins.md)
+  - [x] Exercise [perturbation and fitting](../../../docs/protected-margins.md)
     on invented counts only. Verify the noise scale, zero clipping,
     budget metadata and row and column fitting. Repeat with the same
     public seeds for software comparison. Keep every example on hold
     and make no privacy or disclosure guarantee.
-  - [~] Check the [population, game and welfare comparison](../../../docs/weight-enclosures.md).
+  - [x] Check the [population, game and welfare comparison](../../../docs/weight-enclosures.md).
     Preserve draw identity through Paignia and Voiage. Verify joint
     payoff support separately from the reported outer bounds. Never
     use a protected population to form a game or welfare request.
+    The [four comparison records](../../verification/track20-synthetic-weights-20261228/README.md)
+    cover only these synthetic examples. Integer allocation,
+    shared partial identification and full Stage A remain open.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.

@@ -18,6 +18,9 @@ Slice 3 has [extended comparisons](../../verification/track20-extended-compariso
 for household simulation, separate test rates and sensitivity intervals.
 Two [household checks](../../verification/track20-held-cohort/README.md) verify
 shared capacity, held file formats and an unchanged unheld diary.
+Four [population checks](../../verification/track20-synthetic-weights-20261228/README.md)
+follow invented weights into information and game comparisons,
+test household composition, and exercise perturbation and fitting.
 Causal and economic admission remain on hold. The providers differ on
 integer allocation and interval construction. Keep the local references.
 Slice 4 has a [local publication comparison](../../verification/track20-publication-20261226/README.md).

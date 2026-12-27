@@ -220,3 +220,14 @@ summary so it can be matched to the job log. The digest alone does
 not prove that either simulation ran. To withdraw, revert
 this comparison, its job and bindings. Keep the local scenario and
 previous evidence. All empirical, rights and disclosure gates remain.
+
+## Additional synthetic comparisons
+
+The [receiving record](../conductor/verification/track20-synthetic-weights-20261228/README.md)
+links four separate provider checks. The [interval draws](cohort-draws.md)
+and [coupled payoffs](weight-enclosures.md) retain the identity of each
+unheld test case. The [joint household and person fit](household-person-fit.md)
+checks exact counts before constructing any population. The [perturbed
+margins](protected-margins.md) check known shifts and fitting on invented
+counts. Public seeds support replay. They provide no privacy guarantee.
+None of these examples qualifies a population for release.
