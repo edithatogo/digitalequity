@@ -795,7 +795,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
                                              "hwd-references",
                                              "adii-fnq", "adii-references", "qld-ed-editions",
-                                             "qld-ed-layouts", "jasper-health"])
+                                             "qld-ed-layouts", "jasper-health", "acma-rrl-editions"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -832,7 +832,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
-                                                    "qld-ed-layouts", "jasper-health")) + ")")
+                                                    "qld-ed-layouts", "jasper-health", "acma-rrl-editions")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -911,6 +911,13 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("set -euo pipefail", annual["run"])
         self.assertIn("command -v pdftotext", annual["run"])
         self.assertTrue(annual["run"].endswith("python -I -B " + report + "\n"))
+        radio = "tools/verify_radio_editions.py"
+        for watched in (radio, "conductor/verification/track22-telecom-20261226/registration.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        links, = [s for s in steps if radio in s.get("run", "")]
+        self.assertEqual(links["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'acma-rrl-editions'")
+        self.assertEqual(links["run"], "python -I -B tools/verify_radio_editions.py")
+        self.assertNotIn("env", links)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
@@ -2297,6 +2304,143 @@ class MaintenanceProfileTests(unittest.TestCase):
                 for withheld in (b"do not retain", b"docs/text.txt", terms):
                     self.assertNotIn(withheld, receipt.read_bytes())
                 self.assertEqual(list(root.iterdir()), [receipt])
+
+    def test_radio_months_require_distinct_direct_dated_paths(self):
+        from tools import verify_radio_editions as reader
+
+        base = "https://cdn.acma.gov.au/offline-rrl/"
+        files = ["2024-09-30.zip", "daily/part_20241018.zip", "RRL.2024_11_01.ZIP"]
+        def page(names):
+            links = "".join(f'<a href="{base}{name}">example</a>' for name in names)
+            return f"<html><h1>Radiocommunications licence data</h1>{links}</html>".encode()
+
+        result = reader.screen(page(files))
+        self.assertEqual(result["dated_paths"], {"2024-09": 1, "2024-10": 1, "2024-11": 1})
+        self.assertTrue(result["three_months_present"])
+        self.assertEqual(result, reader.screen(page(files[::-1] + files)))
+        self.assertNotIn("part_", json.dumps(result))
+        names = [files[0], files[2], "daily_20241032.zip", "20240310_20241001.zip",
+                 "rrl_202410.zip", "rrl_2024-10_21.zip", "2024.10.13.zip", "rrl.zip"]
+        result = reader.screen(page(names))
+        self.assertEqual(result["dated_paths"]["2024-10"], 0)
+        self.assertFalse(result["three_months_present"])
+        self.assertEqual(result["zip_paths"], len(names))
+        for extra in ("../20241020.zip", "20241020.zip?download", "20241020.zip#here",
+                      "%2F20241020.zip", "20241020.zip/extra", "20241020.zip.exe", "a//20241020.zip"):
+            self.assertEqual(reader.screen(page(names + [extra])), result)
+        anchor = f'<a href="{base}rrl-20241020.zip">2024</a>'
+        for other in (anchor.replace("https:", "http:"), anchor.replace(".au/", ".au.example/"),
+                      anchor.replace("cdn.", "prefix@cdn."), anchor.replace("offline-rrl/", "other/"),
+                      anchor.replace("a href", "a href='x' href"), anchor.replace("<a ", "<link "),
+                      *(f"<{tag}>{anchor}</{tag}>" for tag in ("template", "script", "style", "noscript"))):
+            self.assertEqual(reader.screen(page(names).replace(b"</html>", other.encode() + b"</html>")), result)
+        for bad in (b"", b"<html>Unavailable</html>", b"\xff", page(files) + b"<template>"):
+            with self.assertRaises(ValueError):
+                reader.screen(bad)
+
+    def test_radio_registration_label_and_anchors_exclude_inert_content(self):
+        from tools import verify_radio_editions as reader
+
+        title = "Register of Radiocommunications Licences"
+        links = [f'<a href="https://cdn.acma.gov.au/offline-rrl/2024{month}01.zip">link</a>'
+                 for month in ("09", "11", "10")]
+        pair = "".join(links[:2])
+        heading = f"<h1>{title}</h1>"
+        for tag in ("iframe", "noembed", "noframes", "xmp", "template", "script", "style",
+                    "noscript", "textarea", "title", "plaintext"):
+            with self.subTest(tag=tag, case="label"), self.assertRaises(ValueError):
+                reader.screen(f"<{tag}>{title}</{tag}>{pair}{links[2]}".encode())
+            for content, rest in [(title, pair + links[2]), (links[2], heading + pair)]:
+                with self.subTest(tag=tag, case=content), self.assertRaises(ValueError):
+                    reader.screen(f"{rest}<{tag}/>{content}</{tag}>".encode())
+
+    def test_radio_extensions_and_labels_use_ascii_case_only(self):
+        from tools import verify_radio_editions as reader
+
+        heading = "Radiocommunications licence data"
+        anchor = '<a href="https://cdn.acma.gov.au/offline-rrl/2024{}01.{}">test</a>'
+        pair = anchor.format("09", "Zip") + anchor.format("11", "ziP")
+        for suffix in ("zİp", "zıp"):
+            result = reader.screen((heading + pair + anchor.format("10", suffix)).encode())
+            self.assertEqual(result["zip_paths"], 2)
+            self.assertFalse(result["three_months_present"])
+        with self.assertRaises(ValueError):
+            reader.screen((heading.replace("s", "ſ") + pair + anchor.format("10", "zip")).encode())
+
+    def test_radio_references_are_document_only_and_have_no_location_handoffs(self):
+        from tools import verify_radio_editions as reader
+        from unittest.mock import patch
+
+        self.assertEqual(reader.PAGE, "https://www.acma.gov.au/radiocomms-licence-data")
+        self.assertIn(f"]({reader.PAGE})", (verify.ROOT / "conductor/sources.md").read_text())
+        command = reader.page_command(Path("scratch.html"))
+        self.assertEqual(command[:2], ["curl", "-q"])
+        self.assertEqual(command[-2:], ["--", reader.PAGE])
+        self.assertNotIn("--location", command)
+        self.assertEqual(command[command.index("--max-filesize") + 1], str(1 << 20))
+        self.assertEqual(command[command.index("--proto") + 1], "=https")
+        docs, reference = reader.reviewed()
+        self.assertEqual([a.name for a in docs], ["rrl-terms.txt", "rrl-format.xlsx"])
+        self.assertEqual(len(reference), 2)
+        with patch.dict("os.environ", {}, clear=True), patch.object(reader, "fetch_page") as network, self.assertRaises(ValueError):
+            reader.main()
+        network.assert_not_called()
+        with patch.object(reader.intake, "foundation", return_value=docs[::-1]), self.assertRaises(ValueError):
+            reader.reviewed()
+
+    def test_radio_stops_on_changed_documents_or_an_incomplete_three_month_screen(self):
+        from tools import verify_radio_editions as reader
+        from unittest.mock import patch
+
+        docs, refs = reader.reviewed()
+        for fault in ("terms", "support", "status", "timeout", "empty", "large", "wrong", "missing", "sparse", None):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as tmp:
+                scratch = Path(tmp)
+                receipt = scratch / "receipt.json"
+                seen = []
+
+                def observe(row, folder):
+                    self.assertEqual(folder, scratch)
+                    seen.append(row)
+                    result = dict(refs[docs.index(row)])
+                    if row.kind == fault:
+                        result["observed_bytes"] += 1
+                    return result
+
+                def synthetic(path):
+                    self.assertEqual(seen, docs)
+                    self.assertFalse(path.exists())
+                    if fault == "timeout":
+                        raise subprocess.TimeoutExpired(["fixture"], 1)
+                    html = "<h1>Register of Radiocommunications Licences</h1>"
+                    for month in ["09", "10"] + ([] if fault == "sparse" else ["11"]):
+                        html += f'<a href="https://cdn.acma.gov.au/offline-rrl/part-2024{month}01.zip">excluded</a>'
+                    if fault != "missing":
+                        body = {"empty": b"", "large": b"x" * ((1 << 20) + 1), "wrong": b"unavailable"}
+                        path.write_bytes(body.get(fault, html.encode()))
+                    return subprocess.CompletedProcess([], 0, b"302" if fault == "status" else b"200", b"")
+
+                with patch.object(reader.intake, "observe", side_effect=observe), \
+                        patch.object(reader, "fetch_page", side_effect=synthetic) as network:
+                    status = reader.check(scratch, receipt, {"event": "offline_fixture"})
+                expected_calls = int(fault not in ("terms", "support"))
+                self.assertEqual(network.call_count, expected_calls)
+                self.assertEqual(seen, docs[:1] if fault == "terms" else docs)
+                self.assertEqual(status, int(fault is not None))
+                self.assertEqual(list(scratch.iterdir()), [receipt])
+                raw = receipt.read_bytes()
+                self.assertNotIn(b"part-", raw)
+                self.assertNotIn(b"excluded", raw)
+                result = json.loads(raw)
+                self.assertEqual(result["archive_requests"], 0)
+                for field in ("client_downloaded", "source_exact", "technical_archive_checked",
+                              "decommissioning_verified", "analytical_admission", "redistribution_authorised",
+                              "publication_authorised", "care_approval"):
+                    self.assertIs(result[field], False)
+                self.assertEqual(result["hub_bytes_uploaded"], 0)
+                self.assertEqual(result["status"] == "dated_links_only", fault is None)
+                if fault == "sparse":
+                    self.assertEqual(result["page"]["screen"]["dated_paths"]["2024-11"], 0)
 
     def test_radio_document_matches_never_count_as_an_original_registry_match(self):
         from tools import verify_archive_packet as reader

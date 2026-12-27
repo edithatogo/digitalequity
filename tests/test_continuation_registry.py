@@ -1445,6 +1445,8 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/ed_activity.py",
             "conductor/verification/track22-ed-files-20261226/decision.json",
             "conductor/verification/track22-ed-layouts-20261227/decision.json",
+            "tools/verify_radio_editions.py",
+            "conductor/verification/track22-telecom-20261226/registration.json",
             "conductor/verification/track22-ed-labels-20261226/decision.json",
             "conductor/verification/track22-source-rechecks-20261226/preflights.json",
             "tools/adii_lga.py",
