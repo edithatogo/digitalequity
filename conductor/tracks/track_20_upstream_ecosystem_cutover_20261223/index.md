@@ -16,6 +16,8 @@ game solutions require an exact certificate. The native annotation does
 not establish ontology membership or empirical admission.
 Slice 3 has [extended comparisons](../../verification/track20-extended-comparisons-20261227/README.md)
 for household simulation, separate test rates and sensitivity intervals.
+Two [household checks](../../verification/track20-held-cohort/README.md) verify
+shared capacity, held file formats and an unchanged unheld diary.
 Causal and economic admission remain on hold. The providers differ on
 integer allocation and interval construction. Keep the local references.
 

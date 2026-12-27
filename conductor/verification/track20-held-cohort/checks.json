@@ -1,0 +1,315 @@
+{
+  "schema_version": "0.1.0",
+  "track_id": "TRACK-20",
+  "slice_id": "TRACK-20-PR-3",
+  "status": "in_progress",
+  "decision_date_utc": "2026-12-27",
+  "scope": "Only the synthetic shared-area check and the two protected file formats",
+  "stage_a_complete": false,
+  "mirror_retired": false,
+  "controls": {
+    "consumer_python": "3.15.1",
+    "rustc": "1.100.1",
+    "pyarrow": "27.0.0",
+    "providers": {
+      "populate": {
+        "revision": "88024d12691a0284a912bd4aef2b55e8ba138593",
+        "lock_sha256": "7aef255e334c6f53b0654fad07bcf4e6420eef982eb7aa534d756430684824e2"
+      },
+      "Syspop": {
+        "revision": "f6d5b84ce48a2b61ef74b899ac029022748d0435",
+        "lock_sha256": "0c2cfafcba21e7170a0bd9707b98b189290e836d6b61180a3d1135c0ef53020c"
+      }
+    },
+    "kairos": {
+      "revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+      "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+      "rustc": "1.99.1",
+      "events": 300,
+      "protected_scheduled": false,
+      "schema": "kairo_ecs.event_log.v2",
+      "native_refusals_per_replay": 9,
+      "dispatch_schema": "dhe.kairos.dispatch.v1",
+      "manifest_sha256": "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a",
+      "stream_sha256": "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338",
+      "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e"
+    },
+    "replays": 2,
+    "household_exchange": {
+      "schema": "dhe.household.exchange.v1",
+      "calls_per_replay": 39,
+      "format": "arrow_ipc_stream",
+      "public_promotion_hold": true
+    },
+    "ordered_trace_fixed_per_revision": true,
+    "method_counts_per_replay": {
+      "row_fits": 11,
+      "column_fits": 10,
+      "integerisations": 14,
+      "populations": 3,
+      "diaries": 1
+    },
+    "fractional_panels": 5,
+    "cells_per_panel": 48,
+    "integerisation_equivalent": false,
+    "unheld_case": {
+      "agents": 100,
+      "households": 50,
+      "hourly_slots": 300
+    },
+    "protected_diary_generated": false,
+    "shared_areas": {
+      "agents": 8,
+      "households": 4,
+      "protected": true,
+      "diary_generated": false,
+      "school_assignments": 1,
+      "work_assignments": 2,
+      "shared_assignments": 3
+    },
+    "failed_fits_withheld": 4,
+    "held_file_checks": {
+      "bindings": {
+        "cohort": {
+          "provider": "populate",
+          "revision": "88024d12691a0284a912bd4aef2b55e8ba138593",
+          "schema_sha256": "be78e0c2e4a6ca35a976e6f97453630f45bd144461b3c04d66cdbed8fd00b337",
+          "manifest_sha256": "ba8681225779aa9afed1d38d99a33c46e2225d56bdf9e499a61a85c7429e95c9",
+          "arrow_sha256": "36531d7c7baa1203914bb5b4c1df864d544824ab433f225283234ac4b01969c8"
+        },
+        "agent_population": {
+          "provider": "Syspop",
+          "revision": "f6d5b84ce48a2b61ef74b899ac029022748d0435",
+          "schema_sha256": "deb3023de6645dd550e12899b98568a5ea0e2a2958e5f333ab67df72ca536ccf",
+          "manifest_sha256": "c4ccce20e0e1b0e06e3ad5c1d696018cef4456459b1630c7bbed68c569e967c7",
+          "arrow_sha256": "28cc4ffb238d4b5f7b8ed2517bc501dadb2d9c79919d225eaa46aa5f89f62cc8"
+        }
+      },
+      "files_per_replay": 4,
+      "cohort_rows": 4,
+      "agent_rows": 8,
+      "public_promotion_hold": true
+    }
+  },
+  "summary_reconstruction": {
+    "stable_components": {
+      "fitting": "28a6f875ba7139af788e7d0101f01772c6c62efdfa4ad1b5b6c257759703fa0e",
+      "open_case": {
+        "diary": "ef7a5af1534cd3c411ad73c257cf72edf25e8c0f456659d080ab708dcde31bef",
+        "held": false,
+        "manifest": "c31b5297d5ebdeae66ab50b843f794cba4fa3be1926ac19bde3dcd516f105873",
+        "population": "c22c11c7c3667752078cd2ce6f5ed49dd74481e9bf9ac538a53b9e5e35194c1b"
+      },
+      "protected": {
+        "held": true,
+        "manifest": "c2c1b0a153bd6eb2fbea44bd2f2e93eb6be3b633f22f097050f3d3c268ebe781",
+        "population": "4a2a730111da3196727c79764f019e76618c5eab7b846a77dc6f9b1ae8964b64"
+      }
+    },
+    "shared_before": {
+      "strata": "1721a273e2a7ab1f43dbc39e7d434396016b565c38e8041964a6fc19af2a30a9",
+      "held": true,
+      "population": "56e0f7ee8902a3984dddb0bfae65b4cc8f750747af5163275cb0cd482d16c896"
+    },
+    "shared_after": {
+      "manifest": "ba8681225779aa9afed1d38d99a33c46e2225d56bdf9e499a61a85c7429e95c9",
+      "held": true,
+      "population": "da9ef639b96341cec834bebebae60b72ce78dfc752de1b3b4a7012bbb6427369"
+    },
+    "serialization": "Compact canonical JSON with keys sorted recursively and no trailing newline. Merge the three stable components with the matching object under shared.",
+    "earlier_pilot_reconciled": false
+  },
+  "receiving": [
+    {
+      "pr": 267,
+      "base": "3dbb0b42bc789f145407efee4b8491291045bfdc",
+      "head": "94238b180c7a574e7744b6197ddfe66fe4195c64",
+      "tree": "1a7ec16629f88290d9706db8a6b6dc4cc302abc7",
+      "test_merge": "464d6a42cb2cedb1c61b93aafbbf005f5a48fa31",
+      "main": "e7a2b119bb85208abb7ffa920721bd775884841d",
+      "merged_at": "2026-12-27T14:04:46Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "cohort-parity",
+        "run": 52118531194,
+        "job": 161157743006,
+        "completed_at": "2026-12-27T14:02:34Z",
+        "archive": 17980755154,
+        "archive_sha256": "c5d55730e89070547c46797f67998101356e34e20f978f122449d27438d4a69b",
+        "archive_bytes": 10331,
+        "receipt_sha256": "7a7373940f234693ca81dadfb0ee1971628d45ac48f15cfaad36eba0e043c162"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-cohort-20261227T135954Z",
+          "scope": "Methods",
+          "evidence": "Reproduced four two-person households, capacities of one, two and three, four held fits and 300 correctly ordered events. Checked both protected schedules stop before dispatch.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-20-COHORT-EG-20261227-219",
+          "scope": "Evidence and governance",
+          "evidence": "Matched all eight files, both merged provider revisions and locks, five updated source hashes and historical records. Confirmed the holds and the limits on admission.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-219-140021",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified the test merge tree and both parents, inspected all seven receiving jobs and reproduced the 14-source digest independently.",
+          "disposition": "pass"
+        }
+      ],
+      "focused_tests_passed": 13,
+      "trace_sha256": "d77652861e50788395c11e602aecc31f4021a0c8bdf2d2c17a54ad6b6383bba3",
+      "aggregate_replay_sha256": "57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638",
+      "source_sha256": {
+        "tests/interop/dispatch.py": "38bfee980f9a20b2f4c8d9a6c8d12b90e8f5844b86266e5d99ff862a44a9c571",
+        "tests/interop/dispatch.schema.json": "4f9fb1ecd46c6aa78888bf19febf8d0ee6a5b7a106cf9a208133a0b734a40b51",
+        "tests/interop/dispatch.rs": "1c2d46489b8f5a0c2372d1db046f0eeb1c94fc6e343bded1236f00ac14aa02f6",
+        "tests/test_track20_dispatch.py": "694f820e2d492a7d4492603130e78b66a20f024abc082bece615988371cb2895",
+        "tests/verify_track20_cohort.py": "416dbbc4b8a298b7d990dd9322ad0014de7012dff37bb0344317ed935b52b7b7",
+        "tests/interop/cohort.schema.json": "d9216961565f8f6ea7888dba554ac685a1017d0736974d13e9be54a954c700ec",
+        "tests/interop/diary.schema.json": "2ce960cf17ba289c58c975a5b3c0b12fe48f3aa58eee61e50074efded864344f",
+        "tests/verify_track20_kairos.py": "39d21dbfb3bae7e750d657192ae10a01706e559bbc054a9102c807217cff7cf4",
+        "tests/interop/diary.rs": "0fdb6a922bb388557485223b63faf4028c390e71b2e70e154a9bd6e17be772e9",
+        "frontier/kairos_populate_fnq_twin.py": "e91e58905b00f52d957a8e50e81d34703368702df01ebec7021ec93140097d90",
+        "frontier/provider_ipc.py": "eac44f3a71623d13f6d64f746c39b03686560bcd62b46160cdd0dd2b1199285b",
+        "tests/test_track20_households.py": "58dffdc47f4ebcd65586c473140616a72329879df9f9073c587eac1ff5652997",
+        "tests/interop/households.py": "3726223d546b0bb92301807a23d0b24e6a10b0effead7a43749ef6b9f570bbd3",
+        "tests/interop/households.schema.json": "c22dd6b0602f9a9ff4dd42874c4e54cafae12089a77c6c67d36ebdc5b58e7a35"
+      }
+    },
+    {
+      "pr": 268,
+      "base": "e7a2b119bb85208abb7ffa920721bd775884841d",
+      "head": "61218cfab468f8a27db3ca732ef6fc78d19c74a7",
+      "tree": "530a5d3be258022894e2dc5a5da5589d3173a5d0",
+      "test_merge": "f90062d87ad9f119a6e6daef777f0559953558ce",
+      "main": "ce7562ea9b6a4ccfc7215f8cb45756676766b402",
+      "merged_at": "2026-12-27T14:41:32Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "cohort-parity",
+        "run": 52122676511,
+        "job": 161170959889,
+        "completed_at": "2026-12-27T14:36:23Z",
+        "archive": 17981887437,
+        "archive_sha256": "e527d44d33782822ff5bc542848b7ef68000f76e6695f4984c1345083431767c",
+        "archive_bytes": 10759,
+        "receipt_sha256": "732ffd6e09650573884120098c7fd4f18d9de96c0358960b26bbc1331c190b4d"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-cohort-files-20261227T143408Z",
+          "scope": "Methods",
+          "evidence": "Rebuilt the two manifests, population summaries and both aggregates from job `161166781360`. Confirmed the corrected replays, previous reference, 15-source receipt, protected holds and no downstream use of the eight agents.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-20-HELD-EG-20261227-221",
+          "scope": "Evidence and governance",
+          "evidence": "Reconstructed both summaries using the diagnostic run and the changed population parent. Verified six updated source hashes, the new receipt, both protected cohort holds, temporary consumer-side files and the separation from general provider file interoperability.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-221-143955",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified the test tree and parents, nine blobs, six registry updates, 15 source inputs, seven native jobs and retained diagnostics. Rebuilt both aggregates with the correct parents and reproduced the final receipt.",
+          "disposition": "pass"
+        }
+      ],
+      "focused_tests_passed": 17,
+      "trace_sha256": "b9e5d4c861e05b6a657abb1ee0fe97118917f929ac20d1a2bf04a02099f84a79",
+      "aggregate_replay_sha256": "2440c1751a062c7324577cf48b5765485035e4319c8f1e44fa6f6dbccebc0c7b",
+      "source_sha256": {
+        "tests/interop/dispatch.py": "38bfee980f9a20b2f4c8d9a6c8d12b90e8f5844b86266e5d99ff862a44a9c571",
+        "tests/interop/dispatch.schema.json": "4f9fb1ecd46c6aa78888bf19febf8d0ee6a5b7a106cf9a208133a0b734a40b51",
+        "tests/interop/dispatch.rs": "1c2d46489b8f5a0c2372d1db046f0eeb1c94fc6e343bded1236f00ac14aa02f6",
+        "tests/test_track20_dispatch.py": "694f820e2d492a7d4492603130e78b66a20f024abc082bece615988371cb2895",
+        "tests/verify_track20_cohort.py": "5e3be14b60aa3e1085a9c83c505ce7da4c418496d6978e1c34007987dcfd20fa",
+        "tests/interop/cohort.schema.json": "d9216961565f8f6ea7888dba554ac685a1017d0736974d13e9be54a954c700ec",
+        "tests/interop/diary.schema.json": "2ce960cf17ba289c58c975a5b3c0b12fe48f3aa58eee61e50074efded864344f",
+        "tests/verify_track20_kairos.py": "39d21dbfb3bae7e750d657192ae10a01706e559bbc054a9102c807217cff7cf4",
+        "tests/interop/diary.rs": "0fdb6a922bb388557485223b63faf4028c390e71b2e70e154a9bd6e17be772e9",
+        "frontier/kairos_populate_fnq_twin.py": "e91e58905b00f52d957a8e50e81d34703368702df01ebec7021ec93140097d90",
+        "frontier/provider_ipc.py": "eac44f3a71623d13f6d64f746c39b03686560bcd62b46160cdd0dd2b1199285b",
+        "tests/test_track20_households.py": "6296d1b1292d3138a998eb759c28f4c8db1887716ea3cebfb5fde319ccc9102b",
+        "tests/interop/households.py": "3726223d546b0bb92301807a23d0b24e6a10b0effead7a43749ef6b9f570bbd3",
+        "tests/interop/households.schema.json": "c22dd6b0602f9a9ff4dd42874c4e54cafae12089a77c6c67d36ebdc5b58e7a35",
+        "tests/interop/shared_cohort.py": "a13d56957c56eea386e7b8ab88aad8bb6a9ed4d5d538e100cf080d516941b62a"
+      }
+    }
+  ],
+  "failed_predecessors": [
+    {
+      "head": "d611a7dc701ddb99bac4869b465ccc2778391fca",
+      "run": 52120129285,
+      "job": 161162829263,
+      "completed_at": "2026-12-27T14:12:08Z",
+      "conclusion": "failure",
+      "unit_tests_passed": 15,
+      "expected_pilot_sha256": "08b2fd5d74d738940ce34fe4e74cafbd26fce1ed4e0abd1d3035dcb6905a79fb",
+      "error": "provider replay differs",
+      "occupancy": "skipped",
+      "archive": 17980123444,
+      "archive_bytes": 3840,
+      "archive_sha256": "5cae629b8714cc7527ad99c9c8188ea132dc523633eef1cba7f7f38c96af2c9b",
+      "replay_sha256": null,
+      "prior_reference_checked": false,
+      "changes_required": "Separate replay equality from agreement with the pilot and verify the retained inputs.",
+      "changes_required_reviews": [
+        "/root/methods_review/methods-cohort-files-20261227T141245Z",
+        "/root/evidence_review/TRACK-20-HELD-EG-20261227-220",
+        "/root/repro_review/repro-review-220-141301"
+      ]
+    },
+    {
+      "head": "48fa2ea7ff971af4603954811183adbdc271e852",
+      "run": 52121367701,
+      "job": 161166781360,
+      "completed_at": "2026-12-27T14:25:11Z",
+      "conclusion": "failure",
+      "unit_tests_passed": 16,
+      "expected_pilot_sha256": "08b2fd5d74d738940ce34fe4e74cafbd26fce1ed4e0abd1d3035dcb6905a79fb",
+      "error": "cohort replay differs from the reviewed digest",
+      "occupancy": "skipped",
+      "archive": 17980728634,
+      "archive_bytes": 4324,
+      "archive_sha256": "c6ac0924ef39c06d5b7eb0e8bffe552ad54abaed6b5352b937f29474ce4f2d7d",
+      "replay_sha256": [
+        "2440c1751a062c7324577cf48b5765485035e4319c8f1e44fa6f6dbccebc0c7b",
+        "2440c1751a062c7324577cf48b5765485035e4319c8f1e44fa6f6dbccebc0c7b"
+      ],
+      "prior_reference_checked": true,
+      "changes_required": "Rebuild the old and new summaries independently with the appropriate parent."
+    }
+  ],
+  "required_check_names": [
+    "contracts",
+    "continuation-contracts",
+    "estimator",
+    "source-contract",
+    "rust-advisory / advisory-audit",
+    "policy",
+    "lock-inventory",
+    "privacy",
+    "coverage",
+    "mutation",
+    "evidence"
+  ],
+  "archive_verification": "Verified checkout, tested tree, job logs and upload metadata. No local extraction.",
+  "epistemic_class": "modelled_scenario",
+  "empirical_status": "not_estimable",
+  "publication_authorised": false,
+  "care_approval": false
+}
