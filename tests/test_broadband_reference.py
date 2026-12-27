@@ -8,18 +8,20 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from uuid import NAMESPACE_URL, uuid5
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools import verify_broadband_reference as check
 
 
-def package():
-    code = "10000000-0000-4000-8000-000000000001"
+def package(index=1):
+    code = str(uuid5(NAMESPACE_URL, f"https://example.invalid/package/{index}"))
+    resource = str(uuid5(NAMESPACE_URL, f"https://example.invalid/resource/{index}"))
     return dict(id=code, title="Measuring Broadband Australia - Test",
                 private=False, state="active", type="dataset",
                 organization=dict(title="Australian Competition and Consumer Commission", state="active"),
                 num_resources=1, license_id="example-only", resources=[
-                    dict(id="20000000-0000-4000-8000-000000000001", package_id=code,
+                    dict(id=resource, package_id=code,
                          url="https://example.invalid/dataset", state="active")])
 
 
@@ -42,9 +44,7 @@ class BroadbandReference(unittest.TestCase):
                 self.assertEqual(result["candidates"], 0)
                 self.assertIsNone(result["resources"])
         self.assertEqual(check.screen(sample())["results"], 0)
-        other = package()
-        other["id"] = "10000000-0000-4000-8000-000000000002"
-        other["resources"][0].update(package_id=other["id"], id="20000000-0000-4000-8000-000000000002")
+        other = package(2)
         self.assertEqual(check.screen(sample(data, other)), dict(results=2, candidates=2, resources=None,
                          licence_identifier_present=None, package_id_sha256=None))
         data.pop("license_id")
@@ -70,14 +70,7 @@ class BroadbandReference(unittest.TestCase):
                 check.screen(raw)
 
     def test_one_window_and_unique_versions(self):
-        from uuid import UUID
-
-        rows = []
-        for n in range(1, 22):
-            obj = package()
-            obj["id"] = str(UUID(int=n))
-            obj["resources"][0].update(id=str(UUID(int=500+n)), package_id=obj["id"])
-            rows.append(obj)
+        rows = [package(i) for i in range(1, 22)]
         self.assertEqual(check.screen(sample(*rows[:20]))["candidates"], 20)
         with self.assertRaises(ValueError):
             check.screen(sample(*rows))

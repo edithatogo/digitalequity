@@ -77,7 +77,7 @@
     "tests/qualify_public_pr3_5.py": "81edc8319d925ff281fb50c591a84ad725d5adf71c27c43c22913c71d10f1b6f",
     "tests/test_adii_context.py": "3f644e43484699e4ff02ab583bbfb7dae8e3ae68a3fd8b0a9ecd280e76a3689e",
     "tests/test_adii_lga.py": "ae51b0fb06e9953b0e29edf4c21791bed6745ad71a2ea916912762d3ba66def2",
-    "tests/test_broadband_reference.py": "9be0bef65c03e272fba33974c98965e75703cef19beb9a5e4149ac6b735ad8bd",
+    "tests/test_broadband_reference.py": "c362e1370f289a4f86f1db10f76ebb8285410a1cc7b610a6bdb9cb42d4b700a0",
     "tests/test_continuation_registry.py": "f328da86c71a10ea659f095ce09add9d0c4832561a683de8a774d2b8ea4d5dac",
     "tests/test_ed_activity.py": "f2efae72dea60049b8174f45f7b4adee855ee0c0fe295d3d338b5bf11c6eb195",
     "tests/test_frontier_roadmap.py": "c90bff9c36279e4c71ce49bc231bcb7823bdfee0d91ca0b80b04a0ff1fbcf8b1",
