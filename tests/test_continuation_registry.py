@@ -1579,6 +1579,8 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/interop/schedules.schema.json", "tests/test_track20_schedules.py",
             "tests/interop/households.py", "tests/interop/households.schema.json",
             "tests/test_track20_households.py",
+            "tests/interop/dispatch.schema.json", "tests/interop/dispatch.py",
+            "tests/interop/dispatch.rs", "tests/test_track20_dispatch.py",
             "tests/interop/kairos.rs", "frontier/kairos_populate_fnq_twin.py",
             "tests/verify_track20_occupancy.py", "tests/interop/occupancy.rs", "tests/interop/occupancy.schema.json",
             "tests/interop/bounds.schema.json",

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //! Run the fixed, unheld three-hour diary on the provider's discrete-event scheduler.
+mod dispatch;
+
 use kairo_ecs_arrow::{
     arrow_c_data::validate_v2_dataframe,
     compute_sha256_hex,
@@ -73,6 +75,15 @@ fn main() -> Result<(), &'static str> {
     let mut frame = records_to_dataframe(&records).unwrap();
     validate_v2_dataframe(&frame).unwrap();
     assert_eq!(dataframe_to_records(&frame).unwrap(), records);
-    write_ipc_stream(&mut frame, io::stdout().lock()).unwrap();
+    let mut bytes = Vec::new();
+    write_ipc_stream(&mut frame, &mut bytes).unwrap();
+    dispatch::write(
+        io::stdout().lock(),
+        RUN_ID,
+        "kairo_ecs.event_log.v2",
+        frame.height(),
+        &bytes,
+    )
+    .unwrap();
     Ok(())
 }

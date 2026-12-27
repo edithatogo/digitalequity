@@ -98,6 +98,9 @@ passing interop parity receipt verified).
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.
+  - [~] Bind the [native occupancy request and all dispatch replies](../../../docs/household-occupancy.md#native-dispatch-messages)
+    to the reviewed manifests. Preserve the six prior refusals, both
+    protected paths and every earlier event and quantity digest.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
   units and replay for the local example. Provider valuation and policy
   outcomes remain unqualified.

@@ -25,6 +25,7 @@ DIARY_SCHEMA = HERE.parent / "interop/diary.schema.json"
 sys.path[:0] = [str(ROOT), str(HERE.parent)]
 import verify_track20_kairos as kairos
 from frontier import kairos_populate_fnq_twin as twin
+from interop import dispatch
 from interop import households as wire
 
 TRACE = "6a9519fb260ae9a4a6c6953f3d06cdb3ea4bb15d0acb8f4acb845c8c5f71eade"
@@ -210,11 +211,9 @@ def refuse_changed_diaries(binary, manifest, payload):
               and process.stderr == b'Error: "unverified diary"\n', "diary refusal failed")
 
 
-def compare_events(raw, key, slots):
-    import pyarrow as pa
-
+def compare_events(message, key, slots):
+    raw, result = dispatch.unpack(message, key, dispatch.EVENT, len(slots))
     check(key == DIARY_RUN and digest(raw) == EVENT_STREAM, "unexpected native diary response")
-    result = pa.ipc.open_stream(raw).read_all()
     check(result.schema.equals(event_schema(), check_metadata=True) and result.num_rows == 300, "unexpected log")
     # All 100 agents are present at tick zero. Each hour ties break in insertion order.
     events = result.to_pylist()
@@ -226,7 +225,7 @@ def compare_events(raw, key, slots):
                             entity_id_index=agent, entity_id_gen=0, time_ticks_hi=0, time_ticks_lo=tick,
                             time_scale="ticks", priority=0, sequence=seq, event_kind=f"custom:{slot['location_code']}",
                             status="dispatched", payload_ref=slot["location_id"]), "dispatched event mismatch")
-    return stamp(events)
+    return digest(raw), stamp(events)
 
 
 def schedule_diary(population, diary, binary):
@@ -253,7 +252,8 @@ def schedule_diary(population, diary, binary):
     raw = subprocess.check_output([binary], input=header + b"\n" + payload,
                                   env=dict(os.environ, POLARS_MAX_THREADS="1"))
     key = digest(header)
-    return {"manifest_sha256": key, "stream_sha256": digest(raw), "replay_sha256": compare_events(raw, key, rows)}
+    stream, replayed = compare_events(raw, key, rows)
+    return {"manifest_sha256": key, "stream_sha256": stream, "replay_sha256": replayed}
 
 
 def exchange(pop, simulator, protected, binary, trace):
@@ -359,7 +359,7 @@ def replay(pop, simulator, binary):
 
 
 def receipt():
-    sources = [HERE, SCHEMA, DIARY_SCHEMA, kairos.HERE, kairos.DIARY,
+    sources = [*dispatch.SOURCES, HERE, SCHEMA, DIARY_SCHEMA, kairos.HERE, kairos.DIARY,
                ROOT / "frontier/kairos_populate_fnq_twin.py", ROOT / "frontier/provider_ipc.py",
                HERE.parent / "test_track20_households.py", Path(wire.__file__), wire.SCHEMA]
     for path in sources:
@@ -377,7 +377,7 @@ def receipt():
         "kairos": {
             "revision": twin.KAIROS_PINNED_REVISION, "lock_sha256": kairos.LOCK_SHA256, "rustc": "1.99.1",
             "events": 300, "protected_scheduled": False, "schema": "kairo_ecs.event_log.v2",
-            "native_refusals_per_replay": NATIVE_REFUSALS,
+            "native_refusals_per_replay": NATIVE_REFUSALS, "dispatch_schema": dispatch.VERSION,
             "manifest_sha256": DIARY_RUN, "stream_sha256": EVENT_STREAM,
             "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e",
         },

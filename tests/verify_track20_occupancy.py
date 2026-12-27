@@ -14,7 +14,8 @@ ROOT = HERE.parents[1]
 SCHEMA = HERE.parent / "interop/occupancy.schema.json"
 sys.path[:0] = [str(ROOT), str(HERE.parent)]
 import verify_track20_kairos as kairos
-from verify_track20_cohort import check, digest, stamp, event_schema
+from verify_track20_cohort import check, digest, stamp, event_schema, encode
+from interop import dispatch
 from frontier import kairos_populate_fnq_twin as twin
 
 FIXTURES = {
@@ -115,18 +116,31 @@ def expected_outputs(bundle, cells):
     return log, usage, amounts
 
 
-def refusals(binary, payload, first_id):
-    run = FIXTURES[42]
+REFUSALS = 12
+
+
+def refusals(binary, manifest, payload, first_id):
+    def packet(**changes):
+        return encode({**manifest, **changes}).encode() + b"\n" + payload
+
     original = first_id.encode()
     altered = payload.replace(original, b"x" + original[1:], 1)
     check(altered != payload, "missing cell identifier")
-    cases = [(run, 2, payload), (run, 1, payload), ("0" * 64, 42, payload),
-             (run, 42, altered), (run, 42, payload[:-1]), (run, 42, payload + b"x")]
+    valid = packet()
+    cases = [
+        ([], packet(seed=2)), ([], packet(seed=1)), ([], packet(fixture_sha256="0" * 64)),
+        ([], valid[:-len(payload)] + altered), ([], valid[:-1]), ([], valid + b"x"),
+        ([], packet(seed=42.0)), ([], packet(public_promotion_hold=True)),
+        ([], packet(publication_authorised=True)), ([], payload),
+        (["extra"], valid), ([FIXTURES[42], "42"], payload),
+    ]
+    check(len(cases) == REFUSALS, "occupancy refusal count")
     with TemporaryDirectory() as temp:
         output = Path(temp) / "unexpected.arrow"
-        for ref, seed, data in cases:
-            result = subprocess.run([binary, ref, str(seed), output], input=data, capture_output=True, timeout=15)
-            check(result.returncode != 0 and not result.stdout and not output.exists(),
+        for args, data in cases:
+            result = subprocess.run([binary, *args, output], input=data, capture_output=True, timeout=15)
+            check(result.returncode == 1 and not result.stdout and not output.exists()
+                  and result.stderr == b'Error: "unverified occupancy"\n',
                   "native helper accepted unregistered input")
 
 
@@ -153,19 +167,27 @@ def scenario(seed, binary):
     schema = json.loads(SCHEMA.read_bytes())
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema).validate(manifest)
+    request = stamp(manifest)
     if seed == 42:
-        refusals(binary, payload, cells[0]["household_id"])
+        refusals(binary, manifest, payload, cells[0]["household_id"])
     with TemporaryDirectory() as temp:
         target = Path(temp) / "unpriced.arrow"
-        raw = subprocess.check_output([binary, FIXTURES[seed], str(seed), target], input=payload)
+        message = encode(manifest).encode() + b"\n" + payload
+        events = subprocess.check_output([binary, target], input=message, timeout=15)
         check(target.is_file() and not target.is_symlink() and target.stat().st_nlink == 1, "usage output")
-        stored = target.read_bytes()
+        output = target.read_bytes()
     items = pa.schema([("payload_ref", pa.large_string()), ("quantity", pa.uint64()),
                        ("unit", pa.large_string()), ("duration", pa.uint64())])
-    for data, layout, expected in ((raw, event_schema(), log), (stored, items, usage)):
-        table = pa.ipc.open_stream(data).read_all()
-        check(table.schema.equals(layout, check_metadata=True) and table.to_pylist() == expected,
+
+    def checked_stream(message, layout, role, expected):
+        raw, table = dispatch.unpack(message, request, role, len(expected))
+        rows = table.to_pylist()
+        check(table.schema.equals(layout, check_metadata=True) and rows == expected,
               "native events or unpriced usage differ")
+        return raw, rows
+
+    raw, _ = checked_stream(events, event_schema(), dispatch.EVENT, log)
+    stored, _ = checked_stream(output, items, dispatch.USAGE, usage)
     return dict(seed=seed, manifest_sha256=stamp(manifest), log_sha256=digest(raw), usage_sha256=digest(stored),
                 events=len(log), entries=len(usage), totals=dict(amounts),
                 presentation_lines=sum(row["unit"] == "presentation" for row in usage))
@@ -187,7 +209,7 @@ def receipt():
         return subprocess.check_output(["git", *args], cwd=ROOT)
 
     hashes = {}
-    for path in (HERE, SCHEMA, kairos.OCCUPANCY, kairos.HERE, HERE.parent / "verify_track20_cohort.py",
+    for path in (*dispatch.SOURCES, HERE, SCHEMA, kairos.OCCUPANCY, kairos.HERE, HERE.parent / "verify_track20_cohort.py",
                  ROOT / "frontier/kairos_populate_fnq_twin.py"):
         key = str(path.relative_to(ROOT))
         data = path.read_bytes()
@@ -199,7 +221,8 @@ def receipt():
         "consumer_python": "3.15.1", "rustc": "1.99.1", "pyarrow": "27.0.0",
         "provider_revision": twin.KAIROS_PINNED_REVISION, "lock_sha256": kairos.LOCK_SHA256,
         "scenarios": 4, "events": 1937, "usage_entries": 1024, "presentation_lines": 95,
-        "presentations": 1085, "replays": 2, "native_refusals_per_replay": 6,
+        "presentations": 1085, "replays": 2, "native_refusals_per_replay": REFUSALS,
+        "dispatch_schema": dispatch.VERSION,
         "household_ticks": {"residential_power_outage": 88595, "mnhp_battery_depletion": 29701,
                             "aeromedical_retrieval_delay": 107159},
         "replay_sha256": "6fd5200d82bc2aceec19598a57feb74dcd18de5aa9ed2fb8870ce6555afc2f84",

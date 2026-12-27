@@ -17,9 +17,11 @@ two-column IPC stream. Only the four exact synthetic fixtures in the
 [manifest schema](../tests/interop/occupancy.schema.json) can proceed.
 The temporary Rust helper checks the seed, matching run digest and
 entire 8,528-byte IPC digest before decoding or creating any output.
-Each pass checks six refusals. They cover an unknown seed, mismatched
-seed and run, a changed run, a changed identifier, truncation and
-trailing bytes. No observed household records are accepted.
+Each pass checks twelve refusals. They include an unknown seed,
+mismatched seed and run, a changed run, a changed identifier, truncation
+and trailing bytes. The additional checks cover a decimal seed, altered
+holds or release flags, missing metadata, extra arguments and the
+old caller-supplied identity. No observed household records are accepted.
 
 The [Rust comparison](../tests/interop/occupancy.rs) applies the documented
 draw rules using integer thresholds. Enqueue successful initial triggers
@@ -66,6 +68,32 @@ by resource. The four runs give 88,595 for power, 29,701 for batteries and
 107,159 for retrieval. Windows can overlap across resources. Adding these
 quantities would double-count some time.
 
+## Native dispatch messages
+
+Send the [occupancy manifest](../tests/interop/occupancy.schema.json) as
+sorted compact UTF-8 JSON, one line feed and the original cell stream.
+The runner takes only a fresh output path for usage. The digest of the
+header selects one of four frozen seed and run pairs. The runner
+checks the entire cell stream before decoding. On refusal of a request
+it must produce neither a log nor a usage file.
+
+Every response starts with one [held manifest](../tests/interop/dispatch.schema.json)
+and a line feed, followed by the unchanged Arrow IPC stream. Both
+occupancy responses name the same request. Their different schema
+names distinguish the dispatch log from unpriced usage. The
+[diary comparison](cohort-interop.md) also receives an event log
+under this contract, keyed to the diary manifest.
+
+The consumer checks the exact header for that request, provider,
+role, row count and stream digest. It requires one complete stream
+with no remaining bytes, validates the schema and compares every
+record before using the result. Stream and replay fingerprints still
+refer to the original payloads. The hold on each transport envelope
+is independent of the eligibility of a synthetic input for dispatch.
+These checks permit no release and supply no observed quantities.
+To withdraw the framing, revert the two runners, shared reader and
+writer, schema, tests, drivers and their live bindings together.
+
 ## Reproduction
 
 Provision the [Kairos Arrow dependencies](cohort-interop.md#reproduction)
@@ -75,6 +103,7 @@ Rust 1.99.1 and Python 3.15.1. Use a fresh external evidence directory.
 ```sh
 set -eu
 test "$(.venv/bin/python --version)" = "Python 3.15.1"
+.venv/bin/python -I -B tests/test_track20_dispatch.py -v
 export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
 driver=tests/verify_track20_occupancy.py
 bash tests/interop/record_parity.sh "$evidence/occupancy.json" stdout \
