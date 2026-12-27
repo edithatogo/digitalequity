@@ -222,6 +222,7 @@ def verify(root):
                 formal_evsi_qualified=False, scientific_admission=False, publication_authorised=False,
                 source_sha256={str(path.relative_to(ROOT)): native.file_digest(path)
                                for path in (Path(au.__file__), Path(native.__file__), native.EXCHANGE_SCHEMA,
+                                            Path(native.ipc.__file__),
                                             Path(__file__).resolve(), Path(checks.__file__), STAGE)})
 
 

@@ -129,6 +129,7 @@ It does not qualify native Parquet exchange or grant research use.
 
 ## What crosses the process boundary
 
+The [typed Arrow reader](../frontier/provider_ipc.py) is shared with Dapane.
 Both directions use the [version 1 manifest](../frontier/voiage-exchange.schema.json)
 followed by one line feed and an Arrow IPC stream. The consumer validates
 each manifest against JSON Schema 2020-12. The isolated worker reconstructs
