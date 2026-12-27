@@ -85,6 +85,7 @@ CONTINUATION_TESTS = (
     "test_study06.py",
     "test_track23_percolation_robust_voi.py",
     "test_study05.py",
+    "test_track23_credal_information.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
