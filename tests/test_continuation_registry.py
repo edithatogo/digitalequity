@@ -1694,7 +1694,16 @@ class PublicReceiptTests(unittest.TestCase):
         # The ED exercise now also loads a synthetic workbook with the locked reader.
         clause = b'if name == "gp_billing" else ()'
         self.assertEqual(before.count(clause), 1)
-        self.assertEqual((BASE.parent / harness).read_bytes(),
+        # The spatial comparison adds one independently bound plan test.
+        current = (BASE.parent / harness).read_bytes()
+        start = b'    def test_spatial_reference_uses_the_existing_numerical_lock(self):'
+        stop = b'    def test_public_support_uses_only_offline_fixtures_in_continuation(self):'
+        self.assertEqual(current.count(start), 1)
+        self.assertEqual(current.count(stop), 1)
+        case = current[current.index(start):current.index(stop)]
+        self.assertEqual(hashlib.sha256(case).hexdigest(),
+                         "f2669fcb539e92e487a468b6445e30c4c147f850873e876b3fa9f79b94d01d58")
+        self.assertEqual(current.replace(case, b"", 1),
                          before.replace(clause, b'if name in ("gp_billing", "ed_activity") else ()'))
         for name in ("tools/medallion_python.py", "src/main.rs"):
             read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)

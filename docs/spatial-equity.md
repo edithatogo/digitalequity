@@ -35,7 +35,8 @@ supplied. This exercise does not estimate them, integrate over uncertainty
 or give posterior credible intervals. For the dense benchmark, limit each
 connected component to 64 vertices. Solve the likelihood score using
 `f=Cv`, where `v=y−np`, and damp Newton steps against the penalised
-log likelihood. Failure to converge stops the calculation.
+log likelihood. A non-finite linear system,
+non-finite solution or failure to converge stops the calculation.
 
 ## Support and disclosure
 
@@ -55,6 +56,14 @@ and zero denominators from genuine zero events. Exclude ILOC and IARE
 from the fit, regardless of the technical CARE receipt indicator.
 A receipt shape cannot grant real approval.
 
+The fixture accepts only `area_id`, `parent_id`, `observed_count`,
+`population`, `country_code` (AU), `synthetic` (true), `suppressed`,
+`value_status` and the geography, vintage and hold fields listed
+below. Original invented examples may omit `synthetic`. Refuse other
+fields, including alternative status labels such as `epistemic_class`,
+even when a second label would describe the cell as observed.
+A held label on a parent cannot be discarded while fitting its children.
+
 A missing vintage denotes an unspecified fixture vintage. If one area
 declares a vintage, all others at that level must declare the same one.
 `vintage`, `geography_vintage` and `boundary_vintage` must agree when
@@ -62,7 +71,10 @@ combined. The level defaults to SA2 for the original examples. Explicit
 `geography_level` and `geography_type` must agree. Supplied population
 and event totals of an eligible parent must match its children.
 A held parent is never checked by subtraction. An explicit total on a
-held branch withholds every child of that branch.
+held branch withholds every child of that branch. Each area and
+rollup distinguishes a general `held` flag from `suppressed`, which
+marks only primary or complementary suppression. The `value_status`
+records the reason for a hold. All held rates are null.
 
 The receipt shape check is reported separately. A populated receipt
 cannot lift a hold or admit a protected area to the model. The optional flags

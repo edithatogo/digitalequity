@@ -30,8 +30,10 @@ def _solve_linear(matrix: list[list[float]], rhs: list[float]) -> list[float]:
     """Solve Ax = b via Gaussian elimination with partial pivoting."""
     n = len(rhs)
     aug = [list(matrix[i]) + [rhs[i]] for i in range(n)]
+    _require(all(math.isfinite(x) for row in aug for x in row), "non-finite linear system")
     for col in range(n):
         pivot = max(range(col, n), key=lambda r: abs(aug[r][col]))
+        _require(math.isfinite(aug[pivot][col]), "non-finite elimination pivot")
         _require(abs(aug[pivot][col]) > 1e-12, "singular design matrix")
         aug[col], aug[pivot] = aug[pivot], aug[col]
         diag = aug[col][col]
@@ -43,14 +45,21 @@ def _solve_linear(matrix: list[list[float]], rhs: list[float]) -> list[float]:
     for i in range(n - 1, -1, -1):
         val = aug[i][n] - sum(aug[i][j] * x[j] for j in range(i + 1, n))
         x[i] = val / aug[i][i]
+        _require(math.isfinite(x[i]), "non-finite solution")
     return x
 
 
 _HOLDS = ("care_governed_stratum", "care_public_promotion_hold", "public_promotion_hold")
+_SUPPORT_FIELDS = {
+    *_HOLDS, "suppressed", "value_status", "country_code", "synthetic", "population",
+    "geography_type", "geography_level", "vintage", "geography_vintage", "boundary_vintage",
+}
+_AREA_FIELDS = _SUPPORT_FIELDS | {"area_id", "parent_id", "observed_count"}
 
 
 def _support_keys(row):
     """Read the supplied geography once. Do not infer a real boundary."""
+    _require(row.get("synthetic", True) is True, "expected a synthetic fixture")
     _require(row.get("country_code", "AU") == "AU", "expected Australian support")
     _require(all(type(row.get(key, False)) is bool for key in (*_HOLDS, "suppressed")),
              "hold flags must be boolean")
@@ -67,6 +76,7 @@ def _hierarchy(areas, adjacency):
     """Build the declared tree before reading counts or forming graph components."""
     by_id, levels, parent, children, vintages = {}, {}, {}, {}, {}
     for area in areas:
+        _require(area.keys() <= _AREA_FIELDS, "unknown area field or conflicting status metadata")
         key = area.get("area_id")
         level, vintage = _support_keys(area)
         _require(isinstance(key, str) and key.strip() == key and key and key not in by_id,
@@ -291,7 +301,8 @@ def bym2_smooth(
 
     for key, weights, size in _parent_weights(children, levels, by_id, held, cells):
         rates[key] = math.fsum(rates[k] * w for k, w in weights.items()) / size
-    rollups = {k: dict(suppressed=k in held, child_count=len(children[k]),
+    masked = {k for k, reason in held.items() if reason in ("suppressed", "complementary_suppressed")}
+    rollups = {k: dict(suppressed=k in masked, held=k in held, child_count=len(children[k]),
                        smoothed_rate=rates.get(k), geography_level=levels[k],
                        value_status=held.get(k, "submitted_children_only"))
                for k in sorted(children)}
@@ -299,7 +310,7 @@ def bym2_smooth(
     for key, area in by_id.items():
         row = dict(area_id=key, geography_level=levels[key], parent_id=area.get("parent_id"),
                    geography_vintage=vintages[levels[key]],
-                   suppressed=held.get(key) in ("suppressed", "complementary_suppressed"),
+                   suppressed=key in masked, held=key in held,
                    value_status=held.get(key, "submitted_children_only" if key in children else "observed"),
                    observed_rate=None, smoothed_rate=rates.get(key),
                    epistemic_class="suppressed_held" if key in held else EPISTEMIC_CLASS)

@@ -314,7 +314,6 @@ class ConditionalSpatialTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 sed.bym2_smooth(self.pair, self.edges, **kwargs)
 
-
     def test_covariance_requires_a_declared_connected_component(self):
         for keys, graph in [
             ([], {}), (["x"], {"x": ["x"]}), (["x", "x"], {"x": []}),
@@ -389,6 +388,45 @@ class ConditionalSpatialTests(unittest.TestCase):
         self.assertIsNone(zero["global_rate"])
         self.assertEqual(zero["areas"][0]["value_status"], "zero_population")
         self.assertTrue(zero["public_promotion_hold"])
+
+    def test_overflow_in_a_finite_prior_is_not_convergence(self):
+        # The reciprocal precision is finite. At the initial fit the
+        # scalar Jacobian for either island is 1 + 2.5/tau, which overflows.
+        with self.assertRaisesRegex(ValueError, "non-finite"):
+            sed.bym2_smooth(self.pair, {}, tau=1e-308)
+
+    def test_area_and_rollup_show_the_same_reason_for_a_hold(self):
+        parent = dict(area_id="region", geography_level="SA2")
+        for reason, flags in [
+            ("missing", {"value_status": "missing"}),
+            ("not_licensed", {"value_status": "not_licensed"}),
+            ("care_held", {"care_governed_stratum": True}),
+            ("promotion_held", {"public_promotion_hold": True}),
+            ("suppressed", {"suppressed": True}),
+            ("complementary_suppressed", {"value_status": "complementary_suppressed"}),
+        ]:
+            with self.subTest(reason=reason):
+                result = sed.bym2_smooth(self.pair + [{**parent, **flags}], self.edges)
+                for row in (result["areas"][2], result["parent_rollups"]["region"]):
+                    self.assertIs(row["held"], True)
+                    self.assertEqual(row["value_status"], reason)
+                    self.assertEqual(row["suppressed"], reason in ("suppressed", "complementary_suppressed"))
+                    self.assertIsNone(row["smoothed_rate"])
+                self.assertTrue(result["public_promotion_hold"])
+
+    def test_no_conflicting_classification_or_observed_alias_is_ignored(self):
+        parent = dict(area_id="region", geography_level="SA2")
+        for change in ({"epistemic_class": "suppressed"}, {"epistemic_class": "suppressed_held"},
+                       {"epistemic_class": "observed", "suppressed": True},
+                       {"observed": True}, {"status": "not_licensed"}, {"care_required": True},
+                       {"synthetic": False}, {"synthetic": 1}):
+            with self.subTest(change=change):
+                for rows in ([{**self.pair[0], **change}, self.pair[1]],
+                             self.pair + [{**parent, **change}]):
+                    with self.assertRaises(ValueError):
+                        sed.bym2_smooth(rows, self.edges)
+        declared = sed.bym2_smooth([dict(r, synthetic=True) for r in self.pair], self.edges)
+        self.assertEqual(declared, sed.bym2_smooth(self.pair, self.edges))
 
 
 if __name__ == "__main__":
