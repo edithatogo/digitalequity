@@ -125,6 +125,65 @@ class EditionLayoutTests(unittest.TestCase):
                 self.assertFalse(info["structure_match"])
                 self.assertNotIn("secret", str(info))
 
+    def test_reject_workbook_ambiguity_before_normalization_and_suppress_diagnostics(self):
+        from contextlib import redirect_stderr, redirect_stdout
+        from io import BytesIO, StringIO
+        from unittest.mock import patch
+        from zipfile import ZipFile
+        import openpyxl
+        from tools import verify_ed_layouts as check
+
+        names = ["x" + str(i) for i in range(15)]
+
+        def build(value="private", date=False):
+            book = openpyxl.Workbook()
+            book.active.append(names)
+            book.active.append(["a", "b", "Dec-22", value, *(["x"] * 11)])
+            if date:
+                book.active["D2"].number_format = "yyyy-mm-dd"
+            out = BytesIO()
+            book.save(out)
+            book.close()
+            return out.getvalue()
+
+        valid = build()
+
+        def replace(before, after):
+            out = BytesIO()
+            with ZipFile(BytesIO(valid)) as source, ZipFile(out, "w") as dest:
+                for member in source.namelist():
+                    data = source.read(member)
+                    if member == "xl/worksheets/sheet1.xml":
+                        self.assertEqual(data.count(before), 1)
+                        data = data.replace(before, after)
+                    dest.writestr(member, data)
+            return out.getvalue()
+
+        cell = b'<c r="C2" t="inlineStr"><is><t>Dec-22</t></is></c>'
+        bad = b'<c r="C2" t="inlineStr"><is><t>private</t></is></c>'
+        with patch.object(check.ed, "HEADER", check.files.digest(",".join(names).encode())):
+            self.assertTrue(check.describe("2022Q4", valid)["structure_match"])
+            for reason, raw in {
+                "date": build(8742348912, date=True),
+                "formula": build('="private"'),
+                "error": build("#REF!"),
+                "duplicate": replace(cell, bad + cell),
+                "wrong-row": replace(cell, cell.replace(b"C2", b"C3")),
+                "noncanonical-row": replace(b'<row r="2">', b'<row r="2.0">'),
+                "duplicate-row": replace(b'<row r="2">', b'<row r="2">' + bad + b'</row><row r="2">'),
+                "disordered": replace(cell, bad.replace(b"C2", b"DY2") + cell),
+                "error-label": replace(cell, b'<c r="C2" t="e"><v>Dec-22</v></c>'),
+                "double-value": replace(cell, b'<c r="C2" t="str"><v>Dec-22</v><v>private</v></c>'),
+                "mixed-types": replace(cell, cell.replace(b"</c>", b"<v>private</v></c>")),
+            }.items():
+                with self.subTest(reason=reason), redirect_stderr(StringIO()) as err, redirect_stdout(StringIO()) as out:
+                    result = check.describe("2022Q4", raw)
+                    self.assertEqual((err.getvalue(), out.getvalue()), ("", ""))
+                    self.assertFalse(result["structure_match"])
+                    self.assertEqual(result["error"], "workbook_structure")
+                    self.assertNotIn("8742348912", str(result))
+                    self.assertNotIn("private", str(result))
+
     def test_parse_only_after_seven_exact_replays(self):
         from tools import verify_ed_layouts as check
         from unittest.mock import patch

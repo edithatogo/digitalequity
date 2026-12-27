@@ -2,12 +2,16 @@
 """Recheck four fixed Queensland ED layouts in the trusted acquisition job."""
 from __future__ import annotations
 
+from contextlib import redirect_stderr, redirect_stdout
 import csv
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
+import warnings
+from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +76,76 @@ def columns(report, rows, period):
     return report
 
 
+SHEET = "xl/worksheets/sheet1.xml"
+NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+def literal_sheet(raw):
+    """Check the stored coordinates and values before a reader can collapse them."""
+    from openpyxl.utils import get_column_letter
+
+    root = ET.fromstring(raw)
+    data, = root.findall(NS + "sheetData")
+    if (root.tag != NS + "worksheet" or root.find(".//" + NS + "mergeCells") is not None
+            or root.find(".//" + NS + "f") is not None or len(data) > 8193):
+        raise ValueError("worksheet layout")
+    positions = {get_column_letter(i): i for i in range(1, 129)}
+    cells = 0
+    for i, row in enumerate(data, 1):
+        if row.tag != NS + "row" or row.get("r") != str(i):
+            raise ValueError("row order")
+        previous = 0
+        for cell in row:
+            cells += 1
+            address = re.fullmatch(r"([A-Z]{1,2})([1-9][0-9]{0,3})", cell.get("r", ""))
+            if (cell.tag != NS + "c" or not address or address[2] != str(i)
+                    or positions.get(address[1], 0) <= previous):
+                raise ValueError("cell order")
+            previous = positions[address[1]]
+            kind = cell.get("t", "n")
+            if kind not in {"n", "s", "str", "inlineStr", "b", "d"} or len(cell) > 1:
+                raise ValueError("literal cells only")
+            if len(cell) == 0:
+                if kind not in {"n", "inlineStr"}:
+                    raise ValueError("missing literal")
+                continue
+            value = cell[0]
+            if kind == "inlineStr":
+                if (value.tag != NS + "is" or len(value) != 1
+                        or value[0].tag != NS + "t" or len(value[0])):
+                    raise ValueError("inline text")
+            elif (value.tag != NS + "v" or len(value)
+                  or (kind == "s" and not re.fullmatch(r"0|[1-9][0-9]*", value.text or ""))
+                  or (kind == "b" and value.text not in {"0", "1"})):
+                raise ValueError("literal value")
+    if (sum(1 for _ in root.iter(NS + "row")) != len(data)
+            or sum(1 for _ in root.iter(NS + "c")) != cells):
+        raise ValueError("out of place data")
+
+
+def workbook_layout(report, raw, period):
+    from openpyxl import load_workbook
+
+    if not files.shape("XLSX", raw):
+        return {**report, "error": "container"}
+    with ZipFile(BytesIO(raw)) as archive:
+        items = archive.infolist()
+        if len(items) > 128 or sum(x.file_size for x in items) > 16 * 1024 * 1024:
+            return {**report, "error": "workbook_limit"}
+        literal_sheet(archive.read(SHEET))
+    book = load_workbook(BytesIO(raw), read_only=True, data_only=False, keep_links=False)
+    try:
+        if len(book.sheetnames) != 1 or len(book.worksheets) != 1:
+            return {**report, "error": "multiple_or_missing_sheets"}
+        sheet = book.worksheets[0]
+        if sheet.sheet_state != "visible" or sheet._worksheet_path != SHEET:
+            return {**report, "error": "hidden_or_unchecked_sheet"}
+        sheet.reset_dimensions()
+        return columns(report.copy(), sheet.iter_rows(values_only=True), period)
+    finally:
+        book.close()
+
+
 def describe(period, raw):
     """Record only structural facts. A period string in column three is a diagnostic."""
     if period not in MONTHS:
@@ -98,26 +172,15 @@ def describe(period, raw):
         except (csv.Error, ValueError):
             return {**report, "error": "csv_structure"}
 
-    from openpyxl import load_workbook
-
-    if not files.shape("XLSX", raw):
-        return {**report, "error": "container"}
-    with ZipFile(BytesIO(raw)) as archive:
-        items = archive.infolist()
-        if len(items) > 128 or sum(x.file_size for x in items) > 16 * 1024 * 1024:
-            return {**report, "error": "workbook_limit"}
     try:
-        book = load_workbook(BytesIO(raw), read_only=True, data_only=False, keep_links=False)
-        try:
-            if len(book.sheetnames) != 1 or len(book.worksheets) != 1:
-                return {**report, "error": "multiple_or_missing_sheets"}
-            sheet = book.worksheets[0]
-            if sheet.sheet_state != "visible":
-                return {**report, "error": "hidden_sheet"}
-            sheet.reset_dimensions()
-            return columns(report, sheet.iter_rows(values_only=True), period)
-        finally:
-            book.close()
+        # Even a recoverable diagnostic may identify a cell or include its value.
+        with (warnings.catch_warnings(), redirect_stderr(StringIO()) as err,
+              redirect_stdout(StringIO()) as out):
+            warnings.simplefilter("error")
+            result = workbook_layout(report, raw, period)
+            if err.tell() or out.tell():
+                raise ValueError("unexpected reader output")
+            return result
     except Exception:
         return {**report, "error": "workbook_structure"}
 

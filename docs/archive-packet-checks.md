@@ -431,8 +431,12 @@ all table reads. The original first-seen flags remain in `observations`.
 Only `all_seven_reproduced` reports whether this run matched the earlier
 observations, including the three failed CSV checks.
 
-Use the locked workbook reader, one visible worksheet and literal cells
-with formulas left unevaluated. Reject a directory with more than 128
+Use the locked workbook reader and one visible, unmerged worksheet.
+Check coordinates in the stored XML before reading any rows. Require
+consecutive row numbers and unique columns in increasing order within
+their own row. Accept only literal cells. Reject formulas, error cells,
+ambiguous values and workbook warnings. Suppress diagnostic text from
+the reader. Reject a directory with more than 128
 entries or 16 MiB in uncompressed members. For CSVs require strict UTF-8,
 an optional initial byte-order mark and a single LF or CRLF header line
 with at most 8,192 bytes before the terminator. Limit each table to
@@ -448,7 +452,10 @@ qualify. Report any extra empty columns to the right of a matching
 header only if every row also carries the same empty padding. Padding
 still fails the check. Do not truncate, rename or fill columns.
 
-Require four complete structural matches for a passing job. Release
+Require four complete structural matches for a passing job. Expect a
+failure on the frozen inputs. All three CSVs failed the earlier check,
+which already required a 15-field header. This stricter comparison can
+diagnose the disagreement while preserving those earlier failures. Release
 no rows, cell values, headers, workbook names, links, counts of patients
 or reporting-unit identifiers. A structural match cannot establish
 vintage, reporting coverage, absence of suppression, rights for new uses,
