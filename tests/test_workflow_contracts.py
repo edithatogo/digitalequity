@@ -752,6 +752,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                         "tools/ed_activity.py",
                         "tools/edition_bytes.py",
                         "conductor/verification/track22-ed-files-20261226/decision.json",
+                        "conductor/verification/track22-ed-layouts-20261227/decision.json",
                         "requirements-description.txt"):
             self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
         layouts, = [s for s in steps if "tools/verify_ed_layouts.py" in s.get("run", "")]

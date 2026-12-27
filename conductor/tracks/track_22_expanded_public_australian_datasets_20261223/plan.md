@@ -85,8 +85,18 @@ Status: **in_progress** (public-data-first, Australia-only).
     Only the workbook directory passed. Verify earlier layouts,
     reporting periods and reporting units before considering any
     attendance measure. Preserve the calibration hold.
-  - [~] Reproduce the seven exact responses and check the
+  - [x] Reproduce the seven exact responses and check the
     [older table layouts](../../../docs/archive-packet-checks.md#earlier-table-layouts).
     Compare header structure and third-field period labels separately.
     No data values, reporting-unit identifiers or attendance totals
     may appear in the evidence.
+  - [!] Both [layout checks](../../verification/track22-ed-layouts-20261227/README.md)
+    failed. Each CSV had 16 named columns and the expected literal
+    period labels. The workbook had 15 columns but failed both header
+    and period checks. Do not remove fields or assume equivalent
+    definitions, periods or reporting units.
+  - [~] After reproducing the retained layout checks exactly, compare
+    the three complete CSV headers. Test whether their first five
+    positions survive an ordered, one-field difference against the
+    locked header. Check the workbook period representation separately.
+    Do not edit any table or promote a comparison into a mapping.
