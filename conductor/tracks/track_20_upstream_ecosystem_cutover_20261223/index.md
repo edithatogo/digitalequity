@@ -6,7 +6,9 @@ The [Dapane CLI](../../../docs/dapane-runtime.md) supplies cost ledgers,
 interval schedules, activity funding and discounted scenarios.
 [Voiage](../../../docs/voiage-runtime.md) supplies distributional,
 heterogeneity and gate calculations. Preserve the pinned test references
-and all empirical holds. Check the [plan](./plan.md) for other consumers.
+and all empirical holds. The [two consumer checks](../../verification/track20-worker-exchanges-20261227/README.md)
+cover the Voiage worker and the local Dapane bridge. Check the
+[plan](./plan.md) for other consumers.
 Slice 3 has [extended comparisons](../../verification/track20-extended-comparisons-20261227/README.md)
 for household simulation, separate test rates and sensitivity intervals.
 Causal and economic admission remain on hold. The providers differ on
