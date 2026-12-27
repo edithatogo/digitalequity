@@ -1505,6 +1505,8 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "frontier/outer_holdouts.py",
+            "tests/verify_study04_holdouts.py",
             "frontier/grouped_hinges.py",
             "tests/test_study04.py",
             "tests/verify_study04_fits.py",
@@ -2723,6 +2725,19 @@ class PublicReceiptTests(unittest.TestCase):
 '''
         self.assertEqual(current_driver.count(study04_fits), 1)
         current_driver = current_driver.replace(study04_fits, b"", 1)
+        study04_holdouts = b'''        checks.append(Check(
+            "estimator/study04-holdouts",
+            (*python, str(root / "tests/verify_study04_holdouts.py")),
+            ("estimator/python-dependencies",),
+            ("tests/verify_study04_holdouts.py",
+             "frontier/outer_holdouts.py",
+             "frontier/grouped_hinges.py",
+             "frontier/quasi_experimental_frontier.py",),
+            environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
+        ))
+'''
+        self.assertEqual(current_driver.count(study04_holdouts), 1)
+        current_driver = current_driver.replace(study04_holdouts, b"", 1)
         self.assertEqual(current_driver.count(extension), 1)
         readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
         self.assertEqual(current_driver.count(readers), 1)

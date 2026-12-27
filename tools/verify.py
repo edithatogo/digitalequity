@@ -301,6 +301,16 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
              "frontier/quasi_experimental_frontier.py",),
             environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
         ))
+        checks.append(Check(
+            "estimator/study04-holdouts",
+            (*python, str(root / "tests/verify_study04_holdouts.py")),
+            ("estimator/python-dependencies",),
+            ("tests/verify_study04_holdouts.py",
+             "frontier/outer_holdouts.py",
+             "frontier/grouped_hinges.py",
+             "frontier/quasi_experimental_frontier.py",),
+            environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
+        ))
     if "continuation" in profiles:
         checks.append(locked_python("continuation", "requirements-description.txt"))
         checks += [test("continuation", name, ("continuation/python-dependencies",) if name in

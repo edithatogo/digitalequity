@@ -33,9 +33,11 @@ by the presence of a working example.
   with invented Access scores. Keep the linear model, all eligible
   and rejected decile models, training-only knots, validation support
   and equal-area loss. Verify portable predictions separately.
-- [ ] Verify the separate jurisdiction and temporal comparisons only
-  after checking the training procedure. No longitudinal Access
-  series is admitted for the [Study 04 protocol](../track_25_research_execution_and_manuscripts_20261223/portfolio/study-04.md).
+- [~] Verify [jurisdiction and year holdouts](../../../docs/outer-holdouts.md)
+  on invented panels. Compare the same observations, report missing
+  support and test the descriptive stability rule. Preserve the
+  empirical and publication holds. No longitudinal Access series
+  is admitted for the [Study 04 protocol](../track_25_research_execution_and_manuscripts_20261223/portfolio/study-04.md).
 
 ## Slice 2 — `TRACK-23-PR-2`: Continuous-Dose & Staggered DiD with Spillovers
 - [ ] Implement `moderndid` + HonestDiD using RRL 3G-only reliance for the

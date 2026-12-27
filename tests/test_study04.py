@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from frontier import grouped_hinges as group
+from frontier import outer_holdouts as outer
 
 
 class GroupedHinges(unittest.TestCase):
@@ -163,6 +164,179 @@ class GroupedHinges(unittest.TestCase):
                        dict(context=None), dict(access=F(1, 10**400))):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 group.export(model, [check._replace(**change)])
+
+
+class OuterHoldouts(unittest.TestCase):
+    @staticmethod
+    def panel(n=10):
+        areas, cells = [], []
+        for i in range(n):
+            areas.append(outer.Area(i, i % 5, i % 11, 14, i, -1))
+            for t in range(4):
+                cells.append(outer.Cell(i, 2024 + t, 2 * i, 100 + i + t))
+        return areas, cells
+
+    def test_latest_consecutive_releases_and_locked_denominators(self):
+        a, c = self.panel()
+        releases = [2027, 2017, 2022, 2025, 2020, 2018, 2024, 2019, 2026, 2029]
+        frame = outer.freeze(releases, a, c)
+        self.assertEqual(frame.years, (2024, 2025, 2026, 2027))
+        self.assertEqual(frame, outer.freeze(reversed(releases), a[::-1], c[::-1]))
+        self.assertEqual(len(frame.rows), 40)
+        self.assertEqual(frame.areas[4].unscored, 4)
+        self.assertEqual(frame.areas[4].residual, -1)
+        self.assertEqual(frame.rows[16], group.Row(4, 4, 0, 8, F(2, 7), 104))
+        self.assertEqual(len(frame.coverage), 20)
+        self.assertTrue(all(x.total == x.eligible == x.balanced == 2 for x in frame.coverage))
+        self.assertFalse(frame.exclusions)
+        for bad in ([1, 2, 4, 5, 6], [2024, 2025, 2026, True], releases + [2025]):
+            with self.assertRaises(ValueError):
+                outer.freeze(bad, a, c)
+
+    def test_exclusions_reduce_support_across_all_four_years(self):
+        a, c = self.panel()
+        a[0] = a[0]._replace(scored=0, unscored=20)
+        c[4] = c[4]._replace(outcome=None)
+        c[8] = c[8]._replace(access=None, compatible=False)
+        del c[15]
+        frame = outer.freeze(range(2024, 2028), a, c)
+        self.assertEqual(len(frame.rows), 24)
+        self.assertEqual({r.area for r in frame.rows}, set(range(4, 10)))
+        self.assertEqual(len(frame.exclusions), 7)
+        self.assertIn((0, 2026, ("context",)), frame.exclusions)
+        self.assertIn((1, 2024, ("outcome",)), frame.exclusions)
+        self.assertIn((2, 2024, ("definition", "access")), frame.exclusions)
+        self.assertIn((3, 2027, ("missing",)), frame.exclusions)
+        self.assertEqual(sum(x.eligible for x in frame.coverage), 33)
+        self.assertEqual(sum(x.balanced for x in frame.coverage), 24)
+        self.assertIsNone(frame.areas[0].share)
+        self.assertEqual(frame.areas[0].unscored, 20)
+
+    def test_roster_refuses_changed_or_duplicate_support(self):
+        a, c = self.panel()
+        years = range(2024, 2028)
+        for bad in ([a[0]] + a, [], [a[0]._replace(jurisdiction=True)] + a[1:],
+                    [a[0]._replace(below=15)] + a[1:], [a[0]._replace(scored=None)] + a[1:],
+                    [a[0]._replace(unscored=-1)] + a[1:], [a[0]._replace(residual=False)] + a[1:]):
+            with self.assertRaises(ValueError):
+                outer.freeze(years, bad, c)
+        for bad in (c + [c[2]], [c[0]._replace(number=12)], [c[0]._replace(start=2028)],
+                    [c[0]._replace(access=101)], [c[0]._replace(access=False)],
+                    [c[0]._replace(outcome=-1)], [c[0]._replace(compatible=1)]):
+            with self.assertRaises(ValueError):
+                outer.freeze(years, a, bad)
+        a[0] = outer.Area(0, 0, None, None, None, None)
+        self.assertIsNone(outer.freeze(years, a, c).areas[0].share)
+
+    def test_anchors_count_same_sign_once_per_fit_and_include_empty_fits(self):
+        def fit(*pairs):
+            return group.Fit(tuple(x for x, _ in pairs), (1, 1, 1, 1, *(b for _, b in pairs)), 0)
+
+        models = {0: fit((30, 1)), 1: fit((25, 1), (31, 2)), 2: fit((29, -2), (35, 1)),
+                  3: fit((32, 0)), 4: fit((30, -1)), 5: fit()}
+        anchors = outer._anchors(models)
+        self.assertEqual(len(anchors), 6)
+        self.assertEqual(anchors[0], outer.Anchor(0, 30, 1, (0, 1, 2)))
+        self.assertEqual(anchors[-1], outer.Anchor(4, 30, -1, (2, 4)))
+        self.assertNotIn(3, {a.group for a in anchors})
+        self.assertFalse(outer._stable(models, anchors, -1, [-1] * 6))
+        enough = {g: models[g] for g in range(4)}
+        yes = outer._anchors(enough)
+        self.assertTrue(outer._stable(enough, yes, -1, [-1, -1, -1, 1]))
+        self.assertFalse(outer._stable(enough, yes, -1, [-1, -1, 0, 0]))
+        self.assertFalse(outer._stable(enough, yes, 0, [-1] * 4))
+        self.assertIsNone(outer._stable(enough, yes, None, [-1, -1, -1, None]))
+
+    def test_frozen_roster_also_detects_changes_to_excluded_cells(self):
+        a, c = self.panel(40)
+        years = range(2024, 2028)
+        c[0] = c[0]._replace(outcome=None)
+        frozen = outer.freeze(years, a, c)
+        changed = c.copy()
+        changed[3] = c[3]._replace(access=23)
+        with self.assertRaisesRegex(ValueError, "record changed"):
+            outer.compare(years, a, changed, locked=frozen)
+
+    def test_errors_use_identical_areas_and_keep_violations_separate(self):
+        points = (outer.Prediction(0, 0, 3, 5, 15, 13, 17, True, False),
+                  outer.Prediction(1, 0, 3, 7, 10, 14, 13, True, True),
+                  outer.Prediction(2, 1, 3, 8, 10, 13, 11, True, True),
+                  outer.Prediction(3, 1, 3, 12, 10, 9, 5, False, False),
+                  outer.Prediction(0, 0, 0, 2, 99, 0, 0, False, False))
+        scores = outer._scores(points, (0, 1))
+        self.assertEqual(scores["primary"][None], outer.Loss(3, 3, 2, -1))
+        self.assertEqual(scores["primary"][0], outer.Loss(2, 3, F(5, 2), F(-1, 2)))
+        self.assertEqual(scores["squared"][None], outer.Loss(3, F(29, 3), F(14, 3), -5))
+        self.assertEqual(scores["central"][None], outer.Loss(2, F(7, 2), 2, F(-3, 2)))
+        self.assertEqual(scores["outside"][1], outer.Loss(1, 1, 5, 4))
+        self.assertEqual(scores["outside"][0], outer.Loss(0, None, None, None))
+        self.assertEqual(scores["spatial"][0]["outside"][None], outer.Loss(1, 99, 99, 0))
+        self.assertEqual(scores["spatial"][1]["in_range"][None].n, 0)
+        held = outer._scores(points[:2] + points[3:], (0, 1))
+        self.assertIsNone(held["primary"][None].delta)
+        self.assertEqual(held["primary"][None].n, 2)
+        self.assertIsNone(held["squared"][None].delta)
+        self.assertIsNone(held["central"][None].delta)
+        self.assertEqual(held["primary"][0].linear, 3)
+
+    @staticmethod
+    def threshold_panel():
+        a, c = OuterHoldouts.panel(65)
+        cells = []
+        for cell in c:
+            x = 5 * (cell.number // 5)
+            y = 600 - x + 2 * a[cell.number].share + 3 * (cell.start - 2024) + 6 * max(0, x - 30)
+            cells.append(cell._replace(access=x, outcome=y))
+        return a, cells
+
+    def test_nested_temporal_comparison_and_holds(self):
+        areas, cells = self.threshold_panel()
+        years = range(2024, 2028)
+        frame = outer.freeze(years, areas, cells)
+        report = outer.compare(years, areas, cells, locked=frame)
+        self.assertTrue(report["synthetic"] and report["public_promotion_hold"])
+        self.assertFalse(report["publication_authorised"] or report["empirical_admission"])
+        self.assertFalse(report["care_approval"] or report["causal_threshold"])
+        self.assertEqual(report["epistemic_class"], "modelled_scenario")
+        self.assertEqual(len(report["predictions"]), 260)
+        self.assertEqual(report["scores"]["primary"][None].n, 65)
+        self.assertEqual(report["scores"]["primary"][None].selected, 0)
+        self.assertLess(report["scores"]["primary"][None].delta, 0)
+        self.assertEqual(report["scores"]["central"][None].n, 55)
+        self.assertEqual(report["scores"]["squared"][None].selected, 0)
+        self.assertEqual(len(report["anchors"]), 5)
+        self.assertTrue(report["stable"])
+        for g, record in report["training"].items():
+            self.assertEqual(record["winner"], (5,))
+            self.assertEqual(record["full"][5,].knots, (30,))
+            self.assertEqual(record["span"], (0, 60))
+            self.assertEqual(record["central"], (5, 55))
+            self.assertEqual(len(record["keys"]), 156)
+            self.assertTrue(all(i % 5 != g and t < 3 for i, t in record["keys"]))
+            self.assertEqual(len(record["folds"]), 4)
+            for item in [record, *record["folds"].values()]:
+                fits = item["fits"] if "fits" in item else item["full"]
+                self.assertEqual(len(fits), 46)
+                self.assertEqual(set(item["exports"]), {k for k, m in fits.items() if m})
+                self.assertTrue(all(spec["public_promotion_hold"] for spec in item["exports"].values()))
+
+        changed = [r._replace(outcome=r.outcome + 100, access=100) if r.start == 2027 and r.number % 5 == 0
+                   else r for r in cells]
+        with self.assertRaises(ValueError):
+            outer.compare(years, areas, changed, locked=frame)
+        held = outer.compare(years, areas, changed, locked=outer.freeze(years, areas, changed))
+        self.assertEqual(held["training"], report["training"])
+        self.assertIsNone(held["stable"])
+        self.assertIsNone(held["scores"]["primary"][None].delta)
+        self.assertEqual(held["scores"]["outside"][0].n, 13)
+        self.assertIsNone(held["scores"]["outside"][None].delta)
+
+    def test_outer_fit_stops_on_insufficient_or_singular_support(self):
+        a, c = self.panel()
+        years = range(2024, 2028)
+        for rows in ([r._replace(access=42) for r in c], [r for r in c if r.number % 5 != 3]):
+            with self.assertRaises(ValueError):
+                outer.compare(years, a, rows, locked=outer.freeze(years, a, rows))
 
 
 if __name__ == "__main__":
