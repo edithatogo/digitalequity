@@ -74,8 +74,48 @@ at every corner. Rebuild each study from its verified enclosure before
 comparing reports. Check both means and inequality indices, refuse
 Boolean parameters and test every other recognised label for each
 quadrant. The tests reject changes to the game, reference, holds,
-gross values, branch counts or welfare reports. These checks use
-constructed replies. A live provider comparison needs its own evidence.
+gross values, branch counts or welfare reports. The continuation checks use
+constructed replies. The comparison below requires the pinned builds.
+
+## Verified exchanges
+
+Both routes carry held Gold scenarios. For gross information the
+[consumer](../frontier/sequential_exchange.py) sends the two binary
+designs as a single Arrow IPC batch with one row per state. Its nine
+integer columns identify the study and state, prior mass, utilities
+under both actions and two pairs of signal weights. The [manifest](../frontier/sequential-exchange.schema.json)
+binds the locked provider, direction, row count and stream identity.
+A line feed separates it from the stream.
+
+The [Rust runner](../frontier/voiage_sequential.rs) checks the full
+reviewed stream and header before reading either study. It returns
+one row per prefix with the study and stage indices, branch count
+and three exact rational values in text. Check each row against the
+independent calculation. Change each of the 18 utility
+fields separately in a valid stream with an updated identity. The
+consumer must read the changed field and reject the result against
+its independent arithmetic. Costs and timing stay with the consumer.
+
+For distributional comparisons use the [isolated Voiage worker](voiage-runtime.md#what-crosses-the-process-boundary)
+and check each of the eight paired results against its own request.
+The provider installation, checkout and lock are checked separately.
+Neither method can establish probabilities for the payoff corners
+or the economic value of an intervention.
+
+The [transport tests](../tests/test_track23_sequential_exchange.py)
+need the locked Arrow and JSON Schema wheels in the
+[Paignia job](../.github/workflows/track20-dapane-discount-receiving.yml).
+Run them in the consumer with Python 3.15.1. The provider's Python
+installation stays separate at 3.15.2. For the Rust comparison use
+1.100.1, fetch both locked dependency sets before offline execution
+and keep the provider checkouts at the recorded revisions. Use the
+same job to run the complete comparison twice. The receipt covers
+the linked provider outputs, source identities, independent rational
+checks and refusal counts. Retain the original comparison logs.
+
+Revert the runner, schema, consumer, job, tests and current bindings
+together to withdraw the exchange. Keep the earlier software examples
+and their explicit tests.
 
 Use Python 3.15.1 and `make verify VERIFY_PROFILES=continuation` as
 described in the [verification guide](verification.md). Withdraw the
