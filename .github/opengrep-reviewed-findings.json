@@ -461,7 +461,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "e7fd6027dae55d198cb6db3ebe07f9cb1177c6d2c74bd41a9f8e77ba5b2448de"
+      "sha256": "63be9d4b12b6a03e6ace78a651265ab4f102d84042b5c490ae365b6dcb4fb358"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
@@ -514,6 +514,10 @@
     {
       "path": "tools/verify_seifa_sa2.py",
       "sha256": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe"
+    },
+    {
+      "path": "tools/verify_sentinel_guide.py",
+      "sha256": "028aae73d91b790c6fb1a7d9a498ee095e81e687b55b34e758a8ad771fb3d73a"
     }
   ],
   "findings": [

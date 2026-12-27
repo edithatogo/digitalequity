@@ -74,6 +74,7 @@ CONTINUATION_TESTS = (
     "test_seifa_sa2.py",
     "test_hospital_workforce.py",
     "test_rfds_references.py",
+    "test_sentinel_guide.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.

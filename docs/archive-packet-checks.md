@@ -391,6 +391,44 @@ redistribution and publication on hold. To withdraw, revert the selector,
 its driver and tests and the active verification bindings together. Keep
 the prior source locks and historical results unchanged.
 
+## Sentinel-2 water guide
+
+Select `dea-sentinel-guide` on trusted manual main. The
+[register](../conductor/sources.md#dea_water_sentinel_nrt--dea-water-observations-sentinel-2-near-real-time)
+describes an unvalidated near real-time product. The
+[reader](../tools/verify_sentinel_guide.py) first requires the exact
+[CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en)
+used in the Jasper protocol. A mismatch stops the check before the
+product request. The only other request is for the registered
+[Geoscience Australia guide](https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-sentinel-2-nrt/).
+Require direct HTTPS, HTTP 200 and at most 2 MiB for that guide.
+No links are followed.
+
+Require balanced markup, one matching product heading, a literal
+direct licence link in the page body and at least one of the six text
+indicators below. Reject common error and challenge messages. Keep
+words together across the reader's listed inline formatting tags and
+comments. Refuse unknown elements outside excluded sections, text
+outside the document, or a heading split by a block or line break.
+Check errors across blocks with punctuation and whitespace normalised.
+Require product phrases in a single text block or table cell. Record
+indicators separately.
+Look for “daily”, “14 March 2023”, “10 m”, “provisional”,
+“unvalidated” and “unknown accuracy”. Short month and metre variants
+are accepted. A word may be negated or describe a different edition.
+The reader checks markup, without rendering the page or interpreting
+the publisher's prose. Keep only response identities, request status,
+indicators and the limits on use. Compare both guides by size and
+SHA-256. A difference requires a fresh edition review.
+
+Matching legal text and a link cannot verify that the terms apply to
+an individual asset. Do not infer daily acquisitions or use these
+indicators to validate a flood extent. Check scene timing, common
+support, quality flags, uncertainty, attribution and allowed uses
+independently before any analysis. This route has no scene search,
+raster access, calibration, redistribution or publication step.
+Keep the original Jasper Landsat windows and failed checks intact.
+
 ## Jasper Landsat catalogue
 
 Select `dea-jasper` on the trusted manual workflow. The
