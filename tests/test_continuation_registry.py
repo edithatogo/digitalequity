@@ -1540,6 +1540,8 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "tests/test_track22_feeder.py",
+            "frontier/feeder_reliability.py",
             "tests/verify_track20_draw_enclosures.py",
             "tests/test_track20_draw_enclosures.py",
             "tests/verify_track20_perturbation.py",
@@ -2759,7 +2761,8 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_study06.py",\n'
                      b'    "test_track23_percolation_robust_voi.py",\n'
                      b'    "test_study05.py",\n'
-                     b'    "test_track23_credal_information.py",\n')
+                     b'    "test_track23_credal_information.py",\n'
+                     b'    "test_track22_feeder.py",\n')
         spatial_posterior = b'''        checks.append(Check(
             "estimator/spatial-posterior",
             (*python, str(root / "tests/test_track23_spatial_posterior.py")),
