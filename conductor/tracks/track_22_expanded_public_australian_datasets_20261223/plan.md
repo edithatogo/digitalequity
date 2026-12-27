@@ -85,11 +85,15 @@ Status: **in_progress** (public-data-first, Australia-only).
   Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
   for the Jasper quarter and three comparison periods first. Keep
   attendance estimates and calibration on hold.
-  - [~] Recheck the [registered Sentinel-2 water guide](../../../docs/archive-packet-checks.md#sentinel-2-water-guide)
+  - [!] Recheck the [registered Sentinel-2 water guide](../../../docs/archive-packet-checks.md#sentinel-2-water-guide)
     only after the locked CC BY 4.0 legal code matches. Compare editions,
     direct licence references and literal documentation indicators.
     Keep provisional coverage, accuracy, scene timing and the separate
     Landsat calendar unresolved. Do not request a raster or a catalogue.
+
+    [Both runs](../../verification/track22-sentinel-guide-20261227/README.md)
+    matched the legal code and received the same response. Neither
+    established the identity of the guide. Retain the two failures.
   - [!] Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)
     against the frozen primary and technical control windows. Keep missing
     imagery, pixel support, flood extent and calibration distinct.
