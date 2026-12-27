@@ -81,6 +81,10 @@ passing interop parity receipt verified).
     scheduler. Compare the entire native v2 Arrow log twice and stop
     protected records before scheduling. Keep cascade and valuation
     qualification separate.
+  - [~] Bind the native diary reader to the same reviewed manifest
+    and Arrow stream as the Python producer. Reject a different
+    population, protected status, run identity or trailing data before
+    dispatch. Retain the original event and replay fingerprints.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.

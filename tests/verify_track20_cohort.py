@@ -172,9 +172,46 @@ def event_schema():
     ])
 
 
+DIARY_RUN = "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a"
+EVENT_STREAM = "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338"
+NATIVE_REFUSALS = 9
+
+
+def diary_header(manifest):
+    header = encode(manifest).encode()
+    check(digest(header) == DIARY_RUN, "unexpected diary manifest")
+    return header
+
+
+def refuse_changed_diaries(binary, manifest, payload):
+    header = diary_header(manifest)
+
+    def packet(**changes):
+        return encode({**manifest, **changes}).encode() + b"\n" + payload
+
+    original = packet()
+    bad = [
+        ([DIARY_RUN], original),  # a caller cannot supply the identity
+        ([], packet(public_promotion_hold=True)),
+        ([], packet(publication_authorised=True)),
+        ([], packet(seed=42.0)),
+        ([], header + payload),
+        ([], original[:-1]),
+        ([], original + b"\x00"),
+        ([], original[:-1] + bytes([original[-1] ^ 1])),
+        ([], original + payload),
+    ]
+    check(len(bad) == NATIVE_REFUSALS, "diary refusal count")
+    for args, content in bad:
+        process = subprocess.run([binary, *args], input=content, capture_output=True)
+        check(process.returncode == 1 and not process.stdout
+              and process.stderr == b'Error: "unverified diary"\n', "diary refusal failed")
+
+
 def compare_events(raw, key, slots):
     import pyarrow as pa
 
+    check(key == DIARY_RUN and digest(raw) == EVENT_STREAM, "unexpected native diary response")
     result = pa.ipc.open_stream(raw).read_all()
     check(result.schema.equals(event_schema(), check_metadata=True) and result.num_rows == 300, "unexpected log")
     # All 100 agents are present at tick zero. Each hour ties break in insertion order.
@@ -209,8 +246,11 @@ def schedule_diary(population, diary, binary):
     spec = json.loads(DIARY_SCHEMA.read_bytes())
     Draft202012Validator.check_schema(spec)
     Draft202012Validator(spec).validate(manifest)
-    key = stamp(manifest)
-    raw = subprocess.check_output([binary, key], input=payload, env=dict(os.environ, POLARS_MAX_THREADS="1"))
+    header = diary_header(manifest)
+    refuse_changed_diaries(binary, manifest, payload)
+    raw = subprocess.check_output([binary], input=header + b"\n" + payload,
+                                  env=dict(os.environ, POLARS_MAX_THREADS="1"))
+    key = digest(header)
     return {"manifest_sha256": key, "stream_sha256": digest(raw), "replay_sha256": compare_events(raw, key, rows)}
 
 
@@ -327,8 +367,8 @@ def receipt():
         "kairos": {
             "revision": twin.KAIROS_PINNED_REVISION, "lock_sha256": kairos.LOCK_SHA256, "rustc": "1.99.1",
             "events": 300, "protected_scheduled": False, "schema": "kairo_ecs.event_log.v2",
-            "manifest_sha256": "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a",
-            "stream_sha256": "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338",
+            "native_refusals_per_replay": NATIVE_REFUSALS,
+            "manifest_sha256": DIARY_RUN, "stream_sha256": EVENT_STREAM,
             "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e",
         },
         "household_panels": 5, "cells_per_panel": 48, "integerisation_equivalent": False,

@@ -311,6 +311,25 @@ class MaintenanceProfileTests(unittest.TestCase):
                   self.assertRaises(ValueError)):
                 driver["expected_outputs"](bundle, cells)
 
+    def test_native_diary_manifest_is_the_exact_reviewed_projection(self):
+        import runpy
+
+        driver = verify.ROOT / "tests/verify_track20_cohort.py"
+        functions = runpy.run_path(str(driver))
+        schema = json.loads(functions["DIARY_SCHEMA"].read_bytes())
+        self.assertEqual(set(schema["required"]), set(schema["properties"]))
+        manifest = {name: item["const"] for name, item in schema["properties"].items()}
+        header = functions["diary_header"]
+        proof = functions["receipt"]()["kairos"]
+        self.assertEqual(hashlib.sha256(header(manifest)).hexdigest(), proof["manifest_sha256"])
+        self.assertEqual(proof["native_refusals_per_replay"], 9)
+        for field, value in (("seed", 42.0), ("agents", True), ("slots", 299),
+                             ("ipc_sha256", "0" * 64), ("public_promotion_hold", True),
+                             ("public_promotion_hold", 0), ("publication_authorised", True),
+                             ("population_sha256", "1" * 64), ("extra", "")):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "diary manifest"):
+                header({**manifest, field: value})
+
     def test_kairos_consumes_only_an_unheld_diary_with_exact_native_evidence(self):
         import runpy
 
@@ -340,7 +359,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertFalse(result["kairos"]["protected_scheduled"])
         with tempfile.TemporaryDirectory() as temp:
             candidate = Path(temp) / "bad.json"
-            for key, value in (("events", 299), ("protected_scheduled", 0), ("replay_sha256", "0" * 64),
+            for key, value in (("native_refusals_per_replay", 0), ("events", 299),
+                               ("protected_scheduled", 0), ("replay_sha256", "0" * 64),
                                ("revision", "f" * 40), ("rustc", "1.100.1")):
                 bad = dict(result, kairos={**result["kairos"], key: value})
                 candidate.write_text(json.dumps(bad, indent=2) + "\n")
