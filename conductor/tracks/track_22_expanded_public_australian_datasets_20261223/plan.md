@@ -71,11 +71,15 @@ Status: **in_progress** (public-data-first, Australia-only).
   Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
   - [!] All three Ergon requests timed out twice. Withhold estimates
     pending source, rights, denominator and readback review.
-- [~] Check the [RFDS Queensland service page](../../../docs/archive-packet-checks.md#queensland-aeromedical-retrieval)
+- [!] Check the [RFDS Queensland service page](../../../docs/archive-packet-checks.md#queensland-aeromedical-retrieval)
   for direct links to a Queensland retrieval summary referring to
   December 2023, Cyclone Jasper or the 2023–24 reporting year.
   No linked files, operational records or flight data are requested.
   Keep the event, denominator, geography and reuse decisions open.
+
+  [Both runs](../../verification/track22-rfds-references-20261227/README.md)
+  matched the same service page and found no direct PDF targets under
+  the specified rule. Neither verified a period summary.
 - [~] Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED
   public summaries to ground Cyclone Jasper twin calibration.
   Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
