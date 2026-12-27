@@ -1440,6 +1440,10 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/verify_adii_dashboard.py",
             "tools/verify_adii_references.py",
             "tools/verify_ed_editions.py",
+            "tools/verify_ed_layouts.py",
+            "tests/test_ed_activity.py", "tests/test_verification_harness.py",
+            "tools/ed_activity.py",
+            "conductor/verification/track22-ed-files-20261226/decision.json",
             "conductor/verification/track22-ed-labels-20261226/decision.json",
             "conductor/verification/track22-source-rechecks-20261226/preflights.json",
             "tools/adii_lga.py",
@@ -1540,8 +1544,16 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertTrue(evolved.issubset(record["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
-            if name not in evolved | {"tests/test_workflow_contracts.py", "tools/medallion_python.py", "src/main.rs"}
+            if name not in evolved | {"tests/test_workflow_contracts.py", "tools/medallion_python.py", "src/main.rs",
+                                      "tests/test_verification_harness.py"}
         })
+        harness = "tests/test_verification_harness.py"
+        before = read_historical_source(BASE.parent, harness, record["current_source_sha256"][harness], STAGE_B_MAIN)
+        # The ED exercise now also loads a synthetic workbook with the locked reader.
+        clause = b'if name == "gp_billing" else ()'
+        self.assertEqual(before.count(clause), 1)
+        self.assertEqual((BASE.parent / harness).read_bytes(),
+                         before.replace(clause, b'if name in ("gp_billing", "ed_activity") else ()'))
         for name in ("tools/medallion_python.py", "src/main.rs"):
             read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
         forward = json.loads((BASE / "verification/maintenance-repair-20261220/implementation.json").read_bytes())
@@ -2512,6 +2524,9 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_python_wheels.py",\n'
                      b'    "test_temporal_graph.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
+        readers = b'("test_ed_activity.py", "test_health_descriptive.py",'
+        self.assertEqual(current_driver.count(readers), 1)
+        current_driver = current_driver.replace(readers, b'("test_health_descriptive.py",', 1)
         logging = b'            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),\n'
         self.assertEqual(current_driver.count(logging), 1)
         current_driver = current_driver.replace(logging, b"", 1)

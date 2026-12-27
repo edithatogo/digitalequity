@@ -173,7 +173,7 @@ class VerificationHarnessTests(unittest.TestCase):
                 self.assertEqual(case.inputs, (f"tests/{filename}",))
                 self.assertEqual(case.command[-1], filename)
                 self.assertEqual(case.dependencies, ("continuation/python-dependencies",)
-                                 if name == "gp_billing" else ())
+                                 if name in ("gp_billing", "ed_activity") else ())
         self.assertFalse(any(arg.startswith(("--source", "--input", "--online"))
                              for check in checks for arg in check.command))
 

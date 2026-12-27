@@ -548,7 +548,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
-                                             "adii-fnq", "adii-references", "qld-ed-editions"])
+                                             "adii-fnq", "adii-references", "qld-ed-editions",
+                                             "qld-ed-layouts"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -584,7 +585,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
-                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions")) + ")")
+                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
+                                                    "qld-ed-layouts")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -629,6 +631,21 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(files["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'qld-ed-editions'")
         self.assertEqual(files["run"], "python -I -B tools/verify_ed_editions.py")
         self.assertNotIn("env", files)
+        for watched in ("tools/verify_ed_layouts.py",
+                        "tests/test_ed_activity.py",
+                        "tools/ed_activity.py",
+                        "tools/edition_bytes.py",
+                        "conductor/verification/track22-ed-files-20261226/decision.json",
+                        "requirements-description.txt"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        layouts, = [s for s in steps if "tools/verify_ed_layouts.py" in s.get("run", "")]
+        self.assertEqual(layouts["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'qld-ed-layouts'")
+        self.assertNotIn("env", layouts)
+        self.assertEqual(layouts["run"].splitlines(), [
+            "set -euo pipefail",
+            "python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt",
+            "python -I -B tools/verify_ed_layouts.py",
+        ])
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
