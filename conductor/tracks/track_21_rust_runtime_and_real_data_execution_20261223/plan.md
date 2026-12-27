@@ -21,11 +21,11 @@ Status: **in_progress** (public-data-first, Australia-only).
 ## Slice 2 — `TRACK-21-PR-2`: Real Public-Data Bronze → Silver → Gold Execution
 - [ ] Ingest real public Australian archives from `TRACK-16` outside Git with
   SHA-256 receipts and licence checks.
-  - [~] Locate Measuring Broadband Australia metadata through a
+  - [!] Locate Measuring Broadband Australia metadata through a
     [fixed catalogue check](../../../docs/archive-packet-checks.md#measuring-broadband-australia-catalogue).
-    Require the reviewed portal notice
-    before the query. Keep archive requests, file licences and
-    observations out of this step.
+    [Both attempts](../../verification/track21-broadband-reference-20261227/README.md)
+    received HTTP 503 for the portal notice. Neither issued a search or
+    requested a data file. Keep licensing and observations unresolved.
 - [~] Generate verified Bronze → Silver → Gold descriptive/scenario outputs
   preserving `TRACK-11` holds (`not_estimable`) and CARE `ILOC`/`IARE` holds.
 

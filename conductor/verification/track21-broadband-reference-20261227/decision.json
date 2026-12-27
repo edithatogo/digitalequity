@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "Measuring Broadband Australia public catalogue reference",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-21-PR-2",
+  "software": {
+    "pr": 253,
+    "reviewed_head": "6c086ebc55f86ad8725b28eb1fe9178824d063ff",
+    "base_commit": "697ba05be866b542f108f380f08ba55a6b65abde",
+    "main_commit": "82d9ad4fe5c550645af4cf935c0e32cbbff5f70e",
+    "git_tree": "f7ff8e9deac29208ac5d5d8c7b2bbb72bb77af22",
+    "merged_at": "2026-12-27T09:57:07Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 161068845420,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:55:19Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 161068846894,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:52:57Z"
+      },
+      {
+        "name": "estimator",
+        "job": 161068845792,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:52:34Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 161068847382,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:52:22Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 161068847232,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:52:25Z"
+      },
+      {
+        "name": "policy",
+        "job": 161068847586,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:52:18Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 161068847714,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:52:14Z"
+      },
+      {
+        "name": "privacy",
+        "job": 161068847614,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:52:23Z"
+      },
+      {
+        "name": "coverage",
+        "job": 161068847644,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:54:28Z"
+      },
+      {
+        "name": "mutation",
+        "job": 161068847697,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:52:18Z"
+      },
+      {
+        "name": "evidence",
+        "job": 161069754117,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T09:54:46Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/methods-mba-20261227T094919Z",
+        "scope": "Methods",
+        "evidence": "Only the synthetic fixture and test pin changed. Rechecked 42 distinct IDs, 3,080 orderings, 420 duplicate refusals, 1,440 nested-field cases and the size boundary.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-21-MBA-EG-20261227-200",
+        "scope": "Evidence and governance",
+        "evidence": "Reconciled both blocking synthetic identifiers and the prior advisory. Verified all pins, 42 replacements, seven tests, 200 scenarios, 1,296 refusals and 24 positive controls. No change to the source or release holds.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-200-094933",
+        "scope": "Reproducibility and integration",
+        "evidence": "Checked 42 stable IDs, 40 orderings, 1,176 refusal receipts, 13 tests, 161 pins and 134 tool hashes. Reviewed 313 targeted checks. Hosted privacy must pass on this revision.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 124,
+      "artifacts": 129,
+      "receipt_sha256": "9b6d8c8fe84886e51ac08231fae96352a503f4a66a979d480eef2ef8c68335c9"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52091371182,
+      "attempt": 1,
+      "job": 161070740832,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "82d9ad4fe5c550645af4cf935c0e32cbbff5f70e",
+      "artifact_id": 17968377744,
+      "archive_sha256": "d26d6966cdf9e0c22a9cd3e1e88f506277706de359b6a8300f61798bdaa44e03",
+      "receipt_sha256": "1415f6c49ecf857be1e33dc8b7c76373f20a56a53b90aeaecaff712b84edfd9f",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "7e13adbae23dc4937cc1dbbb989b2c53f753faca3f7de7484c08ceaac82155e5",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-09-20261219/mbs-modality/source-lock.json": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+        "frontier/broadband_uomo_barriers.py": "34851939bfc988bdc52b9998da57c9342174d0c0a11df46fe95f2020b44e6bd0",
+        "tests/test_broadband_reference.py": "c362e1370f289a4f86f1db10f76ebb8285410a1cc7b610a6bdb9cb42d4b700a0",
+        "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+        "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+        "tools/verify_broadband_reference.py": "2ace7816a7ec9e8de59d8e27748713ba1450c63c7646d1d69328f81459f8037d"
+      },
+      "run_created_at": "2026-12-27T09:57:15Z",
+      "job_completed_at": "2026-12-27T09:57:42Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52091457391,
+      "attempt": 1,
+      "job": 161071017590,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "82d9ad4fe5c550645af4cf935c0e32cbbff5f70e",
+      "artifact_id": 17968499208,
+      "archive_sha256": "eac91d65daf914d981c7462da6d3e6c33d64c2ddcc827a0178be0f932c2ae46b",
+      "receipt_sha256": "06ecd50f61dd37c8fc95e174a3d4b3273ddd4bb891140c72c398d6f038c631ee",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "7e13adbae23dc4937cc1dbbb989b2c53f753faca3f7de7484c08ceaac82155e5",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-09-20261219/mbs-modality/source-lock.json": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+        "frontier/broadband_uomo_barriers.py": "34851939bfc988bdc52b9998da57c9342174d0c0a11df46fe95f2020b44e6bd0",
+        "tests/test_broadband_reference.py": "c362e1370f289a4f86f1db10f76ebb8285410a1cc7b610a6bdb9cb42d4b700a0",
+        "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+        "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+        "tools/verify_broadband_reference.py": "2ace7816a7ec9e8de59d8e27748713ba1450c63c7646d1d69328f81459f8037d"
+      },
+      "run_created_at": "2026-12-27T09:58:04Z",
+      "job_completed_at": "2026-12-27T09:58:32Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "care_approval": false,
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "expected_bytes": 26570,
+        "expected_sha256": "fdb6de4a4b0c1c94c06eaa40d55ef473be0460bb313ef719a6988a13e62b206c",
+        "http_status": "503",
+        "id": "data_terms",
+        "kind": "support"
+      },
+      {
+        "id": "accc_mba",
+        "requested": false,
+        "url_sha256": "d36e337e61932eba71bc46ce828206ed03b5fbd94e6d834213795020fb1490dc"
+      }
+    ],
+    "portal_lock_sha256": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+    "portal_notice_exact": false,
+    "publication_authorised": false,
+    "redistribution_authorised": false,
+    "resource_requests": 0,
+    "screen": null,
+    "source": "accc-mba-reference",
+    "source_exact": false,
+    "status": "portal_notice_unverified",
+    "terms_exact": false
+  }
+}
