@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DHE household provider message 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "format",
+    "medallion_layer",
+    "epistemic_class",
+    "public_promotion_hold",
+    "provider",
+    "provider_revision",
+    "lock_sha256",
+    "method",
+    "direction",
+    "rows",
+    "request_sha256",
+    "payload_sha256",
+    "ipc_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "dhe.household.exchange.v1"
+    },
+    "format": {
+      "const": "arrow_ipc_stream"
+    },
+    "medallion_layer": {
+      "const": "silver"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "provider": {
+      "enum": [
+        "populate",
+        "Syspop"
+      ]
+    },
+    "provider_revision": {
+      "type": "string"
+    },
+    "lock_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "method": {
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "request",
+        "reply"
+      ]
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 100000
+    },
+    "request_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "payload_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/digest"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "provider": {
+          "const": "populate"
+        },
+        "provider_revision": {
+          "const": "677760ec781889c6d6b6b6cc4a09969dab4b9602"
+        },
+        "lock_sha256": {
+          "const": "7aef255e334c6f53b0654fad07bcf4e6420eef982eb7aa534d756430684824e2"
+        },
+        "method": {
+          "enum": [
+            "synthesize_ipf_json",
+            "synthesize_ipf_columnar_json",
+            "integerize_trs_json"
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "provider": {
+          "const": "Syspop"
+        },
+        "provider_revision": {
+          "const": "1a926b52de175fbb2d93ef0aba8c5693b0475997"
+        },
+        "lock_sha256": {
+          "const": "0c2cfafcba21e7170a0bd9707b98b189290e836d6b61180a3d1135c0ef53020c"
+        },
+        "method": {
+          "enum": [
+            "build_agent_population_json",
+            "build_activity_diary_json"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    }
+  }
+}

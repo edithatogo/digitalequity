@@ -406,8 +406,13 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(pins, sources)
         paths = spec["on"]["pull_request"]["paths"]
         for name in ("tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
+                     "tests/interop/households.py", "tests/interop/households.schema.json",
+                     "tests/test_track20_households.py", "frontier/provider_ipc.py",
                      "frontier/kairos_populate_fnq_twin.py", "requirements-outcomes.txt"):
             self.assertIn(name, paths)
+        probe = "python -I -B tests/test_track20_households.py -v"
+        prep, = [s["run"] for s in job["steps"] if probe in s.get("run", "")]
+        self.assertLess(prep.index("--only-binary=:all: --require-hashes"), prep.index(probe))
         driver = "python -I -B tests/verify_track20_cohort.py"
         run, = [s["run"] for s in job["steps"] if driver + " --check-receipt" in s.get("run", "")]
         self.assertIn("CARGO_NET_OFFLINE=true", run)
