@@ -1,0 +1,2073 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic_provider_followup",
+  "slice_id": "TRACK-20-PR-3",
+  "date_utc": "2026-12-27",
+  "checks": [
+    {
+      "software": {
+        "pr": 241,
+        "reviewed_head": "d5cb86dfde445407279b9a049c8d24b9ef1be65c",
+        "base_commit": "e1ff3e91fe1a96d0413906083c006d83baa6a58e",
+        "main_commit": "bcb505432e62519af79b74c5be5d8f25bb3f7298",
+        "git_tree": "117a86edd473f3a4f80225e214fb63145262621d",
+        "merged_at": "2026-12-27T06:28:29Z",
+        "recorded_state": "OPEN",
+        "merge_state_at_review": "CLEAN",
+        "open_review_threads_at_reception": 0,
+        "checks_succeeded": 28,
+        "required_check_runs": [
+          {
+            "name": "contracts",
+            "job": 160995691818,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:21:16Z"
+          },
+          {
+            "name": "continuation-contracts",
+            "job": 160995693048,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:19:35Z"
+          },
+          {
+            "name": "estimator",
+            "job": 160995691928,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:19:04Z"
+          },
+          {
+            "name": "source-contract",
+            "job": 160995692696,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:18:44Z"
+          },
+          {
+            "name": "rust-advisory / advisory-audit",
+            "job": 160995693016,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:18:45Z"
+          },
+          {
+            "name": "policy",
+            "job": 160995693527,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:18:49Z"
+          },
+          {
+            "name": "lock-inventory",
+            "job": 160995693742,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:19:05Z"
+          },
+          {
+            "name": "privacy",
+            "job": 160995693791,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:19:13Z"
+          },
+          {
+            "name": "coverage",
+            "job": 160995693828,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:21:28Z"
+          },
+          {
+            "name": "mutation",
+            "job": 160995693845,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:19:13Z"
+          },
+          {
+            "name": "evidence",
+            "job": 160996719922,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:21:46Z"
+          }
+        ],
+        "checks_after_merge": [],
+        "panels": [
+          {
+            "run_id": "/root/methods_review/methods-schedules-20261227T061531Z",
+            "scope": "Methods",
+            "evidence": "The independent queue reproduced both historical fingerprints, 3,002 events, 1,682 dispatches and all 3,605 input rows. Six refusal cases and all three native receipts checked.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/evidence_review/TRACK-20-KAIROS-EG-20261227-178",
+            "scope": "Evidence and governance",
+            "evidence": "Verified 147 source bindings, the locked provider, historical controls and synthetic scope. All 56 altered manifests and 52 altered receipts were refused. Permissions remain read-only.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/repro_review/repro-review-178-061549",
+            "scope": "Reproducibility and integration",
+            "evidence": "Verified all three receipts, 147 live pins, 128 tool hashes, checkout and provisioning. Reconstructed the 603 schedules. Seven focused checks passed and 26 modified fields were refused.",
+            "disposition": "pass"
+          }
+        ],
+        "local_verification": {
+          "checks": 118,
+          "artifacts": 123,
+          "receipt_sha256": "1e9fb563c4f863deea78cc8a95b790deeff49e27127f7faca2a91934619b6a0e"
+        }
+      },
+      "jobs": [
+        {
+          "reviewed_commit": "d5cb86dfde445407279b9a049c8d24b9ef1be65c",
+          "receiving_merge": "f3bb01d4508a00222643c48120ea5e416d43c450",
+          "job": {
+            "workflow": ".github/workflows/track20-dapane-discount-receiving.yml",
+            "run": 52067897570,
+            "attempt": 1,
+            "job": 160995692209,
+            "name": "kairos-parity",
+            "trigger": "pull_request",
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:25:08Z"
+          },
+          "archive_id": 17958759854,
+          "name": "track20-kairos-evidence-52067897570-1",
+          "archive_sha256": "60a46f10f9b99bc614f612329b5a467a440997cd5c132d6b3a34f0e82488d3c7",
+          "members": {
+            "track20-kairos-schedules": {
+              "receipt_sha256": "885c438f2f06743a0dd3d55b2c967ceb87eef1e2037dcc02eaa6a432cc9c58d2",
+              "log_sha256": "8d5c676ef3a9570b2ea502fe15e2aad69847cba23dd5c180d20d4ebe5ebfcde6",
+              "local_sha256": "df57f02053cc999dfa8f5fce392d94f7c98848be27b2e422684cecf4d8a29107",
+              "source_binding_count": 4,
+              "revision_field": "consumer_revision",
+              "source_field": "source_sha256",
+              "source_paths": [
+                "tests/verify_track20_kairos.py",
+                "tests/interop/kairos.rs",
+                "tests/interop/schedules.schema.json",
+                "frontier/kairos_populate_fnq_twin.py"
+              ],
+              "revision_position": 4,
+              "sources_position": 6,
+              "values": {
+                "status": "passed",
+                "slice_id": "TRACK-20-PR-3",
+                "cases": 603,
+                "scope": "synthetic bounded schedules, u64 ticks and i32 priority",
+                "consumer_python": "3.15.1",
+                "provider_revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                "rustc": "1.99.1",
+                "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+                "input_sha256": "54d7abcaa1199f275cc750498ea124064995a11eabb189e7d608413af94be3a5",
+                "replay_sha256": "7bf6ec8419252d313ecbd6ac57d068fb4caa7750d71cb5216b725acd6ea1470d",
+                "epistemic_class": "modelled_scenario",
+                "empirical_status": "not_estimable",
+                "exchange": {
+                  "schema_version": "dhe.kairos.schedule.v1",
+                  "format": "arrow_ipc_stream",
+                  "request_rows": 3605,
+                  "reply_rows": 2285,
+                  "public_promotion_hold": true,
+                  "request_sha256": "f34ae273c1510b8c7669a49bfe3df0bcfdc280bfc30e81f00d5ed737b1534d58",
+                  "reply_sha256": "a6f3bc0dcfab2824f3dbf3755435f07735b094ea0a414333cf84f0feb345da19"
+                },
+                "mirror_retired": false,
+                "publication_authorised": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "software": {
+        "pr": 242,
+        "reviewed_head": "3cc4233bc530dbe205234e181bdb0db5c1775970",
+        "base_commit": "bcb505432e62519af79b74c5be5d8f25bb3f7298",
+        "main_commit": "9b03bbddea35e8fad9dd47294701228d3e0b0381",
+        "git_tree": "ab43c0e92a6d008e42419543db060c46206963d0",
+        "merged_at": "2026-12-27T06:48:28Z",
+        "recorded_state": "OPEN",
+        "merge_state_at_review": "CLEAN",
+        "open_review_threads_at_reception": 0,
+        "checks_succeeded": 28,
+        "required_check_runs": [
+          {
+            "name": "contracts",
+            "job": 161002347486,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:41:01Z"
+          },
+          {
+            "name": "continuation-contracts",
+            "job": 161002348193,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:39:25Z"
+          },
+          {
+            "name": "estimator",
+            "job": 161002347034,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:39:09Z"
+          },
+          {
+            "name": "source-contract",
+            "job": 161002347906,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:38:46Z"
+          },
+          {
+            "name": "rust-advisory / advisory-audit",
+            "job": 161002348421,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:38:44Z"
+          },
+          {
+            "name": "policy",
+            "job": 161002348720,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:38:43Z"
+          },
+          {
+            "name": "lock-inventory",
+            "job": 161002348677,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:38:39Z"
+          },
+          {
+            "name": "privacy",
+            "job": 161002348523,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:38:49Z"
+          },
+          {
+            "name": "coverage",
+            "job": 161002348694,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:40:34Z"
+          },
+          {
+            "name": "mutation",
+            "job": 161002348719,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:38:44Z"
+          },
+          {
+            "name": "evidence",
+            "job": 161003065437,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:40:52Z"
+          }
+        ],
+        "checks_after_merge": [],
+        "panels": [
+          {
+            "run_id": "/root/methods_review/methods-diary-20261227T063550Z",
+            "scope": "Methods",
+            "evidence": "Recreated the 11,131-byte request and 300 ordered events for 100 synthetic agents. Verified 42 manifest refusals, protected stop, native refusals and unchanged historical comparison.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/evidence_review/TRACK-20-DIARY-EG-20261227-179",
+            "scope": "Evidence and governance",
+            "evidence": "Checked 147 source hashes, three provider revisions and locks, both receipts and the historical results. Refused 125 altered manifests, ten held or invalid populations and six altered streams. All holds retained.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/repro_review/repro-review-179-063604",
+            "scope": "Reproducibility and integration",
+            "evidence": "Recreated the request and both replay hashes. Verified CI provisioning, three locks, 147 source pins, 128 tool hashes and both receipts. Eight independent tests passed and 70 changed manifests were refused.",
+            "disposition": "pass"
+          }
+        ],
+        "local_verification": {
+          "checks": 118,
+          "artifacts": 123,
+          "receipt_sha256": "c9ea67fcb14879db37fdf6bf723d02f3cd6a9a06eeb121d9dd2925a42b7d8dce"
+        }
+      },
+      "jobs": [
+        {
+          "reviewed_commit": "3cc4233bc530dbe205234e181bdb0db5c1775970",
+          "receiving_merge": "1327e39b9ddba2f6bf0bfdda860c02c4df55fa8d",
+          "job": {
+            "workflow": ".github/workflows/track20-dapane-discount-receiving.yml",
+            "run": 52069981612,
+            "attempt": 1,
+            "job": 161002347418,
+            "name": "cohort-parity",
+            "trigger": "pull_request",
+            "conclusion": "success",
+            "completed_at": "2026-12-27T06:47:52Z"
+          },
+          "archive_id": 17960496993,
+          "name": "track20-cohort-evidence-52069981612-1",
+          "archive_sha256": "96a0441cf43d7efea5d2a2b1bbafab9c63ab65dab77da25dbd7ca1e57a33f2ca",
+          "members": {
+            "track20-cohort": {
+              "receipt_sha256": "a07b12dd8d9c689ca6857a468961e09ef2258f30c36989445c4b1bea1cfd9ad4",
+              "log_sha256": "54d0d17071faa1665151c69783ccf93578b1fbfa59a89aed3d3d564aeaa124cc",
+              "local_sha256": "eba28b7c26e19fbb5dda5b9fdb1b6fd7a0709a2f25643e6e389d02f41753d40a",
+              "source_binding_count": 6,
+              "revision_field": "consumer_revision",
+              "source_field": "source_sha256",
+              "source_paths": [
+                "tests/verify_track20_cohort.py",
+                "tests/interop/cohort.schema.json",
+                "tests/interop/diary.schema.json",
+                "tests/verify_track20_kairos.py",
+                "tests/interop/diary.rs",
+                "frontier/kairos_populate_fnq_twin.py"
+              ],
+              "revision_position": 2,
+              "sources_position": 4,
+              "values": {
+                "status": "passed",
+                "slice_id": "TRACK-20-PR-3",
+                "consumer_python": "3.15.1",
+                "providers": {
+                  "populate": {
+                    "revision": "677760ec781889c6d6b6b6cc4a09969dab4b9602",
+                    "lock_sha256": "7aef255e334c6f53b0654fad07bcf4e6420eef982eb7aa534d756430684824e2"
+                  },
+                  "Syspop": {
+                    "revision": "1a926b52de175fbb2d93ef0aba8c5693b0475997",
+                    "lock_sha256": "0c2cfafcba21e7170a0bd9707b98b189290e836d6b61180a3d1135c0ef53020c"
+                  }
+                },
+                "rustc": "1.100.1",
+                "pyarrow": "27.0.0",
+                "replays": 2,
+                "replay_sha256": "21a5be3511418ae707a2d40728e16640905e8794eb7f21e576b88e79ec44da52",
+                "kairos": {
+                  "revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                  "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+                  "rustc": "1.99.1",
+                  "events": 300,
+                  "protected_scheduled": false,
+                  "schema": "kairo_ecs.event_log.v2",
+                  "native_refusals_per_replay": 9,
+                  "manifest_sha256": "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a",
+                  "stream_sha256": "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338",
+                  "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e"
+                },
+                "household_panels": 5,
+                "cells_per_panel": 48,
+                "integerisation_equivalent": false,
+                "synthetic_agents": 100,
+                "households": 50,
+                "hourly_slots": 300,
+                "protected_diary_generated": false,
+                "epistemic_class": "modelled_scenario",
+                "empirical_status": "not_estimable",
+                "mirror_retired": false,
+                "publication_authorised": false,
+                "care_approval": false
+              }
+            },
+            "track20-occupancy": {
+              "receipt_sha256": "c7c3908d841b9e70ee2188b3d46520fd1b9de5b06dec5b8c7350c0bf04eff2b7",
+              "log_sha256": "befa81d2fe41340430ee0812b253c726d48b904e032bed1963aa65ceef3d4625",
+              "local_sha256": "8ae041ef0bbee16537dc245a8c0aefeba7b2c74f565984b38a1cf21795251be7",
+              "source_binding_count": 6,
+              "revision_field": "consumer_revision",
+              "source_field": "source_sha256",
+              "source_paths": [
+                "tests/verify_track20_occupancy.py",
+                "tests/interop/occupancy.schema.json",
+                "tests/interop/occupancy.rs",
+                "tests/verify_track20_kairos.py",
+                "tests/verify_track20_cohort.py",
+                "frontier/kairos_populate_fnq_twin.py"
+              ],
+              "revision_position": 3,
+              "sources_position": 4,
+              "values": {
+                "status": "passed",
+                "slice_id": "TRACK-20-PR-3",
+                "scope": "invented weighted household dispatch",
+                "consumer_python": "3.15.1",
+                "rustc": "1.99.1",
+                "pyarrow": "27.0.0",
+                "provider_revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+                "scenarios": 4,
+                "events": 1937,
+                "usage_entries": 1024,
+                "presentation_lines": 95,
+                "presentations": 1085,
+                "replays": 2,
+                "native_refusals_per_replay": 6,
+                "household_ticks": {
+                  "residential_power_outage": 88595,
+                  "mnhp_battery_depletion": 29701,
+                  "aeromedical_retrieval_delay": 107159
+                },
+                "replay_sha256": "6fd5200d82bc2aceec19598a57feb74dcd18de5aa9ed2fb8870ce6555afc2f84",
+                "ledger_sha256": {
+                  "1": "e03c43b85b34964df6d996e2d00e314e4416a37193fb3ec6880c1cc9904ea36e",
+                  "42": "cdd5d91711e6f6eb2f4f0c3a8f1623f9447233652aa523e0ffa4e6e739ab06ad",
+                  "20231213": "c7d41787a4414640ea8c6dfb9697248057156797fb698bc7d2a4e991c4effb8d",
+                  "20241028": "be8c7a051f62bfef88e278c5ea89c2b324571927e5979a06cb6a00d5f4282526"
+                },
+                "pricing_status": "unpriced",
+                "empirical_status": "not_estimable",
+                "epistemic_class": "modelled_scenario",
+                "mirror_retired": false,
+                "publication_authorised": false,
+                "care_approval": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "software": {
+        "pr": 257,
+        "reviewed_head": "4f8ad0a96acff261e5cab4e6721a0089f5a70684",
+        "base_commit": "edff961785539b084640a91184b05823cbd7af80",
+        "main_commit": "05edb0ca9959f4a0809e518fe8e1667846f4ed06",
+        "git_tree": "7e95a6393dd1823eb8255c8a8d370999afcec468",
+        "merged_at": "2026-12-27T11:17:14Z",
+        "recorded_state": "OPEN",
+        "merge_state_at_review": "CLEAN",
+        "open_review_threads_at_reception": 0,
+        "checks_succeeded": 28,
+        "required_check_runs": [
+          {
+            "name": "contracts",
+            "job": 161097043242,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:13:10Z"
+          },
+          {
+            "name": "continuation-contracts",
+            "job": 161097044541,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:10:43Z"
+          },
+          {
+            "name": "estimator",
+            "job": 161097043559,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:10:42Z"
+          },
+          {
+            "name": "source-contract",
+            "job": 161097044823,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:10:08Z"
+          },
+          {
+            "name": "rust-advisory / advisory-audit",
+            "job": 161097044708,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:10:08Z"
+          },
+          {
+            "name": "policy",
+            "job": 161097044747,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:10:02Z"
+          },
+          {
+            "name": "lock-inventory",
+            "job": 161097044926,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:10:06Z"
+          },
+          {
+            "name": "privacy",
+            "job": 161097044793,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:10:14Z"
+          },
+          {
+            "name": "coverage",
+            "job": 161097044868,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:12:24Z"
+          },
+          {
+            "name": "mutation",
+            "job": 161097045006,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:10:07Z"
+          },
+          {
+            "name": "evidence",
+            "job": 161097982029,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:12:42Z"
+          }
+        ],
+        "checks_after_merge": [],
+        "panels": [
+          {
+            "run_id": "/root/methods_review/methods-cw-20261227T110354Z",
+            "scope": "Methods",
+            "evidence": "Reconstructed 23 request identities and matched all 240 cells and largest-remainder counts. Verified the two receipts, 36-call trace, seven focused tests, 130 inconsistent message refusals and ten invalid supports and holds. No material findings.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/evidence_review/TRACK-20-HOUSEHOLDS-EG-20261227-208",
+            "scope": "Evidence and governance",
+            "evidence": "Verified 168 source pins and both receipts. Eight independent checks and 15 altered receipts, 100 metadata conflicts and 25 held population refusals. No material findings.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/repro_review/repro-review-208-110411",
+            "scope": "Reproducibility and integration",
+            "evidence": "Recreated 23 requests and three count responses. Verified 120 round trips, 1,910 refusals, 134 tool hashes, both native receipts, 15 tests, both Rust toolchains and the locked consumer install. No material findings.",
+            "disposition": "pass"
+          }
+        ],
+        "local_verification": {
+          "checks": 124,
+          "artifacts": 129,
+          "receipt_sha256": "3ab49f7d04083be83eb310a9faba613e7c5ceeabd0c1feb90cbeae46ac9a0ff8"
+        }
+      },
+      "jobs": [
+        {
+          "reviewed_commit": "4f8ad0a96acff261e5cab4e6721a0089f5a70684",
+          "receiving_merge": "709e12092786870cf1d3e62a6315534b6f5ef0c0",
+          "job": {
+            "workflow": ".github/workflows/track20-dapane-discount-receiving.yml",
+            "run": 52099556889,
+            "attempt": 1,
+            "job": 161097043581,
+            "name": "cohort-parity",
+            "trigger": "pull_request",
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:16:29Z"
+          },
+          "archive_id": 17972048442,
+          "name": "track20-cohort-evidence-52099556889-1",
+          "archive_sha256": "def821afb2a76b1a9e9d5fc9af028b2af7bb44e8149fa16433f29dfb8218cd38",
+          "members": {
+            "track20-cohort": {
+              "receipt_sha256": "06f3bbde727e714f0bcd589db18eeb019d9d2bd503224b08879cdf5ceb2c312f",
+              "log_sha256": "c7d853209404c11a7929217b26074bb2ec7c3c82211a1664ae4cd08b8d9a5c66",
+              "local_sha256": "9b96411aa2e2c1a69bb2652810d828e6d80ddce827c4d41369b6239c7b5590b9",
+              "source_binding_count": 10,
+              "revision_field": "consumer_revision",
+              "source_field": "source_sha256",
+              "source_paths": [
+                "tests/verify_track20_cohort.py",
+                "tests/interop/cohort.schema.json",
+                "tests/interop/diary.schema.json",
+                "tests/verify_track20_kairos.py",
+                "tests/interop/diary.rs",
+                "frontier/kairos_populate_fnq_twin.py",
+                "frontier/provider_ipc.py",
+                "tests/test_track20_households.py",
+                "tests/interop/households.py",
+                "tests/interop/households.schema.json"
+              ],
+              "revision_position": 2,
+              "sources_position": 4,
+              "values": {
+                "status": "passed",
+                "slice_id": "TRACK-20-PR-3",
+                "consumer_python": "3.15.1",
+                "household_exchange": {
+                  "schema": "dhe.household.exchange.v1",
+                  "calls_per_replay": 36,
+                  "trace_sha256": "6a9519fb260ae9a4a6c6953f3d06cdb3ea4bb15d0acb8f4acb845c8c5f71eade",
+                  "format": "arrow_ipc_stream",
+                  "public_promotion_hold": true
+                },
+                "providers": {
+                  "populate": {
+                    "revision": "677760ec781889c6d6b6b6cc4a09969dab4b9602",
+                    "lock_sha256": "7aef255e334c6f53b0654fad07bcf4e6420eef982eb7aa534d756430684824e2"
+                  },
+                  "Syspop": {
+                    "revision": "1a926b52de175fbb2d93ef0aba8c5693b0475997",
+                    "lock_sha256": "0c2cfafcba21e7170a0bd9707b98b189290e836d6b61180a3d1135c0ef53020c"
+                  }
+                },
+                "rustc": "1.100.1",
+                "pyarrow": "27.0.0",
+                "replays": 2,
+                "replay_sha256": "21a5be3511418ae707a2d40728e16640905e8794eb7f21e576b88e79ec44da52",
+                "kairos": {
+                  "revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                  "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+                  "rustc": "1.99.1",
+                  "events": 300,
+                  "protected_scheduled": false,
+                  "schema": "kairo_ecs.event_log.v2",
+                  "native_refusals_per_replay": 9,
+                  "manifest_sha256": "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a",
+                  "stream_sha256": "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338",
+                  "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e"
+                },
+                "household_panels": 5,
+                "cells_per_panel": 48,
+                "integerisation_equivalent": false,
+                "synthetic_agents": 100,
+                "households": 50,
+                "hourly_slots": 300,
+                "protected_diary_generated": false,
+                "epistemic_class": "modelled_scenario",
+                "empirical_status": "not_estimable",
+                "mirror_retired": false,
+                "publication_authorised": false,
+                "care_approval": false
+              }
+            },
+            "track20-occupancy": {
+              "receipt_sha256": "13247f0f2edb74ec584f7f7e4d3f5225a3d3c10e245190748790e184af9455a4",
+              "log_sha256": "bfb5cc5a6b7df0b2ca67d9aa046f49938fc679cab34dece614ac46527a6eb874",
+              "local_sha256": "95bbde1e49a8abcca62dbb67927c36a8ebfa530069c4c41ea41f80e403e30a2e",
+              "source_binding_count": 6,
+              "revision_field": "consumer_revision",
+              "source_field": "source_sha256",
+              "source_paths": [
+                "tests/verify_track20_occupancy.py",
+                "tests/interop/occupancy.schema.json",
+                "tests/interop/occupancy.rs",
+                "tests/verify_track20_kairos.py",
+                "tests/verify_track20_cohort.py",
+                "frontier/kairos_populate_fnq_twin.py"
+              ],
+              "revision_position": 3,
+              "sources_position": 4,
+              "values": {
+                "status": "passed",
+                "slice_id": "TRACK-20-PR-3",
+                "scope": "invented weighted household dispatch",
+                "consumer_python": "3.15.1",
+                "rustc": "1.99.1",
+                "pyarrow": "27.0.0",
+                "provider_revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+                "scenarios": 4,
+                "events": 1937,
+                "usage_entries": 1024,
+                "presentation_lines": 95,
+                "presentations": 1085,
+                "replays": 2,
+                "native_refusals_per_replay": 6,
+                "household_ticks": {
+                  "residential_power_outage": 88595,
+                  "mnhp_battery_depletion": 29701,
+                  "aeromedical_retrieval_delay": 107159
+                },
+                "replay_sha256": "6fd5200d82bc2aceec19598a57feb74dcd18de5aa9ed2fb8870ce6555afc2f84",
+                "ledger_sha256": {
+                  "1": "e03c43b85b34964df6d996e2d00e314e4416a37193fb3ec6880c1cc9904ea36e",
+                  "42": "cdd5d91711e6f6eb2f4f0c3a8f1623f9447233652aa523e0ffa4e6e739ab06ad",
+                  "20231213": "c7d41787a4414640ea8c6dfb9697248057156797fb698bc7d2a4e991c4effb8d",
+                  "20241028": "be8c7a051f62bfef88e278c5ea89c2b324571927e5979a06cb6a00d5f4282526"
+                },
+                "pricing_status": "unpriced",
+                "empirical_status": "not_estimable",
+                "epistemic_class": "modelled_scenario",
+                "mirror_retired": false,
+                "publication_authorised": false,
+                "care_approval": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "software": {
+        "pr": 258,
+        "reviewed_head": "9077b950c52db09556c43ccd3c49e5c35a9e364d",
+        "base_commit": "05edb0ca9959f4a0809e518fe8e1667846f4ed06",
+        "main_commit": "9930124501a422de4c41d9eceed4f4159edbd77f",
+        "git_tree": "4d6a93deb7557fa2ecbd2caa58aa50ef451b2672",
+        "merged_at": "2026-12-27T11:42:06Z",
+        "recorded_state": "OPEN",
+        "merge_state_at_review": "CLEAN",
+        "open_review_threads_at_reception": 0,
+        "checks_succeeded": 28,
+        "required_check_runs": [
+          {
+            "name": "contracts",
+            "job": 161105129734,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:34:37Z"
+          },
+          {
+            "name": "continuation-contracts",
+            "job": 161105131386,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:32:56Z"
+          },
+          {
+            "name": "estimator",
+            "job": 161105129664,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:32:41Z"
+          },
+          {
+            "name": "source-contract",
+            "job": 161105131120,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:32:15Z"
+          },
+          {
+            "name": "rust-advisory / advisory-audit",
+            "job": 161105131425,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:32:12Z"
+          },
+          {
+            "name": "policy",
+            "job": 161105131653,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:32:10Z"
+          },
+          {
+            "name": "lock-inventory",
+            "job": 161105131771,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:32:07Z"
+          },
+          {
+            "name": "privacy",
+            "job": 161105131655,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:32:14Z"
+          },
+          {
+            "name": "coverage",
+            "job": 161105131715,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:34:20Z"
+          },
+          {
+            "name": "mutation",
+            "job": 161105131358,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:32:12Z"
+          },
+          {
+            "name": "evidence",
+            "job": 161106033181,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:34:35Z"
+          }
+        ],
+        "checks_after_merge": [],
+        "panels": [
+          {
+            "run_id": "/root/methods_review/methods-kr-20261227T112713Z",
+            "scope": "Methods",
+            "evidence": "Reproduced 603 schedules, four request identities, all 1,937 events and 1,024 usage records including the 95 presentation lines representing 1,085 weighted presentations. Verified the 300-event diary, protected path, three receipts, four dispatch tests, restored workflow and 80 invalid reply refusals. No material findings.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/evidence_review/TRACK-20-DISPATCH-EG-20261227-209",
+            "scope": "Evidence and governance",
+            "evidence": "Verified 172 pins and three exact receipts. Ten independent tests, four reconstructed request identities, 28 altered scenario and 347 altered reply refusals. Confirmed the workflow ordering and preservation of the unpriced result and disclosure holds. No material findings.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/repro_review/repro-review-209-112731",
+            "scope": "Reproducibility and integration",
+            "evidence": "Verified three receipts, 172 pins, 134 tool hashes, both Rust builds, Python 3.15.1, the corrected workflow order and twelve independent tests. Rebuilt four manifests and matched the historical replay. Eight valid streams passed, 88 changed examples were refused. No material findings.",
+            "disposition": "pass"
+          }
+        ],
+        "local_verification": {
+          "checks": 124,
+          "artifacts": 129,
+          "receipt_sha256": "2a60f2b68d41c9ac9272011c9afa32b5f87cdff2c82441f5a96d89bb84d568a2"
+        }
+      },
+      "jobs": [
+        {
+          "reviewed_commit": "9077b950c52db09556c43ccd3c49e5c35a9e364d",
+          "receiving_merge": "ffb539e9d5e332b5177913713148f9f83723fdf2",
+          "job": {
+            "workflow": ".github/workflows/track20-dapane-discount-receiving.yml",
+            "run": 52102073366,
+            "attempt": 1,
+            "job": 161105130031,
+            "name": "kairos-parity",
+            "trigger": "pull_request",
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:37:10Z"
+          },
+          "archive_id": 17973601312,
+          "name": "track20-kairos-evidence-52102073366-1",
+          "archive_sha256": "06f82d6b8f633be5b755c42012910a9c7ac934666a42c92d27bc5d6371ed9a98",
+          "members": {
+            "track20-kairos-schedules": {
+              "receipt_sha256": "30dee93fbfdf3a7ff3d959c8f79a42427eee4cf3ac1c697fa479e5724928b270",
+              "log_sha256": "d52fd17852ed195a749304fec76dd324b44bcef07afa5bc5aae2828ba35a5c21",
+              "local_sha256": "02688f737d24eb2f8803330d9541fdf3ac05def079314ba9f6cbe31753c60de4",
+              "source_binding_count": 4,
+              "revision_field": "consumer_revision",
+              "source_field": "source_sha256",
+              "source_paths": [
+                "tests/verify_track20_kairos.py",
+                "tests/interop/kairos.rs",
+                "tests/interop/schedules.schema.json",
+                "frontier/kairos_populate_fnq_twin.py"
+              ],
+              "revision_position": 4,
+              "sources_position": 6,
+              "values": {
+                "status": "passed",
+                "slice_id": "TRACK-20-PR-3",
+                "cases": 603,
+                "scope": "synthetic bounded schedules, u64 ticks and i32 priority",
+                "consumer_python": "3.15.1",
+                "provider_revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                "rustc": "1.99.1",
+                "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+                "input_sha256": "54d7abcaa1199f275cc750498ea124064995a11eabb189e7d608413af94be3a5",
+                "replay_sha256": "7bf6ec8419252d313ecbd6ac57d068fb4caa7750d71cb5216b725acd6ea1470d",
+                "epistemic_class": "modelled_scenario",
+                "empirical_status": "not_estimable",
+                "exchange": {
+                  "schema_version": "dhe.kairos.schedule.v1",
+                  "format": "arrow_ipc_stream",
+                  "request_rows": 3605,
+                  "reply_rows": 2285,
+                  "public_promotion_hold": true,
+                  "request_sha256": "f34ae273c1510b8c7669a49bfe3df0bcfdc280bfc30e81f00d5ed737b1534d58",
+                  "reply_sha256": "a6f3bc0dcfab2824f3dbf3755435f07735b094ea0a414333cf84f0feb345da19"
+                },
+                "mirror_retired": false,
+                "publication_authorised": false
+              }
+            }
+          }
+        },
+        {
+          "reviewed_commit": "9077b950c52db09556c43ccd3c49e5c35a9e364d",
+          "receiving_merge": "ffb539e9d5e332b5177913713148f9f83723fdf2",
+          "job": {
+            "workflow": ".github/workflows/track20-dapane-discount-receiving.yml",
+            "run": 52102073366,
+            "attempt": 1,
+            "job": 161105130151,
+            "name": "cohort-parity",
+            "trigger": "pull_request",
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:41:19Z"
+          },
+          "archive_id": 17972768874,
+          "name": "track20-cohort-evidence-52102073366-1",
+          "archive_sha256": "5097a8046ed4f6789777602101c5e8d8674239407a778e56a9b74dd8f8c9f094",
+          "members": {
+            "track20-cohort": {
+              "receipt_sha256": "9c8657268f957aeff67b54ef4f00593d75dfee0746f60bf3d23a195453b14929",
+              "log_sha256": "68b5cc7eeb8f9c82afc832b238864328a6d425d15d80bc0d54ae107c38918048",
+              "local_sha256": "d692a168931b4d048dd7d56cf39ed0a47c69ac81de820f61cdf3b727e963e029",
+              "source_binding_count": 14,
+              "revision_field": "consumer_revision",
+              "source_field": "source_sha256",
+              "source_paths": [
+                "tests/interop/dispatch.py",
+                "tests/interop/dispatch.schema.json",
+                "tests/interop/dispatch.rs",
+                "tests/test_track20_dispatch.py",
+                "tests/verify_track20_cohort.py",
+                "tests/interop/cohort.schema.json",
+                "tests/interop/diary.schema.json",
+                "tests/verify_track20_kairos.py",
+                "tests/interop/diary.rs",
+                "frontier/kairos_populate_fnq_twin.py",
+                "frontier/provider_ipc.py",
+                "tests/test_track20_households.py",
+                "tests/interop/households.py",
+                "tests/interop/households.schema.json"
+              ],
+              "revision_position": 2,
+              "sources_position": 4,
+              "values": {
+                "status": "passed",
+                "slice_id": "TRACK-20-PR-3",
+                "consumer_python": "3.15.1",
+                "household_exchange": {
+                  "schema": "dhe.household.exchange.v1",
+                  "calls_per_replay": 36,
+                  "trace_sha256": "6a9519fb260ae9a4a6c6953f3d06cdb3ea4bb15d0acb8f4acb845c8c5f71eade",
+                  "format": "arrow_ipc_stream",
+                  "public_promotion_hold": true
+                },
+                "providers": {
+                  "populate": {
+                    "revision": "677760ec781889c6d6b6b6cc4a09969dab4b9602",
+                    "lock_sha256": "7aef255e334c6f53b0654fad07bcf4e6420eef982eb7aa534d756430684824e2"
+                  },
+                  "Syspop": {
+                    "revision": "1a926b52de175fbb2d93ef0aba8c5693b0475997",
+                    "lock_sha256": "0c2cfafcba21e7170a0bd9707b98b189290e836d6b61180a3d1135c0ef53020c"
+                  }
+                },
+                "rustc": "1.100.1",
+                "pyarrow": "27.0.0",
+                "replays": 2,
+                "replay_sha256": "21a5be3511418ae707a2d40728e16640905e8794eb7f21e576b88e79ec44da52",
+                "kairos": {
+                  "revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                  "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+                  "rustc": "1.99.1",
+                  "events": 300,
+                  "protected_scheduled": false,
+                  "schema": "kairo_ecs.event_log.v2",
+                  "native_refusals_per_replay": 9,
+                  "dispatch_schema": "dhe.kairos.dispatch.v1",
+                  "manifest_sha256": "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a",
+                  "stream_sha256": "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338",
+                  "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e"
+                },
+                "household_panels": 5,
+                "cells_per_panel": 48,
+                "integerisation_equivalent": false,
+                "synthetic_agents": 100,
+                "households": 50,
+                "hourly_slots": 300,
+                "protected_diary_generated": false,
+                "epistemic_class": "modelled_scenario",
+                "empirical_status": "not_estimable",
+                "mirror_retired": false,
+                "publication_authorised": false,
+                "care_approval": false
+              }
+            },
+            "track20-occupancy": {
+              "receipt_sha256": "83039e114c7c70f48192f4dad5f15c666d94b13668d1b4a20603b6aca2835681",
+              "log_sha256": "c4eb79b1f16fb8fa70ec7089d81321d59a880c19abae1b0e7c6dfc35c82532a2",
+              "local_sha256": "8a6196d9721e8a1db01d5d9c628f7e983e4df7327cd35d15ad367d7f39dd4357",
+              "source_binding_count": 10,
+              "revision_field": "consumer_revision",
+              "source_field": "source_sha256",
+              "source_paths": [
+                "tests/interop/dispatch.py",
+                "tests/interop/dispatch.schema.json",
+                "tests/interop/dispatch.rs",
+                "tests/test_track20_dispatch.py",
+                "tests/verify_track20_occupancy.py",
+                "tests/interop/occupancy.schema.json",
+                "tests/interop/occupancy.rs",
+                "tests/verify_track20_kairos.py",
+                "tests/verify_track20_cohort.py",
+                "frontier/kairos_populate_fnq_twin.py"
+              ],
+              "revision_position": 3,
+              "sources_position": 4,
+              "values": {
+                "status": "passed",
+                "slice_id": "TRACK-20-PR-3",
+                "scope": "invented weighted household dispatch",
+                "consumer_python": "3.15.1",
+                "rustc": "1.99.1",
+                "pyarrow": "27.0.0",
+                "provider_revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+                "scenarios": 4,
+                "events": 1937,
+                "usage_entries": 1024,
+                "presentation_lines": 95,
+                "presentations": 1085,
+                "replays": 2,
+                "native_refusals_per_replay": 12,
+                "dispatch_schema": "dhe.kairos.dispatch.v1",
+                "household_ticks": {
+                  "residential_power_outage": 88595,
+                  "mnhp_battery_depletion": 29701,
+                  "aeromedical_retrieval_delay": 107159
+                },
+                "replay_sha256": "6fd5200d82bc2aceec19598a57feb74dcd18de5aa9ed2fb8870ce6555afc2f84",
+                "ledger_sha256": {
+                  "1": "e03c43b85b34964df6d996e2d00e314e4416a37193fb3ec6880c1cc9904ea36e",
+                  "42": "cdd5d91711e6f6eb2f4f0c3a8f1623f9447233652aa523e0ffa4e6e739ab06ad",
+                  "20231213": "c7d41787a4414640ea8c6dfb9697248057156797fb698bc7d2a4e991c4effb8d",
+                  "20241028": "be8c7a051f62bfef88e278c5ea89c2b324571927e5979a06cb6a00d5f4282526"
+                },
+                "pricing_status": "unpriced",
+                "empirical_status": "not_estimable",
+                "epistemic_class": "modelled_scenario",
+                "mirror_retired": false,
+                "publication_authorised": false,
+                "care_approval": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "software": {
+        "pr": 259,
+        "reviewed_head": "54d628393dd71dc52fb9a1078ab513b4f9d2566e",
+        "base_commit": "9930124501a422de4c41d9eceed4f4159edbd77f",
+        "main_commit": "8f275152799f3452ae040756d4f28c11cbc0cca3",
+        "git_tree": "271f56abb145bc97766ec5881e38682d6f0170e2",
+        "merged_at": "2026-12-27T12:00:09Z",
+        "recorded_state": "OPEN",
+        "merge_state_at_review": "CLEAN",
+        "open_review_threads_at_reception": 0,
+        "checks_succeeded": 28,
+        "required_check_runs": [
+          {
+            "name": "contracts",
+            "job": 161112592843,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:55:09Z"
+          },
+          {
+            "name": "continuation-contracts",
+            "job": 161112594963,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:53:33Z"
+          },
+          {
+            "name": "estimator",
+            "job": 161112593444,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:53:20Z"
+          },
+          {
+            "name": "source-contract",
+            "job": 161112594714,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:52:51Z"
+          },
+          {
+            "name": "rust-advisory / advisory-audit",
+            "job": 161112595142,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:53:04Z"
+          },
+          {
+            "name": "policy",
+            "job": 161112594918,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:52:50Z"
+          },
+          {
+            "name": "lock-inventory",
+            "job": 161112594776,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:52:51Z"
+          },
+          {
+            "name": "privacy",
+            "job": 161112594565,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:52:57Z"
+          },
+          {
+            "name": "coverage",
+            "job": 161112594933,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:54:37Z"
+          },
+          {
+            "name": "mutation",
+            "job": 161112595002,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:52:54Z"
+          },
+          {
+            "name": "evidence",
+            "job": 161113378340,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:54:54Z"
+          }
+        ],
+        "checks_after_merge": [],
+        "panels": [
+          {
+            "run_id": "/root/methods_review/methods-usage-20261227T114819Z",
+            "scope": "Methods",
+            "evidence": "Reconstructed 1,937 events, 1,024 usage rows and 1,085 presentations on 95 lines. Verified 16 amounts exactly and checked rejection of 1,024 altered distributions with unchanged totals.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/evidence_review/TRACK-20-USAGE-EG-20261227-210",
+            "scope": "Evidence and governance",
+            "evidence": "Checked both receipts, 173 sources, provider revision and executable. Matched all normalized aggregate digests and refused 1,048 changes. Four tests passed. No identifiers or pooled result reached the provider.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/repro_review/repro-review-210-114837",
+            "scope": "Reproducibility and integration",
+            "evidence": "Verified two receipts, 15 bound sources and 173 live pins. Reconstructed all 16 exchange digests and amounts, reran 11 tests and checked 4,096 field deletions.",
+            "disposition": "pass"
+          }
+        ],
+        "local_verification": {
+          "checks": 124,
+          "artifacts": 129,
+          "receipt_sha256": "94c1cde10f3e283362309bc149578845c0d0534cc8e199594d35874a9395fa6b"
+        }
+      },
+      "jobs": [
+        {
+          "reviewed_commit": "54d628393dd71dc52fb9a1078ab513b4f9d2566e",
+          "receiving_merge": "8f0e7bce1dff03352a0a95a75186cd131eeb1727",
+          "job": {
+            "workflow": ".github/workflows/track20-dapane-discount-receiving.yml",
+            "run": 52104393211,
+            "attempt": 1,
+            "job": 161112592839,
+            "name": "cohort-parity",
+            "trigger": "pull_request",
+            "conclusion": "success",
+            "completed_at": "2026-12-27T11:59:12Z"
+          },
+          "archive_id": 17974680679,
+          "name": "track20-cohort-evidence-52104393211-1",
+          "archive_sha256": "7f1103d9040a8ae3cf323acc565331b3a77d3cd1eeb2cd38bdcbeb7923c1090e",
+          "members": {
+            "track20-occupancy": {
+              "receipt_sha256": "874bf23f4d6ce01fa625e61e0f2b6e7120563546aae4e37b8f0f8e01b7561107",
+              "log_sha256": "96a7ced03fc9daaa5099dc9e7ebdee40520a8a3b8faec15f528f23b2caf48f68",
+              "local_sha256": "63c46611669128fab1a4e6928d2f7e38c1aa6d49072c11f1788bc37e3f81d68c",
+              "source_binding_count": 15,
+              "binaries_sha256": {
+                "local": "a7d48f705ca42eb526e6bc13aaa1714c03063f78c7dc61156f6bf79921fe8ef6",
+                "hosted": "47730119477294b22c442697b7829828d42bdb411c951516b96a4fa0cd9da89c"
+              },
+              "revision_field": "consumer_revision",
+              "source_field": "source_sha256",
+              "source_paths": [
+                "tests/interop/dispatch.py",
+                "tests/interop/dispatch.schema.json",
+                "tests/interop/dispatch.rs",
+                "tests/test_track20_dispatch.py",
+                "tests/verify_track20_occupancy.py",
+                "tests/interop/occupancy.schema.json",
+                "tests/interop/occupancy.rs",
+                "tests/verify_track20_kairos.py",
+                "tests/verify_track20_cohort.py",
+                "frontier/kairos_populate_fnq_twin.py",
+                "tests/interop/usage_rates.py",
+                "frontier/dapane_adapter.py",
+                "frontier/dapane_exchange.py",
+                "frontier/provider_ipc.py",
+                "frontier/dapane-exchange.schema.json"
+              ],
+              "revision_position": 3,
+              "sources_position": 4,
+              "values": {
+                "status": "passed",
+                "slice_id": "TRACK-20-PR-3",
+                "scope": "invented weighted household dispatch",
+                "consumer_python": "3.15.1",
+                "rustc": "1.99.1",
+                "pyarrow": "27.0.0",
+                "provider_revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+                "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+                "scenarios": 4,
+                "events": 1937,
+                "usage_entries": 1024,
+                "presentation_lines": 95,
+                "presentations": 1085,
+                "replays": 2,
+                "native_refusals_per_replay": 12,
+                "dispatch_schema": "dhe.kairos.dispatch.v1",
+                "household_ticks": {
+                  "residential_power_outage": 88595,
+                  "mnhp_battery_depletion": 29701,
+                  "aeromedical_retrieval_delay": 107159
+                },
+                "replay_sha256": "6fd5200d82bc2aceec19598a57feb74dcd18de5aa9ed2fb8870ce6555afc2f84",
+                "ledger_sha256": {
+                  "1": "e03c43b85b34964df6d996e2d00e314e4416a37193fb3ec6880c1cc9904ea36e",
+                  "42": "cdd5d91711e6f6eb2f4f0c3a8f1623f9447233652aa523e0ffa4e6e739ab06ad",
+                  "20231213": "c7d41787a4414640ea8c6dfb9697248057156797fb698bc7d2a4e991c4effb8d",
+                  "20241028": "be8c7a051f62bfef88e278c5ea89c2b324571927e5979a06cb6a00d5f4282526"
+                },
+                "pricing_status": "unpriced",
+                "empirical_status": "not_estimable",
+                "epistemic_class": "modelled_scenario",
+                "mirror_retired": false,
+                "publication_authorised": false,
+                "care_approval": false,
+                "separate_test_rates": {
+                  "provider_revision": "1be40cbb801e3ce589ea06f138e09b5736688f0b",
+                  "provider_binary_sha256": "47730119477294b22c442697b7829828d42bdb411c951516b96a4fa0cd9da89c",
+                  "calls_per_replay": 16,
+                  "assumed_cents_by_stage": {
+                    "3": 7,
+                    "4": 11,
+                    "7": 13,
+                    "8": 17
+                  },
+                  "illustrated_price_year": 2026,
+                  "overlap_combined": false,
+                  "empirical_valuation": false,
+                  "comparisons_sha256": "c981f9f6926849e77e21741c54c89b5ae8711cd7f07c062ad4e899c6b782c1d6"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "software": {
+        "pr": 260,
+        "reviewed_head": "b54ac08d73dab9fab629c41450e62b673c04b649",
+        "base_commit": "8f275152799f3452ae040756d4f28c11cbc0cca3",
+        "main_commit": "8e36e654ffedd543e8c3fd3500ffde0f85a64c66",
+        "git_tree": "7375f5ac848d6faaa673c77ffd7db61a02420e7e",
+        "merged_at": "2026-12-27T12:30:24Z",
+        "recorded_state": "OPEN",
+        "merge_state_at_review": "CLEAN",
+        "open_review_threads_at_reception": 0,
+        "checks_succeeded": 28,
+        "required_check_runs": [
+          {
+            "name": "contracts",
+            "job": 161119289902,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:13:57Z"
+          },
+          {
+            "name": "continuation-contracts",
+            "job": 161119291544,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:11:39Z"
+          },
+          {
+            "name": "estimator",
+            "job": 161119290051,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:11:32Z"
+          },
+          {
+            "name": "source-contract",
+            "job": 161119291773,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:11:04Z"
+          },
+          {
+            "name": "rust-advisory / advisory-audit",
+            "job": 161119291890,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:11:06Z"
+          },
+          {
+            "name": "policy",
+            "job": 161119291525,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:10:57Z"
+          },
+          {
+            "name": "lock-inventory",
+            "job": 161119291348,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:10:58Z"
+          },
+          {
+            "name": "privacy",
+            "job": 161119291687,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:11:16Z"
+          },
+          {
+            "name": "coverage",
+            "job": 161119291718,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:13:08Z"
+          },
+          {
+            "name": "mutation",
+            "job": 161119291719,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:11:11Z"
+          },
+          {
+            "name": "evidence",
+            "job": 161120202902,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:13:24Z"
+          }
+        ],
+        "checks_after_merge": [],
+        "panels": [
+          {
+            "run_id": "/root/methods_review/methods-coverage-20261227T120747Z",
+            "scope": "Methods",
+            "evidence": "Reconfirmed all 96 results and 273 refused radius changes. Both versions and directions accepted four proper files and rejected 105 alterations. Six independently rerun tests passed.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/evidence_review/TRACK-20-COVERAGE-EG-20261227-212",
+            "scope": "Evidence and governance",
+            "evidence": "Closed the earlier finding with eight conflicting file and batch examples and six nested-field cases. Checked 174 live pins, all result counts, hold scope and both original outcomes. Seven independent tests passed.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/repro_review/repro-review-212-120758",
+            "scope": "Reproducibility and integration",
+            "evidence": "Closed the 12 original framing failures, checked 30 additional files and 288 numerical mutations. Legacy bytes matched exactly and the independent calculation agreed to within 3e-13. Confirmed 174 live pins and 11 focused checks.",
+            "disposition": "pass"
+          }
+        ],
+        "local_verification": {
+          "checks": 124,
+          "artifacts": 129,
+          "receipt_sha256": "9872fc4e8967e7261c6710f7caa21e8605bc10b5d9139ce6bac7e8e3c7792c18"
+        }
+      },
+      "jobs": [
+        {
+          "reviewed_commit": "b54ac08d73dab9fab629c41450e62b673c04b649",
+          "receiving_merge": "42dbb67dd080065659e644b76e566cde2b265e56",
+          "job": {
+            "workflow": ".github/workflows/track20-dapane-discount-receiving.yml",
+            "run": 52106471672,
+            "attempt": 1,
+            "job": 161119290122,
+            "name": "bounds-parity",
+            "trigger": "pull_request",
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:11:22Z"
+          },
+          "archive_id": 17974722149,
+          "name": "track20-bounds-evidence-52106471672-1",
+          "archive_sha256": "6c25c73f15e91d5cc34611c5c8927c7a1d73773013efc4e7696ebd6637d21311",
+          "members": {
+            "track20-bounds": {
+              "receipt_sha256": "a132a22c0a18863fae8f96a8eae42d98d8e73d34b5c732292e4c808cb3b3f2db",
+              "log_sha256": "8540e075c9bc81e116ae4d14b4214b0b07b00c63854d3bbfa3e7a52016471e59",
+              "local_sha256": "67f2846b5c5483bd84ada94f7ccb9a7994f1f92d932bc2ad79f69a3fa1fb9a74",
+              "source_binding_count": 5,
+              "revision_field": "revision",
+              "source_field": "code_sha256",
+              "source_paths": [
+                "tests/interop/moderndid.lock",
+                "tests/interop/bounds_worker.py",
+                "tests/interop/bounds-known.schema.json",
+                "tests/verify_track20_bounds.py",
+                "frontier/quasi_experimental_frontier.py"
+              ],
+              "revision_position": 26,
+              "sources_position": 24,
+              "values": {
+                "status": "passed",
+                "scope": "synthetic_sets_and_known_path_coverage",
+                "track_11_causal_status": "not_estimable",
+                "track_11_economic_status": "not_estimable",
+                "empirical_design_accepted": false,
+                "economic_model_accepted": false,
+                "causal_effect": null,
+                "qaly_gain": null,
+                "icer": null,
+                "emails_sent": 0,
+                "publication_authorised": false,
+                "source_admission": false,
+                "public_promotion_hold": true,
+                "confidence_sets_compared": false,
+                "manski_provider_verified": false,
+                "provider_retirement_authorised": false,
+                "provider": "moderndid==0.4.1",
+                "upstream_commit": "1c2b59220f6ccb8fbae15717136b0599396eacca",
+                "consumer_python": "3.15.1",
+                "provider_python": "3.14.10",
+                "module_count": 26,
+                "arrow": "27.0.0",
+                "request": {
+                  "version": 2,
+                  "role": "request",
+                  "rows": 96,
+                  "revision": "1c2b59220f6ccb8fbae15717136b0599396eacca",
+                  "medallion_layer": "gold",
+                  "epistemic_class": "modelled_scenario",
+                  "public_promotion_hold": true,
+                  "design_sha256": "d5e3e8cdfb3d9a5e1c928e96fe09f3f210e64d2986cfd2b98fcecf4ac51cd9cf",
+                  "request_sha256": null,
+                  "ipc_sha256": "e3f055a037784ffb24a02e0ad0045b768c127f603c7a1ab5780c50ceab01b3e0",
+                  "post_se": 0.125,
+                  "confidence": 0.95,
+                  "known_pre": true,
+                  "response": "identified_and_folded"
+                },
+                "response": {
+                  "version": 2,
+                  "role": "response",
+                  "rows": 96,
+                  "revision": "1c2b59220f6ccb8fbae15717136b0599396eacca",
+                  "medallion_layer": "gold",
+                  "epistemic_class": "modelled_scenario",
+                  "public_promotion_hold": true,
+                  "design_sha256": "d5e3e8cdfb3d9a5e1c928e96fe09f3f210e64d2986cfd2b98fcecf4ac51cd9cf",
+                  "request_sha256": "13ec5ab89111eade20222b8f1a5444442362e5c6ade66ea7158eb8ba7f8c7c2e",
+                  "ipc_sha256": "31e21c719b8d7676edaa5140c1dbcf634baa3ca977ce342d7f069bd81e907314",
+                  "post_se": 0.125,
+                  "confidence": 0.95,
+                  "known_pre": true,
+                  "response": "identified_and_folded"
+                },
+                "results": {
+                  "sets": 96,
+                  "empty_sets": 15,
+                  "nonempty_sets": 81,
+                  "max_abs_error": 0.0,
+                  "tolerance": 1e-09,
+                  "known_path": {
+                    "matches": 27,
+                    "strictly_conservative": 54,
+                    "incompatible": 15,
+                    "minimum_coverage": 0.95,
+                    "maximum_coverage": 0.975,
+                    "largest_excess_radius": 0.03938879469885581,
+                    "provider_probability_tolerance": 1e-10,
+                    "local_endpoint_tolerance": 1e-12
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "software": {
+        "pr": 261,
+        "reviewed_head": "7a22de6c159d0d80c54bcf75a344728ad4fcc298",
+        "base_commit": "8e36e654ffedd543e8c3fd3500ffde0f85a64c66",
+        "main_commit": "8e21f0d8a9a93168fe195458792a9ea8114f9c61",
+        "git_tree": "3b60ebd3041fd9928f2a79e7fcee5f1edd13a7ae",
+        "merged_at": "2026-12-27T12:56:26Z",
+        "recorded_state": "OPEN",
+        "merge_state_at_review": "CLEAN",
+        "open_review_threads_at_reception": 0,
+        "checks_succeeded": 28,
+        "required_check_runs": [
+          {
+            "name": "contracts",
+            "job": 161130938444,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:44:01Z"
+          },
+          {
+            "name": "continuation-contracts",
+            "job": 161130939563,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:42:54Z"
+          },
+          {
+            "name": "estimator",
+            "job": 161130942890,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:42:40Z"
+          },
+          {
+            "name": "source-contract",
+            "job": 161130939194,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:42:11Z"
+          },
+          {
+            "name": "rust-advisory / advisory-audit",
+            "job": 161130939689,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:42:09Z"
+          },
+          {
+            "name": "policy",
+            "job": 161130941069,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:42:07Z"
+          },
+          {
+            "name": "lock-inventory",
+            "job": 161130940963,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:42:09Z"
+          },
+          {
+            "name": "privacy",
+            "job": 161130941052,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:42:20Z"
+          },
+          {
+            "name": "coverage",
+            "job": 161130940704,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:44:52Z"
+          },
+          {
+            "name": "mutation",
+            "job": 161130941025,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:42:14Z"
+          },
+          {
+            "name": "evidence",
+            "job": 161132061776,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:45:12Z"
+          }
+        ],
+        "checks_after_merge": [],
+        "panels": [
+          {
+            "run_id": "/root/methods_review/methods-flci-20261227T123840Z",
+            "scope": "Methods",
+            "evidence": "Both earlier tolerance failures were rejected through Arrow. Reproduced 21 optima, 336 bias checks, the earlier 96 results and the combined receipt. Verified 57 refusals and 12 rerun tests.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/evidence_review/TRACK-20-FLCI-EG-20261227-215",
+            "scope": "Evidence and governance",
+            "evidence": "Closed both earlier findings. Refused all 11 governance and decision changes and 125 identity, hold and source changes. Verified 176 pins, 13 independent tests and the bounded interpretation.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/repro_review/repro-review-215-123858",
+            "scope": "Reproducibility and integration",
+            "evidence": "All six trend counterexamples and nine local changes failed. Reproduced 21 optima and the decisions, checked both source inventories and the legacy results, 68 source or metadata, 18 framing and 288 legacy refusals. All 17 independent tests passed.",
+            "disposition": "pass"
+          }
+        ],
+        "local_verification": {
+          "checks": 124,
+          "artifacts": 129,
+          "receipt_sha256": "7416bdc630db33ed63e2c2259d856f6e28e53842ec56ac46754142e3317d9c2f"
+        }
+      },
+      "jobs": [
+        {
+          "reviewed_commit": "7a22de6c159d0d80c54bcf75a344728ad4fcc298",
+          "receiving_merge": "e7e328752580fd91ac49fafe96b93f065a5d519d",
+          "job": {
+            "workflow": ".github/workflows/track20-dapane-discount-receiving.yml",
+            "run": 52110123792,
+            "attempt": 1,
+            "job": 161130938749,
+            "name": "bounds-parity",
+            "trigger": "pull_request",
+            "conclusion": "success",
+            "completed_at": "2026-12-27T12:42:53Z"
+          },
+          "archive_id": 17976436721,
+          "name": "track20-bounds-evidence-52110123792-1",
+          "archive_sha256": "cb8604a450ada5e7b45162d3a1551db03a97d92d9e1ebf518f1f637b9a4502b5",
+          "members": {
+            "track20-bounds": {
+              "receipt_sha256": "cd47f67a41a1f736bd87eede72f52551ff8dbf0e2fe305ddd33e1e30d7d4727f",
+              "log_sha256": "8540e075c9bc81e116ae4d14b4214b0b07b00c63854d3bbfa3e7a52016471e59",
+              "local_sha256": "3fb4e02b3afa5828c04b19cfaa31049e54596f6aebd426c89947b969096d9c81",
+              "source_binding_count": 7,
+              "revision_field": "revision",
+              "source_field": "code_sha256",
+              "source_paths": [
+                "tests/interop/moderndid.lock",
+                "tests/interop/bounds_worker.py",
+                "tests/interop/bounds-known.schema.json",
+                "tests/verify_track20_bounds.py",
+                "frontier/quasi_experimental_frontier.py",
+                "tests/interop/flci.schema.json",
+                "tests/interop/flci.py"
+              ],
+              "revision_position": 26,
+              "sources_position": 24,
+              "values": {
+                "status": "passed",
+                "scope": "synthetic_sets_known_and_noisy_pre_coverage",
+                "track_11_causal_status": "not_estimable",
+                "track_11_economic_status": "not_estimable",
+                "empirical_design_accepted": false,
+                "economic_model_accepted": false,
+                "causal_effect": null,
+                "qaly_gain": null,
+                "icer": null,
+                "emails_sent": 0,
+                "publication_authorised": false,
+                "source_admission": false,
+                "public_promotion_hold": true,
+                "confidence_sets_compared": false,
+                "manski_provider_verified": false,
+                "provider_retirement_authorised": false,
+                "provider": "moderndid==0.4.1",
+                "upstream_commit": "1c2b59220f6ccb8fbae15717136b0599396eacca",
+                "consumer_python": "3.15.1",
+                "provider_python": "3.14.10",
+                "module_count": 26,
+                "arrow": "27.0.0",
+                "request": {
+                  "version": 2,
+                  "role": "request",
+                  "rows": 96,
+                  "revision": "1c2b59220f6ccb8fbae15717136b0599396eacca",
+                  "medallion_layer": "gold",
+                  "epistemic_class": "modelled_scenario",
+                  "public_promotion_hold": true,
+                  "design_sha256": "d5e3e8cdfb3d9a5e1c928e96fe09f3f210e64d2986cfd2b98fcecf4ac51cd9cf",
+                  "request_sha256": null,
+                  "ipc_sha256": "e3f055a037784ffb24a02e0ad0045b768c127f603c7a1ab5780c50ceab01b3e0",
+                  "post_se": 0.125,
+                  "confidence": 0.95,
+                  "known_pre": true,
+                  "response": "identified_and_folded"
+                },
+                "response": {
+                  "version": 2,
+                  "role": "response",
+                  "rows": 96,
+                  "revision": "1c2b59220f6ccb8fbae15717136b0599396eacca",
+                  "medallion_layer": "gold",
+                  "epistemic_class": "modelled_scenario",
+                  "public_promotion_hold": true,
+                  "design_sha256": "d5e3e8cdfb3d9a5e1c928e96fe09f3f210e64d2986cfd2b98fcecf4ac51cd9cf",
+                  "request_sha256": "13ec5ab89111eade20222b8f1a5444442362e5c6ade66ea7158eb8ba7f8c7c2e",
+                  "ipc_sha256": "31e21c719b8d7676edaa5140c1dbcf634baa3ca977ce342d7f069bd81e907314",
+                  "post_se": 0.125,
+                  "confidence": 0.95,
+                  "known_pre": true,
+                  "response": "identified_and_folded"
+                },
+                "results": {
+                  "sets": 96,
+                  "empty_sets": 15,
+                  "nonempty_sets": 81,
+                  "max_abs_error": 0.0,
+                  "tolerance": 1e-09,
+                  "known_path": {
+                    "matches": 27,
+                    "strictly_conservative": 54,
+                    "incompatible": 15,
+                    "minimum_coverage": 0.95,
+                    "maximum_coverage": 0.975,
+                    "largest_excess_radius": 0.03938879469885581,
+                    "provider_probability_tolerance": 1e-10,
+                    "local_endpoint_tolerance": 1e-12
+                  }
+                },
+                "fixed_length_intervals_compared": true,
+                "noisy_pre": {
+                  "request": {
+                    "version": 3,
+                    "role": "request",
+                    "rows": 21,
+                    "revision": "1c2b59220f6ccb8fbae15717136b0599396eacca",
+                    "medallion_layer": "gold",
+                    "epistemic_class": "modelled_scenario",
+                    "public_promotion_hold": true,
+                    "design_sha256": "e420cf3c245643b13fd11108a8e817223d6078c54e5aa90bf18bdd245554a55d",
+                    "request_sha256": null,
+                    "ipc_sha256": "b06a0f69abf182c2f6e3ca36b5e7877b4e950c79df08140999ac73638bbff3a9",
+                    "post_se": 0.125,
+                    "pre_se": 0.125,
+                    "confidence": 0.95,
+                    "known_pre": false,
+                    "covariance": "equicorrelated",
+                    "response": "affine_intervals"
+                  },
+                  "response": {
+                    "version": 3,
+                    "role": "response",
+                    "rows": 21,
+                    "revision": "1c2b59220f6ccb8fbae15717136b0599396eacca",
+                    "medallion_layer": "gold",
+                    "epistemic_class": "modelled_scenario",
+                    "public_promotion_hold": true,
+                    "design_sha256": "e420cf3c245643b13fd11108a8e817223d6078c54e5aa90bf18bdd245554a55d",
+                    "request_sha256": "f633717cca431c1e484a2267dca23dcacc6a033966e624212b197e8e7ee28eab",
+                    "ipc_sha256": "b8218cf8830aeb16f2c9da9c059c49ed7d20627f19bb6f26a05758dac45f10eb",
+                    "post_se": 0.125,
+                    "pre_se": 0.125,
+                    "confidence": 0.95,
+                    "known_pre": false,
+                    "covariance": "equicorrelated",
+                    "response": "affine_intervals"
+                  },
+                  "results": {
+                    "cases": 21,
+                    "empty_plugin_sets": 12,
+                    "zero_decision_changes": 7,
+                    "all_local_intervals_wider": true,
+                    "projection_denominator": 4294967296,
+                    "max_provider_trend_residual": 1.7675223166919138e-10,
+                    "raw_coverage_certified": false,
+                    "max_projection_change": 5.728008733996148e-09,
+                    "minimum_projected_coverage": 0.9500000000004762,
+                    "maximum_projected_coverage": 0.9500000000010244,
+                    "model": "gaussian_known_covariance",
+                    "empirical_coverage_verified": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "receipt_pairs": 11,
+  "previous_decision_sha256": "367c35ae7fa628946e88cbc6b1c1f907c76381b4096f9ea3d07de2c0a7eb036d",
+  "controls": {
+    "schedules": 603,
+    "households": {
+      "schema": "dhe.household.exchange.v1",
+      "calls_per_replay": 36,
+      "trace_sha256": "6a9519fb260ae9a4a6c6953f3d06cdb3ea4bb15d0acb8f4acb845c8c5f71eade",
+      "format": "arrow_ipc_stream",
+      "public_promotion_hold": true
+    },
+    "diary": {
+      "revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+      "lock_sha256": "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+      "rustc": "1.99.1",
+      "events": 300,
+      "protected_scheduled": false,
+      "schema": "kairo_ecs.event_log.v2",
+      "native_refusals_per_replay": 9,
+      "dispatch_schema": "dhe.kairos.dispatch.v1",
+      "manifest_sha256": "1265fea94ada1d10773626796e856290c34459619fc9a2e2678052f813b3cf8a",
+      "stream_sha256": "211b669527781b0b828139277ffda89290a33871a14e84b5ed271ad952703338",
+      "replay_sha256": "9a2998f20de2030352addb93259b27249547242e5a161cbcb0e5967a5c51028e"
+    },
+    "occupancy": {
+      "scenarios": 4,
+      "events": 1937,
+      "usage_entries": 1024,
+      "presentation_lines": 95,
+      "presentations": 1085,
+      "household_ticks": {
+        "residential_power_outage": 88595,
+        "mnhp_battery_depletion": 29701,
+        "aeromedical_retrieval_delay": 107159
+      },
+      "native_refusals_per_replay": 12,
+      "replay_sha256": "6fd5200d82bc2aceec19598a57feb74dcd18de5aa9ed2fb8870ce6555afc2f84",
+      "pricing_status": "unpriced"
+    },
+    "unpriced_receipt": {
+      "reviewed_head": "54d628393dd71dc52fb9a1078ab513b4f9d2566e",
+      "source_bindings": 10,
+      "receipt_sha256": "b3ad04e1e6c73b763057746e31db7b8eaef7ed8829c1f6ca5f3e47a4d8fba808",
+      "log_sha256": "b2f9649ede0456759422a0bbfc08fcf65dbdb81904220cb59bd055f3182de9be"
+    },
+    "separate_test_rates": {
+      "provider_revision": "1be40cbb801e3ce589ea06f138e09b5736688f0b",
+      "calls_per_replay": 16,
+      "assumed_cents_by_stage": {
+        "3": 7,
+        "4": 11,
+        "7": 13,
+        "8": 17
+      },
+      "illustrated_price_year": 2026,
+      "overlap_combined": false,
+      "empirical_valuation": false,
+      "comparisons_sha256": "c981f9f6926849e77e21741c54c89b5ae8711cd7f07c062ad4e899c6b782c1d6"
+    },
+    "version_one_receipt": {
+      "reviewed_head": "b54ac08d73dab9fab629c41450e62b673c04b649",
+      "source_bindings": 5,
+      "receipt_sha256": "7fcb82e2faf20425e1e33f23e686a2d8c4f9312fb626239d595814c8c3dce6cf",
+      "log_sha256": "8540e075c9bc81e116ae4d14b4214b0b07b00c63854d3bbfa3e7a52016471e59"
+    },
+    "known_path_comparison": {
+      "sets": 96,
+      "empty_sets": 15,
+      "nonempty_sets": 81,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-09,
+      "known_path": {
+        "matches": 27,
+        "strictly_conservative": 54,
+        "incompatible": 15,
+        "minimum_coverage": 0.95,
+        "maximum_coverage": 0.975,
+        "largest_excess_radius": 0.03938879469885581,
+        "provider_probability_tolerance": 1e-10,
+        "local_endpoint_tolerance": 1e-12
+      }
+    },
+    "noisy_path_comparison": {
+      "cases": 21,
+      "empty_plugin_sets": 12,
+      "zero_decision_changes": 7,
+      "all_local_intervals_wider": true,
+      "projection_denominator": 4294967296,
+      "max_provider_trend_residual": 1.7675223166919138e-10,
+      "raw_coverage_certified": false,
+      "max_projection_change": 5.728008733996148e-09,
+      "minimum_projected_coverage": 0.9500000000004762,
+      "maximum_projected_coverage": 0.9500000000010244,
+      "model": "gaussian_known_covariance",
+      "empirical_coverage_verified": false
+    },
+    "bounded_outcomes": {
+      "application": {
+        "pr": 195,
+        "reviewed_head": "a8e81d7c78dfde72e62d648565cecaef49432495",
+        "base_commit": "be4a5e70b6d1fa463ade39296ccc4fc06cc4a7c7",
+        "main_commit": "413a8dc46a92b152f762d0191cd5c93a0ad664a3",
+        "git_tree": "c1c10591bbdfcb4276280a585ea33c58b97700f8",
+        "merged_at": "2026-12-26T19:06:34Z",
+        "recorded_state": "OPEN",
+        "merge_state_at_review": "CLEAN",
+        "open_review_threads_at_reception": 0,
+        "checks_succeeded": 24,
+        "required_check_runs": [
+          {
+            "name": "contracts",
+            "job": 160757533546,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:03:13Z"
+          },
+          {
+            "name": "continuation-contracts",
+            "job": 160757534895,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:00:49Z"
+          },
+          {
+            "name": "estimator",
+            "job": 160757533456,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:00:47Z"
+          },
+          {
+            "name": "source-contract",
+            "job": 160757535312,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:00:22Z"
+          },
+          {
+            "name": "rust-advisory / advisory-audit",
+            "job": 160757535428,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:00:21Z"
+          },
+          {
+            "name": "policy",
+            "job": 160757535481,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:00:18Z"
+          },
+          {
+            "name": "lock-inventory",
+            "job": 160757535519,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:00:22Z"
+          },
+          {
+            "name": "privacy",
+            "job": 160757535363,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:00:29Z"
+          },
+          {
+            "name": "coverage",
+            "job": 160757535360,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:02:25Z"
+          },
+          {
+            "name": "mutation",
+            "job": 160757535184,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:00:17Z"
+          },
+          {
+            "name": "evidence",
+            "job": 160758528465,
+            "app": 15368,
+            "conclusion": "success",
+            "completed_at": "2026-12-26T19:02:43Z"
+          }
+        ],
+        "checks_after_merge": [],
+        "panels": [
+          {
+            "run_id": "/root/methods_review/manski-20261226T185720Z",
+            "scope": "Methods",
+            "evidence": "Four reporting refusals, 3,696 independent cases, 96 sensitivity sets and 1,152 boundary probes.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/evidence_review/TRACK-20-MANSKI-APP-EG-20261226-100",
+            "scope": "Evidence and governance",
+            "evidence": "Both neighbours of the threshold, 87 pins, 18 tests, 1,458 scenarios, 900 designs and 96 native results.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/repro_review/repro-review-100-185744",
+            "scope": "Reproducibility and integration",
+            "evidence": "Both signs in the CLI, 87 pins, historical receipts, 35 tests, 8,208 scenarios and 16,000 threshold replays.",
+            "disposition": "pass"
+          }
+        ],
+        "local_verification": {
+          "checks": 113,
+          "artifacts": 118,
+          "receipt_sha256": "37e87bbfa3f9e5afa1d6cbdca90a4907960146bc9afa8686bd5c4c03c9e37cb0"
+        }
+      },
+      "review_date": "2026-12-26",
+      "corrected_consumer": {
+        "provider_commit": "0a3bc312ee57020ab11a92692561862021e193d4",
+        "consumer_file_sha256": "baf0bc7ce4c220f15534e0630eaf6becd5c514e896f51638c69c291f0a11e796",
+        "provider_binary_sha256": "84caf418b488f2abe05505edb795ea08e8e66f4414c15348c71692af5f63453c",
+        "rows": 774,
+        "incompatible": 31,
+        "matched": true,
+        "synthetic": true,
+        "external_provider_accepted": false,
+        "publication_authorised": false
+      },
+      "local_package": {
+        "revision": "0a3bc312ee57020ab11a92692561862021e193d4",
+        "panels": [
+          {
+            "run_id": "/root/methods_review/econ-20261226T184619Z",
+            "scope": "Methods",
+            "evidence": "3,306 calculations with 114 incompatible sets and 78 zero singletons.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/evidence_review/TRACK-20-MANSKI-EG-20261226-97",
+            "scope": "Evidence and governance",
+            "evidence": "Both schemas and holds, 162 cases and 45 refusals.",
+            "disposition": "pass"
+          },
+          {
+            "run_id": "/root/repro_review/20261226T184641Z",
+            "scope": "Reproducibility and integration",
+            "evidence": "Receipt replay, 3,780 cases, 32 refusals and six dependency pins.",
+            "disposition": "pass"
+          }
+        ],
+        "published": false,
+        "hosted_parity": false,
+        "receipt_sha256": "09074bad93c99188e9d0680f88e1f5b5eae4591eefdad65d44aaf05418cf3552",
+        "results": {
+          "analytical_admission": false,
+          "empty": 33,
+          "ipc_sha256": "a1eae8db67c8fed83b5403dd29b864ada3a865f3da455a1ef7b040ef97936fc0",
+          "medallion_layer": "gold",
+          "method": "manski",
+          "public_promotion_hold": true,
+          "publication_authorised": false,
+          "reference": {
+            "rows": 774,
+            "sha256": "cbd5ca7ee7e0b6ebe6cdc9bd0fcea21076777d73f38a99fd85191e35b19f44f1"
+          },
+          "refusals": 66,
+          "reply_sha256": "442c4d41cb09878a13b3bde7d37932801b6f8ffef0e0f44ae0535bc6ef71f23c",
+          "rows": 810,
+          "synthetic": true
+        }
+      },
+      "independent_linear_programs": 720,
+      "linear_incompatible": 32,
+      "maximum_discrepancy": 2.7446794836905042e-14,
+      "threshold_checks": 24000,
+      "corrected_replay": {
+        "date": "2026-12-27",
+        "arrow_sha256": "65c78e69ce0c7990bdf4798e3f1906f94e4cdeb6ec71da9fd8df0bf47791cd56",
+        "reply_sha256": "a7aa88c09d52e1c61919799f189e3c755f618d36ad34205a42b7ae071f930c9e",
+        "cases": 774,
+        "bundle_checks": 12,
+        "earlier_assumption_loss_detected": true
+      },
+      "upstream_admission": false,
+      "mirror_retired": false
+    }
+  },
+  "scientific_admission": false,
+  "care_approval": false,
+  "source_admission": false,
+  "publication_authorised": false,
+  "mirror_retirement_authorised": false,
+  "stage_a_complete": false,
+  "track_11_causal_status": "not_estimable",
+  "track_11_economic_status": "not_estimable"
+}
