@@ -42,10 +42,12 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [~] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
   telehealth item groups across target windows (Healthdirect `NHSD_FHIR`
   remains deferred behind its existing access gate in `sources.md`).
-  - [~] Compare the [four Health Workforce Data references](../../../docs/archive-packet-checks.md#health-workforce-data-references)
+  - [x] Compare the [four Health Workforce Data references](../../../docs/archive-packet-checks.md#health-workforce-data-references)
     with the 20 December Track 09 capture record. Require the same
     rights notice before checking the methods and two different annual
-    summaries. Do not extract cells or estimate service capacity.
+    summaries. [Both runs](../../verification/track22-workforce-20261227/README.md)
+    matched all four historical fingerprints. No cells were extracted.
+    Keep the separate workforce rate and service capacity questions open.
   - [!] Check the [Services Australia catalogue](../../../docs/archive-packet-checks.md#medicare-processing-months)
     for monthly item listings around December 2023 and October 2024.
     Only the deed matched on both runs. Preserve three HTTP 503
