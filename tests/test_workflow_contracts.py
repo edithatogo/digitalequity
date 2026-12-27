@@ -94,11 +94,29 @@ class MaintenanceProfileTests(unittest.TestCase):
         ):
             self.assertIn(line, scripts[study])
 
+    def test_study07_prices_and_scores_the_same_four_draws(self):
+        wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        for path in ("tests/verify_track23_distribution.py", "tests/test_track23_distribution.py",
+                     "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-07.md"):
+            self.assertIn(path, spec["on"]["pull_request"]["paths"])
+        steps = spec["jobs"]["discount-parity"]["steps"]
+        earlier, = [s for s in steps if "tests/verify_study03_investment.py" in s.get("run", "")]
+        paired, = [s for s in steps if "tests/verify_track23_distribution.py" in s.get("run", "")]
+        self.assertLess(steps.index(earlier), steps.index(paired))
+        self.assertNotIn("if", paired)
+        for part in ("export DHE_DAPANE_ROOT=", "export DHE_DAPANE_BINARY_SHA256=",
+                     'sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane"',
+                     'record_parity.sh "$RUNNER_TEMP/track20-study07.json" stdout',
+                     "python -I -B tests/test_track23_distribution.py",
+                     "python -I -B tests/verify_track23_distribution.py --offline"):
+            self.assertIn(part, paired["run"])
+
     def test_parity_jobs_preserve_partial_results_and_diagnostics_on_failure(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         jobs = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]
         for name, outputs in (
-            ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03"]),
+            ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03", "study07"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer", "linked", "study-timing"]),
             ("kairos-parity", ["kairos-schedules"]),
