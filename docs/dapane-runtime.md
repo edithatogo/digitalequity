@@ -8,6 +8,43 @@ activity funding and real discounting. Both the break-even analysis and the
 offline manifest CLI use this route. Reading a synthetic suppression panel
 does not require the provider.
 
+## Typed request and response
+
+The [local Dapane bridge](../frontier/dapane_exchange.py) takes a
+[versioned manifest](../frontier/dapane-exchange.schema.json)
+and one typed Arrow IPC stream in memory. The adapter and bridge
+validate both directions. The bridge passes strict JSON to the pinned
+Dapane CLI, which retains its own format. Only the native executable
+performs the valuation. The bridge neither changes the upstream API
+nor adds a local calculation when the provider is absent.
+
+The [record reader](../frontier/provider_ipc.py) also serves the
+[Voiage worker](./voiage-runtime.md#what-crosses-the-process-boundary).
+Dapane additionally refuses binary floating-point values. Exact amounts
+and rational components remain text. Integers and Boolean values retain
+their separate types. Both the command and binary digest must match.
+Each reply identifies its request, which prevents reuse for a different
+valuation. The manifest describes a held Gold scenario. It grants no
+permission to publish or price observed services.
+
+Install the same six hashed consumer wheels used by the cohort checks
+before calling the provider. With the reviewed wheels already available
+in an external directory, use a fresh requirements file outside Git.
+
+```bash
+test "$(.venv/bin/python --version)" = "Python 3.15.1"
+.venv/bin/python -I -B tests/verify_track20_cohort.py --wheel-pins > "$WHEEL_PINS"
+.venv/bin/python -I -B -m pip install --no-index --find-links "$WHEEL_DIRECTORY" \
+  --only-binary=:all: --require-hashes -r "$WHEEL_PINS"
+```
+
+The synthetic comparison repeats every successful typed call directly
+through the JSON CLI and compares each response. The receipt records
+the three operation counts, the ordered request and response digests
+as one SHA-256 and the source identities. If any comparison fails,
+preserve the failure. Revert the shared reader and both consumers,
+schema, tests, receipt bindings and workflow as one change.
+
 ## Reproduction
 
 Start with a clean checkout of each project, Python 3.15.1 in the consumer,

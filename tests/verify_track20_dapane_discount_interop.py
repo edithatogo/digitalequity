@@ -537,6 +537,46 @@ def verify_shared_costs(root, binary):
 
 
 def compare_synthetic(root):
+    """Observe real exchanges, then independently replay the CLI on the same inputs."""
+    from unittest.mock import patch
+    from frontier import dapane_exchange as wire
+    from frontier.dapane_adapter import parse_strict_json
+
+    original = wire.dispatch
+    pairs = []
+
+    def observed(method, binary, checkout, request, identity):
+        response = original(method, binary, checkout, request, identity)
+        pairs.append((method, binary, request, response, identity))
+        return response
+
+    with patch.object(wire, "dispatch", observed):
+        result = compare_cases(root)
+    counts = dict.fromkeys(wire.OPERATIONS, 0)
+    replay = hashlib.sha256()
+    for method, pin, sent, returned, identity in pairs:
+        assert pin == result["provider_binary_sha256"]
+        request = wire.unpack(method, pin, sent)
+        assert wire.ipc.digest(request) == identity
+        response = wire.unpack(method, pin, returned, identity)
+        raw = subprocess.check_output([str(root / "target/debug/dapane"), method, "-"],
+                                      input=json.dumps(request, allow_nan=False).encode(), timeout=20)
+        assert wire.ipc.encode(parse_strict_json(raw)) == wire.ipc.encode(response)
+        counts[method] += 1
+        for blob in (sent, returned):
+            replay.update(hashlib.sha256(blob).digest())
+    assert all(counts.values())
+    result["exchange"] = {
+        "manifest": "dhe.dapane.exchange.v1", "schema": "2020-12", "format": "arrow_ipc_stream",
+        "pairs": counts, "direct_replays": len(pairs), "pairs_sha256": replay.hexdigest(),
+        "public_promotion_hold": True,
+        "source_sha256": {str(path.relative_to(ROOT)): digest(path)
+                          for path in (Path(wire.__file__), Path(wire.ipc.__file__), wire.SCHEMA)},
+    }
+    return result
+
+
+def compare_cases(root):
     """Run the numerical checks without assigning a hosted run identity."""
     if not __debug__ or sys.version_info[:3] != (3, 15, 1):
         raise ValueError("require pinned consumer Python")

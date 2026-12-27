@@ -164,7 +164,9 @@ class MaintenanceProfileTests(unittest.TestCase):
     def test_dapane_migration_keeps_an_independent_benchmark(self):
         wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
-        for path in ("frontier/track11_pr2a_audit.py", "tests/test_track17_dapane_pr2a.py"):
+        for path in ("frontier/track11_pr2a_audit.py", "tests/test_track17_dapane_pr2a.py",
+                     "frontier/provider_ipc.py", "frontier/dapane_exchange.py",
+                     "frontier/dapane-exchange.schema.json"):
             self.assertIn(path, flow["on"]["pull_request"]["paths"])
         steps = flow["jobs"]["discount-parity"]["steps"]
         old, = [s for s in steps if s.get("with", {}).get("path") == ".reference-dapane"]

@@ -213,6 +213,87 @@ def _write_file(root: Path, rel: str, content: bytes) -> tuple[str, int, str]:
 
 
 class Track17DapaneAndPr2aTests(unittest.TestCase):
+    def test_ledger_bridge_preserves_exact_ordered_amounts_and_reply_identity(self):
+        from frontier import dapane_exchange as wire
+
+        data = {"items": [None, True, {"amount": "987654321123456789.000000001", "unit": "cost"},
+                          {"quantity": {"numerator": "17", "denominator": "31"}}, "text", 4]}
+        binary = "3" * 64
+        for method in ("evaluate", "evaluate-discount", "evaluate-intervals"):
+            for parent in (None, wire.ipc.digest({"scenario": 7})):
+                packet = wire.packet(method, binary, data, parent)
+                self.assertEqual(packet, wire.packet(method, binary, data, parent))
+                line, payload = packet.split(b"\n", 1)
+                manifest = json.loads(line)
+                self.assertEqual(manifest["schema_version"], "dhe.dapane.exchange.v1")
+                self.assertEqual(manifest["provider_revision"], dapane.DAPANE_PINNED_REVISION)
+                self.assertEqual(manifest["provider_binary_sha256"], binary)
+                self.assertEqual(manifest["direction"], "reply" if parent else "request")
+                self.assertEqual(manifest["request_sha256"], parent or wire.ipc.digest(data))
+                self.assertTrue(manifest["public_promotion_hold"])
+                self.assertEqual(manifest["format"], "arrow_ipc_stream")
+                self.assertEqual(manifest["medallion_layer"], "gold")
+                self.assertEqual(wire.unpack(method, binary, packet, parent), data)
+                for changed in (packet[:-1], packet + b"junk", line, payload, json.dumps(data).encode()):
+                    with self.assertRaises(ValueError):
+                        wire.unpack(method, binary, changed, parent)
+                for key in [*manifest, "unknown"]:
+                    modified = wire.ipc.encode({**manifest, key: False}) + b"\n" + payload
+                    with self.assertRaises(ValueError):
+                        wire.unpack(method, binary, modified, parent)
+                for name, pin, prior in ((method, "0" * 64, parent),
+                                         ("evaluate" if method != "evaluate" else "evaluate-discount", binary, parent),
+                                         (method, binary, "4" * 64)):
+                    with self.assertRaises(ValueError):
+                        wire.unpack(name, pin, packet, prior)
+
+    def test_ledger_manifest_cannot_be_overridden_by_batch_metadata(self):
+        import pyarrow as pa
+        from frontier import dapane_exchange as wire
+
+        binary = "9" * 64
+        for method in wire.OPERATIONS:
+            for parent in (None, wire.ipc.digest({"scenario": 7})):
+                raw = wire.packet(method, binary, {"amount": "1.00"}, parent)
+                line, payload = raw.split(b"\n", 1)
+                batch, = pa.ipc.open_stream(payload)
+                out = pa.BufferOutputStream()
+                with pa.ipc.new_stream(out, batch.schema) as writer:
+                    writer.write_batch(batch, custom_metadata={"public_promotion_hold": "false"})
+                body = out.getvalue().to_pybytes()
+                meta = {**json.loads(line), "ipc_sha256": hashlib.sha256(body).hexdigest()}
+                with self.subTest(method=method, reply=bool(parent)), self.assertRaises(ValueError):
+                    wire.unpack(method, binary, wire.ipc.encode(meta) + b"\n" + body, parent)
+
+    def test_ledger_bridge_refuses_unbound_amounts_before_execution(self):
+        from frontier import dapane_exchange as wire
+
+        binary = "d" * 64
+        method = "evaluate"
+        for bad in ({}, [], {"x": 1.5}, {"x": float("nan")}, {"x": [1, 2.25]}, {"x": 2 ** 63}):
+            with self.assertRaises(ValueError):
+                wire.packet(method, binary, bad)
+        with self.assertRaises(ValueError):
+            wire.packet("other", binary, {"x": 0})
+        with self.assertRaises(ValueError):
+            wire.packet(method, "wrong", {"x": 0})
+        request = wire.packet(method, binary, {"items": ["1.25"]})
+        with mock.patch.object(wire, "execute") as execute:
+            with self.assertRaises(ValueError):
+                wire.dispatch(method, binary, Path("."), request, "e" * 64)
+            with self.assertRaises(ValueError):
+                wire.dispatch(method, binary, Path("."), b'{"items":["1.25"]}', "e" * 64)
+            execute.assert_not_called()
+
+    def test_ledger_consumer_requires_a_typed_reply_for_the_current_request(self):
+        from frontier import dapane_exchange as wire
+
+        with mock.patch.object(wire, "dispatch", return_value=b'{"total":"100"}') as bridge:
+            with self.assertRaises(ValueError):
+                dapane._native_dapane_json("evaluate", {"items": ["1.25"]},
+                                          provider_root=ROOT, provider_binary_sha256="c" * 64)
+        bridge.assert_called_once()
+
     def test_native_outputs_preserve_exact_record_and_cash_syntax(self):
         req = _shared_tower_request()
         req["run_id"] = "rounding-λ"
