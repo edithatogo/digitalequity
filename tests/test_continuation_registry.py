@@ -1452,6 +1452,7 @@ class PublicReceiptTests(unittest.TestCase):
             "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json",
             "tools/verify_ookla_quarter.py",
             "tests/test_track17_dapane_pr2a.py",
+            "conductor/verification/track-09-source-followup-20261220/workforce-research.json",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
