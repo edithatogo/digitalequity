@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import json
+import os
 import socket
 import subprocess
 import sys
@@ -154,6 +156,134 @@ class TypedGameExchange(unittest.TestCase):
 
 
 class Track19PaigniaCofundingTests(unittest.TestCase):
+    def test_migrated_solver_and_exporter_require_configured_providers(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            for operation in (
+                lambda: pg.run_cofunding_pipeline(grid_divisions=1),
+                lambda: pg.enclose_credal_nash_2x2(
+                    [dict(row_payoffs=[[1, 2], [3, 4]], column_payoffs=[[1, 2], [3, 4]])], grid_divisions=2),
+                lambda: pg.solve_correlated_equilibrium_2x2([[1, 2], [3, 4]], [[1, 2], [3, 4]]),
+                lambda: pg.build_uogto_game_annotation(
+                    game_id="game", title="cooperation", row_player="first", col_player="second",
+                    row_actions=("a", "b"), col_actions=("c", "d"))):
+                with self.subTest(operation=operation), self.assertRaisesRegex(ValueError, "pinned provider"):
+                    operation()
+        self.assertFalse(hasattr(pg, "_solve_linear_4x4"))
+        self.assertFalse(hasattr(pg, "_extrema_at"))
+
+    def test_check_additional_objectives_against_a_unique_dominant_outcome(self):
+        for key, expected in (("row_payoff", 8), ("column_payoff", 11), ("social_welfare", 19)):
+            result = pg.solve_correlated_equilibrium_2x2(
+                [[8, 6], [1, 0]], [[11, 2], [7, 0]], objective=key,
+                probability_tolerance=0., incentive_tolerance=(0., 0.))
+            self.assertEqual(result["objective"], key)
+            self.assertAlmostEqual(result["objective_value"], expected, places=7)
+            self.assertEqual(result["joint_distribution_exact"], ["1/1", "0/1", "0/1", "0/1"])
+            self.assertIsNone(result["native"]["joint_distribution_exact"])
+            self.assertTrue(result["certificate"]["within_tolerance"])
+            self.assertTrue(result["certificate"]["independently_checked"])
+            self.assertEqual(len(result["primal_diagnostics"]["incentives"]), 4)
+
+    def test_rational_witness_checks_the_original_game_and_keeps_the_native_answer(self):
+        from fractions import Fraction
+
+        row, col = pg._parse_bimatrix2([[6, 2], [7, 0]], [[6, 7], [2, 0]], "chicken")
+        game = {"row_payoffs": row, "column_payoffs": col}
+        native = {
+            "method": pg.CLARABEL_METHOD, "contract_version": pg.CLARABEL_VERSION,
+            "backend_version": pg.CLARABEL_BACKEND_VERSION, "objective": "social_welfare",
+            "status": "ApproximateOptimum", "joint_distribution_exact": None,
+            "joint_distribution": {"00": 0.5, "01": 0.25, "10": 0.25, "11": 0.},
+            "objective_value": 10.5, "certificate": {"incentives": [.75, 0., .75, 0.]},
+        }
+        result = provider.exact_witness(native, game)
+        self.assertEqual(result["joint_distribution_exact"], ["1/2", "1/4", "1/4", "0/1"])
+        self.assertEqual(result["certificate"]["mass_multiplier_exact"], "21/2")
+        self.assertEqual(result["certificate"]["incentives_exact"], ["3/4", "0/1", "3/4", "0/1"])
+        self.assertEqual(result["native"], native)
+        self.assertIsNone(native["joint_distribution_exact"])
+        # A tiny payoff change preserves the binary64 values but breaks this exact proof.
+        altered = ((row[0][0], row[0][1]), (row[1][0] + Fraction(1, 2**60), row[1][1]))
+        self.assertEqual(float(altered[1][0]), float(row[1][0]))
+        with self.assertRaisesRegex(ValueError, "rational witness"):
+            provider.exact_witness(native, dict(game, row_payoffs=altered))
+        for change in (dict(certificate={"incentives": [0.]*4}), dict(objective_value=11.),
+                       dict(joint_distribution={k: .5 for k in native["joint_distribution"]}),
+                       # Feasible pure Nash with a lower objective. No matching dual upper bound.
+                       dict(joint_distribution={"00": 0., "01": 1., "10": 0., "11": 0.},
+                            objective_value=9.)):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "rational witness"):
+                provider.exact_witness({**native, **change}, game)
+
+    def test_mixed_only_game_cannot_drop_the_equalizing_shares(self):
+        from fractions import Fraction
+
+        # Row indifferent at q = 1/3, column indifferent at p = 2/3.
+        game = {"row_payoffs": [[2, 0], [0, 1]], "column_payoffs": [[0, 1], [2, 0]]}
+        self.assertEqual(provider._mixed_witnesses([game]), {(Fraction(2, 3), Fraction(1, 3))})
+        bounds = [[[0, 1], [2, 1]], [[0, 1], [2, 1]]]
+        shares = [[[0, 1], [1, 1]], [[0, 1], [1, 1]]]
+        data = dict(grid=3, total=9, retained=9, shares=shares, payoffs=bounds, gain=[2, 1])
+        provider._enclosure(data, {"hull_vertices": [game]}, 3)
+        for change in (dict(shares=[[[0, 1], [1, 3]], shares[1]]),
+                       dict(shares=[shares[0], [[2, 3], [1, 1]]]),
+                       dict(payoffs=[[[1, 1], [2, 1]], bounds[1]])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                provider._enclosure({**data, **change}, {"hull_vertices": [game]}, 3)
+
+    def test_standalone_annotation_uses_current_exporter_and_requires_distinct_actions(self):
+        case = pg.default_australian_games()["commonwealth_state_cost_shifting"]
+        fields = ("game_id", "title", "row_player", "row_actions", "col_player", "col_actions")
+        inputs = {key: case[key] for key in fields}
+        doc = pg.build_uogto_game_annotation(**inputs)
+        self.assertEqual(doc["@id"], "urn:digitalequity:track19:commonwealth_state_cost_shifting")
+        self.assertEqual(doc["paignia:pinnedRevision"], pg.UOGTO_PINNED_REVISION)
+        self.assertEqual(doc["@context"]["uogto"], "https://w3id.org/uogto/core#")
+        for player, side in zip(doc["uogto:hasPlayer"], ("row", "col"), strict=True):
+            actions = [entry["paignia:label"] for entry in player["paignia:actions"]]
+            self.assertEqual(actions, list(inputs[side+"_actions"]))
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            pg.build_uogto_game_annotation(**dict(inputs, row_actions=("one", "one")))
+        with self.assertRaisesRegex(ValueError, "two actions"):
+            pg.build_uogto_game_annotation(**dict(inputs, col_actions=("one",)))
+
+    def test_missing_or_mixed_roots_and_bad_limits_are_refused_before_cargo(self):
+        with mock.patch.object(provider, "workspace", side_effect=AssertionError("unexpected build")):
+            with mock.patch.dict(os.environ, {"DHE_PAIGNIA_ROOT": "relative", "DHE_UOGTO_ROOT": "/other"}):
+                with self.assertRaisesRegex(ValueError, "absolute"):
+                    pg.run_cofunding_pipeline()
+                with self.assertRaisesRegex(ValueError, "both pinned"):
+                    pg.run_cofunding_pipeline(uogto_root=ROOT)
+            matrix = [[1, 2], [3, 4]]
+            for invalid in ("1/0", "1/9223372036854775808", True, 2**63, -(2**63)-1):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    pg.enclose_credal_nash_2x2([
+                        {"row_payoffs": [[1, invalid], [3, 4]], "column_payoffs": matrix}])
+            for change in (dict(objective="arpu"), dict(probability_tolerance=True),
+                           dict(probability_tolerance=-1), dict(incentive_tolerance=[0., -1.]),
+                           dict(incentive_tolerance=[0.]), dict(incentive_tolerance=[0., float("nan")])):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    pg.solve_correlated_equilibrium_2x2(matrix, matrix, **change)
+
+    def test_control_must_be_historical_even_when_both_providers_are_installed(self):
+        from importlib.util import module_from_spec, spec_from_file_location
+
+        spec = spec_from_file_location("historical", ROOT / "tests/verify_track19_paignia_uogto_interop.py")
+        historical = module_from_spec(spec)
+        spec.loader.exec_module(historical)
+        for grid in (1, 7, 16, 32):
+            raw = historical.reference_bytes(grid)
+            self.assertEqual(json.loads(raw)["grid_divisions"], grid)
+        with self.assertRaisesRegex(RuntimeError, "controls"):
+            historical.reference_bytes(True)
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.dict(os.environ, {"DHE_PAIGNIA_REFERENCES": tmp}):
+                with self.assertRaisesRegex(RuntimeError, "missing"):
+                    historical.reference_bytes(1)
+                (Path(tmp) / "1.json").write_bytes(raw)
+                with self.assertRaisesRegex(RuntimeError, "digest"):
+                    historical.reference_bytes(1)
+
     def test_native_credal_bounds_and_uncertified_decisions_refused(self):
         cfg = pg.default_australian_games()["commonwealth_state_cost_shifting"]
         box = [[[0, 1], [1, 1]], [[0, 1], [1, 1]]]
@@ -298,8 +428,12 @@ class Track19PaigniaCofundingTests(unittest.TestCase):
                 game["correlated_equilibrium"]["status"], "ApproximateOptimum"
             )
             self.assertEqual(game["uogto_annotation"]["@type"], "uogto:NormalFormGame")
+            self.assertEqual(game["uogto_annotation"]["@context"]["uogto"], "https://w3id.org/uogto/core#")
+            self.assertFalse(r1["provider_execution"]["ontology_entailment_claimed"])
+            self.assertFalse(r1["provider_execution"]["normal_form_class_declared_in_core"])
+            self.assertIsNone(game["correlated_equilibrium"]["joint_distribution_exact"])
             self.assertEqual(
-                game["uogto_annotation"]["uogto:pinnedRevision"],
+                game["uogto_annotation"]["paignia:pinnedRevision"],
                 pg.UOGTO_PINNED_REVISION,
             )
 

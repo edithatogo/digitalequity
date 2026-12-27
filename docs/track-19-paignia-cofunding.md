@@ -14,6 +14,13 @@ equity strategic policy games without inventing point carrier ARPU or opex:
    bundled telehealth/broadband co-funding vs. status-quo MBS-only funding and
    virtual-care/resilience investment vs. deferring to ED/retrieval surges.
 
+## Current runtime
+
+Follow the [Paignia runtime guide](paignia-runtime.md). The versions and
+reference solvers below describe the Track 19 benchmark. The production
+consumer now uses the reviewed Track 20 providers and the released w3id
+namespace. No ontology entailment is claimed.
+
 ## Contracts Mirrored
 
 - **`edithatogo/paignia`** (`e3fdd712a8bb03d67b094038dc42eb5e3db07abd`, v`0.1.0`):

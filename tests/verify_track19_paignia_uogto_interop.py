@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Explicit dependency-backed UOGTO + paignia interoperability driver (TRACK-19-PR-2).
 
-Verifies BOTH pinned providers before returning ``status: passed``:
+This historical driver consumes the frozen #185 reference, preserving
+the earlier namespace. It verifies both pinned providers before returning ``status: passed``:
 1. Checks ``--uogto-repo`` / ``UOGTO_REPO_DIR`` HEAD matches
    ``pg.UOGTO_PINNED_REVISION``, imports ``uogto.runner`` and ``rdflib``,
    confirms core ontology files exist, and parses every exported JSON-LD game
@@ -20,6 +21,7 @@ or parity check is absent or fails (per AGENTS.md).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -35,6 +37,29 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from frontier import paignia_credal_cofunding as pg
+
+
+CONTROL_REVISION = "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"
+CONTROL_SHA256 = {
+    1: "67e065889ca00018e0055b3f416a58e45204735633aa8582779b2525ffe29e81",
+    7: "24c490c25e29af0a36f66c0e54bbbff9fd918acfc079ce9ed947bf1ebd2f0ae0",
+    16: "1e9c218c8388fa277f9958e355730cc43b987f6eb5222609184d647020c879d4",
+    32: "a40cb4e43f2b719e1f5dcbaba58ac29700cbde183c6353e5816b2062b1250a06",
+}
+
+
+def reference_bytes(grid: int) -> bytes:
+    """Read the external pre-cutover control, including its historical JSON-LD namespace."""
+    root = Path(os.environ.get("DHE_PAIGNIA_REFERENCES", ""))
+    if type(grid) is not int or grid not in CONTROL_SHA256 or not root.is_absolute():
+        raise RuntimeError("the frozen Paignia controls are required")
+    file = root / f"{grid}.json"
+    if not file.is_file():
+        raise RuntimeError("missing frozen Paignia control")
+    raw = file.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != CONTROL_SHA256[grid]:
+        raise RuntimeError("unexpected Paignia control digest")
+    return raw
 
 
 def _verify_pinned_checkout(
@@ -270,7 +295,7 @@ def verify_paignia_uogto_interoperability(
         label="paignia",
         expected_rev=pg.PAIGNIA_PINNED_REVISION,
     )
-    bundle = pg.run_cofunding_pipeline(grid_divisions=16)
+    bundle = json.loads(reference_bytes(16))
     uogto_receipt = _verify_uogto_annotations(resolved_uogto, bundle)
     paignia_receipt = _verify_paignia_solver_parity(resolved_paignia, bundle)
     return {

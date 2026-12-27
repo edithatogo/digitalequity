@@ -18,12 +18,14 @@ export CARGO_TARGET_DIR="$OUT/provider-build" CARGO_NET_OFFLINE=true
   --paignia-root "$PAIGNIA" --uogto-root "$UOGTO" --output "$OUT/games.json"
 ```
 
-Both paths are required for the opt-in route. The adapter uses committed
-objects, stages two examples temporarily and builds with the original locks.
-A missing dependency, wrong revision or rejected certificate stops the run.
-Omit both paths to reproduce the earlier exact Python reference. To roll
-back, revert the native option, bridge files and receiving checks together.
-Neither checkout is edited.
+Both reviewed providers are required. Pass both roots as command-line
+options or set `DHE_PAIGNIA_ROOT` and `DHE_UOGTO_ROOT` to absolute paths.
+Explicit arguments take precedence. Supplying just one root is an error.
+The adapter reads committed Git objects, creates temporary Rust examples
+and builds from the original locks. Neither checkout is edited. A missing
+dependency, incorrect revision or rejected certificate stops the run.
+To roll back, revert the default route, tests, receiving steps and source
+pins together. Preserve the earlier control and all diagnostics.
 
 The Australian utility ranges are synthetic. The two exact outer enclosures
 use rational endpoints. The representative social-welfare optima use
@@ -40,6 +42,25 @@ label is absent from the pinned core declarations. Keep the native
 annotation distinct from the legacy JSON-LD shape. The parity test checks
 identities and serialization only. No ontology entailment, real commercial
 costs, causal effects, CARE approval or release is asserted.
+
+## Standalone calls
+
+The grid enclosure, equilibrium and annotation helpers also use the
+reviewed providers. The enclosure checks pure equilibria and interior
+equalizing strategies without repeating the provider's grid search.
+For the standalone equilibrium helper the native answer is retained in
+`native`. Its floating-point probabilities are never labelled exact.
+
+The helper checks whether the weights and dual variables support a
+rational solution of the original game. It tests denominator limits of
+16, 256, 4,096 and 65,536. The accepted weights must be close to the
+native answer, sum to one, be nonnegative and satisfy all four incentive
+constraints exactly. The proof requires a matching dual upper bound.
+The exact residuals satisfy even zero caller tolerances. If verification
+fails, the helper refuses the result. It does not search the vertices of
+the equilibrium polytope. Some games can therefore be unavailable even
+with a valid approximate solution. Both canonical pipeline games still
+return the raw certified answer for comparison with prior native runs.
 
 ## Typed game exchange
 
@@ -79,6 +100,7 @@ test "$("$py" --version)" = "Python 3.15.1"
 test "$(git -C "$REFERENCE" rev-parse HEAD)" = "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"
 source_file="$REFERENCE/frontier/paignia_credal_cofunding.py"
 echo '6112b06362c45e7a5f13e727250978936256024d5e41e68915ed69e248effee5  '"$source_file" | sha256sum --check
+export DHE_PAIGNIA_ROOT="$PAIGNIA" DHE_UOGTO_ROOT="$UOGTO"
 export DHE_PAIGNIA_REFERENCE_ROOT="$REFERENCE"
 export DHE_PAIGNIA_REFERENCES="$OUT/paignia-control"
 mkdir "$DHE_PAIGNIA_REFERENCES"
@@ -90,8 +112,10 @@ done
   --paignia-root "$PAIGNIA" --uogto-root "$UOGTO" > "$OUT/parity.json"
 ```
 
-The driver requires byte equality between these controls and the earlier
-default route. Each native CLI result must reproduce the in-process
+The driver checks each control against its frozen SHA-256. The historical
+interoperability driver uses the grid 16 control and the earlier namespace.
+It also requires the separately qualified UOGTO and RDFLib environment.
+Each native CLI result must reproduce the in-process
 native result exactly. The driver reruns the frozen native consumer on
 all four grids. Removing the new multipliers, the verification flag and
 four incentive diagnostics per game, then recomputing the replay digest,
@@ -101,5 +125,6 @@ feasibility nor a small gap alone establishes equality with the controls.
 Conditional gains are reported only for a positive recommendation mass
 with no negative weight in its support. The four weighted constraints
 always use the raw provider weights.
+The job requires the 24-pair IPC digest from the pre-switch comparison.
 The job retains the comparison and logs, including all four control
 digests. The generated game files stay in the temporary workspace.

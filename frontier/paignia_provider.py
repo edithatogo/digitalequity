@@ -33,8 +33,38 @@ def _rational(pair):
     return Fraction(*pair)
 
 
+def _mixed_witnesses(vertices):
+    """An interior 2x2 equilibrium equalizes both players' pure payoffs."""
+    equilibria = set()
+    for v in vertices:
+        def indifference(key, row):
+            (a, b), (c, d) = [[Fraction(str(x)) for x in pair] for pair in v[key]]
+            denominator = a - b - c + d
+            if denominator:
+                return (d - (b if row else c)) / denominator
+            return None
+        p = indifference("column_payoffs", False)
+        q = indifference("row_payoffs", True)
+        if p is not None and q is not None and 0 < p < 1 and 0 < q < 1:
+            equilibria.add((p, q))
+    return equilibria
+
+
+def _witness_payoffs(vertex, p, q):
+    def actions(key, weights, transpose=False):
+        game = vertex[key]
+        return [sum(w * Fraction(str(game[j][i] if transpose else game[i][j]))
+                    for j, w in enumerate(weights)) for i in range(2)]
+
+    row = actions("row_payoffs", (q, 1-q))
+    col = actions("column_payoffs", (p, 1-p), transpose=True)
+    u = p*row[0] + (1-p)*row[1]
+    v = q*col[0] + (1-q)*col[1]
+    return u, v, max(max(row)-u, max(col)-v)
+
+
 def _check_corners(data, vertices, gain):
-    """Bound the enclosure using pure equilibria, without repeating the grid search."""
+    """Use pure and mixed equilibrium witnesses without repeating the grid search."""
     corners = {(i, j): [] for i in range(2) for j in range(2)}
     for vertex in vertices:
         def at(i, j, player):
@@ -48,14 +78,16 @@ def _check_corners(data, vertices, gain):
     witnesses = {k for k, pts in corners.items() if any(p[2] == 0 for p in pts)}
     if data["grid"] == 1:
         witnesses = set(corners)
-    minimum = 1 if data["grid"] == 1 else len(witnesses)
-    pg.require(witnesses and data["retained"] >= minimum,
-               "missing pure-strategy witness cells")
+    mixed = _mixed_witnesses(vertices)
+    minimum = 1 if data["grid"] == 1 else max(1, len(witnesses))
+    pg.require((witnesses or mixed) and data["retained"] >= minimum, "missing equilibrium witness cells")
     all_points = [p for pts in corners.values() for p in pts]
     required = [p for k in witnesses for p in corners[k]]
+    required.extend(_witness_payoffs(v, p, q) for p, q in mixed for v in vertices)
     for axis in range(2):
         low, high = map(_rational, data["shares"][axis])
         pg.require(all(low <= 1-k[axis] <= high for k in witnesses), "missing pure equilibrium share")
+        pg.require(all(low <= pair[axis] <= high for pair in mixed), "missing interior equilibrium share")
         lo, hi = map(_rational, data["payoffs"][axis])
         pg.require(min(p[axis] for p in all_points) <= lo <= min(p[axis] for p in required)
                    and max(p[axis] for p in required) <= hi <= max(p[axis] for p in all_points),
@@ -87,7 +119,7 @@ def _enclosure(data, cfg, grid):
             "max_deviation_gain_exact": f"{gain.numerator}/{gain.denominator}"}
 
 
-def _equilibrium(data, game, objective_name="social_welfare"):
+def _equilibrium(data, game, objective_name="social_welfare", *, check_ceiling=True):
     """Check the raw primal and dual vectors on the exact submitted binary64 inputs."""
     expected = {"weights", "objective", "gains", "mass_error", "negative", "stationarity", "gap",
                 "dual_nonnegative", "mass_multiplier", "nonnegativity", "incentives"}
@@ -134,12 +166,14 @@ def _equilibrium(data, game, objective_name="social_welfare"):
                     + incentives[i] * (Fraction(row[1-i][j]) - Fraction(row[i][j]))
                     + incentives[2+j] * (Fraction(col[i][1-j]) - Fraction(col[i][j])))
         pg.require(abs(residual) <= checks["stationarity"], "uncertified dual stationarity")
-    # For each of the two fixed games, the welfare ceiling is attained
-    # by a feasible pure equilibrium. This is independent of the solver.
-    ceiling = max(target)
-    pg.require(any(target[2*i+j] == ceiling and row[i][j] >= row[1-i][j]
-                   and col[i][j] >= col[i][1-j] for i, j in cells)
-               and abs(ceiling - objective) <= TOL, "uncertified welfare optimum")
+    if check_ceiling:
+        # For each of the two fixed games, the welfare ceiling is attained
+        # by a feasible pure equilibrium. This is independent of the solver.
+        ceiling = max(target)
+        pg.require(any(target[2*i+j] == ceiling and row[i][j] >= row[1-i][j]
+                       and col[i][j] >= col[i][1-j] for i, j in cells)
+                   and abs(ceiling - objective) <= TOL, "uncertified welfare optimum")
+
     def gain(i, j, player):
         if player == 0:
             return exact[2*i+j] * (Fraction(row[1-i][j]) - Fraction(row[i][j]))
@@ -171,6 +205,79 @@ def _equilibrium(data, game, objective_name="social_welfare"):
                             "stationarity_error_upper": checks["stationarity"],
                             "objective_gap_abs_upper": checks["gap"], "dual_nonnegative": True,
                             "within_tolerance": True, "tolerance": TOL}}
+
+
+def _certificate_data(game, objective):
+    row, col = game["row_payoffs"], game["column_payoffs"]
+    a, b, gains = [], [], [[], [], [], []]
+    for i, j in ((0, 0), (0, 1), (1, 0), (1, 1)):
+        a.append(row[i][j])
+        b.append(col[i][j])
+        for rec in range(2):
+            gains[rec].append(row[1-i][j] - row[i][j] if i == rec else 0)
+            gains[2+rec].append(col[i][1-j] - col[i][j] if j == rec else 0)
+    targets = {"row_payoff": a, "column_payoff": b, "social_welfare": [x+y for x, y in zip(a, b, strict=True)]}
+    return a, b, gains, targets[objective]
+
+
+def exact_witness(raw, game):
+    """Accept a rational reconstruction only with exact primal and dual proofs.
+
+    No search over vertices or fallback solver. Retain the original unrounded
+    certificate separately, even when the standalone result has an exact proof.
+    """
+    row, col, gains, target = _certificate_data(game, raw["objective"])
+    keys = ("00", "01", "10", "11")
+    source = [Fraction(raw["joint_distribution"][key]) for key in keys]
+    multipliers = list(map(Fraction, raw["certificate"]["incentives"]))
+
+    def close(x, y):
+        return abs(x-y) <= Fraction(TOL) * max(1, abs(x), abs(y))
+
+    def encode(x):
+        return f"{x.numerator}/{x.denominator}"
+
+    for limit in (16, 256, 4096, 65536):
+        weights = [w.limit_denominator(limit) for w in source]
+        if min(weights) < 0 or sum(weights) != 1 or any(
+                not close(x, y) for x, y in zip(weights, source, strict=True)):
+            continue
+        def mean(values):
+            return sum(w*x for w, x in zip(weights, values, strict=True))
+        residuals = [mean(v) for v in gains]
+        value = mean(target)
+        if max(residuals) > 0 or not close(value, Fraction(raw["objective_value"])):
+            continue
+        # A feasible pure maximum already supplies the elementary dual bound.
+        dual = [Fraction(0)]*4 if value == max(target) else [
+            x.limit_denominator(limit) for x in multipliers]
+        slack = [value - target[k] + sum(dual[m]*gains[m][k] for m in range(4)) for k in range(4)]
+        if min(*dual, *slack) < 0:
+            continue
+        # A dual-feasible upper bound equal to the objective proves optimality.
+        details = []
+        for m, gain in enumerate(residuals):
+            player, action = divmod(m, 2)
+            mass = sum(w for k, w in enumerate(weights) if divmod(k, 2)[player] == action)
+            details.append({"player": ("row", "column")[player], "recommendation": action,
+                            "deviation": 1-action, "recommendation_mass": float(mass),
+                            "weighted_gain": float(gain), "conditional_gain": float(gain/mass) if mass else None})
+        return {
+            **{k: raw[k] for k in ("method", "contract_version", "backend_version", "objective", "status")},
+            "solver_note": "rational_witness_verified_on_original_payoffs_after_native_optimization",
+            "joint_distribution": dict(zip(keys, map(float, weights), strict=True)),
+            "joint_distribution_exact": list(map(encode, weights)),
+            "expected_payoffs": {"row": float(mean(row)), "column": float(mean(col))},
+            "objective_value": float(value),
+            "primal_diagnostics": {"incentives": details, "mass": 1., "mass_error_upper": 0.,
+                                   "maximum_negative_weight": 0., "maximum_weighted_gain_upper": [0., 0.],
+                                   "within_tolerance": True},
+            "certificate": {"independently_checked": True, "within_tolerance": True,
+                            "mass_multiplier_exact": encode(value), "incentives_exact": list(map(encode, dual)),
+                            "nonnegativity_exact": list(map(encode, slack))},
+            "native": raw,
+        }
+    raise ValueError("the native solution has no verified rational witness within the supported limits")
 
 
 def _annotation(work, cfg):
@@ -237,9 +344,10 @@ def enclose(work, vertices, grid):
     return _enclosure(wire.exchange(work, "enclose", request), {"hull_vertices": vertices}, grid)
 
 
-def optimize(work, game, objective):
+def optimize(work, game, objective, *, check_ceiling=True):
     request = dict(operation="optimize", game=game, objective=objective)
-    return _equilibrium(wire.exchange(work, "optimize", request), game, objective)
+    data = wire.exchange(work, "optimize", request)
+    return _equilibrium(data, game, objective, check_ceiling=check_ceiling)
 
 
 def native_games(paignia, uogto, presets, grid):

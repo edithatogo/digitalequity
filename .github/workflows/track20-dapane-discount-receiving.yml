@@ -36,6 +36,7 @@ on:
       - 'frontier/paignia-exchange.schema.json'
       - 'tests/test_track19_paignia_cofunding.py'
       - 'tests/verify_track20_paignia_consumer.py'
+      - 'tests/verify_track19_paignia_uogto_interop.py'
       - 'frontier/kairos_populate_fnq_twin.py'
       - 'tests/test_track19_kairos_populate_fnq_twin.py'
       - 'tests/verify_track19_kairos_populate_fnq_interop.py'
@@ -326,8 +327,6 @@ jobs:
           for grid in 1 7 16 32; do
             python -I -B "$source_file" --offline --grid-divisions "$grid" --output "$RUNNER_TEMP/paignia-control/$grid.json"
           done
-      - name: Exercise the isolated reference and refusal cases
-        run: python -I -B tests/test_track19_paignia_cofunding.py
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: edithatogo/paignia
@@ -351,6 +350,13 @@ jobs:
           rustfmt --edition 2021 --check frontier/paignia_solve.rs frontier/paignia_io.rs
           cargo fetch --locked --manifest-path .provider-paignia/Cargo.toml
           cargo fetch --locked --manifest-path .provider-paignia/crates/paignia-io/Cargo.toml
+      - name: Exercise the pinned games, witnesses and refusal cases
+        run: |
+          set -euo pipefail
+          export CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$RUNNER_TEMP/paignia-build"
+          export DHE_PAIGNIA_ROOT="$PWD/.provider-paignia" DHE_UOGTO_ROOT="$PWD/.provider-uogto"
+          export DHE_PAIGNIA_REFERENCES="$RUNNER_TEMP/paignia-control"
+          python -I -B tests/test_track19_paignia_cofunding.py
       - name: Compare native decisions and annotations with the offline fixtures
         run: |
           set -euo pipefail
