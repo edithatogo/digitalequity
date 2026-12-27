@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "74e6d329a483706ff3d0190dcacd38ebe2b9dd4d925a72531143cf74e41ce6af",
+    ".github/opengrep-reviewed-findings.json": "247f071b9685a1b52d53294c0a61034b1cb5615cc300ceb6eb4c3b054e11c6fd",
     ".github/workflows/publish-hf.yml": "f58a0437304206115e172a44031dde65d2a82e1d8896ed30c120f0e9698d487f",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "83c124f546298d2c813307fd2dda7dded73b9b1810a7d843377d7bef65f610d6",
@@ -72,7 +72,7 @@
     "tests/test_frontier_roadmap.py": "c90bff9c36279e4c71ce49bc231bcb7823bdfee0d91ca0b80b04a0ff1fbcf8b1",
     "tests/test_prepare_medallion_registration.py": "c8150e362a2a0958bb095c29916ee3026292ff9553fd38ff4df77de4cc7432ba",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
-    "tests/test_seifa_sa2.py": "2bd2594f8f1d78cebdae5bbfa9ea58712402cc4a3fa517bbf6fc24bce65f08ff",
+    "tests/test_seifa_sa2.py": "7509428771db3d216116b9e608e0a467a1319d62878e345e0d157c5998545d98",
     "tests/test_study01_support.py": "c6a235add620107d9ff550c57160cc7fcbfd9d94d9b9efd81a9eef9890a36de3",
     "tests/test_study02_joint_barriers.py": "6fc68af9159f51381fd9d0ce13af09ae08f841e398aeb4716c8678b7f8eee681",
     "tests/test_study03_thresholds.py": "db9ca48eedcb1ce65978cda45c3e81cd60fc0f829745964301dc0449740b4776",
@@ -140,7 +140,7 @@
     "tools/verify_ookla_quarter.py": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df",
     "tools/verify_python_wheels.py": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a",
     "tools/verify_radio_editions.py": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df",
-    "tools/verify_seifa_sa2.py": "4dd7f4310cd28cbcf11fee7f0ff39e042a4525d2ac52a6a8d93b45be1a202330",
+    "tools/verify_seifa_sa2.py": "953b01fbf3933f5dbadfe7ea1e021d430d99cdcf59109e85c841771d677fce1c",
     "uv.lock": "c05e9ad80aad3c3a2434558aebc28730f8c21ebbf09a6685dce420ded836429c"
   },
   "scientific_acceptance": false,

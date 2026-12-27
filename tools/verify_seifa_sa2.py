@@ -2,18 +2,19 @@
 """Recheck the single SA2 IRSD comparison from the original Track 00 receipt."""
 from __future__ import annotations
 
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from hashlib import sha256
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from zipfile import BadZipFile
-from xml.etree.ElementTree import ParseError
+import warnings
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -66,38 +67,155 @@ def fetch(row, path):
     return subprocess.run(command(row, path), capture_output=True, check=False, timeout=53)
 
 
+NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+def stored_rows(book, sheet):
+    """Reject hidden duplicates and out-of-place cells before using parsed values."""
+    from openpyxl.utils import column_index_from_string
+
+    root = ET.fromstring(book._archive.read(sheet._worksheet_path))
+    data, = root.findall(NS + "sheetData")
+    if root.tag != NS + "worksheet" or len(list(root.iter(NS + "sheetData"))) != 1:
+        raise ValueError("unexpected worksheet")
+    previous_row = count = 0
+    for row in data:
+        index = int(row.get("r", "0"))
+        if (row.tag != NS + "row" or not previous_row < index <= 1048576
+                or row.get("r") != str(index)):
+            raise ValueError("ambiguous row")
+        previous_row = index
+        previous_column = 0
+        cells = {}
+        for cell in row:
+            address = re.fullmatch(r"([A-Z]{1,3})([1-9][0-9]*)", cell.get("r", ""))
+            if cell.tag != NS + "c" or not address or address[2] != str(index):
+                raise ValueError("invalid cell address")
+            column = column_index_from_string(address[1])
+            if not previous_column < column <= 16384:
+                raise ValueError("ambiguous column")
+            previous_column = column
+            cells[column] = cell
+            count += 1
+        yield index, cells
+    if sum(1 for _ in root.iter(NS + "row")) != len(data) or sum(1 for _ in root.iter(NS + "c")) != count:
+        raise ValueError("unexpected row or cell")
+
+
+def literal(cell):
+    kind = cell.get("t", "n")
+    if (cell.text or "").strip() or any((child.tail or "").strip() for child in cell):
+        raise ValueError("mixed content")
+    if len(cell) == 0 and kind in ("n", "inlineStr"):
+        return None
+    value, = cell
+    if kind == "inlineStr" and value.tag == NS + "is":
+        return kind, value
+    if kind not in ("n", "s", "str") or value.tag != NS + "v" or len(value):
+        raise ValueError("expected a literal")
+    return kind, value
+
+
+NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[Ee][+-]?[0-9]+)?")
+
+
+def number(cell, parsed):
+    kind, value = literal(cell)
+    if kind != "n" or type(parsed) not in (int, float) or not NUMBER.fullmatch(value.text or ""):
+        raise ValueError("expected a numeric literal")
+    return Decimal(value.text)
+
+
+def stored_text(node):
+    """Accept one literal or ordered rich-text runs, never a mix of the two."""
+    if len(node) == 1 and node[0].tag == NS + "t" and not len(node[0]):
+        return node[0].text or ""
+    parts = []
+    for run in node:
+        if run.tag != NS + "r":
+            raise ValueError("ambiguous text")
+        text, = run.findall(NS + "t")
+        if len(text):
+            raise ValueError("nested identifier")
+        parts.append(text.text or "")
+    return "".join(parts)
+
+
+def matches_area(cell, parsed, area, shared):
+    entry = literal(cell) if cell is not None else None
+    if entry is None:
+        if parsed is not None:
+            raise ValueError("unexpected identifier")
+        return False
+    kind, value = entry
+    if kind == "n":
+        code = number(cell, parsed)
+        if code != parsed:
+            raise ValueError("lossy identifier")
+        return code == int(area)
+    if kind == "s":
+        if not re.fullmatch("0|[1-9][0-9]*", value.text or ""):
+            raise ValueError("invalid string index")
+        text = stored_text(shared[int(value.text)])
+    elif kind == "inlineStr":
+        text = stored_text(value)
+    else:
+        text = value.text or ""
+    if parsed != text:
+        raise ValueError("ambiguous string")
+    if text == area:
+        return True
+    if NUMBER.fullmatch(text.strip()) and Decimal(text.strip()) == int(area):
+        raise ValueError("ambiguous area code")
+    return False
+
+
+def matches(book, name, expected, shared):
+    sheet = book[name]
+    sheet.reset_dimensions()
+    rows = iter(sheet.iter_rows(values_only=True, max_col=12 if name == "Table 2" else 1))
+    position = found = 0
+    for index, cells in stored_rows(book, sheet):
+        while position < index:
+            parsed = next(rows)
+            position += 1
+        if not matches_area(cells.get(1), parsed[0], expected.area, shared):
+            continue
+        if name == "Table 6" or found:
+            return False
+        score, national, state = (number(cells[k], parsed[k - 1]) for k in (4, 7, 12))
+        half = Decimal("0.0000005")
+        if (not expected.score - half < score < expected.score + half
+                or (national, state) != (expected.national, expected.state)):
+            return False
+        found += 1
+    return found == (1 if name == "Table 2" else 0)
+
+
 def compare(data, expected):
-    """Compare one independently recorded IRSD example without returning any cells."""
+    """Return only agreement. Even recoverable reader warnings can reveal values."""
     from openpyxl import load_workbook
 
-    def target(value):
-        return (type(value) is str and value == expected.area
-                or type(value) in (int, float) and value == int(expected.area))
-
     try:
-        book = load_workbook(BytesIO(data), read_only=True, data_only=False, keep_links=False)
-        try:
-            scores, excluded = book["Table 2"], book["Table 6"]
-            scores.reset_dimensions()
-            excluded.reset_dimensions()
-            if any(target(r[0]) for r in excluded.iter_rows(values_only=True, max_col=1)):
-                return False
-            found = False
-            for row in scores.iter_rows(values_only=True, max_col=12):
-                if not target(row[0]):
-                    continue
-                score, national, state = row[3], row[6], row[11]
-                if found or any(type(v) not in (int, float) for v in (score, national, state)):
+        with warnings.catch_warnings(), redirect_stderr(StringIO()) as err, redirect_stdout(StringIO()) as out:
+            warnings.simplefilter("error")
+            book = load_workbook(BytesIO(data), read_only=True, data_only=False, keep_links=False)
+            try:
+                paths = book._archive.namelist()
+                names = ("Table 2", "Table 6")
+                if (len(set(paths)) != len(paths) or any(book.sheetnames.count(n) != 1 for n in names)
+                        or book[names[0]]._worksheet_path == book[names[1]]._worksheet_path):
                     return False
-                value = Decimal(str(score))
-                if (not value.is_finite() or abs(value - expected.score) >= Decimal("0.0000005")
-                        or (national, state) != (expected.national, expected.state)):
-                    return False
-                found = True
-            return found
-        finally:
-            book.close()
-    except (BadZipFile, KeyError, InvalidOperation, ValueError, TypeError, OSError, ParseError, IndexError):
+                shared = []
+                if "xl/sharedStrings.xml" in paths:
+                    shared = ET.fromstring(book._archive.read("xl/sharedStrings.xml"))
+                    if shared.tag != NS + "sst" or any(row.tag != NS + "si" for row in shared):
+                        return False
+                result = all(matches(book, name, expected, shared) for name in names)
+            finally:
+                book.close()
+            return result and not err.tell() and not out.tell()
+    except Exception:
         return False
 
 

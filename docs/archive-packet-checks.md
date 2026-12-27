@@ -124,9 +124,14 @@ never in column A of Table 6. Compare the score in D against the
 six decimal places in the original record. Require an absolute
 difference below half a unit in the last reported place. Compare
 the national decile in G and the state decile in L separately.
-Reject missing, formula or non-numeric values. Withhold the result
-on duplicates or exclusions. A failure to retrieve an original
-does not establish a change in its contents.
+Use the stored decimal literals for the score and both deciles.
+Check the sheet XML for repeated or misaligned coordinates and
+compare the stored area identifiers with the locked reader. Refuse
+formula identifiers in either table even when a cached value exists.
+Withhold the result on ambiguous strings, missing or non-numeric
+measures, exclusions, duplicates or reader warnings. Keep all reader
+diagnostics out of the receipt and logs. A failure to retrieve an
+original does not establish a change in its contents.
 
 Based on Australian Bureau of Statistics data. Preserve CC BY 4.0,
 the original attribution, documented exceptions and conditional

@@ -37,6 +37,157 @@ def workbook(rows, excluded=(), sheets=("Table 2", "Table 6")):
     return file.getvalue()
 
 
+def rewrite(data, sheet_number, edit):
+    from zipfile import ZipFile
+    from xml.etree import ElementTree as ET
+
+    output = BytesIO()
+    with ZipFile(BytesIO(data)) as source, ZipFile(output, "w") as target:
+        for name in source.namelist():
+            raw = source.read(name)
+            if name == f"xl/worksheets/sheet{sheet_number}.xml":
+                root = ET.fromstring(raw)
+                edit(root)
+                raw = ET.tostring(root)
+            target.writestr(name, raw)
+    return output.getvalue()
+
+
+class StoredCellTests(unittest.TestCase):
+    def setUp(self):
+        from decimal import Decimal
+
+        self.ref = check.Reference("913579246", Decimal("111.000000"), 4, 6)
+        self.point = (self.ref.area, 111, 4, 6)
+        self.data = workbook([self.point])
+
+    def test_text_codes_must_not_hide_an_exclusion(self):
+        from xml.etree import ElementTree as ET
+
+        def duplicate_text(root):
+            node = root.find(".//{*}c[@r='A2']/{*}is")
+            ET.SubElement(node, node[0].tag).text = "different"
+
+        def mixed(root):
+            node = root.find(".//{*}c[@r='A2']/{*}is")
+            node[0].text = "another"
+            run = ET.SubElement(node, node[0].tag[:-1] + "r")
+            ET.SubElement(run, node[0].tag).text = self.ref.area
+
+        excluded = workbook([self.point], [self.ref.area])
+        for change in (mixed, duplicate_text):
+            with self.subTest(variant=change.__name__):
+                self.assertFalse(check.compare(rewrite(excluded, 2, change), self.ref))
+        for alternate in ("9.13579246e8", "0913579246", " 913579246 ", "913579246.0"):
+            with self.subTest(variant=alternate):
+                self.assertFalse(check.compare(workbook([self.point], [alternate]), self.ref))
+
+    def test_shared_identifiers_and_rich_runs_remain_literal(self):
+        from xml.etree import ElementTree as ET
+        from zipfile import ZipFile
+
+        def index(root):
+            cell = root.find(".//{*}c[@r='A2']")
+            cell.set("t", "s")
+            cell.remove(cell[0])
+            ET.SubElement(cell, cell.tag[:-1] + "v").text = "0"
+
+        data = rewrite(self.data, 1, index)
+        for entry, valid in (("<t>913579246</t>", True), ("<r><t>9135</t></r><r><t>79246</t></r>", True),
+                             ("<t>other</t><t>913579246</t>", False)):
+            out = BytesIO()
+            with ZipFile(BytesIO(data)) as source, ZipFile(out, "w") as target:
+                for name in source.namelist():
+                    raw = source.read(name)
+                    if name == "[Content_Types].xml":
+                        types = ET.fromstring(raw)
+                        ET.SubElement(types, types[0].tag.replace("Default", "Override"),
+                                      PartName="/xl/sharedStrings.xml", ContentType=(
+                                          "application/vnd.openxmlformats-officedocument."
+                                          "spreadsheetml.sharedStrings+xml"))
+                        raw = ET.tostring(types)
+                    target.writestr(name, raw)
+                target.writestr("xl/sharedStrings.xml",
+                                 '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                                 f'<si>{entry}</si></sst>')
+            with self.subTest(entry=entry):
+                self.assertIs(check.compare(out.getvalue(), self.ref), valid)
+
+    def test_decimal_literals_are_compared_before_binary_conversion(self):
+        for cell, value, valid in (("D2", "111.0000004999999999", True),
+                                   ("D2", "111.0000005", False),
+                                   ("D2", "110.9999995000000001", True),
+                                   ("D2", "110.9999995", False),
+                                   ("G2", "4.0000000000000001", False),
+                                   ("L2", "5.9999999999999999", False),
+                                   ("D2", "1.11E2", True)):
+            with self.subTest(cell=cell, value=value):
+                def change(root):
+                    root.find(f".//{{*}}c[@r='{cell}']/{{*}}v").text = value
+                self.assertIs(check.compare(rewrite(self.data, 1, change), self.ref), valid)
+
+    def test_cached_formula_cannot_hide_an_area_code(self):
+        for tab, address in ((1, "A3"), (2, "A2")):
+            formula = "=" + self.ref.area
+            rows = [self.point] + ([(formula, 1, 1, 1)] if tab == 1 else [])
+            altered = workbook(rows, [formula] if tab == 2 else [])
+
+            def cache(root):
+                root.find(f".//{{*}}c[@r='{address}']/{{*}}v").text = self.ref.area
+
+            with self.subTest(tab=tab):
+                self.assertFalse(check.compare(rewrite(altered, tab, cache), self.ref))
+
+    def test_reader_diagnostics_fail_silently_in_both_tables(self):
+        from contextlib import redirect_stderr, redirect_stdout
+        from io import StringIO
+        import warnings
+
+        from openpyxl import load_workbook
+
+        for tab, address in ((1, "A3"), (2, "A2"), (1, "D2")):
+            with self.subTest(tab=tab, address=address):
+                book = load_workbook(BytesIO(self.data))
+                cell = book["Table 2" if tab == 1 else "Table 6"][address]
+                cell.value = int(self.ref.area)
+                cell.number_format = "yyyy-mm-dd"
+                file = BytesIO()
+                book.save(file)
+                book.close()
+                with warnings.catch_warnings(), redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+                    warnings.simplefilter("always")
+                    ok = check.compare(file.getvalue(), self.ref)
+                self.assertEqual((ok, len(out.getvalue()), len(err.getvalue())), (False, 0, 0))
+
+    def test_duplicate_cells_rows_and_inconsistent_coordinates(self):
+        from copy import deepcopy
+        from xml.etree import ElementTree as ET
+
+        def duplicate_score(root):
+            row = root.find(".//{*}row[@r='2']")
+            cell = deepcopy(row.find("{*}c[@r='D2']"))
+            cell[0].tag = cell.tag[:-1] + "f"
+            row.insert(2, cell)
+
+        def duplicate_row(root):
+            rows = root.find("{*}sheetData")
+            rows.append(deepcopy(rows[-1]))
+
+        def mask_exclusion(root):
+            row = root.find(".//{*}row[@r='2']")
+            cell = ET.SubElement(row, row[0].tag, r="A2", t="n")
+            ET.SubElement(cell, cell.tag[:-1] + "v").text = "913579247"
+
+        def wrong_row(root):
+            root.find(".//{*}c[@r='G2']").set("r", "G3")
+
+        for edit in (duplicate_score, duplicate_row, wrong_row):
+            with self.subTest(edit=edit.__name__):
+                self.assertFalse(check.compare(rewrite(self.data, 1, edit), self.ref))
+        excluded = workbook([self.point], [int(self.ref.area)])
+        self.assertFalse(check.compare(rewrite(excluded, 2, mask_exclusion), self.ref))
+
+
 class ReferenceTests(unittest.TestCase):
     def test_original_edition_uses_the_sa2_terms(self):
         terms, book = check.reviewed()
