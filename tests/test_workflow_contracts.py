@@ -94,6 +94,24 @@ class MaintenanceProfileTests(unittest.TestCase):
         ):
             self.assertIn(line, scripts[study])
 
+    def test_perturbation_fits_are_separate_offline_comparisons(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        plan = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for path in ("tests/test_track20_perturbation.py", "tests/verify_track20_perturbation.py",
+                     "tests/verify_track20_people.py", "tests/verify_track20_cohort.py",
+                     "tests/interop/households.py", "tests/interop/households.schema.json"):
+            self.assertIn(path, plan["on"]["pull_request"]["paths"])
+        steps = plan["jobs"]["cohort-parity"]["steps"]
+        run, = [s["run"] for s in steps if "verify_track20_perturbation.py" in s.get("run", "")]
+        body = "\n".join(s.get("run", "") for s in steps)
+        for command in ("fetch --locked --manifest-path .providers/populate/Cargo.toml",
+                        "tests/verify_track20_people.py --offline"):
+            self.assertLess(body.index(command), body.index(run))
+        self.assertIn("CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0", run)
+        self.assertIn("tests/verify_track20_perturbation.py --offline --provider-root .providers", run)
+        self.assertLess(run.index("python -I -B tests/test_track20_perturbation.py -v"),
+                        run.index('bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-perturbation.json" stdout'))
+
     def test_two_member_households_use_offline_extensions_and_no_scheduler(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         plan = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
@@ -170,7 +188,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer", "linked", "study-timing"]),
             ("kairos-parity", ["kairos-schedules"]),
-            ("cohort-parity", ["cohort", "people", "occupancy"]),
+            ("cohort-parity", ["cohort", "people", "perturbation", "occupancy"]),
             ("mars-parity", ["mars"]),
             ("bounds-parity", ["bounds"]),
         ):

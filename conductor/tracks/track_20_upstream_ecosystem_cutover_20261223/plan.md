@@ -138,6 +138,11 @@ passing interop parity receipt verified).
     Check the exact integer solutions and assigned households under
     the pinned providers. Withhold nonconvergent and ambiguous fits.
     Keep the held examples out of diaries and scheduling.
+  - [~] Exercise [perturbation and fitting](../../../docs/protected-margins.md)
+    on invented counts only. Verify the noise scale, zero clipping,
+    budget metadata and row and column fitting. Repeat with the same
+    public seeds for software comparison. Keep every example on hold
+    and make no privacy or disclosure guarantee.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.

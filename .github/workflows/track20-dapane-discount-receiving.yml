@@ -65,6 +65,8 @@ on:
       - 'tests/test_track20_schedules.py'
       - 'tests/verify_track20_cohort.py'
       - 'tests/verify_track20_people.py'
+      - 'tests/verify_track20_perturbation.py'
+      - 'tests/test_track20_perturbation.py'
       - 'tests/test_track20_people.py'
       - 'tests/interop/cohort.schema.json'
       - 'tests/interop/households.schema.json'
@@ -563,6 +565,13 @@ jobs:
           python -I -B tests/test_track20_people.py -v
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-people.json" stdout \
             python -I -B tests/verify_track20_people.py --offline --provider-root .providers
+      - name: Check protected row and column fits on synthetic margins
+        run: |
+          set -euo pipefail
+          export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
+          python -I -B tests/test_track20_perturbation.py -v
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-perturbation.json" stdout \
+            python -I -B tests/verify_track20_perturbation.py --offline --provider-root .providers
       - name: Provision the native Kairos stream writer under its pinned toolchain
         env:
           RUSTUP_TOOLCHAIN: '1.99.1'
@@ -612,6 +621,8 @@ jobs:
             ${{ runner.temp }}/track20-cohort.log
             ${{ runner.temp }}/track20-people.json
             ${{ runner.temp }}/track20-people.log
+            ${{ runner.temp }}/track20-perturbation.json
+            ${{ runner.temp }}/track20-perturbation.log
             ${{ runner.temp }}/track20-occupancy.json
             ${{ runner.temp }}/track20-occupancy.log
           if-no-files-found: error

@@ -14,6 +14,7 @@ METHODS = {
     "synthesize_credal_ensemble_json": ("populate", 3, 4),
     "synthesize_ipf_json": ("populate", 3, 3),
     "synthesize_ipu_json": ("populate", 4, 4),
+    "perturb_marginals_laplace_json": ("populate", 1, 4),
     "synthesize_ipf_columnar_json": ("populate", 3, 3),
     "integerize_trs_json": ("populate", 1, 2),
     "build_agent_population_json": ("Syspop", 2, 4),
@@ -75,16 +76,28 @@ def call(pins, trace, engine, method, *args):
     ensemble = method == "synthesize_credal_ensemble_json"
     if ensemble and (type(args[3]) is not int or args[3] != 34):
         raise ValueError("expected the registered 34 draws")
+    noise = method == "perturb_marginals_laplace_json"
+    if noise and (type(args[0]) is not list or len(args[0]) != 1
+                  or type(args[1]) is not float or args[1] not in (1., 2.)
+                  or type(args[2]) is not dict or type(args[3]) is not int or not 0 <= args[3] < 16):
+        raise ValueError("expected the synthetic noise arguments")
     requested, payload = exchange(pins, method, {"arguments": list(args)})
     arguments = payload["arguments"]
     leading = METHODS[method][1]
     native = [ipc.encode(value).decode() for value in arguments[:leading]]
-    raw = getattr(engine, method)(*native, *arguments[leading:])
+    native.extend(arguments[leading:])
+    if noise:
+        # This API has a native sensitivity between the two JSON arguments.
+        native[2] = ipc.encode(arguments[2]).decode()
+    raw = getattr(engine, method)(*native)
     result = json.loads(raw, object_pairs_hook=unique_object)
     if method == "integerize_trs_json":
         if (type(result) is not list or len(result) != len(arguments[0])
                 or any(type(n) is not int or n < 0 for n in result)):
             raise ValueError("invalid household counts")
+    elif noise:
+        if type(result) is not list or len(result) != 1 or type(result[0]) is not dict:
+            raise ValueError("expected one perturbed margin")
     elif ensemble:
         if (type(result) is not list or len(result) != arguments[3]
                 or any(type(row) is not dict or type(row.get("draw_id")) is not int
