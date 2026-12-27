@@ -70,7 +70,7 @@
     "PR-3 has complete whole-block accounting and radar sensitivity. Link observed PR-2 incidents, closures and recovery with time-specific population, transport continuity and island status before estimating impacts.",
     "Obtain event-specific coverage and site recovery records. Avoid using electricity exclusions, construction intervals or counts from another storm as recovery times.",
     "Repeat the 2023–24 healthcare report and catalogue checks on trusted main. Retain unknown first service, unanchored programme timing and report-specific rights holds. Obtain matched service, capability, population and route histories before empirical validation.",
-    "Complete independent review and reproduction of the 2024–25 asset evidence. Repeat its checks on trusted main. Obtain the original Council notice and zoning instrument, asset crosswalk and dated clinical and helipad histories. Advice reported on 16 May 2025 and undated helipad use cannot establish restoration or continuity."
+    "Complete independent review of the 2024–25 asset evidence after two successful reproductions on trusted main. Recover the exact earlier catalogue for the 2023–24 replay. Obtain the original Council notice and zoning instrument, asset crosswalk and dated clinical and helipad histories. Advice reported on 16 May 2025 and undated helipad use cannot establish restoration or continuity."
   ],
   "verification_directory": "verification/continuation-20261218/hazards/",
   "public_receipt": "verification/continuation-20261218/hazards/qualification.json",
@@ -84,5 +84,6 @@
     "verification/track-12-20261219/power/verification.json"
   ],
   "healthcare_evidence": "verification/track-12-20261220/qualification.json",
-  "asset_disposition_evidence": "verification/track-12-20261221/qualification.json"
+  "asset_disposition_evidence": "verification/track-12-20261221/qualification.json",
+  "annual_report_checks": "verification/track12-annual-checks-20261227/decision.json"
 }

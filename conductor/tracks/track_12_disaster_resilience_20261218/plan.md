@@ -253,7 +253,7 @@ integrator; this contribution updates Track 12 local records only.
   Pass 20 unit tests, two native asset tests and the two prior healthcare tests
   under Python 3.15.1. The prior healthcare CLI output is byte-identical.
   Two software readers agree on 11 source anchors; this is not peer review.
-- [!] Obtain independent review and reproduction of the asset disposition
+- [!] Obtain independent review of the asset disposition
   evidence. The [original handoff](../../verification/track-12-20261221/qualification.json)
   predates the final receiving commit.
 - [x] Preserve the original PR #72 binding failure and CodeQL finding
@@ -265,9 +265,14 @@ integrator; this contribution updates Track 12 local records only.
 
 - [x] Verify [the receiving tree and hosted outcomes of #72](./index.md#receiving-evidence-checked-26-december-2026-utc).
   Preserve the earlier failed version, the neutral summary and the late result.
-- [~] Repeat the [annual-report checks](../../../docs/archive-packet-checks.md#jasper-healthcare-reports)
+- [x] Repeat the [annual-report checks](../../../docs/archive-packet-checks.md#jasper-healthcare-reports)
   for both original editions on trusted manual main only. Require the
   earlier catalogue for the 2023–24 replay. Compare each successful
   offline output with its historical digest. Retain each separate
   failure. Do not infer a service interval from a building restriction,
   accounting entry or helipad observation.
+- [x] Record [both 27 December runs](../../verification/track12-annual-checks-20261227/README.md).
+  Both reports matched. The 2024–25 replay passed twice. The required
+  earlier catalogue differed twice, so the combined jobs failed.
+- [!] Recover the exact catalogue for 2023–24. Review any replacement
+  separately. Keep the earlier qualification and both original locks.
