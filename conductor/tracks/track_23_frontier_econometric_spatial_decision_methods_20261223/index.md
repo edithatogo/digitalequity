@@ -9,6 +9,7 @@ CARE and disclosure decisions remain open for any actual application.
 - [Conditional, posterior and equity checks](../../verification/track23-spatial-20261228/README.md)
 - [Study 04 synthetic comparisons](../../verification/track23-study04-20261228/README.md)
 - [Synthetic dose and spillover check](../../../docs/shutdown-dose.md)
+- [Shutdown checks and limits](../../verification/track23-shutdown-20261228/README.md)
 - [Specification](./spec.md)
 - [Plan](./plan.md)
 - [Metadata](./metadata.json)

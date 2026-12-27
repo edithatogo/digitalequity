@@ -125,7 +125,8 @@ profile commands above. Revert the checker, tests and active pins as a unit.
     [spatial and equity comparisons](spatial-equity.md),
     [posterior integration](spatial-posterior.md) and the Study 04
     [training](grouped-hinges.md) and [holdout](outer-holdouts.md)
-    comparisons
+    comparisons. The [shutdown simulation](shutdown-dose.md) checks a
+    continuous dose curve, staggered comparisons and sensitivity bounds
   - **Existing hosted job** `estimator`
 - **Profile** `continuation`
   - **Checks** Source readiness, intervention history, health descriptors,
@@ -133,7 +134,8 @@ profile commands above. Revert the checker, tests and active pins as a unit.
     ADII, public release checks, Medicare urgent-care records, exact overlap,
     cohort calendars, Jasper scene coverage, calibration and review worklists,
     the [synthetic area tests](../tests/test_track23_spatial_equity.py),
-    and [Study 04 grouped training and prediction](../tests/test_study04.py)
+    [Study 04 grouped training and prediction](../tests/test_study04.py)
+    and [Study 06 group support](shutdown-frame.md)
   - **Existing hosted job** `continuation-contracts`
 - **Profile** `automation`
   - **Checks** Maintenance source bindings, their refusal tests, operational

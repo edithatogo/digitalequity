@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "work_packages": [
+    "TRACK-23-PR-2"
+  ],
+  "status": "in_progress",
+  "date_brisbane": "2026-12-28",
+  "scope": "Fixed synthetic shutdown comparisons only",
+  "accepted": [
+    {
+      "pr": 284,
+      "base": "d9cfb69a0de2f6bad105b7aeb041eca62395413e",
+      "head": "a9c2683ac09366a41faf020f084deeb70e0d937b",
+      "tree": "9588bdfa2ad40dd69604db025f1f7611c75c39ef",
+      "test_merge": "8faef661273576d7e717dcad6efee0b062288538",
+      "main": "cb1f74712691ec45351eb7eb3d8deecee776a80c",
+      "merged_at": "2026-12-27T17:36:09Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-dose-labels-20261227T173139Z",
+          "scope": "Methods",
+          "evidence": "The corrected reference and bounds statuses are explicit. The ninth test checks five missing or altered labels. Reproduced the screened mean, spillover reduction, sensitivity endpoints and Manski width. The calendar and empirical holds are appropriate.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T23-DOSE-EG-20261227-243",
+          "scope": "Evidence and governance",
+          "evidence": "Closed the earlier finding. Verified the normalized reference and the estimated event rows, partial identification on every sensitivity row and refusals on changed labels. Reproduced both hashes and numerical controls. No real exposure, identification, economic, CARE or publication approval.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-243-173152",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified five live source pins, unchanged dependencies, one new harness entry and five refusal cases. Reconstructed both fixture hashes and expected values. Estimator 161243453061 passed 7/7 including nine dose tests, continuation 161243455107 passed 88/88 and all 11 required checks passed.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52145306866,
+          "job": 161243453417,
+          "checks_passed": 27,
+          "artifact_id": 17990532473,
+          "archive_bytes": 50399,
+          "archive_sha256": "e662ad0c87ab225e8676ec97b3f05292c8d6a07ae5dcc25b1a920d87c100303a"
+        },
+        "continuation": {
+          "run": 52145307158,
+          "job": 161243455107,
+          "checks_passed": 88,
+          "artifact_id": 17989294865,
+          "archive_bytes": 70497,
+          "archive_sha256": "3dce4de2a00ef0ffa47f995be150561e37129ab7d86df012740caa80bef323ab"
+        },
+        "estimator": {
+          "run": 52145306852,
+          "job": 161243453061,
+          "checks_passed": 7,
+          "artifact_id": 17990816247,
+          "archive_bytes": 5886,
+          "archive_sha256": "6494a6a483cfb487ff08436ac347a9cc4100678cf12d7bb92dc030895df361e5"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "a11f3cb0fc605e2ea3e00b8bfd6bea07a95de762564df3a6787b91a24d58c0a4",
+        "frontier/shutdown_dose.py": "a0f353d95ac3db689572f4b1354ae89b252ead9ab51b58efc43f165e5889b808",
+        "tests/test_continuation_registry.py": "2389bd5b4ab5310e2979606c8d4944bdaebfb2e8edd34e412e57a8d2f092cddd",
+        "tests/test_track23_shutdown_dose.py": "1ea897ca5142cd969982ed09973942006ad34200a40b5ce4dec8f03ca697d809",
+        "tools/verify.py": "a6ac153f8edee198b350bfb2926c0cac705250de5a62216d827f3890e1766c61"
+      }
+    },
+    {
+      "pr": 285,
+      "base": "cb1f74712691ec45351eb7eb3d8deecee776a80c",
+      "head": "6640fc8d3490a7be75f9e5c01ff5795d2b86803f",
+      "tree": "38df0af919cf7d1f2b961340a8af56997ffadcbe",
+      "test_merge": "6dc8d525243768db509de44160759141ac7552d8",
+      "main": "3234cc6ed99b9ade683143e38a02ee4044cabfb0",
+      "merged_at": "2026-12-27T17:49:09Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-study06-timing-20261227T174345Z",
+          "scope": "Methods",
+          "evidence": "The earlier review missed the timing gate. The corrected cuts use 62 eligible areas and bring 16 and 17 into the low group. Exact calculations confirm six national contrasts and six regional holds. Verified the additional neighbour refusal and 2,176 field mutations.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T23-S06-EG-20261227-245",
+          "scope": "Evidence and governance",
+          "evidence": "The baseline timing issue is closed. Checked the two input digests and five changed software bindings, cuts, six national contrasts, six regional holds and the 19-component refusal. Both groups include service losses. Missing, suppressed and zero values stay distinct. No empirical, economic, CARE or publication acceptance.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-245-174359",
+          "scope": "Reproducibility and integration",
+          "evidence": "Confirmed both hashes, 476 baseline mutations, the unchanged monthly panel and five source pins. Independently reproduced the eligibility, cuts and all support decisions. Continuation 161248333756 passed 89/89 including 12 Study 06 tests and estimator 161248331750 passed 7/7.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52146832860,
+          "job": 161248331641,
+          "checks_passed": 27,
+          "artifact_id": 17990602427,
+          "archive_bytes": 50430,
+          "archive_sha256": "f9c01a07e4890b397fd3a19b059806cd8ea631c129e4fa8d2b4c693827214fe8"
+        },
+        "continuation": {
+          "run": 52146833580,
+          "job": 161248333756,
+          "checks_passed": 89,
+          "artifact_id": 17991171900,
+          "archive_bytes": 71103,
+          "archive_sha256": "fb5f8f5a12f76a6decb5e9176d205fcf6134530f3c31b9671b2e6b3d729baf9d"
+        },
+        "estimator": {
+          "run": 52146832850,
+          "job": 161248331750,
+          "checks_passed": 7,
+          "artifact_id": 17990986243,
+          "archive_bytes": 5885,
+          "archive_sha256": "3aff6946a532723099fa2b47e1b5901e3879a6b9d723db3e602229efecf82c41"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "17ed93be9c509c75a6a08266192b9827b33408c02570e16d95d0db604f7a8483",
+        "frontier/shutdown_frame.py": "fbbe9ef4ca7c1640826d233a4c1ce13dfe5aedaf46a06ae92419572c886c4ef5",
+        "tests/test_continuation_registry.py": "ecc17b8de412bf1bc945be8a853dae5066b328ad57f50b87cd836f5704e662fa",
+        "tests/test_study06.py": "d2a493adec789d4b38e83a94a9985ecf532b8234b1b9be7b21e49024f9be4178",
+        "tools/verify.py": "58f82d1dd3e0613b0ece66af58d0e9bf3f13360e8bae9b3b88cbf6fa83042f9a"
+      }
+    }
+  ],
+  "superseded": [
+    {
+      "pr": 284,
+      "head": "58d9306fed191ced8b03d432b7967a8df77df5f1",
+      "tree": "aea44eb4377e14bebc6fe83b6bbb93494ae30f9a",
+      "test_merge": "5041d297bf6a078882a3e1a29fe68904eb750d23",
+      "jobs": [
+        {
+          "name": "continuation-contracts",
+          "job": 161241636422,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52144752391/job/161241636422",
+          "result": "success",
+          "archive_id": 17988909720,
+          "archive_bytes": 70414,
+          "archive_sha256": "64adceee3b0102cf1f904e003f089276c1b6a85d0801c14fade56e9dacc0b6be"
+        },
+        {
+          "name": "estimator",
+          "job": 161241635488,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52144751934/job/161241635488",
+          "result": "success",
+          "archive_id": 17990227380,
+          "archive_bytes": 5885,
+          "archive_sha256": "a23ddf0f878284e8873e5c86c198f7458413af84a1a346ee39a92d4ef6ba20af"
+        }
+      ],
+      "panel_disposition": "changes_required",
+      "reviewed_utc": "2026-12-27",
+      "corrections": [
+        "Methods `methods-dose-20261227T172639Z` passed the numerical checks including the independent spillover, event and bound calculations.",
+        "Governance `T23-DOSE-EG-20261227-242` required changes. The report dropped the reference status at event −1 and the partial identification label on the sensitivity bounds required by Track 17.",
+        "Integration `repro-review-242-172651` passed the five updated software hashes, numerical checks and test registration."
+      ]
+    },
+    {
+      "pr": 285,
+      "head": "ff3816bbf2ce8e0149fdb665ae387dc61fc7ece1",
+      "tree": "a3246b07f2293590b6a803d4909e7289c3d4fb07",
+      "test_merge": "45943c1b965f3dfc0348d2f1f94dedc708c786e3",
+      "jobs": [
+        {
+          "name": "continuation-contracts",
+          "job": 161246176442,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52146161723/job/161246176442",
+          "result": "success",
+          "archive_id": 17990776162,
+          "archive_bytes": 71182,
+          "archive_sha256": "b547951eeaea0a7c6f8a9a3539915e336846b56d56b3329de8cc0996e4e9c9a4"
+        },
+        {
+          "name": "estimator",
+          "job": 161246175280,
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/52146161438/job/161246175280",
+          "result": "success",
+          "archive_id": 17990319915,
+          "archive_bytes": 5875,
+          "archive_sha256": "f675e0795e4102e20ade23f85ac7934a8d34d74087e8320667b7fc1a82832531"
+        }
+      ],
+      "panel_disposition": "changes_required",
+      "reviewed_utc": "2026-12-27",
+      "corrections": [
+        "Methods `methods-study06-20261227T173802Z` passed the original numerical and support calculations including the three differences and nine omissions.",
+        "Governance `T23-S06-EG-20261227-244` required changes. The original baseline included an area with early anticipation and one with unknown timing. Dropping them before classification changes the cuts and the number of eligible national comparisons.",
+        "Integration `repro-review-244-173815` passed fixture reconstruction, 2,176 single changes, five source hashes and the verification bindings."
+      ],
+      "study06_design_sha256": "c358f2a566d2751a11c6077416e029a4ede96b6c6a24820b5a7ff2e69353bf4f",
+      "study06_months_sha256": "83061e99f51efa40379a0e3a6c547c8221cc5b4385fe7e6f44ecf2cc03153ad8",
+      "national_contrasts_before_timing_correction": 3,
+      "national_contrasts_after_timing_correction": 6
+    }
+  ],
+  "synthetic_inputs_sha256": {
+    "dose_design": "f6fea7b32acaf1a953a8df774504596845dd3d83d6a3038cdb99a307bf2ae88e",
+    "dose_screened": "cb79eeaf4b92f2a455608aeeaffa4d36d66161abe768b980e30bf190026c33b9",
+    "study06_design": "36d927dcc23656c4e5133b0da309182cbc8473990e81f8da0bacd453f76e05e1",
+    "study06_months": "83061e99f51efa40379a0e3a6c547c8221cc5b4385fe7e6f44ecf2cc03153ad8"
+  },
+  "prerequisites_open": [
+    "TRACK-22-PR-1",
+    "TRACK-22-PR-2"
+  ],
+  "empirical_admission": false,
+  "empirical_design_accepted": false,
+  "track_11_causal_status": "not_estimable",
+  "track_11_economic_status": "not_estimable",
+  "publication_authorised": false,
+  "care_approval": false
+}

@@ -42,14 +42,16 @@ by the presence of a working example.
   cover training, outer comparison and compiled prediction.
 
 ## Slice 2 — `TRACK-23-PR-2`: Continuous-Dose & Staggered DiD with Spillovers
-- [~] Check [one invented October 2024 shutdown scenario](../../../docs/shutdown-dose.md)
+- [x] Check [one invented October 2024 shutdown scenario](../../../docs/shutdown-dose.md)
   with two onset groups. Qualify the continuous dose curve, the common
   event window, the comparison with exposed neighbours, the relative
   magnitudes sensitivity and the separate binary Manski bounds.
-- [~] Exercise the separate [Study 06 comparison](../../../docs/shutdown-frame.md)
+- [x] Exercise the separate [Study 06 comparison](../../../docs/shutdown-frame.md)
   for invented areas. Verify baseline support and the two national
   cuts before looking at outcomes. Check both service types and
   repeat each cluster count after the two neighbour exclusions.
+  The [verification record](../../verification/track23-shutdown-20261228/README.md)
+  covers both synthetic comparisons.
 - [ ] Require admitted exposure and activity series under Track 22 PR 1
   and PR 2. Licence records cannot establish reliance on 3G service.
   Preserve all Track 11 identification and economic holds.
