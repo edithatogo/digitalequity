@@ -1457,6 +1457,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_adii_lga.py",
             "conductor/protocols/track07-adii-2024-lock.json",
             "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json",
+            "conductor/verification/continuation-20261218/sources/track07-adii-national.json",
             "tools/verify_ookla_quarter.py",
             "tests/test_track17_dapane_pr2a.py",
             "conductor/verification/track-09-source-followup-20261220/workforce-research.json",

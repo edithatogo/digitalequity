@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import copy
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -37,12 +36,7 @@ READBACK = "native-support-readback.json"
 
 def pinned_summary(path, digest):
     """Parse the same bounded bytes whose digest was checked."""
-    local = adapter.local_path(ROOT, str(path.absolute()))
-    with local.open("rb") as stream:
-        raw = stream.read(8 * 1024 * 1024 + 1)
-    require(len(raw) <= 8 * 1024 * 1024 and hashlib.sha256(raw).hexdigest() == digest,
-            "unrecognised public evidence")
-    return json.loads(raw)
+    return adapter.Files().document(ROOT, ref(path.absolute(), digest))[1]
 
 
 def reconcile_public(groups, editions):
@@ -90,6 +84,22 @@ def reconcile_public(groups, editions):
         "scientific_admission_granted": False, "publication_authorised": False,
         "adii_sa3_allocation": False, "cross_vintage_allocation": False,
         "spatial_geometry_qualified": False,
+    }
+
+
+def retained_adii_references():
+    """Check fixed metadata only. This does not read any provider data files."""
+    edition = pinned_summary(PUBLIC_RELEASE, adapter.ADII_2024_RELEASE)["releases"]["adii"]
+    lock = pinned_summary(ROOT / "conductor/protocols/track07-adii-2024-lock.json", adapter.ADII_2024_LOCK)
+    regional, national = (pinned_summary(track07_release.producer("adii", scope), adapter.ADII_2024_RECEIPTS[scope])
+                          for scope in ("fnq", "national"))
+    layers = adapter.adii_release_plan(edition, lock, regional, national)
+    require(set(track07_release.inventory("adii", edition)) == set(layers), "provider paths differ")
+    return {
+        "producer_revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+        "source_file_count": len(lock["sources"]), "regional_input_count": len(regional["input_sha256"]),
+        "derivative_paths": list(layers.values()).count("silver"), "catalogue_registration": False,
+        "retained_bytes_verified": False, "adii_sa3_allocation": False, "publication_authorised": False,
     }
 
 
@@ -244,6 +254,41 @@ def prepare(base_path, base_pin, packet_pin, retained_root, health_lock_path,
             entry["source_root"] = str(retained_root / "sources/regional")
         entries.append(entry)
 
+    return write_verified_inventory(inventory, entries, files, output)
+
+
+def prepare_adii(base_path, base_pin, retained_root, output):
+    """Extend an existing inventory only after both release and source verification."""
+    adapter.require_provider_main()
+    require(sys.version_info[:3] == (3, 15, 1) and sys.implementation.name == "cpython",
+            "existing medallion runtime requires CPython 3.15.1")
+    base_path = external(base_path)
+    retained_root = external(retained_root, directory=True)
+    parent = external(output.absolute().parent, directory=True)
+    output = parent / output.name
+    require(parent == base_path.parent and not output.exists() and not output.is_symlink(),
+            "new inventory must be an unused sibling of the existing inventory")
+    files = adapter.Files()
+    _, inventory = files.document(parent, ref(base_path, base_pin))
+    retained_adii_references()
+    release = external(retained_root / "release", directory=True)
+    edition = pinned_summary(PUBLIC_RELEASE, adapter.ADII_2024_RELEASE)["releases"]["adii"]
+    track07_release.verify("adii", release, edition)
+    national = pinned_summary(track07_release.producer("adii", "national"), adapter.ADII_2024_RECEIPTS["national"])
+    code = national["identity"]["code_sha256"]
+    entry = {
+        "id": "adii-2024-provider-areas", "adapter": adapter.ADII_PROVIDER,
+        "receipt": ref(release / "national/receipt.json", adapter.ADII_2024_RECEIPTS["national"]),
+        "source_lock": ref(ROOT / "conductor/protocols/track07-adii-2024-lock.json", adapter.ADII_2024_LOCK),
+        "release_inventory": ref(PUBLIC_RELEASE, adapter.ADII_2024_RELEASE),
+        "source_root": str(retained_root / "sources"), "output_root": str(release),
+        "producer_files": {name: ref(retained_root / "producers" / name, digest) for name, digest in code.items()},
+    }
+    return write_verified_inventory(inventory, [entry], files, output)
+
+
+def write_verified_inventory(inventory, entries, files, output):
+    parent = output.parent
     candidate = compose_inventory(inventory, entries)
     # Preserve the relative resolution base of every pre-existing entry.
     # The existing fixed adapter verifies all Python inputs, outputs and ancestry.
@@ -273,6 +318,20 @@ def prepare(base_path, base_pin, packet_pin, retained_root, health_lock_path,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    if sys.argv[1:2] == ["--prepare-adii"]:
+        for name in ("--prepare-adii", "--base-inventory", "--base-sha256", "--output"):
+            parser.add_argument(name, action="append", type=str if name == "--base-sha256" else Path,
+                                required=True)
+        args = parser.parse_args()
+        if any(len(values) != 1 for values in vars(args).values()):
+            parser.error("supply each provider argument once")
+        try:
+            report = prepare_adii(args.base_inventory[0], args.base_sha256[0],
+                                  args.prepare_adii[0], args.output[0])
+        except (ValueError, KeyError, TypeError, OSError):
+            parser.error("retained provider closure could not be verified on trusted manual main")
+        print(json.dumps(report, sort_keys=True))
+        return
     if sys.argv[1:2] == ["--check-public-readback"]:
         parser.add_argument("--check-public-readback", type=Path, action="append", required=True)
         args = parser.parse_args()

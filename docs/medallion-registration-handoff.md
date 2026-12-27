@@ -62,6 +62,79 @@ required. To withdraw this comparison remove its manual step, tests,
 bindings and command together. Keep the original releases, readbacks
 and inventory preparation command intact.
 
+## ADII 2024 provider areas
+
+The `adii-provider-areas/1` adapter recognises only the
+[2024 public release](../conductor/verification/continuation-20261218/sources/track07-public-releases.json).
+The two `adii_lga.csv` files are candidate Silver derivatives under
+CC BY-NC-SA 4.0. Six other files carry documentation, summaries and
+receipts. None of the eight files may stand in for original inputs.
+Retain attribution and the separate non-commercial and share-alike
+conditions. The source terms exclude logos. Keep the local research,
+redistribution, scientific and publication decisions separate.
+
+Each call to `Files.document` or `pinned_summary` reads a single
+snapshot of at most 8 MiB. These readers check the SHA-256 before
+decoding those same bytes. They reject invalid UTF-8, duplicate keys
+at any depth, non-finite numbers and non-object roots. The catalogue
+reader rechecks file identities before returning. Track 07 independently
+reads its producer receipts and checks the release manifest separately.
+
+The [FNQ receipt](../conductor/verification/continuation-20261218/sources/track07-adii-fnq.json)
+covers four supporting files and four Queensland responses.
+The [national receipt](../conductor/verification/continuation-20261218/sources/track07-adii-national.json)
+names its exact FNQ predecessor and all 36 original inputs. Both
+require the same [source lock](../conductor/protocols/track07-adii-2024-lock.json)
+and the same four historical producers from
+[`896afcb`](https://github.com/edithatogo/digitalequity/tree/896afcb6140159d91999b5067e5b68a242a05ffa/tools).
+Read the producers only as evidence. Do not execute them or substitute
+the current checkout. Check the metadata offline without original data.
+
+```bash
+.venv/bin/python --version
+.venv/bin/python -I -B -c 'import sys; sys.path.insert(0, "."); from tools.prepare_medallion_registration import retained_adii_references; print(retained_adii_references())'
+```
+
+The metadata check cannot verify retained originals. Before preparing
+an inventory, recover every archived response and the original terms.
+The [dashboard comparison](../conductor/verification/track22-adii-references-20261226/README.md) cannot supply those files.
+On a trusted manual main runner only, keep the following directories
+outside Git under a single external root. Use the exact release paths
+and source-lock paths relative to their respective directories.
+
+| Directory | Required inputs |
+| --- | --- |
+| `release/` | All eight published files at the reviewed revision |
+| `sources/` | All 36 original files, including terms and support files |
+| `producers/` | `adii_lga.py`, `source_readiness.py`, `acquire_mbsp_inventory.py` and `intervention_history.py` |
+
+Use the existing 1.1.0 inventory and its approved interpreter. Supply
+an unused output path beside that inventory. Keep the existing
+inventory and relative paths intact.
+
+```bash
+python -I -B tools/prepare_medallion_registration.py \
+  --prepare-adii "$RETAINED_ADII_ROOT" \
+  --base-inventory "$BASE_INVENTORY" --base-sha256 "$BASE_SHA256" \
+  --output "$NEW_INVENTORY"
+```
+
+This optional preparation checks the release with
+[Track 07](../tools/track07_release.py), including the Git blobs and
+manifest. The embedded verifier then checks every file and producer,
+the lock, terms and two-scope lineage. It repeats those checks when
+the existing snapshot and verify commands below read the inventory.
+The entry is one combined reference to the two linked receipts.
+The two published scopes overlap. Do not add them together, assign
+provider areas to SA3 or treat the release as a qualified survey array.
+The remaining ABS adapter is still pending, so the common preparation
+receipt retains `public_release_adapter_pending`.
+
+No live workflow is enabled by this option. A refusal leaves catalogue
+admission pending. To withdraw, retain the previous inventory and
+revert the adapter, preparation option, coverage, path filters and
+current bindings together. Preserve the original publication records.
+
 ## Existing adapter registration
 
 Use the original, reviewed source bytes and the producing output files,
@@ -137,13 +210,11 @@ scientific acceptance.
 
 ## Remaining adapter and receiving decisions
 
-1. **Track 07 public releases:** reuse `tools/track07_release.py` and its
-   exact release/producer/manifest/crosswalk checks to qualify the
-   retained files. The medallion owner adds a fixed retained-public-release
-   adapter (including a verified source and producer closure), not generic
-   arbitrary files or raw Bronze entries for published derivatives.
-   Preserve candidate-layer mappings, special-purpose geography and
-   non-commercial ADII terms; do not conflate release metadata and data.
+1. **Track 07 public releases** still require the complete ADII retained
+   inputs and receiving decision described above. The ABS adapter must
+   also verify the geography producers, SEIFA lineage, manifest, split
+   crosswalk and special-purpose geography. Published derivatives do
+   not replace Bronze sources.
 2. **Track 16 Silver:** obtain a successful, exact-head physical Parquet
    qualification and then actual public-input batch materialisation.
    Bind each table to the batch pin, child source/terms manifests, row

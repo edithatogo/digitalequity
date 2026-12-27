@@ -9,8 +9,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import io
 import json
+import math
+import os
 from pathlib import Path
 import stat
 import sys
@@ -22,7 +25,20 @@ else:
     import source_readiness as readiness
 
 
-ADAPTERS = {"health-descriptive/1", "regional-equity/1.0.0", "source-readiness/1.0.0", "adii-report/1"}
+# One retained provider-area release. All four archived helpers are
+# evidence only. The embedded verifier never imports or executes them.
+ADII_PROVIDER = "adii-provider-areas/1"
+ADII_2024_PRODUCERS = frozenset({
+    "adii_lga.py", "source_readiness.py", "acquire_mbsp_inventory.py", "intervention_history.py",
+})
+ADII_2024_LOCK = "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef"
+ADII_2024_RELEASE = "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
+ADII_2024_RECEIPTS = {
+    "fnq": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
+    "national": "1035c318572dd9be8f353b1c4ae9f8baf4f0b048419b620f4f206f6602b174da",
+}
+ADAPTERS = {"health-descriptive/1", "regional-equity/1.0.0", "source-readiness/1.0.0",
+            "adii-report/1", ADII_PROVIDER}
 # The sole ADII report entry projected from the independently reviewed source
 # lock and the two known-answer CSVs produced by the regional-equity runs.
 ADII_LOCK = "6a87adbc4258a2dcd9decf0c30ef91c8b095e22af6c26b451086efcf17a9a800"
@@ -84,29 +100,59 @@ def local_path(base, supplied, directory=False):
     return current.resolve(strict=True)
 
 
+def parse_document(raw):
+    """Strict UTF-8 metadata, including finite numbers and unique nested keys."""
+    def unique(pairs):
+        value = dict(pairs)
+        require(len(value) == len(pairs), "duplicate JSON key")
+        return value
+
+    def finite(token):
+        number = float(token)
+        require(math.isfinite(number), "nonfinite JSON value")
+        return number
+
+    result = json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                        parse_float=finite, parse_constant=finite)
+    require(isinstance(result, dict), "expected JSON object")
+    return result
+
+
 class Files:
     def __init__(self):
         self.checked = {}
 
-    def check(self, base, reference, size=None):
+    def _verify(self, base, reference, size=None, *, document=False):
         fields(reference, {"path", "sha256"})
         digest = reference["sha256"]
         require(isinstance(digest, str) and readiness.SHA256.fullmatch(digest), "invalid SHA-256")
         path = local_path(base, reference["path"])
-        count = path.stat().st_size
-        if size is not None:
-            require(type(size) is int and size > 0 and count == size, "file byte count differs")
-        require(readiness.sha256(path) == digest, "file differs from pinned SHA-256")
+        raw = None
+        if document:
+            limit = 8 * 1024 * 1024
+            with path.open("rb") as stream:
+                raw = stream.read(limit + 1)
+            count = len(raw)
+            require(0 < count <= limit, "receipt exceeds bounded JSON size")
+            actual = hashlib.sha256(raw).hexdigest()
+        else:
+            count = path.stat().st_size
+            if size is not None:
+                require(type(size) is int and size > 0 and count == size, "file byte count differs")
+            actual = readiness.sha256(path)
+        require(actual == digest, "file differs from pinned SHA-256")
         result = {"path": str(path), "sha256": digest, "bytes": count}
         require(str(path) not in self.checked or self.checked[str(path)] == result,
                 "conflicting file identities")
         self.checked[str(path)] = result
-        return result
+        return result, raw
+
+    def check(self, base, reference, size=None):
+        return self._verify(base, reference, size)[0]
 
     def document(self, base, reference):
-        ref = self.check(base, reference)
-        require(0 < ref["bytes"] <= 8 * 1024 * 1024, "receipt exceeds bounded JSON size")
-        return ref, readiness.strict_json(Path(ref["path"]))
+        ref, raw = self._verify(base, reference, document=True)
+        return ref, parse_document(raw)
 
     def recheck(self):
         for ref in list(self.checked.values()):
@@ -200,11 +246,102 @@ def report_context(entry, result, base, files, verified):
                   output_root=str(root))
 
 
+def adii_release_plan(edition, lock, regional, national):
+    """Join the pinned publication inventory to both historical executions."""
+    require((edition["repository"], edition["revision"], edition["license"], edition["visibility"]) == (
+        "edithatogo/digitalequity-adii-2024", "1bae673dcf47a1b40b3aa14f734bbd7b82c468e5",
+        "cc-by-nc-sa-4.0", "public"), "unexpected provider release")
+    identity = regional["identity"]
+    fields(identity, {"lock_sha256", "code_sha256"})
+    fields(identity["code_sha256"], ADII_2024_PRODUCERS)
+    require(identity["lock_sha256"] == ADII_2024_LOCK and identity == national["identity"]
+            and national["regional_receipt_sha256"] == ADII_2024_RECEIPTS["fnq"],
+            "provider release ancestry differs")
+    sources = {item["id"]: item["sha256"] for item in lock["sources"]}
+    support = set(lock["support_source_ids"])
+    responses = {(r["state"], r["metric"]): r["source_id"] for r in lock["responses"]}
+    states = {"ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"}
+    metrics = {"diindex", "subinx_acc", "subinx_affd", "subinx_abil"}
+    require(lock["dataset_id"] == "ADII_2024_NATIVE_LGA" and lock["wave"] == 2024
+            and len(lock["sources"]) == len(sources) == 36
+            and len(lock["support_source_ids"]) == len(support) == 4
+            and len(lock["responses"]) == 32
+            and set(responses) == {(s, m) for s in states for m in metrics}
+            and support | set(responses.values()) == set(sources), "provider source set differs")
+    selected = support | {responses["QLD", m] for m in metrics}
+    layers = {"README.md": None, "manifest.json": None}
+    files = {row["path"]: row["sha256"] for row in edition["files"]}
+    for scope, receipt in (("fnq", regional), ("national", national)):
+        inputs = {s: sources[s] for s in selected} if scope == "fnq" else sources
+        require(receipt["schema_version"] == "1.0.0" and receipt["scope"] == scope
+                and receipt["dataset_id"] == lock["dataset_id"] and receipt["status"] == "passed"
+                and receipt["source_arrays_executed"] is False and receipt["native_runtime_qualified"] is False
+                and receipt["regional_selection"] == lock["fnq_lga_selection"]
+                and receipt["input_sha256"] == inputs, "provider scope or input identity differs")
+        fields(receipt["outputs"], {"adii_lga.csv", "summary.json"})
+        for filename, digest in {**receipt["outputs"], "receipt.json": ADII_2024_RECEIPTS[scope]}.items():
+            path = f"{scope}/{filename}"
+            require(files.get(path) == digest, "release differs from its producer")
+            layers[path] = "silver" if filename == "adii_lga.csv" else None
+    require(len(edition["files"]) == 8 and set(files) == set(layers), "unexpected provider release file")
+    return layers
+
+
+def require_provider_main():
+    expected = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "edithatogo/digitalequity",
+                "GITHUB_REPOSITORY_ID": "1497110892", "GITHUB_REF": "refs/heads/main",
+                "GITHUB_EVENT_NAME": "workflow_dispatch"}
+    require(all(os.environ.get(k) == v for k, v in expected.items())
+            and all(os.environ.get(k) for k in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")),
+            "retained provider verification requires trusted manual main")
+
+
+def check_provider_entry(entry):
+    fields(entry, {"id", "adapter", "receipt", "source_root", "source_lock", "output_root",
+                   "producer_files", "release_inventory"})
+    require(entry["adapter"] == ADII_PROVIDER, "wrong provider adapter")
+    for key, digest in (("receipt", ADII_2024_RECEIPTS["national"]),
+                        ("source_lock", ADII_2024_LOCK), ("release_inventory", ADII_2024_RELEASE)):
+        fields(entry[key], {"path", "sha256"})
+        require(entry[key]["sha256"] == digest, "unreviewed provider reference")
+
+
+def provider_artifacts(root, files, rows, layers):
+    outputs = {row["path"]: {k: row[k] for k in ("bytes", "sha256")} for row in rows}
+    require(len(outputs) == len(rows), "duplicate provider release file")
+    return artifacts({"outputs": outputs}, root, files, layers)
+
+
+def provider_context(entry, result, base, files, lock):
+    release_ref, inventory = files.document(base, entry["release_inventory"])
+    edition = inventory["releases"]["adii"]
+    root = local_path(base, entry["output_root"], directory=True)
+    require(Path(result["receipt_ref"]["path"]) == root / "national/receipt.json",
+            "national receipt must belong to the verified release")
+    regional_ref, regional = files.document(
+        root, {"path": "fnq/receipt.json", "sha256": ADII_2024_RECEIPTS["fnq"]})
+    national = result["receipt"]
+    layers = adii_release_plan(edition, lock["document"], regional, national)
+    helpers = producers(entry, national["identity"]["code_sha256"], base, files,
+                        {name: name for name in ADII_2024_PRODUCERS})
+    result.update(
+        scope="fnq_and_national_provider_areas", record_type="python_descriptive_supplement",
+        producer_files=helpers, output_root=str(root), regional_receipt_ref=regional_ref,
+        release_inventory_ref=release_ref, release_revision=edition["revision"],
+        license=edition["license"], adii_sa3_allocation=False, redistribution_authorised=False,
+        artifacts=provider_artifacts(root, files, edition["files"], layers),
+    )
+
+
 def read_run(entry, base, files):
-    fields(entry, {"id", "adapter", "receipt"}, {
-        "source_lock", "source_root", "producer_files", "source_ids", "output_root",
-        "study_protocol", "dependencies",
-    })
+    if isinstance(entry, dict) and entry.get("adapter") == ADII_PROVIDER:
+        require_provider_main()
+        check_provider_entry(entry)
+    else:
+        fields(entry, {"id", "adapter", "receipt"}, {
+            "source_lock", "source_root", "producer_files", "source_ids", "output_root",
+            "study_protocol", "dependencies",
+        })
     require(isinstance(entry["id"], str) and entry["id"].strip(), "missing Python run identity")
     family = entry["adapter"]
     require(isinstance(family, str) and family in ADAPTERS, "unsupported versioned Python adapter")
@@ -219,6 +356,9 @@ def read_run(entry, base, files):
               "native_dhe_qualification": False, "scientific_admission_granted": False,
               "publication_authorised": False, "producer_files": {}, "artifacts": [], "layer": None,
               "verification": {"scope": "retained_files_provenance_and_source_lock", "numerical_reanalysis": False}}
+    if family == ADII_PROVIDER:
+        provider_context(entry, result, base, files, lock)
+        return result, lock
     if family == "adii-report/1":
         report_context(entry, result, base, files, verified)
         return result, lock
@@ -286,7 +426,8 @@ def read_run(entry, base, files):
             "regional_equity.py": "tool_sha256", "source_readiness.py": "source_validator_sha256",
         })
         result["artifacts"] = artifacts(receipt, output_root, files, REGIONAL_OUTPUTS, list_form=True)
-        summary = readiness.strict_json(output_root / "summary.json")
+        pin = next(row["file"]["sha256"] for row in result["artifacts"] if row["name"] == "summary.json")
+        _, summary = files.document(output_root, {"path": "summary.json", "sha256": pin})
         require(receipt.get("summary") == summary and summary.get("scope") == scope
                 and "national_causal_estimate" in summary and summary["national_causal_estimate"] is None
                 and "fnq_digital_inclusion_estimate" in summary and summary["fnq_digital_inclusion_estimate"] is None,

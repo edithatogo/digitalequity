@@ -62,6 +62,11 @@ Actual public-source execution occurs entirely within GitHub Actions.
   matched all 37 paths. Retain both paths to the duplicated ABS table.
   Source and producer closure, rights, native catalogue admission and
   analytical decisions remain separate.
+- [~] Verify the [retained ADII 2024 release](../../../docs/medallion-registration-handoff.md#adii-2024-provider-areas)
+  as one fixed provider-area edition. Bind the FNQ and national
+  receipts to the original 36 inputs, terms, four historical helpers
+  and eight published files. Require exact retained bytes before any
+  catalogue action. Do not assign these areas to SA3.
 - [ ] Then qualify shared geography/temporal support and measure harmonisation,
   before downstream Gold analytical method families, graph projections or
   manuscript-specific execution. Independent oracles and scientific holds
