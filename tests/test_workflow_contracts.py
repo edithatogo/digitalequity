@@ -759,7 +759,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                      "sha256": hashlib.sha256(replies[r["id"]]).hexdigest()} for r in d.sources]
             docs.append(replace(d, sources=rows, verified_output=hashlib.sha256(expected).hexdigest()))
 
-        def get(row, path):
+        def get(row, path, *, direct=False):
+            self.assertFalse(direct)
             i = row["id"]
             if failures.get(i) == "timeout":
                 raise subprocess.TimeoutExpired("example", 1)
@@ -828,7 +829,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "adii-fnq", "adii-references", "qld-ed-editions",
                                              "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                              "abs-seifa-sa2", "aihw-hospital-resources",
-                                             "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback"])
+                                             "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -867,7 +868,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
                                                     "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                                     "abs-seifa-sa2", "aihw-hospital-resources",
-                                                    "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback")) + ")")
+                                                    "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -946,6 +947,14 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("set -euo pipefail", annual["run"])
         self.assertIn("command -v pdftotext", annual["run"])
         self.assertTrue(annual["run"].endswith("python -I -B " + report + "\n"))
+        alternate = "tools/verify_jasper_catalogue.py"
+        for path in (alternate, "tests/test_jasper_catalogue.py",
+                     "conductor/verification/track12-annual-checks-20261227/decision.json"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        catalogue_check, = [s for s in steps if alternate in s.get("run", "")]
+        self.assertEqual(catalogue_check["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-catalogue-review'")
+        self.assertEqual(catalogue_check["run"], annual["run"].replace("tools/verify_jasper_reports.py", alternate))
+        self.assertNotIn("env", catalogue_check)
         asset_reader = "tools/verify_jasper_asset.py"
         pdfium_lock = "tests/interop/jasper-pdfium.lock"
         for name in (asset_reader, pdfium_lock, "tests/test_jasper_asset.py"):

@@ -465,7 +465,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "77b09af1c6233fa2f12c0d01a97c1302127f978c5155fd8c9d255f2b1e86b71e"
+      "sha256": "951bb58e3add101d4ed479a6ecfd371c8e987468b94107f69be649705b4360aa"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
@@ -496,8 +496,12 @@
       "sha256": "a7fe899b4c3734d7bfc17a73679b8693d74eb0f38a65525ea4a2450051a1869a"
     },
     {
+      "path": "tools/verify_jasper_catalogue.py",
+      "sha256": "aa2fd8375a9b74c5c2568f3644d2e500c1289ecbf38a648b14fc26cc34b01458"
+    },
+    {
       "path": "tools/verify_jasper_reports.py",
-      "sha256": "6f45779e8846e73f6b9ec7f512c1328f91ae038a1ec2ccd7455b8e304c6f26a8"
+      "sha256": "fd58d3acc14c0081e7c00010b2e59d93bb53828d02279d5fa7244e75b56629ac"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",

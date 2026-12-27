@@ -50,21 +50,22 @@ def editions():
     )
 
 
-def command(row, target):
+def command(row, target, *, direct=False):
     if not any(row in edition.sources for edition in editions()):
         raise ValueError("unreviewed annual report request")
+    redirects = ["--max-redirs", "0"] if direct else ["--location", "--max-redirs", "1"]
     return [
         "curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
-        "--location", "--max-redirs", "1", "--silent", "--fail", "--connect-timeout", "8",
+        *redirects, "--silent", "--fail", "--connect-timeout", "8",
         "--max-time", "38", "--retry", "2", "--retry-max-time", "42",
         "--max-filesize", str(row["bytes"]), "--output", str(target),
         "--write-out", "%{http_code}:%{num_redirects}", "--", row["url"],
     ]
 
 
-def fetch(row, target):
+def fetch(row, target, *, direct=False):
     intake.require_manual_main()
-    return subprocess.run(command(row, target), capture_output=True, check=False, timeout=53)
+    return subprocess.run(command(row, target, direct=direct), capture_output=True, check=False, timeout=53)
 
 
 def replay(edition, folder):
@@ -91,11 +92,11 @@ def native(edition, folder):
     return subprocess.run(test_command(edition, folder), cwd=ROOT, capture_output=True, check=False, timeout=60)
 
 
-def identify(row, folder):
+def identify(row, folder, *, direct=False):
     result = dict(id=row["id"], expected_sha256=row["sha256"], expected_bytes=row["bytes"], exact=False)
     path = folder / row["path"]
     try:
-        response = fetch(row, path)
+        response = fetch(row, path, direct=direct)
     except subprocess.TimeoutExpired:
         return {**result, "error": "deadline"}
     result["curl_exit"] = response.returncode

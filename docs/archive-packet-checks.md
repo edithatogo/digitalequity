@@ -391,6 +391,52 @@ redistribution and publication on hold. To withdraw, revert the selector,
 its driver and tests and the active verification bindings together. Keep
 the prior source locks and historical results unchanged.
 
+## Alternative Jasper catalogue
+
+The [earlier checks](../conductor/verification/track12-annual-checks-20261227/README.md)
+found a 25,337-byte catalogue response twice. Its digest starts with
+`70a06f8b`. The [historical lock](../conductor/verification/track-12-20261220/health-source-lock.json)
+requires a different digest starting with `f4f7774c`. The [new check](../tools/verify_jasper_catalogue.py)
+does not change that lock or the earlier replay.
+
+Choose `jasper-catalogue-review` on trusted manual main. Use only the
+two registered URLs with the existing size, time and HTTPS limits.
+The catalogue must return the second edition directly. Stop on the
+historical digest, a third edition or a redirect. Require an annual
+report title or H1 naming Torres and Cape Hospital and Health Service
+or Torres and Cape HHS and the 2023–24 period. Require these three
+parts in any order, allowing only Dataset, Resource, Publications
+or Queensland Government after them. Separate parts with spaces,
+colons, vertical bars or dashes. Any other title or H1 must repeat
+the identification or use only these portal labels. Reject unrecognised
+wording, other issuers and competing periods. Reject non-whitespace
+text outside the body or title, except in excluded elements.
+Require continuous text in the heading. Allow balanced inline
+formatting in an H1 and reject breaks, other blocks or excluded
+sections there. Check for error messages in both separate text nodes
+and text joined across inline formatting and comments within a block.
+Check a direct body link to the exact original PDF,
+either absolute or its root-relative path. No base tag, extra query,
+fragment or alternate host is accepted. Never request a discovered URL.
+
+Only then request the registered PDF with at most one HTTPS redirect.
+Verify all 1,638,050 bytes and their digest. Check the report's own
+CC BY 4.0 statement, service, delivery and asset pages with the existing
+Poppler decoder. Compare the complete evidence object to the
+[synthetic control](../tests/test_jasper_catalogue.py) with the two
+numeric fields checked by the original [native test](../tests/test_jasper_restoration.py).
+Use the control's 22 February 2024 document date and the native test's
+60-day programme statement. Compare compact sorted JSON by SHA-256.
+This check includes all missing and unsupported fields. Do not compare
+a new catalogue to the historical CLI output as if it were the old one.
+
+Keep only the source and control digests, transport outcomes, flags
+and decision. The original catalogue comparison stays separate.
+No time origin is supplied for the programme statement. It cannot
+identify first service, outage duration or restoration. Do not
+infer clinical use from storage suitability. Archive, disclosure,
+CARE, redistribution and scientific acceptance stay on hold.
+
 ## Independent check of the later report
 
 Select `jasper-asset-review` on trusted manual main. Compare the
