@@ -1,0 +1,135 @@
+{
+  "schema_version": "0.1.0",
+  "work_package": "TRACK-25-PR-4",
+  "scope": "Six prospective Australian protocols and the feasibility record only.",
+  "pr": 167,
+  "reviewed_head": "050aa7069c17874781836a4382be1822255b9e34",
+  "base_commit": "a19a6398cb9ba502f307380de63a3c2fe033d915",
+  "main_commit": "2618ae989447395a11b40cd8bf1120df9a369bd1",
+  "git_tree": "622ad58d5ce7464c5d4aa3ba56b43facf848dd05",
+  "merged_at": "2026-12-26T11:24:48Z",
+  "merge_state_at_review": "CLEAN",
+  "open_review_threads_at_reception": 0,
+  "required_check_runs": [
+    {
+      "name": "contracts",
+      "job": 160588874688,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:22:04Z"
+    },
+    {
+      "name": "continuation-contracts",
+      "job": 160588875776,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:20:17Z"
+    },
+    {
+      "name": "estimator",
+      "job": 160588874717,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:20:16Z"
+    },
+    {
+      "name": "source-contract",
+      "job": 160588876145,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:19:54Z"
+    },
+    {
+      "name": "rust-advisory / advisory-audit",
+      "job": 160588875992,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:19:50Z"
+    },
+    {
+      "name": "policy",
+      "job": 160588876787,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:19:47Z"
+    },
+    {
+      "name": "lock-inventory",
+      "job": 160588876574,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:19:47Z"
+    },
+    {
+      "name": "privacy",
+      "job": 160588876587,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:20:03Z"
+    },
+    {
+      "name": "coverage",
+      "job": 160588876726,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:22:38Z"
+    },
+    {
+      "name": "mutation",
+      "job": 160588876309,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:19:54Z"
+    },
+    {
+      "name": "evidence",
+      "job": 160589977316,
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-26T11:22:53Z"
+    }
+  ],
+  "local_checks": 112,
+  "local_receipt_sha256": "65342f71cac54159a16cd8e4d38af5b0900621cafb492abbaa3fc6cf9ef13cc7",
+  "accepted_files_sha256": {
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/README.md": "897ec29aa86c3bb0eeb7cb6a43fb018ba1c35684f174a07312f1772e8702e948",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/feasibility.json": "768a8026d9f3922741cbd1ad7c34033418f7142272c16b7a2640d434258a6bef",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-02.md": "897f17c0f89cd20244aa876100047024478004d9cb917b346ad3fec777a0bc53",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md": "8c35c54d7637c4f752059aed55e6a0ddaff78869335c2b0cdde6e082e0286ea9",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-04.md": "3f39261c00466b4670703a346f53b4d78a443e4fb6d841c2b4c2f59c9b5b51c0",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-05.md": "0dd11001e6f3a83d6c9fed7bda63da66c8e99fc7b26b57caa22f46695ef409d2",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-06.md": "cdc650664d5c65b218eaf1004183b2dc7cf457a24748d700d17a43fdd6ffa7a9",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-07.md": "e273620c3edcc1e8bd68e3c6200260f6f750c967327c114a71159b1d01eea45b"
+  },
+  "publication_authorised": false,
+  "raw_redistribution_authorised": false,
+  "care_approval": false,
+  "scientific_admission": false,
+  "external_outreach": false,
+  "decision": "accepted_conditional_protocols_only",
+  "review_date_utc": "2026-12-26",
+  "earlier_findings": "The initial three reviews of 4dfb7661e9515f715d563a6e8796c03c337e1bd2 requested changes to the journey sample, denominators, delay comparison, grouped validation, uncertain outage contrasts, displacement and paired welfare. The revised candidate resolved the design and evidence binding findings. No outstanding dissent.",
+  "panels": [
+    {
+      "run_id": "/root/methods_review/portfolio-20261226T111659Z",
+      "scope": "Methods",
+      "evidence": "Reconciled six protocols, synthetic arithmetic, feasibility and all 17 scientific holds.",
+      "disposition": "pass"
+    },
+    {
+      "run_id": "/root/evidence_review/TRACK-25-PR-4-EG-20261226-39",
+      "scope": "Evidence and governance",
+      "evidence": "Checked 17 evidence identities, dashboard conflicts, scored population, clocks, CARE and rights. Rejected 31 invalid edits.",
+      "disposition": "pass"
+    },
+    {
+      "run_id": "/root/repro_review/20261226T111724Z",
+      "scope": "Reproducibility and integration",
+      "evidence": "Rejected 57 mutations, missing and withdrawn prerequisites and 14 swaps of distinct evidence sets.",
+      "disposition": "pass"
+    }
+  ],
+  "integrator": "Confirmed the full run, 87 focused cases, final tree, review threads and required jobs. Three initially accepted invalid prerequisite or evidence changes now fail. Panel acceptance applies to protocols only.",
+  "estimation_authorised": false,
+  "investment_recommendation": false
+}
