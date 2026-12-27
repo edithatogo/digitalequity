@@ -429,5 +429,141 @@ class ConditionalSpatialTests(unittest.TestCase):
         self.assertEqual(declared, sed.bym2_smooth(self.pair, self.edges))
 
 
+class EquityIndexTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = [dict(category=str(i), rate=y, population=weight, payment=z, ability=a, outcome=y)
+                     for i, (weight, a, y, z) in enumerate(((2, 5, 3, 4), (3, 5, 2, 1), (5, 9, 1, 2)))]
+        self.methods = (sed.slope_relative_inequality, sed.kakwani_index)
+
+    def test_ranks_with_ties_and_incomplete_support(self):
+        first, second, last = self.rows
+        a = sed.kakwani_index([first, second, last])
+        b = sed.kakwani_index([second, first, last])
+        self.assertEqual(a, b)
+        self.assertAlmostEqual(a["gini_ability"], 1/7)
+        self.assertAlmostEqual(a["concentration_payment"], -1/42)
+        self.assertAlmostEqual(a["kakwani"], -1/6)
+        with self.assertRaises(ValueError):
+            sed.kakwani_index([last, first, second])
+        for method in self.methods:
+            result = method(self.rows + [dict(value_status="missing"), dict(value_status="suppressed"),
+                                         dict(suppressed=True), dict(value_status="not_licensed")])
+            self.assertEqual((result["n_strata"], result["n_suppressed_excluded"],
+                              result["n_other_excluded"]), (3, 2, 2))
+            self.assertTrue(result["public_promotion_hold"])
+            self.assertFalse(result["publication_authorised"])
+
+    def test_zero_and_signed_endpoints_withhold_the_ratio(self):
+        for lo, hi in ((0, 1), (1, 0), (3, -1), (-1, 3), (-1, -2)):
+            result = sed.slope_relative_inequality(
+                [dict(population=10, outcome=lo + (hi-lo)*r) for r in (.25, .75)])
+            self.assertAlmostEqual(result["sii"], hi-lo)
+            self.assertIsNone(result["rii"])
+
+    def test_refuse_unsafe_unsupported_and_nonfinite_values(self):
+        for change in (dict(population=False), dict(population=-1), dict(population=float("inf")),
+                       dict(geography_type="IARE"), dict(geography_level="ILOC"),
+                       dict(geography_level="SA2", geography_type="ILOC"),
+                       dict(care_governed_stratum=True), dict(care_public_promotion_hold=True),
+                       dict(public_promotion_hold=True), dict(suppressed="false"),
+                       dict(value_status="unknown_label"), dict(synthetic=False),
+                       dict(epistemic_class="suppressed_held"), dict(status="not_licensed"),
+                       dict(epistemic_class="observed", suppressed=True)):
+            rows = [{**self.rows[0], **change}, *self.rows[1:]]
+            with self.subTest(change=change):
+                for method in self.methods:
+                    with self.assertRaises(ValueError):
+                        method(rows)
+                with self.assertRaises(ValueError):
+                    sed.kitagawa_decomposition(self.rows, rows)
+        for field, method in (("outcome", self.methods[0]), ("ability", self.methods[1]),
+                              ("payment", self.methods[1])):
+            for value in (True, float("nan"), float("inf"), "2"):
+                with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                    method([{**self.rows[0], field: value}, *self.rows[1:]])
+        with self.assertRaises(ValueError):
+            sed.slope_relative_inequality([dict(population=1, outcome=y) for y in (-1e308, 1e308)])
+
+    def test_kitagawa_requires_two_complete_groups(self):
+        result = sed.kitagawa_decomposition(self.rows, self.rows[::-1])
+        self.assertEqual([result[k] for k in ("total_gap", "rate_effect", "composition_effect")], [0]*3)
+        for change in (dict(suppressed=True), dict(value_status="missing"), dict(category="1"),
+                       dict(category=""), dict(rate=True), dict(rate=float("nan"))):
+            rows = [{**self.rows[0], **change}, *self.rows[1:]]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                sed.kitagawa_decomposition(rows, self.rows)
+
+    def test_homogeneous_protected_groups_are_independently_rejected(self):
+        for level in ("ILOC", "IARE"):
+            rows = [dict(row, geography_level=level) for row in self.rows]
+            for method, args in ((self.methods[0], (rows,)), (self.methods[1], (rows,)),
+                                 (sed.kitagawa_decomposition, (rows, rows))):
+                with self.subTest(level=level, method=method):
+                    with self.assertRaisesRegex(ValueError, "protected strata"):
+                        method(*args)
+        for change in (dict(geography_level="SA3"), dict(geography_vintage=2021)):
+            mixed = [{**self.rows[0], **change}, *self.rows[1:]]
+            with self.assertRaisesRegex(ValueError, "share geography and vintage"):
+                sed.kakwani_index(mixed)
+
+    def test_subnormal_centring_and_exact_orthogonality(self):
+        # The first example uses two normal outcomes one subnormal unit apart.
+        minimum, step = 2.**-1022, 2.**-1074
+        for xa, ya, xb, target in [
+            ([0., 2.**-80], [minimum, minimum+step], [0., 2.**995], -1.),
+            ([-minimum, minimum], [0., step], [0., 2.**54], -1.),
+            ([0., 2.**-1000], [0., step], [2.**73, 3*2.**73], -1.),
+            ([0., 1.], [0., step], [1.e300, 2.e300], -1.5e300*step),
+            ([0., 0., step], [0., 0., 2.**-74], [0., 2.**-999], -1.),
+        ]:
+            with self.subTest(xa=xa):
+                result = sed.oaxaca_blinder_twofold(
+                    [[x] for x in xa], ya, [[x] for x in xb], [0., 0.], feature_names=["x"])
+                self.assertAlmostEqual(result["endowment_effect"]/target, 1., places=13)
+                self.assertAlmostEqual(result["coefficient_effect"]/target, -1., places=13)
+        # Both centred cross products vanish exactly, even after rescaling x.
+        for xa, ya, xb, yb in [
+            ([0, 1, 5], [9, 0, 6], [99999999, 100000001], [5, 5]),
+            ([0, 1, 5], [9, 0, 6], [0, 2**54], [5, 5]),
+            ([v*2.**-55 for v in (3, 3, -4, -1, -1)], [15, 0, 20, -35, 0], [0, 2], [0, 0]),
+        ]:
+            fit = sed.oaxaca_blinder_twofold(
+                [[x] for x in xa], ya, [[x] for x in xb], yb, feature_names=["x"])
+            self.assertEqual(fit["endowment_by_feature"]["x"], 0.)
+            self.assertEqual(fit["coefficient_effect"], 0.)
+
+    def test_known_three_factor_decomposition(self):
+        result = sed.run_spatial_equity_pipeline()["oaxaca_blinder"]
+        self.assertEqual(result["reference_group"], "A")
+        self.assertAlmostEqual(result["endowment_by_feature"]["infrastructure"], .03125)
+        self.assertAlmostEqual(result["endowment_by_feature"]["affordability"], .0625)
+        self.assertAlmostEqual(result["endowment_by_feature"]["digital_ability"], -.015625)
+        self.assertAlmostEqual(result["endowment_effect"], .078125)
+        self.assertAlmostEqual(result["coefficient_effect"], .0625)
+        self.assertAlmostEqual(result["total_gap"], .140625)
+        self.assertFalse(result["publication_authorised"])
+
+    def test_rank_and_scale_checks_with_large_offsets(self):
+        for base in (0., 1.e8, 2.**53):
+            # Three strictly separated values. Fitting the shifted slope
+            # should not require estimating an enormous intercept.
+            a = [[base+x] for x in (0, 2, 6)]
+            b = [[base+x] for x in (2, 4, 8)]
+            result = sed.oaxaca_blinder_twofold(a, [1., 2., 4.], b, [0., 1., 3.], feature_names=["x"])
+            self.assertAlmostEqual(result["total_gap"], 1.)
+            self.assertAlmostEqual(result["endowment_effect"], -1.)
+            self.assertAlmostEqual(result["coefficient_effect"], 2.)
+        # The exact slope is about 1e-400, but its contribution is representable.
+        scaled = sed.oaxaca_blinder_twofold(
+            [[-1e300], [1e300]], [-1e-100, 1e-100], [[0.], [2e300]], [0., 0.], feature_names=["x"])
+        self.assertAlmostEqual(scaled["endowment_effect"]/1e-100, -1.)
+        self.assertAlmostEqual(scaled["coefficient_effect"]/1e-100, 1.)
+        for columns, labels in [([[.1]]*3, ["x"]), ([[i, 2*i] for i in range(3)], ["x", "y"]),
+                                ([[1], [True], [0]], ["x"]), ([[1], [0], [float("nan")]], ["x"]),
+                                ([[1], [0], [2]], [" "])]:
+            with self.subTest(columns=columns, labels=labels), self.assertRaises(ValueError):
+                sed.oaxaca_blinder_twofold(columns, [1, 2, 4], columns, [0, 2, 3], feature_names=labels)
+
+
 if __name__ == "__main__":
     unittest.main()

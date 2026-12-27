@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import math
 import sys
+from fractions import Fraction
+from itertools import groupby, product
 from typing import Any
 
 from frontier.australian_atlas import validate_care_receipt
@@ -333,150 +335,175 @@ def bym2_smooth(
     }
 
 
-def _active_strata(strata: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    active = [s for s in strata if not s.get("suppressed")]
-    _require(len(active) >= 2, "at least two unsuppressed strata are required")
-    return active
+_STRATUM_FIELDS = _SUPPORT_FIELDS | {"outcome", "ability", "payment", "category", "rate"}
+
+
+def _usable(row):
+    level, _ = _support_keys(row)
+    _require(level not in ("ILOC", "IARE") and not any(row.get(key) for key in _HOLDS),
+             "protected strata are not eligible for ordinary decomposition")
+    status = row.get("value_status", "observed")
+    _require(status in ("observed", "suppressed", "complementary_suppressed",
+                        "missing", "not_applicable", "not_licensed"), "unknown support status")
+    return not row.get("suppressed") and status == "observed"
+
+
+def _quantity(value):
+    """Capture the supplied finite count or binary64 value without rounding ranks."""
+    _require(type(value) in (int, float) and abs(value) <= sys.float_info.max,
+             "expected a finite number")
+    return Fraction(value)
+
+
+def _finite(value):
+    _require(abs(value) <= sys.float_info.max, "result exceeds the finite numeric range")
+    return float(value)
+
+
+def _support_of(rows):
+    _require(isinstance(rows, list) and rows and all(isinstance(row, dict) for row in rows),
+             "expected nonempty strata")
+    _require(all(row.keys() <= _STRATUM_FIELDS for row in rows),
+             "unknown stratum field or conflicting status metadata")
+    supports = {_support_keys(s) for s in rows}
+    _require(len(supports) == 1, "all strata must share geography and vintage")
+    return next(iter(supports))
+
+
+def _strata(rows):
+    _support_of(rows)
+    active = [s for s in rows if _usable(s)]
+    _require(len(active) >= 2, "at least two observed strata are required")
+    weights = [_quantity(row.get("population")) for row in active]
+    _require(min(weights) > 0, "positive populations required")
+    suppressed = sum(bool(row.get("suppressed")) or
+                     row.get("value_status") in ("suppressed", "complementary_suppressed")
+                     for row in rows)
+    counts = dict(n_strata=len(active), n_suppressed_excluded=suppressed,
+                  n_other_excluded=len(rows)-len(active)-suppressed,
+                  public_promotion_hold=len(rows) != len(active), publication_authorised=False,
+                  epistemic_class=EPISTEMIC_CLASS)
+    return active, weights, counts
 
 
 def slope_relative_inequality(strata: list[dict[str, Any]]) -> dict[str, Any]:
-    """Compute population-weighted Slope (SII) and Relative (RII) Index of Inequality.
-
-    ``strata`` must be ordered from most disadvantaged to least disadvantaged
-    with positive ``population`` and finite ``outcome``.
-    """
-    active = _active_strata(strata)
-    pops = [float(s["population"]) for s in active]
-    outcomes = [float(s["outcome"]) for s in active]
-    _require(all(p > 0.0 for p in pops), "populations must be positive")
-    total_pop = sum(pops)
-    cum = 0.0
-    ridits: list[float] = []
-    for p in pops:
-        ridits.append((cum + 0.5 * p) / total_pop)
-        cum += p
-    mean_r = sum(p * r for p, r in zip(pops, ridits, strict=True)) / total_pop
-    mean_y = sum(p * y for p, y in zip(pops, outcomes, strict=True)) / total_pop
-    var_r = sum(p * (r - mean_r) ** 2 for p, r in zip(pops, ridits, strict=True))
-    _require(var_r > 0.0, "degenerate ridit variance")
-    cov_ry = sum(
-        p * (r - mean_r) * (y - mean_y)
-        for p, r, y in zip(pops, ridits, outcomes, strict=True)
-    )
-    sii = cov_ry / var_r
-    intercept = mean_y - sii * mean_r
-    rii = (intercept + sii) / intercept if intercept > 0.0 else None
-    return {
-        "epistemic_class": EPISTEMIC_CLASS,
-        "sii": sii,
-        "rii": rii,
-        "intercept": intercept,
-        "mean_outcome": mean_y,
-        "n_strata": len(active),
-        "n_suppressed_excluded": len(strata) - len(active),
-    }
+    """Population-weighted gradient from most to least disadvantaged."""
+    active, weights, counts = _strata(strata)
+    outcomes = [_quantity(row.get("outcome")) for row in active]
+    total = sum(weights)
+    cumulative = 0
+    positions = []
+    for w in weights:
+        positions.append((cumulative + w/2)/total - Fraction(1, 2))
+        cumulative += w
+    # Weighted midpoint ranks have mean 1/2 for every positive weight vector.
+    mean = sum(w*y for w, y in zip(weights, outcomes, strict=True)) / total
+    slope = (sum(w*r*(y-mean) for w, r, y in zip(weights, positions, outcomes, strict=True))
+             / sum(w*r*r for w, r in zip(weights, positions, strict=True)))
+    start, end = mean - slope/2, mean + slope/2
+    return dict(**counts, sii=_finite(slope), mean_outcome=_finite(mean), intercept=_finite(start),
+                rii=_finite(end/start) if min(start, end) > 0 else None)
 
 
-def _weighted_concentration(
-    pops: list[float], values: list[float], *, descending_order: bool = False
-) -> float:
-    """Compute exact population-weighted Gini / Concentration index."""
-    if descending_order:
-        pops = list(reversed(pops))
-        values = list(reversed(values))
-    total_pop = sum(pops)
-    total_val = sum(p * v for p, v in zip(pops, values, strict=True))
-    _require(total_pop > 0.0 and total_val > 0.0, "totals must be positive")
-    cum_p_prev = 0.0
-    cum_v_prev = 0.0
-    area = 0.0
-    for p, v in zip(pops, values, strict=True):
-        cum_p = cum_p_prev + p / total_pop
-        cum_v = cum_v_prev + (p * v) / total_val
-        area += 0.5 * (cum_v_prev + cum_v) * (cum_p - cum_p_prev)
-        cum_p_prev = cum_p
-        cum_v_prev = cum_v
-    return 1.0 - 2.0 * area
+def _concentration(segments):
+    """One minus twice the exact area under a ranked concentration curve."""
+    population = sum(w for w, _ in segments)
+    total = sum(v for _, v in segments)
+    _require(total > 0, "aggregate ability and payment must be positive")
+    previous = area = 0
+    for w, v in segments:
+        area += w * (2*previous + v)
+        previous += v
+    return 1 - area/(population*total)
 
 
 def kakwani_index(strata: list[dict[str, Any]]) -> dict[str, Any]:
-    """Compute Kakwani progressivity index ``C_payment - G_ability``.
-
-    ``strata`` are ordered from lowest to highest ability to pay. Positive
-    values indicate progressive financing (richer pay a larger share than
-    their income/ability share); negative values indicate regressive burden.
-    """
-    active = _active_strata(strata)
-    pops = [float(s["population"]) for s in active]
-    abilities = [float(s["ability"]) for s in active]
-    payments = [float(s["payment"]) for s in active]
-    _require(all(p > 0.0 for p in pops), "populations must be positive")
-    _require(all(a >= 0.0 for a in abilities), "abilities must be non-negative")
-    _require(all(pay >= 0.0 for pay in payments), "payments must be non-negative")
-    gini_ability = _weighted_concentration(pops, abilities)
-    conc_payment = _weighted_concentration(pops, payments)
-    return {
-        "epistemic_class": EPISTEMIC_CLASS,
-        "kakwani": conc_payment - gini_ability,
-        "concentration_payment": conc_payment,
-        "gini_ability": gini_ability,
-        "n_strata": len(active),
-        "n_suppressed_excluded": len(strata) - len(active),
-    }
+    """Payment concentration less the ability Gini, with a common rank for ties."""
+    active, weights, counts = _strata(strata)
+    abilities = [_quantity(row.get("ability")) for row in active]
+    payments = [_quantity(row.get("payment")) for row in active]
+    _require(min(abilities) >= 0 and min(payments) >= 0, "negative ability or payment")
+    _require(abilities == sorted(abilities), "ability must be ordered from lowest to highest")
+    incomes, paid = [], []
+    for ability, rows in groupby(zip(abilities, weights, payments, strict=True), key=lambda r: r[0]):
+        group = list(rows)
+        mass = sum(row[1] for row in group)
+        incomes.append((mass, mass * ability))
+        paid.append((mass, sum(w*pay for _, w, pay in group)))
+    gini, concentration = _concentration(incomes), _concentration(paid)
+    return dict(**counts, gini_ability=_finite(gini), concentration_payment=_finite(concentration),
+                kakwani=_finite(concentration - gini))
 
 
 def kitagawa_decomposition(
     group_a: list[dict[str, Any]], group_b: list[dict[str, Any]]
 ) -> dict[str, Any]:
-    """Exact Kitagawa decomposition separating composition vs rate differences."""
-    map_a = {str(r["category"]): r for r in group_a}
-    map_b = {str(r["category"]): r for r in group_b}
-    cats_a = set(map_a)
-    cats_b = set(map_b)
-    _require(bool(cats_a) and cats_a == cats_b, "groups must share matching categories")
-    cats = sorted(cats_a)
-    tot_a = sum(float(map_a[c]["population"]) for c in cats)
-    tot_b = sum(float(map_b[c]["population"]) for c in cats)
-    _require(tot_a > 0.0 and tot_b > 0.0, "group populations must be positive")
-    comp = 0.0
-    rate = 0.0
-    mean_a = 0.0
-    mean_b = 0.0
-    for c in cats:
-        p_a = float(map_a[c]["population"]) / tot_a
-        p_b = float(map_b[c]["population"]) / tot_b
-        r_a = float(map_a[c]["rate"])
-        r_b = float(map_b[c]["rate"])
-        mean_a += p_a * r_a
-        mean_b += p_b * r_b
-        comp += (p_a - p_b) * 0.5 * (r_a + r_b)
-        rate += (r_a - r_b) * 0.5 * (p_a + p_b)
-    return {
-        "epistemic_class": EPISTEMIC_CLASS,
-        "mean_a": mean_a,
-        "mean_b": mean_b,
-        "total_gap": mean_a - mean_b,
-        "composition_effect": comp,
-        "rate_effect": rate,
-    }
+    """Separate composition and rate differences for complete, matched categories."""
+    _require(_support_of(group_a) == _support_of(group_b), "different group support")
+
+    def rows_by_category(group):
+        rows = {}
+        for row in group:
+            key = row.get("category")
+            _require(type(key) is str and key and key.strip() == key and key not in rows,
+                     "expected unique, nonblank category names")
+            _require(_usable(row), "incomplete or protected group")
+            weight = _quantity(row.get("population"))
+            _require(weight > 0, "positive populations required")
+            rows[key] = (weight, _quantity(row.get("rate")))
+        total = sum(w for w, _ in rows.values())
+        return {key: (w/total, rate) for key, (w, rate) in rows.items()}
+
+    a, b = rows_by_category(group_a), rows_by_category(group_b)
+    _require(a.keys() == b.keys(), "groups must share matching categories")
+    composition = rates = mean_a = mean_b = 0
+    for key, (wa, ra) in a.items():
+        wb, rb = b[key]
+        mean_a += wa*ra
+        mean_b += wb*rb
+        composition += (wa-wb) * (ra+rb)/2
+        rates += (ra-rb) * (wa+wb)/2
+    return dict(epistemic_class=EPISTEMIC_CLASS, mean_a=_finite(mean_a), mean_b=_finite(mean_b),
+                total_gap=_finite(mean_a-mean_b), composition_effect=_finite(composition),
+                rate_effect=_finite(rates), publication_authorised=False)
 
 
-def _ols_with_intercept(
-    x_rows: list[list[float]], y: list[float]
-) -> tuple[list[float], list[float]]:
-    n = len(y)
-    _require(n == len(x_rows) and n >= 2, "invalid design matrix dimensions")
-    p = len(x_rows[0])
-    design = [[1.0] + list(row) for row in x_rows]
-    k = p + 1
-    xtx = [
-        [sum(design[i][r] * design[i][c] for i in range(n)) for c in range(k)]
-        for r in range(k)
-    ]
-    xty = [sum(design[i][r] * y[i] for i in range(n)) for r in range(k)]
-    beta = _solve_linear(xtx, xty)
-    means = [sum(design[i][c] for i in range(n)) / n for c in range(k)]
-    return beta, means
+def _centred(values):
+    values = list(map(_quantity, values))
+    mean = sum(values) / len(values)
+    return mean, [v-mean for v in values]
+
+
+def _group_fit(rows, outcomes):
+    """Exact orthogonalisation on the small synthetic designs, including centring."""
+    mean_y, centred_y = _centred(outcomes)
+    means, columns = zip(*(_centred(col) for col in zip(*rows, strict=True)), strict=True)
+    k = len(columns)
+    basis, squares = [], []
+    upper = [[0] * k for _ in range(k)]
+
+    def dot(left, right):
+        return sum(x*y for x, y in zip(left, right, strict=True))
+
+    # Use unnormalised orthogonal columns and a unit triangular factor.
+    # All projections are rational. Compare squared lengths to avoid a
+    # square root and preserve the relative rank threshold.
+    for j, column in enumerate(columns):
+        original = dot(column, column)
+        _require(original > 0, "constant regressor")
+        residual = column
+        for i, q in enumerate(basis):
+            factor = dot(q, residual) / squares[i]
+            upper[i][j] = factor
+            residual = [x-factor*y for x, y in zip(residual, q, strict=True)]
+        length = dot(residual, residual)
+        _require(length * 10**20 > original, "singular or poorly conditioned design matrix")
+        squares.append(length)
+        basis.append(residual)
+    slopes = [0] * k
+    for j in reversed(range(k)):
+        slopes[j] = dot(basis[j], centred_y) / squares[j] - dot(upper[j], slopes)
+    return slopes, means, mean_y
 
 
 def oaxaca_blinder_twofold(
@@ -487,36 +514,28 @@ def oaxaca_blinder_twofold(
     *,
     feature_names: list[str],
 ) -> dict[str, Any]:
-    """Twofold Oaxaca-Blinder decomposition using group A as reference."""
-    _require(bool(x_a) and bool(x_b), "design matrices must be non-empty")
-    n_features = len(feature_names)
-    _require(len(set(feature_names)) == n_features, "duplicate feature_names")
-    _require(
-        all(len(row) == n_features for row in x_a)
-        and all(len(row) == n_features for row in x_b),
-        "feature_names length mismatch",
-    )
-    beta_a, mean_a = _ols_with_intercept(x_a, y_a)
-    beta_b, mean_b = _ols_with_intercept(x_b, y_b)
-    mean_y_a = sum(y_a) / len(y_a)
-    mean_y_b = sum(y_b) / len(y_b)
-    endowment_by_feature = {
-        name: (mean_a[idx + 1] - mean_b[idx + 1]) * beta_a[idx + 1]
-        for idx, name in enumerate(feature_names)
-    }
-    endowment = sum(endowment_by_feature.values())
-    coefficient = sum(
-        mean_b[j] * (beta_a[j] - beta_b[j]) for j in range(len(feature_names) + 1)
-    )
-    return {
-        "epistemic_class": EPISTEMIC_CLASS,
-        "mean_y_a": mean_y_a,
-        "mean_y_b": mean_y_b,
-        "total_gap": mean_y_a - mean_y_b,
-        "endowment_effect": endowment,
-        "coefficient_effect": coefficient,
-        "endowment_by_feature": endowment_by_feature,
-    }
+    """Twofold Oaxaca–Blinder decomposition using group A as reference."""
+    _require(isinstance(feature_names, list) and feature_names
+             and all(type(k) is str and k and k.strip() == k for k in feature_names)
+             and len(set(feature_names)) == len(feature_names), "invalid feature names")
+    k = len(feature_names)
+    for rows, outcomes in ((x_a, y_a), (x_b, y_b)):
+        _require(isinstance(rows, list) and isinstance(outcomes, list)
+                 and len(rows) == len(outcomes) > k
+                 and all(isinstance(row, list) and len(row) == k for row in rows),
+                 "invalid design dimensions")
+    slopes, a, ya = _group_fit(x_a, y_a)
+    _, b, yb = _group_fit(x_b, y_b)
+    effects = {name: (ma-mb) * beta
+               for name, ma, mb, beta in zip(feature_names, a, b, slopes, strict=True)}
+    endowment = sum(effects.values())
+    # With intercepts, each fitted group mean is its own outcome mean.
+    # Evaluating the A fit at B means gives ya - endowment.
+    return dict(epistemic_class=EPISTEMIC_CLASS, reference_group="A",
+                mean_y_a=_finite(ya), mean_y_b=_finite(yb), total_gap=_finite(ya-yb),
+                endowment_effect=_finite(endowment), coefficient_effect=_finite(ya-endowment-yb),
+                endowment_by_feature={k: _finite(v) for k, v in effects.items()},
+                publication_authorised=False)
 
 
 def run_spatial_equity_pipeline() -> dict[str, Any]:
@@ -567,6 +586,12 @@ def run_spatial_equity_pipeline() -> dict[str, Any]:
             {"category": "remote", "population": 500, "rate": 0.48},
         ],
     )
+    x_b = [list(row) for row in product((.25, .75), repeat=3)]
+    x_a = [[i + .125, a + .25, d - .125] for i, a, d in x_b]
+    y_a = [.125 + .25*i + .25*a + .125*d for i, a, d in x_a]
+    y_b = [.125 + .125*i + .25*a + .125*d for i, a, d in x_b]
+    decomposition = oaxaca_blinder_twofold(
+        x_a, y_a, x_b, y_b, feature_names=["infrastructure", "affordability", "digital_ability"])
     return {
         "slice_id": SLICE_ID,
         "epistemic_class": EPISTEMIC_CLASS,
@@ -581,4 +606,5 @@ def run_spatial_equity_pipeline() -> dict[str, Any]:
         "inequality": slope_relative_inequality(strata),
         "kakwani": kakwani_index(strata),
         "kitagawa": kitagawa,
+        "oaxaca_blinder": decomposition,
     }
