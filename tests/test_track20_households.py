@@ -98,6 +98,48 @@ class HouseholdBoundary(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "provider"):
                 files.transfer(root, pins, name, header, rows)
 
+    def test_rebuild_both_aggregates_from_the_same_households(self):
+        # Synthetic component digests from run 52121367701. Verify them first
+        # against #267, then change only the parent and its label.
+        def digest(value):
+            raw = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+            return sha256(raw).hexdigest()
+
+        other = dict(
+            fitting="28a6f875ba7139af788e7d0101f01772c6c62efdfa4ad1b5b6c257759703fa0e",
+            open_case=dict(
+                held=False,
+                manifest="c31b5297d5ebdeae66ab50b843f794cba4fa3be1926ac19bde3dcd516f105873",
+                population="c22c11c7c3667752078cd2ce6f5ed49dd74481e9bf9ac538a53b9e5e35194c1b",
+                diary="ef7a5af1534cd3c411ad73c257cf72edf25e8c0f456659d080ab708dcde31bef"),
+            protected=dict(
+                held=True,
+                manifest="c2c1b0a153bd6eb2fbea44bd2f2e93eb6be3b633f22f097050f3d3c268ebe781",
+                population="4a2a730111da3196727c79764f019e76618c5eab7b846a77dc6f9b1ae8964b64"))
+        agents = expected_agents()
+        native = sha256(json.dumps(agents, separators=(",", ":")).encode()).hexdigest()
+
+        def population(parent):
+            header = dict(schema_version=1, medallion_layer="silver", epistemic_class="modelled_scenario",
+                          upstream_cohort_sha256=parent, seed=42, agent_count=8, household_count=4,
+                          assigned_layers=["base_pop", "household", "school", "work", "shared_space", "address"],
+                          public_promotion_hold=True, output_sha256=native)
+            return digest(dict(manifest=header, agents=agents))
+
+        strata = [dict(stratum_id=a+"-"+g, area_id=a, age_group=g, count=n)
+                  for a, g, n in (("A", "child", 3), ("A", "adult", 1), ("B", "child", 1), ("B", "adult", 3))]
+        key = digest(strata)
+        previous = dict(strata=key, population=population(key), held=True)
+        self.assertEqual(digest(dict(other, shared=previous)),
+                         "57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638")
+        parent = driver.files.BINDINGS["cohort"]["manifest_sha256"]
+        current = dict(other, shared=dict(manifest=parent, population=population(parent), held=True))
+        self.assertEqual(digest(current), driver.REPLAY)
+        with patch.object(sys, "stderr"):
+            driver.compare_replays(current, current, driver.REPLAY)
+            with self.assertRaisesRegex(ValueError, "reviewed digest"):
+                driver.compare_replays(current, current, digest(dict(other, shared=previous)))
+
     def test_replay_disagreement_and_incompatible_summaries_fail_separately(self):
         import contextlib
         import io

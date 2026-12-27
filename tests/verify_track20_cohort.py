@@ -29,6 +29,7 @@ from interop import dispatch
 from interop import households as wire
 from interop import shared_cohort as files
 
+REPLAY = "2440c1751a062c7324577cf48b5765485035e4319c8f1e44fa6f6dbccebc0c7b"
 TRACE = "b9e5d4c861e05b6a657abb1ee0fe97118917f929ac20d1a2bf04a02099f84a79"
 
 PINS = {
@@ -446,7 +447,7 @@ def receipt():
                                "format": "arrow_ipc_stream", "public_promotion_hold": True},
         "providers": {k: {"revision": rev, "lock_sha256": lock} for k, (rev, lock) in PINS.items()},
         "rustc": "1.100.1", "pyarrow": "27.0.0", "replays": 2,
-        "replay_sha256": "08b2fd5d74d738940ce34fe4e74cafbd26fce1ed4e0abd1d3035dcb6905a79fb",
+        "replay_sha256": REPLAY,
         "kairos": {
             "revision": twin.KAIROS_PINNED_REVISION, "lock_sha256": kairos.LOCK_SHA256, "rustc": "1.99.1",
             "events": 300, "protected_scheduled": False, "schema": "kairo_ecs.event_log.v2",
@@ -481,11 +482,7 @@ def compare_replays(first, second, expected):
     check(stamp(dict(first, shared=previous)) ==
           "57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638",
           "prior cohort comparison changed")
-    if left != expected:
-        # Only these aggregate digests and hold flags are safe to retain.
-        print("Other cohort digests", encode({k: first[k] for k in ("fitting", "open_case", "protected")}),
-              file=sys.stderr)
-        raise ValueError("cohort replay differs from the reviewed digest")
+    check(left == expected, "cohort replay differs from the reviewed digest")
 
 
 def verify(root, scheduler):

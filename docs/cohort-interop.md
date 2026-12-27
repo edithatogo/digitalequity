@@ -131,6 +131,17 @@ the recovered population. Check the original aggregate separately in
 a copy with just the previous shared summary restored. This detects
 changes to the 100-person examples and all fit comparisons.
 
+The [first receiving attempt](https://github.com/edithatogo/digitalequity/actions/runs/52120129285/job/161162829263)
+stopped at a combined replay check. The
+[second attempt](https://github.com/edithatogo/digitalequity/actions/runs/52121367701/job/161166781360)
+separated replay agreement from the reference check. Both replays
+agreed and the three other components reproduced the #267 digest.
+The earlier pilot digest `08b2fd5d74d738940ce34fe4e74cafbd26fce1ed4e0abd1d3035dcb6905a79fb`
+did not describe this summary. Keep both failures. The [unit test](../tests/test_track20_households.py)
+rebuilds both summaries from the same expected agents and those three
+component digests. It uses the checked cohort manifest as parent and
+hashes the native population after removing the file-only path.
+
 The temporary copies are deleted on exit. Retain only the scenario,
 provider revisions and hashes with the aggregate checks. The consumer
 constructs these files for this exercise. Neither upstream API has to
@@ -197,7 +208,7 @@ offline in fresh temporary directories. Both extensions use the
 consumer interpreter. The new argument is required with
 `--provider-root`. Earlier summaries retain their historical scope.
 Require identical output and the reviewed aggregate replay digest
-`08b2fd5d74d738940ce34fe4e74cafbd26fce1ed4e0abd1d3035dcb6905a79fb`.
+`2440c1751a062c7324577cf48b5765485035e4319c8f1e44fa6f6dbccebc0c7b`.
 This digest detects change. The independent counts and diary checks
 establish the bounded behaviour. No individual rows remain in the evidence.
 
