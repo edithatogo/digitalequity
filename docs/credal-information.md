@@ -52,11 +52,23 @@ and highest corners therefore enclose each welfare measure. The
 function names in the provider refer to health. The actual inputs
 here are invented utility scores. No clinical outcome is modelled.
 
+The [pinned Voiage definition](https://github.com/edithatogo/voiage/blob/e69341fa6e38c41a9f7fa4b8ea094c699041c24d/voiage/methods/dcea.py#L110-L126)
+uses the change in the mean for efficiency. For equity, subtract that
+mean change from the change in the welfare measure. A gain in the mean
+with an equity loss is `efficiency_tradeoff`. A loss in the mean with
+an equity gain is `equity_tradeoff`. Two losses give `lose_lose` and
+two gains give `win_win`. A change of at most 10⁻¹² in magnitude on
+either dimension gives `neutral`. In particular (8, 8) improves the
+mean while keeping inequality at zero.
+
 The [tests](../tests/test_track23_credal_information.py) reconstruct both
 boxes from explicit limits, verify the five possible study purchase
 rules by repeating each state four times and check both welfare formulas
-at every corner. They reject changed enclosures, gross values, branch
-counts, labels and inconsistent welfare reports. These checks use
+at every corner. Rebuild each study from its verified enclosure before
+comparing reports. Check both means and inequality indices, refuse
+Boolean parameters and test every other recognised label for each
+quadrant. The tests reject changes to the game, reference, holds,
+gross values, branch counts or welfare reports. These checks use
 constructed replies. A live provider comparison needs its own evidence.
 
 Use Python 3.15.1 and `make verify VERIFY_PROFILES=continuation` as

@@ -126,16 +126,29 @@ class TestInformation(unittest.TestCase):
             case = link.design(name, box)
             rows = [dict(current=value, expected=str(F(value)+F(g)), evsi=g, branches=n)
                     for g, n in zip(info, (0, 2, 6), strict=True)]
-            link.compare_information(case, rows)
+            link.compare_information(case, rows, box)
+            for key, new in (("country", "other"), ("game", "other"), ("public_promotion_hold", False),
+                             ("care_approval", True), ("empirical_admission", True), ("enclosure_sha256", "wrong"),
+                             ("study", dict(case["study"], rate_bps=0)), ("reference", {})):
+                with self.subTest(field=key), self.assertRaises(ValueError):
+                    link.compare_information(case | {key: new}, rows, box)
+            changed = deepcopy(case)
+            changed["reference"]["fixed"][2]["evsi"] = "9"
+            forged = deepcopy(rows)
+            forged[2].update(evsi="9", expected=str(F(value)+9))
+            with self.assertRaises(ValueError):
+                link.compare_information(changed, forged, box)
+            with self.assertRaises(ValueError):
+                link.compare_information(case, rows, dict(box, retained_cells=0))
             for i, row in enumerate(rows):
                 for key in row:
                     bad = deepcopy(rows)
                     bad[i][key] = -1 if key == "branches" else str(F(row[key])+1)
                     with self.assertRaises(ValueError):
-                        link.compare_information(case, bad)
+                        link.compare_information(case, bad, box)
             for fewer in (rows[1:], rows[::-1], rows*2):
                 with self.assertRaises(ValueError):
-                    link.compare_information(case, fewer)
+                    link.compare_information(case, fewer, box)
 
     def test_all_welfare_values_and_mismatched_context(self):
         for name, box in boxes().items():
@@ -146,20 +159,37 @@ class TestInformation(unittest.TestCase):
                             "kolm": m - 2*math.log(math.cosh(d/2))}
                 report = dict(analysis_type="dcea_atkinson_kolm", group_labels=["row", "column"],
                               group_weights=[.5, .5], atkinson_epsilon=1., kolm_alpha=.5,
-                              delta_mean_health=m-4, baseline={}, intervention={})
+                              delta_mean_health=m-4, baseline=dict(mean_health=4.), intervention=dict(mean_health=m))
                 for family, value in expected.items():
                     report["baseline"][family+"_edeh"] = 4.
                     report["intervention"][family+"_edeh"] = value
+                    report["baseline"][family+"_inequality_index"] = 0.
+                    report["intervention"][family+"_inequality_index"] = (
+                        1 - value / m if family == "atkinson" else m - value)
                     report["delta_"+family+"_edeh"] = value-4
                     report["delta_"+family+"_equity"] = value-m
                     report["equity_efficiency_quadrant_"+family] = (
-                        "lose_lose" if m < 4 else "equity_tradeoff" if x != y else "win_win")
+                        "lose_lose" if m < 4 else "efficiency_tradeoff" if x != y else "neutral")
                 self.assertEqual(link.check_welfare([x, y], report), expected)
+                for family in expected:
+                    label = "equity_efficiency_quadrant_" + family
+                    for other in ("win_win", "lose_lose", "efficiency_tradeoff", "equity_tradeoff", "neutral"):
+                        if report[label] != other:
+                            with self.subTest(family=family, label=other), self.assertRaises(ValueError):
+                                link.check_welfare([x, y], report | {label: other})
+                for arm in ("baseline", "intervention"):
+                    for field in report[arm]:
+                        for v in (True, report[arm][field]+0.001, None):
+                            invalid = deepcopy(report)
+                            invalid[arm][field] = v
+                            with self.subTest(arm=arm, changed=field), self.assertRaises(ValueError):
+                                link.check_welfare([x, y], invalid)
                 bad = deepcopy(report)
                 bad["intervention"]["kolm_edeh"] += 0.01
                 bad["delta_kolm_edeh"] += 0.01
                 bad["delta_kolm_equity"] += 0.01
                 for changed in (dict(report, group_weights=[.8, .2]), dict(report, delta_mean_health=m),
+                                dict(report, atkinson_epsilon=True), dict(report, kolm_alpha="0.5"),
                                 dict(report, group_labels=["column", "row"]), bad):
                     with self.assertRaises(ValueError):
                         link.check_welfare([x, y], changed)

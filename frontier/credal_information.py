@@ -56,9 +56,12 @@ def design(name, enclosure):
                 }))
 
 
-def compare_information(case, rows):
+def compare_information(case, rows, enclosure):
     """The provider solves gross information, without timing or study charges."""
-    base = Fraction(case["reference"]["current_value"])
+    pg.require(type(case) is dict and type(case.get("game")) is str, "missing game identity")
+    expected_case = design(case["game"], enclosure)
+    pg.require(_encode(case) == _encode(expected_case), "changed study, decision or holds")
+    base = Fraction(expected_case["reference"]["current_value"])
     expected = [dict(current=str(base), expected=str(base + Fraction(entry["evsi"])),
                      evsi=entry["evsi"], branches=branches)
                 for entry, branches in zip(case["reference"]["fixed"], (0, 2, 6), strict=True)]
@@ -67,6 +70,15 @@ def compare_information(case, rows):
 
 def check_welfare(pair, report):
     """Use the paired welfare functions only on dimensionless fictional scores."""
+    pg.require(type(pair) in (tuple, list) and len(pair) == 2 and
+               all(type(n) in (int, float) and 0 < n <= 8 for n in pair), "unsupported utility pair")
+    pg.require(type(report) is dict, "missing welfare report")
+    for field in ("atkinson_epsilon", "kolm_alpha"):
+        metrics._finite_number(report.get(field), field)
+    required = {"mean_health", "atkinson_edeh", "kolm_edeh",
+                "atkinson_inequality_index", "kolm_inequality_index"}
+    for arm in ("baseline", "intervention"):
+        pg.require(type(report.get(arm)) is dict and set(report[arm]) == required, "incomplete welfare arm")
     a, k = metrics._voiage_dcea_metrics(
         [report], baseline=[4, 4], intervention=pair, labels=["row", "column"],
         weights=[0.5, 0.5], epsilons=[1.0], alphas=[0.5])
@@ -76,5 +88,23 @@ def check_welfare(pair, report):
                                  ("kolm", k[0], -2 * math.log((math.exp(-x/2) + math.exp(-y/2)) / 2))):
         pg.require(abs(row["strategy_edeh"] - expected) < 1e-12 and abs(row["baseline_edeh"] - 4) < 1e-12,
                    "welfare formula mismatch")
+        mean = (x + y) / 2
+        index = 1 - expected / mean if label == "atkinson" else mean - expected
+        for arm, avg, loss in (("baseline", 4., 0.), ("intervention", mean, index)):
+            for field, target in (("mean_health", avg), (label + "_inequality_index", loss)):
+                value = metrics._finite_number(report[arm][field], field)
+                pg.require(abs(value - target) < 1e-12, "wrong mean or inequality index")
+        # Voiage labels the improving dimension in a trade-off.
+        # An effectively zero change in either dimension is neutral.
+        efficiency, equity = mean - 4, expected - mean
+        quadrant = "neutral"
+        if abs(efficiency) > 1e-12 and abs(equity) > 1e-12:
+            quadrant = {
+                (True, True): "win_win",
+                (False, True): "equity_tradeoff",
+                (True, False): "efficiency_tradeoff",
+                (False, False): "lose_lose",
+            }[efficiency > 0, equity > 0]
+        pg.require(row["upstream_quadrant"] == quadrant, "wrong welfare quadrant")
         results[label] = row["strategy_edeh"]
     return results
