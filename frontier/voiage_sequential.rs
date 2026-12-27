@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-//! The two fixed gross-information studies, linked to locked Voiage and Arrow libraries.
+//! Two fixed gross-information designs, linked to locked Voiage and Arrow libraries.
 use polars_arrow::{
     array::{ArrayRef, Int64Array, Utf8Array},
     datatypes::{ArrowDataType, ArrowSchema, Field},
@@ -17,6 +17,7 @@ use voiage_domain::{Identifier, SampleMatrix};
 use voiage_numerics::{sequential_evsi, ObservationChannel, SequentialEvsi};
 
 const INPUT: &str = "6c88cce1ed3436e11b2ec407ecf945c2476d3b6ab9a819bbd8017a0340a2abf3";
+const ENSEMBLE: &str = "da0ea384417dd502d702e8021180dcc1e63d094209cb70c6b19c02ebe2470d43";
 const INVALID: &str = "unverified information study";
 
 fn digest(raw: &[u8]) -> String {
@@ -26,7 +27,7 @@ fn digest(raw: &[u8]) -> String {
         .collect()
 }
 
-fn header(reply: bool, rows: usize, body: &[u8]) -> Vec<u8> {
+fn header(study: &str, reply: bool, rows: usize, body: &[u8]) -> Vec<u8> {
     serde_json::to_vec(&json!({
         "direction": if reply {"reply"} else {"request"},
         "epistemic_class":"modelled_scenario",
@@ -36,16 +37,16 @@ fn header(reply: bool, rows: usize, body: &[u8]) -> Vec<u8> {
         "medallion_layer":"gold",
         "provider_revision":"e69341fa6e38c41a9f7fa4b8ea094c699041c24d",
         "public_promotion_hold":true,
-        "request_sha256":INPUT,
+        "request_sha256":study,
         "rows":rows,
         "schema_version":"dhe.voiage.sequential.v1",
     }))
     .unwrap()
 }
 
-// Full IPC identity is checked before opening the one registered batch.
+// Full IPC identity is checked before opening either registered batch.
 // Its field names, layout, state order and all integer cells are fixed.
-fn request() -> Result<RecordBatch, &'static str> {
+fn request() -> Result<(RecordBatch, &'static str), &'static str> {
     if std::env::args_os().len() != 1 {
         return Err(INVALID);
     }
@@ -56,7 +57,12 @@ fn request() -> Result<RecordBatch, &'static str> {
         .map_err(|_| INVALID)?;
     let end = raw.iter().position(|&b| b == b'\n').ok_or(INVALID)?;
     let body = &raw[end + 1..];
-    if raw.len() > 65_536 || digest(body) != INPUT || raw[..end] != header(false, 8, body) {
+    let (study, rows) = match digest(body).as_str() {
+        INPUT => (INPUT, 8),
+        ENSEMBLE => (ENSEMBLE, 32),
+        _ => return Err(INVALID),
+    };
+    if raw.len() > 65_536 || raw[..end] != header(study, false, rows, body) {
         return Err(INVALID);
     }
     let mut cursor = Cursor::new(body);
@@ -69,7 +75,7 @@ fn request() -> Result<RecordBatch, &'static str> {
     if extra || cursor.position() != body.len() as u64 {
         return Err(INVALID);
     }
-    Ok(batch)
+    Ok((batch, study))
 }
 
 fn field(name: &str, dtype: ArrowDataType) -> Field {
@@ -77,7 +83,8 @@ fn field(name: &str, dtype: ArrowDataType) -> Field {
 }
 
 fn main() -> Result<(), &'static str> {
-    let batch = request()?;
+    let (batch, study) = request()?;
+    let (groups, width) = if study == INPUT { (2, 4) } else { (1, 32) };
     let cols: Vec<_> = batch
         .arrays()
         .iter()
@@ -93,8 +100,8 @@ fn main() -> Result<(), &'static str> {
     ]));
     let mut indices: [Vec<i64>; 3] = Default::default();
     let mut amounts: [Vec<String>; 3] = Default::default();
-    for group in 0..2 {
-        let states = group * 4..(group + 1) * 4;
+    for group in 0..groups {
+        let states = group * width..(group + 1) * width;
         let value = |col: usize, i: usize| cols[col].value(i) as f64;
         let matrix = |col: usize| -> SampleMatrix {
             states
@@ -152,7 +159,7 @@ fn main() -> Result<(), &'static str> {
             .into_iter()
             .map(|col| Utf8Array::<i32>::from_slice(col).boxed()),
     );
-    let answer = RecordBatch::new(6, schema.clone(), columns);
+    let answer = RecordBatch::new(3 * groups, schema.clone(), columns);
     let options = write::WriteOptions { compression: None };
     let mut writer = write::StreamWriter::new(Vec::new(), options);
     writer.start(&schema, None).unwrap();
@@ -160,7 +167,8 @@ fn main() -> Result<(), &'static str> {
     writer.finish().unwrap();
     let bytes = writer.into_inner();
     let mut out = io::stdout().lock();
-    out.write_all(&header(true, 6, &bytes)).unwrap();
+    out.write_all(&header(study, true, 3 * groups, &bytes))
+        .unwrap();
     out.write_all(b"\n").unwrap();
     out.write_all(&bytes).unwrap();
     Ok(())

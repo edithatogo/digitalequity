@@ -22,6 +22,9 @@ on:
       - 'tests/test_study03_thresholds.py'
       - 'tests/verify_study03_investment.py'
       - 'tests/verify_track23_distribution.py'
+      - 'tests/verify_track20_draws.py'
+      - 'tests/interop/draws.schema.json'
+      - 'tests/test_track20_draws.py'
       - 'tests/test_track23_distribution.py'
       - 'conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-07.md'
       - 'conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md'
@@ -217,6 +220,32 @@ jobs:
           export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study07.json" stdout \
             python -I -B tests/verify_track23_distribution.py --offline
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/populate
+          ref: 88024d12691a0284a912bd4aef2b55e8ba138593
+          path: .providers/populate
+          sparse-checkout: |
+            crates
+            schemas
+          persist-credentials: false
+          submodules: false
+      - name: Prepare the three locked Rust workspaces for the draw comparison
+        run: |
+          set -euo pipefail
+          test "$(git -C .providers/populate rev-parse HEAD)" = '88024d12691a0284a912bd4aef2b55e8ba138593'
+          cargo +1.100.1 fetch --locked
+          cargo +1.100.1 fetch --locked --manifest-path .providers/populate/Cargo.toml
+          cargo +1.100.1 fetch --locked --manifest-path .provider-voiage/rust/Cargo.toml
+      - name: Compare paired draws across the pinned household and decision providers
+        run: |
+          set -euo pipefail
+          export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0 RUSTUP_TOOLCHAIN=1.100.1
+          export CARGO_BUILD_JOBS=2 CARGO_TARGET_DIR="$RUNNER_TEMP/draw-build"
+          python -I -B tests/test_track20_draws.py -v
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-draws.json" stdout \
+            python -I -B tests/verify_track20_draws.py --offline \
+            --provider-root .providers --voiage-root .provider-voiage
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -232,6 +261,8 @@ jobs:
             ${{ runner.temp }}/track20-study03.log
             ${{ runner.temp }}/track20-study07.json
             ${{ runner.temp }}/track20-study07.log
+            ${{ runner.temp }}/track20-draws.json
+            ${{ runner.temp }}/track20-draws.log
           if-no-files-found: error
           retention-days: 14
 

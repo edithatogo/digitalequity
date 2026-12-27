@@ -11,6 +11,7 @@ SCHEMA = Path(__file__).with_suffix(".schema.json")
 VERSION = "dhe.household.exchange.v1"
 # Provider, number of leading JSON arguments, total arity.
 METHODS = {
+    "synthesize_credal_ensemble_json": ("populate", 3, 4),
     "synthesize_ipf_json": ("populate", 3, 3),
     "synthesize_ipf_columnar_json": ("populate", 3, 3),
     "integerize_trs_json": ("populate", 1, 2),
@@ -70,6 +71,9 @@ def unique_object(items):
 def call(pins, trace, engine, method, *args):
     if method not in METHODS or len(args) != METHODS[method][2]:
         raise ValueError("unsupported household call")
+    ensemble = method == "synthesize_credal_ensemble_json"
+    if ensemble and (type(args[3]) is not int or args[3] != 34):
+        raise ValueError("expected the registered 34 draws")
     requested, payload = exchange(pins, method, {"arguments": list(args)})
     arguments = payload["arguments"]
     leading = METHODS[method][1]
@@ -80,6 +84,11 @@ def call(pins, trace, engine, method, *args):
         if (type(result) is not list or len(result) != len(arguments[0])
                 or any(type(n) is not int or n < 0 for n in result)):
             raise ValueError("invalid household counts")
+    elif ensemble:
+        if (type(result) is not list or len(result) != arguments[3]
+                or any(type(row) is not dict or type(row.get("draw_id")) is not int
+                       or row["draw_id"] != i for i, row in enumerate(result))):
+            raise ValueError("wrong ensemble shape or draw order")
     elif type(result) is not dict or not result:
         raise ValueError("invalid household response")
     returned, payload = exchange(pins, method, {"result": result}, requested)

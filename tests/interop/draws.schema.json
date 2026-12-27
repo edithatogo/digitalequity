@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Two invented weights in a fixed 34-draw Silver comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "medallion_layer",
+    "epistemic_class",
+    "source",
+    "provider_revision",
+    "draw_count",
+    "boundaries",
+    "draws_sha256",
+    "ipc_sha256",
+    "public_promotion_hold",
+    "publication_authorised"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "medallion_layer": {
+      "const": "silver"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "source": {
+      "const": "invented_draw_pair"
+    },
+    "provider_revision": {
+      "const": "88024d12691a0284a912bd4aef2b55e8ba138593"
+    },
+    "draw_count": {
+      "const": 34
+    },
+    "boundaries": {
+      "const": [
+        0,
+        1
+      ]
+    },
+    "draws_sha256": {
+      "const": "6075698b5ff7a63454883660046573b87650d7c8a07dfe3caec545bc9de71028"
+    },
+    "ipc_sha256": {
+      "const": "7720188a2f60f90e26c9c9c23c6b7995f6df3e70de5ba06f269c93aac1a4b9bd"
+    },
+    "public_promotion_hold": {
+      "const": false
+    },
+    "publication_authorised": {
+      "const": false
+    }
+  }
+}

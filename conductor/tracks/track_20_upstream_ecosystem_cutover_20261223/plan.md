@@ -129,6 +129,10 @@ passing interop parity receipt verified).
     producer revision, exact path, verified bytes and protected status.
     Retain only aggregate evidence after the comparison. Keep the
     [failed checks and corrected aggregate](../../verification/track20-held-cohort/README.md#why-the-two-summaries-differ) with the original reference.
+  - [~] Pass only the unheld [synthetic weight draws](../../../docs/cohort-draws.md)
+    to the paired welfare and information checks. Keep the 34 draw
+    identities and both boundary cases separate from the 32-state
+    decision comparison. Do not release either population.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.

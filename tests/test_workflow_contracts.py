@@ -94,6 +94,32 @@ class MaintenanceProfileTests(unittest.TestCase):
         ):
             self.assertIn(line, scripts[study])
 
+    def test_cohort_draws_follow_the_verified_voiage_installation(self):
+        flow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        plan = yaml.load(flow.read_text(), Loader=WorkflowLoader)
+        for path in ("tests/test_track20_draws.py", "tests/interop/draws.schema.json",
+                     "tests/verify_track20_draws.py", "frontier/voiage_sequential.rs",
+                     "frontier/credal_information.py", "tests/verify_track20_cohort.py"):
+            self.assertIn(path, plan["on"]["pull_request"]["paths"])
+        steps = plan["jobs"]["discount-parity"]["steps"]
+        checkout, = [s["with"] for s in steps if s.get("with", {}).get("repository") == "edithatogo/populate"]
+        self.assertEqual(checkout["ref"], "88024d12691a0284a912bd4aef2b55e8ba138593")
+        self.assertEqual(checkout["persist-credentials"], "false")
+        self.assertEqual(checkout["path"], ".providers/populate")
+        self.assertEqual(checkout["sparse-checkout"].splitlines(), ["crates", "schemas"])
+        body = "\n".join(step.get("run", "") for step in steps)
+        command, = [step["run"] for step in steps if "/track20-draws.json" in step.get("run", "")]
+        for part in ("tests/verify_track23_distribution.py --offline",
+                     "tests/verify_track20_cohort.py --wheel-pins", "--require-hashes",
+                     "fetch --locked --manifest-path .providers/populate/Cargo.toml",
+                     "fetch --locked --manifest-path .provider-voiage/rust/Cargo.toml"):
+            self.assertLess(body.index(part), body.index(command))
+        for part in ("CARGO_NET_OFFLINE=true", "RUSTUP_AUTO_INSTALL=0",
+                     "python -I -B tests/test_track20_draws.py",
+                     "python -I -B tests/verify_track20_draws.py --offline",
+                     "--provider-root .providers --voiage-root .provider-voiage"):
+            self.assertIn(part, command)
+
     def test_study07_prices_and_scores_the_same_four_draws(self):
         wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         spec = yaml.load(wf.read_text(), Loader=WorkflowLoader)
@@ -116,7 +142,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         jobs = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]
         for name, outputs in (
-            ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03", "study07"]),
+            ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03", "study07", "draws"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer", "linked", "study-timing"]),
             ("kairos-parity", ["kairos-schedules"]),
