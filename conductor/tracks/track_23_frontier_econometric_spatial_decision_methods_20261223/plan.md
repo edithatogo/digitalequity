@@ -46,6 +46,10 @@ by the presence of a working example.
   with two onset groups. Qualify the continuous dose curve, the common
   event window, the comparison with exposed neighbours, the relative
   magnitudes sensitivity and the separate binary Manski bounds.
+- [~] Exercise the separate [Study 06 comparison](../../../docs/shutdown-frame.md)
+  for invented areas. Verify baseline support and the two national
+  cuts before looking at outcomes. Check both service types and
+  repeat each cluster count after the two neighbour exclusions.
 - [ ] Require admitted exposure and activity series under Track 22 PR 1
   and PR 2. Licence records cannot establish reliance on 3G service.
   Preserve all Track 11 identification and economic holds.
