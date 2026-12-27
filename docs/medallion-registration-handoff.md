@@ -287,11 +287,11 @@ scientific acceptance.
    the historical producers, the complete retained releases, native
    catalogue verification and receiving review. Never use a published
    derivative to stand in for Bronze.
-2. **Track 16 Silver:** obtain a successful, exact-head physical Parquet
-   qualification and then actual public-input batch materialisation.
-   Bind each table to the batch pin, child source/terms manifests, row
-   counts, schema, null counts, CARE partition and producing code.
-   Add an explicit receipt adapter only after that contract is qualified.
+2. **Track 16 Silver** has a [synthetic physical check](track16-batch.md#qualification-and-receiving-handoff).
+   The [saved batch comparison](track16-batch.md#verify-a-retained-batch)
+   requires complete original inputs, source terms and two independent
+   pins. Verify the producer run separately. Real input qualification,
+   retained materialisation and adapter review must precede registration.
 3. **Other retained runs:** enumerate the original native inventory and
    producer-specific external manifests with the medallion owner, and
    apply the existing fixed adapters or a reviewed new adapter. Never
