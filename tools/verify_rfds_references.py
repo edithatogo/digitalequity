@@ -2,6 +2,7 @@
 """Check the registered service page for summary references. Never follow its links."""
 
 from hashlib import sha256
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -40,9 +41,15 @@ class ServicePage(HTMLParser):
     inert = {"style", "script", "noscript", "title", "textarea", "template", "iframe",
              "noembed", "noframes", "xmp"}
 
+    breaks = {"br", "hr", "p", "div", "section", "article", "header", "footer", "main",
+              "nav", "li", "ul", "ol", "pre", "tr", "td", "th", "h1", "h2", "h3",
+              "h4", "h5", "h6", "blockquote", "address", "figure", "figcaption"}
+
     def __init__(self):
         super().__init__()
         self.skip = []
+        self.scopes = []
+        self.text = []
         self.heading = None
         self.headings = []
         self.anchor = None
@@ -61,6 +68,10 @@ class ServicePage(HTMLParser):
             self.skip.append(tag)
         if self.skip:
             return
+        if tag in self.breaks:
+            self.handle_data(" ")
+        if tag in {"h1", "a"}:
+            self.scopes.append(tag)
         if tag == "h1":
             if self.heading is not None:
                 raise ValueError("nested heading")
@@ -72,6 +83,8 @@ class ServicePage(HTMLParser):
             self.anchor = (refs[0] if refs else None, [])
 
     def handle_data(self, data):
+        if not self.skip or self.skip == ["title"]:
+            self.text.append(data)
         if self.skip:
             return
         if self.heading is not None:
@@ -84,6 +97,10 @@ class ServicePage(HTMLParser):
             if tag == self.skip[-1]:
                 self.skip.pop()
             return
+        if tag in {"h1", "a"} and (not self.scopes or self.scopes.pop() != tag):
+            raise ValueError("unmatched heading or anchor")
+        if tag in self.breaks:
+            self.handle_data(" ")
         if tag == "h1" and self.heading is not None:
             self.headings.append(" ".join("".join(self.heading).lower().split()))
             self.heading = None
@@ -104,13 +121,18 @@ class ServicePage(HTMLParser):
 def screen(raw):
     page = ServicePage()
     text = raw.decode("utf-8-sig")
-    lower = text.lower()
-    if any(error in lower for error in ("access denied", "just a moment...", "page not found",
-                                        "verify you are human", "service unavailable")):
-        raise ValueError("possible error page")
     page.feed(text)
     page.close()
-    if (page.skip or page.heading is not None or page.anchor is not None or
+    # Common error pages can repeat the service heading and navigation.
+    # Preserve the raw check and catch entities and words split by markup.
+    lower = text.lower()
+    compact = re.sub(r"[\s\u00ad\u200b-\u200f\ufeff]+", "",
+                     unescape("".join(page.text)).casefold().replace("…", "..."))
+    if any(error in lower or error.replace(" ", "") in compact
+           for error in ("access denied", "just a moment...", "page not found",
+                         "verify you are human", "service unavailable")):
+        raise ValueError("possible error page")
+    if (page.skip or page.scopes or page.heading is not None or page.anchor is not None or
             page.headings not in (["aeromedical retrieval"], ["aeromedical retrievals"])):
         raise ValueError("unrecognised service heading or incomplete page")
     hits = set().union(*page.hits.values())

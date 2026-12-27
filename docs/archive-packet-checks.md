@@ -496,8 +496,14 @@ or retrievals, and at least one of these indicators in the same label.
 - 2023–24 or 2023–2024, also accepting a hyphen or slash
 
 Only simple root-relative and absolute PDF links on the same HTTPS site
-count. Exclude query strings, fragments, external hosts, ambiguous markup
-and common error messages. Deduplicate by absolute target. A target can
+count. Exclude query strings, fragments and external hosts. Require
+balanced headings and anchors. Treat explicit line and block breaks as
+word boundaries. Check for common error messages in the original markup
+and decoded title and page text, allowing for intervening spaces or
+formatting. This conservative check may discard valid pages that quote
+an error. It does not interpret CSS or execute scripts.
+
+Deduplicate by absolute target. A target can
 match several indicators. The receipt contains counts and a fingerprint
 of the sorted candidate targets. It omits their names, addresses and text.
 

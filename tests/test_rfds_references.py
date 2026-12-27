@@ -95,6 +95,42 @@ class QueenslandRetrieval(unittest.TestCase):
             with self.subTest(message=message), self.assertRaises(ValueError):
                 rf.screen(page(f"<title>{message}</title>", link()))
 
+    def test_no_candidate_from_crossed_or_stray_heading_and_anchor_tags(self):
+        for raw in (b'<h1><a href="/one.pdf">Aeromedical retrieval</h1> QLD December 2023</a>',
+                    b'<a href="/one.pdf">QLD December 2023 <h1>Aeromedical retrieval</a></h1>',
+                    page("</h1>", link()), page(link(), "</a>")):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                rf.screen(raw)
+        valid = b'<h1><a href="/service">Aeromedical retrieval</a></h1>'
+        self.assertEqual(rf.screen(valid + link().encode())["candidates"], 1)
+
+    def test_branded_error_variants_refuse_with_fingerprint_only(self):
+        messages = ["<strong>Service</strong> unavailable", "Just a moment…",
+                    "<div>Verify you <b>are</b> human</div>", "<span>Page<br>not found</span>",
+                    "<b>Ac</b>cess&#x20;denied", "<title>Page&NonBreakingSpace;not found</title>"]
+        for msg in ("Access denied", "Page not found", "Service unavailable",
+                    "Verify you are human", "Just a moment..."):
+            for gap in ("&nbsp;", "&#32;", "\t", "\n", "    "):
+                messages.append("<title>" + msg.replace(" ", gap) + "</title>")
+        for msg in messages:
+            body = page(msg, link())
+            with self.subTest(msg=msg):
+                code, result = self.attempt(body)
+                self.assertEqual((code, result["status"]), (1, "summary_reference_unverified"))
+                self.assertIsNone(result["screen"])
+                row, = result["observations"]
+                self.assertEqual(row["error"], "unrecognised_page")
+                self.assertEqual(row["observed_sha256"], sha256(body).hexdigest())
+
+    def test_explicit_breaks_separate_words_but_emphasis_can_span_letters(self):
+        for label in ("Queens<br>land retrieval, December 2023", "QLD retrie<br/>val December 2023",
+                      "QLD retrieval Decem<br>ber 2023", "QLD retrieval December 20<br>23",
+                      "QLD retrieval 20<p>23</p>–24", "QLD retrie<div>val</div> Cyclone Jasper"):
+            with self.subTest(label=label):
+                self.assertEqual(rf.screen(page(link(label=label)))["candidates"], 0)
+        label = "Queens<b>land</b><br>retrieval <strong>December</strong> 2023"
+        self.assertEqual(rf.screen(page(link(label=label)))["candidates"], 1)
+
     def attempt(self, body, status=b"200", exit_code=0):
         def respond(path):
             if body is not None:
