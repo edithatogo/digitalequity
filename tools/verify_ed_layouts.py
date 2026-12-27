@@ -115,10 +115,12 @@ def literal_sheet(raw, shared):
         raise ValueError("worksheet layout")
     positions = {get_column_letter(i): i for i in range(1, 129)}
     cells = 0
+    literals = []
     for i, row in enumerate(data, 1):
         if row.tag != NS + "row" or row.get("r") != str(i):
             raise ValueError("row order")
         previous = 0
+        literals.append((None, ""))
         for cell in row:
             cells += 1
             address = re.fullmatch(r"([A-Z]{1,2})([1-9][0-9]{0,3})", cell.get("r", ""))
@@ -136,6 +138,8 @@ def literal_sheet(raw, shared):
                     raise ValueError("missing literal")
                 continue
             value = cell[0]
+            if previous == 3:
+                literals[-1] = (kind, value.text or "")
             if kind == "inlineStr":
                 if value.tag != NS + "is":
                     raise ValueError("inline text")
@@ -148,6 +152,42 @@ def literal_sheet(raw, shared):
     if (sum(1 for _ in root.iter(NS + "row")) != len(data)
             or sum(1 for _ in root.iter(NS + "c")) != cells):
         raise ValueError("out of place data")
+    return literals
+
+
+def stored_epoch(archive):
+    """Use the calendar of the one ordinary workbook, without a parser default on malformed flags."""
+    types = ET.fromstring(archive.read("[Content_Types].xml"))
+    kind = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"
+    parts = [child.get("PartName") for child in types if child.get("ContentType") == kind]
+    if parts != ["/xl/workbook.xml"]:
+        raise ValueError("unverified workbook calendar")
+    root = ET.fromstring(archive.read("xl/workbook.xml"))
+    props = root.findall(NS + "workbookPr")
+    if root.tag != NS + "workbook" or len(props) > 1:
+        raise ValueError("ambiguous workbook calendar")
+    flag = props[0].get("date1904", "0") if props else "0"
+    if flag not in ("0", "1", "false", "true"):
+        raise ValueError("unknown calendar")
+    return date(1904, 1, 1) if flag in ("1", "true") else date(1899, 12, 30)
+
+
+def exact_dates(rows, literals, epoch):
+    """Prevent prefix parsing or millisecond rounding from creating a month match."""
+    for row, (kind, raw) in zip(rows, literals, strict=True):
+        value = row[2] if len(row) >= 3 else None
+        if kind == "d":
+            if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T00:00:00(?:\.0+)?)?", raw):
+                raise ValueError("noncanonical date")
+            stored = date.fromisoformat(raw) if "T" not in raw else datetime.fromisoformat(raw)
+            if stored != value:
+                raise ValueError("date changed during readback")
+        elif isinstance(value, date):
+            day = value.date() if isinstance(value, datetime) else value
+            if (kind != "n" or not re.fullmatch(r"(?:0|[1-9][0-9]{0,6})(?:\.0+)?", raw)
+                    or int(raw.split(".", 1)[0]) != (day - epoch).days):
+                raise ValueError("not an exact calendar day")
+        yield row
 
 
 def workbook_layout(report, raw, period, *, dates_only=False):
@@ -160,7 +200,9 @@ def workbook_layout(report, raw, period, *, dates_only=False):
         if len(items) > 128 or sum(x.file_size for x in items) > 16 * 1024 * 1024:
             return {**report, "error": "workbook_limit"}
         shared = shared_literals(archive)
-        literal_sheet(archive.read(SHEET), shared)
+        literals = literal_sheet(archive.read(SHEET), shared)
+        if dates_only:
+            epoch = stored_epoch(archive)
     book = load_workbook(BytesIO(raw), read_only=True, data_only=False, keep_links=False)
     try:
         if len(book.sheetnames) != 1 or len(book.worksheets) != 1:
@@ -173,7 +215,9 @@ def workbook_layout(report, raw, period, *, dates_only=False):
         sheet.reset_dimensions()
         rows = sheet.iter_rows(values_only=True)
         if dates_only:
-            return workbook_dates(rows)
+            if book.epoch.date() != epoch:
+                raise ValueError("changed calendar")
+            return workbook_dates(exact_dates(rows, literals, epoch))
         return columns(report.copy(), rows, period)
     finally:
         book.close()

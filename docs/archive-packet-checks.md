@@ -532,7 +532,11 @@ the definitions and historical reporting rules unverified.
 For the 2022 workbook, use the same warning and literal checks as above.
 Test the third cell of the first row and of every later row separately
 for a decoded December 2022 calendar date. Require a date or a timezone-free
-midnight datetime. Do not convert strings or unformatted numbers. A
+midnight datetime. Cross-check the full stored date or exact integer
+day against that result and the workbook's 1900 or 1904 calendar.
+Reject fractional days, offsets, malformed suffixes and sub-millisecond
+times even when the reader would round or ignore them. Do not convert
+strings or unformatted numbers. A
 matching month alone cannot determine whether the first row is a header,
 a reporting period or a complete quarter.
 

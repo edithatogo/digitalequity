@@ -22,6 +22,59 @@ def read(rows, selection=None):
 
 
 class EarlierEditionComparisonTests(unittest.TestCase):
+    def test_raw_workbook_dates_cannot_be_rounded_or_prefix_parsed(self):
+        import datetime as dt
+        from io import BytesIO
+        from zipfile import ZipFile
+        import openpyxl
+        from openpyxl.utils.datetime import CALENDAR_MAC_1904, CALENDAR_WINDOWS_1900
+        from tools import verify_ed_layouts as check
+
+        def fixture(epoch, iso):
+            book = openpyxl.Workbook(iso_dates=iso)
+            book.epoch = epoch
+            for _ in range(2):
+                book.active.append(["first", "second", dt.date(2022, 12, 1)] + ["hidden"] * 12)
+            out = BytesIO()
+            book.save(out)
+            book.close()
+            return out.getvalue()
+
+        def change(raw, old, new, position):
+            result = BytesIO()
+            with ZipFile(BytesIO(raw)) as source, ZipFile(result, "w") as dest:
+                for key in source.namelist():
+                    data = source.read(key)
+                    if key == "xl/worksheets/sheet1.xml":
+                        nodes = data.split(f"<v>{old}</v>".encode())
+                        self.assertEqual(len(nodes), 3)
+                        values = [old, old]
+                        values[position] = new
+                        data = (nodes[0] + f"<v>{values[0]}</v>".encode() + nodes[1]
+                                + f"<v>{values[1]}</v>".encode() + nodes[2])
+                    dest.writestr(key, data)
+            return result.getvalue()
+
+        for epoch in (CALENDAR_WINDOWS_1900, CALENDAR_MAC_1904):
+            for iso in (True, False):
+                valid = fixture(epoch, iso)
+                original = check.describe("2022Q4", valid)
+                day = (dt.datetime(2022, 12, 1) - epoch).days
+                old = "2022-12-01" if iso else str(day)
+                altered = (["2022-12-01" + part for part in (
+                    "T00:00:00Z", "T00:00:00+10:00", "T00:00:00.0001", "T99", "other", " 12:34:00")]
+                    if iso else [str(day-1) + ".999999999", str(day) + ".000000001"])
+                for control in (valid, change(valid, old, old + ("T00:00:00" if iso else ".0"), 1)):
+                    self.assertEqual(check.read_workbook({}, control, "2022Q4", dates_only=True),
+                                     dict(first_row_in_expected_month=True, later_rows_in_expected_month=True))
+                for i in range(2):
+                    for value in altered:
+                        with self.subTest(iso=iso, row=i, value=value):
+                            invalid = change(valid, old, value, i)
+                            self.assertEqual(check.describe("2022Q4", invalid), original)
+                            info = check.read_workbook({}, invalid, "2022Q4", dates_only=True)
+                            self.assertEqual(info, {"error": "workbook_structure"})
+
     def test_three_headers_need_one_common_unambiguous_order(self):
         from unittest.mock import patch
         from tools import verify_ed_layouts as check
