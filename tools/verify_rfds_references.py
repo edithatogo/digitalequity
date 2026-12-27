@@ -41,9 +41,9 @@ class ServicePage(HTMLParser):
     inert = {"style", "script", "noscript", "title", "textarea", "template", "iframe",
              "noembed", "noframes", "xmp"}
 
-    breaks = {"br", "hr", "p", "div", "section", "article", "header", "footer", "main",
-              "nav", "li", "ul", "ol", "pre", "tr", "td", "th", "h1", "h2", "h3",
-              "h4", "h5", "h6", "blockquote", "address", "figure", "figcaption"}
+    heading_tags = {"h1", "h2", "h3", "h4", "h5", "h6"}
+    scope_tags = heading_tags | {"a"}
+    inline = {"b", "i", "em", "strong", "span", "small", "mark", "u", "abbr", "cite", "s"}
 
     def __init__(self):
         super().__init__()
@@ -57,24 +57,24 @@ class ServicePage(HTMLParser):
         self.hits = {k: set() for k in PERIODS}
 
     def handle_startendtag(self, tag, attrs):
-        if tag in self.inert or tag in {"a", "h1"}:
+        if tag in self.inert or tag in self.scope_tags:
             raise ValueError("ambiguous self-closing tag")
         super().handle_startendtag(tag, attrs)
 
     def handle_starttag(self, tag, attrs):
         if tag in {"base", "plaintext"}:
             raise ValueError("unqualified page structure")
+        if not self.skip and tag not in self.inline:
+            self.handle_data(" ")
         if tag in self.inert:
             self.skip.append(tag)
         if self.skip:
             return
-        if tag in self.breaks:
-            self.handle_data(" ")
-        if tag in {"h1", "a"}:
+        if tag in self.heading_tags and self.heading_tags.intersection(self.scopes):
+            raise ValueError("nested heading")
+        if tag in self.scope_tags:
             self.scopes.append(tag)
         if tag == "h1":
-            if self.heading is not None:
-                raise ValueError("nested heading")
             self.heading = []
         if tag == "a":
             refs = [value for key, value in attrs if key == "href"]
@@ -97,9 +97,9 @@ class ServicePage(HTMLParser):
             if tag == self.skip[-1]:
                 self.skip.pop()
             return
-        if tag in {"h1", "a"} and (not self.scopes or self.scopes.pop() != tag):
+        if tag in self.scope_tags and (not self.scopes or self.scopes.pop() != tag):
             raise ValueError("unmatched heading or anchor")
-        if tag in self.breaks:
+        if tag not in self.inline:
             self.handle_data(" ")
         if tag == "h1" and self.heading is not None:
             self.headings.append(" ".join("".join(self.heading).lower().split()))

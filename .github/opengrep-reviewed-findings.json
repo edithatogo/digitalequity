@@ -509,7 +509,7 @@
     },
     {
       "path": "tools/verify_rfds_references.py",
-      "sha256": "67a64493527b243ff4e48a8cea8c933849b23e0bec9a6acc0c70f6896b3b07eb"
+      "sha256": "85b230edf1af41b0a8601ba674377713bcfef6ee62a23565a2f3468456e052aa"
     },
     {
       "path": "tools/verify_seifa_sa2.py",

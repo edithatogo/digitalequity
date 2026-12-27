@@ -131,6 +131,29 @@ class QueenslandRetrieval(unittest.TestCase):
         label = "Queens<b>land</b><br>retrieval <strong>December</strong> 2023"
         self.assertEqual(rf.screen(page(link(label=label)))["candidates"], 1)
 
+    def test_all_headings_and_anchors_must_be_balanced(self):
+        for level in range(1, 7):
+            h = f"h{level}"
+            crossed = (f"<{h}><a href='/r.pdf'>QLD retrieval </{h}>Dec 2023</a>")
+            for sample in (crossed, f"</{h}>", f"<{h}/>", f"<{h}>", f"<{h}><h2>text</h2></{h}>"):
+                with self.subTest(html=sample), self.assertRaises(ValueError):
+                    rf.screen(page(sample, link()))
+        self.assertEqual(rf.screen(page("<h3>" + link() + "</h3>"))["candidates"], 1)
+
+    def test_only_inline_formatting_may_join_parts_of_a_word(self):
+        for tag in ("aside", "dl", "dt", "dd", "details", "summary", "table", "caption", "th", "tr",
+                    "hgroup", "form", "fieldset", "search", "dialog", "menu", "object", "unknown"):
+            with self.subTest(tag=tag):
+                label = f"Queens<{tag}>land</{tag}> retrievals December 2023"
+                self.assertEqual(rf.screen(page(link(label=label)))["candidates"], 0)
+                label = f"Queensland<{tag}>retrievals</{tag}>December 2023"
+                self.assertEqual(rf.screen(page(link(label=label)))["candidates"], 1)
+        for tag in ("b", "em", "strong", "span", "i"):
+            label = f"Queens<{tag}>land</{tag}> retrievals December 2023"
+            self.assertEqual(rf.screen(page(link(label=label)))["candidates"], 1)
+        label = "QLD retrievals <dl><dt>December 20</dt><dd>23</dd></dl>"
+        self.assertEqual(rf.screen(page(link(label=label)))["candidates"], 0)
+
     def attempt(self, body, status=b"200", exit_code=0):
         def respond(path):
             if body is not None:

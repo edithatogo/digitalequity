@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "78e4c4b20e4142fdf5deb794cba030ae92c1572fbb5f931a5f2a0879d454eda0",
+    ".github/opengrep-reviewed-findings.json": "5221070935b93686907732034b49bf5857ffbddd0b184c32ffd602b77672309f",
     ".github/workflows/publish-hf.yml": "c2bbee1e3927b59e8f42dfb9d75b4e2aa40d80850ea68bf219407dcf43861052",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "83c124f546298d2c813307fd2dda7dded73b9b1810a7d843377d7bef65f610d6",
@@ -80,7 +80,7 @@
     "tests/test_hospital_workforce.py": "8c88cf67d27a8b96efc757031e0cdf1b5af5286721fb330cb785b479ac51c131",
     "tests/test_prepare_medallion_registration.py": "440274087a559066da8a1cf3e47c64dc7b71aa7ec6c9e775ef49a2a405b9731c",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
-    "tests/test_rfds_references.py": "a478875c9fda2d9806f0f762a0cfe16d372e4ec31bf60d4972c33ecf8fcb7fce",
+    "tests/test_rfds_references.py": "284a47078d568ae47d282ad2df458eb9e9d981d9e7714abef77b443326e6a8c7",
     "tests/test_seifa_sa2.py": "1548c745b84e0bbdb7673e5fdd1bfa0f0adbe78c9d3cba6f59ace1e206281add",
     "tests/test_study01_support.py": "326af08af18dcb538d214e88c90b5c78b7758d12d0aeed2b1897ffe47e66f234",
     "tests/test_study02_joint_barriers.py": "6fc68af9159f51381fd9d0ce13af09ae08f841e398aeb4716c8678b7f8eee681",
@@ -150,7 +150,7 @@
     "tools/verify_ookla_quarter.py": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df",
     "tools/verify_python_wheels.py": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a",
     "tools/verify_radio_editions.py": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df",
-    "tools/verify_rfds_references.py": "67a64493527b243ff4e48a8cea8c933849b23e0bec9a6acc0c70f6896b3b07eb",
+    "tools/verify_rfds_references.py": "85b230edf1af41b0a8601ba674377713bcfef6ee62a23565a2f3468456e052aa",
     "tools/verify_seifa_sa2.py": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe",
     "uv.lock": "c05e9ad80aad3c3a2434558aebc28730f8c21ebbf09a6685dce420ded836429c"
   },

@@ -497,8 +497,11 @@ or retrievals, and at least one of these indicators in the same label.
 
 Only simple root-relative and absolute PDF links on the same HTTPS site
 count. Exclude query strings, fragments and external hosts. Require
-balanced headings and anchors. Treat explicit line and block breaks as
-word boundaries. Check for common error messages in the original markup
+balanced anchors and headings (H1 through H6) outside ignored content.
+Across element boundaries, join word fragments only through the inline
+tags `b`, `i`, `em`, `strong`, `span`, `small`, `mark`, `u`,
+`abbr`, `cite` and `s`. Treat other elements as word boundaries.
+Check for common error messages in the original markup
 and decoded title and page text, allowing for intervening spaces or
 formatting. This conservative check may discard valid pages that quote
 an error. It does not interpret CSS or execute scripts.
