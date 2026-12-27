@@ -3190,7 +3190,7 @@
       "id": "TRACK-23-PR-3",
       "track_id": "TRACK-23",
       "title": "N-k network percolation and dynamic/minimax-regret VOI",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-19-PR-2",
         "TRACK-22-PR-3"

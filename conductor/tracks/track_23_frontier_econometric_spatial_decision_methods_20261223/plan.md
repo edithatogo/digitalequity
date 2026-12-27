@@ -57,7 +57,10 @@ by the presence of a working example.
   Preserve all Track 11 identification and economic holds.
 
 ## Slice 3 — `TRACK-23-PR-3`: `N-k` Network Percolation & Dynamic/Robust VOI
-- [ ] Build `N-k` cascading reliability analysis across power, backhaul,
-  MNHP-battery, and road layers.
+- [~] Verify [timed failures](../../../docs/timed-access.md) of
+  power, road, backhaul and tower backup across two synthetic route
+  configurations. Exercise the static contingency rules separately.
+- [ ] Require verified dependency links, service histories and Track 22
+  PR 3 reliability data before any real network analysis.
 - [ ] Implement multi-period/staged EVSI and minimax-regret robust
   decision-making linking `paignia` credal payoff hulls into `voiage` DCEA/VOI.
