@@ -9,6 +9,11 @@ heterogeneity and gate calculations. Preserve the pinned test references
 and all empirical holds. The [two consumer checks](../../verification/track20-worker-exchanges-20261227/README.md)
 cover the Voiage worker and the local Dapane bridge. Check the
 [plan](./plan.md) for other consumers.
+Slice 2 completed [Stage B](../../verification/track20-stage-b2/README.md)
+for three diffusion scenarios and two co-funding games. The consumer
+checks the providers and keeps external test references. Standalone
+game solutions require an exact certificate. The native annotation does
+not establish ontology membership or empirical admission.
 Slice 3 has [extended comparisons](../../verification/track20-extended-comparisons-20261227/README.md)
 for household simulation, separate test rates and sensitivity intervals.
 Causal and economic admission remain on hold. The providers differ on

@@ -1,0 +1,567 @@
+{
+  "schema_version": "0.1.0",
+  "track_id": "TRACK-20",
+  "slice_id": "TRACK-20-PR-2",
+  "status": "completed",
+  "stage_a_complete": true,
+  "stage_b_complete": true,
+  "scope": "Australian synthetic scenarios only",
+  "decision_date_utc": "2026-12-27",
+  "effective_on": "reception of this decision",
+  "evidence_basis": "Signed Git trees, actual job logs, upload metadata and reconstructed consumer receipt digests. The latest archive ZIP members were not extracted locally.",
+  "prerequisites": {
+    "upstream_merges": [
+      {
+        "repository": "edithatogo/innovate",
+        "pr": 822,
+        "head": "5d44e6e512d3ba804b2889094c2453f889dcebf7",
+        "merge": "963a06e89cea9347a4623d1fc70dd31ddb6d2872",
+        "merged_at": "2026-12-23T08:09:09Z"
+      },
+      {
+        "repository": "edithatogo/paignia",
+        "pr": 136,
+        "head": "8086ab6422c6851645a6f8edce05942ef2e65c9c",
+        "merge": "0ae09d5e16626345f5e3979a81a103d06628846e",
+        "merged_at": "2026-12-23T07:38:00Z"
+      },
+      {
+        "repository": "edithatogo/paignia",
+        "pr": 137,
+        "head": "4c95af735d0182fc3d767e00d3ab88a4655ce9b3",
+        "merge": "f3170c59563fcb92e44c4daa74601c6e100aa62b",
+        "merged_at": "2026-12-23T07:44:33Z"
+      }
+    ],
+    "pinned_revisions": {
+      "innovate": "963a06e89cea9347a4623d1fc70dd31ddb6d2872",
+      "paignia": "f3170c59563fcb92e44c4daa74601c6e100aa62b",
+      "uogto": "846d6c3fd31d4630a4da2a0295b9bcba8b345e49"
+    },
+    "stage_a_source_sha256_at_125": {
+      "conductor/verification/track-20-20261223/pr2-stage-a-parity-complete.json": "0eee8c792fb628821292020171d11d3a86660408de48d6ad4d5ead9e1d7a24dc",
+      "conductor/verification/track-20-20261223/pr2-innovate-polars-parity.json": "3a2da3db113887ac747e7e39b59bf4e89aeca88777eae075a736dadbf7231350",
+      "conductor/verification/track-20-20261223/pr2-paignia-uogto-parity.json": "365b7675a3cd8a8cb3966a56f63136786d68856f4974337830703fee260af4a9",
+      "tests/verify_track19_innovate_interop.py": "5a33e05c0d151efe2ab0724b9504cc0e04d93b0ca0a6b1b18379db7522157005",
+      "tests/verify_track19_paignia_uogto_interop.py": "a3dc13b0e12a50b69808dd1bfd8ff113a7ab468370d5f9cd0d01534c03c95a69"
+    },
+    "stage_a_receipts_unchanged": true,
+    "earlier_reviews_preserved": true,
+    "prior_prs": [
+      {
+        "pr": 125,
+        "head": "3d9ab2839c99adf903d7734149ec5a304d1333e1",
+        "base": "b3a64c319214720ab167c14eb6f21fc58fd4fb4d",
+        "merged_commit": "5cea2762066ec1284784b59bb02f90462676c232",
+        "tree": "47f87ab13317f151664ae0e40940e3c38d0c2a08",
+        "merged_at": "2026-12-23T09:45:35Z",
+        "checks": 29,
+        "successes": 16,
+        "unresolved_threads": 0,
+        "checks_matching_current_required_names": 11,
+        "required_names_after_merge": [],
+        "other_successes_after_merge": [
+          "Analyze (rust)"
+        ],
+        "provider_jobs": []
+      },
+      {
+        "pr": 159,
+        "head": "45929615582876f021d4ccd887b4a1f2e9ab9410",
+        "base": "405c252358e2c0cb4c6bfbf98dfffb2e68773d6f",
+        "merged_commit": "7d034640932250a166e448a5c195d8b0327136e7",
+        "tree": "3eb317a207cd25965e62c1d3a6f74f7a5d35e541",
+        "merged_at": "2026-12-26T10:01:40Z",
+        "checks": 34,
+        "successes": 21,
+        "unresolved_threads": 0,
+        "checks_matching_current_required_names": 11,
+        "required_names_after_merge": [
+          "evidence",
+          "coverage",
+          "contracts"
+        ],
+        "other_successes_after_merge": [
+          "discount-parity",
+          "innovate-parity",
+          "Analyze (rust)"
+        ],
+        "provider_jobs": [
+          {
+            "job": "innovate-parity",
+            "run": 51931595988,
+            "job_id": 160561672670,
+            "checkout": "8d691de0ea6d45767b9101cb42cf981e52bcdb84",
+            "completed_at": "2026-12-26T10:06:25Z",
+            "archive_id": 17905234289,
+            "archive_sha256": "96778b071e1a6ab66f18dcc7e0149ce123354051fbfd2d72a77c1dcada46ac89"
+          }
+        ]
+      },
+      {
+        "pr": 163,
+        "head": "29200a943f3d6af60676a5acc98932913812fed9",
+        "base": "ebe056d484742353fbf8e62463c82b663115bc2c",
+        "merged_commit": "0fd72ef7e599b10a2d7a7f34c12b8782fe2238f1",
+        "tree": "952f302ddd375ebec5c0da24d163f520d605be14",
+        "merged_at": "2026-12-26T10:43:16Z",
+        "checks": 35,
+        "successes": 23,
+        "unresolved_threads": 0,
+        "checks_matching_current_required_names": 11,
+        "required_names_after_merge": [],
+        "other_successes_after_merge": [],
+        "provider_jobs": [
+          {
+            "job": "innovate-parity",
+            "run": 51935617628,
+            "job_id": 160574351860,
+            "checkout": "a2564fa8416b90e0f1503b9b1b2459e5845494fc",
+            "completed_at": "2026-12-26T10:42:55Z",
+            "archive_id": 17906764331,
+            "archive_sha256": "849a1b3ca41e5f076d0e8d005747150b97cdd6b0ebd6830ee449148013d773c8"
+          },
+          {
+            "job": "paignia-parity",
+            "run": 51935617628,
+            "job_id": 160574351676,
+            "checkout": "a2564fa8416b90e0f1503b9b1b2459e5845494fc",
+            "completed_at": "2026-12-26T10:37:36Z",
+            "archive_id": 17906932349,
+            "archive_sha256": "ffcb24218ed42240cd3ee5cf59c4b7a2044548df6e2421d4e03b01e5a2cffad6"
+          }
+        ]
+      },
+      {
+        "pr": 214,
+        "head": "6ee6149b806b1f6ed129145e252db139471087fa",
+        "base": "ab38706a871910093f5f6521653a5c49a4c739e1",
+        "merged_commit": "28202873eac757003a1fec8b358bbef4091b2008",
+        "tree": "4de45a81508d99acc3bf25ab8caca79b8c8a0119",
+        "merged_at": "2026-12-27T00:24:03Z",
+        "checks": 40,
+        "successes": 28,
+        "unresolved_threads": 0,
+        "checks_matching_current_required_names": 11,
+        "required_names_after_merge": [],
+        "other_successes_after_merge": [],
+        "provider_jobs": [
+          {
+            "job": "paignia-parity",
+            "run": 52030191351,
+            "job_id": 160874520564,
+            "checkout": "8e49dda62832eb637a6d33cace73fc02d5b16db4",
+            "completed_at": "2026-12-27T00:16:36Z",
+            "archive_id": 17943902190,
+            "archive_sha256": "306c44734dabe405f28bfb555377a573c4a932034cd23e308ada7bbc18a01338"
+          },
+          {
+            "job": "innovate-parity",
+            "run": 52030191351,
+            "job_id": 160874520502,
+            "checkout": "8e49dda62832eb637a6d33cace73fc02d5b16db4",
+            "completed_at": "2026-12-27T00:20:44Z",
+            "archive_id": 17944326410,
+            "archive_sha256": "eaa07c4f5d2f2ed91c67fe318efcb75df24367e863817b79bcdcbee056429cc5"
+          }
+        ]
+      }
+    ]
+  },
+  "provider_lock_sha256": {
+    "innovate_uv": "f33f6a2dc01ea8891ec6484ab031bb1a2dfb9bd49094785fd182bd1bc19d1e62",
+    "paignia_cargo": "9a1b93c9ff3bf531f3a80d5f4d6604a451268f883ab0201f9f1d034b1b75bf47",
+    "paignia_io_cargo": "f08fee50cbe39f6198ec04b582dc3e08fc1514c5d6e609f6c15c12b6c74dfaa4"
+  },
+  "control_revision": "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e",
+  "control_sources": {
+    "frontier/paignia_credal_cofunding.py": "6112b06362c45e7a5f13e727250978936256024d5e41e68915ed69e248effee5",
+    "frontier/paignia_provider.py": "261dc9b676fd5faa96f141ded6b68f153eb48af3aee6ac20bec0429c447764f5",
+    "frontier/paignia_solve.rs": "1af98319a67122fced3c633b89dd758a85c1e31f7f7b1cdddb284ca3cbe833c1",
+    "frontier/paignia_io.rs": "1203464cff733b9ad758f510a0bf600804124612d042714424298f6fdbabe7aa",
+    "frontier/uomo_paradox_diffusion.py": "c5302aa43da99b4c726f8fb08d776da0cb32b2a9f8b189a20e2983d5fa897117"
+  },
+  "innovate": {
+    "worker_cpython": "3.15.2",
+    "worker_polars": "2.1.0",
+    "consumer_polars": "2.2.0",
+    "control_sha256": "53a484307913130e7c36ed1dcdac4dec9e9ad8599ffd10fd7bce6346a0742244",
+    "replay_sha256": "6a4d0a08f7220a035ab4a8358b9d55d6009968a32f4245c9f5f4a551c6d033f9",
+    "calls": 15,
+    "trajectories": 147,
+    "ipc": {
+      "schema_version": "dhe.innovate.exchange.v1",
+      "streams": 30,
+      "time_points": 591
+    },
+    "max_abs_errors": {
+      "norton_bass_rows": 0.0,
+      "norton_bass_rates": 0.0,
+      "complementary_goods_rows": 2.6201263381153694e-14,
+      "complementary_goods_rates": 2.192690473634684e-15,
+      "multi_product_rows": 5.7301940969978205e-12,
+      "multi_product_rates": 1.4834626582693744e-12
+    },
+    "comparison": "All six discrepancies, trajectories, request counts, temporal split and holdout matched before and after the switch.",
+    "transport_messages": 832,
+    "transport_cells": 161596,
+    "transport_refusals": 3328
+  },
+  "paignia": {
+    "control_sha256": {
+      "1": "67e065889ca00018e0055b3f416a58e45204735633aa8582779b2525ffe29e81",
+      "7": "24c490c25e29af0a36f66c0e54bbbff9fd918acfc079ce9ed947bf1ebd2f0ae0",
+      "16": "1e9c218c8388fa277f9958e355730cc43b987f6eb5222609184d647020c879d4",
+      "32": "a40cb4e43f2b719e1f5dcbaba58ac29700cbde183c6353e5816b2062b1250a06"
+    },
+    "native_comparison_sha256": {
+      "1": {
+        "before": "ac3e5be71a4c7ec730ef88715d64352d11c1e8c3a98838532b146a0e3b2db905",
+        "after": "354eafffa093acec4a24829f6bbfcd2dc23384d8197d3eadaf3ce593c691f0fe"
+      },
+      "7": {
+        "before": "22e4f5a7b852afb487b494a7b24f0372fa05aaa30cd3252969d9d295d6670d08",
+        "after": "975fe36a31b055994e631bb686ee95a1b042bd2081cc34e3aadae774e638e4be"
+      },
+      "16": {
+        "before": "069d3b93df35c8bfb1071359035dd2ce15665f7ed2080766827a68d4bc1bf064",
+        "after": "52cb5e09604e859c04052ca3b7c32b8b0451db9f4bf1cdc58a59c4907b318540"
+      },
+      "32": {
+        "before": "1a56539b38b962887d03e43dcdf36179a1ba416d1d87ac90f5c13897aff9cbac",
+        "after": "d6181530718fa0bc11c45af3b993729b9501734add5d85b871e25ba540b8cb09"
+      }
+    },
+    "old_fields_preserved_after_projection": true,
+    "additional_fields_per_decision": [
+      "primal_diagnostics.incentives",
+      "certificate.mass_multiplier",
+      "certificate.incentives",
+      "certificate.nonnegativity",
+      "certificate.independently_checked"
+    ],
+    "checks": [
+      {
+        "game": "commonwealth_state_cost_shifting",
+        "grid": 1,
+        "objective_abs_error": 1.6116885603878472e-11,
+        "retained_cells": 1,
+        "replay_sha256": "dea35c7780ab273ce31bee1b117c95c3c8bc53ecfd57bdc6eea914edec94ea5a"
+      },
+      {
+        "game": "mbsp_uomo_coinvestment_disclosure",
+        "grid": 1,
+        "objective_abs_error": 4.076596837876423e-10,
+        "retained_cells": 1,
+        "replay_sha256": "dea35c7780ab273ce31bee1b117c95c3c8bc53ecfd57bdc6eea914edec94ea5a"
+      },
+      {
+        "game": "commonwealth_state_cost_shifting",
+        "grid": 7,
+        "objective_abs_error": 1.6116885603878472e-11,
+        "retained_cells": 49,
+        "replay_sha256": "1f6b05404ef4682aebea27118ec25c49c7c0672424065d2186d5bc15ab269287"
+      },
+      {
+        "game": "mbsp_uomo_coinvestment_disclosure",
+        "grid": 7,
+        "objective_abs_error": 4.076596837876423e-10,
+        "retained_cells": 13,
+        "replay_sha256": "1f6b05404ef4682aebea27118ec25c49c7c0672424065d2186d5bc15ab269287"
+      },
+      {
+        "game": "commonwealth_state_cost_shifting",
+        "grid": 16,
+        "objective_abs_error": 1.6116885603878472e-11,
+        "retained_cells": 256,
+        "replay_sha256": "3505a2ddc58ddde875bdc0f34f5b45ba217e06dc4cec483247284d1dc42ce482"
+      },
+      {
+        "game": "mbsp_uomo_coinvestment_disclosure",
+        "grid": 16,
+        "objective_abs_error": 4.076596837876423e-10,
+        "retained_cells": 22,
+        "replay_sha256": "3505a2ddc58ddde875bdc0f34f5b45ba217e06dc4cec483247284d1dc42ce482"
+      },
+      {
+        "game": "commonwealth_state_cost_shifting",
+        "grid": 32,
+        "objective_abs_error": 1.6116885603878472e-11,
+        "retained_cells": 1024,
+        "replay_sha256": "c660a6b4681821c8595afab56a168c69631a7076a766dcc0932b1b4e98a991a0"
+      },
+      {
+        "game": "mbsp_uomo_coinvestment_disclosure",
+        "grid": 32,
+        "objective_abs_error": 4.076596837876423e-10,
+        "retained_cells": 42,
+        "replay_sha256": "c660a6b4681821c8595afab56a168c69631a7076a766dcc0932b1b4e98a991a0"
+      }
+    ],
+    "exchange": {
+      "manifest": "dhe.paignia.exchange.v1",
+      "schema": "2020-12",
+      "format": "arrow_ipc_stream",
+      "public_promotion_hold": true,
+      "pairs": 24,
+      "direct_replays": 24,
+      "pairs_sha256": "2d0f132894e20ca13744f905244937b721adb4f259c8d6875c14d2faaa09cae9"
+    },
+    "execution": {
+      "mode": "paignia_solve_and_io",
+      "uogto_core_sha256": "b1af473049fd51741bd0cd5e19f95d85a97c9d938c55236d8cd96eeedb8a782d",
+      "annotation_schema": "paignia_export_v1",
+      "normal_form_class_declared_in_core": false,
+      "ontology_entailment_claimed": false
+    },
+    "standalone_rational_witness": "Return only with exact primal and dual verification on the submitted game and retain raw native output separately.",
+    "standalone_denominator_limits": [
+      16,
+      256,
+      4096,
+      65536
+    ],
+    "transport_messages": 768,
+    "binary64_payoffs": 2048,
+    "transport_refusals": 6144
+  },
+  "consumer_cpython": "3.15.1",
+  "pyarrow": "27.0.0",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "required_check_names": [
+    "contracts",
+    "continuation-contracts",
+    "estimator",
+    "source-contract",
+    "rust-advisory / advisory-audit",
+    "policy",
+    "lock-inventory",
+    "privacy",
+    "coverage",
+    "mutation",
+    "evidence"
+  ],
+  "receiving": [
+    {
+      "pr": 269,
+      "base": "ce7562ea9b6a4ccfc7215f8cb45756676766b402",
+      "head": "94bef82118eb1e99fff212adfdb9e2e58a78fcba",
+      "tree": "d78e36eac51ab7b15b4e3469d85e3d90b5c6fed2",
+      "test_merge": "e733b356d490a6c048a63fc0de1be4cfd3d0e99f",
+      "main": "b5c36ff009c9878e90612598199d876301780281",
+      "merged_at": "2026-12-27T14:52:09Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "innovate-parity",
+        "run": 52124505266,
+        "job": 161176805176,
+        "completed_at": "2026-12-27T14:47:22Z",
+        "archive": 17982472303,
+        "archive_sha256": "7441f92a279a3f369fac7ba890bac7e34f88d7116c4b78c5124b01f4612d29ad",
+        "archive_bytes": 2443,
+        "receipt_sha256": "deb9ff21d671a7bc90ab9a5b6f0796486ebacff0aa124adf89e8d7470b4ec1a8"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-innovate-exchange-20261227T144836Z",
+          "scope": "Methods",
+          "evidence": "Confirmed the Stage A prerequisite and checked 588 signed derivatives, 195 negative values, 12 launch cases and rank 27 from 32 calibration quarters with 17 quarters held out. Reproduced the receipt. Cohort was pending at review.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-20-INNOVATE-EG-20261227-222",
+          "scope": "Evidence and governance",
+          "evidence": "Verified Stage A, Innovate #822, the pinned release and lock, #185 control, unchanged permissions and the nine-source receipt. Confirmed the signed rates, holdout, scenario and CARE limits. Cohort was pending at review.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-222-144851",
+          "scope": "Reproducibility and integration",
+          "evidence": "Confirmed the merge tree, parents, 12 files, nine registry pins, #185 control and Innovate lock. Reconstructed the nine-source receipt and verified the 832 transport cases, 161,596 cells, 3,328 refusals and the native stream results. Occupancy was pending at review.",
+          "disposition": "pass"
+        }
+      ]
+    },
+    {
+      "pr": 270,
+      "base": "b5c36ff009c9878e90612598199d876301780281",
+      "head": "7fe227818ec187adcff268640955fe86590904a8",
+      "tree": "28875aeed776b65d149994f5cf27ac1d788195ad",
+      "test_merge": "bd0a654babf8af18b06c0cfc039ffaf2645f2bab",
+      "main": "eab6b59bb6df5f06ceec25e8dd14beed430d7a8e",
+      "merged_at": "2026-12-27T15:03:24Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "innovate-parity",
+        "run": 52125808645,
+        "job": 161180955203,
+        "completed_at": "2026-12-27T15:01:18Z",
+        "archive": 17982951672,
+        "archive_sha256": "a04a294189b8dd26e8dce7b31bcea22baacf09a9076198e1c59280e15114ca07",
+        "archive_bytes": 2442,
+        "receipt_sha256": "01f196af6fc48b76eb98711f1932df74f95f2cfbd9432f0a4642b5ab5d0b4545"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-innovate-cutover-20261227T145927Z",
+          "scope": "Methods",
+          "evidence": "Verified Stage A and the absence of fallback solvers. Independently reproduced the 147 trajectory rows and both 80% and 90% replay digests. Verified the 32/17 split, ranks 27/30, six discrepancies and receipt. Cohort was pending at review.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-20-INNOVATE-EG-20261227-223",
+          "scope": "Evidence and governance",
+          "evidence": "Verified Stage A, historical control isolation, the actual consumer, archive 17982951672, a matching reconstructed nine-source receipt and all CARE, causal and release holds.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-223-145943",
+          "scope": "Reproducibility and integration",
+          "evidence": "Confirmed the tree, ten files, seven updated registry entries, nine inputs, the #185 control and Innovate lock. Predicted the exact receipt and confirmed all six discrepancies, stream checks and no fallback. The separate cohort check was still active.",
+          "disposition": "pass"
+        }
+      ]
+    },
+    {
+      "pr": 271,
+      "base": "eab6b59bb6df5f06ceec25e8dd14beed430d7a8e",
+      "head": "a5ada22e268b5c2f8e7ad3f3688f9f1fe0b9b789",
+      "tree": "15b41e8cc7012fd8d13463ac9be62ba1cc4b1f0b",
+      "test_merge": "9a6830219ac98e87e7ff1012aa6a986dd3eb5bf8",
+      "main": "78c72bbcfbb49e951a582ddda5d569e3c92aa12d",
+      "merged_at": "2026-12-27T15:18:09Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "paignia-parity",
+        "run": 52127254596,
+        "job": 161185565561,
+        "completed_at": "2026-12-27T15:10:07Z",
+        "archive": 17983780396,
+        "archive_sha256": "d55dbb09a85024763d8eb90bb26de04bc51b97747e29eed4fd36c97f7c71591f",
+        "archive_bytes": 3761,
+        "receipt_sha256": "e7fce62f438d93d4d551360cc7396e2a8c3d30e56bc6775abaffe17e8efc4103"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-paignia-20261227T151040Z",
+          "scope": "Methods",
+          "evidence": "Independently checked the two welfare ceilings, all grid counts, unit mass, four inequalities, dual witnesses and stationarity. Matched the aggregate receipt. The driver validates raw coordinates in memory. The logs retain summaries.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-20-PAIGNIA-EG-20261227-224",
+          "scope": "Evidence and governance",
+          "evidence": "Verified both locks, four historical sources, nine new pins, UOGTO attribution and missing class declaration. Independently confirmed all grid counts, both optima and the receipt. Other provider jobs were still active.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-224-151058",
+          "scope": "Reproducibility and integration",
+          "evidence": "Confirmed the tested tree, 12 files, two locks, UOGTO core, four independent sources and nine pins. Reproduced the 10-source receipt, grid counts and optima, and confirmed dual ordering against Rust. Other jobs were still running.",
+          "disposition": "pass"
+        }
+      ]
+    },
+    {
+      "pr": 272,
+      "base": "78c72bbcfbb49e951a582ddda5d569e3c92aa12d",
+      "head": "12b6e3e36e6e6603306a7af5d5e556b5b33c669c",
+      "tree": "7494c75a94b67d4843c077698dacb14bae3f6e84",
+      "test_merge": "512645c966e2736c70cd0a2ca8d308d0d729176e",
+      "main": "383e2b0744a9457c37aa9069661864b280331f00",
+      "merged_at": "2026-12-27T15:29:22Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "paignia-parity",
+        "run": 52129038139,
+        "job": 161191285974,
+        "completed_at": "2026-12-27T15:20:38Z",
+        "archive": 17984106080,
+        "archive_sha256": "d893f1d82769298d04422a77ea17f7870f917665812e6c801243b70be072c534",
+        "archive_bytes": 3808,
+        "receipt_sha256": "a4df94a057d566deacabb29ab452f939124b930e201d26317ec91ff803e0393b"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-paignia-default-20261227T152157Z",
+          "scope": "Methods",
+          "evidence": "Verified the Chicken optimum 10.5 and matching exact certificates. Checked 6,561 small games including 162 with only mixed equilibria, the denominator limits and an unsupported case. Reproduced the receipt and compared all results with #271.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-20-PAIGNIA-EG-20261227-225",
+          "scope": "Evidence and governance",
+          "evidence": "Verified prerequisites, the two locks, credit, historical and current namespaces and the 11-source receipt. The tests exercise ILOC directly. The reviewer checked IARE through the unchanged shared logic. The two types of witness stay distinct.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-225-152213",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified the tree and parents, 12 files, nine registry updates, 11 receipt sources and exact replay against #271. Reproduced the receipt and the separate Chicken witness with nonnegative dual slack. Other jobs were pending.",
+          "disposition": "pass"
+        }
+      ]
+    }
+  ],
+  "verified_source_sha256_at_272": {
+    "frontier/uomo_paradox_diffusion.py": "ca6af17fe6de66f93bb6fdb2b85709d7690f994c875e7b98ea5240e088108ecb",
+    "frontier/innovate_provider.py": "bb5943c2eb66a6adce7ad7a64b7e031050ec9b0b70f17ff1e408df3985bad042",
+    "frontier/innovate_exchange.py": "0357cba3cf6cf1dd825e30f6414a9cdf6c7de09550997f9f11d845848c4107c2",
+    "frontier/innovate-exchange.schema.json": "2cdd6c0352af2196460cf765a9d170818f24a8b36c9013f9a7fe3dba53a8d96c",
+    "frontier/provider_ipc.py": "eac44f3a71623d13f6d64f746c39b03686560bcd62b46160cdd0dd2b1199285b",
+    "tests/test_track19_uomo_paradox.py": "dad847b84f3cf13437f698ee3998752e9af85e938d27f16e493a2d3abb3fab34",
+    "tests/verify_track19_innovate_interop.py": "dd688b758dd48815429c0e739c8497abe0d53decfda98dca9ea514c084ad3626",
+    "tests/verify_track20_innovate_consumer.py": "480266f879f58de8cd821f38fe5d0c799e3ad4ba6ce6352aa601657c0ea2f646",
+    ".github/workflows/track20-dapane-discount-receiving.yml": "8ca72fde95f3bb297ee33c8dd3629e573fc6b6058b156315591620eb775d2f3c",
+    "frontier/paignia_credal_cofunding.py": "3de1cfa831faf917ff8b87f35a9adc1c12331822f19befa3e5263844b59bb2a1",
+    "frontier/paignia_provider.py": "f4cf067074859cfb620b2cc04d0832b183c3d6bcde46b4563f728343d9e1378f",
+    "frontier/paignia_solve.rs": "a2214540239722a247e5dbe25584ae43e0cd55247b068488f0482852133c7465",
+    "frontier/paignia_io.rs": "1203464cff733b9ad758f510a0bf600804124612d042714424298f6fdbabe7aa",
+    "frontier/paignia_exchange.py": "56bbf486632e00f9e64f1a1845daa212f9bacbe1251e1b4dce12674fbb653d3a",
+    "frontier/paignia-exchange.schema.json": "94ef5d2e6ed1c65e41475a208e9d7c2f97f28ad8cb29201a05f3863208c718f4",
+    "tests/test_track19_paignia_cofunding.py": "6f175be6581f2499502e1aa9ae0f0d541730ddabda2c24bc2fb982230b7d123d",
+    "tests/verify_track19_paignia_uogto_interop.py": "aebdc575229fde17adfaa8a39f219f872fbf5055a1351668ed6e2362842396da",
+    "tests/verify_track20_paignia_consumer.py": "1816a4acbd7e69386f897e7dce1e108fa6600e5582d0561c05cd8d0099410eaa"
+  },
+  "retired_production_solvers": [
+    "local Bass and Runge–Kutta diffusion",
+    "local split-conformal prediction band generation",
+    "local credal grid enumeration",
+    "local equilibrium vertex enumeration",
+    "local UOGTO game annotation exporter"
+  ],
+  "scope_limits": {
+    "modelled_scenario": true,
+    "empirical_calibration": false,
+    "analytical_admission": false,
+    "commercial_costs": false,
+    "scientific_admission": false,
+    "causal_status": "not_estimable",
+    "economic_status": "not_estimable",
+    "care_promotion_hold": true,
+    "publication_authorised": false,
+    "emails_sent": 0,
+    "standalone_mchs_dependency": null,
+    "ontology_entailment_claimed": false
+  }
+}

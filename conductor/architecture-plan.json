@@ -2978,7 +2978,7 @@
       "id": "TRACK-20-PR-2",
       "track_id": "TRACK-20",
       "title": "Two-stage innovate, paignia & UOGTO upstream cutover",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-19-PR-1",
         "TRACK-19-PR-2"
@@ -2990,7 +2990,7 @@
       "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
       "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
-      "verification": "verification/track-20-20261223/pr2-stage-a-parity-complete.json",
+      "verification": "verification/track20-stage-b2/decision.json",
       "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing interop parity receipts in innovate-core, paignia-solve/paignia-io, and UOGTO before Stage B retires frontier/uomo_paradox_diffusion.py or frontier/paignia_credal_cofunding.py mirrors."
     },
     {
