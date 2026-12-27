@@ -122,7 +122,8 @@ class MaintenanceProfileTests(unittest.TestCase):
     def test_voiage_cli_runs_the_pinned_synthetic_consumer(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         plan = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
-        for name in ("frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
+        for name in ("frontier/voiage-exchange.schema.json", "tests/verify_track20_cohort.py",
+                     "frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
                      "tests/verify_track20_voiage_cli.py"):
             self.assertIn(name, plan["on"]["pull_request"]["paths"])
         steps = plan["jobs"]["discount-parity"]["steps"]
@@ -130,6 +131,18 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(checkout["ref"], "e69341fa6e38c41a9f7fa4b8ea094c699041c24d")
         command, = [s["run"] for s in steps if "tests/verify_track20_voiage_cli.py" in s.get("run", "")]
         self.assertIn("python -I -B tests/test_track17_voiage_analytics.py -v", command)
+        install = 'python -m pip install --only-binary=:all: --require-hashes -r '
+        pins = 'python -I -B tests/verify_track20_cohort.py --wheel-pins > "$RUNNER_TEMP/decision-wheels.txt"'
+        wheels = install + '"$RUNNER_TEMP/decision-wheels.txt"'
+        prepare, = [s for s in steps if install + "requirements-outcomes.txt" in s.get("run", "")]
+        self.assertNotIn("if", prepare)
+        self.assertIn("set -euo pipefail", prepare["run"])
+        self.assertLess(prepare["run"].index(pins), prepare["run"].index(wheels))
+        for consumer in ("verify_track20_voiage_evppi_interop.py", "verify_track20_dapane_discount_interop.py",
+                         "test_track17_dapane_pr2a.py", "test_track17_voiage_analytics.py",
+                         "verify_track20_voiage_cli.py", "verify_study03_investment.py"):
+            call, = [s for s in steps if f"tests/{consumer}" in s.get("run", "")]
+            self.assertLess(steps.index(prepare), steps.index(call), consumer)
         self.assertIn("python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage",
                       command)
 
@@ -147,7 +160,6 @@ class MaintenanceProfileTests(unittest.TestCase):
         figures, = [i for i, s in enumerate(steps) if "test_track18_epistemic_figures.py" in s.get("run", "")]
         self.assertGreater(figures, sync)
         self.assertIn("python -I -B tests/test_track18_epistemic_figures.py", command)
-        self.assertIn("--only-binary=:all: --require-hashes -r requirements-outcomes.txt", command)
 
     def test_dapane_migration_keeps_an_independent_benchmark(self):
         wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"

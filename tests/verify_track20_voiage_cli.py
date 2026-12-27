@@ -34,6 +34,31 @@ print(json.dumps(results, allow_nan=False, sort_keys=True))
 """
 
 
+def check_transport(root, requests, answers):
+    """Check the real worker against independent installed calls, including a batched grid."""
+    traces = {}
+    validator = native.manifest_validator()
+    for method, query, expected in (
+        ("evppi", requests[0], answers[0]), ("voh", requests[1], answers[1]),
+        ("dcea", requests[2], answers[2]), ("dcea_grid", {"grid": requests[2:]}, answers[2:]),
+    ):
+        command = [str(root / ".venv/bin/python"), "-I", "-B", str(Path(native.__file__).resolve()),
+                   "--offline", method]
+        message = native.packet(method, query, validator=validator)
+        response = subprocess.check_output(command, input=message, cwd=root, timeout=90)
+        reply = native.unpack(method, response, native.digest(query), validator=validator)
+        actual = native.checked_reply(method, query, reply)
+        if method == "dcea_grid":
+            actual = native.verified_grid(query["grid"], actual)
+        au.require(native.encode(expected) == native.encode(actual), "changed Voiage IPC result")
+        traces[method] = [hashlib.sha256(raw).hexdigest() for raw in (message, response)]
+        if method == "dcea":
+            refused = subprocess.run(command, input=native.encode(query), cwd=root, capture_output=True, timeout=90)
+            au.require(refused.returncode != 0 and not refused.stdout and b"ValueError" in refused.stderr,
+                       "worker must reject a plain JSON request")
+    return traces
+
+
 def direct_exchanges(root):
     """Recreate the default grid and call the three installed APIs outside the CLI adapter."""
     scenario = au.build_default_au_scenario()
@@ -64,7 +89,7 @@ def direct_exchanges(root):
             for index in range(offset, offset + 5):
                 key = name, family, grid[index][field]
                 upstream[key] = answers[index + 2]["equity_efficiency_quadrant_" + family]
-    return calls, upstream, answers[0]["blocker_bounty_table"]
+    return (calls, upstream, answers[0]["blocker_bounty_table"]), check_transport(root, requests, answers)
 
 
 def validate_response(raw, reference, direct):
@@ -182,10 +207,13 @@ def verify(root):
     first, second = [subprocess.check_output(command, timeout=240) for _ in range(2)]
     au.require(first == second, "non-repeatable CLI response")
     reference = checks.qualified_reference().run_decision_analytics_bundle(au.build_default_au_scenario())
-    direct = direct_exchanges(root)
+    direct, transport = direct_exchanges(root)
     checksum, exchanges = validate_response(first, reference, direct)
     rejected = check_resealed_changes(first, reference, direct)
-    return dict(resealed_changes_rejected=rejected, dcea_classifications=50, zero_aversion_pairs=10,
+    return dict(transport="dhe.voiage.exchange.v1", format="arrow_ipc_stream",
+                comparator_transport="json", consumer_schema_validation="2020-12",
+                packet_pairs_sha256=transport, plain_json_request_rejected=True,
+                resealed_changes_rejected=rejected, dcea_classifications=50, zero_aversion_pairs=10,
                 status="passed_synthetic_cli_only", runtime=dict(native.RUNTIME), consumer_python="3.15.1",
                 provider_revision=native.PIN, bundle_sha256=checksum,
                 comparator_revision=checks.QUALIFIED_REVISION, comparator_sha256=checks.QUALIFIED_SHA256,
@@ -193,7 +221,8 @@ def verify(root):
                 runs=2, direct_exchanges_checked=27, evppi_gates=8, finite_voh=True, paired_dcea_calls=25, payer_comparison="local_reference",
                 formal_evsi_qualified=False, scientific_admission=False, publication_authorised=False,
                 source_sha256={str(path.relative_to(ROOT)): native.file_digest(path)
-                               for path in (Path(au.__file__), Path(native.__file__), Path(__file__).resolve(), Path(checks.__file__), STAGE)})
+                               for path in (Path(au.__file__), Path(native.__file__), native.EXCHANGE_SCHEMA,
+                                            Path(__file__).resolve(), Path(checks.__file__), STAGE)})
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -59,6 +60,133 @@ def check_extension(site, records):
         raise ValueError("Voiage extension checksum mismatch")
 
 
+EXCHANGE_SCHEMA = Path(__file__).resolve().with_name("voiage-exchange.schema.json")
+SCALARS = {bool: "boolean", int: "integer", float: "real", str: "text"}
+
+
+def manifest_validator():
+    """Full schema validation runs on the consumer side of both exchanges."""
+    from jsonschema import Draft202012Validator
+
+    spec = json.loads(EXCHANGE_SCHEMA.read_bytes())
+    Draft202012Validator.check_schema(spec)
+    return Draft202012Validator(spec)
+
+
+def arrow_schema():
+    import pyarrow as pa
+
+    return pa.schema([pa.field("key", pa.string()), pa.field("kind", pa.string(), nullable=False),
+                      pa.field("length", pa.int32()), pa.field("boolean", pa.bool_()),
+                      pa.field("integer", pa.int64()), pa.field("real", pa.float64()),
+                      pa.field("text", pa.string())])
+
+
+def records(value, key=None, depth=0):
+    """Preorder, one typed scalar or container per row. Preserve array order."""
+    if depth > 64:
+        raise ValueError("excessive Voiage message nesting")
+    if type(value) is dict:
+        if not all(type(k) is str for k in value):
+            raise ValueError("expected text keys")
+        yield dict(key=key, kind="object", length=len(value))
+        for name in sorted(value):
+            yield from records(value[name], name, depth + 1)
+    elif type(value) in (list, tuple):
+        yield dict(key=key, kind="array", length=len(value))
+        for child in value:
+            yield from records(child, None, depth + 1)
+    elif value is None:
+        yield dict(key=key, kind="null")
+    else:
+        kind = SCALARS.get(type(value))
+        if kind is None or (kind == "integer" and not -(2**63) <= value < 2**63):
+            raise ValueError("unsupported Voiage scalar")
+        yield {"key": key, "kind": kind, kind: value}
+
+
+def header(method, identity, rows, ipc, reply_to):
+    if (method not in OPERATIONS or type(rows) is not int or not 2 <= rows <= 1_000_000
+            or (reply_to is not None and (not isinstance(reply_to, str)
+                                          or not re.fullmatch("[a-f0-9]{64}", reply_to)))):
+        raise ValueError("invalid Voiage exchange")
+    return dict(schema_version="dhe.voiage.exchange.v1", medallion_layer="gold",
+                public_promotion_hold=True, epistemic_class="modelled_scenario",
+                provider_revision=PIN, format="arrow_ipc_stream", rows=rows,
+                direction="request" if reply_to is None else "reply", method=method,
+                request_sha256=identity if reply_to is None else reply_to,
+                payload_sha256=identity, ipc_sha256=hashlib.sha256(ipc).hexdigest())
+
+
+def packet(method, payload, reply_to=None, *, validator=None):
+    """One canonical manifest line followed by a single IPC stream."""
+    import pyarrow as pa
+
+    if type(payload) is not dict or not payload:
+        raise ValueError("nonempty Voiage object required")
+    rows = list(records(payload))
+    schema = arrow_schema()
+    output = pa.BufferOutputStream()
+    with pa.ipc.new_stream(output, schema) as writer:
+        writer.write_batch(pa.RecordBatch.from_pylist(rows, schema=schema))
+    ipc = output.getvalue().to_pybytes()
+    manifest = header(method, digest(payload), len(rows), ipc, reply_to)
+    if validator is not None and not validator.is_valid(manifest):
+        raise ValueError("Voiage manifest failed schema validation")
+    return encode(manifest) + b"\n" + ipc
+
+
+def consume(rows, depth=0):
+    if depth > 64:
+        raise ValueError("excessive Voiage message nesting")
+    row = next(rows)
+    kind, size = row["kind"], row["length"]
+    if kind == "object":
+        value = dict(consume(rows, depth + 1) for _ in range(size))
+    elif kind == "array":
+        value = [consume(rows, depth + 1)[1] for _ in range(size)]
+    elif kind == "null":
+        value = None
+    elif kind in SCALARS.values():
+        value = row[kind]
+    else:
+        raise ValueError("unknown Voiage row type")
+    return row["key"], value
+
+
+def unpack(method, raw, reply_to=None, *, validator=None):
+    """Check the exact header, types, tree and both message identities."""
+    import pyarrow as pa
+
+    try:
+        line, ipc = raw.split(b"\n", 1)
+        manifest = json.loads(line)
+        if (not isinstance(manifest, dict) or not ipc.endswith(b"\xff" * 4 + bytes(4))
+                or (validator is not None and not validator.is_valid(manifest))
+                or line != encode(header(method, manifest["payload_sha256"], manifest["rows"], ipc, reply_to))):
+            raise ValueError("wrong Voiage manifest")
+        stream = pa.BufferReader(ipc)
+        with pa.ipc.open_stream(stream) as reader:
+            if not reader.schema.equals(arrow_schema(), check_metadata=True):
+                raise ValueError("wrong Voiage column types")
+            (batch, metadata), = reader.iter_batches_with_custom_metadata()
+            if metadata is not None:
+                raise ValueError("unexpected IPC batch metadata")
+            batch.validate(full=True)
+            if batch.num_rows != manifest["rows"] or stream.tell() != len(ipc):
+                raise ValueError("wrong Voiage row or byte count")
+            rows = batch.to_pylist()
+        _, value = consume(iter(rows))
+        if (not isinstance(value, dict) or not value or digest(value) != manifest["payload_sha256"]
+                or not all({k: v for k, v in actual.items() if v is not None}
+                           == {k: v for k, v in expected.items() if v is not None}
+                           for actual, expected in zip(rows, records(value), strict=True))):
+            raise ValueError("changed Voiage message")
+        return value
+    except (KeyError, StopIteration, RuntimeError, TypeError, OverflowError, OSError, pa.ArrowException) as exc:
+        raise ValueError("invalid Voiage IPC exchange") from exc
+
+
 def checked_reply(method, request, reply):
     if (method not in OPERATIONS or not isinstance(reply, dict)
             or set(reply) != {"method", "input_sha256", "runtime", "result"}
@@ -100,14 +228,16 @@ def evaluator(root: Path):
 
     check_checkout()
 
+    validator = manifest_validator()
+
     def evaluate(method, payload):
-        from frontier.voiage_decision_analytics import _strict_json_loads
         if method not in OPERATIONS:
             raise ValueError("unsupported Voiage method")
         raw = run(str(python), "-I", "-B", str(Path(__file__).resolve()), "--offline", method,
-                  data=encode(payload))
+                  data=packet(method, payload, validator=validator))
         check_checkout()
-        return checked_reply(method, payload, _strict_json_loads(raw))
+        reply = unpack(method, raw, digest(payload), validator=validator)
+        return checked_reply(method, payload, reply)
 
     return evaluate
 
@@ -130,7 +260,7 @@ def provider(method):
     import voiage
     if Path(voiage.__file__).resolve() != site / "voiage/__init__.py":
         raise ValueError("unexpected Voiage import")
-    request = json.load(sys.stdin)
+    request = unpack(method, sys.stdin.buffer.read())
     identity = digest(request)
     if method == "evppi":
         from voiage.methods import blocker_bounty_evppi
@@ -149,8 +279,8 @@ def provider(method):
             result = dcea_atkinson_kolm(**request).to_dict()
     if digest(request) != identity:
         raise ValueError("provider changed its request")
-    sys.stdout.buffer.write(encode(dict(method=method, input_sha256=identity, runtime=RUNTIME,
-                                       result=result)))
+    reply = dict(method=method, input_sha256=identity, runtime=RUNTIME, result=result)
+    sys.stdout.buffer.write(packet(method, reply, identity))
 
 
 if __name__ == "__main__":

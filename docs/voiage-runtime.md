@@ -20,8 +20,9 @@ core against its installed wheel record. The binary can vary by platform.
 The check can detect local changes relative to that record. Provision
 and trust the interpreter, wheel and native dependencies separately.
 
-Return to the consumer checkout. Confirm Python 3.15.1 and use a fresh
-external output file. On an existing output path the native command fails.
+Return to the consumer checkout. Confirm Python 3.15.1 and the
+[locked consumer dependencies](#what-crosses-the-process-boundary).
+Use a fresh external output file. On an existing output path the native command fails.
 
 ```sh
 .venv/bin/python --version
@@ -125,6 +126,44 @@ Voiage tables carry the executed provider revision. The payer table
 identifies the local reference. The gate table separates heuristic values
 and keeps formal EVSI and ENBS null. This export is a consumer conversion.
 It does not qualify native Parquet exchange or grant research use.
+
+## What crosses the process boundary
+
+Both directions use the [version 1 manifest](../frontier/voiage-exchange.schema.json)
+followed by one line feed and an Arrow IPC stream. The consumer validates
+each manifest against JSON Schema 2020-12. The isolated worker reconstructs
+and checks the exact fields without a second schema installation. Both
+check the method, direction, provider edition, original request digest,
+payload digest, IPC digest, row count and promotion hold. Descriptive
+metadata stays on the manifest. Readers reject attached batch metadata,
+including an empty metadata map. No temporary files are required.
+
+The stream contains one batch. In preorder, write one row per object,
+array or scalar. An object's children carry text keys in sorted order.
+An array's children have null keys and retain their original sequence.
+The root is a nonempty object with a null key. Each container records
+its number of children in `length`. Each other row carries a single
+Boolean, signed 64-bit integer, binary64 number or UTF-8 string in the
+column named by `kind`. A null row has no scalar. Unused columns stay
+null. The reader reconstructs the tree and verifies every row, including
+the last one. The limits are one million rows and 64 levels below the
+root. Message identity uses the existing sorted compact JSON digest.
+The worker refuses plain JSON and extra batches. The consumer rejects
+mismatched replies.
+
+The offline consumer requires PyArrow 27.0.0 and jsonschema 4.26.0.
+Use the complete [locked wheel set](./verification.md#complete-python-wheelhouse).
+The receiving job also supports a smaller installation using the same
+six wheel pins as the cohort verifier. Provider PyArrow remains 26.0.1.
+
+The [receiving verifier](../tests/verify_track20_voiage_cli.py) checks
+the three methods and the batched equity grid with the real worker,
+records eight packet hashes and compares the answers with isolated
+direct calls through the independent JSON control. This contract covers
+the DHE worker boundary. Voiage's library API, the independent comparator,
+the historical checks and the optional Parquet export remain separate.
+Revert the worker, manifest, pins, checks and receiving changes together
+if any method, message or output differs. Keep the prior decision intact.
 
 ## Recheck the result
 
