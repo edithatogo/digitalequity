@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "work_packages": [
+    "TRACK-20-PR-3"
+  ],
+  "date_brisbane": "2026-12-28",
+  "scope": "Synthetic interval draws, population fitting and coupled games",
+  "status": "in_progress",
+  "accepted": [
+    {
+      "pr": 295,
+      "base": "68df0a5ececb89bec67bb8c5ba10112b075d3e08",
+      "head": "e7c24c4fd38bc05e70f19cc880ebcae1541c63c1",
+      "tree": "d4977d3f88427e785b65147af9808f5dc683e827",
+      "test_merge": "9db1f7a43adfdda31abcf81825b9b334391b7e6e",
+      "main": "0c14b8e4446c3fc744bfcd7e928f403973dd4b49",
+      "merged_at": "2026-12-27T20:48:43Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "discount-parity",
+        "run": 52166700394,
+        "job": 161311981376,
+        "completed_at": "2026-12-27T20:33:49Z",
+        "archive": 17998363858,
+        "archive_sha256": "4f7baf130e99ebe5e75fa20ae4dbffc543dc8cb7d53afadf1f41c7427e3e29d3",
+        "archive_bytes": 35585,
+        "receipt_sha256": "34b9a2a9acc14296c753a70bc9d16d20b702685c7d3448cb10bc2646471950f8"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-draws-20261227T204515Z",
+          "scope": "Methods",
+          "evidence": "Regenerated 34 pairs and 32 interior scores with both signs in both folds. Confirmed both welfare formulas and the gains of 2337/64 and 1529/16. Rebuilt the receipt and checked jobs 161311981376 and 161311983417 against failure 161308123935. No material mismatch in the synthetic comparison.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T20-DRAWS-EG-20261227-258",
+          "scope": "Evidence and governance",
+          "evidence": "Verified the pinned providers and 20 source bindings, 34 ordered welfare comparisons, 32 interior scores and all three gains. Rebuilt the 4,898-byte receipt. Confirmed the original fixture failure, strict boundary guard and zero protected decision rows. No material findings.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-258-204515",
+          "scope": "Reproducibility and integration",
+          "evidence": "Matched the candidate and test tree, both 34-draw hashes, ordered calls, 32 scores, gains and receipt using hosted digests. Checked that only the test and pin changed after the failure, all seven provider jobs passed, and protected decisions stayed excluded. No material discrepancy.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52166700464,
+          "job": 161311981582,
+          "checks_passed": 27,
+          "artifact_id": 17998307939,
+          "archive_bytes": 50544,
+          "archive_sha256": "df107fe2a416423128578da8238565b6ee6719ddd8b5077f3c8632b91bd97ced"
+        },
+        "continuation": {
+          "run": 52166700846,
+          "job": 161311983417,
+          "checks_passed": 92,
+          "artifact_id": 17998292468,
+          "archive_bytes": 73460,
+          "archive_sha256": "1220de1eb87c67b28aeea33d4bfed72dc9477f54393972e7902b1ffb0b93ea53"
+        },
+        "estimator": {
+          "run": 52166700453,
+          "job": 161311981189,
+          "checks_passed": 7,
+          "artifact_id": 17998751815,
+          "archive_bytes": 5882,
+          "archive_sha256": "2e36b43c92cb7c30e7a52f3d52659fe12f503c255525589efcb732e1779ae4a8"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "ff27177e39bff2b446577a4dabc845d8ee83368aea3aec974010eec0d4c75115",
+        "frontier/sequential-exchange.schema.json": "0fbdd4524b309fd584a12c3a6f2fb178b789a4bd9f00a3d4bc59ff0b7935908f",
+        "frontier/sequential_exchange.py": "bc6f1aae40c81f75d44ffa8e651fff81965c55397110ba0c33a7b93fad24adc4",
+        "frontier/voiage_sequential.rs": "e272703437b9d4c30cccd26dde381ef50049f153effca6728b34d8534a26bd7e",
+        "tests/interop/draws.schema.json": "dd750eff68244f81f4cc8db6b21b9c94ae23feb8813a8e15eb12b67d7eb14e73",
+        "tests/interop/households.py": "aa13f407676b8652745db13a17bb6424ac4e57813f3b94376d73295c70ac52b4",
+        "tests/interop/households.schema.json": "2d96e1da732af2d87affd10f62d2c5c1af3e479ba202462f92760b2f1ddd3f84",
+        "tests/test_continuation_registry.py": "fa8c0d0e02f8088b3eed6bf9c079de56715e3af72a5685495fecb8ae45ca3992",
+        "tests/test_track20_draws.py": "3fb34cde8b22edafe079595efa1cb9a3d66ffa667e629a3a6af7fef2a0953398",
+        "tests/test_workflow_contracts.py": "451e3a3b88989d889b545f9ff0161dd5224b7e99699f4d7838a02dd63ad59a40",
+        "tests/verify_track20_draws.py": "fc8a985dd42e0177a2218da55d36ee6631b16dcfea3289a4614790ccce4fb3ce"
+      }
+    },
+    {
+      "pr": 296,
+      "base": "0c14b8e4446c3fc744bfcd7e928f403973dd4b49",
+      "head": "a8920602e424c7b7526ff76afb45e7dc164ad75a",
+      "tree": "05c8257ee5a58b94a9a96fcbf33bd26c12453404",
+      "test_merge": "148e310a02e9dfc0b209f7959ff25b9da9f8cf96",
+      "main": "cdc355f286871024d6bc2841867b5f86bbdee8d2",
+      "merged_at": "2026-12-27T21:06:03Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "cohort-parity",
+        "run": 52169449733,
+        "job": 161320874413,
+        "completed_at": "2026-12-27T20:57:01Z",
+        "archive": 18000171789,
+        "archive_sha256": "015e8b880ae4d4502a1b6e86c16701dacfbabef56a1e04c2fe632a7382ba3b6a",
+        "archive_bytes": 13063,
+        "receipt_sha256": "73788fbf21906ddd4a8cb93837e4553a2132290fe5e8edbe6e018c1189c4c05e"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-ipu-20261227T210414Z",
+          "scope": "Methods",
+          "evidence": "Reproduced all 20 targets, the pooled ambiguity, 46 fits and 336 accepted member assignments. Boundary residuals 0.023346 and 0.031128 confirm that whole counts alone do not establish convergence. Matched the receipt and both hosted jobs. No material findings.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T20-IPU-EG-20261227-259",
+          "scope": "Evidence and governance",
+          "evidence": "Verified both revisions and locks. Reproduced 128 assignments, 20 pairs and four pooled allocations, both residuals, 22 stops and 24 protected populations. Matched the 2,124-byte receipt in job 161320874413 and verified continuation 161320876710. No material findings or release.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-259-210413",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified the tree, provider locks, eight source bindings, exchanges and workflow order. Reconstructed the full result from the hosted message digest, 24 populations and 22 stops. Checked archive 18000171789 and all 92 continuation checks. No material mismatch. No diary or scheduler release.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52169449745,
+          "job": 161320874710,
+          "checks_passed": 27,
+          "artifact_id": 18000316128,
+          "archive_bytes": 50557,
+          "archive_sha256": "606d380cc83dfb7cc921f7331377fc817fa6c93092eb7fcaa7c0302821c1ab1f"
+        },
+        "continuation": {
+          "run": 52169450037,
+          "job": 161320876710,
+          "checks_passed": 92,
+          "artifact_id": 17998544965,
+          "archive_bytes": 73425,
+          "archive_sha256": "475377fa44756961a90f05a86c40c275bff2e32657fa02a62ac0d43b517e33ba"
+        },
+        "estimator": {
+          "run": 52169449768,
+          "job": 161320874031,
+          "checks_passed": 7,
+          "artifact_id": 17999916747,
+          "archive_bytes": 5879,
+          "archive_sha256": "0a7f51c2c61a4a11980d913f2caa393aa52bbbe09207561d1bc06e8898c64027"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "1c42b810aa4317690a4071740c6b87d8f51d86644aeb98b74e4dec6e8f77fe50",
+        "tests/interop/households.py": "07e3f18b56f3508342268dd9f47c27e43cccd589569c2cf39bc3d5bd12bfcf9e",
+        "tests/interop/households.schema.json": "a0c0b0a9169d31b460aaadc11ad86f8a7ed47bf9fa86cad61c58599757897151",
+        "tests/test_continuation_registry.py": "9e712ed005f5a499700c6b67cab880a082ce87d4cf900709c039997382eee3ac",
+        "tests/test_track20_people.py": "a1ef08ec813e3af6bf57b7b595fce22e9f2b08574d71adcaa05ef2b4ead34358",
+        "tests/test_workflow_contracts.py": "d6c833603845b36681a1cf78311f083df793db9a26b0bc71e4eadc5241e0900b",
+        "tests/verify_track20_people.py": "476dc23352f5b91c20561566a50aaae944ea1534740366480a7683c261abb1ce"
+      }
+    },
+    {
+      "pr": 297,
+      "base": "cdc355f286871024d6bc2841867b5f86bbdee8d2",
+      "head": "1d98ed24cb3b208fb623641198a7abf8b47bc111",
+      "tree": "53ae5be12449ba25c49d2ee932c988f9ba5070fc",
+      "test_merge": "a08ce8f5794eb22b07218abdc9dcaa8d6126d277",
+      "main": "cf6168008cb409a8c9797e51c03e43fd8cdd83b6",
+      "merged_at": "2026-12-27T21:21:08Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "cohort-parity",
+        "run": 52171535987,
+        "job": 161327548307,
+        "completed_at": "2026-12-27T21:17:04Z",
+        "archive": 17999639827,
+        "archive_sha256": "a4057f97a4a49b80fde2ae5f958b5d0e3ddd63cb1ed954f45657d81171e6e614",
+        "archive_bytes": 15174,
+        "receipt_sha256": "c518ef86e6a526dbcd5a8766418ee61f52db0fc3d9de75e054a07c8cf364d4bb"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-margins-20261227T211922Z",
+          "scope": "Methods",
+          "evidence": "Reproduced 512 synthetic targets, 106 clipped zeros, equal-scale agreement and the comparison digest. Checked both single-category fitting methods, the reconstructed receipt and the two hosted jobs. No material findings.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T20-MARGINS-EG-20261227-260",
+          "scope": "Evidence and governance",
+          "evidence": "Verified the Populate revision, lock and nine source hashes. Reconstructed all 16 seeded comparisons, the 106 zero targets and the 2,020-byte receipt. Checked 161327548307 and 161327549188. No material findings. The deterministic examples establish no privacy guarantee or permission to release.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-260-211923",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified all nine source bindings, the pinned lock, typed argument order and workflow. Matched 208 calls, both paths of 64 fits, both digests and the full receipt. Checked the seven tests, 92 continuation checks and archive 17999639827. No material mismatch.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52171535993,
+          "job": 161327548401,
+          "checks_passed": 27,
+          "artifact_id": 18000243278,
+          "archive_bytes": 50552,
+          "archive_sha256": "c31ca02c371b50c486350c82197cb79ec848579908f95473dd08a1116d99e257"
+        },
+        "continuation": {
+          "run": 52171536271,
+          "job": 161327549188,
+          "checks_passed": 92,
+          "artifact_id": 18001590181,
+          "archive_bytes": 73332,
+          "archive_sha256": "938bef442694d6df0ec50c1e3f229947ab5719ca8feac6de7fc7a3d67a693d44"
+        },
+        "estimator": {
+          "run": 52171536026,
+          "job": 161327547978,
+          "checks_passed": 7,
+          "artifact_id": 18000567195,
+          "archive_bytes": 5890,
+          "archive_sha256": "ab87a49e0dc72c5d6ecb78e7d53b56607bb9f6c26faa17a1b779c7edbf51dde4"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "79adc189995848cc828f4af8de2cd303a2d12f4deaa473b80c6eda823f499802",
+        "tests/interop/households.py": "21d19eec098ce1f368592883415d7a31303c0c2edeb41c1229f64393cda14863",
+        "tests/interop/households.schema.json": "e9cd077b3b24af56247a4490ad15b74f1345e9831b0f6a539df5db63fbd5f387",
+        "tests/test_continuation_registry.py": "f1334028a7af1853755d6d0b4d20a6c518c14e99b7109130ee7953754390aa99",
+        "tests/test_track20_perturbation.py": "156a7c2dec2c63defc50315eaf911b211d2e59577c616de012ece4960d49fd99",
+        "tests/test_workflow_contracts.py": "2010ebb3eb1e259fa5fb22ec38849fe6792ee1cb002f7b1057319b18aa9f4d6b",
+        "tests/verify_track20_perturbation.py": "983267a7ff5d128887c02c4e8287b063939fd5fd7fc4484cdc0cffe03f5c7578"
+      }
+    },
+    {
+      "pr": 298,
+      "base": "cf6168008cb409a8c9797e51c03e43fd8cdd83b6",
+      "head": "186cbeeb3eeac35e6c50baca167fd62bb8caf97f",
+      "tree": "c1dba57ce6ffcbd2e7587a66f4704295b4320fbf",
+      "test_merge": "5f84bbef17f0bed9ec98c99a63a20dc209da4076",
+      "main": "1cde67cc06e0f173d041f90c14f20558cede7050",
+      "merged_at": "2026-12-27T21:42:44Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "paignia-parity",
+        "run": 52173360177,
+        "job": 161333422429,
+        "completed_at": "2026-12-27T21:28:24Z",
+        "archive": 18002215711,
+        "archive_sha256": "17a65f3030fef60af4ffbf43b5b70e58968b16f06ebd1b2820d82c972e9074d0",
+        "archive_bytes": 16380,
+        "receipt_sha256": "f97a5c15dfa900054b51630513501f503444bef6cd4c1d918e59037031538c17",
+        "paignia_consumer_receipt_sha256": "f0bd2e972ee666e9138c91cb85ec61aac25bd8d19081eddf1e36ff9189f39e73"
+      },
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-paired-games-20261227T213941Z",
+          "scope": "Methods",
+          "evidence": "Independently enumerated 90,496 profiles and 4,242 comparisons, including one retained cell per share. Reconstructed the game, query and receipt hashes. The only two reversals among the 34 draws would require unattainable equilibrium payoffs. Checked both hosted jobs and archives. No material findings.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T20-ENCLOSURES-EG-20261227-261",
+          "scope": "Evidence and governance",
+          "evidence": "Verified all 18 source bindings, provider identities, exclusions and the claim limits. Reproduced 90,496 game evaluations, 4,242 comparisons, all 204 classifications and the complete 4,132-byte receipt. Confirmed both hosted jobs and every substituted result refusal. No material findings.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-261-213941",
+          "scope": "Reproducibility and integration",
+          "evidence": "Matched the test tree and base, workflow triggers, provider locks and 18 source bindings. Reconstructed the draw hashes and complete receipt with the hosted reply digest. Checked both jobs, eight focused tests, 92 continuation checks and the archive. No material mismatch.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52173360164,
+          "job": 161333422248,
+          "checks_passed": 27,
+          "artifact_id": 18001785517,
+          "archive_bytes": 50594,
+          "archive_sha256": "d8b4ef8f75a14dba256c73010402783fd97652d24aa0768515475b14d9adb7d0"
+        },
+        "continuation": {
+          "run": 52173360625,
+          "job": 161333424238,
+          "checks_passed": 92,
+          "artifact_id": 18000964393,
+          "archive_bytes": 73410,
+          "archive_sha256": "a49c60f032b1d1c327d3b7c2485c4d3dbfde27a0a0a97466d7e6c8329bcd6be8"
+        },
+        "estimator": {
+          "run": 52173360218,
+          "job": 161333422671,
+          "checks_passed": 7,
+          "artifact_id": 18001507574,
+          "archive_bytes": 5889,
+          "archive_sha256": "5a141e57cf61477d04e117022175e576e15963823a30e024e0d7c6eabf7de619"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "ca0ad036e949b22f871e337deffe97bb216095646749b747df34218372256233",
+        "tests/test_continuation_registry.py": "56c61d3db7358830f167afd288dd4feb043d2f3737ee2623c24fc2e77403aeec",
+        "tests/test_track20_draw_enclosures.py": "5f3a4b3d120e1ebc5363576236dbe5da04d34c8fef7d6a7cd7748d058481ecc8",
+        "tests/test_workflow_contracts.py": "ce53f79d891fe9ecacf2267d45c2f48da640eb52d28557acd3e637f3bbd968ff",
+        "tests/verify_track20_draw_enclosures.py": "57f94c2e4551a06a0f083871304bcf2a106f2e528efed3be0f113770f9492011"
+      }
+    }
+  ],
+  "superseded": [
+    {
+      "pr": 295,
+      "head": "2e1d84f77f42493a07d99c8a87cdaa57f1050634",
+      "tree": "5498243a06845cd5af77ac2201acbda5631c0aaa",
+      "test_merge": "3a9df91ca9788ae3cc978a5ad9451e87cc9c616e",
+      "run": 52165504064,
+      "job": 161308123935,
+      "result": "failure",
+      "archive_id": 17998287251,
+      "archive_sha256": "8524ba4ec723743191c51213f225e90d32fe6a3950a897d4b10c0d5b64e880ed",
+      "archive_bytes": 30362,
+      "disposition": "superseded_before_panel",
+      "scope": "The hand-written positive example put the fourth interior point at b = 20, a boundary. The strict interior guard correctly refused it. Use (75, 25) to preserve the three-to-one ratio and the expected score of 500. Reject every lower and upper endpoint explicitly. No producer, worker, guard, pinned ensemble or expected score changed."
+    }
+  ],
+  "reconstructions": [
+    {
+      "pr": 295,
+      "job": 161311981376,
+      "bytes": 4898,
+      "source_count": 20,
+      "receipt_sha256": "34b9a2a9acc14296c753a70bc9d16d20b702685c7d3448cb10bc2646471950f8",
+      "results": {
+        "n": 295,
+        "job": 161311981376,
+        "head": "e7c24c4fd38bc05e70f19cc880ebcae1541c63c1",
+        "ref": "9db1f7a43adfdda31abcf81825b9b334391b7e6e",
+        "receipt": "34b9a2a9acc14296c753a70bc9d16d20b702685c7d3448cb10bc2646471950f8",
+        "manifest": "50bd5ea9769182025bf46ebc0c2fe11ee7f47f903e67006ab5af32a5a472049e",
+        "calls": "c79e3468de09cda73e4bc6c365df79b0f9c133aa94a386a95bca26567d03d587",
+        "welfare": "b077929be54e5836a91383f0218d5447874ad020d12d9d14de28b94b26c65de4",
+        "information": "6f239f053455a03493be40e5b06d38d20266e8349e11c8022b5f909ed0ed8002",
+        "request": "08383fe83ea32cb76d82ebfaf7d05ca57df7caf8da0cd298e12efba2a54df49b",
+        "reply": "65c192550cdb0ed9b6c8729a8fc2f33123cc52203d360e899b68ea7593a3a23f",
+        "refusals": [
+          3912,
+          1899
+        ],
+        "gross": [
+          "0",
+          "2337/64",
+          "1529/16"
+        ],
+        "counts": [
+          22,
+          29,
+          12,
+          14,
+          8
+        ]
+      }
+    },
+    {
+      "pr": 296,
+      "job": 161320874413,
+      "bytes": 2124,
+      "source_count": 8,
+      "receipt_sha256": "73788fbf21906ddd4a8cb93837e4553a2132290fe5e8edbe6e018c1189c4c05e",
+      "results": {
+        "n": 296,
+        "job": 161320874413,
+        "head": "a8920602e424c7b7526ff76afb45e7dc164ad75a",
+        "ref": "148e310a02e9dfc0b209f7959ff25b9da9f8cf96",
+        "receipt": "73788fbf21906ddd4a8cb93837e4553a2132290fe5e8edbe6e018c1189c4c05e",
+        "control": "8e15e124f231b1df4abdf5ccf3a1f310095a7e12571d8c1fb0fc17edff9ce180",
+        "messages": "41d99d8c98166c301cb8c5aadf473e73a552fc159c19fce03588265c761e561d",
+        "fits": 46,
+        "populations": 24,
+        "boundary": 16,
+        "extra": 6,
+        "counts": [
+          13,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "pr": 297,
+      "job": 161327548307,
+      "bytes": 2020,
+      "source_count": 9,
+      "receipt_sha256": "c518ef86e6a526dbcd5a8766418ee61f52db0fc3d9de75e054a07c8cf364d4bb",
+      "results": {
+        "n": 297,
+        "head": "1d98ed24cb3b208fb623641198a7abf8b47bc111",
+        "ref": "a08ce8f5794eb22b07218abdc9dcaa8d6126d277",
+        "job": 161327548307,
+        "messages": "3b95056eb4e0afba049dfe5cb0e2a7d60076d5ac419140f2dc27fdf02521de35",
+        "comparison": "0282a53532b22a84f8c12473db0a563398d33dedc926e27522af66a27ffc6976",
+        "clipped": 106,
+        "receipt": "c518ef86e6a526dbcd5a8766418ee61f52db0fc3d9de75e054a07c8cf364d4bb",
+        "counts": [
+          13,
+          4,
+          8,
+          7
+        ]
+      }
+    },
+    {
+      "pr": 298,
+      "job": 161333422429,
+      "bytes": 4132,
+      "source_count": 18,
+      "receipt_sha256": "f97a5c15dfa900054b51630513501f503444bef6cd4c1d918e59037031538c17",
+      "results": {
+        "n": 298,
+        "head": "186cbeeb3eeac35e6c50baca167fd62bb8caf97f",
+        "ref": "5f84bbef17f0bed9ec98c99a63a20dc209da4076",
+        "job": 161333422429,
+        "receipt": "f97a5c15dfa900054b51630513501f503444bef6cd4c1d918e59037031538c17",
+        "pairs": "97052b0db825762a0be4d93a1401b1546a12f94959da621f5093bcd8718381fe",
+        "grid": "6c2097b48d713d7bf4a5dc7a5d901a8cefd5e253b36e133a403eaca41c23cc83",
+        "reply": "412e95f5859fd0bb7756561569846034e6a951e117e78288758338223c33c304",
+        "a": [
+          64,
+          4,
+          0,
+          0
+        ],
+        "b": [
+          91,
+          43,
+          2,
+          0
+        ],
+        "counts": [
+          17,
+          6,
+          4,
+          6,
+          8
+        ]
+      }
+    }
+  ],
+  "independent_controls": {
+    "draws": {
+      "calls": "c79e3468de09cda73e4bc6c365df79b0f9c133aa94a386a95bca26567d03d587",
+      "draws": "6075698b5ff7a63454883660046573b87650d7c8a07dfe3caec545bc9de71028",
+      "held": "df1a2d94c37397df40e3f5a6b52bfdd4812519ba89c1c935e0f660ab593db09e",
+      "ipc": "7720188a2f60f90e26c9c9c23c6b7995f6df3e70de5ba06f269c93aac1a4b9bd",
+      "manifest": "50bd5ea9769182025bf46ebc0c2fe11ee7f47f903e67006ab5af32a5a472049e"
+    },
+    "positive": 4500,
+    "negative": -3058,
+    "folds": [
+      [
+        8,
+        8
+      ],
+      [
+        11,
+        5
+      ]
+    ],
+    "ordered_household_control_sha256": "8e15e124f231b1df4abdf5ccf3a1f310095a7e12571d8c1fb0fc17edff9ce180",
+    "integer_assignments": 128,
+    "pooled_assignments": 35,
+    "pooled_solutions": 4,
+    "matched_people": 336,
+    "fit_stops": 22,
+    "synthetic_fitting_targets_16ths": [
+      [
+        0,
+        64,
+        28,
+        0,
+        112,
+        40,
+        272,
+        480
+      ],
+      [
+        0,
+        32,
+        22,
+        2,
+        88,
+        84,
+        264,
+        496
+      ],
+      [
+        0,
+        16,
+        19,
+        9,
+        76,
+        106,
+        260,
+        504
+      ],
+      [
+        0,
+        64,
+        28,
+        0,
+        112,
+        40,
+        272,
+        480
+      ]
+    ],
+    "game_controls": {
+      "grids": 707,
+      "cells": 11312,
+      "corners": 90496,
+      "tests": 4242,
+      "joint_sums": 1414,
+      "pairs": 4242,
+      "labels": {
+        "1,1": 3637,
+        "1,-1": 31,
+        "-1,-1": 572,
+        "0,0": 2
+      },
+      "digest": "81d6776cd2bec5f21f0cf1930f48f95aaa500b2810ec627a3470b88ce12d8724"
+    },
+    "transfer_support": {
+      "increasing": 20,
+      "decreasing": 14,
+      "strictly_above_throughout": 30,
+      "interior_crossing_k": [
+        479,
+        484,
+        486,
+        511
+      ]
+    }
+  },
+  "stage_a_complete": false,
+  "mirror_retired": false,
+  "public_promotion_hold": true,
+  "empirical_admission": false,
+  "empirical_design_accepted": false,
+  "track_11_causal_status": "not_estimable",
+  "track_11_economic_status": "not_estimable",
+  "publication_authorised": false,
+  "care_approval": false,
+  "privacy_guarantee_claimed": false
+}
