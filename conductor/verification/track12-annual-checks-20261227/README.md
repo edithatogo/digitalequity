@@ -63,4 +63,7 @@ for item in d["attempts"]:
 ```
 
 To withdraw this record, revert the [decision](./decision.json),
-this note and the plan entry together. Preserve the earlier receipts.
+this note and both Track 12 updates together. Remove the plan entry
+and restore the previous plan wording. In `metadata.json`, remove
+`annual_report_checks` and restore the previous remaining-work text.
+Preserve the earlier receipts.
