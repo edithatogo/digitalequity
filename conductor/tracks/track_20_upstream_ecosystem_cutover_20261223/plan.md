@@ -51,12 +51,16 @@ passing interop parity receipt verified).
   `verify_track19_paignia_uogto_interop.py`.
 - [~] **Stage B (gated on Stage A):** Exercise the direct
   [Innovate consumer](../../../docs/innovate-runtime.md) across all three
-  scenarios. Retain the reference path during qualification. Complete the
+  scenarios. Keep the fixed test control during qualification. Complete the
   Paignia and UOGTO consumer separately before deciding mirror retirement.
   - [~] Exchange the 15 [Innovate calls](../../../docs/innovate-runtime.md#numerical-exchange)
     as versioned manifests and typed numerical streams. Check the bytes
     handed to and from the worker with an independent reader. Freeze a
     pre-cutover control for subsequent solver retirement.
+  - [~] Require the verified Innovate environment for predictions and
+    temporal calibration. Remove the local diffusion solvers, recheck
+    all scenarios against the frozen control, and fail closed when
+    the configured worker or control cannot be verified.
   - [~] Run the two Australian games through [pinned Paignia](../../../docs/paignia-runtime.md) solve and
     export crates. Check the released UOGTO namespace and the two complete
     enclosures, numerical certificates and annotations against the

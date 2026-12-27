@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Explicit dependency-backed innovate + Polars interoperability driver (TRACK-19-PR-1).
 
-Unlike the pure-stdlib contract test suite, this driver requires ``polars`` and
+This separate reference driver requires ``polars`` and
 the pinned sibling ``edithatogo/innovate`` package. Missing dependencies fail
 explicitly with a non-zero exit code (per AGENTS.md: missing tools, failed
 checks, and absent evidence must remain failures).
@@ -9,7 +9,9 @@ checks, and absent evidence must remain failures).
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -20,6 +22,21 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from frontier import uomo_paradox_diffusion as uomo
+
+
+CONTROL_REVISION = "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"
+CONTROL_SHA256 = "53a484307913130e7c36ed1dcdac4dec9e9ad8599ffd10fd7bce6346a0742244"
+
+
+def reference_bundle():
+    """Only the independent Python 3.15.1 control from the frozen source is admissible."""
+    path = os.environ.get("DHE_INNOVATE_REFERENCE", "")
+    if not Path(path).is_absolute() or not Path(path).is_file():
+        raise RuntimeError("a frozen control is required for the Innovate comparison")
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != CONTROL_SHA256:
+        raise RuntimeError("unexpected Innovate control digest")
+    return json.loads(raw)
 
 
 def verify_innovate_interoperability(
@@ -35,7 +52,9 @@ def verify_innovate_interoperability(
             f"'innovate' (pinned edithatogo/innovate {uomo.INNOVATE_PINNED_REVISION}): {exc}"
         ) from exc
 
-    bundle = uomo.run_uomo_paradox_pipeline(seed=seed, confidence=confidence)
+    bundle = reference_bundle()
+    if seed != bundle["seed"] or confidence != bundle["confidence"]:
+        raise ValueError("the Innovate control has a fixed seed and confidence")
     base = bundle["scenarios"]["baseline_uomo_outdoor_only"]
     reqs = base["innovate_requests"]
 

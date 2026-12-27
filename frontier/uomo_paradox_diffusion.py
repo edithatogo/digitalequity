@@ -19,9 +19,8 @@ Dec 2027 Universal Outdoor Mobile Obligation Direct-to-Device) using exact
    ``innovate`` (``calibrate_prediction_intervals``) and ``TRACK-13`` disjoint
    holdout conventions.
 
-Pure Python 3.15.1 stdlib core with optional Polars / Arrow IPC export and
-explicit ``innovate`` request envelope generation so live sibling parity can be
-verified independently by ``tests/verify_track19_innovate_interop.py``.
+A Python 3.15.1 consumer with a separate, locked Innovate worker.
+See docs/innovate-runtime.md for the required local provisioning and checks.
 
 Guardrails:
 - Australia-only (``AU``), public/open data only, ``emails_sent = 0``.
@@ -40,6 +39,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import random
 import subprocess
 import sys
@@ -271,14 +271,12 @@ def _format_quarter(time_year: float) -> str:
     return f"{year}-Q{quarter}"
 
 
-def _bass_fraction(dt: float, p: float, q: float) -> tuple[float, float]:
-    """Exact Bass cumulative fraction and right derivative matching innovate."""
-    if dt < 0.0 or p == 0.0:
-        return (0.0, 0.0)
-    decay = math.exp(-(p + q) * dt)
-    frac = p * (-math.expm1(-(p + q) * dt)) / (p + q * decay)
-    rate = (p + q * frac) * (1.0 - frac)
-    return (frac, rate)
+def _resolve_evaluator(evaluator: Evaluator | None) -> Evaluator:
+    if evaluator is not None:
+        return evaluator
+    path = Path(os.environ.get("DHE_INNOVATE_ROOT", ""))
+    require(path.is_absolute(), "set DHE_INNOVATE_ROOT to an absolute Innovate checkout or use --innovate-root")
+    return innovate_provider(path)
 
 
 def predict_norton_bass(
@@ -290,7 +288,7 @@ def predict_norton_bass(
     variant: str = "successive_generations",
     innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
-    """Exact mirror of ``innovate`` ``norton_bass`` (``successive_generations``)."""
+    """Validate inputs and call Innovate for ``norton_bass`` (``successive_generations``)."""
     times = _validate_time_grid(time)
     require(
         isinstance(n_generations, int) and 1 <= n_generations <= 32,
@@ -322,48 +320,17 @@ def predict_norton_bass(
         set(parameters.keys()) == expected_keys,
         "parameters must contain exactly p_i, q_i, m_i for 1..=n_generations",
     )
-    triples: list[tuple[float, float, float]] = []
     for i in range(1, n_generations + 1):
         p_i = _finite_float(parameters[f"p{i}"], f"p{i}")
         q_i = _finite_float(parameters[f"q{i}"], f"q{i}")
         m_i = _finite_float(parameters[f"m{i}"], f"m{i}")
         require(p_i >= 0.0 and q_i >= 0.0, f"p{i}/q{i} must be nonnegative")
         require(m_i > 0.0, f"m{i} must be positive")
-        triples.append((p_i, q_i, m_i))
 
-    if innovate_evaluator is not None:
-        rows, rates = _predict_native(
-            innovate_evaluator, "norton_bass", times, parameters,
-            {"n_generations": n_generations, "variant": variant, "launch_times": launches}, n_generations,
-        )
-    else:
-        rows: list[list[float]] = []
-        rates: list[list[float]] = []
-        for t in times:
-            quantities: list[tuple[float, float, float]] = []
-            for (p_i, q_i, m_i), launch in zip(triples, launches, strict=True):
-                frac, frac_rate = _bass_fraction(t - launch, p_i, q_i)
-                quantities.append((frac, frac_rate, m_i))
-
-            levels: list[float] = []
-            derivs: list[float] = []
-            inherited = 0.0
-            inherited_rate = 0.0
-            for g, (frac, frac_rate, m_i) in enumerate(quantities):
-                level = frac * (m_i + inherited)
-                rate = frac_rate * (m_i + inherited) + frac * inherited_rate
-                next_frac, next_rate = (
-                    (quantities[g + 1][0], quantities[g + 1][1])
-                    if g + 1 < n_generations
-                    else (0.0, 0.0)
-                )
-                levels.append(level * (1.0 - next_frac))
-                derivs.append(rate * (1.0 - next_frac) - level * next_rate)
-                inherited = level
-                inherited_rate = rate
-            rows.append(levels)
-            rates.append(derivs)
-
+    rows, rates = _predict_native(
+        _resolve_evaluator(innovate_evaluator), "norton_bass", times, parameters,
+        {"n_generations": n_generations, "variant": variant, "launch_times": launches}, n_generations,
+    )
     return {
         "model_key": "norton_bass",
         "model_name": "NortonBassModel",
@@ -380,47 +347,6 @@ def predict_norton_bass(
     }
 
 
-def _rk4_integrate(
-    grid: list[float],
-    origin: float,
-    initial: list[float],
-    rhs: Any,
-    *,
-    max_step: float = 0.01,
-) -> list[list[float]]:
-    """Deterministic RK4 ODE integrator matching innovate competitive models."""
-    require(origin <= grid[0], "time precedes initial_time")
-    state = list(initial)
-    cur_t = origin
-    out: list[list[float]] = []
-
-    for target_t in grid:
-        if target_t > cur_t:
-            span = target_t - cur_t
-            n_steps = max(1, math.ceil(span / max_step))
-            h = span / n_steps
-            for step in range(n_steps):
-                t_i = cur_t + step * h
-                k1 = rhs(t_i, state)
-                s2 = [y + 0.5 * h * d for y, d in zip(state, k1, strict=True)]
-                k2 = rhs(t_i + 0.5 * h, s2)
-                s3 = [y + 0.5 * h * d for y, d in zip(state, k2, strict=True)]
-                k3 = rhs(t_i + 0.5 * h, s3)
-                s4 = [y + h * d for y, d in zip(state, k3, strict=True)]
-                k4 = rhs(t_i + h, s4)
-                state = [
-                    y + (h / 6.0) * (a + 2.0 * b + 2.0 * c + d)
-                    for y, a, b, c, d in zip(state, k1, k2, k3, k4, strict=True)
-                ]
-                require(
-                    all(math.isfinite(v) for v in state),
-                    "ODE state exceeded finite numerical domain",
-                )
-            cur_t = target_t
-        out.append(list(state))
-    return out
-
-
 def predict_complementary_goods(
     time: list[float],
     parameters: dict[str, float],
@@ -429,7 +355,7 @@ def predict_complementary_goods(
     initial_time: float = 0.0,
     innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
-    """Exact mirror of ``innovate`` ``complementary_goods`` ODE."""
+    """Validate inputs and call Innovate for ``complementary_goods`` ODE."""
     times = _validate_time_grid(time)
     origin = _finite_float(initial_time, "initial_time")
     require(0.0 <= origin <= times[0], "initial_time must be nonnegative and precede the time grid")
@@ -456,20 +382,10 @@ def predict_complementary_goods(
         "complementary_goods parameters must be nonnegative",
     )
 
-    def rhs(_t: float, y: list[float]) -> list[float]:
-        return [
-            k1 * y[0] * (1.0 - y[0]) + c1 * y[0] * y[1],
-            k2 * y[1] * (1.0 - y[1]) + c2 * y[0] * y[1],
-        ]
-
-    if innovate_evaluator is not None:
-        rows, rates = _predict_native(
-            innovate_evaluator, "complementary_goods", times, parameters,
-            {"initial_time": origin, "initial_values": init}, 2,
-        )
-    else:
-        rows = _rk4_integrate(times, origin, init, rhs)
-        rates = [rhs(t, row) for t, row in zip(times, rows, strict=True)]
+    rows, rates = _predict_native(
+        _resolve_evaluator(innovate_evaluator), "complementary_goods", times, parameters,
+        {"initial_time": origin, "initial_values": init}, 2,
+    )
     return {
         "model_key": "complementary_goods",
         "model_name": "ComplementaryGoodsModel",
@@ -494,7 +410,7 @@ def predict_multi_product(
     initial_time: float = 0.0,
     innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
-    """Exact mirror of ``innovate`` ``multi_product`` competitive diffusion ODE."""
+    """Validate inputs and call Innovate for ``multi_product`` competitive diffusion ODE."""
     times = _validate_time_grid(time)
     origin = _finite_float(initial_time, "initial_time")
     require(0.0 <= origin <= times[0], "initial_time must be nonnegative and precede the time grid")
@@ -535,35 +451,14 @@ def predict_multi_product(
     ]
     require(all(v >= 0.0 for v in p_vec + q_vec), "p_i and q_i must be nonnegative")
     require(all(v > 0.0 for v in m_vec), "m_i must be positive")
-    alphas: list[list[float]] = []
-    for i in range(1, n_products + 1):
-        row_a: list[float] = []
-        for j in range(1, n_products + 1):
-            if i == j:
-                row_a.append(0.0)
-            else:
-                a_ij = _finite_float(parameters[f"alpha_{i}_{j}"], f"alpha_{i}_{j}")
-                require(a_ij >= 0.0, f"alpha_{i}_{j} must be nonnegative")
-                row_a.append(a_ij)
-        alphas.append(row_a)
+    for key in expected:
+        if key.startswith("alpha_"):
+            require(_finite_float(parameters[key], key) >= 0.0, f"{key} must be nonnegative")
 
-    def rhs(_t: float, y: list[float]) -> list[float]:
-        derivs: list[float] = []
-        for i in range(n_products):
-            inter = sum(alphas[i][j] * y[j] for j in range(n_products) if j != i)
-            derivs.append(
-                (p_vec[i] + q_vec[i] * y[i] / m_vec[i]) * (m_vec[i] - y[i] - inter)
-            )
-        return derivs
-
-    if innovate_evaluator is not None:
-        rows, rates = _predict_native(
-            innovate_evaluator, "multi_product", times, parameters,
-            {"n_products": n_products, "initial_time": origin, "initial_values": init}, n_products,
-        )
-    else:
-        rows = _rk4_integrate(times, origin, init, rhs)
-        rates = [rhs(t, row) for t, row in zip(times, rows, strict=True)]
+    rows, rates = _predict_native(
+        _resolve_evaluator(innovate_evaluator), "multi_product", times, parameters,
+        {"n_products": n_products, "initial_time": origin, "initial_values": init}, n_products,
+    )
     return {
         "model_key": "multi_product",
         "model_name": "MultiProductDiffusionModel",
@@ -591,7 +486,7 @@ def calibrate_split_conformal(
     block_ids: list[str] | None = None,
     innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
-    """Exact mirror of ``innovate`` ``calibrate_prediction_intervals`` (``split_conformal``).
+    """Validate inputs and call Innovate for ``calibrate_prediction_intervals`` (``split_conformal``).
 
     Also enforces ``TRACK-13`` disjoint block holdout conventions when
     ``block_ids`` are supplied so no calibration block leaks into evaluation.
@@ -648,46 +543,41 @@ def calibrate_split_conformal(
         rank <= len(cal_scores),
         "too few calibration rows for a finite interval at this confidence",
     )
-    block_metadata = {}
-    if innovate_evaluator is None:
-        width = cal_scores[rank - 1]
-        lower = [p - width for p in pred]
-        upper = [p + width for p in pred]
-    else:
-        require(times[cal_indices[-1]] < times[eval_indices[0]], "overlapping temporal holdout")
-        block_metadata = {"temporal_block_holdout": True,
-                          "calibration_end_time": times[cal_indices[-1]],
-                          "holdout_start_time": times[eval_indices[0]]}
-        payload = {"method": "split_conformal", "confidence": conf, "time": times,
-                   "observed": obs, "predicted": pred, "holdout": mask,
-                   "assumptions": list(assumptions or []), "temporal_block_holdout": True}
-        answer = innovate_evaluator({"operation": "calibrate_prediction_intervals",
-                                     "payload": json.loads(json.dumps(payload, allow_nan=False))})
-        require(isinstance(answer, dict) and answer.get("workflow") == "uncertainty_calibration"
-                and answer.get("backend") == "cpu" and _validate_time_grid(answer.get("time")) == times
-                and isinstance(answer.get("mean"), list)
-                and [_finite_float(x, "native mean") for x in answer["mean"]] == pred,
-                "invalid native calibration support")
-        metadata = answer.get("metadata")
-        require(isinstance(metadata, dict) and metadata.get("method") == "split_conformal"
-                and metadata.get("confidence") == conf
-                and metadata.get("assumptions") == payload["assumptions"]
-                and metadata.get("temporal_block_holdout") is True
-                and all(_finite_float(metadata.get(key), key) == block_metadata[key]
-                        for key in ("calibration_end_time", "holdout_start_time")),
-                "native calibration changed the holdout boundary")
-        width = _finite_float(metadata.get("interval_half_width"), "native half-width")
-        require(width == cal_scores[rank - 1],
-                "native half-width differs from calibration-only residual rank")
-        lower, upper = answer.get("lower"), answer.get("upper")
-        require(all(isinstance(values, list) and len(values) == n for values in (lower, upper)),
-                "invalid native interval support")
-        # Both endpoints are single binary64 operations. Even one ULP can
-        # change inclusion at a closed endpoint, including a singleton.
-        for lo, p, hi in zip(lower, pred, upper, strict=True):
-            require(_finite_float(lo, "lower") == p - width
-                    and _finite_float(hi, "upper") == p + width and lo <= p <= hi,
-                    "invalid native interval")
+    require(times[cal_indices[-1]] < times[eval_indices[0]], "overlapping temporal holdout")
+    block_metadata = {"temporal_block_holdout": True,
+                      "calibration_end_time": times[cal_indices[-1]],
+                      "holdout_start_time": times[eval_indices[0]]}
+    payload = {"method": "split_conformal", "confidence": conf, "time": times,
+               "observed": obs, "predicted": pred, "holdout": mask,
+               "assumptions": list(assumptions or []), "temporal_block_holdout": True}
+    evaluate = _resolve_evaluator(innovate_evaluator)
+    answer = evaluate({"operation": "calibrate_prediction_intervals",
+                       "payload": json.loads(json.dumps(payload, allow_nan=False))})
+    require(isinstance(answer, dict) and answer.get("workflow") == "uncertainty_calibration"
+            and answer.get("backend") == "cpu" and _validate_time_grid(answer.get("time")) == times
+            and isinstance(answer.get("mean"), list)
+            and [_finite_float(x, "native mean") for x in answer["mean"]] == pred,
+            "invalid native calibration support")
+    metadata = answer.get("metadata")
+    require(isinstance(metadata, dict) and metadata.get("method") == "split_conformal"
+            and metadata.get("confidence") == conf
+            and metadata.get("assumptions") == payload["assumptions"]
+            and metadata.get("temporal_block_holdout") is True
+            and all(_finite_float(metadata.get(key), key) == block_metadata[key]
+                    for key in ("calibration_end_time", "holdout_start_time")),
+            "native calibration changed the holdout boundary")
+    width = _finite_float(metadata.get("interval_half_width"), "native half-width")
+    require(width == cal_scores[rank - 1],
+            "native half-width differs from calibration-only residual rank")
+    lower, upper = answer.get("lower"), answer.get("upper")
+    require(all(isinstance(values, list) and len(values) == n for values in (lower, upper)),
+            "invalid native interval support")
+    # Both endpoints are single binary64 operations. Even one ULP can
+    # change inclusion at a closed endpoint, including a singleton.
+    for lo, p, hi in zip(lower, pred, upper, strict=True):
+        require(_finite_float(lo, "lower") == p - width
+                and _finite_float(hi, "upper") == p + width and lo <= p <= hi,
+                "invalid native interval")
     covered = [lo <= a <= hi for lo, a, hi in zip(lower, obs, upper, strict=True)]
     coverage = sum(covered) / n
     holdout_coverage = sum(covered[i] for i in eval_indices) / len(eval_indices)
@@ -993,6 +883,7 @@ def run_uomo_paradox_scenario(
     require(bool(scenario_id), "scenario_id is required")
     time_grid = _validate_time_grid(config["time"])
 
+    innovate_evaluator = _resolve_evaluator(innovate_evaluator)
     nb_cfg = config["norton_bass"]
     nb = predict_norton_bass(
         time_grid,
@@ -1143,9 +1034,7 @@ def run_uomo_paradox_scenario(
     end_row = trajectory_rows[end_idx]
 
     return {
-        **({"innovate_execution": {"mode": "explicit_innovate_evaluator",
-                                    "formal_empirical_calibration": False}}
-           if innovate_evaluator is not None else {}),
+        "innovate_execution": {"mode": "explicit_innovate_evaluator", "formal_empirical_calibration": False},
         "scenario_id": scenario_id,
         "label": str(config.get("label") or scenario_id),
         "seed": seed,
@@ -1223,7 +1112,7 @@ def run_uomo_paradox_scenario(
                     "confidence": confidence,
                     "method": "split_conformal",
                     "assumptions": conformal["metadata"]["assumptions"],
-                    **({"temporal_block_holdout": True} if innovate_evaluator is not None else {}),
+                    "temporal_block_holdout": True,
                 },
             },
         },
@@ -1299,6 +1188,7 @@ def run_uomo_paradox_pipeline(
     governance = evaluate_strata_governance(
         strata, care_governance_receipt=care_governance_receipt
     )
+    innovate_evaluator = _resolve_evaluator(innovate_evaluator)
     configs = default_uomo_scenario_configs()
     scenarios: dict[str, dict[str, Any]] = {}
     all_rows: list[dict[str, Any]] = []
