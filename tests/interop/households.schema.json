@@ -88,6 +88,7 @@
             "synthesize_credal_ensemble_json",
             "synthesize_ipf_json",
             "synthesize_ipu_json",
+            "perturb_marginals_laplace_json",
             "synthesize_ipf_columnar_json",
             "integerize_trs_json"
           ]
