@@ -11,7 +11,7 @@
     ".github/opengrep-reviewed-findings.json": "2a25229413769fc9cf6c4d8387ddef4d3a1e27128829a4f6817042fe9a1a963c",
     ".github/workflows/publish-hf.yml": "7e13adbae23dc4937cc1dbbb989b2c53f753faca3f7de7484c08ceaac82155e5",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
-    ".github/workflows/track20-dapane-discount-receiving.yml": "1430dacc1f4135ba86e5f8377d91d1ef386de2ff318a88b47829986b3dde831e",
+    ".github/workflows/track20-dapane-discount-receiving.yml": "a4f019dc0f9fc160757914d9018227360925e259611a3784f92e7d3ce32b67a9",
     ".github/workflows/track21-silver-qualification.yml": "f13ecc550645b37d1a2678df5572ce03e446c81eb40e8247648d5b28574ee4ba",
     "conductor/protocols/continuation-20261218-source-lock.json": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
     "conductor/protocols/hf-raw-archive-intake-20261223.json": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",

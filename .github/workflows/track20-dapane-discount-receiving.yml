@@ -356,6 +356,7 @@ jobs:
           python -I -B tests/verify_track20_cohort.py --wheel-pins > "$RUNNER_TEMP/cohort-wheels.txt"
           python -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/cohort-wheels.txt"
           python -I -B tests/test_track20_households.py -v
+          python -I -B tests/test_track20_dispatch.py -v
           echo "7aef255e334c6f53b0654fad07bcf4e6420eef982eb7aa534d756430684824e2  .providers/populate/Cargo.lock" | sha256sum -c -
           echo "0c2cfafcba21e7170a0bd9707b98b189290e836d6b61180a3d1135c0ef53020c  .providers/Syspop/Cargo.lock" | sha256sum -c -
           rustup toolchain install 1.100.1 --profile minimal
