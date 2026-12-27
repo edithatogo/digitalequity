@@ -45,6 +45,10 @@ on:
       - 'src/tabular/**'
       - 'tests/verify_track21_adii_tabular.py'
       - 'tools/medallion_python.py'
+      - 'tools/prepare_medallion_registration.py'
+      - 'tests/test_prepare_medallion_registration.py'
+      - 'conductor/verification/track-21-20261223/medallion-registration-handoff.json'
+      - 'conductor/verification/public-replay-20261226/actions.json'
       - 'tools/regional_equity.py'
       - 'tests/test_adii_context.py'
       - 'conductor/protocols/continuation-20261218-source-lock.json'
@@ -221,6 +225,13 @@ jobs:
             --abs "$input/abs" --adii "$input/adii" \
             --expected-release-sha256 3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2 \
             > "$evidence/native-support-readback.json"
+      - name: Compare the public handoff with the aggregate readback
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/track21-silver-evidence"
+          python -I -B tools/prepare_medallion_registration.py --check-public-readback "$evidence/native-support-readback.json" \
+            > "$evidence/registration-readback.json"
       - name: Build the locked tabular feature and compare synthetic Arrow and Parquet results
         env:
           CARGO_BUILD_JOBS: '2'

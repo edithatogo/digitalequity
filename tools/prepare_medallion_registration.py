@@ -4,12 +4,15 @@
 Real retained-file verification takes place only in GitHub Actions. The
 native medallion snapshot/verify commands remain the receiving authority.
 This tool does not download, analyse, copy or publish datasets.
+For an aggregate-only comparison use --check-public-readback FILE alone.
 """
 
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import copy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -20,9 +23,111 @@ ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
 
-from tools import medallion_python as adapter
+from tools import medallion_python as adapter, track07_release
 
 PACKET = ROOT / "conductor/verification/track-21-20261223/medallion-registration-handoff.json"
+PUBLIC_RELEASE = ROOT / "conductor/verification/continuation-20261218/sources/track07-public-releases.json"
+PAIRED_RUNS = ROOT / "conductor/verification/public-replay-20261226/actions.json"
+PACKET_PIN = "874f1be276bbdde1e21f19b93178b95d15b5510975bc8b6b58ecba0003660d2a"
+RELEASE_PIN = "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
+RUNS_PIN = "b2ec3422300cfbc6b6cf555b26c236c91f917a3df20df47033c37e082dfc9d13"
+REPLAY_IDS = (51923862354, 51924286080)
+READBACK = "native-support-readback.json"
+
+
+def pinned_summary(path, digest):
+    """Parse the same bounded bytes whose digest was checked."""
+    local = adapter.local_path(ROOT, str(path.absolute()))
+    with local.open("rb") as stream:
+        raw = stream.read(8 * 1024 * 1024 + 1)
+    require(len(raw) <= 8 * 1024 * 1024 and hashlib.sha256(raw).hexdigest() == digest,
+            "unrecognised public evidence")
+    return json.loads(raw)
+
+
+def reconcile_public(groups, editions):
+    """Match every path, including separate paths with identical content."""
+    kinds = ("abs", "adii")
+    require(set(editions) == set(kinds) and [r["kind"] for r in groups] == list(kinds),
+            "different public editions")
+    roles = {}
+    all_hashes, candidates = [], []
+    releases = []
+    for group in groups:
+        kind = group["kind"]
+        edition = editions[kind]
+        identity = {key: edition[key] for key in ("repository", "revision", "license")}
+        require(all(group[key] == value for key, value in identity.items()), "different edition identity")
+        rows = track07_release.inventory(kind, edition)
+        files = group["files"]
+        require(len(files) == len(rows) and {file["path"] for file in files} == set(rows),
+                "missing or repeated release path")
+        counts = Counter()
+        for file in files:
+            name = file["path"]
+            if name == "data/jurisdiction_reconciliation_2021.csv":
+                purpose = "reconciliation_evidence"
+            elif name.endswith((".csv", ".csv.gz")):
+                purpose = "materialised_derivative"
+            else:
+                purpose = "supporting_evidence"
+            layer = "silver" if purpose == "materialised_derivative" else None
+            require(type(file["bytes"]) is int and file == {
+                **rows[name], "purpose": purpose, "candidate_layer": layer},
+                "file identity or purpose differs")
+            counts[purpose] += 1
+            all_hashes.append(file["sha256"])
+            if layer:
+                candidates.append(file["sha256"])
+        releases.append({**identity, "paths": len(files)})
+        roles[kind] = dict(counts)
+    return {
+        "roles": roles, "releases": releases,
+        "paths": len(all_hashes), "distinct_file_digests": len(set(all_hashes)),
+        "candidate_files": len(candidates), "distinct_candidate_digests": len(set(candidates)),
+        "originals_verified": False, "producer_closure_verified": False,
+        "catalogue_registration": False, "native_dhe_qualification": False,
+        "scientific_admission_granted": False, "publication_authorised": False,
+        "adii_sa3_allocation": False, "cross_vintage_allocation": False,
+        "spatial_geometry_qualified": False,
+    }
+
+
+def public_plan():
+    packet = pinned_summary(PACKET, PACKET_PIN)
+    inventory = pinned_summary(PUBLIC_RELEASE, RELEASE_PIN)
+    witnesses = pinned_summary(PAIRED_RUNS, RUNS_PIN)
+    records = [run for run in witnesses["runs"] if run["run_id"] in REPLAY_IDS]
+    require(witnesses["event"] == "workflow_dispatch" and witnesses["ref"] == "refs/heads/main"
+            and tuple(r["run_id"] for r in records) == REPLAY_IDS
+            and all(r["conclusion"] == "success" for r in records), "missing trusted observations")
+    first, second = (r["receipts_sha256"][READBACK] for r in records)
+    require(first == second, "public readbacks disagree")
+    require(packet["public_release_receipt"] == {
+        "path": str(PUBLIC_RELEASE.relative_to(ROOT)), "sha256": RELEASE_PIN}, "release binding differs")
+    return {
+        **reconcile_public(packet["public_releases"], inventory["releases"]),
+        "schema_version": 1, "kind": "public_registration_comparison",
+        "handoff_sha256": PACKET_PIN, "release_inventory_sha256": RELEASE_PIN,
+        "comparison_runs_sha256": RUNS_PIN, "expected_readback_sha256": first,
+        "readback_matched": False,
+    }
+
+
+def check_public_readback(path):
+    result = public_plan()
+    summary = pinned_summary(path, result["expected_readback_sha256"])
+    expected = [{"repository": r["repository"], "revision": r["revision"], "files_verified": r["paths"]}
+                for r in result["releases"]]
+    require(summary["kind"] == "native_support_readback"
+            and summary["status"] == "verified_public_derivatives_and_native_support"
+            and summary["release_inventory_sha256"] == RELEASE_PIN
+            and summary["releases"] == expected
+            and all(summary[key] is False for key in (
+                "catalogue_registration", "native_dhe_qualification", "scientific_admission_granted",
+                "publication_authorised", "adii_sa3_allocation", "cross_vintage_allocation",
+                "spatial_geometry_qualified")), "unsupported readback")
+    return {**result, "readback_matched": True}
 
 
 def require(condition, message):
@@ -168,6 +273,16 @@ def prepare(base_path, base_pin, packet_pin, retained_root, health_lock_path,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    if sys.argv[1:2] == ["--check-public-readback"]:
+        parser.add_argument("--check-public-readback", type=Path, action="append", required=True)
+        args = parser.parse_args()
+        if len(args.check_public_readback) != 1:
+            parser.error("supply exactly one public readback")
+        try:
+            print(json.dumps(check_public_readback(args.check_public_readback[0]), sort_keys=True))
+        except (ValueError, KeyError, TypeError, OSError):
+            parser.error("public readback did not match the reviewed registration handoff")
+        return
     parser.add_argument("--base-inventory", type=Path, required=True)
     parser.add_argument("--base-sha256", required=True)
     parser.add_argument("--packet-sha256", required=True)

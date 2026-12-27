@@ -3,7 +3,7 @@
 Status: **candidate registration handoff, not a sealed medallion snapshot**.
 The existing Track 15 PR-6 medallion integrator owns the canonical catalogue
 and its embedded adapters; the source-intake incumbent retains acquisition
-and archive ownership. No reserved file is edited in this increment.
+and archive ownership. The comparison below extends the existing reviewed workflow.
 
 The [handoff](../conductor/verification/track-21-20261223/medallion-registration-handoff.json)
 binds the observed public Track 07 immutable release inventories and four
@@ -15,7 +15,7 @@ historically executed health/regional runs to exact file identities.
 | ADII 2024 provider-area release | 8 pinned files | Two candidate Silver data files and six supporting files; separate non-commercial/share-alike rights; no SA3 allocation |
 | FNQ/national health and regional-equity runs | Four historical receipts; 24 output files | Existing Python adapters support four Silver, 16 Gold descriptive/report and four supporting outputs; exact complete files and source closure must be materialised |
 | Mobile audit guide | Metadata-only current public edition | No analytical Bronze/Silver admission; historical five-file check refers to a different revision |
-| Track 16 batch | PR #135 | No successful physical materialisation receipt observed; do not register expected outputs |
+| Track 16 batch | [Qualification](../conductor/tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) | Synthetic checks passed. Actual public batch outputs still require source and format review. |
 | Other external native/Python run inventories | Not accessible from Git receipts alone | Enumerate actual retained manifests and assets through the existing owner |
 
 These are file references, not counts of distinct scientific datasets.
@@ -23,6 +23,44 @@ The two public releases include duplicate byte identities across paths;
 two SEIFA files also occur in the historical regional run outputs. Preserve
 each source/producer identity without treating duplicates as independent
 evidence. Do not delete or rewrite historical receipts.
+
+## Compare the two public releases
+
+The trusted [Silver workflow](../.github/workflows/track21-silver-qualification.yml)
+first runs the existing [public file checks](../tools/track07_release.py)
+and [geographical support checks](native-support-harmonisation.md).
+On a manual run of main it then compares only the aggregate readback
+with the [two earlier successful runs](../conductor/verification/public-replay-20261226/README.md).
+It adds no request to either data provider.
+
+To repeat this comparison offline with a retained aggregate receipt,
+run the following command in the approved 3.15.1 environment.
+
+```bash
+python -I -B tools/prepare_medallion_registration.py \
+  --check-public-readback "$EVIDENCE/native-support-readback.json"
+```
+
+The comparison checks the packet, the public release inventory and
+the pair of reviewed receipt digests. It verifies each path against
+the fixed Track 07 file list and assigns a role independently. The
+jurisdiction reconciliation table stays separate from the candidate
+Silver files. The 37 paths represent 36 distinct digests. Among the
+20 candidate paths there are 19 distinct digests. Keep both ABS paths
+for the duplicated population table and preserve ADII's separate
+non-commercial and share-alike conditions. Never allocate provider
+areas to SA3 on the strength of this check.
+
+A matching `registration-readback.json` means that the registration
+plan agrees with the supplied aggregate. By itself the comparison
+cannot prove a fresh download. Check the preceding job steps and exact
+checkout to establish which run produced it. On a changed digest,
+preserve the mismatch and review the new edition. Neither this
+command nor the receipt admits a dataset to the catalogue. The full
+source and producer chain, including archived licences, is still
+required. To withdraw this comparison remove its manual step, tests,
+bindings and command together. Keep the original releases, readbacks
+and inventory preparation command intact.
 
 ## Existing adapter registration
 
@@ -116,11 +154,10 @@ scientific acceptance.
    apply the existing fixed adapters or a reviewed new adapter. Never
    infer payload availability from a receipt, synthetic fixture or
    planned source list.
-4. Register the focused synthetic test
-   `tests/test_prepare_medallion_registration.py` in the existing
-   approved Actions harness. Obtain agent-panel and receiving evidence.
-   No shared workflow, catalogue implementation, historical receipt or
-   review/protection gate is modified by this handoff.
+The [existing verification harness](../tools/verify.py) now includes
+`tests/test_prepare_medallion_registration.py` in its explicit profile.
+It checks synthetic registration cases and retained metadata. It does
+not execute the real inventory preparation command.
 
 The separate source-intake and shared workflow owners remain responsible
 for their reserved paths. No acquisition, real analytical replay, dataset
