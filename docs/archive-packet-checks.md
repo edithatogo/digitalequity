@@ -4,7 +4,9 @@ The [preservation inventory](../conductor/verification/archive-inventory-2026122
 distinguishes missing readback from a verified transfer. The
 [archive workflow](../.github/workflows/publish-hf.yml) checks whether a
 publisher still serves each exact original and supporting edition.
-It neither archives nor analyses the response.
+It discards the response after checking it. Some selections also repeat
+a previously reviewed offline readback. They produce no new research
+estimates or public archive.
 
 Run the workflow manually on trusted `main`. Select one group per run.
 Allow each run to finish before requesting the next because the workflow
@@ -273,6 +275,42 @@ set of hints cannot turn a failed packet into a success. Missing hints
 cannot establish missing activity. No linked file is retrieved. To roll
 back just the label check, revert its reader additions, tests, guide and
 current digests while retaining the earlier failures.
+
+## Jasper healthcare reports
+
+Use the `jasper-health` option on trusted manual main. The
+[reader](../tools/verify_jasper_reports.py) requests three fixed public
+documents. No selection of a new URL or edition is possible. Retain
+attribution to The State of Queensland (Torres and Cape Hospital and Health
+Service), Annual Reports 2023–2024 and 2024–2025. Each declares CC BY 4.0
+International on physical page 2. The supporting catalogue is metadata
+only. Preserve the exclusions on images and third-party materials.
+
+| Annual report | Required checks |
+| --- | --- |
+| [2023–24](../conductor/verification/track-12-20261220/health-source-lock.json) | Verify both the report and its catalogue before comparing the offline care report with the earlier independently reproduced output. |
+| [2024–25](../conductor/verification/track-12-20261221/asset-disposition-lock.json) | Verify the report separately. Require the locked passages and compare the asset report with the earlier author's output. |
+
+Allow one HTTPS redirect per fixed request. Stop at the expected file
+size. Retain transport status and observed digests where available.
+A difference on one edition does not prevent a check of the other.
+Every required file must match its own lock before invoking the
+[original CLI](../tools/jasper_restoration.py) offline. For each
+matching output also run that edition's two
+[native checks](../tests/test_jasper_restoration.py). Preserve a
+difference or failed test as a failure even when the other edition
+reproduces successfully. The historical output digests cover the
+licence declaration. The terms flag requires both complete replays.
+
+The temporary PDF, catalogue, reader output and test diagnostics are
+excluded from receipts and removed with the working directories.
+Replaying the same code and Poppler reader cannot establish agreement
+with a different extraction engine. An accounting entry, a reported
+planning restriction, temporary care and helipad use do not establish
+first service, clinical capacity or restoration time. Keep CARE, research,
+redistribution and publication on hold. To withdraw, revert the selector,
+its driver and tests and the active verification bindings together. Keep
+the prior source locks and historical results unchanged.
 
 ## Jasper Landsat catalogue
 

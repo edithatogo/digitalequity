@@ -484,6 +484,10 @@
       "sha256": "7e3bfa66063a31224036dc39866e3f5043bc79e4596cdb7736410e6e7f3e4056"
     },
     {
+      "path": "tools/verify_jasper_reports.py",
+      "sha256": "6f45779e8846e73f6b9ec7f512c1328f91ae038a1ec2ccd7455b8e304c6f26a8"
+    },
+    {
       "path": "tools/verify_mbsp_inventory.py",
       "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
     },
