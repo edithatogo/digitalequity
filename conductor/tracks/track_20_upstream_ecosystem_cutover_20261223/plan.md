@@ -102,6 +102,10 @@ passing interop parity receipt verified).
     on both paths through fitting, rounding and population construction.
     Keep a protected population out of diary generation and scheduling.
     Retain both integerisation policies and all Stage A requirements.
+  - [~] Check the common eight-person fixture on merged Populate and
+    Syspop revisions. Verify counts in the held cohort before assigning
+    agents across strata in the same area. Check capacity limits and
+    keep failed fits, diaries and public promotion on hold.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.

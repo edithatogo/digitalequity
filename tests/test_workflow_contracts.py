@@ -439,6 +439,11 @@ class MaintenanceProfileTests(unittest.TestCase):
                        "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417  .providers/kairos/Cargo.lock"):
             self.assertIn(phrase, body)
         result = functions["receipt"]()
+        self.assertEqual(result["failed_fits_withheld"], 4)
+        self.assertEqual(result["household_exchange"]["calls_per_replay"], 39)
+        self.assertEqual(result["shared_areas"], dict(agents=8, households=4, protected=True,
+                                                      diary_generated=False, school_assignments=1,
+                                                      work_assignments=2, shared_assignments=3))
         self.assertFalse(result["protected_diary_generated"])
         self.assertEqual(result["kairos"]["revision"], "9cae22be79cd1eb103263bc1796fd174d6974378")
         self.assertEqual(result["kairos"]["events"], 300)
@@ -462,8 +467,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         job = spec["jobs"]["cohort-parity"]
         self.assertEqual(job["if"], spec["jobs"]["kairos-parity"]["if"])
         self.assertNotIn("permissions", job)
-        sources = {"edithatogo/populate": "677760ec781889c6d6b6b6cc4a09969dab4b9602",
-                   "edithatogo/Syspop": "1a926b52de175fbb2d93ef0aba8c5693b0475997",
+        sources = {"edithatogo/populate": "88024d12691a0284a912bd4aef2b55e8ba138593",
+                   "edithatogo/Syspop": "f6d5b84ce48a2b61ef74b899ac029022748d0435",
                    "edithatogo/kairos": "9cae22be79cd1eb103263bc1796fd174d6974378",
                    "edithatogo/dapane": "1be40cbb801e3ce589ea06f138e09b5736688f0b"}
         pins = {}

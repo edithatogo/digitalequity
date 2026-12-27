@@ -3,10 +3,10 @@
 [Track 20 PR 3](../conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md)
 tests a bounded interface between three pinned source trees and the
 [local household example](household-fitting.md). This comparison uses
-the [populate Python extension](https://github.com/edithatogo/populate/tree/677760ec781889c6d6b6b6cc4a09969dab4b9602)
-and [Syspop Python extension](https://github.com/edithatogo/Syspop/tree/1a926b52de175fbb2d93ef0aba8c5693b0475997).
+the [populate Python extension](https://github.com/edithatogo/populate/tree/88024d12691a0284a912bd4aef2b55e8ba138593)
+and [Syspop Python extension](https://github.com/edithatogo/Syspop/tree/f6d5b84ce48a2b61ef74b899ac029022748d0435).
 Both source revisions are ancestors of their repositories' main branches
-checked on 26 December 2026 UTC. Preserve the historical reference pins.
+checked on 27 December 2026 UTC. Preserve the historical reference pins.
 The two extensions use sparse hosted checkouts. The third provider is
 [the Kairos scheduler and Arrow writer](kairos-schedules.md) from
 [the merged revision](https://github.com/edithatogo/kairos/tree/9cae22be79cd1eb103263bc1796fd174d6974378).
@@ -32,10 +32,9 @@ It qualifies these projections only.
    Read back the four cells through Arrow IPC with an explicit schema.
    Validate the [versioned manifest](../tests/interop/cohort.schema.json)
    under JSON Schema 2020-12. Bind the next layer to the manifest digest.
-4. Give each cell a different synthetic partition identifier. The pinned
-   provider starts household numbering anew per stratum and includes the
-   partition in each key. Reusing a partition across strata could conflate
-   households. Check 100 unique agents in 50 two-person households, age
+4. Give each cell a different synthetic partition identifier. Keep this
+   original example unchanged for comparison across provider revisions.
+   Check 100 unique agents in 50 two-person households, age
    groups, the location types and the full three-hour diary. Facilities
    are invented, unconstrained choices within each type. No distance,
    travel, household composition or capacity calibration is implied.
@@ -82,15 +81,37 @@ The consumer projection carries no general permission to export diaries
 or to read arbitrary Syspop files. The older 603-schedule check remains
 independent.
 
+## Two age groups in each area
+
+One additional invented cohort uses shared areas on both pinned
+providers. The four joint cells are three children and one adult in
+area A, then one child and three adults in area B. Exact counts avoid
+a rounding choice here. Within each area, continue household numbering
+across the age boundary and keep two people per household. The old
+provider gave sizes 1, 1, 3 and 3. Require four distinct two-person
+households and the corresponding address keys.
+
+The test has one common facility pool. A school with zero places must
+remain unused. The other school has one place, the workplace has two,
+and the shared space has three. Require those exact assignment counts
+and preserve unmet demand as nulls. The labels do not restrict people
+to facilities in the same area. This example tests capacity and age
+eligibility only. It cannot support a travel or location estimate.
+
+Keep this cohort on hold. Assert that neither diary implementation nor
+the event bridge runs for it. Also check the four non-converged fits
+in the sparse tests. All four must withhold public promotion even
+though their inputs have no protected-strata flag.
+
 ## Typed household calls
 
-Each replay makes 36 calls to two locked providers. Ten row fits,
-ten column fits and thirteen seeded integerisations use Populate.
-Syspop builds two populations and one activity diary. An independent
-trace of the original direct calls fixes the ordered method and the
+Each replay makes 39 calls to two locked providers. Eleven row fits,
+ten column fits and fourteen seeded integerisations use Populate.
+Syspop builds three populations and one activity diary. An independent
+trace of direct calls fixes the ordered method and the
 canonical SHA-256 digests of the arguments and result of every call.
 The SHA-256 of that full sequence is
-`6a9519fb260ae9a4a6c6953f3d06cdb3ea4bb15d0acb8f4acb845c8c5f71eade`.
+`d77652861e50788395c11e602aecc31f4021a0c8bdf2d2c17a54ad6b6383bba3`.
 
 On the consumer side, each request and reply has a canonical JSON
 [manifest](../tests/interop/households.schema.json), a line feed and
@@ -142,12 +163,15 @@ offline in fresh temporary directories. Both extensions use the
 consumer interpreter. The new argument is required with
 `--provider-root`. Earlier summaries retain their historical scope.
 Require identical output and the reviewed aggregate replay digest
-`21a5be3511418ae707a2d40728e16640905e8794eb7f21e576b88e79ec44da52`.
+`57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638`.
 This digest detects change. The independent counts and diary checks
 establish the bounded behaviour. No individual rows leave memory.
 
 [Receiving](../.github/workflows/track20-dapane-discount-receiving.yml)
 retains the summary and diagnostic log, including failed attempts. A
-missing, changed or incomplete summary fails reception. To withdraw, revert
+missing, changed or incomplete summary fails reception. After exact
+byte comparison, the receipt check prints the SHA-256 of the checked
+summary so it can be matched to the job log. The digest alone does
+not prove that either simulation ran. To withdraw, revert
 this comparison, its job and bindings. Keep the local scenario and
 previous evidence. All empirical, rights and disclosure gates remain.

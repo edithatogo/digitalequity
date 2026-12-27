@@ -18,7 +18,60 @@ TRS = "integerize_trs_json"
 ROWS = {"arguments": [[1.9, 2.1, 1.9, 2.1], 42]}
 
 
+def expected_agents():
+    # Cross the age boundary within each area, including the same two-person household.
+    expected = []
+    for i in range(8):
+        area = "A" if i < 4 else "B"
+        child = i in (0, 1, 2, 4)
+        address = f"{area}:{i % 4 // 2}"
+        expected.append(dict(agent_id=i, area_id=area, age_group="child" if child else "adult",
+                             household_id="hh:"+address, school_id="school-one" if i == 0 else None,
+                             workplace_id="work-two" if i in (3, 5) else None,
+                             shared_space_id="space-three" if i < 3 else None, address_id="addr:"+address))
+    return expected
+
+
 class HouseholdBoundary(unittest.TestCase):
+    def test_nonconvergence_always_holds_promotion(self):
+        receipt = {"converged": False, "public_promotion_hold": True}
+        driver.verify_failed({"receipt": receipt})
+        for altered in ({"converged": True}, {"converged": 0}, {"public_promotion_hold": False},
+                        {"public_promotion_hold": 1}):
+            with self.subTest(altered=altered), self.assertRaises(ValueError):
+                driver.verify_failed({"receipt": receipt | altered})
+
+    def test_capacity_and_households_cross_strata(self):
+        key = "a" * 64
+
+        def population(agents):
+            # Recompute the native digest, so the checks below have to catch
+            # changed counts and assignments even when the summary agrees.
+            raw = json.dumps(agents, separators=(",", ":")).encode()
+            meta = dict(schema_version=1, medallion_layer="silver", epistemic_class="modelled_scenario",
+                        upstream_cohort_sha256=key, seed=42, agent_count=8, household_count=4,
+                        assigned_layers=["base_pop", "household", "school", "work", "shared_space", "address"],
+                        public_promotion_hold=True, output_sha256=sha256(raw).hexdigest())
+            return {"agents": agents, "manifest": meta}
+
+        good = population(expected_agents())
+        driver.verify_shared(good, key)
+        for row, field, value in ((3, "household_id", "hh:A:0"), (4, "area_id", "A"),
+                                  (1, "agent_id", True), (2, "age_group", "adult"),
+                                  (0, "school_id", "school-zero"), (1, "school_id", "school-one"),
+                                  (7, "workplace_id", "work-two"), (6, "shared_space_id", "space-three"),
+                                  (7, "address_id", "addr:A:1")):
+            with self.subTest(row=row, field=field), self.assertRaises(ValueError):
+                agents = expected_agents()
+                agents[row][field] = value
+                driver.verify_shared(population(agents), key)
+        for key_name, value in (("public_promotion_hold", False), ("household_count", 5),
+                                ("upstream_cohort_sha256", "b" * 64), ("output_sha256", "0" * 64)):
+            with self.subTest(field=key_name), self.assertRaises(ValueError):
+                changed = population(expected_agents())
+                changed["manifest"][key_name] = value
+                driver.verify_shared(changed, key)
+
     def test_native_interface_sees_the_verified_typed_arguments_only(self):
         engine, trace = Mock(), []
         engine.integerize_trs_json.return_value = "[1,2,2,3]"
