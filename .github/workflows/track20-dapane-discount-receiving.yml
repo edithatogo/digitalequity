@@ -23,6 +23,8 @@ on:
       - 'tests/verify_study03_investment.py'
       - 'tests/verify_track23_distribution.py'
       - 'tests/verify_track20_draws.py'
+      - 'tests/verify_track20_draw_enclosures.py'
+      - 'tests/test_track20_draw_enclosures.py'
       - 'tests/interop/draws.schema.json'
       - 'tests/test_track20_draws.py'
       - 'tests/test_track23_distribution.py'
@@ -490,6 +492,32 @@ jobs:
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study-timing.json" stdout \
             python -I -B tests/verify_track23_timing.py \
             --linked "$RUNNER_TEMP/track20-linked.json"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/populate
+          ref: 88024d12691a0284a912bd4aef2b55e8ba138593
+          path: .providers/populate
+          sparse-checkout: |
+            crates
+            schemas
+          persist-credentials: false
+          submodules: false
+      - name: Provision the locked Populate checkout for the game comparison
+        run: |
+          set -euo pipefail
+          test "$(git -C .providers/populate rev-parse HEAD)" = 88024d12691a0284a912bd4aef2b55e8ba138593
+          echo '7aef255e334c6f53b0654fad07bcf4e6420eef982eb7aa534d756430684824e2  .providers/populate/Cargo.lock' | sha256sum -c -
+          cargo +1.100.1 fetch --locked --manifest-path .providers/populate/Cargo.toml
+      - name: Compare paired weight draws, game bounds and welfare
+        run: |
+          set -euo pipefail
+          export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0 RUSTUP_TOOLCHAIN=1.100.1
+          export CARGO_BUILD_JOBS=2 CARGO_TARGET_DIR="$RUNNER_TEMP/draw-games-build"
+          python -I -B tests/test_track20_draw_enclosures.py -v
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-draw-enclosures.json" stdout \
+            python -I -B tests/verify_track20_draw_enclosures.py --offline \
+            --paignia .provider-paignia --uogto .provider-uogto \
+            --provider-root .providers --voiage-root .provider-voiage
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -501,6 +529,8 @@ jobs:
             ${{ runner.temp }}/track20-linked.log
             ${{ runner.temp }}/track20-study-timing.json
             ${{ runner.temp }}/track20-study-timing.log
+            ${{ runner.temp }}/track20-draw-enclosures.json
+            ${{ runner.temp }}/track20-draw-enclosures.log
           if-no-files-found: error
           retention-days: 14
 

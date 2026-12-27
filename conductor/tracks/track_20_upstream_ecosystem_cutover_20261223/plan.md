@@ -143,6 +143,10 @@ passing interop parity receipt verified).
     budget metadata and row and column fitting. Repeat with the same
     public seeds for software comparison. Keep every example on hold
     and make no privacy or disclosure guarantee.
+  - [~] Check the [population, game and welfare comparison](../../../docs/weight-enclosures.md).
+    Preserve draw identity through Paignia and Voiage. Verify joint
+    payoff support separately from the reported outer bounds. Never
+    use a protected population to form a game or welfare request.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.

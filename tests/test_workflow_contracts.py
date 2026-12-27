@@ -186,7 +186,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         for name, outputs in (
             ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03", "study07", "draws"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
-            ("paignia-parity", ["paignia-consumer", "linked", "study-timing"]),
+            ("paignia-parity", ["paignia-consumer", "linked", "study-timing", "draw-enclosures"]),
             ("kairos-parity", ["kairos-schedules"]),
             ("cohort-parity", ["cohort", "people", "perturbation", "occupancy"]),
             ("mars-parity", ["mars"]),
@@ -626,6 +626,32 @@ class MaintenanceProfileTests(unittest.TestCase):
                 receipt = root / "track20-kairos-schedules.json"
                 self.assertEqual(receipt.read_text(), output)
                 self.assertIn("driver_exit=0", receipt.with_suffix(".log").read_text())
+
+    def test_paired_weight_draws_are_compared_after_provider_provisioning(self):
+        wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        plan = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        for path in ("tests/verify_track20_draw_enclosures.py", "tests/test_track20_draw_enclosures.py",
+                     "tests/verify_track20_draws.py", "tests/interop/draws.schema.json",
+                     "frontier/paignia_*", "frontier/voiage_provider.py"):
+            self.assertIn(path, plan["on"]["pull_request"]["paths"])
+        steps = plan["jobs"]["paignia-parity"]["steps"]
+        earlier, = [s for s in steps if "tests/verify_track23_timing.py" in s.get("run", "")]
+        checkout, = [s for s in steps if s.get("with", {}).get("repository") == "edithatogo/populate"]
+        self.assertEqual(checkout["with"]["ref"], "88024d12691a0284a912bd4aef2b55e8ba138593")
+        self.assertEqual(checkout["with"]["path"], ".providers/populate")
+        self.assertEqual(checkout["with"]["persist-credentials"], "false")
+        build, = [s for s in steps if ".providers/populate/Cargo.toml" in s.get("run", "")]
+        check, = [s for s in steps if "tests/verify_track20_draw_enclosures.py" in s.get("run", "")]
+        self.assertTrue(steps.index(earlier) < steps.index(checkout) < steps.index(build) < steps.index(check))
+        for s in (checkout, build, check):
+            self.assertNotIn("if", s)
+        self.assertIn("fetch --locked --manifest-path .providers/populate/Cargo.toml", build["run"])
+        for token in ("CARGO_NET_OFFLINE=true", "python -I -B tests/test_track20_draw_enclosures.py",
+                      'record_parity.sh "$RUNNER_TEMP/track20-draw-enclosures.json" stdout',
+                      "tests/verify_track20_draw_enclosures.py --offline",
+                      "--paignia .provider-paignia --uogto .provider-uogto",
+                      "--provider-root .providers --voiage-root .provider-voiage"):
+            self.assertIn(token, check["run"])
 
     def test_charges_apply_to_the_paired_game_receipt_after_verification(self):
         wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
