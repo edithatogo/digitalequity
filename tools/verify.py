@@ -67,8 +67,12 @@ CONTINUATION_TESTS = (
     "test_jasper_power.py", "test_priority_links.py", "test_continuation_registry.py",
     "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",
     "test_study01_support.py",
+    "test_study02_joint_barriers.py",
+    "test_study03_thresholds.py",
     "test_python_wheels.py",
     "test_temporal_graph.py",
+    "test_seifa_sa2.py",
+    "test_hospital_workforce.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
@@ -267,7 +271,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
     if "continuation" in profiles:
         checks.append(locked_python("continuation", "requirements-description.txt"))
         checks += [test("continuation", name, ("continuation/python-dependencies",) if name in
-                        ("test_health_descriptive.py", "test_regional_equity.py", "test_seifa_reconciliation.py",
+                        ("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py", "test_regional_equity.py", "test_seifa_reconciliation.py",
                          "test_national_geography.py", "test_phidu_atlas.py", "test_rogs_gp.py", "test_gp_billing.py",
                          "test_abs_telehealth.py", "test_workforce_verification.py", "test_pph_feasibility.py") else ()) for name in CONTINUATION_TESTS]
     if "automation" in profiles:

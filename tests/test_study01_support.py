@@ -143,6 +143,129 @@ class PairedStudy(unittest.TestCase):
             self.assertEqual(result["all"]["joint"], "1")
 
 
+class ObservationSelection(unittest.TestCase):
+    def setUp(self):
+        from hashlib import sha256
+
+        fnq = ["30601", "30602", "30603", "30604", "30605", "31501"]
+        self.codes = fnq + [f"{i:05}" for i in range(1, 335)]
+        areas = [area(code, "Sample " + code, 1) for code in self.codes]
+        self.areas = {"national": areas, "fnq": [dict(a) for a in areas[:6]]}
+        native = []
+        for i, location in enumerate(areas):
+            for outcome in HEALTH:
+                # Two groups contain a withheld value and another contains numeric zero.
+                value = None if i in (3, 44) else str(i)
+                native.append(observation(location, outcome, value))
+        refs = [observation(None, key, national=True) for key in HEALTH]
+        for i, row in enumerate(native + refs, 1):
+            member = ("aihw-hpf-76-csv-file-2017-18-to-2023-24.csv" if row["dataset"] == "pph"
+                      else "aihw-phc-19-csv_file_2425.csv")
+            row.update(source_member=member, source_record_ordinal=i, source_physical_line_end=i+2,
+                       source_record_sha256=sha256(f"test record {i}".encode()).hexdigest(),
+                       state="Test", geographic_group="Sample")
+        self.rows = {"fnq": [dict(r) for r in native[:24] + refs], "national": native + refs}
+
+    def run_study(self):
+        from study01_health import paired_frames
+        return paired_frames(self.codes, self.areas, self.rows)
+
+    def test_mixed_input_excludes_other_units_and_preserves_two_denominators(self):
+        expected = {s: paired([a["geography_code"] for a in self.areas[s]], self.areas[s], rows)
+                    for s, rows in self.rows.items()}
+        origin = self.rows["national"][0]
+        other = [dict(origin, **changes) for changes in (
+            {"geography_type": "Publisher_SA3_group"}, {"geography_type": "RA"},
+            {"geography_type": "SEIFA"}, {"subgroup": "Females"}, {"year": "2022-23"},
+            {"measure": "population"}, {"outcome": "chronic_pph"})]
+        self.rows["national"] = reversed(self.rows["national"] + other)
+        result = self.run_study()
+        self.assertEqual(result["summaries"], expected)
+        self.assertEqual([result["summaries"][s]["all"]["frame"] for s in ("fnq", "national")], [24, 1360])
+        self.assertEqual(result["selection"]["national"],
+                         {"examined": 1371, "area": 1360, "reference": 4, "excluded": 7})
+        self.assertFalse(result["scientific_admission"])
+        self.assertFalse(result["publication_authorised"])
+
+    def test_no_reference_fallback_to_other_scopes_or_periods(self):
+        for scope in self.rows:
+            self.rows[scope].pop()
+            self.rows[scope].append(dict(self.rows[scope][-1], outcome=HEALTH[-1], year="2023-24",
+                                         source_member="aihw-phc-19-csv_file_2324.csv"))
+        result = self.run_study()
+        for scope in self.rows:
+            group = result["summaries"][scope]["outcomes"][HEALTH[-1]]
+            self.assertEqual(group["reference_issue"], "absent")
+            self.assertIsNone(group["difference"]["five_number"])
+            self.assertIsNone(group["ratio"]["five_number"])
+
+    def test_nested_cells_and_references_must_be_the_same_observations(self):
+        for index in (0, -1):
+            original = self.rows["national"][index]
+            for changes in ({"source_record_sha256": "f"*64}, {"value": "999", "source_value": "999"}):
+                self.rows["national"][index] = {**original, **changes}
+                with self.subTest(index=index, changes=changes), self.assertRaises(ValueError):
+                    self.run_study()
+            self.rows["national"][index] = original
+        fnq = self.areas["fnq"]
+        fnq[0] = area(self.codes[0], fnq[0]["geography_name"], 2)
+        with self.assertRaises(ValueError):
+            self.run_study()
+
+    def test_unknown_reference_dimension_is_not_an_absent_benchmark(self):
+        for changes in ({"measure": "per_resident"}, {"outcome": "all_services"},
+                        {"subgroup": "all"}, {"dataset": "other"}):
+            for scope in self.rows:
+                self.rows[scope][-1] = {**self.rows[scope][-1], **changes}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.run_study()
+            for scope in self.rows:
+                self.rows[scope][-1].update(measure="crude_rate_per_100", dataset="medicare",
+                                            subgroup="All persons", outcome="allied_health_attendances")
+
+    def test_source_coordinates_and_support_fail_closed(self):
+        study_row = self.rows["national"][50]
+        previous = self.rows["national"][49]
+        for changes in ({"source_member": "wrong"}, {"source_record_ordinal": True},
+                        {"source_record_ordinal": previous["source_record_ordinal"]},
+                        {"source_physical_line_end": previous["source_physical_line_end"]},
+                        {"source_physical_line_end": 1},
+                        {"source_record_sha256": previous["source_record_sha256"]},
+                        {"source_table": "Table4"}, {"subgroup": "Females"}, {"measure": "count"},
+                        {"geography_vintage": "ASGS2016"}, {"dataset": "pph"},
+                        {"source_member": "aihw-phc-19-csv_file_2324.csv"}):
+            self.rows["national"][50] = {**study_row, **changes}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.run_study()
+        self.rows["national"][50] = study_row
+        self.rows["national"].append(dict(self.rows["national"][-1]))
+        with self.assertRaises(ValueError):
+            self.run_study()
+
+    def test_invalid_frames_stop_before_reading_values_and_regional_failure_stops_national(self):
+        def forbidden():
+            raise AssertionError("premature health selection")
+            yield
+
+        national = self.rows["national"]
+        self.rows["national"] = forbidden()
+        original = self.codes
+        self.rows["fnq"], fnq = forbidden(), self.rows["fnq"]
+        for codes in (original[1:], original + ["00000"], original[:-1] + [original[-2]],
+                      ["99999"] + original[1:]):
+            self.codes = codes
+            with self.assertRaises(ValueError):
+                self.run_study()
+        self.codes = original
+        self.rows["fnq"] = fnq[1:]
+        with self.assertRaises(ValueError):
+            self.run_study()
+        self.rows["fnq"] = fnq
+        self.rows["national"] = national[:-1]
+        with self.assertRaises(ValueError):
+            self.run_study()
+
+
 class StudySupport(unittest.TestCase):
     def setUp(self):
         self.areas = [area("00001", "A", 1), area("00002", "A ", 3),

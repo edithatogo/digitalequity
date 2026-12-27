@@ -228,16 +228,16 @@ parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`.
 
 | Slice | Review contract | Prerequisites | Status and acceptance |
 | --- | --- | --- | --- |
-| TRACK-20-PR-1 | Two-stage `dapane` & `voiage` upstream cutover (no mirror removal before Stage A) | TRACK-17-PR-1, TRACK-17-PR-2 | in_progress, [Stage A parity verified](./verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json), Stage B opt-in consumers, offline references retained |
+| TRACK-20-PR-1 | Two-stage `dapane` & `voiage` upstream cutover (no mirror removal before Stage A) | TRACK-17-PR-1, TRACK-17-PR-2 | completed · [six provider routes](./verification/track20-stage-b1/README.md) |
 | TRACK-20-PR-2 | Two-stage `innovate`, `paignia` & `UOGTO` upstream cutover | TRACK-19-PR-1, TRACK-19-PR-2 | in_progress, [Stage A parity verified](./verification/track-20-20261223/pr2-stage-a-parity-complete.json), Stage B opt-in, offline references retained |
 | TRACK-20-PR-3 | Two-stage `kairos`, `populate`, `mars` & `moderndid` upstream cutover | TRACK-17-PR-3, TRACK-19-PR-3 | in_progress · [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
 | TRACK-20-PR-4 | Two-stage shared epistemic publication & governance crate extraction | TRACK-18-PR-1, TRACK-18-PR-2 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
 | TRACK-21-PR-1 | Unified `pyproject.toml` + `uv.lock` & Track 15 hash-pin admission | TRACK-15-PR-4 | in_progress · [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) |
 | TRACK-21-PR-2 | Real `TRACK-16` public AU Bronze→Silver→Gold archive execution | TRACK-16-PR-1, TRACK-16-PR-2, TRACK-16-PR-3 | in_progress · [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) · [bounded replay](./verification/public-replay-20261226/README.md) |
-| TRACK-21-PR-3 | Rust-first `dhe::tabular` pipeline & live PMTiles/DuckDB-Wasm Atlas | TRACK-18-PR-2, TRACK-21-PR-2 | in_progress · [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) |
-| TRACK-22-PR-1 | ACMA RRL/Radcomms snapshots & Ookla Open Data (non-commercial gated) | TRACK-16-PR-2 | new; [plan](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) |
+| TRACK-21-PR-3 | Rust-first `dhe::tabular` pipeline & live PMTiles/DuckDB-Wasm Atlas | TRACK-18-PR-2, TRACK-21-PR-2 | completed · [#179](./verification/atlas-execution-20261226/execution.json) · [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) |
+| TRACK-22-PR-1 | ACMA RRL/Radcomms snapshots & Ookla Open Data (non-commercial gated) | TRACK-16-PR-2 | in_progress · [plan](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) |
 | TRACK-22-PR-2 | ABS SEIFA 2021 suite, ADII/GSS, NHWDS & monthly MBS/PBS | TRACK-16-PR-3 | in_progress · [plan](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) · [bounded replay](./verification/public-replay-20261226/README.md) |
-| TRACK-22-PR-3 | AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents & RFDS/QLD ED summaries | TRACK-16-PR-1, TRACK-19-PR-3 | new; [plan](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) |
+| TRACK-22-PR-3 | AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents & RFDS/QLD ED summaries | TRACK-16-PR-1, TRACK-19-PR-3 | in_progress · [plan](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) |
 | TRACK-23-PR-1 | `BYM2` spatial smoothing & SII/RII/Kakwani/Oaxaca–Blinder decomposition | TRACK-21-PR-2, TRACK-22-PR-2 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |
 | TRACK-23-PR-2 | Continuous-dose & staggered DiD with spatial spillovers & HonestDiD/Manski | TRACK-17-PR-3, TRACK-22-PR-1, TRACK-22-PR-2 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |
 | TRACK-23-PR-3 | `N-k` network percolation & dynamic/minimax-regret VOI (`paignia`→`voiage`) | TRACK-19-PR-2, TRACK-22-PR-3 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |
@@ -252,7 +252,7 @@ require the named accepted bounded receipts. TRACK-24 is not assigned here.
 | TRACK-25-PR-1 | Protocol and novelty/feasibility review | TRACK-10-PR-3, TRACK-14-PR-3 | completed · [#151](./verification/track-25-20261226/pr1-protocol-decision.json) · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
 | TRACK-25-PR-2 | Bounded reproducible analytical snapshot | TRACK-25-PR-1 | in_progress · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) · [bounded replay](./verification/public-replay-20261226/README.md) |
 | TRACK-25-PR-3 | First manuscript and atlas release package | TRACK-25-PR-2 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
-| TRACK-25-PR-4 | Double exclusion and conditional decision portfolio | TRACK-25-PR-1, TRACK-17-PR-2 | in_progress · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
+| TRACK-25-PR-4 | Double exclusion and conditional decision portfolio | TRACK-25-PR-1, TRACK-17-PR-2 | completed · [six protocols and two exercises](./verification/track25-portfolio/README.md) |
 | TRACK-26-PR-1 | Minimal temporal graph contracts and projection | TRACK-15-PR-6 | completed · [#170](./verification/track-26-20261226/pr1-projection-decision.json) · [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
-| TRACK-26-PR-2 | Bounded graph research demonstration | TRACK-26-PR-1 | in_progress · [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
-| TRACK-26-PR-3 | Conditional hybrid retrieval benchmark and decision | TRACK-26-PR-2 | new; [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
+| TRACK-26-PR-2 | Bounded graph research demonstration | TRACK-26-PR-1 | completed · [#174](./verification/track-26-20261226/pr2-route-decision.json) · [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
+| TRACK-26-PR-3 | Conditional hybrid retrieval benchmark and decision | TRACK-26-PR-2 | completed · [#183](./verification/track-26-20261226/pr3-lookup-decision.json) · [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |

@@ -127,6 +127,8 @@ fourth Rust tier in `src/medallion.rs` yet).
   `populate`, `mars`, `moderndid`, and a shared epistemic publication crate).
   Current capabilities are removed only after upstream merge, pinned SHA, and
   passing parity receipt (Stage A).
+  [Six routes](./verification/track20-stage-b1/README.md) use Dapane
+  and Voiage by default. All six retain their scientific holds.
 - [~] **TRACK-21 — Rust-first runtime convergence, packaging, and real public-data execution** —
   [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).
   Unified `pyproject.toml` + `uv.lock`, reviewed Track 15 admission for
@@ -150,16 +152,17 @@ fourth Rust tier in `src/medallion.rs` yet).
 The [dated readiness audit](./verification/research-readiness-20261223/audit.md) is the historical baseline.
 TRACK-24 is deliberately not assigned by this change: retain the separate
 versioned-source-intake owner's pending numbering/receiving reconciliation.
-The two new tracks start planned; no previous status is changed.
+Both tracks began at the planning stage. The entries below record subsequent work.
 
 - [~] **TRACK-25 — Research execution and manuscripts** —
   [index](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md). P0 first bounded paper; P1 conditional
   study portfolio. Use existing accepted descriptions and disclosure
   receipts; no dependency on graph completion or all source families.
-- [~] **TRACK-26 — Versioned graph projection and optional hybrid retrieval** —
-  [index](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md). P1 minimal Silver projection and one
-  demonstrable network use case with TRACK-23; P2 benchmark simplest
-  retrieval baseline before adding vector or hybrid GraphRAG.
+- [x] **TRACK-26 — Versioned graph projection and optional hybrid retrieval** —
+  [index](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md).
+  [Three decisions](./verification/track-26-20261226/README.md) cover the synthetic
+  Silver projection, 64 path outcomes and 32 evidence questions. Keep SQL
+  and exact words for this fixture. Track 23 owns the outage scenarios.
 
 ## Verified continuation results
 

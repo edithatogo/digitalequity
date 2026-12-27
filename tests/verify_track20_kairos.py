@@ -16,6 +16,9 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve()
 RUST = HERE.parent / "interop" / "kairos.rs"
+DIARY = HERE.parent / "interop" / "diary.rs"
+OCCUPANCY = HERE.parent / "interop" / "occupancy.rs"
+LOCK_SHA256 = "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417"
 sys.path.insert(0, str(ROOT))
 
 from frontier import kairos_populate_fnq_twin as twin
@@ -37,7 +40,9 @@ def checked_provider(provider: Path) -> str:
     return revision
 
 
-def build(provider: Path, target: Path) -> Path:
+def build(provider: Path, target: Path, *, source=RUST) -> Path:
+    if source not in (RUST, DIARY, OCCUPANCY):
+        raise ValueError("unregistered Kairos comparison")
     env = dict(os.environ, RUSTUP_TOOLCHAIN="1.99.1", RUSTUP_AUTO_INSTALL="0",
                CARGO_TARGET_DIR=str(target), CARGO_NET_OFFLINE="true",
                CARGO_PROFILE_DEV_DEBUG="0", CARGO_INCREMENTAL="0")
@@ -47,18 +52,30 @@ def build(provider: Path, target: Path) -> Path:
 
     if run("rustc", "--version").split()[1] != "1.99.1":
         raise RuntimeError("Kairos requires rustc 1.99.1 for this qualification")
+    if digest((provider / "Cargo.lock").read_bytes()) != LOCK_SHA256:
+        raise ValueError("unexpected Kairos lock")
+    flags = ["-p", "kairo-ecs-des"]
+    libraries = {"kairo_ecs_des", "kairo_ecs_types"}
+    if source == OCCUPANCY:
+        libraries.add("polars")
+    if source in (DIARY, OCCUPANCY):
+        flags.extend(["-p", "kairo-ecs-arrow", "--features", "kairo-ecs-arrow/polars-native"])
+        libraries.add("kairo_ecs_arrow")
     log = run("cargo", "build", "--offline", "--locked", "--lib", "--jobs", "2",
-              "-p", "kairo-ecs-des", "--message-format=json")
-    binary = target / "schedule"
-    args = ["rustc", "--edition=2021", str(RUST), "-o", str(binary),
+              *flags, "--message-format=json")
+    binary = target / source.stem
+    args = ["rustc", "--edition=2021", str(source), "-o", str(binary),
             "-L", f"dependency={target / 'debug' / 'deps'}"]
     for record in map(json.loads, log.splitlines()):
         if record["reason"] != "compiler-artifact":
             continue
         name = record["target"]["name"]
-        if name in ("kairo_ecs_des", "kairo_ecs_types"):
+        if name in libraries:
+            libraries.remove(name)
             lib, = (s for s in record["filenames"] if s.endswith(".rlib"))
             args += ["--extern", f"{name}={lib}"]
+    if libraries:
+        raise ValueError("missing Kairos build artifacts")
     run(*args)
     return binary
 
@@ -130,7 +147,7 @@ def receipt(revision, cases, lock_hash, input_hash, replay_hash) -> dict:
 def check_receipt(path: Path) -> None:
     expected = receipt(
         twin.KAIROS_PINNED_REVISION, 603,
-        "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+        LOCK_SHA256,
         "54d7abcaa1199f275cc750498ea124064995a11eabb189e7d608413af94be3a5",
         "7bf6ec8419252d313ecbd6ac57d068fb4caa7750d71cb5216b725acd6ea1470d",
     )

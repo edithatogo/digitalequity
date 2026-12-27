@@ -1,6 +1,8 @@
 # TRACK-26 — Versioned graph projection and optional hybrid retrieval
 
-Status: **in_progress**. P1 projection; P2 conditional serving.
+Status: **completed** for the synthetic projection, route comparison and
+[decision to keep SQL](../../verification/track-26-20261226/README.md).
+Serving and empirical use remain outside scope.
 See the [dated audit](../../verification/research-readiness-20261223/audit.md).
 
 ## Requirements and design

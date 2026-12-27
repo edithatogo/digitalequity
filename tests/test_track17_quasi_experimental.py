@@ -36,6 +36,191 @@ EARTH_CONSTRUCTOR_PARAMS = frozenset(
 
 
 class Track17QuasiExperimentalTests(unittest.TestCase):
+    def test_mars_training_uses_withheld_interleaved_points_and_exact_hinges(self):
+        from tests import verify_track20_mars as t
+
+        rows = t.design()
+        self.assertEqual([row["id"] for row in rows], list(range(129)))
+        self.assertEqual([row["x0"] for row in rows], [(i - 64) / 32 for i in range(129)])
+        self.assertEqual(list(t.KNOTS.values()), [-1.1875, -0.625, 0, 0.625, 1.25])
+        for name, knot in t.KNOTS.items():
+            truth = [4 + (3 if r["x0"] > knot else 2) * abs(r["x0"] - knot) for r in rows]
+            self.assertEqual([r[name] for r in rows[::2]], truth[::2])
+            self.assertEqual([r[name] for r in rows[1::2]], [None] * 64)
+            spec = t.local_curve(rows, name)
+            self.assertEqual(spec["cv_metrics"]["n_rows"], 65)
+            self.assertEqual(spec["discovered_knots"], {"x0": [knot]})
+            self.assertEqual(spec["track_11_causal_status"], "not_estimable")
+            self.assertEqual(spec["track_11_economic_status"], "not_estimable")
+            result = t.check_curve(spec, knot, truth)
+            self.assertLessEqual(result["withheld_max_abs_error"], 1e-9)
+            self.assertLessEqual(result["training_max_abs_error"], 1e-9)
+            with self.assertRaises(ValueError):
+                t.check_curve(spec, knot, [truth[0], -1, *truth[2:]])
+            for key, bad in (("basis_terms", []), ("coefficients", [4., 2., 2.]),
+                             ("feature_schema", {"n_features": True, "feature_names": ["x0"]}),
+                             ("spec_version", "1.1"), ("model_type", "x")):
+                with self.subTest(field=key), self.assertRaises(ValueError):
+                    t.check_curve({**spec, key: bad}, knot, truth)
+            for field, change in (("variable_idx", False), ("knot_val", knot + 1),
+                                  ("is_right_hinge", 1), ("variable_name", "other")):
+                bad = json.loads(json.dumps(spec))
+                bad["basis_terms"][1][field] = change
+                with self.subTest(term=field), self.assertRaises(ValueError):
+                    t.check_curve(bad, knot, truth)
+
+    def test_matched_reports_still_need_the_independent_fit_recipe(self):
+        from tests import verify_track20_mars as t
+
+        # The zero-knot curve has a known constant-only residual sum of squares.
+        constant = t.qef._constant_term()
+        hinge = dict(constant, kind="hinge", variable_idx=0, variable_name="x0",
+                     parent1=constant, is_right_hinge=False, knot_val=0.,
+                     rss_score=162.0913461538462, gcv_score=2.572250366210938)
+        model = dict(spec_version="1.0", model_type="Earth", module_version=None,
+                     categorical_imputer=None, feature_schema={"feature_names": ["x0"], "n_features": 1},
+                     basis_terms=[constant, hinge, {**hinge, "is_right_hinge": True}],
+                     coefficients=[4., 2., 3.], metrics={"rss": 0., "mse": 0., "gcv": 0.},
+                     params={"allow_linear": False, "allow_missing": False, "categorical_features": [],
+                             "endspan": 1, "endspan_alpha": 0., "feature_importance_type": None,
+                             "max_degree": 1, "max_terms": 5, "minspan": 1, "minspan_alpha": 0.,
+                             "penalty": 2.})
+        t.check_fit_reports(model, model, 0.)
+        for path, value in [
+            (("params", "max_degree"), True), (("params", "max_terms"), 50),
+            (("params", "allow_linear"), True), (("params", "minspan"), None),
+            (("params", "penalty"), 100.), (("params", "penalty"), "None"),
+            (("params", "claim"), False), (("metrics",), None), (("metrics", "rss"), -1.),
+            (("metrics", "gcv"), 0), (("metrics", "mse"), "bogus"), (("metrics", "rss"), 1e-19),
+            (("metrics", "extra"), 0.), (("coefficients", 0), 4),
+            (("basis_terms", 0, "rss_score"), False), (("basis_terms", 2, "parent1", "gcv_score"), False),
+            (("basis_terms", 1, "parent1"), None), (("basis_terms", 1, "gcv_score"), 0.),
+            (("basis_terms", 2, "rss_score"), "delete"), (("basis_terms", 2, "x"), 0.),
+        ]:
+            other = json.loads(json.dumps(model))
+            container = other
+            for key in path[:-1]:
+                container = container[key]
+            if value == "delete":
+                del container[path[-1]]
+            else:
+                container[path[-1]] = value
+            with self.subTest(path=path, value=value), self.assertRaises(ValueError):
+                t.check_fit_reports(other, other, 0.)
+
+        # Compare the adjacent representable values bracketing each
+        # exact decimal threshold, not a rounded product of floats.
+        import math
+        from fractions import Fraction
+
+        underflow = {**model, "metrics": {"rss": math.ulp(0.), "mse": 0., "gcv": 0.}}
+        with self.assertRaises(ValueError):
+            t.check_fit_reports(underflow, underflow, 0.)
+
+        for key in ("rss", "mse", "gcv"):
+            bound = Fraction(65 if key == "rss" else 1, 10**18)
+            low = float(bound)
+            if low > bound:
+                low = math.nextafter(low, 0.)
+            high = math.nextafter(low, math.inf)
+            self.assertTrue(low < bound < high)
+            metrics = dict(rss=65e-18, mse=math.nextafter(1e-18, 0.), gcv=0.)
+            low_report = {**model, "metrics": {**metrics, key: low}}
+            high_report = {**model, "metrics": {**metrics, key: high}}
+            t.check_fit_reports(low_report, low_report, 0.)
+            with self.subTest(above=key), self.assertRaises(ValueError):
+                t.check_fit_reports(high_report, high_report, 0.)
+
+        outside = 4. + 1e-9
+        inside = math.nextafter(outside, 4.)
+        good = {**model, "coefficients": [inside, 2. - 1e-11, 3. - 1e-11]}
+        bad = {**model, "coefficients": [outside, 2. - 1e-11, 3. - 1e-11]}
+        for left, right in ((bad, good), (good, bad)):
+            with self.assertRaises(ValueError):
+                t.check_fit_reports(left, right, 0.)
+
+    def test_training_request_requires_the_reviewed_table_even_if_relabelled(self):
+        from tests import verify_track20_mars as t
+
+        schema = json.loads(t.FIT_SCHEMA.read_bytes())
+        self.assertEqual(schema["then"]["properties"]["ipc_sha256"],
+                         {"const": "3f28441f1ae50573bacc6ec51f0729d1f52150c11c6a7473454fce3ab4b2c258"})
+        self.assertEqual(schema["if"]["properties"], {"role": {"const": "request"}})
+
+    def test_export_may_only_move_fitted_weights_and_scores_by_one_binary64_step(self):
+        from math import inf, nan, nextafter
+        from tests import verify_track20_mars as t
+
+        adjacent = nextafter(1., inf)
+        for key, template in (("coefficients", lambda v: [v]), ("metrics", lambda v: {"rss": v}),
+                              ("basis_terms", lambda v: [{"gcv_score": v, "knot_val": 3.}])):
+            old = {key: template(1.)}
+            self.assertEqual(t.export_steps(old, old), 0)
+            self.assertEqual(t.export_steps(old, {key: template(adjacent)}), 1)
+            for value in (True, 1, None, nextafter(adjacent, inf), nan, inf):
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    t.export_steps(old, {key: template(value)})
+        for left, right in (({"params": {"penalty": 1.}}, {"params": {"penalty": adjacent}}),
+                            ({"basis_terms": [{"knot_val": 1.}]}, {"basis_terms": [{"knot_val": adjacent}]}),
+                            ({"metrics": {"mse": 1.}}, {"metrics": {"rss": 1.}}),
+                            ({"coefficients": [3.]}, {"coefficients": [3., 2.]})):
+            with self.subTest(left=left), self.assertRaises(ValueError):
+                t.export_steps(left, right)
+
+    def test_synthetic_transfer_has_an_independent_rational_oracle_and_retains_holds(self):
+        from tests import verify_track20_mars as transfer
+
+        rows, cases = transfer.panel()
+        self.assertEqual(len(rows), 115)
+        self.assertEqual(set(cases), {"fitted", "split", "interaction"})
+        self.assertTrue(all(set(r) == set(transfer.FEATURES) for r in rows))
+        for name, spec in cases.items():
+            expected = transfer.oracle(spec, rows)
+            self.assertEqual(len(expected), 115)
+            transfer.compare(qef.predict_mars_model_spec(spec, rows), expected)
+            for i, row in enumerate(rows):
+                x, y = row["drive_time"], row["irsd"]
+                if name == "interaction":
+                    self.assertAlmostEqual(expected[i], 10 + .05 * max(0, x - 40) * max(0, 1000 - y))
+                if name == "split":
+                    self.assertAlmostEqual(expected[i], 4 + max(0, 40 - x) / 2 - max(0, x - 40) / 4)
+            for key, bad in [("track_11_causal_status", "ok"), ("epistemic_class", "observed"),
+                             ("empirical_design_accepted", True), ("icer", 0), ("emails_sent", False),
+                             ("ecological_inference_caveat", False), ("mars_pinned_revision", "x"),
+                             ("coefficients", [1]), ("feature_schema", {"feature_names": ["irsd"]})]:
+                with self.subTest(name=name, key=key), self.assertRaises(ValueError):
+                    transfer.oracle({**spec, key: bad}, rows)
+
+    def test_model_round_trip_rejects_substitution_and_invalid_prediction_vectors(self):
+        from tests import verify_track20_mars as transfer
+
+        rows, cases = transfer.panel()
+        spec = cases["split"]
+        returned = {**{k: spec[k] for k in transfer.PREDICTIVE}, "module_version": None}
+        transfer.check_export(spec, returned)
+        # Keep the complete shape while changing just one predictive value.
+        for key, val in [("coefficients", [4., .5, -.5]), ("basis_terms", []),
+                         ("spec_version", "1.1"), ("feature_schema", None),
+                         ("module_version", "changed"), ("publication_authorised", True)]:
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                transfer.check_export(spec, {**returned, key: val})
+        for key in returned:
+            with self.subTest(missing=key), self.assertRaises(ValueError):
+                transfer.check_export(spec, {k: value for k, value in returned.items() if k != key})
+        for v in ([], [2, 3], [float("nan")], [float("inf")], [True], [None], ["1"], [1.00001]):
+            with self.assertRaises(ValueError):
+                transfer.compare(v, [1.])
+        self.assertEqual(transfer.compare([1.], [1.]), 0.)
+        bad = json.loads(json.dumps(spec))
+        bad["basis_terms"][1]["variable_idx"] = 1
+        with self.assertRaises(ValueError):
+            transfer.oracle(bad, rows)
+        for invalid in (float("inf"), None, True, "1"):
+            with self.assertRaises(ValueError):
+                transfer.oracle(spec, [{**rows[0], "irsd": invalid}])
+        with tempfile.TemporaryDirectory() as directory, self.assertRaises(ValueError):
+            transfer.verify(Path(directory), Path(directory))
+
     def test_3g_shutdown_feasibility_pass_and_insufficient(self) -> None:
         bundle = qef.build_default_synthetic_bundle(seed=101)
         res = qef.assess_3g_shutdown_feasibility(bundle["panel_rows"])
@@ -247,6 +432,196 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         )
         self.assertFalse(cleared["care_safeguards"]["public_promotion_hold"])
 
+    def test_incompatible_smoothness_is_an_empty_plugin_set(self):
+        # Pre slopes 0 and -1/2 need curvature >= 1/2. Extrapolating
+        # the terminal slope alone would otherwise suggest a valid set at 0.
+        for se in [0., .1]:
+            result = qef.compute_honest_did_bounds(
+                [.5, .5], -.5, .1, se_pre=se, method="smoothness",
+                m_grid=[0., .125, .5, 1.], post_horizon=1)
+            self.assertEqual(result["breakdown_m_identified_set"], .5)
+            self.assertEqual(result["breakdown_m_robust_ci"], 0. if se else .5)
+            for bad in result["grid"][:2]:
+                self.assertIs(bad["pre_trend_compatible_plug_in"], False)
+                for field in ("identified_set_lb", "identified_set_ub", "excludes_zero_id_set"):
+                    self.assertIsNone(bad[field])
+                if not se:
+                    for field in ("ci_lb", "ci_ub", "excludes_zero_ci"):
+                        self.assertIsNone(bad[field])
+                else:
+                    self.assertLess(bad["ci_lb"], 0.)
+                    self.assertGreater(bad["ci_ub"], 0.)
+            first = result["grid"][2]
+            self.assertTrue(first["pre_trend_compatible_plug_in"])
+            self.assertEqual((first["identified_set_lb"], first["identified_set_ub"]), (-.5, .5))
+            self.assertEqual(result["track_11_causal_status"], "not_estimable")
+            self.assertIsNone(result["causal_effect"])
+        bad = qef.compute_honest_did_bounds([.5, .5], 2., .1, se_pre=0.,
+                                            method="smoothness", m_grid=[.25])
+        self.assertIsNone(bad["max_m_summary"]["excludes_zero_id_set"])
+        self.assertEqual(bad["breakdown_m_identified_set"], 2.5)
+
+    def test_smoothness_preserves_close_grid_and_replayable_thresholds(self):
+        import math
+        for bound in (.5000004, .5, 4e-13):
+            smaller = .5 if bound > .5 else math.nextafter(bound, 0.)
+            for uncertainty in (0., .1):
+                args = dict(pre_estimates=[bound, bound], post_estimate=-bound, se_post=.1,
+                            se_pre=uncertainty, method="smoothness")
+                doc = qef.compute_honest_did_bounds(**args, m_grid=[bound, smaller, bound])
+                result = json.loads(json.dumps(doc, allow_nan=False))
+                self.assertEqual([r["m"] for r in result["grid"]], [smaller, bound])
+                self.assertIsNone(result["grid"][0]["identified_set_lb"])
+                self.assertEqual(result["grid"][1], result["max_m_summary"])
+                self.assertTrue(result["max_m_summary"]["pre_trend_compatible_plug_in"])
+                self.assertEqual(result["max_abs_pre_second_diff"], bound)
+                self.assertEqual(result["breakdown_m_identified_set"], bound)
+                self.assertEqual(result["breakdown_m_robust_ci"], 0. if uncertainty else bound)
+                for key, flag in (("identified_set", "id_set"), ("robust_ci", "ci")):
+                    repeat = qef.compute_honest_did_bounds(**args, m_grid=[result["breakdown_m_" + key]])
+                    self.assertIs(repeat["grid"][0]["excludes_zero_" + flag], False)
+
+    def test_breakdown_at_nonterminating_or_subdecimal_ratios_replays(self):
+        for method in ("smoothness", "relative_magnitudes"):
+            for pre, post, h in (([-.2, -.1], 1.2, 2), ([.123456789], .71, 3),
+                                 ([-.00000034], .00000171, 1)):
+                args = dict(pre_estimates=pre, post_estimate=post, se_post=1e-8,
+                            se_pre=0., method=method, post_horizon=h)
+                result = qef.compute_honest_did_bounds(**args, m_grid=[0., 1.])
+                for key, flag in (("identified_set", "id_set"), ("robust_ci", "ci")):
+                    threshold = result["breakdown_m_" + key]
+                    replay = qef.compute_honest_did_bounds(**args, m_grid=[threshold])
+                    self.assertIs(replay["grid"][0]["excludes_zero_" + flag], False)
+
+    def test_robust_threshold_also_needs_reportable_companion_endpoints(self):
+        # The exact positive threshold is below the value at which two
+        # distinct plug-in endpoints can be printed around this centre.
+        args = dict(pre_estimates=[-.5, .125], post_estimate=.16448536269514716,
+                    se_post=.1, se_pre=0., alpha=.1, method="relative_magnitudes")
+        result = qef.compute_honest_did_bounds(**args, m_grid=[0., 1e-14])
+        self.assertEqual([r["excludes_zero_ci"] for r in result["grid"]], [True, False])
+        self.assertFalse(result["breakdown_m_robust_ci_open_at_zero"])
+        threshold = result["breakdown_m_robust_ci"]
+        self.assertGreater(threshold, 0.)
+        self.assertLess(threshold, 1e-14)
+        with self.assertRaisesRegex(ValueError, "reporting precision"):
+            qef.compute_honest_did_bounds(**args, m_grid=[threshold])
+
+    def test_confidence_boundary_cancellation_and_open_zero(self):
+        # The post-only critical value applies at M=0. At M>0 the simultaneous
+        # bound is wider, so the infimum admitting zero need not be attained.
+        args = dict(pre_estimates=[0.], post_estimate=.21, se_post=.1, se_pre=.1,
+                    method="relative_magnitudes")
+        doc = qef.compute_honest_did_bounds(**args, m_grid=[0., 1e-12])
+        self.assertEqual(doc["breakdown_m_robust_ci"], 0.)
+        self.assertTrue(doc["breakdown_m_robust_ci_open_at_zero"])
+        self.assertEqual([r["excludes_zero_ci"] for r in doc["grid"]], [True, False])
+        args = dict(pre_estimates=[.3917944019402255, .16785457610123644],
+                    post_estimate=-4.931377964973766, se_post=.7593509511407345,
+                    se_pre=0., method="smoothness", post_horizon=3)
+        limit = qef.compute_honest_did_bounds(**args, m_grid=[1.])["breakdown_m_robust_ci"]
+        replay = qef.compute_honest_did_bounds(**args, m_grid=[limit])
+        self.assertFalse(replay["breakdown_m_robust_ci_open_at_zero"])
+        self.assertIs(replay["grid"][0]["excludes_zero_ci"], False)
+
+    def test_decimal_inputs_either_side_of_one_float_curvature_are_distinct(self):
+        import math
+
+        for pre, lower in (([.1, .9999999999999999], 1.8999999999999997),
+                           ([.20000000000000004, -.4], 1.),
+                           ([math.nextafter(.1, 0.), .3], .5)):
+            upper = math.nextafter(lower, math.inf)
+            with self.subTest(pre=pre):
+                doc = qef.compute_honest_did_bounds(
+                    pre, -pre[-1], .1, se_pre=0., method="smoothness", m_grid=[lower, upper])
+                self.assertEqual([r["pre_trend_compatible_plug_in"] for r in doc["grid"]], [False, True])
+                for field in ("max_abs_pre_second_diff", "breakdown_m_identified_set", "breakdown_m_robust_ci"):
+                    self.assertEqual(doc[field], upper)
+        exact = qef.compute_honest_did_bounds(
+            [.1, .3], -.3, .1, se_pre=0., method="smoothness", m_grid=[.5])
+        self.assertTrue(exact["grid"][0]["pre_trend_compatible_plug_in"])
+        self.assertEqual(exact["breakdown_m_identified_set"], .5)
+
+    def test_decimal_boundary_includes_zero_for_both_restrictions(self):
+        for method, pre, post, h, m in (("smoothness", [-.2, -.1], .3, 3, 0.),
+                                        ("relative_magnitudes", [-.3, -.1], .2, 1, 1.),
+                                        ("relative_magnitudes", [-.3, -.1], -.2, 1, 1.)):
+            with self.subTest(method=method, post=post):
+                doc = qef.compute_honest_did_bounds(pre, post, .1, se_pre=0.,
+                                                   method=method, m_grid=[m], post_horizon=h)
+                row = doc["grid"][0]
+                self.assertIs(row["excludes_zero_id_set"], False)
+                self.assertIn(0., (row["identified_set_lb"], row["identified_set_ub"]))
+                self.assertEqual(doc["breakdown_m_identified_set"], m)
+
+    def test_identified_set_oracles_and_null_refusals(self):
+        from tests import verify_track20_bounds as checks
+
+        parameters = checks.design()
+        self.assertEqual(len(parameters), 96)
+        self.assertEqual(len(set(map(checks.encode, parameters))), 96)
+        flat = [[0., 0.], -1., 3, .5]
+        self.assertEqual(checks.enumerate_bounds(["smoothness", *flat]), [-4., 2.])
+        self.assertEqual(checks.enumerate_bounds(["relative_magnitudes", *flat]), [-1., -1.])
+        bent = [[.5, .5], -.5, 1, .125]
+        self.assertIsNone(checks.enumerate_bounds(["smoothness", *bent]))
+        self.assertEqual(checks.enumerate_bounds(["relative_magnitudes", *bent]), [-.5625, -.4375])
+        answers = [checks.enumerate_bounds(item) for item in parameters]
+        summary = checks.compare(parameters, answers)
+        self.assertEqual(summary["empty_sets"], sum(answer is None for answer in answers))
+        self.assertGreater(summary["empty_sets"], 0)
+        self.assertEqual(summary["max_abs_error"], 0.)
+        i = answers.index(None)
+        for wrong in ([0., 0.], [], [None, None]):
+            with self.assertRaises(ValueError):
+                checks.compare(parameters, answers[:i] + [wrong] + answers[i + 1:])
+        j = next(i for i, answer in enumerate(answers) if answer is not None)
+        for wrong in (None, ["0", "0"], [0., 0.], [False, 0.], [float("nan"), 0.],
+                      [float("inf"), 0.], [0.], [9., -1.]):
+            with self.assertRaises(ValueError):
+                checks.compare(parameters, answers[:j] + [wrong] + answers[j + 1:])
+        with self.assertRaises(ValueError):
+            checks.compare(parameters, answers[1:])
+        with self.assertRaises(ValueError):
+            checks.compare(parameters[::-1], answers[::-1])
+        original = qef.compute_honest_did_bounds
+        for change in ({"causal_effect": 0}, {"track_11_causal_status": "ok"},
+                       {"economic_model_accepted": True}, {"emails_sent": False},
+                       {"epistemic_class": "observed"}):
+            with mock.patch.object(qef, "compute_honest_did_bounds",
+                                   side_effect=lambda *a, **k: {**original(*a, **k), **change}):
+                with self.assertRaises(ValueError):
+                    checks.compare(parameters, answers)
+
+    def test_scenario_exchange_is_typed_ordered_and_held(self):
+        import pyarrow as pa
+        from jsonschema import Draft202012Validator, ValidationError
+        from tests import verify_track20_bounds as checks
+        schema = json.loads(checks.SCHEMA.read_bytes())
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        raw, manifest = checks.request()
+        validator.validate(manifest)
+        self.assertEqual(manifest["ipc_sha256"], checks.digest(raw))
+        self.assertIs(manifest["public_promotion_hold"], True)
+        for key, val in (("request_sha256", "0" * 64), ("rows", 2), ("role", "response"),
+                         ("public_promotion_hold", False), ("medallion_layer", "platinum")):
+            with self.assertRaises(ValidationError):
+                validator.validate({**manifest, key: val})
+        table = pa.ipc.open_file(pa.BufferReader(raw)).read_all()
+        self.assertEqual(table["id"].to_pylist(), list(range(96)))
+        self.assertEqual(len(table), 96)
+        valid = pa.Table.from_pylist([
+            {"id": i, "lower": None, "upper": None} for i in range(96)
+        ], schema=pa.schema([pa.field("id", pa.uint32(), nullable=False),
+                             pa.field("lower", pa.float64()), pa.field("upper", pa.float64())]))
+        self.assertEqual(checks.read_answers(valid), [None] * 96)
+        for bad in (table, valid.slice(1), valid.take([0]*96), valid.select(["lower"]),
+                    valid.replace_schema_metadata({"calibration": "empirical"}),
+                    valid.set_column(2, "upper", pa.array([0.]*96))):
+            with self.assertRaises(ValueError):
+                checks.read_answers(bad)
+
     def test_honest_did_relative_magnitudes_and_smoothness(self) -> None:
         # Delta^RM: pre_path = [-0.2, 0.1, -0.05, 0.0] => max first diff = 0.3
         rm = qef.compute_honest_did_bounds(
@@ -384,6 +759,140 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "y_min must be < y_max"):
             qef.compute_manski_bounds(1.0, 1.0, treated_share=0.5, y_min=5.0, y_max=5.0)
+
+    def test_honest_did_refuses_overflow_underflow_and_collapsed_intervals(self):
+        for pre, post, se, grid, error in (
+            (1e308, 0., .1, 2., "unrepresentable"),
+            (.1, .1, .01, 5e-324, "underflow"),
+            (.1, 1., .01, 1e-20, "reporting precision"),
+            (1., 1., 1e-18, 0., "reporting precision"),
+        ):
+            with self.subTest(pre=pre, grid=grid), self.assertRaisesRegex(ValueError, error):
+                qef.compute_honest_did_bounds([pre], post, se, se_pre=0.,
+                                               method="relative_magnitudes", m_grid=[grid])
+        zero = qef.compute_honest_did_bounds([1.], 1., .1, se_pre=0., m_grid=[0.])
+        row = zero["grid"][0]
+        self.assertEqual(row["identified_set_lb"], row["identified_set_ub"])
+        self.assertLess(row["ci_lb"], row["ci_ub"])
+
+    def test_manski_cli_preserves_constraints_and_refuses_contradictions(self):
+        example = qef.build_default_synthetic_bundle()
+        base = dict(y_treated_obs=.5, y_control_obs=.5, y_min=0, y_max=1, treated_share=.5,
+                    assume_mtr="nonnegative", assume_mts=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve()
+            path = folder / "input.json"
+            command = [sys.executable, "-I", "-B", str(Path(qef.__file__).resolve()),
+                       "--offline", "--input", str(path)]
+            for n, changed in enumerate((
+                    {}, {"y_treated_obs": .4, "assume_mtr": "nonpositive"},
+                    {"y_treated_obs": .7, "p_missing_control": .1, "assume_mts": False},
+                    {"y_control_obs": .5000000000001}, {"assume_mts": 1},
+                    {"assume_mtr": True}, {"assume_mtr": "decreasing"},
+                    {"assume_mst": True})):
+                case = {**base, **changed}
+                path.write_text(json.dumps({**example, "manski": case}))
+                output = folder / f"result{n}.json"
+                proc = subprocess.run([*command, "--output", str(output)], text=True, capture_output=True)
+                with self.subTest(change=changed):
+                    if n < 3:
+                        self.assertEqual(proc.returncode, 0, proc.stderr)
+                        payload = json.loads(output.read_bytes())
+                        self.assertEqual(payload["manski_bounds"], qef.compute_manski_bounds(**case))
+                        self.assertEqual(payload["track_11_causal_status"], "not_estimable")
+                        self.assertIsNone(payload["causal_effect"])
+                    else:
+                        self.assertEqual(proc.returncode, 2, proc.stderr)
+                        self.assertNotIn("Traceback", proc.stderr)
+                        self.assertFalse(output.exists())
+
+    def test_decimal_readback_refuses_to_merge_distinct_input_numbers(self):
+        for token in ("0.50000000000000001", "9007199254740993.0", "1e-400", "1e+400"):
+            with self.subTest(token=token), self.assertRaisesRegex(ValueError, "precision|range"):
+                qef._strict_json_loads(('{"y_control_obs":' + token + '}').encode())
+        self.assertEqual(qef._strict_json_loads(b"[1.0e-1, 0.5000, -0.0]"), [.1, .5, 0.])
+
+    def test_manski_does_not_turn_a_small_contradiction_into_a_zero_effect(self):
+        for gap in (1e-13, 1e-10, .01):
+            with self.subTest(gap=gap), self.assertRaisesRegex(ValueError, "incompatible"):
+                qef.compute_manski_bounds(.5, .5 + gap, treated_share=.5,
+                                          y_min=0, y_max=1, assume_mts=True, assume_mtr="nonnegative")
+        exact = qef.compute_manski_bounds(
+            .5, .5, treated_share=.3, y_min=0., y_max=1., assume_mts=True, assume_mtr="nonnegative")
+        self.assertEqual(exact["tightened_bounds"], [0., 0.])
+        partial = qef.compute_manski_bounds(
+            .5000000000001, .5, treated_share=.3, y_min=0., y_max=1.,
+            assume_mts=True, assume_mtr="nonnegative")
+        self.assertEqual(partial["tightened_bounds"], [0., 1e-13])
+        self.assertEqual(partial["tightened_width"], 1e-13)
+
+    def test_manski_preserves_suppression_and_positive_support_under_translation(self):
+        for shift in (0, 1_000_000_000, -1_000_000_000):
+            bounds = qef.compute_manski_bounds(
+                shift + .25, shift + .375, treated_share=.2000000005,
+                y_min=shift, y_max=shift + 1, p_missing_treated=.2, p_missing_control=.1,
+                assume_mts=True, assume_mtr="nonnegative")
+            self.assertEqual(bounds["treated_share"], .2000000005)
+            self.assertEqual(bounds["tightened_bounds"], [0., .0625])
+            self.assertEqual(bounds["missingness_shares"], {"treated": .2, "control": .1})
+            self.assertFalse(bounds["suppressed_coerced_to_zero"])
+            self.assertIsNone(bounds["causal_effect"])
+            self.assertEqual(bounds["track_11_economic_status"], "not_estimable")
+        for invalid in (False, [], {}, 1, "positive", "nonpositive "):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                qef.compute_manski_bounds(.5, .5, treated_share=.3, y_min=0., y_max=1., assume_mtr=invalid)
+
+    def test_manski_matches_the_vertices_of_the_four_conditional_means(self):
+        from fractions import Fraction
+        from itertools import product
+
+        # Order constraints equate two means or place a mean at a support
+        # endpoint. Every vertex therefore uses one of these six levels.
+        count = 0
+        impossible = 0
+        for treated, control, miss1, miss0, share in product(
+                (-2, 1, 4), (-2, 1, 4), (0, .25), (0, .5), (.25, .75)):
+            p = Fraction(share)
+            def support(obs, missing):
+                return [(1 - Fraction(missing)) * obs + Fraction(missing) * y for y in (-2, 4)]
+            s1, s0 = support(treated, miss1), support(control, miss0)
+            levels = sorted({-2, 4, *s1, *s0})
+            table = []
+            for a, b, c, d in product(levels, repeat=4):
+                if s1[0] <= a <= s1[1] and s0[0] <= b <= s0[1]:
+                    table.append((p * (a - d) + (1 - p) * (c - b),
+                                  a >= c and d >= b, a >= d and c >= b, a <= d and c <= b))
+            effects = [row[0] for row in table]
+            worst = [float(min(effects)), float(max(effects))]
+            for mtr, mts in product((None, "nonnegative", "nonpositive"), (False, True)):
+                count += 1
+                kwargs = dict(treated_share=share, y_min=-2, y_max=4, p_missing_treated=miss1,
+                              p_missing_control=miss0, assume_mtr=mtr, assume_mts=mts)
+                values = [y for y, selected, high, low in table
+                          if (not mts or selected) and (mtr is None or (high if mtr == "nonnegative" else low))]
+                if not values:
+                    with self.assertRaisesRegex(ValueError, "incompatible"):
+                        qef.compute_manski_bounds(treated, control, **kwargs)
+                    impossible += 1
+                    continue
+                doc = qef.compute_manski_bounds(treated, control, **kwargs)
+                self.assertEqual(doc["worst_case_bounds"], worst)
+                self.assertEqual(doc["tightened_bounds"], [float(min(values)), float(max(values))])
+                self.assertEqual(doc["tightened_width"], float(max(values) - min(values)))
+                self.assertEqual(doc["track_11_causal_status"], "not_estimable")
+                self.assertIsNone(doc["causal_effect"])
+        self.assertEqual(count, 432)
+        self.assertGreater(impossible, 0)
+
+    def test_bounds_preserve_integer_identity_and_refuse_unrepresentable_results(self):
+        for value in (2 ** 53 + 1, 2 ** 60, 10 ** 401):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                qef.compute_manski_bounds(value, value, treated_share=.5, y_min=0, y_max=value,
+                                          assume_mts=True, assume_mtr="nonnegative")
+            with self.subTest(pre=value), self.assertRaises(ValueError):
+                qef.compute_honest_did_bounds([value], 0., .1)
+        with self.assertRaisesRegex(ValueError, "unrepresentable"):
+            qef.compute_manski_bounds(0., 0., treated_share=.5, y_min=-1e308, y_max=1e308)
 
     def test_reversible_did_scoping_contract(self) -> None:
         scope = qef.scope_reversible_did_extension()

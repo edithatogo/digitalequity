@@ -1,11 +1,16 @@
 # TRACK-20 — Plan
 
 Status: **in_progress**. Slices 1 and 2 completed bounded Stage A parity.
-Stage B consumption is in progress. Offline references remain available.
+Slice 1 completed Stage B. Slice 2 is in progress. Offline test controls remain available.
 
 No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
 passing interop parity receipt verified).
+
+- [ ] Verify the track-wide exchange requirement for versioned JSON
+  schemas and Arrow IPC or Parquet at each provider boundary.
+  The six default calculations below cover method agreement and
+  consumer-side tables only.
 
 ## Slice 1 — `TRACK-20-PR-1`: `dapane` & `voiage` Upstream Cutover
 - [x] **Stage A:** Six bounded capabilities qualified with merged, pinned upstream
@@ -14,18 +19,21 @@ passing interop parity receipt verified).
   EVPPI parity is against the versioned current cross-fitted implementation;
   historical in-sample differences remain preserved. Formal EVSI, observed costs,
   scientific promotion and production mirror retirement are not accepted by this gate.
-- [~] **Stage B (gated on Stage A):** First bounded increment: opt-in native
-  Dapane discount consumption for the existing NEP26 threshold scenario; retain
-  the offline reference and all TRACK-11 holds (#145 received).
-  The interval, funding, valuation, DCEA, heterogeneity and cross-fitted
-  EVPPI increments retain opt-in execution. Figure 3 now needs to preserve
-  provider gate ranks and show missing formal ENBS even when heuristic
-  benefits are supplied. Require synthetic refusal cases, repeat SVG/PDF
-  hashes and hosted provider parity. Retain scenario and redistribution
-  holds. Roll back the renderer and its receiving assertions together.
-  Rewire callers to consume `dapane` and
-  `voiage` directly; retire duplicated mirror logic while preserving thin AU
-  payer/SA3 config and zero standalone `mchs` dependency.
+- [x] **Stage B** began with the opt-in NEP26 discount comparison in
+  [#145](https://github.com/edithatogo/digitalequity/pull/145). The
+  [six default routes](../../verification/track20-stage-b1/README.md)
+  now use the reviewed providers. Keep all Track 11 holds.
+  - [x] Require [Dapane](../../../docs/dapane-runtime.md) for interval
+    boundaries, funding, discounting and allocation of shared resources.
+    Preserve the Australian payer view and exact conservation checks.
+  - [x] Require [Voiage](../../../docs/voiage-runtime.md) for Atkinson
+    and Kolm comparisons, finite heterogeneity and cross-fitted gate
+    values. Check all 27 exchanges, preserve gate ranks in Figure 3
+    and require an explicit capture assumption. Keep formal EVSI and
+    ENBS missing. Preserve CARE, scenario and redistribution holds.
+  - [x] Retire these six production mirrors. Retain the historical
+    test controls, Australian configuration and zero standalone
+    `mchs` dependency. Reopen this decision with any provider change.
 
 ## Slice 2 — `TRACK-20-PR-2`: `innovate`, `paignia` & `UOGTO` Upstream Cutover
 - [x] **Stage A:** Confirm upstream PRs merged in `innovate-core`,
@@ -52,15 +60,46 @@ passing interop parity receipt verified).
   `mars-earth`, and `moderndid`, pin SHAs, and record passing parity receipts
   against `frontier/kairos_populate_fnq_twin.py` and
   `frontier/quasi_experimental_frontier.py`.
+  [Seven matched receipts](../../verification/track20-provider-checks-20261227/README.md)
+  cover the bounded simulations, identified sets and hinge examples
+  below. The integerisation policies differ. The shared Manski
+  implementation and full Stage A gate remain open.
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
   [Household fitting](../../../docs/household-fitting.md) checks the local
   count margins, convergence and integer allocation before a provider
   comparison. Preserve distinct integerisation policies.
+  - [x] Compare [row and column fitting](../../../docs/cohort-interop.md) against known fractional cells,
+    check the seeded integer totals separately and verify a small
+    synthetic population and diary with the pinned Syspop provider.
+    Keep all generated rows ephemeral and require the protected hold.
+  - [x] Pass the verified, unheld hourly diary through the pinned Kairos
+    scheduler. Compare the entire native v2 Arrow log twice and stop
+    protected records before scheduling. Keep cascade and valuation
+    qualification separate.
+  - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
+    the frozen household examples with native Kairos dispatch and
+    committed resource occupancy. Keep presentations as discrete counts.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
   units and replay for the local example. Provider valuation and policy
   outcomes remain unqualified.
+  Verify the [pinned MARS provider](../../../docs/mars-prediction.md)
+  in its own Python runtime using
+  synthetic inputs, hinge and interaction model specifications, and
+  return predictions through Arrow IPC. Keep the Track 11 holds in the
+  consumer and treat fitting and threshold discovery as separate gates.
+  - [x] Compare five [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
+    with their known knots, each provider export and the 64 withheld
+    points per curve. Keep empirical thresholds, confidence intervals
+    and training equivalence outside this benchmark.
+  Compare the [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with exact enumerations
+  and the local sensitivity routine. Retain empty smoothness sets when
+  the pre-periods contradict the proposed restriction. This comparison
+  leaves confidence set equivalence and Manski provider support open.
+  - [~] Check the [bounded treatment assumptions](../../../docs/manski-support.md)
+    and missingness ranges against an independent four-mean enumeration.
+    Preserve incompatible sets, protected inputs and the Stage A gate.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.

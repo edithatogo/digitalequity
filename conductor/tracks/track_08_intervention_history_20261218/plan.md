@@ -291,8 +291,11 @@ metadata, guidance and bounded source-review receipts.
   passed. Re-run both on candidate a98e4d27 and pass all 50 registry tests after
   provisioning full Git history. Retain interrupted, ENOSPC and shallow-history
   failures alongside the 121 passing tests.
-- [!] The integrator must receive applicable hosted checks on the actual
-  candidate; local targeted tests do not replace those gates.
+- [x] Verify the [receiving tree and hosted continuation checks](../../verification/track-08-reception-20261227/README.md)
+  for PR 74 separately from the local runs. All 68 checks passed on
+  the same tree that reached main.
+- [!] The Rust analysis job completed 128 seconds after merge. Preserve
+  the timing exception in the record of that handover.
 - [x] Independently verify all nine retained provider source bodies, replay the
   existing Vodafone and Optus qualifiers, and reproduce NBN membership and
   review flags. Save new outputs separately; distinguish the retained NBN
@@ -314,8 +317,11 @@ integrator without merging, archiving or sending the information requests.
   synthetic refusals using the existing file-edition helper, with author tests
   and original-source execution. Wire tests through the existing explicit
   continuation suite without modifying shared Track 15 infrastructure.
-- [!] Independent source and software review, hosted Python 3.15.1 execution,
-  original author crosswalks and attachment-specific rights are outstanding.
+- [x] Verify the [synthetic reader checks](../../verification/track-08-20261226/README.md)
+  on hosted Python 3.15.1. Both continuation receipts match the original
+  code and test digests. The earlier author run remains separate.
+- [!] Independent review of the original attachment, author crosswalks
+  and attachment-specific rights are outstanding.
 - [!] Validate all 13 remaining identities and five first-service conflicts
   with dated asset-specific evidence. Missing outage timezones, denominator,
   service/network links and analytical rights still block PR-3 acceptance.

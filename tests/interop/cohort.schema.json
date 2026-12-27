@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DHE synthetic cohort for provider parity, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "epistemic_class",
+    "medallion_layer",
+    "source",
+    "public_promotion_hold",
+    "ipc_sha256",
+    "weights_sha256",
+    "strata"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "medallion_layer": {
+      "const": "silver"
+    },
+    "source": {
+      "const": "invented_2_by_2"
+    },
+    "public_promotion_hold": {
+      "type": "boolean"
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "weights_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "strata": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stratum_id",
+          "area_id",
+          "age_group",
+          "count"
+        ],
+        "properties": {
+          "stratum_id": {
+            "type": "string",
+            "pattern": "^sX[0-3]$"
+          },
+          "area_id": {
+            "type": "string",
+            "pattern": "^X[0-3]$"
+          },
+          "age_group": {
+            "enum": [
+              "child",
+              "adult"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

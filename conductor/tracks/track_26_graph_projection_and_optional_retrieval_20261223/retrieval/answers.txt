@@ -1,0 +1,32 @@
+01 available a-east east-early
+02 blocked a-east east-late
+03 available a-reserve haul-reserve power-alternate power-reserve session-alternate
+04 blocked d-relay haul-relay power-main power-relay session-main
+05 unknown c-shared haul-shared power-main power-shared session-main
+06 blocked c-shared haul-shared power-main power-shared session-main
+07 unknown d-east east-early
+08 blocked d-east east-late
+09 suppressed d-west west
+10 no_path -
+11 no_path -
+12 suppressed d-west west
+13 both a-east a-reserve a-shared a-west east-early haul-reserve haul-shared power-alternate power-main power-reserve power-shared session-alternate session-main west
+14 both a-east a-reserve a-shared a-west east-late haul-reserve haul-shared power-alternate power-main power-reserve power-shared session-alternate session-main west
+15 digital b-east b-shared east-late haul-shared power-main power-shared session-main
+16 neither b-east b-shared east-late haul-shared power-main power-shared session-main
+17 unresolved c-shared c-west haul-shared power-main power-shared session-main west
+18 road c-shared c-west haul-shared power-main power-shared session-main west
+19 unresolved d-east d-relay d-west east-early haul-relay power-main power-relay session-main west
+20 unresolved d-east d-relay d-west east-late haul-relay power-main power-relay session-main west
+21 power:north+power:south d-relay haul-relay power-main power-relay session-main
+22 power:north b-shared haul-shared power-main power-shared session-main
+23 power:south a-reserve haul-reserve power-alternate power-reserve session-alternate
+24 no_path -
+25 synthetic_access_network_v1 -
+26 Apache-2.0 -
+27 declined -
+28 declined -
+29 declined -
+30 declined -
+31 declined -
+32 declined -

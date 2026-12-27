@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Area explorer · Digital Health Equity Atlas</title>
+  <link rel="stylesheet" href="explore.css">
+  <script defer src="engine.js"></script>
+  <script defer src="explore.js"></script>
+</head>
+<body data-state="loading">
+<header>
+  <div class="shell bar">
+    <div class="brand"><svg width="33" height="34" viewBox="0 0 32 34" aria-hidden="true"><path d="M1 8 16 0 31 8 16 16Z" fill="#d7f1be"/><path d="M1 13 16 21 31 13V19L16 27 1 19Z" fill="#74c6ad"/><path d="M1 23 16 31 31 23" stroke="#ebf6ed" stroke-width="3" fill="none"/></svg><span>Digital Health Equity <strong>Atlas</strong></span></div>
+    <div class="utility"><span class="status-tag">Offline</span><a href="inspector/index.html">Bundle inspector</a></div>
+  </div>
+</header>
+<main class="shell">
+  <div class="intro"><div><div class="eyebrow">Australia &nbsp; / &nbsp; Synthetic demonstration</div>
+    <h1>Area explorer</h1><p>Compare six invented areas. The shapes and scores are for testing only.</p></div>
+    <a class="export" href="synthetic-areas.pmtiles" download>↓ &nbsp; Download PMTiles</a></div>
+  <noscript>This offline example needs JavaScript and WebAssembly.</noscript>
+  <div id="status" role="status">Opening the offline example… If it stays here, check that the full folder was extracted.</div>
+  <div class="workspace" hidden>
+    <section class="visual panel" aria-label="Area comparison">
+      <div class="controls">
+        <div class="switch" role="group" aria-label="Metric">
+          <button type="button" id="health" aria-pressed="true">Health deficit</button>
+          <button type="button" id="digital" aria-pressed="false">Digital gap</button>
+        </div>
+        <label class="filter"><span>Data status</span>
+          <select id="filter"><option value="all">All areas</option><option value="observed">Supported</option><option value="suppressed">Suppressed</option><option value="unknown">Unknown</option><option value="low_support">Low support</option></select>
+        </label>
+      </div>
+      <div class="viewport">
+        <div class="map-top"><span>Illustrative grid</span><span id="level">Zoom 8</span></div>
+        <svg id="map" viewBox="0 0 700 316" role="group" aria-label="Select an invented region">
+          <defs>
+            <pattern id="suppressed" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><rect width="9" height="9" fill="#efe2cd"/><path d="M0 0V9" stroke="#ad8b61" stroke-width="2.4"/></pattern>
+            <pattern id="low_support" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d4e3e6"/><path d="M0 4H8" stroke="#8caab0" stroke-width="1"/></pattern>
+            <pattern id="unknown" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e2e5df"/><circle cx="5" cy="5" r="1.3" fill="#99a59e"/></pattern>
+          </defs>
+          <g id="polygons"></g>
+        </svg>
+        <div class="map-base">
+          <span class="legend">0 <span aria-hidden="true"></span> 1</span>
+          <span class="unavailable">Patterned areas have no usable score</span>
+        </div>
+      </div>
+      <div class="summary" aria-live="polite">
+        <div><span>Usable areas</span><strong id="n">—</strong></div>
+        <div><span>Mean score</span><strong id="mean">—</strong></div>
+        <button id="reset" type="button">Reset view</button>
+      </div>
+    </section>
+    <aside class="panel detail">
+      <div class="selection" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="selected-area">Area details</div>
+        <div id="selected-value">—</div><p id="reason">Select an area to inspect its data status.</p></div>
+      <div class="listhead"><h2>Areas</h2><span id="metric-name">Health deficit</span></div>
+      <div id="rows"></div>
+    </aside>
+  </div>
+  <details hidden>
+    <summary>Query and data notes <span id="engine">DuckDB-Wasm</span></summary>
+    <p>Each row represents an invented polygon in a vector tile. Only supported rows contribute to the unweighted mean. The display keeps zero and unavailable scores distinct. No row identifies a real community.</p>
+    <pre id="query"></pre>
+    <p>PMTiles v3 · 4 tiles · 3 zoom levels · Displayed in Web Mercator. The local query uses the six features at zoom 8. The licence field is part of the test. No clinical, causal or economic conclusion follows.</p>
+  </details>
+</main>
+<footer class="shell"><span>Internal example · No publication approval</span><a href="NOTICES.txt">Software notices</a></footer>
+</body>
+</html>

@@ -40,6 +40,10 @@
       "sha256": "42fc49642757a5901e913e01e8f18297dbb4304a14a6a269ac923798bccc6ca2"
     },
     {
+      "path": "tools/australian-atlas/build_tiles.py",
+      "sha256": "3a4543fb69b37476dedf4d5cdda2589956358fe72c46d88aec6a54438dfcd400"
+    },
+    {
       "path": "tools/bitre_support.py",
       "sha256": "5093c3b517584b7719f008e48e47fb52a9f5824aa13e2cf665b02d5547130623"
     },
@@ -261,7 +265,7 @@
     },
     {
       "path": "tools/medallion_python.py",
-      "sha256": "0c545a2c469e3a4c94ca1ed721aae3c9c12af89aa8fbb452716226a8dbccc047"
+      "sha256": "50a4a373aa2dad5d66c6ac866a5069e7d7a2a6007236a4fcc342029f4ad2dfa0"
     },
     {
       "path": "tools/medicare_source_extract.py",
@@ -349,7 +353,7 @@
     },
     {
       "path": "tools/prepare_medallion_registration.py",
-      "sha256": "7f76960815af2103303b37196eb07ab65dc71a63e3f228776e3c85e7dbeded99"
+      "sha256": "b29abcd8495e5ce5f8e104d7a551fc2d397eeb518e2b8144ab8758ecce3a6326"
     },
     {
       "path": "tools/priority_links.py",
@@ -417,11 +421,19 @@
     },
     {
       "path": "tools/study01_health.py",
-      "sha256": "ea0ceff08034516763e678ff1d7c7e527450d33f3dca3ce753cc3067d1c6fd10"
+      "sha256": "4bcaff62f3e0bddae53c3094c3c8ec833ae144f638058e53331b9a0125adc691"
     },
     {
       "path": "tools/study01_support.py",
       "sha256": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe"
+    },
+    {
+      "path": "tools/study02_joint_barriers.py",
+      "sha256": "52efcc1cf54a1d3307739ba850531860c35f74cf9e0d09a4951e1e5da93fd059"
+    },
+    {
+      "path": "tools/study03_thresholds.py",
+      "sha256": "d498fdcd2ef0c6515955d5e0bd4898c7840b23f853eb4ba99b5042c8d4973e5f"
     },
     {
       "path": "tools/study_calendar.py",
@@ -430,6 +442,10 @@
     {
       "path": "tools/temporal_graph.py",
       "sha256": "85940f7a97499a4661a9671e20349dc4be9f850deeac3a0c81381401a080f7b2"
+    },
+    {
+      "path": "tools/temporal_lookup.py",
+      "sha256": "22b37e2df49d75046f15ab1c5cce83315e4903caf95f63dc121c41bba1cd58ef"
     },
     {
       "path": "tools/temporal_routes.py",
@@ -445,19 +461,55 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "41297eb6290b5c21122f2ee5fbf2a82b5a05c525b98483fb0e159629ed42a088"
+      "sha256": "eca6fb9aca799ec0b822d51f438f973f08ac7527159887bfd7b138024bad38e6"
+    },
+    {
+      "path": "tools/verify_adii_dashboard.py",
+      "sha256": "05e1cf1182aba1476b3848d43a45d4538cc40251a6fd4c27cae313e7a016e124"
+    },
+    {
+      "path": "tools/verify_adii_references.py",
+      "sha256": "bdd646d04ff53ef8cf84eb602f52016cb20ed3b0b4866c1adb42898e7199ad46"
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "a04a7937efabd6a14928243a178b4098d4209809102139baca4c72c9034a86d0"
+      "sha256": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6"
+    },
+    {
+      "path": "tools/verify_ed_editions.py",
+      "sha256": "be4f6b125d2e90a1912e64c9d7608d7fab6f3441ac8366cb965530b900a395db"
+    },
+    {
+      "path": "tools/verify_ed_layouts.py",
+      "sha256": "7e3bfa66063a31224036dc39866e3f5043bc79e4596cdb7736410e6e7f3e4056"
+    },
+    {
+      "path": "tools/verify_hospital_workforce.py",
+      "sha256": "ef9ef4fab0b17e7649c77375def5dcbb1d378e2e1f30f7e9bcc696c745949207"
+    },
+    {
+      "path": "tools/verify_jasper_reports.py",
+      "sha256": "6f45779e8846e73f6b9ec7f512c1328f91ae038a1ec2ccd7455b8e304c6f26a8"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
       "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
     },
     {
+      "path": "tools/verify_ookla_quarter.py",
+      "sha256": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df"
+    },
+    {
       "path": "tools/verify_python_wheels.py",
       "sha256": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a"
+    },
+    {
+      "path": "tools/verify_radio_editions.py",
+      "sha256": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df"
+    },
+    {
+      "path": "tools/verify_seifa_sa2.py",
+      "sha256": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe"
     }
   ],
   "findings": [
