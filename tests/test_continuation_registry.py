@@ -1464,6 +1464,7 @@ class PublicReceiptTests(unittest.TestCase):
             "conductor/verification/track-12-20261220/qualification.json",
             "conductor/verification/track-12-20261221/qualification.json",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
+            "tools/verify_seifa_sa2.py", "tests/test_seifa_sa2.py",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
@@ -2533,9 +2534,10 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_study02_joint_barriers.py",\n'
                      b'    "test_study03_thresholds.py",\n'
                      b'    "test_python_wheels.py",\n'
-                     b'    "test_temporal_graph.py",\n')
+                     b'    "test_temporal_graph.py",\n'
+                     b'    "test_seifa_sa2.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
-        readers = b'("test_ed_activity.py", "test_health_descriptive.py",'
+        readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
         self.assertEqual(current_driver.count(readers), 1)
         current_driver = current_driver.replace(readers, b'("test_health_descriptive.py",', 1)
         logging = b'            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),\n'

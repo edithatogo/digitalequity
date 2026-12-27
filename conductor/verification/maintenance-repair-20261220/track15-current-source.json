@@ -8,8 +8,8 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "c7913eecb603aa2db94bd5ff12a1800931a89de9e991c66e4fdd1bffe46a8906",
-    ".github/workflows/publish-hf.yml": "287a97ddf1748755d7d305228d94306eecdaeb884944da6edbb091309245134e",
+    ".github/opengrep-reviewed-findings.json": "04e4a780d9747d9cc448f9ba1fd949fa01f87a42bedd25dd9c006eb62cd1431b",
+    ".github/workflows/publish-hf.yml": "f58a0437304206115e172a44031dde65d2a82e1d8896ed30c120f0e9698d487f",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "83c124f546298d2c813307fd2dda7dded73b9b1810a7d843377d7bef65f610d6",
     ".github/workflows/track21-silver-qualification.yml": "3de74179863514761792b4714c1a507b5ce924039a2bb8e7d4541d8fc367a3c5",
@@ -67,11 +67,12 @@
     "tests/qualify_public_pr3_5.py": "81edc8319d925ff281fb50c591a84ad725d5adf71c27c43c22913c71d10f1b6f",
     "tests/test_adii_context.py": "3f644e43484699e4ff02ab583bbfb7dae8e3ae68a3fd8b0a9ecd280e76a3689e",
     "tests/test_adii_lga.py": "ae51b0fb06e9953b0e29edf4c21791bed6745ad71a2ea916912762d3ba66def2",
-    "tests/test_continuation_registry.py": "549fe3adbc57568a79f4211eb624b9d3df528db6b66b54e8cbc53faf8c8dfacc",
+    "tests/test_continuation_registry.py": "92e79f40ebadf17d32ecfd1c5f245fb31d2a4c4d813201d610905c09426bbe8e",
     "tests/test_ed_activity.py": "f2efae72dea60049b8174f45f7b4adee855ee0c0fe295d3d338b5bf11c6eb195",
     "tests/test_frontier_roadmap.py": "c90bff9c36279e4c71ce49bc231bcb7823bdfee0d91ca0b80b04a0ff1fbcf8b1",
     "tests/test_prepare_medallion_registration.py": "c8150e362a2a0958bb095c29916ee3026292ff9553fd38ff4df77de4cc7432ba",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
+    "tests/test_seifa_sa2.py": "1548c745b84e0bbdb7673e5fdd1bfa0f0adbe78c9d3cba6f59ace1e206281add",
     "tests/test_study01_support.py": "c6a235add620107d9ff550c57160cc7fcbfd9d94d9b9efd81a9eef9890a36de3",
     "tests/test_study02_joint_barriers.py": "6fc68af9159f51381fd9d0ce13af09ae08f841e398aeb4716c8678b7f8eee681",
     "tests/test_study03_thresholds.py": "db9ca48eedcb1ce65978cda45c3e81cd60fc0f829745964301dc0449740b4776",
@@ -83,7 +84,7 @@
     "tests/test_track17_voiage_analytics.py": "e761e54720ed8c8849e5cf9ad3f5211e3150d8b35cc879a1b904d8f480f56c3e",
     "tests/test_track18_australian_atlas.py": "49f9e984397c48e534b97a0b253a2a79001e83dac37cbd1fceb305c333cf2521",
     "tests/test_verification_harness.py": "071f1f0788e3a21f353ce71d7b4bbc17250d919e9ba0c04eae9e762c18c7e5ee",
-    "tests/test_workflow_contracts.py": "41db531b956659e6399ed2a547198187b3c3a6ef0ddbeb234b8de4d02317ed0f",
+    "tests/test_workflow_contracts.py": "326c03caf85b70572613ff61b972f9e13b8581002d22d74f4b398d7c2da88889",
     "tests/verify_study03_investment.py": "6a297a0574fa470341c3abadf268264b2af72a38e8ff695ab2ec58dfc9b42016",
     "tests/verify_track20_bounds.py": "58ffc84b84e70d3e69b8e2d9c06ce25f1cbffb2c30571f70b94030b13240d2dc",
     "tests/verify_track20_cohort.py": "82af26a85f48c43c101456a7cdcb31d7e4537b8ccd9fc2ef576600aef2c2dd7f",
@@ -129,7 +130,7 @@
     "tools/temporal_routes.py": "7644d35b75c1c38e0029b41de95f85d8bbf1f53baf53e6e8f5c58f8ad9458c82",
     "tools/temporal_routes.sql": "fd3274595ad41927cc70430583f0018be8a5ee32a8363d7f47cffc32cbc9538d",
     "tools/track07_release.py": "30f6feff49c4b01f4f219bce005ba2dc08413b87dbd6bdaa5ea2dcec5bb57ec2",
-    "tools/verify.py": "5c27a336d3d770a30daa5a94bde9c9b0132311e4264f0a7d88f52b36ad044f69",
+    "tools/verify.py": "9dc632a458160f419e27a58c95bf36ee7cf0bc188661c70f0b6bc7013e794f1e",
     "tools/verify_adii_dashboard.py": "05e1cf1182aba1476b3848d43a45d4538cc40251a6fd4c27cae313e7a016e124",
     "tools/verify_adii_references.py": "bdd646d04ff53ef8cf84eb602f52016cb20ed3b0b4866c1adb42898e7199ad46",
     "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
@@ -139,9 +140,10 @@
     "tools/verify_ookla_quarter.py": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df",
     "tools/verify_python_wheels.py": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a",
     "tools/verify_radio_editions.py": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df",
+    "tools/verify_seifa_sa2.py": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe",
     "uv.lock": "c05e9ad80aad3c3a2434558aebc28730f8c21ebbf09a6685dce420ded836429c"
   },
   "scientific_acceptance": false,
   "authorises_release": false,
-  "declared_tool_count": 125
+  "declared_tool_count": 126
 }
