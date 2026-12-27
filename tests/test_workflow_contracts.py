@@ -71,11 +71,34 @@ class ContinuationContractTests(unittest.TestCase):
 
 
 class MaintenanceProfileTests(unittest.TestCase):
+    def test_study03_uses_the_verified_dapane_and_voiage_pair(self):
+        wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        for path in ("tools/study03_thresholds.py", "tests/test_study03_thresholds.py",
+                     "tests/verify_study03_investment.py",
+                     "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md"):
+            self.assertIn(path, flow["on"]["pull_request"]["paths"])
+        job = flow["jobs"]["discount-parity"]
+        self.assertEqual(job["env"]["DHE_VOIAGE_ROOT"], "${{ github.workspace }}/.provider-voiage")
+        scripts = [step["run"] for step in job["steps"] if "run" in step]
+        study, = [i for i, s in enumerate(scripts) if "tests/verify_study03_investment.py" in s]
+        for driver in ("tests/verify_track20_dapane_discount_interop.py", "tests/verify_track20_voiage_cli.py"):
+            index, = [i for i, s in enumerate(scripts) if driver in s]
+            self.assertLess(index, study)
+        for line in (
+            'export DHE_DAPANE_ROOT="$PWD/.provider-dapane"',
+            'export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"',
+            'export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d\' \' -f1)"',
+            'bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study03.json" stdout',
+            "python -I -B tests/verify_study03_investment.py --offline",
+        ):
+            self.assertIn(line, scripts[study])
+
     def test_parity_jobs_preserve_partial_results_and_diagnostics_on_failure(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         jobs = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]
         for name, outputs in (
-            ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli"]),
+            ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer"]),
             ("kairos-parity", ["kairos-schedules"]),

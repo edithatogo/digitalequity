@@ -1427,6 +1427,8 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_study02_joint_barriers.py", "tools/study02_joint_barriers.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
+            "tools/study03_thresholds.py", "tests/test_study03_thresholds.py",
+            "tests/verify_study03_investment.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
             "tests/verify_track21_census.py",
             "frontier/broadband_uomo_barriers.py",
@@ -2506,6 +2508,7 @@ class PublicReceiptTests(unittest.TestCase):
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
                      b'    "test_study01_support.py",\n'
                      b'    "test_study02_joint_barriers.py",\n'
+                     b'    "test_study03_thresholds.py",\n'
                      b'    "test_python_wheels.py",\n'
                      b'    "test_temporal_graph.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
