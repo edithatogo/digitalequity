@@ -124,6 +124,13 @@ the numeric weights or agents. It is distinct from the Arrow file hash.
   binds eight agents to `agent_population.arrow`. Check every field
   after reopening, including unassigned places.
 
+The shared summary labels the checked parent as `manifest`. The
+`strata` key used in the earlier comparison referred to a digest of
+the four cells alone. Check both replay digests, the new parent and
+the recovered population. Check the original aggregate separately in
+a copy with just the previous shared summary restored. This detects
+changes to the 100-person examples and all fit comparisons.
+
 The temporary copies are deleted on exit. Retain only the scenario,
 provider revisions and hashes with the aggregate checks. The consumer
 constructs these files for this exercise. Neither upstream API has to

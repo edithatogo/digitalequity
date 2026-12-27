@@ -178,7 +178,7 @@ def shared_areas(pop, simulator, trace, root):
     del header["arrow_payload_path"]
     recovered = dict(manifest=header, agents=agents)
     verify_shared(recovered, key)
-    return dict(strata=key, held=True, population=stamp(recovered))
+    return dict(manifest=key, held=True, population=stamp(recovered))
 
 
 def household_checks(pop, trace):
@@ -466,6 +466,28 @@ def receipt():
     }
 
 
+def compare_replays(first, second, expected):
+    left, right = stamp(first), stamp(second)
+    print("Cohort replay digests", left, right, file=sys.stderr)
+    check(left == right and first == second, "two cohort replays differ")
+    check(first["shared"] == {
+        "manifest": files.BINDINGS["cohort"]["manifest_sha256"], "held": True,
+        "population": "da9ef639b96341cec834bebebae60b72ce78dfc752de1b3b4a7012bbb6427369",
+    }, "held population summary changed")
+    # The 100-person cases and all fits must still reproduce #267. Only the
+    # eight-person case changed parent from the strata to the file manifest.
+    previous = dict(strata="1721a273e2a7ab1f43dbc39e7d434396016b565c38e8041964a6fc19af2a30a9",
+                    held=True, population="56e0f7ee8902a3984dddb0bfae65b4cc8f750747af5163275cb0cd482d16c896")
+    check(stamp(dict(first, shared=previous)) ==
+          "57c9b506c46f58f38c5d1888be6df619d60789916ce34b3235e55205fe27a638",
+          "prior cohort comparison changed")
+    if left != expected:
+        # Only these aggregate digests and hold flags are safe to retain.
+        print("Other cohort digests", encode({k: first[k] for k in ("fitting", "open_case", "protected")}),
+              file=sys.stderr)
+        raise ValueError("cohort replay differs from the reviewed digest")
+
+
 def verify(root, scheduler):
     kairos.checked_provider(scheduler)
     with TemporaryDirectory() as temp:
@@ -477,7 +499,7 @@ def verify(root, scheduler):
     for name, pin in PINS.items():
         check_tree(root / name, pin)
     result = receipt()
-    check(first == second and stamp(first) == result["replay_sha256"], "provider replay differs")
+    compare_replays(first, second, result["replay_sha256"])
     hashes = {key: result["kairos"][key] for key in ("manifest_sha256", "stream_sha256", "replay_sha256")}
     check(events == replayed == hashes,
           "unexpected Kairos diary replay")

@@ -98,6 +98,24 @@ class HouseholdBoundary(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "provider"):
                 files.transfer(root, pins, name, header, rows)
 
+    def test_replay_disagreement_and_incompatible_summaries_fail_separately(self):
+        import contextlib
+        import io
+
+        shared = dict(manifest=driver.files.BINDINGS["cohort"]["manifest_sha256"], held=True,
+                      population="da9ef639b96341cec834bebebae60b72ce78dfc752de1b3b4a7012bbb6427369")
+        case = dict(shared=shared, fitting="a"*64)
+        with contextlib.redirect_stderr(io.StringIO()) as log:
+            with self.assertRaisesRegex(ValueError, "two cohort replays"):
+                driver.compare_replays(case, dict(case, fitting="b"*64), driver.stamp(case))
+            self.assertIn(driver.stamp(case), log.getvalue())
+            for key, changed in (("held", False), ("population", "a"*64), ("manifest", "b"*64)):
+                altered = dict(case, shared={**shared, key: changed})
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, "population summary"):
+                    driver.compare_replays(altered, altered, driver.stamp(altered))
+            with self.assertRaisesRegex(ValueError, "prior cohort"):
+                driver.compare_replays(case, case, driver.stamp(case))
+
     def test_nonconvergence_always_holds_promotion(self):
         receipt = {"converged": False, "public_promotion_hold": True}
         driver.verify_failed({"receipt": receipt})
