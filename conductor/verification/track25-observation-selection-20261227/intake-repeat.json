@@ -1,0 +1,103 @@
+{
+  "date_utc": "2026-12-27",
+  "packet_sha256": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",
+  "prior_index": "conductor/verification/public-replay-20261226/actions.json",
+  "prior_index_sha256": "b2ec3422300cfbc6b6cf555b26c236c91f917a3df20df47033c37e082dfc9d13",
+  "prior_revision": "b4fca502965102368fb2b62b8942844aaa4bf0ee",
+  "prior_run": 51924994433,
+  "prior_workflow_sha256": "8da1e227e4b9f840e01dfd15494ad851971f49a08e25f783c857a6a4d8517774",
+  "repeat": {
+    "artifact": {
+      "artifact_id": 17967101332,
+      "bytes": 695,
+      "name": "hf-source-preflight-52086475427-1",
+      "run_id": 52086475427,
+      "sha256": "e6bc5f575c56eb5c0063bbf0c931e36cc8ce50b4f9b960f1d2e8dbeae4b13ead"
+    },
+    "curl_errors_from_job_log": [
+      "2026-12-27T09:13:58.8630526Z curl: (22) The requested URL returned error: 403",
+      "2026-12-27T09:13:58.9249891Z curl: (22) The requested URL returned error: 403",
+      "2026-12-27T09:13:58.9883382Z curl: (22) The requested URL returned error: 403",
+      "2026-12-27T09:13:59.0457253Z curl: (22) The requested URL returned error: 403"
+    ],
+    "job": {
+      "completed_at": "2026-12-27T09:14:02Z",
+      "conclusion": "failure",
+      "head_sha": "f97f9cda98cdfbc79669b5b0b228c72ce04e4a6c",
+      "id": 161054999104,
+      "name": "source-preflight",
+      "run_attempt": 1,
+      "run_id": 52086475427,
+      "status": "completed"
+    },
+    "receipt_sha256": "312b504626c6a24b8a76be2b53c0b04c1daa651c74f65065c0ef2f401d4578a7",
+    "run": {
+      "conclusion": "failure",
+      "created_at": "2026-12-27T09:13:37Z",
+      "event": "workflow_dispatch",
+      "head_branch": "main",
+      "head_sha": "f97f9cda98cdfbc79669b5b0b228c72ce04e4a6c",
+      "id": 52086475427,
+      "path": ".github/workflows/publish-hf.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-12-27T09:14:03Z"
+    }
+  },
+  "repeat_workflow_sha256": "0e74c3ce466748c6f5d55b4ad5ea7af11e0c041307211373d26c7789a6cdaadd",
+  "repository": "edithatogo/digitalequity",
+  "request_step_sha256": "43cdd9c3e55651da6e6e729610c6da7477ad6cedb28ae3d9d4b503181b66f65a",
+  "result": {
+    "analytical_admission": false,
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "expected_bytes": 6906798,
+        "expected_sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+        "kind": "archive",
+        "observed_bytes": null,
+        "observed_sha256": null,
+        "source_id": "SRC-G06-AIHW-PPH"
+      },
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "expected_bytes": null,
+        "expected_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+        "kind": "terms",
+        "observed_bytes": null,
+        "observed_sha256": null,
+        "source_id": "SRC-G06-AIHW-PPH"
+      },
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "expected_bytes": 7089403,
+        "expected_sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+        "kind": "archive",
+        "observed_bytes": null,
+        "observed_sha256": null,
+        "source_id": "AIHW_MBS_LOCAL"
+      },
+      {
+        "curl_exit": 22,
+        "exact": false,
+        "expected_bytes": null,
+        "expected_sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+        "kind": "terms",
+        "observed_bytes": null,
+        "observed_sha256": null,
+        "source_id": "AIHW_MBS_LOCAL"
+      }
+    ],
+    "publication_authorised": false,
+    "source_exact": false,
+    "status": "health_retrieval_failed",
+    "terms_exact": false
+  },
+  "schema_version": "1.0.0",
+  "scope": "AIHW source availability only",
+  "slice_id": "TRACK-25-PR-2"
+}

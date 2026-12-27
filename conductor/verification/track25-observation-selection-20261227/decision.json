@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "repository": "edithatogo/digitalequity",
+  "slice_id": "TRACK-25-PR-2",
+  "scope": "Study 01 observation selection on synthetic fixtures",
+  "software": {
+    "pr": 234,
+    "reviewed_head": "19b94867fd2a140875d2726d70e72bfbbefd87dc",
+    "base_commit": "3fc12a9040f22361dec5aafbbe4b3c7a8112c247",
+    "main_commit": "e98e27151e9075543b8d60877068c5e3fe0a8d7d",
+    "git_tree": "5bc1a43f16d25eb830efe9cf0a0f7e9ea84b96d0",
+    "merged_at": "2026-12-27T04:46:58Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 18,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160964876629,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:44:51Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160964878115,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:43:17Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160964876718,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:42:53Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160964878352,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:42:29Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160964878419,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:42:29Z"
+      },
+      {
+        "name": "policy",
+        "job": 160964878730,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:42:26Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160964878388,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:42:24Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160964878154,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:42:34Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160964878301,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:45:02Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160964878634,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:42:23Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160965799967,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T04:45:22Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/study01-selection-20261227T043855Z",
+        "scope": "Methods",
+        "evidence": "Matched 192 exact M2 summaries and 80 M1 and paired M3 counts across 16 synthetic scopes. Eleven focused tests passed with distinct denominators, direct national references and unscored areas preserved.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-25-SELECT-EG-20261227-167",
+        "scope": "Evidence and governance",
+        "evidence": "Checked the protocol and 12 historical hashes, reran eleven tests and selected both frames from 5,782 and 292,922 invented records. Refused all 70 changed cases. Source validation, CARE and publication remain open.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-167-043917",
+        "scope": "Reproducibility and integration",
+        "evidence": "Passed 18 tests. Reversed full invented grids preserved exact summaries, including zero-reference handling. Verified 141 current pins, two historical pins, 126 tool hashes and every receipt artifact.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 116,
+      "artifacts": 121,
+      "receipt_sha256": "761dbae1ca3d0c511b56af16b99e9490ff9782315f528509d6cd1d5750b8b58b"
+    }
+  },
+  "source_sha256_at_review": {
+    ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-protocol.md": "d3ca02b57361d2eeb7a8cb4bdfe40f8138d10693c1ae49c0fb6ea4e4e969a100",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-source-support.json": "f085c69bf47385e124308eaf6bc5171f95106bc85eccc0a8d8b485874593b798",
+    "conductor/verification/track-25-20261226/pr1-protocol-decision.json": "7c6282d65472444f27ed8f5d0f82077a4c97f396f726421fc1fc56ed9701bf00",
+    "tools/equity_join_audit.py": "a21e538877243d0cfb0070d99894cc1e00cbc8d59223a3c55dbf71a586ee0133",
+    "tools/health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+    "tools/health_irsd_overlap.py": "71975166984c01c43cf102c382cc39268f66268fdb01bc6c9f8cfb4c79ade287",
+    "tools/regional_equity.py": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+    "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+    "tools/study01_health.py": "4bcaff62f3e0bddae53c3094c3c8ec833ae144f638058e53331b9a0125adc691",
+    "tools/study01_support.py": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe",
+    "tests/test_study01_support.py": "326af08af18dcb538d214e88c90b5c78b7758d12d0aeed2b1897ffe47e66f234"
+  },
+  "synthetic_selection": {
+    "focused_tests": 261,
+    "scope_comparisons": 24,
+    "exact_summaries": 288,
+    "coverage_checks": 384,
+    "fnq_frame": 24,
+    "national_frame": 1360
+  },
+  "historical_support_job": {
+    "checkout": "9c17ff1961c3b5cbfb0e3a07de915657ca4e1050",
+    "artifact_id": 17955123550,
+    "archive_sha256": "444af0c4ae9d945da9f7e95052a37220194ddcc4381027e539295bf9261afdd6",
+    "members": {
+      "actions-run.txt": "f0f5087ca0108f93fc7f461e8cd739cf1d16523df1ea7d9a806f4f3ed86d53c4",
+      "comparison.json": "f2474ee49d516a1957c3b8b69aa065b8e2a404e931d6a7ab8b1ee849b65ebfce",
+      "join-audit.json": "499f11a048f47a3e437f7e0ccd275e3556579da6c433e5ebdfa83a5a0d9d9d21",
+      "checked-out-commit.txt": "7c80d1a6fbf615276a8552ad192eb97336cc30d769527dec4906b95ad76097d0"
+    },
+    "comparison": {
+      "status": "matched",
+      "differences": [],
+      "scope": "historical public-derivative support regression only",
+      "health_rows_replayed": false,
+      "new_scientific_acceptance": false,
+      "publication_authorised": false
+    },
+    "job": {
+      "workflow": ".github/workflows/study01-support-replay.yml",
+      "run": 52058212290,
+      "attempt": 1,
+      "job": 160964876257,
+      "name": "support-replay",
+      "trigger": "pull_request",
+      "conclusion": "success",
+      "completed_at": "2026-12-27T04:42:38Z"
+    }
+  },
+  "health_replay": false,
+  "scientific_admission": false,
+  "care_approval": false,
+  "publication_authorised": false
+}

@@ -143,6 +143,115 @@ class PairedStudy(unittest.TestCase):
             self.assertEqual(result["all"]["joint"], "1")
 
 
+class CompleteSelection(unittest.TestCase):
+    """Invented values and coordinates in the full, reviewed sets of dimensions."""
+
+    @staticmethod
+    def companions(dataset, scope, names):
+        from hashlib import sha256
+        from itertools import product
+        import health_descriptive as source
+
+        hospital = dataset == "pph"
+        spec = source.SOURCES[dataset]
+        units = [("SA3", code, name) for code, name in names.items()]
+        units.append(("NAT" if hospital else "National", "", "Direct"))
+        units.extend(("SA3" if hospital else "", f"004-0{i}", f"Group {i}") for i in range(1, 7))
+        if hospital:
+            units.extend((unit, str(i), f"{unit} {i}") for unit, n in (("RA", 4), ("SEIFA", 5))
+                         for i in range(1, n+1))
+        outcomes = source.PPH_CATEGORIES if hospital else source.MEDICARE_SERVICES
+        measures = source.PPH_MEASURES if hospital else source.MEDICARE_MEASURES
+        values = {"total_pph": ("12.50", "10"), "gp_attendances": ("0", "0"),
+                  "specialist_attendances": ("18", None), "allied_health_attendances": ("2", "4")}
+        rate = ("Hospitalisations per 100,000 people (age-standardised)" if hospital
+                else "Services per 100 people")
+        dimensions = tuple(product(spec["years"], spec["subgroups"], outcomes, measures))
+        for i, (unit, code, name) in enumerate(units):
+            national = unit in {"NAT", "National"}
+            if scope == "fnq" and code not in source.FNQ and not national:
+                continue
+            for ordinal, (y, subgroup, label, measure) in enumerate(dimensions, 1+i*len(dimensions)):
+                # Distinct companion value to expose an unintended measure, period or subgroup.
+                value, flag, reason = "921", "", ""
+                if (outcomes[label] in values and measure == rate and subgroup == "All persons"
+                        and y == ("2023-24" if hospital else "2024-25") and (code in names or national)):
+                    value = values[outcomes[label]][int(national)]
+                    if value is None or i % 2:
+                        value, flag, reason = "", "n.p.", "Not published" if hospital else "Not provided"
+                        if hospital and i % 4 == 3:
+                            flag, reason = "–", "Nil or rounded to zero"
+                table = {"RA": "Table1", "SEIFA": "Table2"}.get(unit, "Table4" if hospital else "Table 3")
+                row = dict(GeographicUnit=unit, GeographicCode=code, GeographicAreaName=name,
+                           GeographicGroup="Example", StateTerritory="Example", Worksheet=table,
+                           Year=y, DemographicGroup=subgroup, MeasureName=measure,
+                           MeasureValue=value, Flag=flag, FlagExplanation=reason)
+                if hospital:
+                    row.update(PPHGroup=label[0], PPHCondition=label[1])
+                    member, = spec["csv"]
+                else:
+                    row.update(ServiceLevel="Level 1", Service=label)
+                    member = "aihw-phc-19-csv_file_" + ("2425" if y == "2024-25" else "2324") + ".csv"
+                parsed = source.selected_row(dataset, row, scope)
+                # Stand-ins for physical positions and raw record hashes. No publisher files.
+                parsed.update(source_member=member, source_record_ordinal=ordinal,
+                              source_physical_line_end=ordinal+1,
+                              source_record_sha256=sha256(f"synthetic/{member}/{ordinal}".encode()).hexdigest())
+                yield parsed
+
+    def test_companions_and_direct_references_in_both_scopes(self):
+        from health_descriptive import FNQ, validate_selection
+        from study01_health import paired_frames
+
+        names = {**FNQ, **{f"{i:05}": f"Synthetic {i}" for i in range(1, 335)}}
+        areas = [area(code, name, 1, 5) if i % 4 < 2 else area(code, name, 0, 0)
+                 for i, (code, name) in enumerate(names.items())]
+        profiles = {"fnq": areas[:6], "national": areas}
+        frames = {}
+        for scope, sizes in (("fnq", (4900, 882)), ("national", (249200, 43722))):
+            frames[scope] = []
+            for source, size in zip(("pph", "medicare"), sizes, strict=True):
+                records = list(self.companions(source, scope, names))
+                self.assertEqual(len(records), size)
+                if scope == "fnq":
+                    with self.assertRaisesRegex(ValueError, "incomplete year/measure"):
+                        validate_selection(records[:-1], source, scope)
+                validate_selection(records, source, scope)
+                frames[scope].extend(records)
+        frames["national"].reverse()
+        result = paired_frames(tuple(names), profiles, frames)
+        self.assertIs(result["scientific_admission"], False)
+        self.assertIs(result["publication_authorised"], False)
+        for scope, n, total, joint, scored in (("fnq", 6, 5782, 2, 4), ("national", 340, 292922, 85, 170)):
+            with self.subTest(scope=scope):
+                self.assertEqual(result["selection"][scope], dict(
+                    examined=total, area=4*n, reference=4, excluded=total-4*n-4))
+                summary = result["summaries"][scope]
+                self.assertEqual(summary["all"]["frame"], 4*n)
+                for key, v, d, r, issue in (
+                    ("total_pph", "25/2", "5/2", "5/4", None),
+                    ("gp_attendances", "0", "0", None, "zero"),
+                    ("specialist_attendances", "18", None, None, "suppressed"),
+                    ("allied_health_attendances", "2", "-2", "1/2", None),
+                ):
+                    entry = summary["outcomes"][key]
+                    self.assertEqual(entry["reference_issue"], issue)
+                    coverage = entry["coverage"]
+                    self.assertEqual(coverage["cells"], {
+                        "H+S+": joint, "H+S-": n//2-joint,
+                        "H-S+": scored-joint, "H-S-": n//2-scored+joint})
+                    reasons = {"suppressed": n//2}
+                    if key == "total_pph":
+                        reasons = {"suppressed": n//2-n//4, "nil_or_rounded_to_zero": n//4}
+                    self.assertEqual(coverage["health_reasons"], reasons)
+                    self.assertEqual(coverage["joint"], str(F(joint, n)))
+                    self.assertEqual(coverage["among_scored"], str(F(joint, scored)))
+                    for metric, expected in (("value", v), ("difference", d), ("ratio", r)):
+                        used = 0 if expected is None else n//2
+                        self.assertEqual(entry[metric], dict(eligible=used, missing=n-used,
+                                         five_number=[expected]*5 if used else None, iqr="0" if used else None))
+
+
 class ObservationSelection(unittest.TestCase):
     def setUp(self):
         from hashlib import sha256
