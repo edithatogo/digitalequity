@@ -100,10 +100,14 @@ Status: **in_progress** (public-data-first, Australia-only).
       reproduced the structural refusal. A second reader found the
       heading and a licence link after reporting 13 parse errors.
       Keep the original rule and every admission decision unchanged.
-  - [~] Verify [Brisbane calendar-day bounds](../../../docs/jasper-rainfall.md)
-    with synthetic daily rain totals at a single station. Keep the
-    original data, terms, AWS identity, instrument history, observation
-    time, quality convention and site continuity unverified.
+  - [x] Verify [Brisbane calendar-day bounds](../../../docs/jasper-rainfall.md)
+    with synthetic daily rain totals at a single station. Compare the
+    difference bounds with hourly placements on 4,096 pairs of period
+    groupings and 49 shared totals. Require all 512 quality gaps to
+    withhold the comparison.
+  - [!] The original data, terms, AWS identity, instrument history,
+    observation time, quality convention and site continuity remain
+    unverified. Keep station admission and calibration on hold.
   - [!] Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)
     against the frozen primary and technical control windows. Keep missing
     imagery, pixel support, flood extent and calibration distinct.

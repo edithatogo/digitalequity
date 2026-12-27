@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Invented station readings. No service or weather observation is downloaded."""
+from datetime import date, timedelta
 from hashlib import sha256
+from itertools import pairwise
 from pathlib import Path
 import json
 import sys
@@ -102,6 +104,67 @@ class RainfallTests(unittest.TestCase):
         unknown = compare([v.rsplit(",", 3)[0]+",,," for v in readings()])
         self.assertEqual(unknown["event"]["bounds"], [0, None])
         self.assertEqual(unknown["comparison"]["bounds"], [0, None])
+
+    def test_every_partition_against_attainable_hourly_extremes(self):
+        # Day zero starts at 09:00 on 10 November. Seven accumulation
+        # days bracket the six calendar days. The windows start 32 days apart.
+        def groups(offset, mask):
+            cuts = [0, *(i for i in range(1, 7) if mask & (1 << (i - 1))), 7]
+            return [(offset + a, offset + b, 1 << (b - 1)) for a, b in pairwise(cuts)]
+
+        def check(blocks, skip=None):
+            rows = []
+            covered = [0, 0]
+            lower = upper = 0
+            minimum = [0, 0]
+            maximum = [0, 0]
+            for i, (a, b, amount) in enumerate(blocks):
+                label = date(2023, 11, 10) + timedelta(days=b)
+                quality = "N" if i == skip else "Y"
+                rows.append(f"IDCJAC0009,{SITE},{label:%Y,%m,%d},"
+                            f"{amount // 10}.{amount % 10},{b - a},{quality}")
+                if i == skip:
+                    continue
+                # Assign the entire nonnegative amount to each possible
+                # hour in turn. A shared accumulation gets one choice.
+                choices = set()
+                for hour in range(24 * a, 24 * b):
+                    prior = 15 <= hour < 15 + 144
+                    event = 32 * 24 + 15 <= hour < 32 * 24 + 15 + 144
+                    covered[0] += prior
+                    covered[1] += event
+                    choices.add(int(event) - int(prior))
+                for k, sign in enumerate((-1, 1)):
+                    minimum[k] += amount * (choices == {sign})
+                    maximum[k] += amount * (sign in choices)
+                lower += amount * min(choices)
+                upper += amount * max(choices)
+            result = compare(rows)
+            for k, name in enumerate(("comparison", "event")):
+                expected = [minimum[k], maximum[k] if covered[k] == 144 else None]
+                self.assertEqual(result[name]["bounds"], expected, (blocks, skip))
+                self.assertEqual(result[name]["hours_covered"], covered[k])
+            if skip is None:
+                self.assertEqual(covered, [144, 144])
+                self.assertEqual(result["difference_bounds"], [lower, upper], blocks)
+            else:
+                self.assertLess(min(covered), 144)
+                self.assertIsNone(result["difference_bounds"], (blocks, skip))
+            self.assertFalse(any(result["permissions"].values()))
+
+        for mask in range(64):
+            prior = groups(0, mask)
+            for other in range(64):
+                check(prior + groups(32, other))
+            paired = prior + groups(32, mask)
+            for skip in range(len(paired)):
+                check(paired, skip)
+
+        # A single total can span the gap between the two windows.
+        for a in range(7):
+            for b in range(33, 40):
+                periods = [(0, a, 3), (a, b, 5), (b, 39, 7)]
+                check([row for row in periods if row[0] < row[1]])
 
     def test_strict_source_bytes_and_header(self):
         raw = packet(readings())

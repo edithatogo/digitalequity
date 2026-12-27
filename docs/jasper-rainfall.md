@@ -45,9 +45,21 @@ covers time. A missing value does not.
 
 The [examples](../tests/test_jasper_rainfall.py) include a 40-day
 total shared by both windows, gaps at either edge, changed file and
-date hashes, and rejected station and quality changes. To repeat
-the synthetic checks from the repository root, confirm Python 3.15.1
-and run `.venv/bin/python -I -B tests/test_jasper_rainfall.py`.
+date hashes, and rejected station and quality changes.
+
+An independent check enumerates the hours in each invented accumulation. Give an hour a score of +1 inside the event, −1 inside
+the comparison and zero elsewhere. Placing the whole total in an hour
+with the smallest or largest score attains each extreme. One total
+shared by the windows can be assigned only once.
+
+Six optional cuts divide the seven readings that bracket each window.
+The check pairs every one of the 64 groupings with all 64 groupings
+for the other window. It also tests 49 periods spanning both windows.
+With matching groupings, marking each period in turn as quality `N`
+creates 512 incomplete examples. Each must withhold the
+contrast. To repeat the synthetic checks from the repository root,
+confirm Python 3.15.1 and run
+`.venv/bin/python -I -B tests/test_jasper_rainfall.py`.
 
 The checksum guards the supplied bytes. Before any empirical use,
 independently verify the exact public edition and terms, file format,
