@@ -85,5 +85,10 @@ causal or economic results.
   on invented month counts and score ranks only. Check common and
   available pairs, sensitivity, missing weights and full-frame bounds.
   Keep the boundary, operating service, journey and connectivity holds.
+- [~] Test [Study 03 break-even capital costs](../../../docs/study03-thresholds.md) and forgone value on an
+  invented one-year project. Compare the same independent joint states
+  under full resource costs and half recovery. Keep payer cash separate.
+  Require held-out comparisons and preserve the decision against empirical
+  EVSI and net sampling benefit.
 - [~] Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
