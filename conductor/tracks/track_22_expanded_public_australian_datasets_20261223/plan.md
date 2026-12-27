@@ -85,6 +85,21 @@ Status: **in_progress** (public-data-first, Australia-only).
   Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
   for the Jasper quarter and three comparison periods first. Keep
   attendance estimates and calibration on hold.
+  - [!] Recheck the [registered Sentinel-2 water guide](../../../docs/archive-packet-checks.md#sentinel-2-water-guide)
+    only after the locked CC BY 4.0 legal code matches. Compare editions,
+    direct licence references and literal documentation indicators.
+    Keep provisional coverage, accuracy, scene timing and the separate
+    Landsat calendar unresolved. Do not request a raster or a catalogue.
+
+    [Both runs](../../verification/track22-sentinel-guide-20261227/README.md)
+    matched the legal code and received the same response. Neither
+    established the identity of the guide. Retain the two failures.
+    - [x] Diagnose [that exact page](../../../docs/archive-packet-checks.md#sentinel-guide-readback)
+      with a separate HTML5 parser after rechecking the legal code.
+      [Both comparisons](../../verification/track22-sentinel-readback-20261227/README.md)
+      reproduced the structural refusal. A second reader found the
+      heading and a licence link after reporting 13 parse errors.
+      Keep the original rule and every admission decision unchanged.
   - [~] Verify [Brisbane calendar-day bounds](../../../docs/jasper-rainfall.md)
     with synthetic daily rain totals at a single station. Keep the
     original data, terms, AWS identity, instrument history, observation

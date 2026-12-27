@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "Published documentation indicators for the registered Sentinel-2 near real-time water product",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-22-PR-3",
+  "software": {
+    "pr": 243,
+    "reviewed_head": "c54c6ceeb58a606a7b7f98addb283143e2d0f33f",
+    "base_commit": "9b03bbddea35e8fad9dd47294701228d3e0b0381",
+    "main_commit": "c49fc7bc40eb3f9d4e1afd2bc04a2d3553f25bf0",
+    "git_tree": "66a628709a6c844be28dc3e05e6a1d4bf570f4ad",
+    "merged_at": "2026-12-27T07:08:47Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 161010625781,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:07:50Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 161010626704,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:05:42Z"
+      },
+      {
+        "name": "estimator",
+        "job": 161010626019,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:05:06Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 161010626945,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:05:14Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 161010627001,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:05:05Z"
+      },
+      {
+        "name": "policy",
+        "job": 161010626896,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:04:46Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 161010626711,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:04:31Z"
+      },
+      {
+        "name": "privacy",
+        "job": 161010626884,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:04:58Z"
+      },
+      {
+        "name": "coverage",
+        "job": 161010627035,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:06:43Z"
+      },
+      {
+        "name": "mutation",
+        "job": 161010626881,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:04:53Z"
+      },
+      {
+        "name": "evidence",
+        "job": 161011509269,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T07:07:01Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/methods-sentinel-20261227T070128Z",
+        "scope": "Methods",
+        "evidence": "Prior findings closed. Verified both locks, 384 indicator and licence combinations, 456 inline formatting cases and 266 error refusals. No evidence of scene timing, accuracy, extent, rights or calibration.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-22-SENTINEL-EG-20261227-182",
+        "scope": "Evidence and governance",
+        "evidence": "Prior findings closed. Checked 278 hashes, 288 error refusals, 16 misleading cases, seven legal mismatches, 88 transport outcomes and 320 indicator and licence combinations. Manual access, aggregate retention and holds remain intact.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-182-070137",
+        "scope": "Reproducibility and integration",
+        "evidence": "Prior findings closed. Verified 12 tests, 4,484 inline cases, 251 truncations, 80 error refusals, 149 pins and 129 tool hashes. An unfinished comment after a complete page can be tolerated without changing its indicators.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 119,
+      "artifacts": 124,
+      "receipt_sha256": "1798b5eb5680605924e47ca630eca6fde864b89d3b83b27898004e707de5cf53"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52073119181,
+      "attempt": 1,
+      "job": 161012279148,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "c49fc7bc40eb3f9d4e1afd2bc04a2d3553f25bf0",
+      "artifact_id": 17961208453,
+      "archive_sha256": "5eb010c80ce8e764485448e8d2c9fbe305b2420f26bfa22c546d9f6bb85466f4",
+      "receipt_sha256": "605cee29f57e84bf9b7e5aa676ec86f0eece1dad98fa8a4d06ee95bab6bd95d0",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "efa5d4efc3e786b82cadaea429f481b515f18c4048bbba9b21e3b4e3ec98a750",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/sources.json": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93",
+        "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json": "1bea18bcd935175266a465fe3819cfeee000c4b9b7e29b358ff0b992b2314640",
+        "tests/test_sentinel_guide.py": "623989fe04318d4bb85fc4a16eac77af994828c8b8d0d66441eb2d06ebc073c7",
+        "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+        "tools/jasper_water.py": "0294e4ff9a40e4573d6e72c0328d8463cf3ef828f7be0de8d0159371b8f1e849",
+        "tools/verify_sentinel_guide.py": "028aae73d91b790c6fb1a7d9a498ee095e81e687b55b34e758a8ad771fb3d73a"
+      },
+      "run_created_at": "2026-12-27T07:08:59Z",
+      "job_completed_at": "2026-12-27T07:09:25Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52073202402,
+      "attempt": 1,
+      "job": 161012543677,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "c49fc7bc40eb3f9d4e1afd2bc04a2d3553f25bf0",
+      "artifact_id": 17961128785,
+      "archive_sha256": "c015788dfe85894cb1bcbd45c7b5ca6dc8780b6062322ef34ace9852cf696695",
+      "receipt_sha256": "472ccdd80402e38b4a0bea2a8d59e4d13d85529850cf8ea1ddcc4db5d2627ef3",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "efa5d4efc3e786b82cadaea429f481b515f18c4048bbba9b21e3b4e3ec98a750",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/sources.json": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93",
+        "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json": "1bea18bcd935175266a465fe3819cfeee000c4b9b7e29b358ff0b992b2314640",
+        "tests/test_sentinel_guide.py": "623989fe04318d4bb85fc4a16eac77af994828c8b8d0d66441eb2d06ebc073c7",
+        "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+        "tools/jasper_water.py": "0294e4ff9a40e4573d6e72c0328d8463cf3ef828f7be0de8d0159371b8f1e849",
+        "tools/verify_sentinel_guide.py": "028aae73d91b790c6fb1a7d9a498ee095e81e687b55b34e758a8ad771fb3d73a"
+      },
+      "run_created_at": "2026-12-27T07:09:48Z",
+      "job_completed_at": "2026-12-27T07:10:11Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "calibration_authorised": false,
+    "care_approval": false,
+    "catalogue_requests": 0,
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 49542,
+        "expected_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+        "http_status": "200",
+        "id": "CC_BY_4_TERMS",
+        "kind": "terms",
+        "observed_bytes": 49542,
+        "observed_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e"
+      },
+      {
+        "curl_exit": 0,
+        "error": "unrecognised_page",
+        "http_status": "200",
+        "id": "DEA_WATER_SENTINEL_NRT",
+        "observed_bytes": 70678,
+        "observed_sha256": "80d348e6cbf03382c6432cdc05d457884c3261672161b5c162ec1ab5f242ee10",
+        "requested": true,
+        "url_sha256": "6c01fd494d54b8d17535926d4c3d1cf662d176b5ad185fe318087439bec4dedc"
+      }
+    ],
+    "publication_authorised": false,
+    "raster_requests": 0,
+    "redistribution_authorised": false,
+    "register_sha256": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93",
+    "screen": null,
+    "source": "dea-sentinel-guide",
+    "source_exact": false,
+    "status": "product_guide_unverified",
+    "terms_exact": true
+  }
+}

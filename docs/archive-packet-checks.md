@@ -391,6 +391,155 @@ redistribution and publication on hold. To withdraw, revert the selector,
 its driver and tests and the active verification bindings together. Keep
 the prior source locks and historical results unchanged.
 
+## Alternative Jasper catalogue
+
+The [earlier checks](../conductor/verification/track12-annual-checks-20261227/README.md)
+found a 25,337-byte catalogue response twice. Its digest starts with
+`70a06f8b`. The [historical lock](../conductor/verification/track-12-20261220/health-source-lock.json)
+requires a different digest starting with `f4f7774c`. The [new check](../tools/verify_jasper_catalogue.py)
+does not change that lock or the earlier replay.
+
+Choose `jasper-catalogue-review` on trusted manual main. Use only the
+two registered URLs with the existing size, time and HTTPS limits.
+The catalogue must return the second edition directly. Stop on the
+historical digest, a third edition or a redirect. Require an annual
+report title or H1 naming Torres and Cape Hospital and Health Service
+or Torres and Cape HHS and the 2023–24 period. Require these three
+parts in any order, allowing only Dataset, Resource, Publications
+or Queensland Government after them. Separate parts with spaces,
+colons, vertical bars or dashes. Any other title or H1 must repeat
+the identification or use only these portal labels. Reject unrecognised
+wording, other issuers and competing periods. Reject non-whitespace
+text outside the body or title, except in excluded elements.
+Require continuous text in the heading. Allow balanced inline
+formatting in an H1 and reject breaks, other blocks or excluded
+sections there. Check for error messages in both separate text nodes
+and text joined across inline formatting and comments within a block.
+Check a direct body link to the exact original PDF,
+either absolute or its root-relative path. No base tag, extra query,
+fragment or alternate host is accepted. Never request a discovered URL.
+
+Only then request the registered PDF with at most one HTTPS redirect.
+Verify all 1,638,050 bytes and their digest. Check the report's own
+CC BY 4.0 statement, service, delivery and asset pages with the existing
+Poppler decoder. Compare the complete evidence object to the
+[synthetic control](../tests/test_jasper_catalogue.py) with the two
+numeric fields checked by the original [native test](../tests/test_jasper_restoration.py).
+Use the control's 22 February 2024 document date and the native test's
+60-day programme statement. Compare compact sorted JSON by SHA-256.
+This check includes all missing and unsupported fields. Do not compare
+a new catalogue to the historical CLI output as if it were the old one.
+
+Keep only the source and control digests, transport outcomes, flags
+and decision. The original catalogue comparison stays separate.
+No time origin is supplied for the programme statement. It cannot
+identify first service, outage duration or restoration. Do not
+infer clinical use from storage suitability. Archive, disclosure,
+CARE, redistribution and scientific acceptance stay on hold.
+
+## Independent check of the later report
+
+Select `jasper-asset-review` on trusted manual main. Compare the
+[2024–25 report](../conductor/verification/track-12-20261221/README.md)
+by the State of Queensland (Torres and Cape Hospital and Health
+Service) with its exact file identity. Use the existing transport
+for this one edition. Check the original Poppler output against
+its [retained digest](../conductor/verification/track-12-20261221/qualification.json).
+Recheck the original bytes before passing them to PDFium 153.0.7999.0
+with the [pinned wrapper](../tests/interop/jasper-pdfium.lock).
+The source stays in the temporary job directory.
+
+The [second reader](../tools/verify_jasper_asset.py) requires 101 pages
+and checks physical pages 2, 4, 50 and 73. It compares normalised word
+sequences and requires unique anchors. The six passages about damage,
+Council advice, land, rebuilding, accounting and helipad use must occur
+in that order. Compare the date of advice and both printed references.
+Check each unsupported field remains empty. The receipt retains
+the outcome and four normalised page digests on agreement. It contains
+no passages or images. Extraction agreement is one check on a single
+report. It cannot establish the legal date of a change, resolve parcel
+identity, date restoration, or show that care or transport was available
+throughout the interval.
+
+The earlier 2023–24 source and catalogue remain subject to their
+original combined check. This route does not request either. Keep both
+failed attempts and require independent interpretation review before
+changing the asset decision. The reporting agency, licence notice and
+attribution in the later report do not authorise redistribution through
+this workflow.
+
+## Sentinel guide readback
+
+The [two earlier jobs](../conductor/verification/track22-sentinel-guide-20261227/README.md)
+could not identify the page. Select `dea-sentinel-readback` on
+trusted manual main to diagnose just that response. Recheck the
+same legal code first. Use the original direct URL, response size
+limit, timeouts, HTTPS and redirect rules. The two readers run only
+after the exact size and SHA-256 from the earlier decision match.
+Each reader uses those same bytes. No link is followed.
+
+Require the original refusal again and record its category.
+Use [pinned HTML5 packages](../tests/interop/sentinel-html.lock)
+to parse a second time. Count structural errors reported by that
+parser, body H1 elements outside the excluded sections, and distinct
+text indicators. Check a matching H1, an error-page signal and a
+literal licence link outside headings separately. Preserve text
+order for error messages and block boundaries across excluded
+sections. A heading split by a break cannot match. The original
+check uses one error for incomplete pages or an unexpected H1
+count. Keep both possibilities in its label.
+
+The second reader operates on a
+parsed tree that may have undergone HTML error recovery. Its
+results cannot replace the original decision. The counts do not
+establish what a person sees in a browser.
+
+A successful run means only that the comparison finished. A changed
+page, different legal code, missing original refusal or absent
+diagnosis must fail. Retain only identities, counts, a bounded reason
+code and flags. Never return page content, parse messages or links.
+The page, its licence applicability and its suitability for research
+remain unverified. No catalogue request, imagery, coverage estimate,
+scientific approval or release follows.
+
+## Sentinel-2 water guide
+
+Select `dea-sentinel-guide` on trusted manual main. The
+[register](../conductor/sources.md#dea_water_sentinel_nrt--dea-water-observations-sentinel-2-near-real-time)
+describes an unvalidated near real-time product. The
+[reader](../tools/verify_sentinel_guide.py) first requires the exact
+[CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en)
+used in the Jasper protocol. A mismatch stops the check before the
+product request. The only other request is for the registered
+[Geoscience Australia guide](https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-sentinel-2-nrt/).
+Require direct HTTPS, HTTP 200 and at most 2 MiB for that guide.
+No links are followed.
+
+Require balanced markup, one matching product heading, a literal
+direct licence link in the page body and at least one of the six text
+indicators below. Reject common error and challenge messages. Keep
+words together across the reader's listed inline formatting tags and
+comments. Refuse unknown elements outside excluded sections, text
+outside the document, or a heading split by a block or line break.
+Check errors across blocks with punctuation and whitespace normalised.
+Require product phrases in a single text block or table cell. Record
+indicators separately.
+Look for “daily”, “14 March 2023”, “10 m”, “provisional”,
+“unvalidated” and “unknown accuracy”. Short month and metre variants
+are accepted. A word may be negated or describe a different edition.
+The reader checks markup, without rendering the page or interpreting
+the publisher's prose. Keep only response identities, request status,
+indicators and the limits on use. Compare both guides by size and
+SHA-256. A difference requires a fresh edition review.
+
+Matching legal text and a link cannot verify that the terms apply to
+an individual asset. Do not infer daily acquisitions or use these
+indicators to validate a flood extent. Check scene timing, common
+support, quality flags, uncertainty, attribution and allowed uses
+independently before any analysis. This route has no scene search,
+raster access, calibration, redistribution or publication step.
+Keep the original Jasper Landsat windows and failed checks intact.
+
 ## Jasper Landsat catalogue
 
 Select `dea-jasper` on the trusted manual workflow. The

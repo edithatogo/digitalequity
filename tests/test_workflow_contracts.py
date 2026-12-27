@@ -759,7 +759,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                      "sha256": hashlib.sha256(replies[r["id"]]).hexdigest()} for r in d.sources]
             docs.append(replace(d, sources=rows, verified_output=hashlib.sha256(expected).hexdigest()))
 
-        def get(row, path):
+        def get(row, path, *, direct=False):
+            self.assertFalse(direct)
             i = row["id"]
             if failures.get(i) == "timeout":
                 raise subprocess.TimeoutExpired("example", 1)
@@ -828,7 +829,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "adii-fnq", "adii-references", "qld-ed-editions",
                                              "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                              "abs-seifa-sa2", "aihw-hospital-resources",
-                                             "rfds-qld-references"])
+                                             "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -867,7 +868,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
                                                     "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                                     "abs-seifa-sa2", "aihw-hospital-resources",
-                                                    "rfds-qld-references")) + ")")
+                                                    "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback", "jasper-catalogue-review")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -946,6 +947,26 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("set -euo pipefail", annual["run"])
         self.assertIn("command -v pdftotext", annual["run"])
         self.assertTrue(annual["run"].endswith("python -I -B " + report + "\n"))
+        alternate = "tools/verify_jasper_catalogue.py"
+        for path in (alternate, "tests/test_jasper_catalogue.py",
+                     "conductor/verification/track12-annual-checks-20261227/decision.json"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        catalogue_check, = [s for s in steps if alternate in s.get("run", "")]
+        self.assertEqual(catalogue_check["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-catalogue-review'")
+        self.assertEqual(catalogue_check["run"], annual["run"].replace("tools/verify_jasper_reports.py", alternate))
+        self.assertNotIn("env", catalogue_check)
+        asset_reader = "tools/verify_jasper_asset.py"
+        pdfium_lock = "tests/interop/jasper-pdfium.lock"
+        for name in (asset_reader, pdfium_lock, "tests/test_jasper_asset.py"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        asset, = [s for s in steps if asset_reader in s.get("run", "")]
+        self.assertEqual(asset["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-asset-review'")
+        self.assertNotIn("env", asset)
+        self.assertEqual(asset["run"], annual["run"].replace(
+            "python -I -B " + report,
+            'python -I -B -m pip --isolated install --only-binary=:all: --no-deps --require-hashes -r '
+            + pdfium_lock + '\npython -I -B ' + asset_reader))
+        self.assertEqual((verify.ROOT / pdfium_lock).read_text(), "pypdfium2==5.13.0 --hash=sha256:81df25c1ab4c13ff773102d3cbea1967511d079123b067fc077bd0c4d57d91d8\n")
         radio = "tools/verify_radio_editions.py"
         for watched in (radio, "conductor/verification/track22-telecom-20261226/registration.json"):
             self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
@@ -980,6 +1001,28 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(rfds["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'rfds-qld-references'")
         self.assertNotIn("env", rfds)
         self.assertEqual(rfds["run"], "python -I -B " + retrieval)
+        sentinel = "tools/verify_sentinel_guide.py"
+        for name in (sentinel, "tests/test_sentinel_guide.py", "conductor/sources.json",
+                     "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json"):
+            self.assertIn(name, workflow["on"]["pull_request"]["paths"])
+        guide, = [s for s in steps if sentinel in s.get("run", "")]
+        self.assertEqual(guide["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'dea-sentinel-guide'")
+        self.assertNotIn("env", guide)
+        self.assertEqual(guide["run"], "python -I -B " + sentinel)
+        diagnostic = "tools/diagnose_sentinel_guide.py"
+        wheels = "tests/interop/sentinel-html.lock"
+        for path in (diagnostic, wheels, "tests/test_sentinel_readback.py",
+                     "conductor/verification/track22-sentinel-guide-20261227/decision.json"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        comparison, = [s for s in steps if diagnostic in s.get("run", "")]
+        self.assertEqual(comparison["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'dea-sentinel-readback'")
+        self.assertNotIn("env", comparison)
+        self.assertEqual(comparison["run"].splitlines(), [
+            "set -euo pipefail",
+            "python -I -B -m pip --isolated install --only-binary=:all: --no-deps --require-hashes -r " + wheels,
+            "python -I -B " + diagnostic])
+        self.assertEqual(hashlib.sha256((verify.ROOT/wheels).read_bytes()).hexdigest(),
+                         "e2b89cdba9a03397d4831a245141477a17001977ca3e10c2ae7da7b3eb3c6b55")
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])

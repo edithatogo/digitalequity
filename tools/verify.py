@@ -74,6 +74,10 @@ CONTINUATION_TESTS = (
     "test_seifa_sa2.py",
     "test_hospital_workforce.py",
     "test_rfds_references.py",
+    "test_sentinel_guide.py",
+    "test_jasper_asset.py",
+    "test_sentinel_readback.py",
+    "test_jasper_catalogue.py",
     "test_jasper_rainfall.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
