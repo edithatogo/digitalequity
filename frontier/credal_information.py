@@ -113,10 +113,13 @@ def check_welfare(pair, report):
         arm_mean = report["intervention"]["mean_health"] - report["baseline"]["mean_health"]
         arm_ede = row["strategy_edeh"] - row["baseline_edeh"]
         from_arms = (arm_mean, arm_ede, arm_ede - arm_mean)
-        for left, right in ((reported, reference), (from_arms, reference), (reported, from_arms)):
-            pg.require(all(abs(a - b) < 1e-12 for a, b in zip(left, right, strict=True)),
-                       "inconsistent welfare changes")
-        for efficiency, _, equity in (reference, reported, from_arms):
+        # The pinned worker subtracts these same binary64 arm summaries
+        # and transports binary64 results. Only the independent formulas
+        # involve different operations and need a rounding tolerance.
+        pg.require(reported == from_arms, "welfare changes must equal provider arithmetic")
+        pg.require(all(abs(a - b) < 1e-12 for a, b in zip(reported, reference, strict=True)),
+                   "inconsistent welfare changes")
+        for efficiency, _, equity in (reference, reported):
             pg.require(_quadrant(efficiency, equity) == row["upstream_quadrant"], "wrong welfare quadrant")
         results[label] = row["strategy_edeh"]
     return results

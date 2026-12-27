@@ -59,11 +59,13 @@ with an equity loss is `efficiency_tradeoff`. A loss in the mean with
 an equity gain is `equity_tradeoff`. Two losses give `lose_lose` and
 two gains give `win_win`. A change of at most 10⁻¹² in magnitude on
 either dimension gives `neutral`. In particular (8, 8) improves the
-mean while keeping inequality at zero. Require the same classification
-from the reported differences, differences reconstructed from both
-arms and the independent formulas. Check all three against each other
-with absolute errors below 10⁻¹². A relative error test alone could
-accept a change on the wrong side of the tie threshold.
+mean while keeping inequality at zero. The [worker's subtractions](https://github.com/edithatogo/voiage/blob/e69341fa6e38c41a9f7fa4b8ea094c699041c24d/voiage/methods/dcea.py#L275-L279)
+use the same double-precision values carried by the exchange. Require
+exact equality when repeating these operations, including the difference
+between the two reported changes. Individually small discrepancies
+can add up to a change outside the tie region. Compare the independent
+formulas to the reported differences with absolute errors below 10⁻¹².
+Both calculations must give the provider's classification.
 
 The [tests](../tests/test_track23_credal_information.py) reconstruct both
 boxes from explicit limits, verify the five possible study purchase

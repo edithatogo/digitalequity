@@ -177,7 +177,7 @@ class TestInformation(unittest.TestCase):
                     report["intervention"][family+"_inequality_index"] = (
                         1 - value / m if family == "atkinson" else m - value)
                     report["delta_"+family+"_edeh"] = value-4
-                    report["delta_"+family+"_equity"] = value-m
+                    report["delta_"+family+"_equity"] = (value-4) - (m-4)
                     report["equity_efficiency_quadrant_"+family] = (
                         "lose_lose" if m < 4 else "efficiency_tradeoff" if x != y else "neutral")
                 self.assertEqual(link.check_welfare([x, y], report), expected)
@@ -199,6 +199,17 @@ class TestInformation(unittest.TestCase):
                         delta = "delta_" + family + "_edeh"
                         equity = "delta_" + family + "_equity"
                         label = "equity_efficiency_quadrant_" + family
+                        # Individually plausible rounded changes can imply the
+                        # opposite side of the threshold on subtraction.
+                        for shift in (-8e-13, 8e-13):
+                            crossed = report | {"delta_mean_health": 4+shift, delta: 4-shift, equity: -shift}
+                            self.assertGreater(abs(crossed[delta] - crossed["delta_mean_health"]), 1e-12)
+                            with self.subTest(family=family, shift=shift), self.assertRaises(ValueError):
+                                link.check_welfare([x, y], crossed)
+                        for field in ("delta_mean_health", delta, equity):
+                            adjusted = math.nextafter(report[field], math.inf)
+                            with self.subTest(field=field), self.assertRaises(ValueError):
+                                link.check_welfare([x, y], report | {field: adjusted})
                         for signed in (3.999999999998, 4.000000000002):
                             for classification in ("neutral", "efficiency_tradeoff", "win_win"):
                                 crossed = report | {delta: signed, equity: signed-4, label: classification}
