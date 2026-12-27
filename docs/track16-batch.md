@@ -115,6 +115,59 @@ Run admitted snapshots in Actions. Verify each candidate table against
 its actual catalogue lineage. Retain failed checks and separate scientific,
 source, CARE and publication gates.
 
+## Verify a retained batch
+
+The [registration helper](../tools/prepare_medallion_registration.py)
+can check a saved Parquet batch before any catalogue decision. Keep
+the approved source tree and the complete saved output in separate,
+unchanging directories outside Git. Obtain the exact batch SHA-256
+and the original top-level receipt SHA-256 from independent review.
+Computing either pin from the directory under inspection would lose
+evidence of a substitution.
+
+Use the same checked producer and PyArrow version. The public input
+class also requires the existing trusted manual main execution
+context. This command is for that offline stage after source and
+format approval.
+
+```sh
+.venv/bin/python --version
+.venv/bin/python -I -B tools/prepare_medallion_registration.py \
+  --check-retained-batch "$SAVED_OUTPUT" --source-root "$APPROVED_INPUTS" \
+  --batch manifests/batch.json --batch-sha256 "$REVIEWED_BATCH_SHA256" \
+  --receipt-sha256 "$ORIGINAL_RECEIPT_SHA256"
+```
+
+The helper repeats the selected adapters in temporary storage and
+checks the original producer, manifest, source and terms identities.
+It compares the entire regenerated receipt under the original run
+identity. The recorded run and attempt can differ from the new job.
+Verify that original identity in the hosted run separately. Execution
+labels alone cannot authenticate who produced a file.
+
+Only the new replay determines which directories and files to check.
+The saved Parquet tables must agree byte for byte, including separate
+CARE partitions. The saved metadata must match row counts, schemas,
+null counts and holds. A changed encoding alone can therefore stop
+the comparison. The helper also rejects a summary-only run, extra
+files, absent tables and symlink aliases. Keep any discrepancy and
+review it before reuse. Never replace a retained batch during a check.
+
+The command reports aggregate identities, job and table counts and
+the remaining holds. No paths, observations or descriptive estimates
+belong in its output. A match verifies reproducibility under the
+supplied pins. Source rights, scientific admission, governance,
+[registration](medallion-registration-handoff.md#remaining-adapter-and-receiving-decisions)
+and native catalogue verification still require separate decisions.
+
+The synthetic suite includes a reordered table with a matching
+edited receipt, protected and missing cells, a removed CARE table,
+changed terms, unexpected files and a one-adapter command run. The
+full exercise uses 14 invented source families, 15 tables and 54
+rows. To withdraw this check, revert the standalone command,
+its tests and inventory bindings together. Preserve the producer
+and all earlier retained files.
+
 ## One Queensland Census candidate
 
 The [adapter manifest](../conductor/protocols/track21-census/adapter.json)

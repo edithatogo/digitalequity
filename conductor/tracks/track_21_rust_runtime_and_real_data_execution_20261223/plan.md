@@ -51,6 +51,11 @@ Actual public-source execution occurs entirely within GitHub Actions.
   ran the ten batch checks and 31 native support tests on synthetic fixtures.
   The replay job uses PyArrow 27.0.0. The default offline installer need
   not provision this optional dependency for contract checks alone.
+- [~] Verify [retained Track 16 tables](../../../docs/track16-batch.md#verify-a-retained-batch)
+  against a fresh, disjoint replay of the pinned sources and terms.
+  Include the manifest, receipt, complete file inventory and both
+  protected partitions. Keep public source admission, catalogue
+  registration, CARE and publication decisions separate.
 - [!] Recover the exact Track 00 Queensland Census archive and embedded
   terms. The two [manual preflights](../../verification/census-preflight-20261226/attempts.json)
   returned HTTP 503. Recheck through the

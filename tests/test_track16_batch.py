@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Synthetic qualification of the shared Track 16 replay boundary."""
 
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -14,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 
+from tools import prepare_medallion_registration as registration
 from tools.track16_batch import replay_batch
 
 
@@ -257,6 +260,133 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(marker.read_text(), "keep")
 
 
+    def retain(self, *, parquet=True):
+        _, self.pin = write(self.root, "batch.json", encode(self.plan))
+        first = replay_batch(self.root, "batch.json", self.pin, self.output, parquet=parquet)
+        self.receipt = self.output / "receipt.json"
+        self.proof = hashlib.sha256(self.receipt.read_bytes()).hexdigest()
+        return first
+
+    def check_saved(self, *, proof=None, base=None):
+        return registration.check_retained_batch(self.root, "batch.json", self.pin, base or self.output,
+                                    self.proof if proof is None else proof)
+
+    def test_saved_batch_command_returns_only_a_bounded_check(self):
+        self.plan["jobs"] = self.plan["jobs"][:1]
+        self.retain()
+        args = ["registration", "--check-retained-batch", str(self.output),
+                "--batch-sha256", self.pin, "--batch", "batch.json",
+                "--source-root", str(self.root), "--receipt-sha256", self.proof]
+        with patch.object(sys, "argv", args), redirect_stdout(io.StringIO()) as out:
+            registration.main()
+        result = json.loads(out.getvalue())
+        self.assertEqual(result, self.check_saved())
+        self.assertEqual((result["table_count"], result["job_count"]), (1, 1))
+        self.assertNotIn(str(self.root.parent), out.getvalue())
+        self.assertNotIn("ioda", out.getvalue())
+        with patch.object(sys, "argv", args + args[-2:]), redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as stopped:
+                registration.main()
+        self.assertEqual(stopped.exception.code, 2)
+
+    def test_retained_batch_requires_original_terms(self):
+        self.retain()
+        self.assertEqual(self.check_saved()["table_count"], 3)
+        for name in ("terms.txt", "ioda.dat", "ioda.json", "batch.json"):
+            with self.subTest(name=name):
+                path = self.root / name
+                data = path.read_bytes()
+                path.write_bytes(data + b" ")
+                with self.assertRaises(ValueError):
+                    self.check_saved()
+                path.write_bytes(data)
+        with self.assertRaises(ValueError):
+            self.check_saved(proof="0" * 64)
+        self.assertEqual({p.name for p in self.root.parent.iterdir()}, {"sources", "output"})
+
+    def test_rejects_relabelled_table_even_with_a_new_receipt_pin(self):
+        # Replacing a physical file and updating its descriptor is insufficient.
+        import pyarrow.parquet as pq
+        summary = self.retain()
+        desc = summary["jobs"][0]["silver_candidates"][0]
+        path = self.output / desc["path"]
+        table = pq.read_table(path)
+        self.assertEqual(table.num_rows, 2)
+        pq.write_table(table.take([1, 0]), path)
+        desc.update(bytes=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        self.receipt.write_bytes((json.dumps(summary, indent=2, sort_keys=True) + "\n").encode())
+        with self.assertRaises(ValueError):
+            self.check_saved(proof=hashlib.sha256(self.receipt.read_bytes()).hexdigest())
+
+    def test_retained_claims_cannot_change_types_or_override_holds(self):
+        original = self.retain()
+        for field, value in (("schema_version", True), ("scientific_admission_granted", 0),
+                             ("publication_authorised", True), ("pyarrow_version", "other"),
+                             ("input_class", "public_source_candidate"), ("pipeline_sha256", "0" * 64),
+                             ("actions_identity", {"GITHUB_RUN_ID": "old"}), ("extra", None)):
+            with self.subTest(field=field):
+                raw = (json.dumps(original | {field: value}, indent=2, sort_keys=True) + "\n").encode()
+                self.receipt.write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    self.check_saved(proof=hashlib.sha256(raw).hexdigest())
+
+    def test_all_retained_files_and_directories_are_accounted_for(self):
+        result = self.retain()
+        job = result["jobs"][1]
+        for item in (job["manifest"], job["receipt"], *job["silver_candidates"]):
+            path = self.output / item["path"]
+            with self.subTest(path=path.name):
+                initial = path.read_bytes()
+                path.write_bytes(initial + b"!")
+                with self.assertRaises(ValueError):
+                    self.check_saved()
+                path.write_bytes(initial)
+        extra = self.output / job["slice_id"] / "silver" / "extra"
+        extra.mkdir()
+        with self.assertRaises(ValueError):
+            self.check_saved()
+        extra.rmdir()
+        extra.write_bytes(b"unreported")
+        with self.assertRaises(ValueError):
+            self.check_saved()
+        extra.unlink()
+        data = self.output / job["receipt"]["path"]
+        other = self.root.parent / "other"
+        data.rename(other)
+        data.symlink_to(other)
+        with self.assertRaises(ValueError):
+            self.check_saved()
+        data.unlink()
+        with self.assertRaises((ValueError, FileNotFoundError)):
+            self.check_saved()
+
+    def test_summary_only_and_overlapping_locations_are_refused(self):
+        self.retain(parquet=False)
+        with self.assertRaises(ValueError):
+            self.check_saved()
+        with self.assertRaises(ValueError):
+            self.check_saved(base=self.root)
+        with self.assertRaises(ValueError):
+            self.check_saved(base=self.root.parent)
+
+    def test_retained_public_class_requires_trusted_manual_main(self):
+        # Only the execution labels vary. The inputs are the same three inventions.
+        self.plan["input_class"] = "public_source_candidate"
+        first = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "edithatogo/digitalequity",
+                 "GITHUB_REPOSITORY_ID": "1497110892", "GITHUB_REF": "refs/heads/main",
+                 "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_RUN_ID": "111",
+                 "GITHUB_SHA": "a" * 40, "GITHUB_RUN_ATTEMPT": "1"}
+        with patch.dict(os.environ, first):
+            self.retain()
+            with patch.dict(os.environ, GITHUB_RUN_ID="112", GITHUB_SHA="b" * 40):
+                self.assertEqual(self.check_saved()["producer_run"]["GITHUB_RUN_ID"], "111")
+            for key, change in (("GITHUB_ACTIONS", "false"), ("GITHUB_REPOSITORY", "other"),
+                                ("GITHUB_REPOSITORY_ID", "0"), ("GITHUB_REF", "refs/heads/other"),
+                                ("GITHUB_EVENT_NAME", "pull_request"), ("GITHUB_RUN_ID", "")):
+                with self.subTest(key=key), patch.dict(os.environ, {key: change}):
+                    with self.assertRaises(ValueError):
+                        self.check_saved()
+
     def test_full_family_parquet_readback(self):
         # Reuse the existing independently specified synthetic adapter inputs.
         import pyarrow.parquet as pq
@@ -347,7 +477,7 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(len(tables), 15)
         expected = {
             "ioda": 6, "cloudflare_radar": 4, "viirs_vnp46a2": 6,
-            "bom_best_track": 3,
+            "bom_best_track": 3, "bom_gauge": 4,
             "accc_mba": 3, "nbn_sip": 2, "acma_uomo": 2,
             "abs_census_barriers": 2, "abs_census_barriers_care_held": 1,
             "overture_au_buildings": 2, "aihw_mental_health_sa3": 3,
@@ -370,6 +500,21 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(withheld["cell_statuses"]["service_count"], "suppressed")
         self.assertEqual(withheld["denominator_basis"], "abs_erp")
         self.assertNotIn("closing_the_gap_target17", tables)
+        self.assertEqual(set(expected), set(tables))
+        self.assertEqual(sum(expected.values()), 54)
+        path = self.output / "receipt.json"
+        proof = hashlib.sha256(path.read_bytes()).hexdigest()
+        checked = registration.check_retained_batch(self.root, "batch.json", pin, self.output, proof)
+        self.assertEqual((checked["job_count"], checked["table_count"]), (3, 15))
+        self.assertEqual((checked["batch_sha256"], checked["receipt_sha256"]), (pin, proof))
+        for field in ("catalogue_registration", "scientific_admission_granted", "publication_authorised"):
+            self.assertIs(checked[field], False)
+        self.assertTrue(checked["care_governance_receipt_required_for_first_nations_promotion"])
+        held = self.output / "TRACK-16-PR-2/silver/abs_census_barriers_care_held.parquet"
+        held.unlink()
+        with self.assertRaises((ValueError, FileNotFoundError)):
+            registration.check_retained_batch(self.root, "batch.json", pin, self.output, proof)
+        print("Retained Silver replay matched 3 adapters, 15 tables and 54 rows before the removal test")
         print("Silver readback: 14 source families, 15 candidate tables; holds preserved")
 
 

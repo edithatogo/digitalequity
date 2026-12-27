@@ -3,7 +3,9 @@
 
 Real retained-file verification takes place only in GitHub Actions. The
 native medallion snapshot/verify commands remain the receiving authority.
-This tool does not download, analyse, copy or publish datasets.
+The optional --check-retained-batch command repeats a pinned offline
+Parquet conversion in temporary storage. No download, publication or
+registration is performed by that check.
 For an aggregate-only comparison use --check-public-readback FILE alone.
 """
 
@@ -14,6 +16,7 @@ from collections import Counter
 import copy
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -380,8 +383,97 @@ def write_verified_inventory(inventory, entries, files, output):
     }
 
 
+def check_retained_batch(source_root, batch_path, batch_sha256, retained, receipt_sha256):
+    """Compare a complete external Silver directory to a fresh offline replay."""
+    from tools import track16_batch as batch
+
+    source_root, retained = batch.external(source_root), batch.external(retained)
+    require(source_root.is_dir() and retained.is_dir()
+            and not source_root.is_relative_to(retained)
+            and not retained.is_relative_to(source_root), "disjoint external roots required")
+    files = adapter.Files()
+    # Pin the plan before following any links. A public plan requires the
+    # same trusted execution boundary as the other retained releases.
+    plan_path = batch.telemetry.validate_safe_path(source_root, batch_path)
+    _, plan = files.document(source_root, ref(plan_path, batch_sha256))
+    require(plan.get("input_class") in ("public_source_candidate", "synthetic_fixture"),
+            "unsupported batch class")
+    public = plan["input_class"] == "public_source_candidate"
+    if public:
+        adapter.require_provider_main()
+    _, original = files.document(retained, ref("receipt.json", receipt_sha256))
+    require(original.get("materialization") == "parquet", "a physical batch is required")
+    identity = original["actions_identity"]
+    if public or identity is not None:
+        adapter.fields(identity, {"GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"})
+        require(all(isinstance(x, str) for x in identity.values())
+                and re.fullmatch(r"[0-9a-f]{40}", identity["GITHUB_SHA"])
+                and all(re.fullmatch(r"[1-9][0-9]*", identity[k])
+                        for k in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")),
+                "invalid producer run identity")
+
+    with tempfile.TemporaryDirectory(prefix=".batch-check-", dir=retained.parent) as scratch:
+        replay = batch.replay_batch(source_root, batch_path, batch_sha256,
+                                    Path(scratch) / "fresh", parquet=True)
+        # Only execution identity may vary between runs. Re-encode the
+        # known producer format, preserving the difference between 0 and false.
+        rebuilt = {**replay, "actions_identity": identity}
+        raw = (json.dumps(rebuilt, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+        require(batch.digest(raw) == receipt_sha256, "retained batch differs from offline replay")
+
+    # Use only names and descriptors derived from the new, pinned run.
+    # Never select a path or decode a table on the retained summary's say-so.
+    inventory = {retained: {"receipt.json"}}
+    tables = 0
+    for job in replay["jobs"]:
+        folder = retained / job["slice_id"]
+        inventory[retained].add(folder.name)
+        inventory[folder] = {"manifest.json", "adapter-receipt.json", "silver"}
+        inventory[folder / "silver"] = {Path(x["path"]).name for x in job["silver_candidates"]}
+        tables += len(job["silver_candidates"])
+        for item in (job["manifest"], job["receipt"], *job["silver_candidates"]):
+            files.check(retained, ref(item["path"], item["sha256"]), item["bytes"])
+
+    for spec in plan["jobs"]:
+        path = batch.telemetry.validate_safe_path(source_root, spec["manifest_path"])
+        _, manifest = files.document(source_root, ref(path, spec["manifest_sha256"]))
+        for entry in manifest["sources"]:
+            for prefix in ("", "terms_"):
+                path = batch.telemetry.validate_safe_path(source_root, entry[prefix + "path"])
+                files.check(source_root, ref(path, entry[prefix + "sha256"]), entry[prefix + "bytes"])
+    files.recheck()
+    for folder, names in inventory.items():
+        actual = adapter.local_path(retained, str(folder), directory=True)
+        require({item.name for item in actual.iterdir()} == names, "retained inventory differs")
+    return {
+        "status": "retained_batch_reproduced",
+        "batch_sha256": batch_sha256, "receipt_sha256": receipt_sha256,
+        "producer_run": identity, "input_class": plan["input_class"],
+        "pipeline_sha256": replay["pipeline_sha256"],
+        "verifier_sha256": adapter.readiness.sha256(Path(__file__)),
+        "job_count": len(replay["jobs"]), "table_count": tables,
+        "catalogue_registration": False, "scientific_admission_granted": False,
+        "publication_authorised": False,
+        "care_governance_receipt_required_for_first_nations_promotion": True,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    if sys.argv[1:2] == ["--check-retained-batch"]:
+        for name in ("--check-retained-batch", "--source-root", "--batch", "--batch-sha256",
+                     "--receipt-sha256"):
+            parser.add_argument(name, action="append", required=True)
+        args = parser.parse_args()
+        if any(len(values) != 1 for values in vars(args).values()):
+            parser.error("supply each batch argument once")
+        try:
+            report = check_retained_batch(Path(args.source_root[0]), args.batch[0], args.batch_sha256[0],
+                                          Path(args.check_retained_batch[0]), args.receipt_sha256[0])
+        except (ValueError, KeyError, TypeError, OSError, ImportError):
+            parser.error("retained batch could not be matched to an offline Parquet replay")
+        print(json.dumps(report, sort_keys=True))
+        return
     if sys.argv[1:2] in (["--prepare-adii"], ["--prepare-abs"]):
         option = sys.argv[1]
         for name in (option, "--base-inventory", "--base-sha256", "--output"):
