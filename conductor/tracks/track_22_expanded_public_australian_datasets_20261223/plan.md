@@ -97,8 +97,14 @@ Status: **in_progress** (public-data-first, Australia-only).
     period labels. The workbook had 15 columns but failed both header
     and period checks. Do not remove fields or assume equivalent
     definitions, periods or reporting units.
-  - [~] After reproducing the retained layout checks exactly, compare
+  - [x] After reproducing the retained layout checks exactly, compare
     the three complete CSV headers. Test whether their first five
     positions survive an ordered, one-field difference against the
     locked header. Check the workbook period representation separately.
-    Do not edit any table or promote a comparison into a mapping.
+    [Both comparisons](../../verification/track22-ed-comparison-20261227/README.md)
+    found the same 16 names in order. No single omission reproduced
+    the locked header. The first row and at least one later row
+    failed the workbook month test.
+  - [!] Keep both failures. Verify reporting-unit identity, period
+    coverage and definitions independently before any use. Do not
+    edit any table or promote a comparison into a mapping.
