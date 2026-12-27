@@ -10,6 +10,12 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [x] [Match the ACMA terms and format dictionary](../../verification/track22-telecom-20261226/README.md#acma)
   to the historical receipt. Keep technical archive access separate and
   exclude client information.
+- [!] Check direct references to dated ZIP files around October 2024
+  on the [registered ACMA page](../../../docs/archive-packet-checks.md#radio-register-editions).
+  Keep the radio licence and format checks mandatory. Keep all ZIP
+  requests out of this screen. [Both checks](../../verification/track22-radio-editions-20261227/README.md)
+  matched the two reference documents, then timed out on the page.
+  All three months remain unknown.
 - [ ] Capture ACMA Radcomms / RRL historical snapshots with 700–3500 MHz site
   parameters and 3G 850/900 MHz decommissioning dates.
 - [x] [Register the Ookla Q1 2025 mobile and fixed versions](../../verification/track22-telecom-20261226/README.md#speedtest-by-ookla)
@@ -42,10 +48,12 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [~] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
   telehealth item groups across target windows (Healthdirect `NHSD_FHIR`
   remains deferred behind its existing access gate in `sources.md`).
-  - [~] Compare the [four Health Workforce Data references](../../../docs/archive-packet-checks.md#health-workforce-data-references)
+  - [x] Compare the [four Health Workforce Data references](../../../docs/archive-packet-checks.md#health-workforce-data-references)
     with the 20 December Track 09 capture record. Require the same
     rights notice before checking the methods and two different annual
-    summaries. Do not extract cells or estimate service capacity.
+    summaries. [Both runs](../../verification/track22-workforce-20261227/README.md)
+    matched all four historical fingerprints. No cells were extracted.
+    Keep the separate workforce rate and service capacity questions open.
   - [!] Check the [Services Australia catalogue](../../../docs/archive-packet-checks.md#medicare-processing-months)
     for monthly item listings around December 2023 and October 2024.
     Only the deed matched on both runs. Preserve three HTTP 503
@@ -95,8 +103,14 @@ Status: **in_progress** (public-data-first, Australia-only).
     period labels. The workbook had 15 columns but failed both header
     and period checks. Do not remove fields or assume equivalent
     definitions, periods or reporting units.
-  - [~] After reproducing the retained layout checks exactly, compare
+  - [x] After reproducing the retained layout checks exactly, compare
     the three complete CSV headers. Test whether their first five
     positions survive an ordered, one-field difference against the
     locked header. Check the workbook period representation separately.
-    Do not edit any table or promote a comparison into a mapping.
+    [Both comparisons](../../verification/track22-ed-comparison-20261227/README.md)
+    found the same 16 names in order. No single omission reproduced
+    the locked header. The first row and at least one later row
+    failed the workbook month test.
+  - [!] Keep both failures. Verify reporting-unit identity, period
+    coverage and definitions independently before any use. Do not
+    edit any table or promote a comparison into a mapping.
