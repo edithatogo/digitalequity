@@ -125,7 +125,7 @@
     },
     {
       "path": "tools/diagnose_sentinel_guide.py",
-      "sha256": "39ff68a10d2e07271bdce1a49715dd3e08ecff63c02c7762fecf386ae2c3d8cd"
+      "sha256": "90aed7844656e821a48609b46a58455ef640787283a481b577acf97b85201fb8"
     },
     {
       "path": "tools/economic_support.py",

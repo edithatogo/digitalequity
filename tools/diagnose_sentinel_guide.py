@@ -51,12 +51,19 @@ def inspect_tree(root):
     runs, headings, fragments, ordered = [], [], [], []
     direct = broken_heading = False
 
-    def flush():
+    def flush(heading):
         if fragments:
             block = " ".join("".join(fragments).casefold().split())
             ordered.append(block)
-            runs.append(block)
+            if heading is None:
+                runs.append(block)
             fragments.clear()
+
+    def append(text, heading):
+        if text:
+            fragments.append(text)
+            if heading is not None:
+                heading.append(text)
 
     def walk(node, depth, heading=None, in_title=False):
         nonlocal direct, broken_heading
@@ -69,9 +76,7 @@ def inspect_tree(root):
             broken_heading = True
         boundary = tag in guide.Guide.blocks and tag not in guide.Guide.inline
         if boundary:
-            flush()
-            if heading is not None:
-                heading.append(" ")
+            flush(heading)
         if tag.startswith("{") or tag in guide.Guide.inert | {"math"}:
             return
         in_title = in_title or tag in guide.Guide.titles
@@ -80,20 +85,15 @@ def inspect_tree(root):
             headings.append(heading)
         if tag == "a" and not in_title:
             direct |= node.get("href") in (guide.LICENCE, guide.LICENCE+"deed.en", guide.LICENCE+"legalcode.en")
-        target = fragments if heading is None else heading
-        target.append(node.text or "")
+        append(node.text, heading)
         for child in node:
             walk(child, depth+1, heading, in_title)
-            target.append(child.tail or "")
-        if tag == "h1":
-            ordered.append("".join(heading))
+            append(child.tail, heading)
         if boundary:
-            flush()
-            if heading is not None and tag != "h1":
-                heading.append(" ")
+            flush(heading)
 
     walk(body, 0)
-    flush()
+    flush(None)
     labels = [re.sub(r"\W+", " ", "".join(x).casefold()).strip() for x in headings]
     exact = not broken_heading and len(labels)==1 and re.fullmatch(guide.TITLE, labels[0]) is not None
     return dict(body_headings=len(labels), matching_heading=exact, literal_link=direct,

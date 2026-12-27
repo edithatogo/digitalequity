@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "eb9d7abe5200221776a766d4010233549bf390ed9400088c5dff1c00d0d22048",
+    ".github/opengrep-reviewed-findings.json": "e9a2fe1fcb47859a2dd9cc8ebc4e81903b22d13b5fd27322439bcc4b75d66305",
     ".github/workflows/publish-hf.yml": "dae0d3391291ef2631965aee82b354cc286fc9247ee937656e8979727de0bb2a",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "63d5083b27f7c5ca3796c5003f08f6c91a49e41cde95b3cc56b0d83ef7dd37cc",
@@ -87,7 +87,7 @@
     "tests/test_rfds_references.py": "284a47078d568ae47d282ad2df458eb9e9d981d9e7714abef77b443326e6a8c7",
     "tests/test_seifa_sa2.py": "1548c745b84e0bbdb7673e5fdd1bfa0f0adbe78c9d3cba6f59ace1e206281add",
     "tests/test_sentinel_guide.py": "623989fe04318d4bb85fc4a16eac77af994828c8b8d0d66441eb2d06ebc073c7",
-    "tests/test_sentinel_readback.py": "85919fce65c0e4baa6d1c07df4489436f0e28a0a100a56e22fb9249e7047c8a7",
+    "tests/test_sentinel_readback.py": "afb37786ac37408c3c70ca09cd6c701484c6f1455af49b18b410f601f34b689e",
     "tests/test_study01_support.py": "326af08af18dcb538d214e88c90b5c78b7758d12d0aeed2b1897ffe47e66f234",
     "tests/test_study02_joint_barriers.py": "6fc68af9159f51381fd9d0ce13af09ae08f841e398aeb4716c8678b7f8eee681",
     "tests/test_study03_thresholds.py": "db9ca48eedcb1ce65978cda45c3e81cd60fc0f829745964301dc0449740b4776",
@@ -132,7 +132,7 @@
     "tools/australian-atlas/page.js": "3803caafa5b4da1a11c324f53b20621adcc94c1597b867e9c2a1923afee95499",
     "tools/australian-atlas/query-worker.mjs": "69f5a2aa32946c53c4c3b7066a87cb44d8077ec3e247c4edbab555b9bd7df28b",
     "tools/australian-atlas/verify-tiles.mjs": "f5667c323226616702c22f3dd12ebd7149431bd6cbbd63460f6ea55679daa192",
-    "tools/diagnose_sentinel_guide.py": "39ff68a10d2e07271bdce1a49715dd3e08ecff63c02c7762fecf386ae2c3d8cd",
+    "tools/diagnose_sentinel_guide.py": "90aed7844656e821a48609b46a58455ef640787283a481b577acf97b85201fb8",
     "tools/ed_activity.py": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7",
     "tools/historical_source.py": "a05dede8bcf3fe78303901b075d8dc6b33e99ec9073e77c09dcea53bfff8253e",
     "tools/medallion_python.py": "50a4a373aa2dad5d66c6ac866a5069e7d7a2a6007236a4fcc342029f4ad2dfa0",

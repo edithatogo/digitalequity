@@ -109,6 +109,17 @@ class GuideReadback(unittest.TestCase):
         self.assertTrue(evidence(H1.replace("Observations", "Ob<strong>ser</strong>vations"))["matching_heading"])
         self.assertEqual(evidence("Bi<script>ignored</script>daily")["indicator_count"], 0)
 
+    def test_challenge_order_in_nested_headings(self):
+        for tag in ("div", "section", "article", "span"):
+            for first, second, expected in (("Access","denied",True), ("denied","Access",False),
+                                             ("Verify","you are human",True), ("you are human","Verify", False)):
+                nested = f"<h1>{first}<{tag}><h1>{second}</h1></{tag}></h1>"
+                with self.subTest(tag=tag, first=first):
+                    result = evidence(nested)
+                    self.assertEqual(result["body_headings"], 2)
+                    self.assertFalse(result["matching_heading"])
+                    self.assertIs(result["challenge_signal"], expected)
+
     def test_check_keeps_the_original_result_separate(self):
         raw = PAGE.replace(b"main", b"custom")
         tree = evidence(BODY)
