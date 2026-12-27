@@ -100,7 +100,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         for name, outputs in (
             ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
-            ("paignia-parity", ["paignia-consumer", "linked"]),
+            ("paignia-parity", ["paignia-consumer", "linked", "study-timing"]),
             ("kairos-parity", ["kairos-schedules"]),
             ("cohort-parity", ["cohort", "occupancy"]),
             ("mars-parity", ["mars"]),
@@ -115,7 +115,9 @@ class MaintenanceProfileTests(unittest.TestCase):
                         for label in outputs for ext in (".json", ".log")}
             self.assertEqual(set(upload["with"]["path"].splitlines()), expected)
             for label in outputs:
-                check, = [s["run"] for s in steps if f"/track20-{label}.json" in s.get("run", "")]
+                writer = f'bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-{label}.json" '
+                check, = [s["run"] for s in steps for line in s.get("run", "").splitlines()
+                          if line.strip().startswith(writer)]
                 self.assertIn("set -euo pipefail", check)
                 self.assertIn("bash tests/interop/record_parity.sh", check)
 
@@ -538,6 +540,30 @@ class MaintenanceProfileTests(unittest.TestCase):
                 receipt = root / "track20-kairos-schedules.json"
                 self.assertEqual(receipt.read_text(), output)
                 self.assertIn("driver_exit=0", receipt.with_suffix(".log").read_text())
+
+    def test_charges_apply_to_the_paired_game_receipt_after_verification(self):
+        wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        for path in ("tests/verify_track23_timing.py", "tests/test_track23_timing.py", "frontier/dapane_adapter.py"):
+            self.assertIn(path, spec["on"]["pull_request"]["paths"])
+        steps = spec["jobs"]["paignia-parity"]["steps"]
+        checkout, = [s for s in steps if s.get("with", {}).get("repository") == "edithatogo/dapane"]
+        self.assertEqual(checkout["with"]["ref"], "1be40cbb801e3ce589ea06f138e09b5736688f0b")
+        self.assertEqual(checkout["with"]["path"], ".provider-dapane")
+        self.assertEqual(checkout["with"]["persist-credentials"], "false")
+        paired, = [s for s in steps if "tests/verify_track23_linked.py" in s.get("run", "")]
+        build, = [s for s in steps if s.get("working-directory") == ".provider-dapane"]
+        timing, = [s for s in steps if "tests/verify_track23_timing.py" in s.get("run", "")]
+        self.assertTrue(steps.index(paired) < steps.index(checkout) < steps.index(build) < steps.index(timing))
+        for step in (paired, checkout, build, timing):
+            self.assertNotIn("if", step)
+        self.assertIn("cargo +1.100.1 build --locked -p dapane-cli", build["run"])
+        for token in ('export DHE_DAPANE_ROOT="$PWD/.provider-dapane"', "DHE_DAPANE_BINARY_SHA256",
+                      'sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane"', "CARGO_NET_OFFLINE=true",
+                      "python -I -B tests/test_track23_timing.py",
+                      'record_parity.sh "$RUNNER_TEMP/track20-study-timing.json" stdout',
+                      '--linked "$RUNNER_TEMP/track20-linked.json"'):
+            self.assertIn(token, timing["run"])
 
     def test_linked_information_uses_the_held_games_and_separate_voiage_builds(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"

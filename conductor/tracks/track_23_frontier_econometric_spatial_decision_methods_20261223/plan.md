@@ -74,3 +74,7 @@ by the presence of a working example.
 - [~] Verify the staged values and eight welfare comparisons through
   pinned Paignia, UOGTO and Voiage [exchanges](../../../docs/credal-information.md#verified-exchanges).
   Check exact study identity, gross gains and branch counts.
+- [~] Verify the timing of the four study charge schedules and one
+  terminal payoff with [Dapane](../../../docs/credal-information.md#timing-the-hypothetical-studies).
+  Compare all 38 complete policies per game and the three fixed
+  prefixes. Keep the exercises separate from economic valuation.
