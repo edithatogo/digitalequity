@@ -27,8 +27,18 @@ def notice():
 
 
 def valid(obj):
-    return (isinstance(obj, dict) and not {"error", "errors"}.intersection(obj)
-            and obj.get("exceededTransferLimit", False) is False and obj.get("success", True) is True)
+    # CKAN metadata outside the two search envelopes can have custom fields.
+    flags = ("exceededTransferLimit", "partial", "truncated", "count_is_estimate",
+             "incomplete", "has_more", "has_next", "more")
+    forbidden = {"error", "errors", "links", "_links", "next", "previous",
+                 "next_page", "next_token", "pagination"}
+    return (isinstance(obj, dict) and forbidden.isdisjoint(obj)
+            and all(obj.get(k, False) is False for k in flags) and obj.get("success", True) is True)
+
+
+def label(value):
+    return (isinstance(value, str) and bool(value.strip())
+            and all(c.isprintable() or c.isspace() for c in value))
 
 
 def identifier(row, seen):
@@ -41,45 +51,46 @@ def identifier(row, seen):
 
 def screen(raw):
     """Count leads in one complete, bounded CKAN response. Never return labels or links."""
-    if not 0 < len(raw) <= LIMIT:
+    if not 0 < len(raw) <= LIMIT or b"\x00" in raw:
         raise ValueError("unexpected search response size")
     raw.decode("utf-8")
     obj = document(raw)
     json.dumps(obj, allow_nan=False, ensure_ascii=False).encode("utf-8")
     result = obj.get("result")
-    if obj.get("success") is not True or not valid(obj) or not valid(result):
+    if obj.get("success") is not True or not isinstance(result, dict):
         raise ValueError("unsuccessful catalogue response")
-    for envelope in (obj, result):
-        start = envelope.get("start", 0)
-        if (type(start) is not int or start != 0 or any(envelope.get(k, False) is not False
-                for k in ("partial", "truncated", "count_is_estimate"))):
-            raise ValueError("not a complete first page")
+    # Refuse an unfamiliar page layout. Only result.count is authoritative.
+    if (obj.keys() - {"success", "help", "result"} or result.keys() -
+            {"count", "results", "sort", "facets", "search_facets", "start"}):
+        raise ValueError("unsupported search envelope")
+    start = result.get("start", 0)
+    if type(start) is not int or start != 0:
+        raise ValueError("not the first page")
     rows, count = result.get("results"), result.get("count")
     if not isinstance(rows, list) or type(count) is not int or not len(rows) == count <= 20:
         raise ValueError("incomplete catalogue search")
 
-    packages, resources, leads = set(), set(), []
+    seen, leads = set(), []
     for row in rows:
         if (not valid(row) or row.get("private") is not False or row.get("state") != "active"
                 or row.get("type") != "dataset"):
             raise ValueError("expected a public active dataset")
-        key = identifier(row, packages)
+        key = identifier(row, seen)
         agency, title = row.get("organization"), row.get("title")
         if (not valid(agency) or agency.get("state") != "active"
-                or not isinstance(agency.get("title"), str) or not agency["title"].strip()
-                or not isinstance(title, str) or not title.strip()):
+                or not label(agency.get("title")) or not label(title)):
             raise ValueError("missing catalogue title or publisher")
         licence = row.get("license_id")
-        if licence is not None and not isinstance(licence, str):
+        if licence is not None and (not isinstance(licence, str) or not licence.isprintable()):
             raise ValueError("unexpected licence field")
         items, n = row.get("resources"), row.get("num_resources")
         if not isinstance(items, list) or type(n) is not int or n != len(items):
             raise ValueError("incomplete resource list")
         for item in items:
             if (not valid(item) or item.get("package_id") != key or item.get("state") != "active"
-                    or not isinstance(item.get("url"), str) or not item["url"].strip()):
+                    or not label(item.get("url")) or any(c.isspace() for c in item["url"])):
                 raise ValueError("inconsistent resource")
-            identifier(item, resources)
+            identifier(item, seen)
         issuer = " ".join(agency["title"].casefold().split())
         words = " ".join(title.casefold().split())
         if (issuer in (AGENCY, AGENCY+" (accc)") and n

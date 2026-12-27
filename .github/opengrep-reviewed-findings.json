@@ -485,7 +485,7 @@
     },
     {
       "path": "tools/verify_broadband_reference.py",
-      "sha256": "e8320249de2340805438f76514379280526fefa3edfd181a543abdd4bad99476"
+      "sha256": "303f9210f0c6ccb5d5cf90ecbd25ae6d05729e474b68516be955cb574bc89e40"
     },
     {
       "path": "tools/verify_ed_editions.py",

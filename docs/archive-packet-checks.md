@@ -164,6 +164,16 @@ private or unlabelled datasets. Each listed resource must be active,
 carry a nonempty URL field and belong to its dataset. No returned
 URL is opened or retained.
 
+Accept only UTF-8 JSON. The first object can carry `success`, `result`
+and optional `help`. The result has `count` and `results` with optional
+`start` (zero), `sort`, `facets` and `search_facets`. Refuse other page
+layouts, competing counts or continuation fields. Reject explicit
+partial records, transfer limits, truncation or pagination markers in
+the package, publisher and resource objects. Require distinct UUIDs
+across all packages and resources, visible labels and a nonempty
+resource URL field with no whitespace. This screen makes no claim
+about where the resource points or whether it is reachable.
+
 Count datasets with at least one listed resource, a title starting
 with the whole phrase and an organisation title of “Australian
 Competition and Consumer Commission” optionally followed by “(ACCC)”.

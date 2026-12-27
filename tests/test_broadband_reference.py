@@ -93,6 +93,43 @@ class BroadbandReference(unittest.TestCase):
             with self.subTest(body=sha256(raw).hexdigest()[:8]), self.assertRaises(ValueError):
                 check.screen(raw)
 
+    def test_explicit_continuations_and_conflicting_metadata(self):
+        for place in ("top", "result", "package", "organisation", "resource"):
+            for change in (dict(partial=True), dict(truncated=True), dict(has_more=True),
+                           dict(previous="?start=0"), dict(next="?start=1"), dict(links=[{"rel": "next", "href": "?start=1"}]),
+                           dict(count_is_estimate=True), dict(incomplete=True)):
+                obj = json.loads(sample(package()))
+                result = obj["result"]
+                row = result["results"][0]
+                target = {"top": obj, "result": result, "package": row,
+                          "organisation": row["organization"], "resource": row["resources"][0]}
+                target[place].update(change)
+                with self.subTest(place=place, change=change), self.assertRaises(ValueError):
+                    check.screen(json.dumps(obj).encode())
+        for values in (dict(count=2), dict(count=True), dict(total=2), dict(offset=1),
+                       dict(pagination={"total": 7}), dict(next_page=2), dict(page=2)):
+            for top in (True, False):
+                obj = json.loads(sample(package()))
+                (obj if top else obj["result"]).update(values)
+                with self.subTest(top=top, change=values), self.assertRaises(ValueError):
+                    check.screen(json.dumps(obj).encode())
+
+    def test_bytes_labels_and_identifiers(self):
+        row = package()
+        good = sample(row).decode()
+        for fmt in ("utf-16-le", "utf-32-le", "utf-16-be", "utf-32-be"):
+            with self.subTest(encoding=fmt), self.assertRaises(ValueError):
+                check.screen(good.encode(fmt))
+        for field in ("title", "license_id", "url"):
+            for label in ("\x00", "\u200b", "\x00changed"):
+                bad = package()
+                (bad["resources"][0] if field == "url" else bad)[field] = label
+                with self.subTest(field=field, label=repr(label)), self.assertRaises(ValueError):
+                    check.screen(sample(bad))
+        row["resources"][0]["id"] = row["id"]
+        with self.assertRaises(ValueError):
+            check.screen(sample(row))
+
     def test_fixed_direct_query_and_notice_first(self):
         cmd = check.command(Path("response"))
         self.assertEqual(cmd[-2:], ["--", "https://data.gov.au/data/api/3/action/package_search?"
