@@ -91,6 +91,10 @@ passing interop parity receipt verified).
     and Arrow stream as the Python producer. Reject a different
     population, protected status, run identity or trailing data before
     dispatch. Retain the original event and replay fingerprints.
+  - [~] Verify the [Populate and Syspop exchanges](../../../docs/cohort-interop.md#typed-household-calls)
+    on both paths through fitting, rounding and population construction.
+    Keep a protected population out of diary generation and scheduling.
+    Retain both integerisation policies and all Stage A requirements.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.

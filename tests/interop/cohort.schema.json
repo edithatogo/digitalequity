@@ -51,11 +51,13 @@
         "properties": {
           "stratum_id": {
             "type": "string",
-            "pattern": "^sX[0-3]$"
+            "pattern": "^sX[0-3]$",
+            "maxLength": 3
           },
           "area_id": {
             "type": "string",
-            "pattern": "^X[0-3]$"
+            "pattern": "^X[0-3]$",
+            "maxLength": 2
           },
           "age_group": {
             "enum": [
@@ -75,7 +77,8 @@
   "$defs": {
     "digest": {
       "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
     }
   }
 }

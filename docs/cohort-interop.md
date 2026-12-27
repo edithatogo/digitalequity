@@ -80,6 +80,33 @@ The consumer projection carries no general permission to export diaries
 or to read arbitrary Syspop files. The older 603-schedule check remains
 independent.
 
+## Typed household calls
+
+Each replay makes 36 calls to two locked providers. Ten row fits,
+ten column fits and thirteen seeded integerisations use Populate.
+Syspop builds two populations and one activity diary. An independent
+trace of the original direct calls fixes the ordered method and the
+canonical SHA-256 digests of the arguments and result of every call.
+The SHA-256 of that full sequence is
+`6a9519fb260ae9a4a6c6953f3d06cdb3ea4bb15d0acb8f4acb845c8c5f71eade`.
+
+On the consumer side, each request and reply has a canonical JSON
+[manifest](../tests/interop/households.schema.json), a line feed and
+one Arrow IPC stream. Its batch represents arrays and ordered object
+keys with explicit child counts and separate scalar types. The
+[adapter](../tests/interop/households.py) reads the stream back,
+checks the provider revision and lock against the method, and compares
+the received value with the original before use. Replies must name the
+matching request. The existing PyO3 entry points still take JSON and
+primitive arguments. The adapter translates only at those calls.
+
+All transport envelopes keep a public promotion hold. The provider's
+internal protected-strata flag independently determines whether a
+synthetic population may enter the diary comparison. A successful
+round trip confers no eligibility for publication or calibration.
+The receipt carries the sequence digest and the source hashes.
+The raw exchanges are transient.
+
 ## Reproduction
 
 Use Linux x86-64 with Python 3.15.1, Rust 1.100.1 for the extensions and
@@ -102,6 +129,7 @@ CARGO_TARGET_DIR="$evidence/provision" CARGO_PROFILE_DEV_DEBUG=0 RUSTUP_TOOLCHAI
   --features kairo-ecs-arrow/polars-native --manifest-path "$providers/kairos/Cargo.toml"
 
 export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
+.venv/bin/python -I -B tests/test_track20_households.py -v
 bash tests/interop/record_parity.sh "$evidence/cohort.json" stdout \
   .venv/bin/python -I -B "$driver" --provider-root "$providers" --kairos-root "$providers/kairos"
 .venv/bin/python -I -B "$driver" --check-receipt "$evidence/cohort.json"
