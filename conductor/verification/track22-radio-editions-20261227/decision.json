@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "ACMA licence, dictionary and dated links only",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-22-PR-1",
+  "software": {
+    "pr": 224,
+    "reviewed_head": "267b5e1be5fa18c5b9a4693fd5ad31ecc26cf1c5",
+    "base_commit": "20741300e9d268b6871d9dc2038d7e9b108c54e1",
+    "main_commit": "0284e0e2e11653a7ef07537e48560f0d0acf25a8",
+    "git_tree": "a8d81a85c23c7d23d080d4f9a1b02388a23ea30a",
+    "merged_at": "2026-12-27T02:34:23Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160920548605,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:31:27Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160920550139,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:28:58Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160920548772,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:28:57Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160920550126,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:28:30Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160920549875,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:28:21Z"
+      },
+      {
+        "name": "policy",
+        "job": 160920550249,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:28:22Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160920549971,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:28:22Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160920550284,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:28:32Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160920550341,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:31:14Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160920550238,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:28:25Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160921637601,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T02:31:31Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/radio-20261227T022531Z",
+        "scope": "Methods",
+        "evidence": "Prior finding closed. Tested 110 inactive-content cases, 4,158 dates, 120 orderings, all eight month subsets, ASCII and failure order.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-22-RADIO-EG-20261227-151",
+        "scope": "Evidence and governance",
+        "evidence": "Fallback label issue closed. Checked 132 inert cases, 4,158 dates, 37 transport and receipt cases, 12 character checks, prior ACMA binding and current pins.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-151-022543",
+        "scope": "Reproducibility and integration",
+        "evidence": "Earlier issues resolved. Checked 48 valid examples, 70 refusals, 4,284 dates, 18 changes to source fields, page cap, workflow and tool inventories.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 115,
+      "artifacts": 120,
+      "receipt_sha256": "827c8ca5f72f0103592e628355de25533630b3143697f642d71cd2818381641b"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52045118511,
+      "attempt": 1,
+      "job": 160922779487,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "0284e0e2e11653a7ef07537e48560f0d0acf25a8",
+      "artifact_id": 17950051398,
+      "archive_sha256": "dd792eef391be7e9e5b35df1faafa34c70d0db93a58c5f40b2609481fa259eda",
+      "receipt_sha256": "27b9b0b994832b9c52398996766aacce26d4c8bd052034a8b75635cfe6861d4e",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "287a97ddf1748755d7d305228d94306eecdaeb884944da6edbb091309245134e",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-00-source-availability.json": "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d",
+        "conductor/verification/track22-telecom-20261226/registration.json": "2ae99a3f632ceee9fc325601d52e6f2d14e491aa8586381a0d6f01d034fb23d2",
+        "tools/verify_radio_editions.py": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df"
+      },
+      "run_created_at": "2026-12-27T02:34:33Z",
+      "job_completed_at": "2026-12-27T02:35:33Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52045249154,
+      "attempt": 1,
+      "job": 160923194134,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "failure",
+      "main_commit": "0284e0e2e11653a7ef07537e48560f0d0acf25a8",
+      "artifact_id": 17949004815,
+      "archive_sha256": "a3263d6502cdf68255b74a8a3991ac8da7a0db74432b8673d5d45d97ef5dca53",
+      "receipt_sha256": "caf4381201a7fb05ebf8f9c84762a785ce1f745c521ed9b8dcbf55660be14896",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "287a97ddf1748755d7d305228d94306eecdaeb884944da6edbb091309245134e",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-00-source-availability.json": "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d",
+        "conductor/verification/track22-telecom-20261226/registration.json": "2ae99a3f632ceee9fc325601d52e6f2d14e491aa8586381a0d6f01d034fb23d2",
+        "tools/verify_radio_editions.py": "941cade7052891bf25c853d191c18e7d9bc4222e37c0ea27d41554a2262d30df"
+      },
+      "run_created_at": "2026-12-27T02:35:45Z",
+      "job_completed_at": "2026-12-27T02:36:50Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "archive_requests": 0,
+    "care_approval": false,
+    "client_downloaded": false,
+    "decommissioning_verified": false,
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 3941,
+        "expected_sha256": "366f3492eba220bcd65dcc68ee80aa56c62f1c644689d9a03f37ed1605ce69ad",
+        "http_status": "200",
+        "id": "rrl-terms.txt",
+        "kind": "terms",
+        "observed_bytes": 3941,
+        "observed_sha256": "366f3492eba220bcd65dcc68ee80aa56c62f1c644689d9a03f37ed1605ce69ad"
+      },
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 23889,
+        "expected_sha256": "ec3076e3dd0e694599f0e9edfb2b83e2cbb384ff7983828517576fab87e6d207",
+        "http_status": "200",
+        "id": "rrl-format.xlsx",
+        "kind": "support",
+        "observed_bytes": 23889,
+        "observed_sha256": "ec3076e3dd0e694599f0e9edfb2b83e2cbb384ff7983828517576fab87e6d207"
+      }
+    ],
+    "page": {
+      "curl_exit": 28,
+      "http_status": "000"
+    },
+    "page_url": "https://www.acma.gov.au/radiocomms-licence-data",
+    "prior_sha256": "2ae99a3f632ceee9fc325601d52e6f2d14e491aa8586381a0d6f01d034fb23d2",
+    "publication_authorised": false,
+    "redistribution_authorised": false,
+    "source": "acma-rrl-editions",
+    "source_exact": false,
+    "status": "dated_links_unverified",
+    "technical_archive_checked": false
+  }
+}
