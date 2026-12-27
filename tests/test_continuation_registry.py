@@ -1563,6 +1563,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/verify_rfds_references.py", "tests/test_rfds_references.py",
             "tools/verify_sentinel_guide.py", "tests/test_sentinel_guide.py",
             "tools/verify_jasper_asset.py", "tests/test_jasper_asset.py", "tests/interop/jasper-pdfium.lock",
+            "tools/diagnose_sentinel_guide.py", "tests/test_sentinel_readback.py", "tests/interop/sentinel-html.lock",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
@@ -2638,7 +2639,8 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_hospital_workforce.py",\n'
                      b'    "test_rfds_references.py",\n'
                      b'    "test_sentinel_guide.py",\n'
-                     b'    "test_jasper_asset.py",\n')
+                     b'    "test_jasper_asset.py",\n'
+                     b'    "test_sentinel_readback.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
         readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
         self.assertEqual(current_driver.count(readers), 1)

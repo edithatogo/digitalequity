@@ -828,7 +828,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "adii-fnq", "adii-references", "qld-ed-editions",
                                              "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                              "abs-seifa-sa2", "aihw-hospital-resources",
-                                             "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review"])
+                                             "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -867,7 +867,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
                                                     "qld-ed-layouts", "jasper-health", "acma-rrl-editions",
                                                     "abs-seifa-sa2", "aihw-hospital-resources",
-                                                    "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review")) + ")")
+                                                    "rfds-qld-references", "dea-sentinel-guide", "jasper-asset-review", "dea-sentinel-readback")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -1000,6 +1000,20 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(guide["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'dea-sentinel-guide'")
         self.assertNotIn("env", guide)
         self.assertEqual(guide["run"], "python -I -B " + sentinel)
+        diagnostic = "tools/diagnose_sentinel_guide.py"
+        wheels = "tests/interop/sentinel-html.lock"
+        for path in (diagnostic, wheels, "tests/test_sentinel_readback.py",
+                     "conductor/verification/track22-sentinel-guide-20261227/decision.json"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        comparison, = [s for s in steps if diagnostic in s.get("run", "")]
+        self.assertEqual(comparison["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'dea-sentinel-readback'")
+        self.assertNotIn("env", comparison)
+        self.assertEqual(comparison["run"].splitlines(), [
+            "set -euo pipefail",
+            "python -I -B -m pip --isolated install --only-binary=:all: --no-deps --require-hashes -r " + wheels,
+            "python -I -B " + diagnostic])
+        self.assertEqual(hashlib.sha256((verify.ROOT/wheels).read_bytes()).hexdigest(),
+                         "e2b89cdba9a03397d4831a245141477a17001977ca3e10c2ae7da7b3eb3c6b55")
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])

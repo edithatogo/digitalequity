@@ -76,6 +76,7 @@ CONTINUATION_TESTS = (
     "test_rfds_references.py",
     "test_sentinel_guide.py",
     "test_jasper_asset.py",
+    "test_sentinel_readback.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
