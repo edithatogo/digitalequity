@@ -69,6 +69,11 @@ class ShutdownDoseTests(unittest.TestCase):
         for r in sensitivity:
             for endpoint, sign in (("lower", -1), ("upper", 1)):
                 self.assertAlmostEqual(r[endpoint], float((17 + sign*F(r["m"])) / 256), delta=1e-11)
+        for r in shared:
+            expected = "normalized_reference" if r["event"] == -1 else "estimated"
+            self.assertEqual(r["estimate_status"], expected)
+        for r in sensitivity:
+            self.assertEqual(r["epistemic_class"], "partial_id_bound")
         partial = self.result["worst_case"]
         self.assertEqual(partial["epistemic_class"], "partial_id_bound")
         self.assertAlmostEqual(partial["treated_share"], .5)
@@ -146,6 +151,36 @@ class ShutdownDoseTests(unittest.TestCase):
             elif i <= 112 and time >= start:
                 mean += share/16
             self.assertEqual((F(row["value"]) + F(index[i+1, time]["value"])) / 2, mean)
+
+    def test_upstream_reference_and_bound_labels_are_required(self):
+        from copy import deepcopy
+        rows = [r for r in dose.fixture() if not 57 <= r["unit_id"] <= 112]
+        source = dose.binary.estimate
+        calls = []
+
+        def capture(payload):
+            result = source(payload)
+            calls.append(deepcopy(result))
+            return result
+
+        with patch.object(dose.binary, "estimate", side_effect=capture):
+            dose._events(rows)
+        fitted, = calls
+        for k, label in ((-1, "estimated"), (0, "normalized_reference"), (1, None)):
+            altered = deepcopy(fitted)
+            row, = [r for r in altered["dynamic"] if r["event_time"] == k]
+            if label is None:
+                del row["estimate_status"]
+            else:
+                row["estimate_status"] = label
+            with patch.object(dose.binary, "estimate", return_value=altered), self.assertRaisesRegex(
+                    ValueError, "event status"):
+                dose._events(rows)
+        with patch.object(dose.binary, "estimate", return_value=fitted):
+            for changed in ({}, {"epistemic_class": "modelled_scenario"}):
+                with patch.object(dose.bounds, "compute_honest_did_bounds", return_value=changed):
+                    with self.assertRaisesRegex(ValueError, "sensitivity classification"):
+                        dose._events(rows)
 
     def test_replay_is_exact(self):
         import json

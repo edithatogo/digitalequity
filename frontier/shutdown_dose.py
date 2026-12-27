@@ -98,6 +98,9 @@ def _events(rows):
     for k, r in shared.items():
         expected = [dict(cohort=g, time=g+k, weight=.5, total_unit_weight=28., n_units=28)
                     for g in (6, 8)]
+        status = "normalized_reference" if k == -1 else "estimated"
+        if r.get("estimate_status") != status:
+            raise ValueError("unexpected event status")
         if r["cohort_weights"] != expected:
             raise ValueError("unexpected cohort mix")
     if fit["warnings"]:
@@ -107,9 +110,13 @@ def _events(rows):
         [r["estimate"] for r in pre], shared[1]["estimate"], shared[1]["standard_error"],
         se_pre=max(r["standard_error"] for r in pre), m_grid=(0, 1, 2, 17),
         method="relative_magnitudes", post_horizon=2)
-    grid = [dict(m=r["m"], lower=r["identified_set_lb"], upper=r["identified_set_ub"])
-            for r in sensitivity["grid"]]
-    return ([dict(event=k, contrast=shared[k]["estimate"]) for k in sorted(shared)], grid, fit["warnings"])
+    if sensitivity.get("epistemic_class") != "partial_id_bound":
+        raise ValueError("unexpected sensitivity classification")
+    grid = [dict(m=r["m"], lower=r["identified_set_lb"], upper=r["identified_set_ub"],
+                 epistemic_class=sensitivity["epistemic_class"]) for r in sensitivity["grid"]]
+    events = [dict(event=k, contrast=shared[k]["estimate"], estimate_status=shared[k]["estimate_status"])
+              for k in sorted(shared)]
+    return events, grid, fit["warnings"]
 
 
 def _worst_case(rows):

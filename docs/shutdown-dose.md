@@ -55,12 +55,14 @@ fractions for their reference calculations.
    non-parallel example. It cannot establish a causal dose response.
 2. The [existing binary bridge](../tools/outcomes_estimator.py) runs
    `att_gt` and `aggte` after screening. Both cohorts contribute to
-   event times −4 through +2. The omitted reference is −1. The second
+   event times −4 through +2. Event −1 is the fixed zero, labelled
+   `normalized_reference`. Other events are labelled `estimated`. The second
    post comparison at +1 averages the seven doses and equals `17 / 256`.
    The [Track 17 relative-magnitudes routine](../frontier/quasi_experimental_frontier.py)
    uses a largest historical change of `1 / 512`. With multiplier `M`
    the plug-in identified set has endpoints `(17 ± M) / 256`. These are
-   sensitivity calculations, with no sampling coverage claim.
+   sensitivity calculations, with no sampling coverage claim. Every
+   row retains the `partial_id_bound` classification.
 3. A separate Manski comparison uses observation 7 in the early cohort
    and the 28 unlinked controls. Mask one of each four replicates in each
    arm. Given outcomes in the unit interval, 21 of 56 outcomes inform
