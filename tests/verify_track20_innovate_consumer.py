@@ -12,7 +12,9 @@ import sys
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+HERE = Path(__file__).resolve()
+sys.path[:0] = [str(HERE.parents[1]), str(HERE.parent)]
+from verify_track19_innovate_interop import CONTROL_REVISION, CONTROL_SHA256, reference_bundle
 from frontier import uomo_paradox_diffusion as u
 
 
@@ -42,12 +44,9 @@ def provenance() -> dict:
 def verify(root: Path) -> dict:
     if sys.version_info[:3] != (3, 15, 1) or not __debug__:
         raise RuntimeError("the consumer requires Python 3.15.1 with assertions enabled")
-    reference = Path(os.environ["DHE_INNOVATE_REFERENCE"])
-    reference_bytes = reference.read_bytes()
-    control_sha256 = hashlib.sha256(reference_bytes).hexdigest()
-    expected = json.loads(reference_bytes)
-    assert reference_bytes == (json.dumps(u.run_uomo_paradox_pipeline(), indent=2, sort_keys=True,
-                                         allow_nan=False) + "\n").encode()
+    expected = reference_bundle()
+    assert not hasattr(u, "_bass_fraction") and not hasattr(u, "_rk4_integrate")
+    control_sha256 = CONTROL_SHA256
     provider = u.innovate_provider(root)
     calls = []
 
@@ -103,8 +102,7 @@ def verify(root: Path) -> dict:
         evidence["time_points"] += len(payload["time"])
         return result
 
-    with (patch.object(u, "_bass_fraction", side_effect=AssertionError("local Bass fallback")),
-          patch.object(u, "_rk4_integrate", side_effect=AssertionError("local RK4 fallback"))):
+    with patch.object(u, "innovate_provider", side_effect=AssertionError("unexpected second provider")):
         actual = u.run_uomo_paradox_pipeline(innovate_evaluator=evaluate)
     assert len(calls) == 15
     assert calls.count("multi_product") == 6
@@ -148,7 +146,7 @@ def verify(root: Path) -> dict:
           "control", control_sha256, "replay", actual["deterministic_replay_sha256"],
           "max error", max(maxima.values()), file=sys.stderr)
     return {**provenance(), "status": "passed", "revision": u.INNOVATE_PINNED_REVISION, "calls": len(calls),
-            "control_revision": "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e", "control_sha256": control_sha256,
+            "control_revision": CONTROL_REVISION, "control_sha256": control_sha256,
             "cli_matches": True, "ipc_readback": evidence,
             "scope": "modelled_scenario", "max_abs_errors": maxima,
             "trajectory_rows": actual["trajectory_row_count"], "scientific_admission": False,

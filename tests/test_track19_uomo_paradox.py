@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import socket
 import subprocess
 import sys
@@ -247,6 +248,54 @@ class InnovateExchangeTests(unittest.TestCase):
                     ValueError, "revision and lock"):
                 uomo.innovate_provider(root)
 
+    def test_changed_response_never_becomes_a_prediction(self):
+        provider = uomo.innovate_provider(Path(os.environ["DHE_INNOVATE_ROOT"]))
+        with mock.patch.object(subprocess, "run", return_value=subprocess.CompletedProcess(
+                [], 0, b'{"input_sha256":"wrong","result":{}}')), self.assertRaises(ValueError):
+            provider(self.query())
+
+    def test_current_source_cannot_silently_supply_its_own_reference(self):
+        from importlib.util import module_from_spec, spec_from_file_location
+
+        spec = spec_from_file_location("interop", ROOT / "tests/verify_track19_innovate_interop.py")
+        interop = module_from_spec(spec)
+        spec.loader.exec_module(interop)
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "control.json"
+            with mock.patch.dict(os.environ, {"DHE_INNOVATE_REFERENCE": str(file)}):
+                with self.assertRaisesRegex(RuntimeError, "frozen control"):
+                    interop.reference_bundle()
+                file.write_bytes(b"{}")
+                with self.assertRaisesRegex(RuntimeError, "digest"):
+                    interop.reference_bundle()
+
+
+    def test_retired_solvers_cannot_run_in_the_consumer(self):
+        for name in ("_bass_fraction", "_rk4_integrate"):
+            self.assertFalse(hasattr(uomo, name))
+        with mock.patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "Innovate"):
+                uomo.run_uomo_paradox_pipeline()
+            with self.assertRaisesRegex(ValueError, "Innovate"):
+                uomo.calibrate_split_conformal(time=[0, 1, 2], predicted=[1, 1, 1],
+                                               observed=[1, 1, 1], holdout=[0, 0, 1], confidence=0.5)
+            with tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "uomo.json"
+                self.assertEqual(uomo.main(["--offline", "--output", str(output)]), 2)
+                self.assertFalse(output.exists())
+
+    def test_missing_or_untrusted_configuration_cannot_trigger_local_computation(self):
+        with mock.patch.dict(os.environ, {"DHE_INNOVATE_ROOT": "relative/provider"}):
+            with self.assertRaisesRegex(ValueError, "absolute"):
+                uomo.run_uomo_paradox_pipeline()
+        with mock.patch.dict(os.environ, {"DHE_INNOVATE_ROOT": "/absent"}):
+            with tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "out.json"
+                self.assertEqual(uomo.main(["--offline", "--innovate-root", tmp,
+                                            "--output", str(output)]), 2)
+                self.assertFalse(output.exists())
+
+
 class Track19UomoParadoxTests(unittest.TestCase):
     def test_provider_path_never_falls_back_or_admits_invalid_rows(self) -> None:
         config = uomo.default_uomo_scenario_configs()["baseline_uomo_outdoor_only"]["norton_bass"]
@@ -254,7 +303,7 @@ class Track19UomoParadoxTests(unittest.TestCase):
         options = {"launch_times": config["launch_times"], "n_generations": 4}
         sample = {"time": [0.0, 1.0], "rows": [[0.0]*4, [0.3, 0.0, 0.0, 0.0]],
                   "rates": [[0.0]*4, [-0.1, 0.0, 0.0, 0.0]]}
-        with mock.patch.object(uomo, "_bass_fraction", side_effect=AssertionError("fallback")):
+        with mock.patch.object(uomo, "innovate_provider", side_effect=AssertionError("second provider")):
             got = uomo.predict_norton_bass(*args, **options, innovate_evaluator=lambda _: sample)
             self.assertEqual(got["rates"][1][0], -0.1)
             for wrong in (None, {}, dict(sample, time=[0.0, True]), dict(sample, rates=[]),

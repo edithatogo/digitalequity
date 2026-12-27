@@ -571,6 +571,13 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn('export DHE_INNOVATE_REFERENCE="$RUNNER_TEMP/innovate-control.json"', check["run"])
         self.assertLess(steps.index(control), steps.index(make))
         self.assertLess(steps.index(make), steps.index(check))
+        suite, = [s for s in steps if "tests/test_track19_uomo_paradox.py" in s.get("run", "")]
+        build, = [s for s in steps if "uv sync --locked" in s.get("run", "")]
+        self.assertLess(steps.index(make), steps.index(suite))
+        self.assertLess(steps.index(build), steps.index(suite))
+        self.assertLess(steps.index(suite), steps.index(check))
+        self.assertIn('export DHE_INNOVATE_ROOT="$PWD/.provider-innovate"', suite["run"])
+        self.assertIn('export DHE_INNOVATE_REFERENCE="$RUNNER_TEMP/innovate-control.json"', suite["run"])
 
     def test_innovate_step_stops_on_failure_and_keeps_prior_and_partial_output(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"

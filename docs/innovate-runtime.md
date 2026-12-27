@@ -25,9 +25,25 @@ output path outside Git.
     --output /external/new-synthetic-scenarios.json
 ```
 
-A normal run without the extra flag uses the original offline reference.
-Providing the flag selects the installed producer. If a request fails, the
-run fails. It never switches to the reference mid-run.
+## Required worker and rollback
+
+The default evaluation path now requires an installed Innovate worker.
+Set `DHE_INNOVATE_ROOT` to the absolute provider path for library calls
+and tests. The command-line option takes precedence. Missing configuration,
+a changed tracked checkout, the wrong lock or an invalid response ends the
+run. Keep Python 3.15.1 and 3.15.2 separate.
+
+The local Bass, competitive and complementary diffusion solvers have
+been removed. The provider returns the fitted temporal intervals. The
+consumer checks their support, rank, endpoints and holdout assignments
+and calculates the diagnostic summaries. Callers supplying an explicit
+evaluator for tests still have to satisfy these checks. This does not
+provide empirical calibration.
+
+The earlier independent implementation remains available in the fixed
+reference checkout for comparison only. To restore the pre-cutover
+behaviour, revert this consumer switch, tests, active hashes and receiving
+steps as a unit. Retain all earlier receipts with their original sources.
 
 ## Numerical exchange
 
@@ -76,14 +92,16 @@ test "$("$py" --version)" = "Python 3.15.1"
 test "$(git -C "$reference" rev-parse HEAD)" = "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"
 source_file="$reference/frontier/uomo_paradox_diffusion.py"
 echo 'c5302aa43da99b4c726f8fb08d776da0cb32b2a9f8b189a20e2983d5fa897117  '"$source_file" | sha256sum --check
+export DHE_INNOVATE_ROOT="$provider"
 export DHE_INNOVATE_REFERENCE="$evidence/innovate-control.json"
 "$py" -I -B "$source_file" --offline --output "$DHE_INNOVATE_REFERENCE"
 "$py" -I -B tests/test_track19_uomo_paradox.py
 "$py" -I -B tests/verify_track20_innovate_consumer.py --provider-root "$provider"
 ```
 
-The driver compares the two reference outputs byte for byte. It then
-compares the provider with the frozen reference, checks the actual
+Both drivers require control SHA-256
+`53a484307913130e7c36ed1dcdac4dec9e9ad8599ffd10fd7bce6346a0742244`. The receiving driver
+compares the provider with this control, checks the actual
 request and reply bytes with PyArrow, and checks that the provider CLI
 output matches the in-process result. The control file and the full
 scenario remain outside Git and the workflow archive. The receipt and
@@ -102,13 +120,9 @@ rank and exact time support. Each scenario records its execution mode.
 The trajectory digest covers rounded output, so check provenance separately.
 
 Run the 3.15.1 `tests/verify_track20_innovate_consumer.py` driver with
-`--provider-root` pointing to that checkout. It disables the Bass and RK4
-reference solvers during the provider run, compares all 147 rows and
-unrounded model outputs, and checks the scientific holds. The existing
-provider driver independently checks exported requests and Arrow IPC.
-For rollback, omit the option and retain the prior qualification receipts.
-Keep the local reference until consumers migrate and the parity and
-receiving evidence is reviewed.
+`--provider-root` pointing to that checkout. It compares all 147
+trajectory rows and unrounded predictions with the control and checks all scientific holds. The independent
+reference driver also checks direct Innovate calls and Arrow export.
 
 ## Receiving failure evidence
 
