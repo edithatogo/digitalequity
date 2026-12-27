@@ -27,6 +27,8 @@ on:
       - 'tests/test_seifa_sa2.py'
       - 'tools/verify_hospital_workforce.py'
       - 'tests/test_hospital_workforce.py'
+      - 'tools/verify_broadband_reference.py'
+      - 'tests/test_broadband_reference.py'
       - 'tools/verify_rfds_references.py'
       - 'tests/test_rfds_references.py'
       - 'tools/verify_sentinel_guide.py'
@@ -85,7 +87,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, jasper-health, acma-rrl-editions, abs-seifa-sa2, aihw-hospital-resources, rfds-qld-references, dea-sentinel-guide, jasper-asset-review, dea-sentinel-readback, jasper-catalogue-review]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, jasper-health, acma-rrl-editions, abs-seifa-sa2, aihw-hospital-resources, rfds-qld-references, dea-sentinel-guide, jasper-asset-review, dea-sentinel-readback, jasper-catalogue-review, accc-mba-reference]
 
 permissions:
   contents: read
@@ -439,6 +441,9 @@ jobs:
       - name: Check the four AIHW hospital workforce locations without extracting values
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'aihw-hospital-resources'
         run: python -I -B tools/verify_hospital_workforce.py
+      - name: Check only the public reference for Measuring Broadband Australia
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'accc-mba-reference'
+        run: python -I -B tools/verify_broadband_reference.py
       - name: Check only the registered RFDS Queensland page for dated summary references
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'rfds-qld-references'
         run: python -I -B tools/verify_rfds_references.py

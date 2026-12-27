@@ -469,7 +469,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "fe73553ac2eba59e4bb19e20ac5cec02dbd32bf30fdbb5c8152af6c0ae437d5a"
+      "sha256": "16591f650bd90ad8e119274b542934d1d510c2b714f1e03a4c914269819417b5"
     },
     {
       "path": "tools/verify_adii_dashboard.py",
@@ -482,6 +482,10 @@
     {
       "path": "tools/verify_archive_packet.py",
       "sha256": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6"
+    },
+    {
+      "path": "tools/verify_broadband_reference.py",
+      "sha256": "2ace7816a7ec9e8de59d8e27748713ba1450c63c7646d1d69328f81459f8037d"
     },
     {
       "path": "tools/verify_ed_editions.py",

@@ -79,6 +79,7 @@ CONTINUATION_TESTS = (
     "test_sentinel_readback.py",
     "test_jasper_catalogue.py",
     "test_jasper_rainfall.py",
+    "test_broadband_reference.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
