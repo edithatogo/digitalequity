@@ -57,28 +57,30 @@ by the presence of a working example.
   Preserve all Track 11 identification and economic holds.
 
 ## Slice 3 — `TRACK-23-PR-3`: `N-k` Network Percolation & Dynamic/Robust VOI
-- [~] Verify [timed failures](../../../docs/timed-access.md) of
+- [x] Verify [timed failures](../../../docs/timed-access.md) of
   power, road, backhaul and tower backup across two synthetic route
   configurations. Exercise the static contingency rules separately.
-- [~] Compare [paired service loss](../../../docs/jasper-outage-time.md)
+- [x] Compare [paired service loss](../../../docs/jasper-outage-time.md)
   on a fixed six-day Jasper clock. Keep alternatives on identical
   service windows and bracket remote and joint outages separately.
 - [ ] Require verified dependency links, service histories and Track 22
   PR 3 reliability data before any real network analysis.
-- [~] Verify [sequential information](../../../docs/sequential-information.md)
+- [x] Verify [sequential information](../../../docs/sequential-information.md)
   and minimax regret on an exact finite benchmark. Keep the timing of
   learning and charges separate from the earlier staged heuristic.
-- [~] Check the link from the two [Paignia payoff boxes](../../../docs/credal-information.md)
+- [x] Check the link from the two [Paignia payoff boxes](../../../docs/credal-information.md)
   to fixed and optional information purchases and welfare calculations.
   Keep the exercise separate from population health and public costs.
-- [~] Verify the staged values and eight welfare comparisons through
+- [x] Verify the staged values and eight welfare comparisons through
   pinned Paignia, UOGTO and Voiage [exchanges](../../../docs/credal-information.md#verified-exchanges).
   Check exact study identity, gross gains and branch counts.
-- [~] Verify the timing of the four study charge schedules and one
+- [x] Verify the timing of the four study charge schedules and one
   terminal payoff with [Dapane](../../../docs/credal-information.md#timing-the-hypothetical-studies).
   Compare all 38 complete policies per game and the three fixed
   prefixes. Keep the exercises separate from economic valuation.
-- [~] Exercise the [Study 07 health distributions](../../../docs/distributional-health.md)
+- [x] Exercise the [Study 07 health distributions](../../../docs/distributional-health.md)
   on four synthetic paired draws through Dapane and Voiage. Check
   resource costs, two displacement rules, group losses and welfare
   reversals separately from transfer payments and economic estimates.
+  The [verification record](../../verification/track23-timing-20261228/README.md)
+  covers the seven synthetic software checks in this slice.

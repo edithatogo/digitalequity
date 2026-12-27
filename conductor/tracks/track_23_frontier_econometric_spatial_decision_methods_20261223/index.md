@@ -11,6 +11,7 @@ CARE and disclosure decisions remain open for any actual application.
 - [Synthetic dose and spillover check](../../../docs/shutdown-dose.md)
 - [Shutdown checks and limits](../../verification/track23-shutdown-20261228/README.md)
 - [Timed outage comparison](../../../docs/timed-access.md)
+- [Service and decision checks](../../verification/track23-timing-20261228/README.md)
 - [Specification](./spec.md)
 - [Plan](./plan.md)
 - [Metadata](./metadata.json)
