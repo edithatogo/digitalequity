@@ -507,3 +507,36 @@ For an offline exercise, use Python 3.15.1 with the dependencies in
 To withdraw the reader revert the workflow option, in-memory buffer,
 tests, dependency declaration and associated bindings together.
 Keep the original edition decisions.
+
+### Compare older header order and workbook dates
+
+The two [earlier checks](../conductor/verification/track22-ed-layouts-20261227/README.md)
+failed on all four tables. In the same trusted manual `qld-ed-layouts`
+job, keep that failure. Add `comparison` only after a completed layout
+failure. Reproduce the entire prior outcome and four buffered identities
+before making the comparison. A missing result, changed layout or
+unsupported representation cannot count as agreement. Keep any failure
+in the receipt. With no verified comparison, stop at the earlier result.
+
+Compare the three 16-field CSV headers character for character, in
+order. Require distinct, nonempty names without commas or control line
+breaks. If they agree, compare the SHA-256 of each possible ordered
+15-name subsequence with the [locked header](../tools/ed_activity.py).
+Report `one_insertion` only on a unique match. Report
+`first_five_preserved` only if the extra position comes after the
+five positions used by the later attendance reader. A false flag
+means the test did not establish this relationship. No field, label
+or cell is changed or exported. An ordered match would still leave
+the definitions and historical reporting rules unverified.
+
+For the 2022 workbook, use the same warning and literal checks as above.
+Test the third cell of the first row and of every later row separately
+for a decoded December 2022 calendar date. Require a date or a timezone-free
+midnight datetime. Do not convert strings or unformatted numbers. A
+matching month alone cannot determine whether the first row is a header,
+a reporting period or a complete quarter.
+
+Keep the original 15-field comparison, failed job status, attribution
+and all scientific and reuse holds. To withdraw this follow-up remove
+the extra diagnostics, their tests and reference binding together.
+Keep all previous receipts.

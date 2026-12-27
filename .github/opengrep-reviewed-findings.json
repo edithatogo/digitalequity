@@ -481,7 +481,7 @@
     },
     {
       "path": "tools/verify_ed_layouts.py",
-      "sha256": "46394ca2f52efa0f802bf8f7c22005f82e261750618e811d0ca18a26337de585"
+      "sha256": "8de282fd7e8689c7551e9142fd572222a44b478da17db6a46f9ba92558f706c6"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",

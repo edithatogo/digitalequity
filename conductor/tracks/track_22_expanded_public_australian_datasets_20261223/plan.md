@@ -95,3 +95,8 @@ Status: **in_progress** (public-data-first, Australia-only).
     period labels. The workbook had 15 columns but failed both header
     and period checks. Do not remove fields or assume equivalent
     definitions, periods or reporting units.
+  - [~] After reproducing the retained layout checks exactly, compare
+    the three complete CSV headers. Test whether their first five
+    positions survive an ordered, one-field difference against the
+    locked header. Check the workbook period representation separately.
+    Do not edit any table or promote a comparison into a mapping.

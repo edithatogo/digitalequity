@@ -21,6 +21,140 @@ def read(rows, selection=None):
     return ed.selected(rows, "Mar-26", selection or {"123": "Example"})
 
 
+class EarlierEditionComparisonTests(unittest.TestCase):
+    def test_three_headers_need_one_common_unambiguous_order(self):
+        from unittest.mock import patch
+        from tools import verify_ed_layouts as check
+
+        reference = ["private-" + str(i) for i in range(15)]
+        anchor = check.files.digest(",".join(reference).encode())
+        with patch.object(check.ed, "HEADER", anchor):
+            for position in range(16):
+                labels = reference[:position] + ["hidden"] + reference[position:]
+                result = check.compare_headers([labels] * 3)
+                self.assertEqual(result, dict(same_order=True, one_insertion=True,
+                                              first_five_preserved=position >= 5))
+                self.assertNotIn("hidden", str(result))
+                self.assertNotIn("private", str(result))
+                altered = labels.copy()
+                altered[0] = "different"
+                for j in range(3):
+                    other = [labels] * 3
+                    other[j] = altered
+                    self.assertEqual(check.compare_headers(other),
+                                     dict(same_order=False, one_insertion=False, first_five_preserved=False))
+            for variant in (labels[::-1], altered):
+                result = check.compare_headers([variant] * 3)
+                self.assertEqual(result, dict(same_order=True, one_insertion=False, first_five_preserved=False))
+            for malformed in (labels[:-1], labels + ["other"], labels[:-1] + [labels[0]],
+                              labels[:-1] + [""], labels[:-1] + ["extra,string"]):
+                with self.assertRaises(ValueError):
+                    check.compare_headers([malformed] * 3)
+            with self.assertRaises(ValueError):
+                check.compare_headers([labels] * 2)
+
+    def test_workbook_date_match_requires_every_later_period_to_be_a_midnight_date(self):
+        import datetime as dt
+        from tools import verify_ed_layouts as check
+
+        match = dt.datetime(2022, 12, 1)
+        header = ["x", "y", "title"]
+        for entry in (match, dt.date(2022, 12, 31), "Dec-22", 44896, None,
+                      dt.datetime(2022, 12, 1, 8), dt.datetime(2022, 11, 30)):
+            rows = iter([header, ["x", "y", match], ["x", "y", entry]])
+            result = check.workbook_dates(rows)
+            self.assertIs(result["later_rows_in_expected_month"], entry in (match, dt.date(2022, 12, 31)))
+            self.assertFalse(result["first_row_in_expected_month"])
+            self.assertNotIn("title", str(result))
+        self.assertEqual(check.workbook_dates(iter([[1, 2, match], [1, 2, match]])),
+                         dict(later_rows_in_expected_month=True, first_row_in_expected_month=True))
+        for rows in ([], [header], [header, ["x", "y"]]):
+            with self.assertRaises(ValueError):
+                check.workbook_dates(iter(rows))
+
+    def test_complete_comparison_preserves_failure_and_rejects_buffer_changes(self):
+        from io import BytesIO
+        import json
+        import tempfile
+        from unittest.mock import patch
+        import openpyxl
+        from tools import verify_ed_layouts as check
+
+        columns = ["private" + str(n) for n in range(16)]
+        names = ",".join(columns[:15])
+        bodies = {}
+        book = openpyxl.Workbook()
+        book.active.append(["a", "b", 23] + ["x"] * 12)
+        book.active.append(["x", "y", 123] + ["x"] * 12)
+        outlet = BytesIO()
+        book.save(outlet)
+        book.close()
+        bodies["2022Q4"] = outlet.getvalue()
+        for quarter, month in list(check.MONTHS.items())[1:]:
+            row = ["private", "a", month] + ["private"] * 13
+            bodies[quarter] = (",".join(columns) + "\r\n" + ",".join(row) + "\r\n").encode()
+        decision = json.loads(check.LAYOUT_DECISION.read_bytes())
+        previous = decision["common_result"]
+        expected = previous["observations"]
+        for row in expected[3:]:
+            raw = bodies[row["id"]]
+            row.update(observed_bytes=len(raw), observed_sha256=check.files.digest(raw))
+
+        def file(period, link, folder, *, buffers):
+            buffers[period] = bodies[period]
+            return expected[list(check.MONTHS).index(period) + 3]
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            evidence = root / "prior.json"
+            receipt = root / "result.json"
+            evidence.write_text(json.dumps(decision))
+            links = dict.fromkeys(bodies, "example")
+            with (patch.object(check, "LAYOUT_DECISION", evidence),
+                  patch.object(check, "LAYOUT_SHA", check.files.digest(evidence.read_bytes())),
+                  patch.object(check.ed, "HEADER", check.files.digest(names.encode())),
+                  patch.object(check, "prior", return_value=expected),
+                  patch.object(check.intake, "observe", side_effect=expected[:2]),
+                  patch.object(check.files, "catalogue", return_value=(expected[2], links)),
+                  patch.object(check.files, "observe", side_effect=file)):
+                self.assertEqual(check.check(root, receipt, {"run_id": "fixture"}), 1)
+                result = json.loads(receipt.read_bytes())
+                self.assertNotIn("private", receipt.read_text())
+                self.assertEqual(result.pop("run_id"), "fixture")
+                self.assertEqual(result.pop("layout_decision_sha256"), check.LAYOUT_SHA)
+                comparison = result.pop("comparison")
+                self.assertEqual(result, previous)
+                self.assertEqual(comparison["csv_headers"],
+                                 dict(same_order=True, one_insertion=True, first_five_preserved=True))
+                self.assertEqual(comparison["workbook_dates"],
+                                 dict(first_row_in_expected_month=False, later_rows_in_expected_month=False))
+                for period in bodies:
+                    with self.assertRaises(ValueError):
+                        check.follow_up(previous, {**bodies, period: bodies[period] + b" "})
+                self.assertEqual(check.follow_up(previous, bodies), comparison)
+
+    def test_only_exact_layout_replays_can_receive_extra_diagnostics(self):
+        from tools import verify_ed_layouts as check
+        from unittest.mock import patch
+        import copy
+        import json
+
+        expected = json.loads(check.LAYOUT_DECISION.read_bytes())["common_result"]
+        with (patch.object(check, "buffers_match", return_value=True),
+              patch.object(check, "compare_editions", return_value={"probe": True}) as probe):
+            report = copy.deepcopy(expected)
+            self.assertEqual(check.follow_up(report, {}), {"probe": True})
+            probe.assert_called_once()
+            for field in ("all_seven_reproduced", "support_exact", "layouts", "observations", "status"):
+                report = copy.deepcopy(expected)
+                report[field] = None
+                with self.assertRaises(ValueError):
+                    check.follow_up(report, {})
+            self.assertEqual(probe.call_count, 1)
+            with patch.object(check, "LAYOUT_SHA", "0" * 64), self.assertRaises(ValueError):
+                check.follow_up(expected, {})
+
+
 class EditionLayoutTests(unittest.TestCase):
     def test_two_failed_checks_bind_all_seven_identities(self):
         from tools import verify_ed_layouts as check
