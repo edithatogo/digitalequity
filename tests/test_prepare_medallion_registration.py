@@ -76,6 +76,55 @@ class RegistrationTests(unittest.TestCase):
             health_source_ids(duplicate, requirements)
 
 
+class RegistrationDocumentTests(unittest.TestCase):
+    def setUp(self):
+        from tempfile import TemporaryDirectory
+
+        self.home = Path(self.enterContext(TemporaryDirectory())).resolve()
+
+    def test_document_hashes_and_parses_one_bounded_snapshot(self):
+        from unittest.mock import patch
+        from tools import medallion_python as adapter
+
+        path = self.home / "reference.json"
+        value = {"source": "invented", "rights": "testing only"}
+        path.write_bytes(b'{"source":"invented","rights":"testing only"}')
+        reference = {"path": str(path), "sha256": adapter.readiness.sha256(path)}
+        original_open = Path.open
+        reads = []
+
+        def observe(filename, *args, **kwargs):
+            if filename == path:
+                reads.append(filename)
+            return original_open(filename, *args, **kwargs)
+
+        files = adapter.Files()
+        with patch.object(Path, "open", observe):
+            identity, result = files.document(path.parent, reference)
+        self.assertEqual(reads, [path])
+        self.assertEqual(identity, {**reference, "bytes": path.stat().st_size})
+        self.assertEqual(result, value)
+        files.recheck()
+        path.write_bytes(b'{"source":"invented","rights":"altered text"}')
+        with self.assertRaises(ValueError):
+            files.recheck()
+
+    def test_document_refuses_invalid_or_oversized_metadata(self):
+        from tools import medallion_python as adapter
+
+        path = self.home / "bad-document.json"
+        for raw in (b"", b"[]", b'{"a":true,"a":false}', b'{"n":NaN}', b'{"n":Infinity}',
+                    b'{"a":[{"x":1,"x":2}]}', b'{"n":1e999}', b'{"a":"\xff"}',
+                    b"{}" + b" " * (8 * 1024 * 1024 - 1)):
+            path.write_bytes(raw)
+            reference = {"path": path.name, "sha256": adapter.readiness.sha256(path)}
+            with self.subTest(size=len(raw), prefix=raw[:30]), self.assertRaises(ValueError):
+                adapter.Files().document(path.parent, reference)
+        path.write_bytes(b"{}" + b" " * (8 * 1024 * 1024 - 2))
+        reference = {"path": path.name, "sha256": adapter.readiness.sha256(path)}
+        self.assertEqual(adapter.Files().document(path.parent, reference)[1], {})
+
+
 class RetainedProviderAreaTests(unittest.TestCase):
     def metadata(self):
         import json

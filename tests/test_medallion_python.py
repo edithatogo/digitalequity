@@ -249,44 +249,6 @@ class MedallionPythonTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "current verified inputs"):
             self.fixture.verify()
 
-    def test_document_hashes_and_parses_one_bounded_snapshot(self):
-        from unittest.mock import patch
-
-        path = self.fixture.root / "reference.json"
-        value = {"source": "invented", "rights": "testing only"}
-        reference = save(path, value)
-        original_open = Path.open
-        reads = []
-
-        def observe(filename, *args, **kwargs):
-            if filename == path:
-                reads.append(filename)
-            return original_open(filename, *args, **kwargs)
-
-        files = adapter.Files()
-        with patch.object(Path, "open", observe):
-            identity, result = files.document(path.parent, reference)
-        self.assertEqual(reads, [path])
-        self.assertEqual(identity, {**reference, "bytes": path.stat().st_size})
-        self.assertEqual(result, value)
-        files.recheck()
-        save(path, {**value, "rights": "altered text"})
-        with self.assertRaises(ValueError):
-            files.recheck()
-
-    def test_document_refuses_invalid_or_oversized_metadata(self):
-        path = self.fixture.root / "bad-document.json"
-        for raw in (b"", b"[]", b'{"a":true,"a":false}', b'{"n":NaN}', b'{"n":Infinity}',
-                    b'{"a":[{"x":1,"x":2}]}', b'{"n":1e999}', b'{"a":"\xff"}',
-                    b"{}" + b" " * (8 * 1024 * 1024 - 1)):
-            path.write_bytes(raw)
-            reference = {"path": path.name, "sha256": sha256(path)}
-            with self.subTest(size=len(raw), prefix=raw[:30]), self.assertRaises(ValueError):
-                adapter.Files().document(path.parent, reference)
-        path.write_bytes(b"{}" + b" " * (8 * 1024 * 1024 - 2))
-        reference = {"path": path.name, "sha256": sha256(path)}
-        self.assertEqual(adapter.Files().document(path.parent, reference)[1], {})
-
     def test_invalid_json_and_symlink_aliases_are_refused(self):
         entry = self.fixture.named("health-fnq")
         path = Path(entry["receipt"]["path"])
