@@ -34,6 +34,10 @@ on:
       - 'tools/verify_jasper_asset.py'
       - 'tests/test_jasper_asset.py'
       - 'tests/interop/jasper-pdfium.lock'
+      - 'tools/diagnose_sentinel_guide.py'
+      - 'tests/test_sentinel_readback.py'
+      - 'tests/interop/sentinel-html.lock'
+      - 'conductor/verification/track22-sentinel-guide-20261227/decision.json'
       - 'conductor/sources.json'
       - 'conductor/verification/track22-telecom-20261226/registration.json'
       - 'conductor/verification/track22-ed-labels-20261226/decision.json'
@@ -78,7 +82,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, jasper-health, acma-rrl-editions, abs-seifa-sa2, aihw-hospital-resources, rfds-qld-references, dea-sentinel-guide, jasper-asset-review]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, hwd-references, adii-fnq, adii-references, qld-ed-editions, qld-ed-layouts, jasper-health, acma-rrl-editions, abs-seifa-sa2, aihw-hospital-resources, rfds-qld-references, dea-sentinel-guide, jasper-asset-review, dea-sentinel-readback]
 
 permissions:
   contents: read
@@ -448,6 +452,12 @@ jobs:
           fi
           python -I -B -m pip --isolated install --only-binary=:all: --no-deps --require-hashes -r tests/interop/jasper-pdfium.lock
           python -I -B tools/verify_jasper_asset.py
+      - name: Diagnose only the previously observed Sentinel guide bytes
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'dea-sentinel-readback'
+        run: |
+          set -euo pipefail
+          python -I -B -m pip --isolated install --only-binary=:all: --no-deps --require-hashes -r tests/interop/sentinel-html.lock
+          python -I -B tools/diagnose_sentinel_guide.py
       - name: Observe the non-commercial 2025 Q1 mobile and fixed versions
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'
         run: python -I -B tools/verify_ookla_quarter.py
