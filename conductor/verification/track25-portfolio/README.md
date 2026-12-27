@@ -17,14 +17,23 @@ economic estimation, community interpretation, investment or release.
 
 **Study 02.** Each of 42 comparisons produces four tables. It uses the
 available pairs and the pairs common to every definition, weighted and
-unweighted. There are also two requests for full-frame bounds per
-comparison. Withhold a bound when a required weight is missing. In the
-primary regional Access example, only one of four areas certainly has
-both barriers. One other area has unresolved travel. The full-frame
-fraction ranges from 1/4 to 1/2. The same calculation weighted by
-resident-months gives 2/9 to 4/9. The national resident-month bound
-is unavailable. None of this establishes service availability or the
-prevalence of a barrier.
+unweighted. There are 84 requests for full-frame bounds. Of these, 63
+return an interval and 21 lack a required weight.
+
+In the primary regional Access example, one of four areas has both
+barriers. Area C has unresolved travel. Its digital score of 30 equals the
+quartile cut. The rule requires a score below 30, so C cannot have
+both barriers even if travel is difficult.
+
+The protocol deliberately counts every unresolved pair in its upper
+bound. That gives conservative outer bounds of 1/4 to 1/2 for areas
+and 2/9 to 4/9 for resident-months. Neither upper endpoint is attainable
+here. Of C's 60 unclassified resident-months, anywhere from zero to
+60 could involve distant travel. In all 61 cases the shares with both
+barriers stay at 1/4 and 2/9. Retain the registered bounds for
+comparison. The national resident-month
+bound is unavailable because one weight is missing. None of this
+establishes service availability or the prevalence of a barrier.
 
 Retain [#204](https://github.com/edithatogo/digitalequity/pull/204) as
 a withdrawal. Two required checks failed on four occurrences of two
@@ -96,6 +105,10 @@ for r, files in zip(parts, keys, strict=True):
         data = subprocess.check_output(["git", "show", commit + ":" + path])
         assert hashlib.sha256(data).hexdigest() == expected
 assert two["synthetic"]["comparisons"] == 2 * 3 * 7
+b = two["conservative_bounds"]
+assert b["bounds_available"] + b["bounds_withheld"] == 2 * 42
+assert b["registered_upper_endpoints_attainable"] is False
+assert b["possible_distant_totals_checked"] == b["unresolved_resident_months_within_C"] + 1
 assert three["synthetic"]["independent_observation_rules"] == 10 * (16 + 4 + 16)
 assert three["hosted"]["receiving_tree"] == three["software"]["git_tree"]
 assert d["scientific_admission"] is d["publication_authorised"] is False

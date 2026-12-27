@@ -269,6 +269,25 @@
       "docs/study02-feasibility.md": "0c8555050e835525e32f44d13476cd3012a90689a4d80f12ff549978e074f601",
       "tests/test_study02_joint_barriers.py": "6fc68af9159f51381fd9d0ce13af09ae08f841e398aeb4716c8678b7f8eee681",
       "tools/study02_joint_barriers.py": "52efcc1cf54a1d3307739ba850531860c35f74cf9e0d09a4951e1e5da93fd059"
+    },
+    "conservative_bounds": {
+      "bounds_available": 63,
+      "bounds_withheld": 21,
+      "scope": "Primary Access example on four invented areas",
+      "area": "C",
+      "score": 30,
+      "strictly_below_cut": false,
+      "travel_unresolved": true,
+      "unresolved_resident_months_within_C": 60,
+      "possible_distant_totals_checked": 61,
+      "fixed_dual_area_fraction": "1/4",
+      "fixed_dual_resident_month_fraction": "2/9",
+      "registered_upper_endpoints_attainable": false
+    },
+    "interpretation_review": {
+      "head": "493861de0763e057823176fb231fb469c71ce575",
+      "run_id": "/root/methods_review/port-proof-20261227T002446Z",
+      "finding": "The registered upper bounds include every unresolved pair and need not be attainable. Clarified both regional primary Access bounds without changing the comparison rule."
     }
   },
   "study_03": {
