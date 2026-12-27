@@ -154,6 +154,7 @@ scientific acceptance.
    apply the existing fixed adapters or a reviewed new adapter. Never
    infer payload availability from a receipt, synthetic fixture or
    planned source list.
+
 The [existing verification harness](../tools/verify.py) now includes
 `tests/test_prepare_medallion_registration.py` in its explicit profile.
 It checks synthetic registration cases and retained metadata. It does
