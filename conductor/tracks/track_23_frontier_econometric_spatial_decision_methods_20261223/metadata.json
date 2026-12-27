@@ -31,7 +31,8 @@
     "All analyses remain Australia-only, public-data-only, and route costing strictly through dapane (no standalone mchs)."
   ],
   "active_slices": [
-    "TRACK-23-PR-1"
+    "TRACK-23-PR-1",
+    "TRACK-23-PR-2"
   ],
   "completed_slices": [],
   "blocked_slices": [],

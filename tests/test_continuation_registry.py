@@ -1505,6 +1505,8 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "frontier/shutdown_dose.py",
+            "tests/test_track23_shutdown_dose.py",
             "tests/interop/mars-study04.schema.json",
             "frontier/outer_holdouts.py",
             "tests/verify_study04_holdouts.py",
@@ -2739,6 +2741,19 @@ class PublicReceiptTests(unittest.TestCase):
 '''
         self.assertEqual(current_driver.count(study04_holdouts), 1)
         current_driver = current_driver.replace(study04_holdouts, b"", 1)
+        shutdown_dose = b'''        checks.append(Check(
+            "estimator/shutdown-dose",
+            (*python, str(root / "tests/test_track23_shutdown_dose.py")),
+            ("estimator/python-dependencies",),
+            ("tests/test_track23_shutdown_dose.py",
+             "frontier/shutdown_dose.py",
+             "tools/outcomes_estimator.py",
+             "frontier/quasi_experimental_frontier.py",),
+            environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1"), ("POLARS_MAX_THREADS", "1")),
+        ))
+'''
+        self.assertEqual(current_driver.count(shutdown_dose), 1)
+        current_driver = current_driver.replace(shutdown_dose, b"", 1)
         self.assertEqual(current_driver.count(extension), 1)
         readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
         self.assertEqual(current_driver.count(readers), 1)
