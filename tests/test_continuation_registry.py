@@ -1505,6 +1505,9 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "frontier/spatial_equity_decomposition.py",
+            "tests/test_track23_spatial_equity.py",
+            "tests/verify_track23_spatial_reference.py",
             "frontier/paignia_credal_cofunding.py",
             "tests/verify_track19_paignia_uogto_interop.py",
             "frontier/paignia_io.rs",
@@ -1691,7 +1694,16 @@ class PublicReceiptTests(unittest.TestCase):
         # The ED exercise now also loads a synthetic workbook with the locked reader.
         clause = b'if name == "gp_billing" else ()'
         self.assertEqual(before.count(clause), 1)
-        self.assertEqual((BASE.parent / harness).read_bytes(),
+        # The spatial comparison adds one independently bound plan test.
+        current = (BASE.parent / harness).read_bytes()
+        start = b'    def test_spatial_reference_uses_the_existing_numerical_lock(self):'
+        stop = b'    def test_public_support_uses_only_offline_fixtures_in_continuation(self):'
+        self.assertEqual(current.count(start), 1)
+        self.assertEqual(current.count(stop), 1)
+        case = current[current.index(start):current.index(stop)]
+        self.assertEqual(hashlib.sha256(case).hexdigest(),
+                         "f2669fcb539e92e487a468b6445e30c4c147f850873e876b3fa9f79b94d01d58")
+        self.assertEqual(current.replace(case, b"", 1),
                          before.replace(clause, b'if name in ("gp_billing", "ed_activity") else ()'))
         for name in ("tools/medallion_python.py", "src/main.rs"):
             read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
@@ -2670,7 +2682,18 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_sentinel_readback.py",\n'
                      b'    "test_jasper_catalogue.py",\n'
                      b'    "test_jasper_rainfall.py",\n'
-                     b'    "test_broadband_reference.py",\n')
+                     b'    "test_broadband_reference.py",\n'
+                     b'    "test_track23_spatial_equity.py",\n')
+        spatial_reference = b'''        checks.append(Check(
+            "estimator/spatial-reference",
+            (*python, str(root / "tests/verify_track23_spatial_reference.py")),
+            ("estimator/python-dependencies",),
+            ("tests/verify_track23_spatial_reference.py", "frontier/spatial_equity_decomposition.py"),
+            environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
+        ))
+'''
+        self.assertEqual(current_driver.count(spatial_reference), 1)
+        current_driver = current_driver.replace(spatial_reference, b"", 1)
         self.assertEqual(current_driver.count(extension), 1)
         readers = b'("test_seifa_sa2.py", "test_ed_activity.py", "test_health_descriptive.py",'
         self.assertEqual(current_driver.count(readers), 1)

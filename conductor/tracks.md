@@ -146,11 +146,13 @@ fourth Rust tier in `src/medallion.rs` yet).
   SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, monthly
   MBS/PBS, AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents, and RFDS/QLD ED
   summaries.
-- [ ] **TRACK-23 — Frontier econometric, spatial, and decision-analytic extensions** —
+- [~] **TRACK-23 — Frontier econometric, spatial, and decision-analytic extensions** —
   [index](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/index.md).
   `BYM2` spatial smoothing, SII/RII/Kakwani/Oaxaca–Blinder equity
   decompositions, continuous-dose staggered DiD with spatial spillovers, `N-k`
   network percolation, and dynamic/minimax-regret VOI.
+  The [spatial comparison](../docs/spatial-equity.md) uses invented
+  counts. Track 21 and 22 inputs remain unqualified for these methods.
 
 ## Research delivery and optional graph — authorised 23 December 2026
 
