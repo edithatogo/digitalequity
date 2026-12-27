@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Innovate diffusion and calibration IPC manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "format",
+    "provider_revision",
+    "lock_sha256",
+    "medallion_layer",
+    "public_promotion_hold",
+    "epistemic_class",
+    "direction",
+    "method",
+    "metadata",
+    "width",
+    "row_count",
+    "request_sha256",
+    "payload_sha256",
+    "ipc_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "dhe.innovate.exchange.v1"
+    },
+    "format": {
+      "const": "arrow_ipc_stream"
+    },
+    "provider_revision": {
+      "const": "963a06e89cea9347a4623d1fc70dd31ddb6d2872"
+    },
+    "lock_sha256": {
+      "const": "f33f6a2dc01ea8891ec6484ab031bb1a2dfb9bd49094785fd182bd1bc19d1e62"
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "direction": {
+      "enum": [
+        "request",
+        "reply"
+      ]
+    },
+    "method": {
+      "enum": [
+        "norton_bass",
+        "complementary_goods",
+        "multi_product",
+        "split_conformal"
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "row_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "request_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "payload_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  }
+}

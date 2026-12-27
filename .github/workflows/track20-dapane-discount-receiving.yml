@@ -27,6 +27,8 @@ on:
       - 'tests/verify_track20_voiage_evppi_interop.py'
       - 'frontier/uomo_paradox_diffusion.py'
       - 'frontier/innovate_provider.py'
+      - 'frontier/innovate_exchange.py'
+      - 'frontier/innovate-exchange.schema.json'
       - 'tests/test_track19_uomo_paradox.py'
       - 'tests/verify_track19_innovate_interop.py'
       - 'tests/verify_track20_innovate_consumer.py'
@@ -216,6 +218,26 @@ jobs:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Install the eight locked Innovate consumer wheels
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_innovate_consumer.py --wheel-pins > "$RUNNER_TEMP/innovate-wheels.txt"
+          python -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/innovate-wheels.txt"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/digitalequity
+          ref: 6a6a79557f8afec96f767b72a4449ddbe2ab8a2e
+          path: .reference-innovate
+          sparse-checkout: frontier
+          persist-credentials: false
+          submodules: false
+      - name: Reproduce the frozen pre-cutover scenario control
+        run: |
+          set -euo pipefail
+          test "$(git -C .reference-innovate rev-parse HEAD)" = '6a6a79557f8afec96f767b72a4449ddbe2ab8a2e'
+          source_file=.reference-innovate/frontier/uomo_paradox_diffusion.py
+          echo 'c5302aa43da99b4c726f8fb08d776da0cb32b2a9f8b189a20e2983d5fa897117  '"$source_file" | sha256sum --check
+          python -I -B "$source_file" --offline --output "$RUNNER_TEMP/innovate-control.json"
       - name: Verify the isolated offline reference and refusal cases
         run: python -I -B tests/test_track19_uomo_paradox.py
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -243,6 +265,7 @@ jobs:
       - name: Check independent predictions and the actual consumer
         run: |
           set -euo pipefail
+          export DHE_INNOVATE_REFERENCE="$RUNNER_TEMP/innovate-control.json"
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-innovate-reference.json" stdout \
             .provider-innovate/.venv/bin/python -I -B tests/verify_track19_innovate_interop.py
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-innovate-consumer.json" stdout \

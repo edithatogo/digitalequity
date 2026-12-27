@@ -20,6 +20,233 @@ if str(ROOT) not in sys.path:
 from frontier import uomo_paradox_diffusion as uomo
 
 
+class InnovateExchangeTests(unittest.TestCase):
+    def query(self):
+        return {"operation": "predict", "model": "complementary_goods",
+                "time": [0.0, 0.5], "parameters": {"k1": 1, "k2": 1, "c1": 0, "c2": 0},
+                "model_options": {"initial_time": 0.0, "initial_values": [0.0, 0.0]}}
+
+    def test_time_and_prediction_cells_are_typed_and_preserve_signed_rates(self):
+        from frontier import innovate_exchange as io
+        import pyarrow as pa
+
+        query = self.query()
+        answer = {"time": query["time"], "rows": [[0., 0.], [1., 0.]], "rates": [[0., -0.], [1., -0.25]]}
+        for value, request, columns in (
+                (query, None, ["time"]),
+                (answer, query, ["time", "level_1", "level_2", "rate_1", "rate_2"])):
+            data = io.pack(value, request, validator=io.validator())
+            manifest, ipc = data.split(b"\n", 1)
+            info = json.loads(manifest)
+            self.assertEqual(info["schema_version"], "dhe.innovate.exchange.v1")
+            self.assertEqual(info["row_count"], 2)
+            self.assertTrue(info["public_promotion_hold"])
+            self.assertNotIn("time", info["metadata"])
+            with pa.ipc.open_stream(ipc) as reader:
+                self.assertEqual(reader.schema.names, columns)
+                self.assertTrue(all(field.type == pa.float64() for field in reader.schema))
+                table = reader.read_all()
+                self.assertEqual(table.num_rows, 2)
+                if request:
+                    self.assertEqual(math.copysign(1., table["rate_2"][0].as_py()), -1.)
+            self.assertEqual(io.unpack(data, request, validator=io.validator()), value)
+
+    def test_reply_must_match_even_if_the_request_grid_is_the_same(self):
+        from frontier import innovate_exchange as io
+
+        query = self.query()
+        answer = {"time": query["time"], "rows": [[0., 0.], [1., 0.]], "rates": [[0., 0.], [1., -0.25]]}
+        data = io.pack(answer, query)
+        wrong = self.query()
+        wrong["parameters"]["k1"] = 2
+        with self.assertRaises(ValueError):
+            io.unpack(data, wrong)
+        for change in ({"rates": [[0.], [0.]]}, {"rows": [[False, 1.], [0., 0.]]},
+                       {"rates": [[1., 2.]]}, {"rows": [[0., math.inf], [0., 1.]]},
+                       {"time": [0., 1.]}, {"rows": [[0., 1.], [0., 1., 2.]]}, {"extra": 1}):
+            with self.assertRaises(ValueError):
+                io.pack({**answer, **change}, query)
+
+    def test_calibration_series_and_holdout_are_in_the_stream(self):
+        from frontier import innovate_exchange as io
+        import pyarrow as pa
+
+        payload = dict(method="split_conformal", temporal_block_holdout=True,
+                       confidence=0.5, assumptions=[], time=[0., 1., 2.], observed=[1., 2., 3.],
+                       predicted=[1., 1., 2.], holdout=[0., 0., 1.])
+        request = dict(operation="calibrate_prediction_intervals", payload=payload)
+        raw = io.pack(request, validator=io.validator())
+        self.assertEqual(io.unpack(raw), request)
+        line, ipc = raw.split(b"\n", 1)
+        self.assertEqual(json.loads(line)["metadata"],
+                         {k: payload[k] for k in ("method", "temporal_block_holdout", "confidence", "assumptions")})
+        with pa.ipc.open_stream(ipc) as reader:
+            self.assertEqual(reader.schema.names, ["time", "observed", "predicted", "holdout"])
+        for updates in (dict(holdout=[0., 1., 0.]), dict(holdout=[0., 0.3, 1.]),
+                        dict(temporal_block_holdout=1), dict(method="other"), dict(holdout=[0., 1.])):
+            with self.assertRaises(ValueError):
+                io.pack(dict(request, payload={**payload, **updates}))
+
+    def test_resealed_ipc_or_metadata_changes_are_rejected(self):
+        from frontier import innovate_exchange as io
+        import hashlib
+        import polars as pl
+
+        query = self.query()
+        raw = io.pack(query)
+        line, ipc = raw.split(b"\n", 1)
+        info = json.loads(line)
+
+        def reseal(data=ipc, **changes):
+            manifest = {**info, "ipc_sha256": hashlib.sha256(data).hexdigest(), **changes}
+            return json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode() + b"\n" + data
+
+        self.assertEqual(raw, reseal())
+        bad = [raw[:-1], raw + b"0", reseal(ipc + ipc), reseal(ipc[:-5]), reseal(b"other"),
+               reseal(public_promotion_hold=1), reseal(row_count=2.0), reseal(row_count=3),
+               reseal(direction="reply"), reseal(request_sha256="0" * 64), reseal(provider_revision="0" * 40),
+               reseal(additional_field=0), reseal(metadata={}), reseal(schema_version="later"),
+               b'{"row_count":2,' + raw[1:]]
+        for frame in (pl.DataFrame({"time": [0, 1]}), pl.DataFrame({"time": [0., None]}),
+                      pl.DataFrame({"time": [0., 1.]}), pl.DataFrame({"time": [0., 0.5], "extra": [1., 2.]})):
+            bad.append(reseal(frame.write_ipc_stream(None).getvalue()))
+        for i, damaged in enumerate(bad):
+            with self.subTest(i=i), self.assertRaises(ValueError):
+                io.unpack(damaged)
+
+
+    def test_calibration_reply_binds_observations_and_the_holdout(self):
+        from frontier import innovate_exchange as io
+
+        p = dict(method="split_conformal", temporal_block_holdout=True, confidence=0.5,
+                 assumptions=[], time=[0., 1., 2.], observed=[1., 2., 3.],
+                 predicted=[1., 1., 2.], holdout=[0., 0., 1.])
+        request = dict(operation="calibrate_prediction_intervals", payload=p)
+        reply = dict(workflow="uncertainty_calibration", backend="cpu", metadata={"method": p["method"]},
+                     diagnostics={}, time=p["time"], mean=p["predicted"],
+                     lower=[0., 0., 1.], upper=[2., 2., 3.])
+        data = io.pack(reply, request)
+        self.assertEqual(io.unpack(data, request), reply)
+        for field, v in (("confidence", 0.4), ("observed", [1., 2., 4.]), ("holdout", [0., 1., 1.])):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                io.unpack(data, dict(request, payload={**p, field: v}))
+        for field, v in (("time", [0., 1., 3.]), ("lower", [1., 2.]), ("mean", [1., 2., 3.]),
+                         ("upper", [2., 2., None]), ("metadata", {}), ("backend", "other")):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                io.pack({**reply, field: v}, request)
+
+    def test_transport_grid_against_pyarrow(self):
+        """Test the file format, without fitting models or drawing scientific conclusions."""
+        import hashlib
+        import random
+        from frontier import innovate_exchange as io
+        import pyarrow as pa
+        import polars as pl
+
+        rng = random.Random(20261227)
+        messages = cells = denials = 0
+
+        def exercise(value, request, expected):
+            nonlocal messages, cells, denials
+            raw = io.pack(value, request)
+            self.assertEqual(io.unpack(raw, request), value)
+            line, data = raw.split(b"\n", 1)
+            header = json.loads(line)
+            with pa.ipc.open_stream(data) as reader:
+                table = reader.read_all()
+                table.validate(full=True)
+            self.assertTrue(all(f.type == pa.float64() for f in table.schema))
+            self.assertEqual(table.column_names, list(expected))
+            self.assertEqual(table.to_pydict(), expected)
+            messages += 1
+            cells += table.num_columns * table.num_rows
+
+            def reseal(stream, **mods):
+                doc = dict(header, ipc_sha256=hashlib.sha256(stream).hexdigest())
+                return io.encode({**doc, **mods}) + b"\n" + stream
+
+            later = dict(expected, time=[t+1/128 for t in expected["time"]])
+            shifted = pl.DataFrame(later).write_ipc_stream(None).getvalue()
+            for invalid in (reseal(data+data), reseal(data, direction="invalid"),
+                            reseal(data, row_count=float(table.num_rows)), reseal(shifted)):
+                with self.assertRaises(ValueError):
+                    io.unpack(invalid, request)
+                denials += 1
+
+        def samples(n):
+            return [rng.random()*10 for _ in range(n)]
+
+        scenarios = (("norton_bass", 1, 32), ("complementary_goods", 2, 2), ("multi_product", 2, 16))
+        for model, first, last in scenarios:
+            for size in range(first, last+1):
+                options = (dict(n_generations=size, variant="successive_generations", launch_times=[0.]*size)
+                           if model == "norton_bass" else dict(initial_time=0., initial_values=[0.]*size))
+                if model == "multi_product":
+                    options["n_products"] = size
+                for n in (1, 2, 3, 7, 8, 9, 31, 49):
+                    times = [i/4 for i in range(n)]
+                    request = dict(operation="predict", model=model, model_options=options,
+                                   parameters={"k": 1.25}, time=times)
+                    reply = dict(time=times, rows=[samples(size) for _ in times],
+                                 rates=[[a-5 for a in samples(size)] for _ in times])
+                    exercise(request, None, {"time": times})
+                    expected = {"time": times}
+                    for prefix, key in (("level", "rows"), ("rate", "rates")):
+                        for j in range(size):
+                            expected[f"{prefix}_{j+1}"] = [row[j] for row in reply[key]]
+                    exercise(reply, request, expected)
+
+        for n in range(3, 35):
+            times = [i/2 for i in range(n)]
+            columns = dict(time=times, observed=samples(n), predicted=samples(n),
+                           holdout=[0.]*(n//2)+[1.]*(n-n//2))
+            payload = dict(method="split_conformal", temporal_block_holdout=True,
+                           confidence=0.5, assumptions=[], **columns)
+            request = dict(operation="calibrate_prediction_intervals", payload=payload)
+            exercise(request, None, columns)
+            series = dict(time=times, mean=columns["predicted"],
+                          lower=[v-.25 for v in columns["predicted"]],
+                          upper=[v+.25 for v in columns["predicted"]])
+            reply = dict(backend="cpu", workflow="uncertainty_calibration",
+                         metadata={"method": "split_conformal"}, diagnostics={}, **series)
+            exercise(reply, request, series)
+        self.assertEqual((messages, cells, denials), (832, 161596, 3328))
+
+    def test_bad_time_support_shape_lock_or_schema_fails(self):
+        from frontier import innovate_exchange as io
+
+        q = self.query()
+        for time in ([], [0., True], [1., 1.], [1., 0.], [-1., 0.], [0., float("inf")]):
+            with self.subTest(time=time), self.assertRaises(ValueError):
+                io.pack(dict(q, time=time))
+        for change in (dict(model="unrecognised"), dict(model_options={}), dict(parameters={"ok": False}),
+                       dict(time=[0, 1]), dict(operation="run"), dict(ignored=True)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                io.pack({**q, **change})
+        meta, stream = io.pack(q).split(b"\n", 1)
+        header = json.loads(meta)
+        schema = io.validator()
+        for field in ("request_sha256", "ipc_sha256", "payload_sha256", "lock_sha256"):
+            with self.subTest(field=field):
+                changed = {**header, field: header[field]+"\n"}
+                self.assertFalse(schema.is_valid(changed))
+                with self.assertRaises(ValueError):
+                    io.unpack(io.encode(changed) + b"\n" + stream)
+
+    def test_provider_refuses_changed_lock_before_invocation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / ".git").mkdir()
+            python = root / ".venv/bin/python"
+            python.parent.mkdir(parents=True)
+            python.touch()
+            (root / "uv.lock").write_bytes(b"changed lock")
+            clean = subprocess.CompletedProcess([], 0, b"")
+            head = subprocess.CompletedProcess([], 0, uomo.INNOVATE_PINNED_REVISION.encode())
+            with mock.patch.object(subprocess, "run", side_effect=[head, clean]), self.assertRaisesRegex(
+                    ValueError, "revision and lock"):
+                uomo.innovate_provider(root)
+
 class Track19UomoParadoxTests(unittest.TestCase):
     def test_provider_path_never_falls_back_or_admits_invalid_rows(self) -> None:
         config = uomo.default_uomo_scenario_configs()["baseline_uomo_outdoor_only"]["norton_bass"]
