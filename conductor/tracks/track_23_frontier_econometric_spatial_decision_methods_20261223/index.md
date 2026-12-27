@@ -1,6 +1,10 @@
 # TRACK-23 — Frontier Econometric, Spatial & Decision-Analytic Extensions
 
-Status: **new** (planned, public-data-first, Australia-only).
+Status: **in_progress** (Australia only).
+
+The [spatial benchmark](../../../docs/spatial-equity.md) uses synthetic
+inputs. Track 21 and 22 prerequisites, Track 11 identification and the
+CARE and disclosure decisions remain open for any actual application.
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)

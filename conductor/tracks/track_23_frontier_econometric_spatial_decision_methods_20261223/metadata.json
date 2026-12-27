@@ -2,9 +2,9 @@
   "track_id": "track_23_frontier_econometric_spatial_decision_methods_20261223",
   "display_id": "TRACK-23",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-12-23",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-28",
   "description": "Add BYM2 spatial hierarchical Bayes smoothing and equity decompositions (SII/RII, Kakwani, Oaxaca-Blinder/Kitagawa), continuous-dose staggered DiD with spatial spillovers and HonestDiD/Manski bounds, and N-k network percolation plus dynamic/minimax-regret VOI linking paignia to voiage.",
   "repositories": [
     "."
@@ -30,7 +30,9 @@
     "Network percolation and dynamic/robust VOI outputs carry explicit modelled_scenario epistemic tags and deterministic seeds.",
     "All analyses remain Australia-only, public-data-only, and route costing strictly through dapane (no standalone mchs)."
   ],
-  "active_slices": [],
+  "active_slices": [
+    "TRACK-23-PR-1"
+  ],
   "completed_slices": [],
   "blocked_slices": [],
   "remaining_work": []

@@ -63,14 +63,19 @@ class TestSpatialEquityDecomposition(unittest.TestCase):
                 "public_promotion_hold"
             ]
         )
-        # Signed receipt lifts the hold.
-        self.assertFalse(
-            sed.bym2_smooth(
-                areas,
-                {},
-                care_receipt={"receipt_id": "care-track23-1", "signed_by": "panel"},
-            )["public_promotion_hold"]
-        )
+        # A well-formed receipt is not governance approval.
+        for level in ("ILOC", "IARE"):
+            with self.subTest(level=level):
+                result = sed.bym2_smooth(
+                    [{**areas[0], "geography_level": level}], {},
+                    care_receipt={"receipt_id": "care-track23-1", "signed_by": "panel"},
+                )
+                self.assertTrue(result["care_receipt_structurally_valid"])
+                self.assertTrue(result["public_promotion_hold"])
+                self.assertFalse(result["publication_authorised"])
+                self.assertIsNone(result["global_rate"])
+                self.assertIsNone(result["areas"][0]["smoothed_rate"])
+                self.assertEqual(result["areas"][0]["value_status"], "care_held")
 
     def test_bym2_parent_rollup_is_population_weighted(self) -> None:
         areas = [
@@ -204,6 +209,186 @@ class TestSpatialEquityDecomposition(unittest.TestCase):
         self.assertEqual(out["track_11_causal_status"], "not_estimable")
         self.assertEqual(out["emails_sent"], 0)
         self.assertIsNone(out["standalone_mchs_dependency"])
+
+
+class ConditionalSpatialTests(unittest.TestCase):
+    def setUp(self):
+        self.pair = [{"area_id": key, "geography_level": "SA1", "population": 10,
+                      "observed_count": cases, "parent_id": "region"}
+                     for key, cases in [("a", 8), ("b", 2)]]
+        self.edges = {"a": ["b"], "b": ["a"]}
+
+    def test_exact_two_site_mode_and_scaled_path(self):
+        import math
+
+        # The centered intrinsic two-site covariance scales to [[1,-1],[-1,1]].
+        # Symmetry then reduces the score equation to one variable.
+        for phi in (0., .5, 1.):
+            fit = sed.bym2_smooth(self.pair, self.edges, phi=phi, tau=2.)
+            lower, upper = .5, .8
+            for _ in range(80):
+                p = (lower + upper) / 2
+                if 2 * math.log(p / (1 - p)) < (1 + phi) * (8 - 10 * p):
+                    lower = p
+                else:
+                    upper = p
+            rows = {r["area_id"]: r for r in fit["areas"]}
+            self.assertAlmostEqual(rows["a"]["smoothed_rate"], p, places=9)
+            self.assertAlmostEqual(rows["b"]["smoothed_rate"], 1 - p, places=9)
+            self.assertEqual(fit["estimator"], "binomial_bym2_conditional_mode")
+            self.assertIs(fit["publication_authorised"], False)
+            self.assertEqual(fit["track_11_causal_status"], "not_estimable")
+        path = {"a": ["b"], "b": ["a", "c"], "c": ["b"]}
+        scaled = sed.scaled_icar(["a", "b", "c"], path)
+        scale = (5*2*5)**(1/3)
+        for i, row in enumerate([[5,-1,-4],[-1,2,-1],[-4,-1,5]]):
+            for j, numerator in enumerate(row):
+                self.assertAlmostEqual(scaled[i][j], numerator / scale, places=12)
+        self.assertEqual(sed.scaled_icar(["x"], {"x": []}), [[1.]])
+
+    def test_four_levels_do_not_double_count_or_reconstruct(self):
+        parents = [{"area_id": node, "geography_level": level, "parent_id": parent}
+                   for node, level, parent in (("region", "SA2", "district"),
+                                               ("district", "SA3", "network"),
+                                               ("network", "PHN", None))]
+        fit = sed.bym2_smooth(self.pair + parents, self.edges)
+        self.assertEqual(fit["observed_leaves"], 2)
+        for p in parents:
+            self.assertAlmostEqual(fit["parent_rollups"][p["area_id"]]["smoothed_rate"], .5)
+        for masked in (None, 0, 9):
+            cells = self.pair + [dict(p) for p in parents]
+            cells[0] = {**cells[0], "observed_count": masked, "suppressed": True}
+            cells[2].update(population=20, observed_count=17)
+            held = sed.bym2_smooth(cells, self.edges)
+            self.assertIsNone(held["global_rate"])
+            self.assertEqual(held["observed_leaves"], 0)
+            self.assertTrue(all(p["smoothed_rate"] is None for p in held["parent_rollups"].values()))
+            self.assertTrue(all(r["smoothed_rate"] is r["observed_rate"] is None for r in held["areas"]))
+            self.assertTrue(held["public_promotion_hold"])
+        cells[0] = {**self.pair[0], "observed_count": 8}
+        cells[2]["observed_count"] = 10
+        regular = sed.bym2_smooth(cells, self.edges)
+        self.assertEqual(regular["global_rate"], .5)
+        self.assertEqual(regular["observed_leaves"], 2)
+
+    def test_primary_and_consequential_holds_do_not_enter_the_prior(self):
+        extra = [{"area_id": "x", "geography_level": "SA1", "observed_count": 1,
+                  "population": 1, "value_status": "suppressed"},
+                 {"area_id": "z", "geography_level": "SA1", "observed_count": None},
+                 {"area_id": "q", "geography_level": "SA1", "value_status": "not_licensed"},
+                 {"area_id": "r", "geography_level": "SA1", "value_status": "not_applicable"},
+                 {"area_id": "s", "geography_level": "SA1", "value_status": "complementary_suppressed"},
+                 {"area_id": "u", "geography_level": "IARE", "observed_count": 0, "population": 9000}]
+        fit = sed.bym2_smooth(self.pair + extra, {"a": ["b", "x"], "b": ["a"], "x": ["a"]})
+        self.assertEqual(fit["global_rate"], .5)
+        self.assertEqual(fit["observed_leaves"], 2)
+        keyed = {r["area_id"]: r for r in fit["areas"]}
+        self.assertEqual([keyed[r["area_id"]]["value_status"] for r in extra],
+                         ["suppressed", "missing", "not_licensed", "not_applicable",
+                          "complementary_suppressed", "care_held"])
+        for r in extra:
+            self.assertIsNone(keyed[r["area_id"]]["observed_rate"])
+            self.assertNotIn("population", keyed[r["area_id"]])
+        self.assertEqual(keyed["a"]["smoothed_rate"],
+                         sed.bym2_smooth(self.pair, self.edges)["areas"][0]["smoothed_rate"])
+        all_held = sed.bym2_smooth(extra, {})
+        self.assertIsNone(all_held["global_rate"])
+        self.assertEqual(all_held["iterations"], 0)
+        zero = sed.bym2_smooth([{**self.pair[0], "observed_count": 0}], {})
+        self.assertEqual(zero["global_rate"], 0.)
+        self.assertEqual(zero["areas"][0]["observed_rate"], 0.)
+
+    def test_refuse_ambiguous_support_or_failed_solver(self):
+        for edge in ({"a": ["x"]}, {"a": ["b"]}, {"a": ["a"]},
+                     {"a": ["b", "b"], "b": ["a"]}, {"c": []}, {"a": ["b"], "b": None}):
+            with self.subTest(edge=edge), self.assertRaises(ValueError):
+                sed.bym2_smooth(self.pair, edge)
+        for field, value in (("geography_level", "LGA"), ("area_id", "b"), ("area_id", ""),
+                             ("parent_id", "a"), ("parent_id", "b"), ("population", True),
+                             ("observed_count", 11), ("observed_count", 2.5),
+                             ("value_status", "unknown_label"), ("suppressed", "no")):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                sed.bym2_smooth([{**self.pair[0], field: value}, self.pair[1]], {})
+        for kwargs in ({"phi": True}, {"tau": False}, {"max_iter": 0},
+                       {"tol": float("nan")}, {"max_iter": 1, "tol": 1e-13}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                sed.bym2_smooth(self.pair, self.edges, **kwargs)
+
+
+    def test_covariance_requires_a_declared_connected_component(self):
+        for keys, graph in [
+            ([], {}), (["x"], {"x": ["x"]}), (["x", "x"], {"x": []}),
+            (["a", "b"], {"a": ["b"], "b": []}),
+            (["a", "b"], {"a": ["b", "b"], "b": ["a"]}),
+            (["a", "b"], {"a": [], "b": []}),
+        ]:
+            with self.subTest(keys=keys, graph=graph), self.assertRaises(ValueError):
+                sed.scaled_icar(keys, graph)
+        chain = [str(i) for i in range(65)]
+        graph = {k: [j for j in chain if abs(int(j) - int(k)) == 1] for k in chain}
+        with self.assertRaises(ValueError):
+            sed.scaled_icar(chain, graph)
+        for key, value in (("phi", float("inf")), ("tau", 5e-324), ("tau", 10**1000)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                sed.bym2_smooth(self.pair, self.edges, **{key: value})
+
+    def test_primary_hold_on_a_parent_masks_its_descendants(self):
+        parent = dict(area_id="region", geography_level="SA2")
+        for fields in ({"suppressed": True}, {"value_status": "complementary_suppressed"},
+                       {"care_governed_stratum": True}, {"public_promotion_hold": True}):
+            with self.subTest(fields=fields):
+                result = sed.bym2_smooth(self.pair + [{**parent, **fields}], self.edges)
+                self.assertEqual(result["observed_leaves"], 0)
+                self.assertTrue(result["public_promotion_hold"])
+                self.assertTrue(all(r["smoothed_rate"] is None and r["observed_rate"] is None
+                                    for r in result["areas"]))
+
+    def test_only_matched_parent_totals_can_be_combined(self):
+        parent = dict(area_id="region", geography_level="SA2", population=20, observed_count=10)
+        for key, bad in [("population", 21), ("observed_count", 0), ("population", True),
+                         ("observed_count", 10.), ("observed_count", -1)]:
+            with self.subTest(key=key, bad=bad), self.assertRaises(ValueError):
+                sed.bym2_smooth(self.pair + [{**parent, key: bad}], {})
+        valid = sed.bym2_smooth(self.pair + [parent], {})
+        self.assertEqual(valid["observed_leaves"], 2)
+        self.assertIsNone(valid["areas"][2]["observed_rate"])
+        self.assertAlmostEqual(valid["areas"][2]["smoothed_rate"], .5)
+
+    def test_no_vintage_or_geography_alias_can_mix_support(self):
+        a, b = self.pair
+        a = dict(a, geography_vintage=2021, country_code="AU")
+        same = sed.bym2_smooth([a, dict(b, boundary_vintage="2021")], self.edges)
+        self.assertEqual(same["observed_leaves"], 2)
+        self.assertEqual([v["geography_vintage"] for v in same["areas"]], ["2021", "2021"])
+        for extra in ({}, {"vintage": 2016}, {"vintage": 2016, "boundary_vintage": 2021},
+                      {"vintage": True}, {"vintage": 2021, "country_code": "NZ"},
+                      {"vintage": 2021, "geography_type": "ILOC"}):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                sed.bym2_smooth([a, {**b, **extra}], self.edges)
+
+    def test_protected_flags_on_ordinary_areas_are_respected(self):
+        for key in ("care_governed_stratum", "care_public_promotion_hold", "public_promotion_hold"):
+            with self.subTest(key=key):
+                a, b = self.pair
+                first = sed.bym2_smooth([{**a, key: True}, b], self.edges)
+                repeat = sed.bym2_smooth([{**a, key: True, "observed_count": 1}, b], self.edges)
+                self.assertEqual(first, repeat)
+                self.assertTrue(first["public_promotion_hold"])
+                self.assertEqual(first["observed_leaves"], 1)
+                self.assertIsNone(first["areas"][0]["smoothed_rate"])
+                with self.assertRaises(ValueError):
+                    sed.bym2_smooth([{**a, key: "false"}, b], self.edges)
+
+    def test_islands_and_different_levels_have_separate_support(self):
+        a = dict(area_id="q", geography_level="SA3", population=40, observed_count=4)
+        fit = sed.bym2_smooth(self.pair + [a], self.edges)
+        self.assertIsNone(fit["global_rate"])
+        self.assertEqual(fit["observed_rate_by_level"], {"SA1": .5, "SA3": .1})
+        self.assertEqual(fit["areas"][:2], sed.bym2_smooth(self.pair, self.edges)["areas"])
+        zero = sed.bym2_smooth([dict(a, population=0, observed_count=0)], {})
+        self.assertIsNone(zero["global_rate"])
+        self.assertEqual(zero["areas"][0]["value_status"], "zero_population")
+        self.assertTrue(zero["public_promotion_hold"])
 
 
 if __name__ == "__main__":

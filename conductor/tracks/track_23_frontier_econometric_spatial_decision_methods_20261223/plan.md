@@ -1,12 +1,23 @@
 # TRACK-23 — Plan
 
-Status: **in_progress** (Slice 1 `TRACK-23-PR-1` implemented; synthetic `modelled_scenario` benchmark only).
+Status: **in_progress**. All fixtures in the software comparisons are
+synthetic. The [Track 21 and 22 inputs](../../stacked-prs.md) remain
+prerequisites for any application to actual areas. No study is admitted
+by the presence of a working example.
 
 ## Slice 1 — `TRACK-23-PR-1`: `BYM2` Spatial Smoothing & Equity Decomposition
-- [x] Implement `BYM2` SA1 → SA2 → SA3 → PHN smoothing preserving suppression
-  without reconstruction.
-- [x] Compute SII/RII, Kakwani progressivity, and Oaxaca–Blinder / Kitagawa
-  decompositions for the UOMO Paradox.
+- [x] Retain the initial synthetic smoothing and decomposition examples
+  as the baseline. The neighbour iteration did not establish a scaled
+  BYM2 fit or full support through the parent chain.
+- [~] Fit a [conditional binomial model](../../../docs/spatial-equity.md)
+  at fixed hyperparameters. Check the covariance scale, independent
+  reference solver, population rollups and missingness and disclosure
+  rules. Keep ILOC and IARE outside the fitted sample.
+- [ ] Qualify the weighted inequality indices, tied payment ranks and
+  counterfactual decompositions separately from spatial smoothing.
+- [ ] Quantify posterior uncertainty and require admitted source
+  support, boundary reconciliation, governance and disclosure decisions
+  before any application beyond the invented examples.
 
 ## Slice 2 — `TRACK-23-PR-2`: Continuous-Dose & Staggered DiD with Spillovers
 - [ ] Implement `moderndid` + HonestDiD using RRL 3G-only reliance for the

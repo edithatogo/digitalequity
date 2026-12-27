@@ -158,6 +158,17 @@ class VerificationHarnessTests(unittest.TestCase):
         results, _, _ = self.run_checks([check], verify.run_command)
         self.assertEqual(results[0]["result"], "fail")
 
+    def test_spatial_reference_uses_the_existing_numerical_lock(self):
+        checks = verify.plan(ROOT, self.output, ("continuation", "estimator"))
+        unit, = [c for c in checks if c.name == "continuation/test_track23_spatial_equity"]
+        self.assertEqual(unit.command[-1], "test_track23_spatial_equity.py")
+        reference, = [c for c in checks if c.name == "estimator/spatial-reference"]
+        self.assertEqual(reference.dependencies, ("estimator/python-dependencies",))
+        self.assertEqual(reference.inputs, ("tests/verify_track23_spatial_reference.py",
+                                            "frontier/spatial_equity_decomposition.py"))
+        self.assertEqual(reference.command[1:], ("-I", "-B", str(ROOT / reference.inputs[0])))
+        self.assertEqual(dict(reference.environment), {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"})
+
     def test_public_support_uses_only_offline_fixtures_in_continuation(self):
         names = ("audit_vintages", "mbsp_award_history", "mbsp_funding_audit", "gp_billing",
                  "licensed_facilities", "ed_activity", "jasper_palmerston", "jasper_power",

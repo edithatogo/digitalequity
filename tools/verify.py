@@ -80,6 +80,7 @@ CONTINUATION_TESTS = (
     "test_jasper_catalogue.py",
     "test_jasper_rainfall.py",
     "test_broadband_reference.py",
+    "test_track23_spatial_equity.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
@@ -275,6 +276,13 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
                          "--receipt", str(output / "qualified-outcomes-estimator.json")), ("estimator/python-dependencies",),
                          ("tests/qualify_outcomes_estimator.py",), ("qualified-outcomes-estimator.json",),
                          (("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1"), ("PYTHONDONTWRITEBYTECODE", "1")))]
+        checks.append(Check(
+            "estimator/spatial-reference",
+            (*python, str(root / "tests/verify_track23_spatial_reference.py")),
+            ("estimator/python-dependencies",),
+            ("tests/verify_track23_spatial_reference.py", "frontier/spatial_equity_decomposition.py"),
+            environment=(("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1")),
+        ))
     if "continuation" in profiles:
         checks.append(locked_python("continuation", "requirements-description.txt"))
         checks += [test("continuation", name, ("continuation/python-dependencies",) if name in

@@ -9,6 +9,7 @@ reconstruction and enforces CARE / TRACK-11 holds.
 from __future__ import annotations
 
 import math
+import sys
 from typing import Any
 
 from frontier.australian_atlas import validate_care_receipt
@@ -45,6 +46,206 @@ def _solve_linear(matrix: list[list[float]], rhs: list[float]) -> list[float]:
     return x
 
 
+_HOLDS = ("care_governed_stratum", "care_public_promotion_hold", "public_promotion_hold")
+
+
+def _support_keys(row):
+    """Read the supplied geography once. Do not infer a real boundary."""
+    _require(row.get("country_code", "AU") == "AU", "expected Australian support")
+    _require(all(type(row.get(key, False)) is bool for key in (*_HOLDS, "suppressed")),
+             "hold flags must be boolean")
+    level = row.get("geography_level", row.get("geography_type", "SA2"))
+    _require(level in (*HIERARCHY_LEVELS, "ILOC", "IARE")
+             and row.get("geography_type", level) == level, "unknown or inconsistent geography")
+    vintages = [row[key] for key in ("geography_vintage", "boundary_vintage", "vintage") if key in row]
+    _require(all(type(v) in (int, str) and str(v).strip() == str(v) and str(v) for v in vintages)
+             and len(set(map(str, vintages))) <= 1, "unknown or inconsistent vintage")
+    return level, str(vintages[0]) if vintages else None
+
+
+def _hierarchy(areas, adjacency):
+    """Build the declared tree before reading counts or forming graph components."""
+    by_id, levels, parent, children, vintages = {}, {}, {}, {}, {}
+    for area in areas:
+        key = area.get("area_id")
+        level, vintage = _support_keys(area)
+        _require(isinstance(key, str) and key.strip() == key and key and key not in by_id,
+                 "area must have a unique nonblank identifier")
+        _require(vintages.setdefault(level, vintage) == vintage, "mixed vintages within a level")
+        levels[key] = level
+        by_id[key] = area
+        if area.get("parent_id") is not None:
+            pid = area["parent_id"]
+            _require(isinstance(pid, str) and pid and pid.strip() == pid
+                     and pid != key and level in HIERARCHY_LEVELS[:-1], "invalid parent")
+            parent[key] = pid
+            children.setdefault(pid, []).append(key)
+    for key, pid in parent.items():
+        next_level = HIERARCHY_LEVELS[HIERARCHY_LEVELS.index(levels[key]) + 1]
+        _require(levels.setdefault(pid, next_level) == next_level, "inconsistent hierarchy")
+    _require(all(type(row) is list for row in adjacency.values()), "expected neighbour lists")
+    for key, neighbours in adjacency.items():
+        _require(key in by_id and all(
+            isinstance(other, str) and other in by_id and other != key
+            and levels[other] == levels[key] and key in adjacency.get(other, [])
+            for other in neighbours) and len(neighbours) == len(set(neighbours)),
+            "expected reciprocal, within-level, unique neighbour links")
+    return by_id, levels, children, vintages
+
+
+def _support(by_id, levels, children):
+    held = {}
+    for key, area in by_id.items():
+        status = area.get("value_status", "observed")
+        _require(status in ("observed", "missing", "suppressed", "not_licensed",
+                            "not_applicable", "complementary_suppressed"),
+                 "unsupported value status")
+        if area.get("suppressed"):
+            held[key] = "suppressed"
+        elif status != "observed":
+            held[key] = status
+        elif (levels[key] in ("ILOC", "IARE") or area.get("care_governed_stratum")
+              or area.get("care_public_promotion_hold")):
+            held[key] = "care_held"
+        elif area.get("public_promotion_hold"):
+            held[key] = "promotion_held"
+        elif key not in children and area.get("observed_count") is None:
+            held[key] = "missing"
+        elif key not in children and area.get("population") == area.get("observed_count") == 0:
+            _require(type(area["population"]) is type(area["observed_count"]) is int,
+                     "invalid zero population")
+            held[key] = "zero_population"
+
+    # A blocked child blocks the whole upward chain. If a total was
+    # supplied, or is itself suppressed, also mask all its constituents.
+    # Otherwise a visible sibling and an external total could reveal a cell.
+    for level in HIERARCHY_LEVELS[1:]:
+        for key, kids in children.items():
+            if levels[key] == level and any(k in held for k in kids):
+                held.setdefault(key, "complementary_suppressed")
+
+    def cover(key):
+        for child in children.get(key, []):
+            held.setdefault(child, "complementary_suppressed")
+            cover(child)
+
+    for key in children:
+        row = by_id.get(key, {})
+        if key in held and (row.get("observed_count") is not None
+                            or row.get("population") is not None or row.get("suppressed")
+                            or any(row.get(field) for field in _HOLDS)
+                            or row.get("value_status") in ("suppressed", "complementary_suppressed")):
+            cover(key)
+    return held
+
+
+def _parent_weights(children, levels, by_id, held, cells):
+    """Check available totals only. A held branch is never differenced."""
+    totals = dict(cells)
+    for level in HIERARCHY_LEVELS[1:]:
+        for key, kids in children.items():
+            if levels[key] != level or key in held:
+                continue
+            cases = sum(totals[k][0] for k in kids)
+            size = sum(totals[k][1] for k in kids)
+            row = by_id.get(key, {})
+            for field, expected in (("population", size), ("observed_count", cases)):
+                value = row.get(field)
+                _require(value is None or (type(value) is int and value == expected),
+                         "supplied parent total differs from its children")
+            totals[key] = cases, size
+            yield key, {k: totals[k][1] for k in sorted(kids)}, size
+
+
+def scaled_icar(keys: list[str], graph: dict[str, list[str]]) -> list[list[float]]:
+    """Unit geometric-mean marginal variance on one connected component."""
+    _require(isinstance(keys, list) and 1 <= len(keys) <= 64 and isinstance(graph, dict)
+             and all(type(k) is str and isinstance(graph.get(k), list) for k in keys)
+             and len(set(keys)) == len(keys), "invalid component")
+    for k in keys:
+        neighbours = graph[k]
+        _require(all(v in keys and v != k and k in graph[v] for v in neighbours)
+                 and len(set(neighbours)) == len(neighbours), "invalid component edges")
+    _require(len(next(_components({k: graph[k] for k in keys}))) == len(keys),
+             "expected one connected component")
+    n = len(keys)
+    if n == 1:
+        # An island has no spatial contrasts. Give it an independent effect.
+        return [[1.0]]
+    # On the sum-to-zero subspace L^+ = (L + J/n)^-1 - J/n.
+    laplacian = [[(len(graph[key]) if key == other else -int(other in graph[key])) + 1/n
+                  for other in keys] for key in keys]
+    matrix = [[x - 1/n for x in _solve_linear(laplacian, [float(i == j) for j in range(n)])]
+              for i in range(n)]
+    scale = math.exp(math.fsum(math.log(row[i]) for i, row in enumerate(matrix)) / n)
+    return [[x / scale for x in row] for row in matrix]
+
+
+def _component_mode(keys, graph, cells, offset, phi, tau, tol, max_iter):
+    """Binomial logit BYM2 conditional mode at fixed intercept, phi and tau."""
+    n = len(keys)
+    spatial = scaled_icar(keys, graph)
+    covariance = [[((1.0 - phi) * (i == j) + phi * spatial[i][j]) / tau
+                   for j in range(n)] for i in range(n)]
+    _require(all(math.isfinite(x) for row in covariance for x in row), "non-finite covariance")
+    events, sizes = zip(*(cells[k] for k in keys))
+
+    def means(v):
+        return [math.fsum(x * y for x, y in zip(row, v)) for row in covariance]
+
+    def logistic(x):
+        z = math.exp(-abs(x))
+        return (1 if x >= 0 else z) / (1 + z)
+
+    def objective(v):
+        # Stable binomial log likelihood plus the intrinsic Gaussian penalty.
+        values = means(v)
+        total = []
+        for i, effect in enumerate(values):
+            eta = offset + effect
+            failures = sizes[i] - events[i]
+            total.append(-events[i] * max(-eta, 0.) - failures * max(eta, 0.)
+                         - sizes[i] * math.log1p(math.exp(-abs(eta))) - .5 * v[i] * effect)
+        return math.fsum(total)
+
+    # Use f = C v and solve the score equation v = y - Np(f). This works
+    # even when phi=1 and the connected intrinsic covariance has no inverse.
+    v = [0.] * n
+    for iteration in range(1, max_iter + 1):
+        p = [logistic(offset + effect) for effect in means(v)]
+        score = [events[i] - sizes[i] * p[i] - v[i] for i in range(n)]
+        w = [sizes[i] * p[i] * (1.0 - p[i]) for i in range(n)]
+        step = _solve_linear([[float(i == j) + w[i] * covariance[i][j] for j in range(n)]
+                              for i in range(n)], score)
+        change = means(step)
+        _require(all(math.isfinite(x) for x in change), "non-finite score update")
+        if max(map(abs, change)) <= tol:
+            return dict(zip(keys, p)), iteration
+        value = objective(v)
+        for power in range(40):
+            trial = [x + dx * 2.0**(-power) for x, dx in zip(v, step)]
+            if objective(trial) >= value - 1e-13 * (1 + abs(value)):
+                v = trial
+                break
+        else:
+            raise ValueError("BYM2 line search failed")
+    raise ValueError("BYM2 did not converge")
+
+
+def _components(graph):
+    remaining = set(graph)
+    while remaining:
+        stack = [min(remaining)]
+        component = set()
+        while stack:
+            key = stack.pop()
+            if key in remaining:
+                remaining.remove(key)
+                component.add(key)
+                stack.extend(graph[key])
+        yield sorted(component)
+
+
 def bym2_smooth(
     areas: list[dict[str, Any]],
     adjacency: dict[str, list[str]],
@@ -55,146 +256,69 @@ def bym2_smooth(
     tol: float = 1e-10,
     care_receipt: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Empirical-Bayes BYM2-style small-area smoother with suppression holds.
-
-    Combines an unstructured random effect (shrunk toward the global rate)
-    and an ICAR spatially structured effect (shrunk toward unsuppressed
-    neighbours) with mixing weight ``phi in [0, 1]`` and precision ``tau > 0``.
-    Suppressed areas are never reconstructed and never inform neighbours.
-    """
-    _require(bool(areas), "areas must be non-empty")
-    _require(0.0 <= phi <= 1.0, "phi must be in [0, 1]")
-    _require(tau > 0.0 and math.isfinite(tau), "tau must be finite and > 0")
-
-    has_iloc_iare = any(
-        str(a.get("geography_level", "")).upper() in {"ILOC", "IARE"} for a in areas
-    )
-    care_hold = has_iloc_iare and not validate_care_receipt(care_receipt)
-
-    observed: dict[str, tuple[float, float]] = {}
-    suppressed_ids: set[str] = set()
-    for a in areas:
-        aid = str(a["area_id"])
-        is_supp = bool(a.get("suppressed")) or a.get("observed_count") is None
-        if is_supp:
-            suppressed_ids.add(aid)
+    """Fit available leaves separately by level. Aggregate only submitted children."""
+    _require(isinstance(areas, list) and areas and all(isinstance(a, dict) for a in areas)
+             and isinstance(adjacency, dict), "expected a nonempty area list and graph")
+    _require(all(type(x) in (int, float) and abs(x) <= sys.float_info.max
+                 for x in (tau, phi, tol))
+             and 0 <= phi <= 1 and tau > 0 and math.isfinite(1.0 / tau) and 0 < tol < 1
+             and type(max_iter) is int and max_iter > 0, "invalid BYM2 specification")
+    by_id, levels, children, vintages = _hierarchy(areas, adjacency)
+    held = _support(by_id, levels, children)
+    cells = {}
+    for key, area in by_id.items():
+        if key in held or key in children:
             continue
-        pop = float(a["population"])
-        cnt = float(a["observed_count"])
-        _require(pop > 0.0 and math.isfinite(pop), f"invalid population for {aid}")
-        _require(cnt >= 0.0 and math.isfinite(cnt), f"invalid count for {aid}")
-        observed[aid] = (cnt, pop)
+        events, population = area.get("observed_count"), area.get("population")
+        _require(type(events) is int and type(population) is int and 0 < population < 2**53
+                 and 0 <= events <= population, "invalid binomial cell")
+        cells[key] = (events, population)
 
-    total_pop = sum(p for _, p in observed.values())
-    total_cnt = sum(c for c, _ in observed.values())
-    global_rate = total_cnt / total_pop if total_pop > 0.0 else 0.0
+    iterations, rates, centres = 0, {}, {}
+    for level in HIERARCHY_LEVELS:
+        keys = sorted(k for k in cells if levels[k] == level)
+        if not keys:
+            continue
+        total = sum(cells[k][1] for k in keys)
+        cases = sum(cells[k][0] for k in keys)
+        centres[level] = cases / total
+        offset = math.log((cases + .5) / (total - cases + .5))
+        graph = {k: sorted(n for n in adjacency.get(k, []) if n in cells) for k in keys}
+        for component in _components(graph):
+            fitted, count = _component_mode(component, graph, cells, offset, phi, tau, tol, max_iter)
+            rates.update(fitted)
+            iterations = max(iterations, count)
 
-    # Iterative fixed-point solution for empirical-Bayes BYM2 posterior means.
-    rates = {
-        aid: (cnt + tau * global_rate) / (pop + tau)
-        for aid, (cnt, pop) in observed.items()
-    }
-    iterations = 0
-    for it in range(1, max_iter + 1):
-        iterations = it
-        max_delta = 0.0
-        updated: dict[str, float] = {}
-        for aid, (cnt, pop) in observed.items():
-            nbrs = [n for n in adjacency.get(aid, []) if n in observed and n != aid]
-            spatial_prior = (
-                sum(rates[n] for n in nbrs) / len(nbrs) if nbrs else global_rate
-            )
-            prior_mean = phi * spatial_prior + (1.0 - phi) * global_rate
-            new_rate = (cnt + tau * prior_mean) / (pop + tau)
-            max_delta = max(max_delta, abs(new_rate - rates[aid]))
-            updated[aid] = new_rate
-        rates = updated
-        if max_delta <= tol:
-            break
-
-    results: list[dict[str, Any]] = []
-    for a in areas:
-        aid = str(a["area_id"])
-        level = str(a.get("geography_level", "SA2"))
-        parent_id = a.get("parent_id")
-        if aid in suppressed_ids:
-            results.append(
-                {
-                    "area_id": aid,
-                    "geography_level": level,
-                    "parent_id": parent_id,
-                    "suppressed": True,
-                    "observed_rate": None,
-                    "smoothed_rate": None,
-                    "epistemic_class": "suppressed_held",
-                }
-            )
-        else:
-            cnt, pop = observed[aid]
-            results.append(
-                {
-                    "area_id": aid,
-                    "geography_level": level,
-                    "parent_id": parent_id,
-                    "suppressed": False,
-                    "observed_rate": cnt / pop,
-                    "smoothed_rate": rates[aid],
-                    "population": pop,
-                    "epistemic_class": EPISTEMIC_CLASS,
-                }
-            )
-
-    # Parent rollup propagates suppression transitively through parent_id chains.
-    parent_of = {
-        str(a["area_id"]): str(a["parent_id"])
-        for a in areas
-        if a.get("parent_id") is not None
-    }
-    by_parent: dict[str, list[dict[str, Any]]] = {}
-    for row in results:
-        pid = row.get("parent_id")
-        if pid is not None:
-            by_parent.setdefault(str(pid), []).append(row)
-    suppressed_parents = {
-        pid
-        for pid, children in by_parent.items()
-        if any(r["suppressed"] for r in children)
-    }
-    queue = list(suppressed_parents)
-    while queue:
-        cur = queue.pop()
-        anc = parent_of.get(cur)
-        if anc is not None and anc not in suppressed_parents:
-            suppressed_parents.add(anc)
-            queue.append(anc)
-    parent_rollups = {
-        pid: {
-            "suppressed": pid in suppressed_parents,
-            "child_count": len(children),
-            "smoothed_rate": (
-                None
-                if pid in suppressed_parents
-                else (
-                    sum(r["smoothed_rate"] * r["population"] for r in children)
-                    / sum(r["population"] for r in children)
-                )
-            ),
-        }
-        for pid, children in sorted(by_parent.items())
-    }
+    for key, weights, size in _parent_weights(children, levels, by_id, held, cells):
+        rates[key] = math.fsum(rates[k] * w for k, w in weights.items()) / size
+    rollups = {k: dict(suppressed=k in held, child_count=len(children[k]),
+                       smoothed_rate=rates.get(k), geography_level=levels[k],
+                       value_status=held.get(k, "submitted_children_only"))
+               for k in sorted(children)}
+    results = []
+    for key, area in by_id.items():
+        row = dict(area_id=key, geography_level=levels[key], parent_id=area.get("parent_id"),
+                   geography_vintage=vintages[levels[key]],
+                   suppressed=held.get(key) in ("suppressed", "complementary_suppressed"),
+                   value_status=held.get(key, "submitted_children_only" if key in children else "observed"),
+                   observed_rate=None, smoothed_rate=rates.get(key),
+                   epistemic_class="suppressed_held" if key in held else EPISTEMIC_CLASS)
+        if key in cells:
+            events, size = cells[key]
+            row.update(population=size, observed_rate=events / size)
+        results.append(row)
 
     return {
-        "slice_id": SLICE_ID,
-        "epistemic_class": EPISTEMIC_CLASS,
-        "geography": GEOGRAPHY,
-        "phi": phi,
-        "tau": tau,
-        "iterations": iterations,
-        "global_rate": global_rate,
-        "suppressed_count": len(suppressed_ids),
-        "public_promotion_hold": care_hold,
-        "areas": results,
-        "parent_rollups": parent_rollups,
+        "slice_id": SLICE_ID, "epistemic_class": EPISTEMIC_CLASS, "geography": GEOGRAPHY,
+        "estimator": "binomial_bym2_conditional_mode", "phi": phi, "tau": tau,
+        "iterations": iterations, "observed_leaves": len(cells), "observed_rate_by_level": centres,
+        "global_rate": next(iter(centres.values())) if len(centres) == 1 else None,
+        "suppressed_count": sum(row["suppressed"] for row in results),
+        "care_receipt_structurally_valid": validate_care_receipt(care_receipt),
+        "public_promotion_hold": bool(held),
+        "publication_authorised": False, "track_11_causal_status": TRACK_11_STATUS,
+        "track_11_economic_status": TRACK_11_STATUS, "causal_effect": None, "emails_sent": 0,
+        "areas": results, "parent_rollups": rollups,
     }
 
 
@@ -440,6 +564,9 @@ def run_spatial_equity_pipeline() -> dict[str, Any]:
         "emails_sent": 0,
         "standalone_mchs_dependency": None,
         "bym2": smoothed,
+        "public_promotion_hold": smoothed["public_promotion_hold"],
+        "track_11_economic_status": TRACK_11_STATUS,
+        "publication_authorised": False,
         "inequality": slope_relative_inequality(strata),
         "kakwani": kakwani_index(strata),
         "kitagawa": kitagawa,
