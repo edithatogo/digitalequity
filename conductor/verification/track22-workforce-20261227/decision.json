@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-27",
+  "scope": "Four reference identities only, with separate workforce editions",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-22-PR-2",
+  "software": {
+    "pr": 218,
+    "reviewed_head": "ac2548ed0f67e078b0cb9d372dfcfc1bbec4bda1",
+    "base_commit": "f6f34448c4eb26924508d08a08ebb6e6bf851aca",
+    "main_commit": "c70bfac9633070a7151fd1abd94bcef35c867f7b",
+    "git_tree": "432a19349c147b30138a68d94f5f77a5cd7868b1",
+    "merged_at": "2026-12-27T01:17:12Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160894531263,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:14:32Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160894533143,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:12:47Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160894531821,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:12:42Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160894532858,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:12:15Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160894533447,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:12:16Z"
+      },
+      {
+        "name": "policy",
+        "job": 160894534022,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:12:07Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160894533988,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:12:06Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160894533631,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:12:23Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160894534064,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:14:18Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160894534045,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:12:14Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160895390505,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-27T01:14:39Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/hwd-20261227T010924Z",
+        "scope": "Methods",
+        "evidence": "Methods checked four original fingerprints, 807 transport cases, 519 response histories and 47 altered selections. The notice stops further requests. Keep annual summaries separate.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-22-HWD-EG-20261227-142",
+        "scope": "Evidence and governance",
+        "evidence": "Evidence and governance checked 1,056 malformed summaries, 1,009 ordinary response combinations, 68 invalid selections, four interruptions and six prior receipts. The disclosure issue is resolved.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-142-010941",
+        "scope": "Reproducibility and integration",
+        "evidence": "Integration checked 3,566 direct and 120 redirect summaries, 60 malformed workforce responses, 737 outcomes, 55 changed selections, 19 previous options, 120 active pins and 123 tool digests.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 115,
+      "artifacts": 120,
+      "receipt_sha256": "faf36548e7812d46704a5fad0853878d5deadf4ec7fee9e03c8e1a1a82aaffef"
+    }
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52036936616,
+      "attempt": 1,
+      "job": 160896486746,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "main_commit": "c70bfac9633070a7151fd1abd94bcef35c867f7b",
+      "artifact_id": 17945694127,
+      "archive_sha256": "c21a4875913e894d6f259bbacabc1cad5534f2a5d0edb24559e1f2bdde8f2737",
+      "receipt_sha256": "521b8a33841f93bff2345e696ab0580d27d7bd0318ddb998a0661858c16321f5",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "f09879ff405eedf6908919eb493c47214bed36b3a0b41f8c8646d49d78d97137",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-09-source-followup-20261220/workforce-research.json": "3a64b06a05b1f086185c00b896b4ccef2feebd47ae631c8c9286cae917e28310"
+      },
+      "run_created_at": "2026-12-27T01:17:25Z",
+      "job_completed_at": "2026-12-27T01:17:52Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52037018498,
+      "attempt": 1,
+      "job": 160896742212,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "main_commit": "c70bfac9633070a7151fd1abd94bcef35c867f7b",
+      "artifact_id": 17947176064,
+      "archive_sha256": "8f2295c557c6cf8a8af4662f37cf2fe95e49f7f2be1c36a75691a067d3a274e5",
+      "receipt_sha256": "438e8afa23659cbeb9f147c82b68625c07b63e58d6366ec62b1f91ee099c180b",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "f09879ff405eedf6908919eb493c47214bed36b3a0b41f8c8646d49d78d97137",
+        "tools/verify_archive_packet.py": "a42c4e556710109f114987dbaaf65a711f96346457415d72ece9dd847c978fe6",
+        "conductor/verification/track-09-source-followup-20261220/workforce-research.json": "3a64b06a05b1f086185c00b896b4ccef2feebd47ae631c8c9286cae917e28310"
+      },
+      "run_created_at": "2026-12-27T01:18:10Z",
+      "job_completed_at": "2026-12-27T01:18:37Z"
+    }
+  ],
+  "common_result": {
+    "analytical_admission": false,
+    "common_period_verified": false,
+    "hub_bytes_uploaded": 0,
+    "observations": [
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 22182,
+        "expected_sha256": "e19072a9a64e6ea6fe9b7dc220f3a6587e714f08911c551f9e7c62cf46a5231d",
+        "http_status": "200",
+        "id": "HWD_RIGHTS",
+        "kind": "terms",
+        "observed_bytes": 22182,
+        "observed_sha256": "e19072a9a64e6ea6fe9b7dc220f3a6587e714f08911c551f9e7c62cf46a5231d"
+      },
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 1274605,
+        "expected_sha256": "965bc3e836f5937e434cad7bf0213053c13b2f2ad0d90041de0e288556c3cc6d",
+        "http_status": "200",
+        "id": "NHWDS_METHODS",
+        "kind": "support",
+        "observed_bytes": 1274605,
+        "observed_sha256": "965bc3e836f5937e434cad7bf0213053c13b2f2ad0d90041de0e288556c3cc6d"
+      },
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 29131,
+        "expected_sha256": "e74fe21b2c97b14b1885380c2bb0dbd342ac11a1ba73ff9faff155646175aef1",
+        "http_status": "200",
+        "id": "HWD_MEDICAL_SUMMARY",
+        "kind": "support",
+        "observed_bytes": 29131,
+        "observed_sha256": "e74fe21b2c97b14b1885380c2bb0dbd342ac11a1ba73ff9faff155646175aef1"
+      },
+      {
+        "curl_exit": 0,
+        "exact": true,
+        "expected_bytes": 37086,
+        "expected_sha256": "d910d19757f450b818350047e4c5c92f9888f644d2404db1078e5387956018d8",
+        "http_status": "200",
+        "id": "HWD_ALLPROFESSION_STATE",
+        "kind": "support",
+        "observed_bytes": 37086,
+        "observed_sha256": "d910d19757f450b818350047e4c5c92f9888f644d2404db1078e5387956018d8"
+      }
+    ],
+    "publication_authorised": false,
+    "redistribution_authorised": false,
+    "source": "hwd-references",
+    "source_exact": false,
+    "staffing_estimated": false,
+    "status": "workforce_references_only",
+    "support_exact": true,
+    "terms_exact": true,
+    "workforce_lock_sha256": "3a64b06a05b1f086185c00b896b4ccef2feebd47ae631c8c9286cae917e28310"
+  }
+}
