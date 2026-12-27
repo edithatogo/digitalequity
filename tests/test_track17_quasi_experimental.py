@@ -635,6 +635,41 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
             with mock.patch.object(qef, "compute_honest_did_bounds", side_effect=alter), self.assertRaises(ValueError):
                 checks.compare(cases, answers, radii=radii)
 
+    def test_bounds_interchange_requires_only_one_canonical_batch(self):
+        import pyarrow as pa
+        from tests import verify_track20_bounds as checks
+        from tests.interop import bounds_worker
+
+        def encode(table, mode):
+            labels = {"public_promotion_hold": "false", "epistemic_class": "observed"}
+            sink = pa.BufferOutputStream()
+            with pa.ipc.new_file(sink, table.schema, metadata=labels if mode == "file" else None) as writer:
+                if mode == "batch":
+                    writer.write_batch(table.to_batches()[0], custom_metadata=labels)
+                else:
+                    writer.write_table(table, max_chunksize=17 if mode == "split" else None)
+            return sink.getvalue().to_pybytes()
+
+        for known in (False, True):
+            request, _ = checks.request(known_path=known)
+            fields = [pa.field("id", pa.uint32(), nullable=False),
+                      pa.field("lower", pa.float64()), pa.field("upper", pa.float64())]
+            if known:
+                fields.append(pa.field("folded_radius", pa.float64()))
+            answers = pa.Table.from_pylist([{"id": i} for i in range(96)], schema=pa.schema(fields))
+            for read, raw in ((bounds_worker.read_file, request), (checks.read_file, encode(answers, ""))):
+                original = pa.ipc.open_file(raw).read_all()
+                self.assertTrue(read(raw).equals(original, check_metadata=True))
+                extra = original.replace_schema_metadata({"release": "approved"})
+                first = original.schema[0].with_metadata({"source": "observed"})
+                field = original.set_column(0, first, original.column(0))
+                for changed in (b"ignored?" + raw[8:], raw + b"suffix", encode(original, "file"),
+                                encode(extra, ""), encode(field, ""),
+                                encode(original, "batch"), encode(original, "split")):
+                    with self.subTest(known=known, columns=original.column_names,
+                                      digest=checks.digest(changed)), self.assertRaises(ValueError):
+                        read(changed)
+
     def test_known_pre_exchange_has_a_separate_held_version(self):
         import pyarrow as pa
         from jsonschema import Draft202012Validator, ValidationError

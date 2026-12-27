@@ -17,6 +17,32 @@ def encode(value):
     return json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
 
 
+def read_file(raw):
+    """Require one canonical batch without any additional metadata at either boundary."""
+    import pyarrow as pa
+
+    try:
+        reader = pa.ipc.open_file(pa.BufferReader(raw))
+        if (reader.num_record_batches != 1 or reader.metadata or reader.schema.metadata
+                or any(field.metadata for field in reader.schema)):
+            raise ValueError("unexpected Arrow file metadata or batch count")
+        batch, metadata = reader.get_batch_with_custom_metadata(0)
+        if metadata:
+            raise ValueError("unexpected Arrow batch metadata")
+        batch.validate(full=True)
+    except (pa.ArrowInvalid, OSError) as exc:
+        raise ValueError("invalid Arrow file") from exc
+    # The Arrow reader can ignore a changed prefix, padding or hidden values.
+    # Reconstruct the logical rows and compare all bytes before admitting them.
+    table = pa.Table.from_pylist(batch.to_pylist(), schema=batch.schema)
+    sink = pa.BufferOutputStream()
+    with pa.ipc.new_file(sink, table.schema) as writer:
+        writer.write_table(table)
+    if sink.getvalue().to_pybytes() != raw:
+        raise ValueError("noncanonical Arrow file")
+    return table
+
+
 def run():
     if sys.version_info[:3] != (3, 14, 10):
         raise ValueError("wrong provider runtime")
@@ -33,7 +59,7 @@ def run():
     expected.update(role="request", ipc_sha256=digest(raw), request_sha256=None)
     if header != encode(expected):
         raise ValueError("invalid request or changed input")
-    table = pa.ipc.open_file(pa.BufferReader(raw)).read_all()
+    table = read_file(raw)
     fields = pa.schema([
         pa.field("id", pa.uint32(), nullable=False), pa.field("method", pa.string(), nullable=False),
         pa.field("pre", pa.list_(pa.float64()), nullable=False),

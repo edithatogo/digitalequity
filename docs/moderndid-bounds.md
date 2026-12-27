@@ -72,7 +72,11 @@ Both sides use PyArrow 27.0.0. The [exchange manifest](../tests/interop/bounds.s
 binds the provider revision, fixed design and typed Arrow IPC file to a
 synthetic Gold scenario with a public promotion hold. Each response also
 binds its request. The [worker](../tests/interop/bounds_worker.py) rejects
-any other design or row order. A single null endpoint fails the comparison.
+any other design or row order. Require one batch in each direction.
+Reject additional file, schema, field or batch metadata before using
+the rows. Rebuild the typed rows and require byte-for-byte equality to
+catch noncanonical framing even with an updated digest. A single null
+endpoint fails the comparison.
 Compare all 26 installed `didhonest` Python modules with the pinned checkout,
 retain failures and repeat the receipt offline.
 

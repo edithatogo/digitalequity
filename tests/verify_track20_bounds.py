@@ -16,6 +16,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from frontier import quasi_experimental_frontier as local
+from tests.interop.bounds_worker import read_file
 
 SCHEMA = ROOT / "tests/interop/bounds.schema.json"
 KNOWN = ROOT / "tests/interop/bounds-known.schema.json"
@@ -221,7 +222,7 @@ def verify(source, python, *, known_path=False):
                         ipc_sha256=digest(outputs))
         validator.validate(response)
         require((path / "response.json").read_bytes() == encode(response), "detached response")
-        answers = read_answers(pa.ipc.open_file(pa.BufferReader(outputs)).read_all(), known_path=known_path)
+        answers = read_answers(read_file(outputs), known_path=known_path)
         summary = compare(design(), answers[0], radii=answers[1]) if known_path else compare(design(), answers)
     scope = "synthetic_sets_and_known_path_coverage" if known_path else "synthetic_identified_sets_only"
     return dict(status="passed", scope=scope, **HOLDS,
