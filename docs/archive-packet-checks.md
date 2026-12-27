@@ -391,6 +391,37 @@ redistribution and publication on hold. To withdraw, revert the selector,
 its driver and tests and the active verification bindings together. Keep
 the prior source locks and historical results unchanged.
 
+## Independent check of the later report
+
+Select `jasper-asset-review` on trusted manual main. Compare the
+[2024–25 report](../conductor/verification/track-12-20261221/README.md)
+by the State of Queensland (Torres and Cape Hospital and Health
+Service) with its exact file identity. Use the existing transport
+for this one edition. Check the original Poppler output against
+its [retained digest](../conductor/verification/track-12-20261221/qualification.json).
+Recheck the original bytes before passing them to PDFium 153.0.7999.0
+with the [pinned wrapper](../tests/interop/jasper-pdfium.lock).
+The source stays in the temporary job directory.
+
+The [second reader](../tools/verify_jasper_asset.py) requires 101 pages
+and checks physical pages 2, 4, 50 and 73. It compares normalised word
+sequences and requires unique anchors. The six passages about damage,
+Council advice, land, rebuilding, accounting and helipad use must occur
+in that order. Compare the date of advice and both printed references.
+Check each unsupported field remains empty. The receipt retains
+the outcome and four normalised page digests on agreement. It contains
+no passages or images. Extraction agreement is one check on a single
+report. It cannot establish the legal date of a change, resolve parcel
+identity, date restoration, or show that care or transport was available
+throughout the interval.
+
+The earlier 2023–24 source and catalogue remain subject to their
+original combined check. This route does not request either. Keep both
+failed attempts and require independent interpretation review before
+changing the asset decision. The reporting agency, licence notice and
+attribution in the later report do not authorise redistribution through
+this workflow.
+
 ## Sentinel-2 water guide
 
 Select `dea-sentinel-guide` on trusted manual main. The
