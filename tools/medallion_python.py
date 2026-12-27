@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -32,13 +33,27 @@ ADII_2024_PRODUCERS = frozenset({
     "adii_lga.py", "source_readiness.py", "acquire_mbsp_inventory.py", "intervention_history.py",
 })
 ADII_2024_LOCK = "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef"
-ADII_2024_RELEASE = "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
+PUBLIC_INVENTORY = "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
 ADII_2024_RECEIPTS = {
     "fnq": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
     "national": "1035c318572dd9be8f353b1c4ae9f8baf4f0b048419b620f4f206f6602b174da",
 }
+ABS_PROVIDER = "abs-native-geography/1"
+ABS_INTAKE = "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221"
+ABS_GEO = {
+    "fnq": "9a052abd406722dcbaeecb331a8f6e8c33b0ca1dc63bdd5d7dda5809219f749f",
+    "national": "1d489b60d8255c5c64aca650d55c80f19979c0d5f8dbcaf55d3a089c75983055",
+}
+EQUITY_RUNS = {
+    "fnq": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1",
+    "national": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70",
+}
+EQUITY_LOCK = "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd"
+CROSSWALK = "meshblock_native_crosswalk_2021.csv"
+RECONCILIATION = "data/jurisdiction_reconciliation_2021.csv"
+ABS_PARTS = tuple(f"geography/national/crosswalk/part-{i:02d}.csv.gz" for i in range(1, 11))
 ADAPTERS = {"health-descriptive/1", "regional-equity/1.0.0", "source-readiness/1.0.0",
-            "adii-report/1", ADII_PROVIDER}
+            "adii-report/1", ADII_PROVIDER, ABS_PROVIDER}
 # The sole ADII report entry projected from the independently reviewed source
 # lock and the two known-answer CSVs produced by the regional-equity runs.
 ADII_LOCK = "6a87adbc4258a2dcd9decf0c30ef91c8b095e22af6c26b451086efcf17a9a800"
@@ -287,6 +302,83 @@ def adii_release_plan(edition, lock, regional, national):
     return layers
 
 
+def geography_sources(intake, receipt):
+    """Match exact ABS originals and archived terms independently of the SEIFA run."""
+    codes = {"ABS_ASGS2021_MB", "ABS_ASGS2021_SA1", "ABS_ASGS2021_SA2", "ABS_MB_COUNTS2021"}
+    selected = [a for a in intake["assets"] if a["source_id"] in codes]
+    originals = {a["path"]: a for a in receipt["sources"]}
+    require(len(originals) == len(receipt["sources"]) == 5 and len(selected) == 4
+            and {a["source_id"] for a in selected} == codes
+            and {a["original_filename"] for a in selected} == set(originals) - {"abs_copyright.html"},
+            "unrecognised ABS source set")
+    rights = receipt["rights"]
+    require(rights["local_use"] == "permitted" and rights["license"] == "CC-BY-4.0"
+            and originals["abs_copyright.html"]["sha256"] == rights["terms_sha256"],
+            "ABS terms identity differs")
+    for asset in selected:
+        src = originals[asset["original_filename"]]
+        require(all(asset[k] == src[k] for k in ("sha256", "bytes"))
+                and all(asset[k] == rights[k] for k in ("license", "terms_sha256", "terms_url")),
+                "ABS original or its terms differ")
+    return originals
+
+
+def check_seifa_profile(scope, parent, intake, files):
+    require(parent["scope"] == scope and parent["status"] == "passed"
+            and parent["source_lock_sha256"] == EQUITY_LOCK and parent["geography_vintage"] == "ASGS2021"
+            and parent["native_dhe_runtime_qualification"] is False
+            and parent["regional_prerequisite_sha256"] == (None if scope == "fnq" else EQUITY_RUNS["fnq"]),
+            "unreviewed SEIFA producer")
+    book, = [a for a in intake["assets"] if a["source_id"] == "ABS_SEIFA_SA3_2021"]
+    source, = [r for r in parent["source_receipts"] if r["id"] == book["source_id"]]
+    terms, = [r for r in parent["source_receipts"] if r["id"] == "ABS_TERMS"]
+    profile, = [r for r in parent["outputs"] if r["path"] == "seifa_profiles.csv"]
+    require(terms["sha256"] == book["terms_sha256"]
+            and all(book[k] == source[k] and profile[k] == files[f"seifa/{scope}/seifa_profiles.csv"][k]
+                    for k in ("bytes", "sha256")), "SEIFA workbook, terms or output differs")
+    return terms["sha256"]
+
+
+def abs_release_plan(edition, intake, regional, national, fnq_equity, national_equity):
+    """Preserve each scope, special-purpose row set and duplicate release path."""
+    require((edition["repository"], edition["revision"], edition["license"], edition["visibility"]) == (
+        "edithatogo/digitalequity-public-data", "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+        "cc-by-4.0", "public"), "unrecognised ABS edition")
+    require(regional["regional_acceptance_sha256"] is None
+            and national["regional_acceptance_sha256"] == ABS_GEO["fnq"]
+            and all(regional[k] == national[k] for k in ("sources", "rights", "tool_sha256", "fnq_sa3_codes")),
+            "geography source or producer chain differs")
+    geography_sources(intake, national)
+    files = {r["path"]: r for r in edition["files"]}
+    expected = {"README.md", "LICENSE", "manifest.json", RECONCILIATION,
+                "provenance/native_geometry_audit.json", "data/sa3_meshblock_population_2021.csv",
+                "geography/fnq/" + CROSSWALK + ".gz", *ABS_PARTS}
+    names = {CROSSWALK, "sa3_meshblock_population_2021.csv", "special_purpose_population_2021.csv", "summary.json"}
+    for scope, receipt in (("fnq", regional), ("national", national)):
+        expected.update(f"geography/{scope}/{name}" for name in (names - {CROSSWALK}) | {"receipt.json"})
+        expected.update({f"seifa/{scope}/receipt.json", f"seifa/{scope}/seifa_profiles.csv"})
+        require(receipt["scope"] == scope and receipt["status"] == "passed"
+                and receipt["geography_vintage"] == "ASGS2021" and receipt["population_reference_year"] == 2021
+                and receipt["spatial_geometry_qualified"] is False and receipt["native_dhe_runtime_qualified"] is False
+                and len(receipt["outputs"]) == len(names) and {r["path"] for r in receipt["outputs"]} == names,
+                "geography execution or its output set differs")
+    require(len(edition["files"]) == 29 and set(files) == expected, "ABS release paths differ")
+    for scope, receipt, parent in (("fnq", regional, fnq_equity), ("national", national, national_equity)):
+        require(files[f"geography/{scope}/receipt.json"]["sha256"] == ABS_GEO[scope],
+                "published geography receipt differs")
+        for output in receipt["outputs"]:
+            if output["path"] != CROSSWALK:
+                row = files[f"geography/{scope}/" + output["path"]]
+                require(all(row[k] == output[k] for k in ("bytes", "sha256")), "geography output differs")
+        require(check_seifa_profile(scope, parent, intake, files) != receipt["rights"]["terms_sha256"],
+                "the two ABS terms editions were collapsed")
+    population = "sa3_meshblock_population_2021.csv"
+    require(all(files["data/" + population][k] == files["geography/national/" + population][k]
+                for k in ("bytes", "sha256")), "duplicate population content differs")
+    return {path: "silver" if path.endswith((".csv", ".csv.gz")) and path != RECONCILIATION else None
+            for path in files}
+
+
 def require_provider_main():
     expected = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "edithatogo/digitalequity",
                 "GITHUB_REPOSITORY_ID": "1497110892", "GITHUB_REF": "refs/heads/main",
@@ -301,7 +393,7 @@ def check_provider_entry(entry):
                    "producer_files", "release_inventory"})
     require(entry["adapter"] == ADII_PROVIDER, "wrong provider adapter")
     for key, digest in (("receipt", ADII_2024_RECEIPTS["national"]),
-                        ("source_lock", ADII_2024_LOCK), ("release_inventory", ADII_2024_RELEASE)):
+                        ("source_lock", ADII_2024_LOCK), ("release_inventory", PUBLIC_INVENTORY)):
         fields(entry[key], {"path", "sha256"})
         require(entry[key]["sha256"] == digest, "unreviewed provider reference")
 
@@ -333,8 +425,102 @@ def provider_context(entry, result, base, files, lock):
     )
 
 
+def crosswalk_identity(parts, expected):
+    """Verify the decompressed CSV, retaining exactly one shared header."""
+    digest = hashlib.sha256()
+    header = None
+    count = 0
+    for path in parts:
+        with gzip.open(path, "rb") as stream:
+            current = stream.readline(65537)
+            require(current.endswith(b"\n") and len(current) <= 65536, "missing or unbounded header")
+            if header is None:
+                header = current
+                count += len(header)
+                digest.update(header)
+            require(current == header, "crosswalk headers differ")
+            for chunk in iter(lambda: stream.read(1 << 20), b""):
+                count += len(chunk)
+                require(count <= expected["bytes"], "oversized crosswalk")
+                digest.update(chunk)
+    require(header and count == expected["bytes"] and digest.hexdigest() == expected["sha256"],
+            "uncompressed crosswalk differs from its receipt")
+
+
+def geography_parents(run, parent):
+    required = set()
+    for scope, digest in EQUITY_RUNS.items():
+        prior = parent(digest, "regional-equity/1.0.0", scope)
+        profile, = [p for p in prior["receipt"]["outputs"] if p["path"] == "seifa_profiles.csv"]
+        require(profile["sha256"] == run["seifa_profiles"][scope], "registered SEIFA derivative differs")
+        required.add(prior["id"])
+    return required
+
+
+def check_geography_entry(entry):
+    fields(entry, {"id", "adapter", "receipt", "source_root", "source_lock", "output_root",
+                   "producer_files", "release_inventory", "equity_receipts", "dependencies"})
+    fields(entry["equity_receipts"], EQUITY_RUNS)
+    for key, digest in (("receipt", ABS_GEO["national"]), ("source_lock", ABS_INTAKE),
+                        ("release_inventory", PUBLIC_INVENTORY)):
+        fields(entry[key], {"path", "sha256"})
+        require(entry[key]["sha256"] == digest, "unreviewed geography reference")
+    for scope, digest in EQUITY_RUNS.items():
+        ref = entry["equity_receipts"][scope]
+        fields(ref, {"path", "sha256"})
+        require(ref["sha256"] == digest, "unreviewed SEIFA receipt")
+
+
+def geography_inputs(entry, base, files, receipt):
+    plan_ref, intake = files.document(base, entry["source_lock"])
+    root = local_path(base, entry["source_root"], directory=True)
+    records = []
+    for path, row in sorted(geography_sources(intake, receipt).items()):
+        original = files.check(root, {"path": path, "sha256": row["sha256"]}, row["bytes"])
+        records.append({"layer": "bronze", "record": row, "asset": original,
+                        "native_analytical_admission": False})
+    return {"lock_ref": plan_ref, "source_root": str(root), "document": intake, "sources": records,
+            "rights": receipt["rights"], "attribution": receipt["attribution"]}, None, root
+
+
+def geography_context(entry, result, base, files, lock):
+    root = local_path(base, entry["output_root"], directory=True)
+    require(Path(result["receipt_ref"]["path"]) == root / "geography/national/receipt.json",
+            "national geography receipt does not belong to this release")
+    regional_ref, regional = files.document(
+        root, {"path": "geography/fnq/receipt.json", "sha256": ABS_GEO["fnq"]})
+    national = result["receipt"]
+    inventory_ref, inventory = files.document(base, entry["release_inventory"])
+    edition = inventory["releases"]["abs"]
+    parents = [files.document(base, entry["equity_receipts"][scope])[1] for scope in ("fnq", "national")]
+    layers = abs_release_plan(edition, lock["document"], regional, national, *parents)
+    helpers = producers(entry, national, base, files, {"national_geography.py": "tool_sha256"})
+    evidence = provider_artifacts(root, files, edition["files"], layers)
+    profiles = {}
+    for item in evidence:
+        if item["name"] == RECONCILIATION:
+            item["purpose"] = "reconciliation_evidence"
+        elif item["name"].endswith("/seifa_profiles.csv"):
+            profiles[item["name"].split("/")[1]] = item["file"]["sha256"]
+    paths = {item["name"]: Path(item["file"]["path"]) for item in evidence}
+    for scope, receipt in (("fnq", regional), ("national", national)):
+        source, = [r for r in receipt["outputs"] if r["path"] == CROSSWALK]
+        names = ABS_PARTS if scope == "national" else ["geography/fnq/" + CROSSWALK + ".gz"]
+        crosswalk_identity([paths[name] for name in names], source)
+    result.update(
+        scope="fnq_and_national_asgs2021", record_type="python_descriptive_supplement",
+        producer_files=helpers, output_root=str(root), regional_receipt_ref=regional_ref,
+        release_inventory_ref=inventory_ref, release_revision=edition["revision"],
+        license=edition["license"], seifa_profiles=profiles, artifacts=evidence,
+        redistribution_authorised=False, spatial_geometry_qualified=False, cross_vintage_allocation=False,
+    )
+
+
 def read_run(entry, base, files):
-    if isinstance(entry, dict) and entry.get("adapter") == ADII_PROVIDER:
+    if isinstance(entry, dict) and entry.get("adapter") == ABS_PROVIDER:
+        require_provider_main()
+        check_geography_entry(entry)
+    elif isinstance(entry, dict) and entry.get("adapter") == ADII_PROVIDER:
         require_provider_main()
         check_provider_entry(entry)
     else:
@@ -346,7 +532,10 @@ def read_run(entry, base, files):
     family = entry["adapter"]
     require(isinstance(family, str) and family in ADAPTERS, "unsupported versioned Python adapter")
     receipt_ref, receipt = files.document(base, entry["receipt"])
-    lock, verified, root = source_lock(entry, base, files)
+    if family == ABS_PROVIDER:
+        lock, verified, root = geography_inputs(entry, base, files, receipt)
+    else:
+        lock, verified, root = source_lock(entry, base, files)
     deps = entry.get("dependencies", [])
     require(isinstance(deps, list) and all(isinstance(item, str) and item for item in deps)
             and len(deps) == len(set(deps)), "duplicate or invalid dependency identities")
@@ -356,6 +545,9 @@ def read_run(entry, base, files):
               "native_dhe_qualification": False, "scientific_admission_granted": False,
               "publication_authorised": False, "producer_files": {}, "artifacts": [], "layer": None,
               "verification": {"scope": "retained_files_provenance_and_source_lock", "numerical_reanalysis": False}}
+    if family == ABS_PROVIDER:
+        geography_context(entry, result, base, files, lock)
+        return result, lock
     if family == ADII_PROVIDER:
         provider_context(entry, result, base, files, lock)
         return result, lock
@@ -464,6 +656,8 @@ def link_runs(runs):
                         and receipt["script_sha256"] == ancestor["receipt"]["script_sha256"],
                         "national health prerequisite provenance differs")
                 required.add(ancestor["id"])
+        elif family == ABS_PROVIDER:
+            required = geography_parents(run, parent)
         elif family == "regional-equity/1.0.0":
             health = receipt.get("health_source")
             fields(health, {"receipt_sha256", "observations_sha256", "script_sha256"})

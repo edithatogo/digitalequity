@@ -125,6 +125,167 @@ class RegistrationDocumentTests(unittest.TestCase):
         self.assertEqual(adapter.Files().document(path.parent, reference)[1], {})
 
 
+class RetainedGeographyTests(unittest.TestCase):
+    def metadata(self):
+        import json
+        from tools import prepare_medallion_registration as check
+
+        def read(path):
+            return json.loads(path.read_bytes())
+
+        return [read(check.PUBLIC_RELEASE)["releases"]["abs"],
+                read(ROOT / "conductor/protocols/hf-raw-archive-intake-20261223.json"),
+                *(read(ROOT / path) for path in (
+                    "conductor/verification/continuation-20261218/sources/track07-geography-fnq.json",
+                    "conductor/verification/continuation-20261218/sources/track07-geography-national.json",
+                    "conductor/verification/continuation-20261218/description/fnq-execution.json",
+                    "conductor/verification/continuation-20261218/description/national-execution.json"))]
+
+    def test_geography_requires_two_exact_registered_parent_receipts(self):
+        from tools import medallion_python as adapter
+
+        runs = {scope: {"adapter": "regional-equity/1.0.0", "scope": scope, "id": scope,
+                        "receipt_ref": {"sha256": digest}, "receipt": self.metadata()[i]}
+                for i, (scope, digest) in enumerate(adapter.EQUITY_RUNS.items(), 4)}
+
+        def ancestor(digest, family, scope):
+            value = runs[scope]
+            self.assertEqual(value["adapter"], family)
+            self.assertEqual(value["receipt_ref"]["sha256"], digest)
+            return value
+
+        relation = {"seifa_profiles": {scope: next(p for p in r["receipt"]["outputs"]
+                                                   if p["path"] == "seifa_profiles.csv")["sha256"]
+                                       for scope, r in runs.items()}}
+        self.assertEqual(adapter.geography_parents(relation, ancestor), {"fnq", "national"})
+        for scope in relation["seifa_profiles"]:
+            changed = copy.deepcopy(relation)
+            changed["seifa_profiles"][scope] = "0" * 64
+            with self.assertRaises(ValueError):
+                adapter.geography_parents(changed, ancestor)
+
+    def test_only_manual_main_may_attempt_a_geography_registration(self):
+        from tools import medallion_python as adapter, prepare_medallion_registration as check
+        import os
+        from unittest.mock import patch
+
+        self.enterContext(patch.dict(os.environ, {}, clear=True))
+        with self.assertRaisesRegex(ValueError, "trusted manual main"):
+            adapter.read_run({"id": "abs", "adapter": "abs-native-geography/1"}, ROOT, adapter.Files())
+        with self.assertRaisesRegex(ValueError, "trusted manual main"):
+            check.prepare_abs(Path("/missing"), "0" * 64, Path("/missing"), Path("/missing"))
+
+    def test_crosswalk_checks_every_header_and_the_uncompressed_identity(self):
+        import gzip
+        import hashlib
+        import tempfile
+        from tools import medallion_python as adapter
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            files = [root / ("part-" + str(i) + ".csv.gz") for i in range(3)]
+            data = b"fictional,group\n0,A\n1,B\n2,C\n"
+            record = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            for i, part in enumerate(files):
+                part.write_bytes(gzip.compress(data.splitlines(True)[0] + data.splitlines(True)[i+1]))
+            adapter.crosswalk_identity(files, record)
+            for paths in [files[:2], files[::-1], files + files[:1]]:
+                with self.assertRaises(ValueError):
+                    adapter.crosswalk_identity(paths, record)
+            with self.assertRaises(ValueError):
+                adapter.crosswalk_identity(files, {**record, "bytes": len(data) - 1})
+            files[1].write_bytes(gzip.compress(b"different,group\n1,B\n"))
+            with self.assertRaises(ValueError):
+                adapter.crosswalk_identity(files, record)
+
+    def test_abs_entry_must_pin_both_parents_and_the_transfer_plan(self):
+        from tools import medallion_python as adapter
+
+        def fixed(digest):
+            return {"path": "inert", "sha256": digest}
+
+        entry = {"id": "retained", "adapter": adapter.ABS_PROVIDER,
+                 "source_root": "/missing", "output_root": "/missing", "producer_files": {},
+                 "dependencies": ["regional-fnq", "regional-national"],
+                 "source_lock": fixed(adapter.ABS_INTAKE), "receipt": fixed(adapter.ABS_GEO["national"]),
+                 "release_inventory": fixed(adapter.PUBLIC_INVENTORY),
+                 "equity_receipts": {k: fixed(v) for k, v in adapter.EQUITY_RUNS.items()}}
+        adapter.check_geography_entry(entry)
+        for key in entry:
+            with self.assertRaises(ValueError):
+                adapter.check_geography_entry({k: v for k, v in entry.items() if k != key})
+        for key in ("source_lock", "receipt", "release_inventory"):
+            with self.assertRaises(ValueError):
+                adapter.check_geography_entry({**entry, key: fixed("0" * 64)})
+        for scope in adapter.EQUITY_RUNS:
+            changed = copy.deepcopy(entry)
+            changed["equity_receipts"][scope] = fixed("0" * 64)
+            with self.assertRaises(ValueError):
+                adapter.check_geography_entry(changed)
+        text = (ROOT / ".github/workflows/track21-silver-qualification.yml").read_text()
+        self.assertIn("      - 'conductor/protocols/hf-raw-archive-intake-20261223.json'", text)
+
+    def test_geography_sources_and_seifa_keep_independent_terms_and_parents(self):
+        from tools import prepare_medallion_registration as check
+
+        result = check.retained_abs_references()
+        self.assertEqual(result["source_file_count"], 5)
+        self.assertEqual(result["prior_equity_runs"], 2)
+        self.assertEqual(result["terms_editions"], 2)
+        self.assertEqual(result["derivative_paths"], 18)
+        self.assertEqual(result["distinct_derivatives"], 17)
+        self.assertEqual(result["reconciliation_paths"], 1)
+        self.assertEqual(result["supporting_paths"], 10)
+        for name in ("retained_bytes_verified", "catalogue_registration", "spatial_geometry_qualified",
+                     "publication_authorised", "scientific_admission_granted"):
+            self.assertIs(result[name], False)
+
+    def test_abs_release_cannot_change_edition_scope_or_producer(self):
+        from tools import medallion_python as adapter
+
+        layers = adapter.abs_release_plan(*self.metadata())
+        self.assertEqual(len(layers), 29)
+        self.assertIsNone(layers["data/jurisdiction_reconciliation_2021.csv"])
+        self.assertIsNone(layers["provenance/native_geometry_audit.json"])
+        self.assertEqual(layers["geography/national/special_purpose_population_2021.csv"], "silver")
+        self.assertEqual(layers["seifa/fnq/seifa_profiles.csv"], "silver")
+        for i, keys in ((0, ["revision", "license", "repository", "visibility"]),
+                        (2, ["scope", "status", "tool_sha256", "geography_vintage", "regional_acceptance_sha256"]),
+                        (3, ["scope", "status", "tool_sha256", "geography_vintage", "regional_acceptance_sha256"]),
+                        (4, ["scope", "status", "regional_prerequisite_sha256", "source_lock_sha256"]),
+                        (5, ["scope", "status", "regional_prerequisite_sha256", "source_lock_sha256"])):
+            for key in keys:
+                items = self.metadata()
+                items[i][key] = "other"
+                with self.subTest(scope=i, key=key), self.assertRaises(ValueError):
+                    adapter.abs_release_plan(*items)
+        for i in (2, 3):
+            for key in ("native_dhe_runtime_qualified", "spatial_geometry_qualified"):
+                items = self.metadata()
+                items[i][key] = True
+                with self.assertRaises(ValueError):
+                    adapter.abs_release_plan(*items)
+
+    def test_replacing_inputs_output_paths_or_terms_breaks_the_join(self):
+        from tools import medallion_python as adapter
+
+        for i, key in [(0, "files"), (2, "sources"), (3, "outputs")]:
+            for offset in range(len(self.metadata()[i][key])):
+                items = self.metadata()
+                items[i][key].pop(offset)
+                with self.assertRaises(ValueError):
+                    adapter.abs_release_plan(*items)
+        items = self.metadata()
+        edits = [(1, "assets", next(r for r in items[1]["assets"] if r["source_id"] == "ABS_ASGS2021_MB")),
+                 (4, "source_receipts", next(r for r in items[4]["source_receipts"] if r["id"] == "ABS_TERMS")),
+                 (5, "outputs", next(r for r in items[5]["outputs"] if r["path"] == "seifa_profiles.csv"))]
+        for i, key, row in edits:
+            changed = copy.deepcopy(items)
+            changed[i][key][items[i][key].index(row)]["sha256"] = "0" * 64
+            with self.assertRaises(ValueError):
+                adapter.abs_release_plan(*changed)
+
+
 class RetainedProviderAreaTests(unittest.TestCase):
     def metadata(self):
         import json
