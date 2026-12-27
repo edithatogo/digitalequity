@@ -56,11 +56,12 @@ Actual public-source execution occurs entirely within GitHub Actions.
   reviewed format mapping and a separately pinned Track 16 batch. Run
   the real comparison only through trusted Actions after source receipt
   review. Preserve unselected fields and withhold catalogue promotion.
-- [~] Reconcile the [two public releases](../../../docs/medallion-registration-handoff.md)
-  with the fixed Track 07 producer records and the native support check.
-  Verify the candidate layers for all 37 paths and preserve repeated
-  byte identities. Keep source and producer closure, rights, native
-  catalogue admission and analytical decisions separate.
+- [x] Reconcile the [two public releases](../../../docs/medallion-registration-handoff.md)
+  against the file inventories and native support check. The
+  [two manual runs](../../verification/track21-registration-20261227/README.md)
+  matched all 37 paths. Retain both paths to the duplicated ABS table.
+  Source and producer closure, rights, native catalogue admission and
+  analytical decisions remain separate.
 - [ ] Then qualify shared geography/temporal support and measure harmonisation,
   before downstream Gold analytical method families, graph projections or
   manuscript-specific execution. Independent oracles and scientific holds
