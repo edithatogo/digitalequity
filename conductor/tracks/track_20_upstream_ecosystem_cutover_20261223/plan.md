@@ -73,7 +73,11 @@ passing interop parity receipt verified).
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
-  - [~] Check the 603 schedules through typed Arrow IPC in both
+  - [x] Reconstructed [eleven additional comparisons](../../verification/track20-extended-comparisons-20261227/README.md)
+    against the original Git trees. Preserve differences in allocation
+    and interval methods. Upstream support for the bounded treatment
+    assumptions and the full Stage A decision remain open.
+  - [x] Check the 603 schedules through typed Arrow IPC in both
     directions with versioned manifests. Preserve exact dispatch order
     and the earlier independent input and result fingerprints.
   [Household fitting](../../../docs/household-fitting.md) checks the local
@@ -87,23 +91,23 @@ passing interop parity receipt verified).
     scheduler. Compare the entire native v2 Arrow log twice and stop
     protected records before scheduling. Keep cascade and valuation
     qualification separate.
-  - [~] Bind the native diary reader to the same reviewed manifest
+  - [x] Bind the native diary reader to the same reviewed manifest
     and Arrow stream as the Python producer. Reject a different
     population, protected status, run identity or trailing data before
     dispatch. Retain the original event and replay fingerprints.
-  - [~] Verify the [Populate and Syspop exchanges](../../../docs/cohort-interop.md#typed-household-calls)
+  - [x] Verify the [Populate and Syspop exchanges](../../../docs/cohort-interop.md#typed-household-calls)
     on both paths through fitting, rounding and population construction.
     Keep a protected population out of diary generation and scheduling.
     Retain both integerisation policies and all Stage A requirements.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.
-  - [~] Reconcile the four resource quantities from each of the
+  - [x] Reconcile the four resource quantities from each of the
     [Kairos streams](../../../docs/household-occupancy.md) with Dapane
     using separate, invented test rates. Preserve the source ledger as
     unpriced and do not add costs across overlapping resource types.
     Withhold valuation and all economic conclusions.
-  - [~] Bind the [native occupancy request and all dispatch replies](../../../docs/household-occupancy.md#native-dispatch-messages)
+  - [x] Bind the [native occupancy request and all dispatch replies](../../../docs/household-occupancy.md#native-dispatch-messages)
     to the reviewed manifests. Preserve the six prior refusals, both
     protected paths and every earlier event and quantity digest.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
@@ -122,14 +126,14 @@ passing interop parity receipt verified).
   and the local sensitivity routine. Retain empty smoothness sets when
   the pre-periods contradict the proposed restriction. This comparison
   leaves confidence set equivalence and Manski provider support open.
-  - [~] Check [known-path coverage](../../../docs/moderndid-bounds.md#known-path-coverage)
+  - [x] Check [known-path coverage](../../../docs/moderndid-bounds.md#known-path-coverage)
     in the same 96 examples. Compare conservative intervals with
     folded-normal critical values at a fixed standard error. Preserve
     the different procedures, the 15 empty sets and all empirical holds.
-  - [~] Check the [bounded treatment assumptions](../../../docs/manski-support.md)
+  - [x] Check the [bounded treatment assumptions](../../../docs/manski-support.md)
     and missingness ranges against an independent four-mean enumeration.
     Preserve incompatible sets, protected inputs and the Stage A gate.
-  - [~] Check the pinned optimizer for [two noisy pre-periods](../../../docs/moderndid-bounds.md#two-noisy-pre-periods)
+  - [x] Check the pinned optimizer for [two noisy pre-periods](../../../docs/moderndid-bounds.md#two-noisy-pre-periods)
     against an independent calculation. Report numerical tolerances
     and distinguish the conservative local interval from the provider
     interval under a fixed Gaussian error model. Keep the empirical hold.
