@@ -10,6 +10,12 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [x] [Match the ACMA terms and format dictionary](../../verification/track22-telecom-20261226/README.md#acma)
   to the historical receipt. Keep technical archive access separate and
   exclude client information.
+- [!] Check direct references to dated ZIP files around October 2024
+  on the [registered ACMA page](../../../docs/archive-packet-checks.md#radio-register-editions).
+  Keep the radio licence and format checks mandatory. Keep all ZIP
+  requests out of this screen. [Both checks](../../verification/track22-radio-editions-20261227/README.md)
+  matched the two reference documents, then timed out on the page.
+  All three months remain unknown.
 - [ ] Capture ACMA Radcomms / RRL historical snapshots with 700–3500 MHz site
   parameters and 3G 850/900 MHz decommissioning dates.
 - [x] [Register the Ookla Q1 2025 mobile and fixed versions](../../verification/track22-telecom-20261226/README.md#speedtest-by-ookla)

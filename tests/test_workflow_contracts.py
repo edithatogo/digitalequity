@@ -653,6 +653,136 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertIs(data[field], False)
                 self.assertEqual(data["hub_bytes_uploaded"], 0)
 
+    def test_jasper_annual_cli_agreement_still_requires_native_replay(self):
+        from dataclasses import replace
+        from unittest.mock import patch
+        from tools import verify_jasper_reports as reports
+
+        reply = b"synthetic result\n"
+        return_value = subprocess.CompletedProcess([], 0, reply, b"")
+        for item, option in zip(reports.editions(), ("--health-source-root", "--disposition-source-root"),
+                                strict=True):
+            with self.subTest(edition=item.mode), tempfile.TemporaryDirectory() as root:
+                doc = replace(item, verified_output=hashlib.sha256(reply).hexdigest())
+                self.assertEqual(reports.test_command(doc, Path(root)), [
+                    sys.executable, "-I", "-B", str(verify.ROOT / "tests/test_jasper_restoration.py"),
+                    option, root])
+                with self.assertRaises(ValueError):
+                    reports.test_command(replace(doc, mode="unknown"), Path(root))
+                with patch.object(reports, "replay", return_value=return_value):
+                    for result in (subprocess.CompletedProcess([], 1, b"secret", b"secret"),
+                                   subprocess.TimeoutExpired("private", 2)):
+                        with patch.object(reports, "native", side_effect=[result]):
+                            audit = reports.compare(doc, Path(root))
+                            self.assertFalse(audit["matched"])
+                            self.assertTrue(audit["cli_matched"])
+                            self.assertNotIn("secret", str(audit))
+                            self.assertNotIn("private", str(audit))
+
+    def test_jasper_annual_reader_requires_the_reviewed_documents_and_main(self):
+        from dataclasses import replace
+        from unittest.mock import patch
+        from tools import verify_jasper_reports as reports
+
+        docs = reports.editions()
+        self.assertEqual([item.mode for item in docs], ["health-recovery", "health-disposition"])
+        self.assertEqual([[row["id"] for row in d.sources] for d in docs],
+                         [["tchhs", "catalogue"], ["tchhs2025"]])
+        self.assertEqual([d.verified_output for d in docs], [
+            "7e0f1572ffd145a174b0ffc0f3de3fcb607c8bdb9ec96d2ff7c70d8fcbf0b173",
+            "76f83bbbd5b487ba4494cc1c06ed7fc3e5619cac2d3ec459b01cc7df469393e6"])
+        for edition in docs:
+            for row in edition.sources:
+                command = reports.command(row, Path("where"))
+                self.assertEqual(command[-2:], ["--", row["url"]])
+                self.assertTrue(row["url"].startswith("https://www.publications.qld.gov.au/"))
+                for flag, value in (("--max-redirs", "1"), ("--max-filesize", str(row["bytes"])),
+                                    ("--proto", "=https"), ("--proto-redir", "=https"),
+                                    ("--write-out", "%{http_code}:%{num_redirects}")):
+                    self.assertEqual(command[command.index(flag) + 1], value)
+                for field, bad in (("url", "https://example.invalid"), ("bytes", row["bytes"] + 1),
+                                   ("id", "foreign"), ("sha256", "0" * 64)):
+                    with self.subTest(field=field), self.assertRaises(ValueError):
+                        reports.command({**row, field: bad}, Path("where"))
+        with (tempfile.TemporaryDirectory() as temp, patch.dict(reports.intake.os.environ, {}, clear=True),
+              patch.object(reports.subprocess, "run") as request):
+            with self.assertRaises(ValueError):
+                reports.main()
+            with self.assertRaises(ValueError):
+                reports.fetch(docs[1].sources[0], Path(temp) / "out")
+            with self.assertRaises(ValueError):
+                reports.replay(replace(docs[0], mode="anything"), Path(temp))
+            request.assert_not_called()
+
+    def test_jasper_annual_replay_keeps_editions_failures_and_restrictions_separate(self):
+        from dataclasses import replace
+        from itertools import product
+        from unittest.mock import patch
+        from tools import verify_jasper_reports as reports
+
+        replies = {"tchhs": b"one", "catalogue": b"support", "tchhs2025": b"two"}
+        expected = b"private fixture output\n"
+        docs = []
+        for d in reports.editions():
+            rows = [{**r, "url": "https://example.invalid/", "bytes": len(replies[r["id"]]),
+                     "sha256": hashlib.sha256(replies[r["id"]]).hexdigest()} for r in d.sources]
+            docs.append(replace(d, sources=rows, verified_output=hashlib.sha256(expected).hexdigest()))
+
+        def get(row, path):
+            i = row["id"]
+            if failures.get(i) == "timeout":
+                raise subprocess.TimeoutExpired("example", 1)
+            if failures.get(i) != "missing":
+                path.write_bytes(b"changed" if failures.get(i) == "changed" else replies[i])
+            return subprocess.CompletedProcess([], 0, {"redirect": b"200:2", "status": b"404:0",
+                                                       "malformed": b"200"}.get(failures.get(i), b"200:1"))
+
+        def offline(edition, path):
+            seen.append(edition.mode)
+            self.assertEqual({p.name for p in path.iterdir()}, {r["path"] for r in edition.sources})
+            error = failures.get(edition.mode)
+            if error == "timeout":
+                raise subprocess.TimeoutExpired("private", 3)
+            return subprocess.CompletedProcess([], int(error == "exit"), b"bad" if error == "output" else expected,
+                                               b"private warning" if error == "diagnostic" else b"")
+
+        options = [{k: "changed" for k, flag in zip(replies, mask, strict=True) if flag}
+                   for mask in product((False, True), repeat=3)]
+        options += [{name: reason} for name in replies
+                    for reason in ("timeout", "missing", "redirect", "status", "malformed")]
+        options += [{d.mode: reason} for d in docs for reason in ("timeout", "exit", "output", "diagnostic")]
+        with patch.object(reports, "editions", return_value=docs), patch.object(
+                reports, "fetch", side_effect=get), patch.object(reports, "replay", side_effect=offline), \
+                patch.object(reports, "native", return_value=subprocess.CompletedProcess([], 0)):
+            for failures in options:
+                seen = []
+                with self.subTest(failures=failures), tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    receipt = root / "receipt.json"
+                    rc = reports.check(root, receipt, {})
+                    self.assertEqual(list(root.iterdir()), [receipt])
+                    raw = receipt.read_text()
+                    self.assertNotIn("https://", raw)
+                    self.assertNotIn("private", raw)
+                    data = json.loads(raw)
+                    self.assertEqual(len(data["observations"]), 3)
+                    names = [d.mode for d in docs if not any(r["id"] in failures for r in d.sources)]
+                    self.assertEqual(seen, names)
+                    self.assertEqual(data["source"], "jasper-health")
+                    self.assertEqual(rc, int(bool(failures)))
+                    self.assertEqual(data["status"], "annual_replay_incomplete" if failures else
+                                     "annual_report_outputs_reproduced_only")
+                    self.assertIs(data["source_exact"], len(names) == 2)
+                    self.assertIs(data["terms_exact"], not failures)
+                    for d in docs:
+                        row = data["replays"][d.mode]
+                        self.assertIs(row["matched"], d.mode in names and d.mode not in failures)
+                        self.assertEqual(row["expected_sha256"], d.verified_output)
+                    for flag in ("analytical_admission", "publication_authorised", "redistribution_authorised",
+                                 "empirical_validation", "restoration_time_identified", "care_approval"):
+                        self.assertIs(data[flag], False)
+                    self.assertEqual(data["hub_bytes_uploaded"], 0)
+
     def test_hf_intake_keeps_real_recovery_read_only_and_distinct_from_pr_checks(self):
         path = verify.ROOT / ".github/workflows/publish-hf.yml"
         workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)
@@ -665,7 +795,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
                                              "hwd-references",
                                              "adii-fnq", "adii-references", "qld-ed-editions",
-                                             "qld-ed-layouts"])
+                                             "qld-ed-layouts", "jasper-health", "acma-rrl-editions"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -702,7 +832,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
                                      if key not in ("ookla-2025q1", "adii-fnq", "adii-references", "qld-ed-editions",
-                                                    "qld-ed-layouts")) + ")")
+                                                    "qld-ed-layouts", "jasper-health", "acma-rrl-editions")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -763,6 +893,31 @@ class MaintenanceProfileTests(unittest.TestCase):
             "python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt",
             "python -I -B tools/verify_ed_layouts.py",
         ])
+        report = "tools/verify_jasper_reports.py"
+        for watched in ("tools/jasper_restoration.py",
+                        "tools/edition_bytes.py",
+                        "tools/source_readiness.py",
+                        "tools/dea_water.py",
+                        "tests/test_jasper_restoration.py",
+                        "conductor/verification/track-12-20261220/health-source-lock.json",
+                        "conductor/verification/track-12-20261221/asset-disposition-lock.json",
+                        "tools/verify_jasper_reports.py",
+                        "conductor/verification/track-12-20261220/qualification.json",
+                        "conductor/verification/track-12-20261221/qualification.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        annual, = [s for s in steps if report in s.get("run", "")]
+        self.assertEqual(annual["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-health'")
+        self.assertNotIn("env", annual)
+        self.assertIn("set -euo pipefail", annual["run"])
+        self.assertIn("command -v pdftotext", annual["run"])
+        self.assertTrue(annual["run"].endswith("python -I -B " + report + "\n"))
+        radio = "tools/verify_radio_editions.py"
+        for watched in (radio, "conductor/verification/track22-telecom-20261226/registration.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        links, = [s for s in steps if radio in s.get("run", "")]
+        self.assertEqual(links["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'acma-rrl-editions'")
+        self.assertEqual(links["run"], "python -I -B tools/verify_radio_editions.py")
+        self.assertNotIn("env", links)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
@@ -2149,6 +2304,143 @@ class MaintenanceProfileTests(unittest.TestCase):
                 for withheld in (b"do not retain", b"docs/text.txt", terms):
                     self.assertNotIn(withheld, receipt.read_bytes())
                 self.assertEqual(list(root.iterdir()), [receipt])
+
+    def test_radio_months_require_distinct_direct_dated_paths(self):
+        from tools import verify_radio_editions as reader
+
+        base = "https://cdn.acma.gov.au/offline-rrl/"
+        files = ["2024-09-30.zip", "daily/part_20241018.zip", "RRL.2024_11_01.ZIP"]
+        def page(names):
+            links = "".join(f'<a href="{base}{name}">example</a>' for name in names)
+            return f"<html><h1>Radiocommunications licence data</h1>{links}</html>".encode()
+
+        result = reader.screen(page(files))
+        self.assertEqual(result["dated_paths"], {"2024-09": 1, "2024-10": 1, "2024-11": 1})
+        self.assertTrue(result["three_months_present"])
+        self.assertEqual(result, reader.screen(page(files[::-1] + files)))
+        self.assertNotIn("part_", json.dumps(result))
+        names = [files[0], files[2], "daily_20241032.zip", "20240310_20241001.zip",
+                 "rrl_202410.zip", "rrl_2024-10_21.zip", "2024.10.13.zip", "rrl.zip"]
+        result = reader.screen(page(names))
+        self.assertEqual(result["dated_paths"]["2024-10"], 0)
+        self.assertFalse(result["three_months_present"])
+        self.assertEqual(result["zip_paths"], len(names))
+        for extra in ("../20241020.zip", "20241020.zip?download", "20241020.zip#here",
+                      "%2F20241020.zip", "20241020.zip/extra", "20241020.zip.exe", "a//20241020.zip"):
+            self.assertEqual(reader.screen(page(names + [extra])), result)
+        anchor = f'<a href="{base}rrl-20241020.zip">2024</a>'
+        for other in (anchor.replace("https:", "http:"), anchor.replace(".au/", ".au.example/"),
+                      anchor.replace("cdn.", "prefix@cdn."), anchor.replace("offline-rrl/", "other/"),
+                      anchor.replace("a href", "a href='x' href"), anchor.replace("<a ", "<link "),
+                      *(f"<{tag}>{anchor}</{tag}>" for tag in ("template", "script", "style", "noscript"))):
+            self.assertEqual(reader.screen(page(names).replace(b"</html>", other.encode() + b"</html>")), result)
+        for bad in (b"", b"<html>Unavailable</html>", b"\xff", page(files) + b"<template>"):
+            with self.assertRaises(ValueError):
+                reader.screen(bad)
+
+    def test_radio_registration_label_and_anchors_exclude_inert_content(self):
+        from tools import verify_radio_editions as reader
+
+        title = "Register of Radiocommunications Licences"
+        links = [f'<a href="https://cdn.acma.gov.au/offline-rrl/2024{month}01.zip">link</a>'
+                 for month in ("09", "11", "10")]
+        pair = "".join(links[:2])
+        heading = f"<h1>{title}</h1>"
+        for tag in ("iframe", "noembed", "noframes", "xmp", "template", "script", "style",
+                    "noscript", "textarea", "title", "plaintext"):
+            with self.subTest(tag=tag, case="label"), self.assertRaises(ValueError):
+                reader.screen(f"<{tag}>{title}</{tag}>{pair}{links[2]}".encode())
+            for content, rest in [(title, pair + links[2]), (links[2], heading + pair)]:
+                with self.subTest(tag=tag, case=content), self.assertRaises(ValueError):
+                    reader.screen(f"{rest}<{tag}/>{content}</{tag}>".encode())
+
+    def test_radio_extensions_and_labels_use_ascii_case_only(self):
+        from tools import verify_radio_editions as reader
+
+        heading = "Radiocommunications licence data"
+        anchor = '<a href="https://cdn.acma.gov.au/offline-rrl/2024{}01.{}">test</a>'
+        pair = anchor.format("09", "Zip") + anchor.format("11", "ziP")
+        for suffix in ("zİp", "zıp"):
+            result = reader.screen((heading + pair + anchor.format("10", suffix)).encode())
+            self.assertEqual(result["zip_paths"], 2)
+            self.assertFalse(result["three_months_present"])
+        with self.assertRaises(ValueError):
+            reader.screen((heading.replace("s", "ſ") + pair + anchor.format("10", "zip")).encode())
+
+    def test_radio_references_are_document_only_and_have_no_location_handoffs(self):
+        from tools import verify_radio_editions as reader
+        from unittest.mock import patch
+
+        self.assertEqual(reader.PAGE, "https://www.acma.gov.au/radiocomms-licence-data")
+        self.assertIn(f"]({reader.PAGE})", (verify.ROOT / "conductor/sources.md").read_text())
+        command = reader.page_command(Path("scratch.html"))
+        self.assertEqual(command[:2], ["curl", "-q"])
+        self.assertEqual(command[-2:], ["--", reader.PAGE])
+        self.assertNotIn("--location", command)
+        self.assertEqual(command[command.index("--max-filesize") + 1], str(1 << 20))
+        self.assertEqual(command[command.index("--proto") + 1], "=https")
+        docs, reference = reader.reviewed()
+        self.assertEqual([a.name for a in docs], ["rrl-terms.txt", "rrl-format.xlsx"])
+        self.assertEqual(len(reference), 2)
+        with patch.dict("os.environ", {}, clear=True), patch.object(reader, "fetch_page") as network, self.assertRaises(ValueError):
+            reader.main()
+        network.assert_not_called()
+        with patch.object(reader.intake, "foundation", return_value=docs[::-1]), self.assertRaises(ValueError):
+            reader.reviewed()
+
+    def test_radio_stops_on_changed_documents_or_an_incomplete_three_month_screen(self):
+        from tools import verify_radio_editions as reader
+        from unittest.mock import patch
+
+        docs, refs = reader.reviewed()
+        for fault in ("terms", "support", "status", "timeout", "empty", "large", "wrong", "missing", "sparse", None):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as tmp:
+                scratch = Path(tmp)
+                receipt = scratch / "receipt.json"
+                seen = []
+
+                def observe(row, folder):
+                    self.assertEqual(folder, scratch)
+                    seen.append(row)
+                    result = dict(refs[docs.index(row)])
+                    if row.kind == fault:
+                        result["observed_bytes"] += 1
+                    return result
+
+                def synthetic(path):
+                    self.assertEqual(seen, docs)
+                    self.assertFalse(path.exists())
+                    if fault == "timeout":
+                        raise subprocess.TimeoutExpired(["fixture"], 1)
+                    html = "<h1>Register of Radiocommunications Licences</h1>"
+                    for month in ["09", "10"] + ([] if fault == "sparse" else ["11"]):
+                        html += f'<a href="https://cdn.acma.gov.au/offline-rrl/part-2024{month}01.zip">excluded</a>'
+                    if fault != "missing":
+                        body = {"empty": b"", "large": b"x" * ((1 << 20) + 1), "wrong": b"unavailable"}
+                        path.write_bytes(body.get(fault, html.encode()))
+                    return subprocess.CompletedProcess([], 0, b"302" if fault == "status" else b"200", b"")
+
+                with patch.object(reader.intake, "observe", side_effect=observe), \
+                        patch.object(reader, "fetch_page", side_effect=synthetic) as network:
+                    status = reader.check(scratch, receipt, {"event": "offline_fixture"})
+                expected_calls = int(fault not in ("terms", "support"))
+                self.assertEqual(network.call_count, expected_calls)
+                self.assertEqual(seen, docs[:1] if fault == "terms" else docs)
+                self.assertEqual(status, int(fault is not None))
+                self.assertEqual(list(scratch.iterdir()), [receipt])
+                raw = receipt.read_bytes()
+                self.assertNotIn(b"part-", raw)
+                self.assertNotIn(b"excluded", raw)
+                result = json.loads(raw)
+                self.assertEqual(result["archive_requests"], 0)
+                for field in ("client_downloaded", "source_exact", "technical_archive_checked",
+                              "decommissioning_verified", "analytical_admission", "redistribution_authorised",
+                              "publication_authorised", "care_approval"):
+                    self.assertIs(result[field], False)
+                self.assertEqual(result["hub_bytes_uploaded"], 0)
+                self.assertEqual(result["status"] == "dated_links_only", fault is None)
+                if fault == "sparse":
+                    self.assertEqual(result["page"]["screen"]["dated_paths"]["2024-11"], 0)
 
     def test_radio_document_matches_never_count_as_an_original_registry_match(self):
         from tools import verify_archive_packet as reader
