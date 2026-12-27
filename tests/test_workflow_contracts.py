@@ -538,6 +538,40 @@ class MaintenanceProfileTests(unittest.TestCase):
                 self.assertEqual(receipt.read_text(), output)
                 self.assertIn("driver_exit=0", receipt.with_suffix(".log").read_text())
 
+    def test_innovate_series_transport_uses_locked_polars_and_schema(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for path in ("frontier/innovate_exchange.py", "frontier/innovate-exchange.schema.json",
+                     "frontier/provider_ipc.py", "tools/verify_python_wheels.py",
+                     "tests/verify_track20_innovate_consumer.py", "requirements-outcomes.txt"):
+            self.assertIn(path, spec["on"]["pull_request"]["paths"])
+        steps = spec["jobs"]["innovate-parity"]["steps"]
+        source, = [s for s in steps if s.get("with", {}).get("repository") == "edithatogo/innovate"]
+        self.assertEqual(source["with"]["ref"], "963a06e89cea9347a4623d1fc70dd31ddb6d2872")
+        self.assertEqual(source["with"]["persist-credentials"], "false")
+        setup, = [s for s in steps if "innovate-wheels.txt" in s.get("run", "")]
+        self.assertNotIn("if", setup)
+        commands = setup["run"].splitlines()
+        self.assertEqual(commands[0], "set -euo pipefail")
+        self.assertIn('python -I -B tests/verify_track20_innovate_consumer.py --wheel-pins '
+                      '> "$RUNNER_TEMP/innovate-wheels.txt"', commands)
+        self.assertEqual(commands[-1], 'python -m pip install --only-binary=:all: --require-hashes '
+                                       '-r "$RUNNER_TEMP/innovate-wheels.txt"')
+        for name in ("tests/test_track19_uomo_paradox.py", "--provider-root .provider-innovate"):
+            execute, = [s for s in steps if name in s.get("run", "")]
+            self.assertLess(steps.index(setup), steps.index(execute))
+        control, = [s for s in steps if s.get("with", {}).get("path") == ".reference-innovate"]
+        self.assertEqual(control["with"]["repository"], "edithatogo/digitalequity")
+        self.assertEqual(control["with"]["ref"], "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e")
+        self.assertEqual(control["with"]["persist-credentials"], "false")
+        make, = [s for s in steps if "git -C .reference-innovate" in s.get("run", "")]
+        self.assertIn("sha256sum --check", make["run"])
+        self.assertIn("c5302aa43da99b4c726f8fb08d776da0cb32b2a9f8b189a20e2983d5fa897117", make["run"])
+        check, = [s for s in steps if "--provider-root .provider-innovate" in s.get("run", "")]
+        self.assertIn('export DHE_INNOVATE_REFERENCE="$RUNNER_TEMP/innovate-control.json"', check["run"])
+        self.assertLess(steps.index(control), steps.index(make))
+        self.assertLess(steps.index(make), steps.index(check))
+
     def test_innovate_step_stops_on_failure_and_keeps_prior_and_partial_output(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         steps = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]["innovate-parity"]["steps"]

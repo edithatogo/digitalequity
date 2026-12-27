@@ -1505,6 +1505,12 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "frontier/uomo_paradox_diffusion.py",
+            "frontier/innovate_provider.py",
+            "tests/test_track19_uomo_paradox.py",
+            "tests/verify_track20_innovate_consumer.py",
+            "frontier/innovate_exchange.py",
+            "frontier/innovate-exchange.schema.json",
             "tests/interop/shared_cohort.py",
             *NATIVE_PLAN_INPUTS,
             "tools/historical_source.py", ".github/opengrep-reviewed-findings.json",

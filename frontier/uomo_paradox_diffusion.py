@@ -169,27 +169,6 @@ def _validate_time_grid(time: list[float], *, allow_zero: bool = True) -> list[f
     return parsed
 
 
-def _strict_json_loads(raw: bytes) -> Any:
-    def _no_dups(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-        obj: dict[str, Any] = {}
-        for k, v in pairs:
-            require(k not in obj, f"duplicate JSON key: {k!r}")
-            obj[k] = v
-        return obj
-
-    def _reject_const(token: str) -> Any:
-        raise ValueError(f"non-finite JSON constant not permitted: {token}")
-
-    try:
-        return json.loads(
-            raw.decode("utf-8"),
-            object_pairs_hook=_no_dups,
-            parse_constant=_reject_const,
-        )
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise ValueError(f"invalid UTF-8/JSON input: {exc}") from exc
-
-
 def innovate_provider(root: Path) -> Evaluator:
     """Use an explicitly provisioned trusted checkout, never the consumer's Python."""
     root = root.resolve(strict=True)
@@ -204,14 +183,21 @@ def innovate_provider(root: Path) -> Evaluator:
         except subprocess.SubprocessError as exc:
             raise RuntimeError("pinned Innovate invocation failed") from exc
 
-    require(run("git", "rev-parse", "HEAD").decode().strip() == INNOVATE_PINNED_REVISION
-            and not run("git", "status", "--porcelain", "--untracked-files=no"),
-            "Innovate must be at the clean reviewed revision")
+    if not __package__:
+        sys.path.insert(0, str(bridge.parents[1]))
+    from frontier import innovate_exchange as exchange
+
+    lock = root / "uv.lock"
+    require(run("git", "rev-parse", "HEAD").decode().strip() == INNOVATE_PINNED_REVISION == exchange.REVISION
+            and not run("git", "status", "--porcelain", "--untracked-files=no")
+            and lock.is_file() and hashlib.sha256(lock.read_bytes()).hexdigest() == exchange.LOCK_SHA256,
+            "Innovate must match the clean reviewed revision and lock")
+    validator = exchange.validator()
 
     def evaluate(request: dict[str, Any]) -> dict[str, Any]:
         raw = run(str(python), "-I", "-B", str(bridge),
-                  data=json.dumps(request, allow_nan=False).encode())
-        return _strict_json_loads(raw)
+                  data=exchange.pack(request, validator=validator))
+        return exchange.unpack(raw, request, validator=validator)
 
     return evaluate
 

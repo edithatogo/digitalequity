@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Run inside the preinstalled Innovate 3.15.2 environment, via JSON on stdio."""
+"""Run inside the preinstalled Innovate 3.15.2 environment, via a typed stream on stdio."""
 from importlib.metadata import version
-import json
+from pathlib import Path
 import sys
 
 
@@ -32,9 +32,13 @@ def evaluate(request):
         columns = [f"{prefix}_{i}" for i in range(1, data.width)]
         if data.columns != ["time", *columns] or data["time"].to_list() != request["time"]:
             raise ValueError("changed prediction support or column order")
-        result[key] = data.select(columns).rows()
+        result[key] = [list(row) for row in data.select(columns).rows()]
     return result
 
 
 if __name__ == "__main__":
-    print(json.dumps(evaluate(json.load(sys.stdin)), allow_nan=False))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from frontier import innovate_exchange as exchange
+
+    request = exchange.unpack(sys.stdin.buffer.read())
+    sys.stdout.buffer.write(exchange.pack(evaluate(request), request))

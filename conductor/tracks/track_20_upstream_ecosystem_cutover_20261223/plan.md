@@ -53,6 +53,10 @@ passing interop parity receipt verified).
   [Innovate consumer](../../../docs/innovate-runtime.md) across all three
   scenarios. Retain the reference path during qualification. Complete the
   Paignia and UOGTO consumer separately before deciding mirror retirement.
+  - [~] Exchange the 15 [Innovate calls](../../../docs/innovate-runtime.md#numerical-exchange)
+    as versioned manifests and typed numerical streams. Check the bytes
+    handed to and from the worker with an independent reader. Freeze a
+    pre-cutover control for subsequent solver retirement.
   - [~] Run the two Australian games through [pinned Paignia](../../../docs/paignia-runtime.md) solve and
     export crates. Check the released UOGTO namespace and the two complete
     enclosures, numerical certificates and annotations against the
