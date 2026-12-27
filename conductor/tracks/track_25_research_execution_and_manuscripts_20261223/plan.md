@@ -59,6 +59,11 @@ are verified. Do not infer new results from historical reference counts.
   cannot replace upstream validation, independent source-cell review
   or the two authorised runs.
 
+- [~] Check [source record positions and precision](../../../docs/study01-source-cells.md)
+  across both scopes with invented ZIP members, flags and direct
+  references. Retain the existing observation-frame and protocol checks.
+  No real data, archive recovery or publication decision follows.
+
 Full replay requires the exact admitted HPF76 and PHC19 archives and
 terms snapshots, the locked ABS and ADII inputs, and approved source
 intake/readback receipts. Preserve FNQ-before-national execution and

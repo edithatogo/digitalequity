@@ -130,7 +130,7 @@
     "tests/test_seifa_sa2.py": "1548c745b84e0bbdb7673e5fdd1bfa0f0adbe78c9d3cba6f59ace1e206281add",
     "tests/test_sentinel_guide.py": "623989fe04318d4bb85fc4a16eac77af994828c8b8d0d66441eb2d06ebc073c7",
     "tests/test_sentinel_readback.py": "afb37786ac37408c3c70ca09cd6c701484c6f1455af49b18b410f601f34b689e",
-    "tests/test_study01_support.py": "fad097db4b40f6806cd402a342eb40262a94972999340ecd8a22d7af52f92312",
+    "tests/test_study01_support.py": "515a18f500404a0dd575a5fef2f5f8562f64a9a58baac6e43b5f7b93aa0e9562",
     "tests/test_study02_joint_barriers.py": "6fc68af9159f51381fd9d0ce13af09ae08f841e398aeb4716c8678b7f8eee681",
     "tests/test_study03_thresholds.py": "db9ca48eedcb1ce65978cda45c3e81cd60fc0f829745964301dc0449740b4776",
     "tests/test_study04.py": "fdd3ad2d3470bbbb6bd615dcfc1645373fa7b6d22b70757826f5637d8bd3b5f4",
