@@ -505,7 +505,7 @@
     },
     {
       "path": "tools/verify_seifa_sa2.py",
-      "sha256": "953b01fbf3933f5dbadfe7ea1e021d430d99cdcf59109e85c841771d677fce1c"
+      "sha256": "d2b30592c6ab797e6266345a1f837264017c811a4117c842169f19e2fb2dfefe"
     }
   ],
   "findings": [

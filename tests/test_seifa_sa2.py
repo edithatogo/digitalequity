@@ -113,6 +113,35 @@ class StoredCellTests(unittest.TestCase):
             with self.subTest(entry=entry):
                 self.assertIs(check.compare(out.getvalue(), self.ref), valid)
 
+    def test_mixed_text_and_extra_run_children_are_ambiguous(self):
+        from xml.etree import ElementTree as ET
+
+        def corrupt(root):
+            node = root.find(".//{*}c[@r='A2']/{*}is")
+            text, = node
+            if kind == "tail":
+                text.tail = "extra"
+            elif kind == "prefix":
+                node.text = self.ref.area
+            else:
+                node.remove(text)
+                run = ET.SubElement(node, text.tag[:-1] + "r")
+                run.append(text)
+                if kind == "nested":
+                    inner = ET.SubElement(run, run.tag)
+                    ET.SubElement(inner, text.tag).text = self.ref.area
+                elif kind == "run_text":
+                    run.text = self.ref.area
+                else:
+                    child = ET.SubElement(run, text.tag[:-1] + "rPr")
+                    ET.SubElement(child, text.tag).text = self.ref.area
+
+        for kind in ("tail", "prefix", "nested", "run_text", "invalid_properties"):
+            for tab in (1, 2):
+                with self.subTest(variant=kind, tab=tab):
+                    data = workbook([self.point], ["other"])
+                    self.assertFalse(check.compare(rewrite(data, tab, corrupt), self.ref))
+
     def test_decimal_literals_are_compared_before_binary_conversion(self):
         for cell, value, valid in (("D2", "111.0000004999999999", True),
                                    ("D2", "111.0000005", False),

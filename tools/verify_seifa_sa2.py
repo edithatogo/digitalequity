@@ -70,6 +70,11 @@ def fetch(row, path):
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
+def check_container(node):
+    if (node.text or "").strip() or any((child.tail or "").strip() for child in node):
+        raise ValueError("mixed content")
+
+
 def stored_rows(book, sheet):
     """Reject hidden duplicates and out-of-place cells before using parsed values."""
     from openpyxl.utils import column_index_from_string
@@ -78,12 +83,14 @@ def stored_rows(book, sheet):
     data, = root.findall(NS + "sheetData")
     if root.tag != NS + "worksheet" or len(list(root.iter(NS + "sheetData"))) != 1:
         raise ValueError("unexpected worksheet")
+    check_container(data)
     previous_row = count = 0
     for row in data:
         index = int(row.get("r", "0"))
         if (row.tag != NS + "row" or not previous_row < index <= 1048576
                 or row.get("r") != str(index)):
             raise ValueError("ambiguous row")
+        check_container(row)
         previous_row = index
         previous_column = 0
         cells = {}
@@ -104,8 +111,7 @@ def stored_rows(book, sheet):
 
 def literal(cell):
     kind = cell.get("t", "n")
-    if (cell.text or "").strip() or any((child.tail or "").strip() for child in cell):
-        raise ValueError("mixed content")
+    check_container(cell)
     if len(cell) == 0 and kind in ("n", "inlineStr"):
         return None
     value, = cell
@@ -128,13 +134,25 @@ def number(cell, parsed):
 
 def stored_text(node):
     """Accept one literal or ordered rich-text runs, never a mix of the two."""
+    check_container(node)
     if len(node) == 1 and node[0].tag == NS + "t" and not len(node[0]):
         return node[0].text or ""
     parts = []
     for run in node:
-        if run.tag != NS + "r":
+        check_container(run)
+        tags = [child.tag for child in run]
+        if run.tag != NS + "r" or tags not in ([NS + "t"], [NS + "rPr", NS + "t"]):
             raise ValueError("ambiguous text")
-        text, = run.findall(NS + "t")
+        if len(run) == 2:
+            props = run[0]
+            check_container(props)
+            allowed = {"rFont", "charset", "family", "b", "i", "strike", "outline", "shadow",
+                       "condense", "extend", "color", "sz", "u", "vertAlign", "scheme"}
+            tags = {NS + k for k in allowed}
+            if any(child.tag not in tags or len(child)
+                   or (child.text or "").strip() for child in props):
+                raise ValueError("unexpected text properties")
+        text = run[-1]
         if len(text):
             raise ValueError("nested identifier")
         parts.append(text.text or "")
@@ -209,6 +227,7 @@ def compare(data, expected):
                 shared = []
                 if "xl/sharedStrings.xml" in paths:
                     shared = ET.fromstring(book._archive.read("xl/sharedStrings.xml"))
+                    check_container(shared)
                     if shared.tag != NS + "sst" or any(row.tag != NS + "si" for row in shared):
                         return False
                 result = all(matches(book, name, expected, shared) for name in names)
