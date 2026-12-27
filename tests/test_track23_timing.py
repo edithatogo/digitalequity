@@ -5,6 +5,7 @@ from fractions import Fraction as F
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
 import verify_track23_timing as timing
@@ -74,6 +75,25 @@ class TestTiming(unittest.TestCase):
             for bad in (missing, PV | {stream: float(PV[stream])}, PV | {(0,): F(0)}):
                 with self.assertRaises(ValueError):
                     timing.compare_case(example(), bad)
+
+    def test_read_the_rational_pair_even_when_the_display_is_a_fraction(self):
+        reports = [
+            dict(present_value_rational=dict(numerator=str(v.numerator), denominator=str(v.denominator)),
+                 present_value_exact=str(v)) for v in PV.values()]
+        self.assertEqual(reports[2]["present_value_exact"], "328/21")
+        with patch.object(timing.dapane, "discount_cash_flows", side_effect=reports):
+            self.assertEqual(timing.prices(), PV)
+        for key, value in (("present_value_exact", "15.61904762"),
+                           ("present_value_exact", "656/42"),
+                           ("present_value_rational", "328/21"),
+                           ("present_value_rational", dict(numerator="656", denominator="42")),
+                           ("present_value_rational", dict(numerator="328", denominator="0")),
+                           ("present_value_rational", dict(numerator="329", denominator="21"))):
+            changed = deepcopy(reports)
+            changed[2][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError), \
+                    patch.object(timing.dapane, "discount_cash_flows", side_effect=changed):
+                timing.prices()
 
     def test_inputs_must_be_the_recorded_games(self):
         for raw in (b"", b"{}", b'{"synthetic":true}', b"0"*timing.SIZE, b"0"*(timing.SIZE+1)):

@@ -147,7 +147,11 @@ def prices():
     for stream in STREAMS:
         report = dapane.discount_cash_flows(
             list(map(str, stream)), real_rate="0.05", timing="start_of_year", scale=8)
-        present[stream] = dapane.parse_exact_fraction(report["present_value_exact"])
+        pair = report["present_value_rational"]
+        value = dapane.parse_exact_fraction(pair)
+        require(pair == dict(numerator=str(value.numerator), denominator=str(value.denominator)))
+        require(report["present_value_exact"] == dapane.format_exact_fraction(value))
+        present[stream] = value
     verify_prices(present)
     return present
 
