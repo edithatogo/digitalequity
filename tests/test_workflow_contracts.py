@@ -71,11 +71,34 @@ class ContinuationContractTests(unittest.TestCase):
 
 
 class MaintenanceProfileTests(unittest.TestCase):
+    def test_study03_uses_the_verified_dapane_and_voiage_pair(self):
+        wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
+        for path in ("tools/study03_thresholds.py", "tests/test_study03_thresholds.py",
+                     "tests/verify_study03_investment.py",
+                     "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md"):
+            self.assertIn(path, flow["on"]["pull_request"]["paths"])
+        job = flow["jobs"]["discount-parity"]
+        self.assertEqual(job["env"]["DHE_VOIAGE_ROOT"], "${{ github.workspace }}/.provider-voiage")
+        scripts = [step["run"] for step in job["steps"] if "run" in step]
+        study, = [i for i, s in enumerate(scripts) if "tests/verify_study03_investment.py" in s]
+        for driver in ("tests/verify_track20_dapane_discount_interop.py", "tests/verify_track20_voiage_cli.py"):
+            index, = [i for i, s in enumerate(scripts) if driver in s]
+            self.assertLess(index, study)
+        for line in (
+            'export DHE_DAPANE_ROOT="$PWD/.provider-dapane"',
+            'export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"',
+            'export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d\' \' -f1)"',
+            'bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study03.json" stdout',
+            "python -I -B tests/verify_study03_investment.py --offline",
+        ):
+            self.assertIn(line, scripts[study])
+
     def test_parity_jobs_preserve_partial_results_and_diagnostics_on_failure(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         jobs = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]
         for name, outputs in (
-            ("discount-parity", ["dapane-discount", "voiage-evppi"]),
+            ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer"]),
             ("kairos-parity", ["kairos-schedules"]),
@@ -95,6 +118,36 @@ class MaintenanceProfileTests(unittest.TestCase):
                 check, = [s["run"] for s in steps if f"/track20-{label}.json" in s.get("run", "")]
                 self.assertIn("set -euo pipefail", check)
                 self.assertIn("bash tests/interop/record_parity.sh", check)
+
+    def test_voiage_cli_runs_the_pinned_synthetic_consumer(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        plan = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for name in ("frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
+                     "tests/verify_track20_voiage_cli.py"):
+            self.assertIn(name, plan["on"]["pull_request"]["paths"])
+        steps = plan["jobs"]["discount-parity"]["steps"]
+        checkout, = [s["with"] for s in steps if s.get("with", {}).get("repository") == "edithatogo/voiage"]
+        self.assertEqual(checkout["ref"], "e69341fa6e38c41a9f7fa4b8ea094c699041c24d")
+        command, = [s["run"] for s in steps if "tests/verify_track20_voiage_cli.py" in s.get("run", "")]
+        self.assertIn("python -I -B tests/test_track17_voiage_analytics.py -v", command)
+        self.assertIn("python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage",
+                      command)
+
+        job = plan["jobs"]["discount-parity"]
+        self.assertEqual(job["env"], {
+            "DHE_VOIAGE_ROOT": "${{ github.workspace }}/.provider-voiage",
+            "DHE_VOIAGE_REFERENCE": "${{ github.workspace }}/.reference-dapane",
+            "DHE_VOIAGE_CAPTURE_FRACTION": "0.25",
+        })
+        ref, = [s["with"] for s in steps if s.get("with", {}).get("path") == ".reference-dapane"]
+        self.assertEqual(ref["repository"], "edithatogo/digitalequity")
+        self.assertEqual(ref["ref"], "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e")
+        self.assertEqual(ref["persist-credentials"], "false")
+        sync, = [i for i, s in enumerate(steps) if "uv sync" in s.get("run", "")]
+        figures, = [i for i, s in enumerate(steps) if "test_track18_epistemic_figures.py" in s.get("run", "")]
+        self.assertGreater(figures, sync)
+        self.assertIn("python -I -B tests/test_track18_epistemic_figures.py", command)
+        self.assertIn("--only-binary=:all: --require-hashes -r requirements-outcomes.txt", command)
 
     def test_dapane_migration_keeps_an_independent_benchmark(self):
         wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"

@@ -127,6 +127,8 @@ fourth Rust tier in `src/medallion.rs` yet).
   `populate`, `mars`, `moderndid`, and a shared epistemic publication crate).
   Current capabilities are removed only after upstream merge, pinned SHA, and
   passing parity receipt (Stage A).
+  [Six routes](./verification/track20-stage-b1/README.md) use Dapane
+  and Voiage by default. All six retain their scientific holds.
 - [~] **TRACK-21 — Rust-first runtime convergence, packaging, and real public-data execution** —
   [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).
   Unified `pyproject.toml` + `uv.lock`, reviewed Track 15 admission for
