@@ -130,6 +130,17 @@ class BroadbandReference(unittest.TestCase):
         with self.assertRaises(ValueError):
             check.screen(sample(row))
 
+    def test_nested_page_metadata(self):
+        for field in ("page", "pages", "total_pages", "offset", "limit", "total", "start", "count",
+                      "previous_page", "prev", "prev_page", "has_previous", "has_prev", "has_next_page",
+                      "has_previous_page", "has_prev_page", "next_page_token", "previous_page_token",
+                      "page_token", "continuation_token", "cursor", "next_cursor", "previous_cursor"):
+            for level in range(3):
+                row = package()
+                (row, row["organization"], row["resources"][0])[level][field] = 2
+                with self.subTest(level=level, field=field), self.assertRaises(ValueError):
+                    check.screen(sample(row))
+
     def test_fixed_direct_query_and_notice_first(self):
         cmd = check.command(Path("response"))
         self.assertEqual(cmd[-2:], ["--", "https://data.gov.au/data/api/3/action/package_search?"

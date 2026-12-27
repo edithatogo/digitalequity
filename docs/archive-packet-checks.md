@@ -167,12 +167,32 @@ URL is opened or retained.
 Accept only UTF-8 JSON. The first object can carry `success`, `result`
 and optional `help`. The result has `count` and `results` with optional
 `start` (zero), `sort`, `facets` and `search_facets`. Refuse other page
-layouts, competing counts or continuation fields. Reject explicit
-partial records, transfer limits, truncation or pagination markers in
-the package, publisher and resource objects. Require distinct UUIDs
-across all packages and resources, visible labels and a nonempty
-resource URL field with no whitespace. This screen makes no claim
-about where the resource points or whether it is reachable.
+layouts or competing counts. Require distinct UUIDs across all packages
+and resources, visible titles and a nonempty resource URL field with no
+whitespace. This screen makes no claim about where the resource points
+or whether it is reachable.
+
+The nested metadata rule applies to direct fields of each package,
+publisher and resource. It checks a fixed list of names in
+[`valid`](../tools/verify_broadband_reference.py). If present,
+`exceededTransferLimit`, `partial`, `truncated`, `count_is_estimate`,
+`incomplete`, `has_more`, `has_next` and `more` must be false.
+Reject the presence of any key in the following groups, even with
+an empty value.
+
+* Errors and links include `error`, `errors`, `links` and `_links`.
+* Page and count fields include `pagination`, `page`, `pages`, `total_pages`,
+  `offset`, `limit`, `start`, `count` and `total`.
+* Direction fields include `next`, `previous`, `prev`, `next_page`,
+  `previous_page`, `prev_page`, `has_previous`, `has_prev`,
+  `has_next_page`, `has_previous_page` and `has_prev_page`.
+* Cursor fields include `next_token`, `next_page_token`,
+  `previous_page_token`, `page_token`, `continuation_token`,
+  `cursor`, `next_cursor` and `previous_cursor`.
+
+Other publisher extensions have no defined completeness meaning here.
+The check can establish internal consistency only for the specified
+fields in the returned response. It cannot detect silent omissions.
 
 Count datasets with at least one listed resource, a title starting
 with the whole phrase and an organisation title of “Australian

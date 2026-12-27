@@ -30,8 +30,13 @@ def valid(obj):
     # CKAN metadata outside the two search envelopes can have custom fields.
     flags = ("exceededTransferLimit", "partial", "truncated", "count_is_estimate",
              "incomplete", "has_more", "has_next", "more")
-    forbidden = {"error", "errors", "links", "_links", "next", "previous",
-                 "next_page", "next_token", "pagination"}
+    forbidden = {
+        "error", "errors", "links", "_links", "next", "previous", "next_page", "next_token",
+        "pagination", "page", "pages", "total_pages", "offset", "limit", "total", "start",
+        "count", "previous_page", "prev", "prev_page", "has_previous", "has_prev", "has_next_page",
+        "has_previous_page", "has_prev_page", "next_page_token", "previous_page_token",
+        "page_token", "continuation_token", "cursor", "next_cursor", "previous_cursor",
+    }
     return (isinstance(obj, dict) and forbidden.isdisjoint(obj)
             and all(obj.get(k, False) is False for k in flags) and obj.get("success", True) is True)
 
