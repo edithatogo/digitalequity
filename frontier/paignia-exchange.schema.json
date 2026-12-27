@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DHE Paignia and UOGTO comparison, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider_revision",
+    "uogto_revision",
+    "medallion_layer",
+    "public_promotion_hold",
+    "epistemic_class",
+    "format",
+    "direction",
+    "method",
+    "rows",
+    "request_sha256",
+    "payload_sha256",
+    "ipc_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "dhe.paignia.exchange.v1"
+    },
+    "provider_revision": {
+      "const": "f3170c59563fcb92e44c4daa74601c6e100aa62b"
+    },
+    "uogto_revision": {
+      "const": "846d6c3fd31d4630a4da2a0295b9bcba8b345e49"
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "format": {
+      "const": "arrow_ipc_stream"
+    },
+    "direction": {
+      "enum": [
+        "request",
+        "reply"
+      ]
+    },
+    "method": {
+      "enum": [
+        "annotate",
+        "enclose",
+        "optimize"
+      ]
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 1000000
+    },
+    "request_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "payload_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/digest"
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64,
+      "minLength": 64
+    }
+  }
+}

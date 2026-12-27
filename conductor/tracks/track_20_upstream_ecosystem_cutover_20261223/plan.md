@@ -66,6 +66,11 @@ passing interop parity receipt verified).
     enclosures, numerical certificates and annotations against the
     synthetic benchmarks. Keep ontology membership and scientific holds
     distinct from successful JSON-LD serialization.
+  - [~] Compare three typed Paignia operations on two synthetic games.
+    Preserve rational bounds and binary64 payoffs. Verify all four
+    incentive constraints and the dual certificate, then replay each
+    request directly with the pinned Rust examples. Keep the earlier
+    test control independent of the consumer.
 - [~] Retain the output and diagnostic log for each attempted synthetic
   comparison, including earlier successes when a later provider fails.
   Exercise this shared receiving rule on both jobs from

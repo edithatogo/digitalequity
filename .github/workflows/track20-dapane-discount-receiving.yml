@@ -33,6 +33,7 @@ on:
       - 'tests/verify_track19_innovate_interop.py'
       - 'tests/verify_track20_innovate_consumer.py'
       - 'frontier/paignia_*'
+      - 'frontier/paignia-exchange.schema.json'
       - 'tests/test_track19_paignia_cofunding.py'
       - 'tests/verify_track20_paignia_consumer.py'
       - 'frontier/kairos_populate_fnq_twin.py'
@@ -302,6 +303,29 @@ jobs:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Provision only the locked Arrow and schema wheels
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_cohort.py --wheel-pins > "$RUNNER_TEMP/paignia-wheels.txt"
+          python -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/paignia-wheels.txt"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/digitalequity
+          ref: 6a6a79557f8afec96f767b72a4449ddbe2ab8a2e
+          path: .reference-paignia
+          sparse-checkout: frontier
+          persist-credentials: false
+          submodules: false
+      - name: Reproduce both historical games on four grids
+        run: |
+          set -euo pipefail
+          test "$(git -C .reference-paignia rev-parse HEAD)" = '6a6a79557f8afec96f767b72a4449ddbe2ab8a2e'
+          source_file=.reference-paignia/frontier/paignia_credal_cofunding.py
+          echo '6112b06362c45e7a5f13e727250978936256024d5e41e68915ed69e248effee5  '"$source_file" | sha256sum --check
+          mkdir "$RUNNER_TEMP/paignia-control"
+          for grid in 1 7 16 32; do
+            python -I -B "$source_file" --offline --grid-divisions "$grid" --output "$RUNNER_TEMP/paignia-control/$grid.json"
+          done
       - name: Exercise the isolated reference and refusal cases
         run: python -I -B tests/test_track19_paignia_cofunding.py
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -330,6 +354,8 @@ jobs:
       - name: Compare native decisions and annotations with the offline fixtures
         run: |
           set -euo pipefail
+          export DHE_PAIGNIA_REFERENCE_ROOT="$PWD/.reference-paignia"
+          export DHE_PAIGNIA_REFERENCES="$RUNNER_TEMP/paignia-control"
           export CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$RUNNER_TEMP/paignia-build"
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-paignia-consumer.json" stdout \
             python -I -B tests/verify_track20_paignia_consumer.py \

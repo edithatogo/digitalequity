@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 """Offline native Paignia bridge for the two bounded Track 19 games."""
+from contextlib import contextmanager
 from fractions import Fraction
 import hashlib
 import io
-import json
-import os
 from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
 
 from frontier import paignia_credal_cofunding as pg
+from frontier import paignia_exchange as wire
 
 CORE = "ontologies/core/uogto-core.ttl"
 CORE_SHA256 = "b1af473049fd51741bd0cd5e19f95d85a97c9d938c55236d8cd96eeedb8a782d"
@@ -25,23 +25,6 @@ def _pinned(root, revision):
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root).decode().strip()
     pg.require(head == revision, "provider revision differs from reviewed pin")
     return root
-
-
-def _rust(work, crate, request):
-    cmd = ["cargo", "run", "--offline", "--locked", "--quiet",
-           "--manifest-path", f"crates/paignia-{crate}/Cargo.toml", "--example", "dhe_" + crate]
-    if crate == "solve":
-        cmd += ["--features", "correlated-equilibrium"]
-    raw = subprocess.check_output(cmd, cwd=work, timeout=480,
-                                  env={**os.environ, "CARGO_NET_OFFLINE": "true", "RUSTUP_TOOLCHAIN": "1.100.1"},
-                                  input=json.dumps(request, allow_nan=False).encode())
-
-    def unique(items):
-        result = dict(items)
-        pg.require(len(items) == len(result), "duplicate provider field")
-        return result
-
-    return json.loads(raw, object_pairs_hook=unique)
 
 
 def _rational(pair):
@@ -104,8 +87,12 @@ def _enclosure(data, cfg, grid):
             "max_deviation_gain_exact": f"{gain.numerator}/{gain.denominator}"}
 
 
-def _equilibrium(data, game):
-    """Recompute mass, payoffs and all four incentive inequalities on the raw weights."""
+def _equilibrium(data, game, objective_name="social_welfare"):
+    """Check the raw primal and dual vectors on the exact submitted binary64 inputs."""
+    expected = {"weights", "objective", "gains", "mass_error", "negative", "stationarity", "gap",
+                "dual_nonnegative", "mass_multiplier", "nonnegativity", "incentives"}
+    pg.require(type(data) is dict and set(data) == expected, "changed certificate fields")
+    pg.require(objective_name in pg.ALLOWED_OBJECTIVES, "unknown objective")
     def vector(key, n):
         pg.require(isinstance(data[key], list) and len(data[key]) == n, "invalid " + key)
         return [pg._finite_float(x, key) for x in data[key]]
@@ -125,36 +112,63 @@ def _equilibrium(data, game):
     def payoff(matrix):
         return float(sum(exact[i*2+j] * Fraction(matrix[i][j]) for i, j in cells))
     a, b = payoff(row), payoff(col)
-    welfare = [Fraction(row[i][j] + col[i][j]) for i, j in cells]
-    objective = sum(w*x for w, x in zip(exact, welfare, strict=True))
+    # Rust adds the two binary64 payoffs before solving for social welfare.
+    def coefficient(i, j):
+        if objective_name == "row_payoff":
+            return row[i][j]
+        if objective_name == "column_payoff":
+            return col[i][j]
+        return row[i][j] + col[i][j]
+    target = [Fraction(coefficient(i, j)) for i, j in cells]
+    objective = sum(w*x for w, x in zip(exact, target, strict=True))
     pg.require(lo <= objective <= hi and hi - lo <= 1e-12, "native objective mismatch")
+    dual = Fraction.from_float(pg._finite_float(data["mass_multiplier"], "mass_multiplier"))
+    prices = list(map(Fraction.from_float, vector("nonnegativity", 4)))
+    incentives = list(map(Fraction.from_float, vector("incentives", 4)))
+    pg.require(min(*prices, *incentives) >= 0, "negative dual multiplier")
+    pg.require(abs(dual - objective) <= checks["gap"], "uncertified dual objective")
+    # Each action has exactly one deviation. The order is row 0, row 1, column 0, column 1.
+    for i, j in cells:
+        k = 2*i + j
+        residual = (dual - target[k] - prices[k]
+                    + incentives[i] * (Fraction(row[1-i][j]) - Fraction(row[i][j]))
+                    + incentives[2+j] * (Fraction(col[i][1-j]) - Fraction(col[i][j])))
+        pg.require(abs(residual) <= checks["stationarity"], "uncertified dual stationarity")
     # For each of the two fixed games, the welfare ceiling is attained
     # by a feasible pure equilibrium. This is independent of the solver.
-    ceiling = max(welfare)
-    pg.require(any(welfare[2*i+j] == ceiling and row[i][j] >= row[1-i][j]
+    ceiling = max(target)
+    pg.require(any(target[2*i+j] == ceiling and row[i][j] >= row[1-i][j]
                    and col[i][j] >= col[i][1-j] for i, j in cells)
                and abs(ceiling - objective) <= TOL, "uncertified welfare optimum")
     def gain(i, j, player):
         if player == 0:
             return exact[2*i+j] * (Fraction(row[1-i][j]) - Fraction(row[i][j]))
         return exact[2*i+j] * (Fraction(col[i][1-j]) - Fraction(col[i][j]))
-    deviations = [
-        max(sum(gain(i, j, 0) for j in range(2)) for i in range(2)),
-        max(sum(gain(i, j, 1) for i in range(2)) for j in range(2)),
-    ]
-    pg.require(all(x <= bound for x, bound in zip(deviations, gains, strict=True)),
-               "uncertified native incentive gain")
+    diagnostics = []
+    for player, name in enumerate(("row", "column")):
+        for action in range(2):
+            support = [(i, j) for i, j in cells if (i, j)[player] == action]
+            weight = sum(exact[2*i+j] for i, j in support)
+            improvement = sum(gain(i, j, player) for i, j in support)
+            pg.require(improvement <= gains[player], "uncertified native incentive gain")
+            defined = weight > 0 and all(exact[2*i+j] >= 0 for i, j in support)
+            diagnostics.append({"player": name, "recommendation": action, "deviation": 1-action,
+                                "recommendation_mass": float(weight), "weighted_gain": float(improvement),
+                                "conditional_gain": float(improvement / weight) if defined else None})
     return {"method": pg.CLARABEL_METHOD, "contract_version": pg.CLARABEL_VERSION,
             "backend_version": pg.CLARABEL_BACKEND_VERSION,
             "solver_note": "native_clarabel_raw_weights_with_certified_tolerance",
-            "objective": "social_welfare", "status": "ApproximateOptimum",
+            "objective": objective_name, "status": "ApproximateOptimum",
             "joint_distribution": dict(zip(("00", "01", "10", "11"), weights, strict=True)),
             "joint_distribution_exact": None, "expected_payoffs": {"row": a, "column": b},
             "objective_value": float(objective), "objective_interval": [lo, hi],
-            "primal_diagnostics": {"mass": float(mass), "mass_error_upper": checks["mass_error"],
+            "primal_diagnostics": {"incentives": diagnostics,
+                                   "mass": float(mass), "mass_error_upper": checks["mass_error"],
                                    "maximum_negative_weight": checks["negative"],
                                    "maximum_weighted_gain_upper": gains, "within_tolerance": True},
-            "certificate": {"stationarity_error_upper": checks["stationarity"],
+            "certificate": {"mass_multiplier": float(dual), "independently_checked": True,
+                            "incentives": list(map(float, incentives)), "nonnegativity": list(map(float, prices)),
+                            "stationarity_error_upper": checks["stationarity"],
                             "objective_gap_abs_upper": checks["gap"], "dual_nonnegative": True,
                             "within_tolerance": True, "tolerance": TOL}}
 
@@ -169,7 +183,7 @@ def _annotation(work, cfg):
     request = {"game_id": game_id, "title": cfg["title"], "uogto_version": pg.UOGTO_VERSION,
                "uogto_revision": pg.UOGTO_PINNED_REVISION, "epistemic_class": "modelled_scenario",
                "payoff_semantics": "interval_bounded_credal_hull_not_point_arpu", "players": players}
-    doc = _rust(work, "io", request)
+    doc = wire.exchange(work, "annotate", request)
     pg.require(doc["@context"] == {"uogto": NAMESPACE, "paignia": "https://github.com/edithatogo/paignia#",
                                     "dcterms": "http://purl.org/dc/terms/"}
                and doc["@id"] == game_id and doc["dcterms:title"] == request["title"]
@@ -187,9 +201,9 @@ def _annotation(work, cfg):
     return doc
 
 
-def native_games(paignia, uogto, presets, grid):
-    """Use exact commit objects in a temporary Cargo workspace. Never modify the providers."""
-    pg.require(type(grid) is int and 1 <= grid <= pg.MAX_GRID_DIVISIONS, "invalid grid_divisions")
+@contextmanager
+def workspace(paignia, uogto):
+    """Use pinned Git objects and a private Cargo workspace. Leave both providers unchanged."""
     root = _pinned(paignia, pg.PAIGNIA_PINNED_REVISION)
     ontology = _pinned(uogto, pg.UOGTO_PINNED_REVISION)
     core = subprocess.check_output(["git", "show", f"{pg.UOGTO_PINNED_REVISION}:{CORE}"], cwd=ontology)
@@ -197,22 +211,43 @@ def native_games(paignia, uogto, presets, grid):
     archive = subprocess.check_output(["git", "archive", "--format=tar", pg.PAIGNIA_PINNED_REVISION,
                                        "Cargo.toml", "Cargo.lock", "crates/paignia-core",
                                        "crates/paignia-solve", "crates/paignia-io"], cwd=root)
-    result = {}
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         with tarfile.open(fileobj=io.BytesIO(archive)) as tree:
             tree.extractall(work, filter="data")
+        for name, expected in (("Cargo.lock", "9a1b93c9ff3bf531f3a80d5f4d6604a451268f883ab0201f9f1d034b1b75bf47"),
+                               ("crates/paignia-io/Cargo.lock",
+                                "f08fee50cbe39f6198ec04b582dc3e08fc1514c5d6e609f6c15c12b6c74dfaa4")):
+            pg.require(hashlib.sha256((work / name).read_bytes()).hexdigest() == expected,
+                       "Paignia dependency lock changed")
         for crate in ("solve", "io"):
             directory = work / f"crates/paignia-{crate}/examples"
             directory.mkdir(exist_ok=True)
             with (directory / f"dhe_{crate}.rs").open("xb") as dest:
                 dest.write(Path(__file__).with_name(f"paignia_{crate}.rs").read_bytes())
+        yield work
+
+
+def enclose(work, vertices, grid):
+    def ratios(matrix):
+        return [[list(Fraction(str(x)).as_integer_ratio()) for x in row] for row in matrix]
+
+    hull = [{key: ratios(v[key]) for key in ("row_payoffs", "column_payoffs")} for v in vertices]
+    request = dict(operation="enclose", grid=grid, vertices=hull)
+    return _enclosure(wire.exchange(work, "enclose", request), {"hull_vertices": vertices}, grid)
+
+
+def optimize(work, game, objective):
+    request = dict(operation="optimize", game=game, objective=objective)
+    return _equilibrium(wire.exchange(work, "optimize", request), game, objective)
+
+
+def native_games(paignia, uogto, presets, grid):
+    pg.require(type(grid) is int and 1 <= grid <= pg.MAX_GRID_DIVISIONS, "invalid grid_divisions")
+    result = {}
+    with workspace(paignia, uogto) as work:
         for gid, cfg in sorted(presets.items()):
-            def ratios(matrix):
-                return [[Fraction(str(x)).as_integer_ratio() for x in row] for row in matrix]
-            vertices = [{side: ratios(v[side]) for side in ("row_payoffs", "column_payoffs")}
-                        for v in cfg["hull_vertices"]]
-            game = cfg["representative_ce_game"]
-            data = _rust(work, "solve", {"grid": grid, "vertices": vertices, "representative": game})
-            result[gid] = _enclosure(data, cfg, grid), _equilibrium(data, game), _annotation(work, cfg)
+            bounds = enclose(work, cfg["hull_vertices"], grid)
+            decision = optimize(work, cfg["representative_ce_game"], "social_welfare")
+            result[gid] = bounds, decision, _annotation(work, cfg)
     return result

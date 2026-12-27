@@ -16,8 +16,6 @@ cargo fetch --locked --manifest-path "$PAIGNIA/crates/paignia-io/Cargo.toml"
 export CARGO_TARGET_DIR="$OUT/provider-build" CARGO_NET_OFFLINE=true
 .venv/bin/python -I -B frontier/paignia_credal_cofunding.py --offline \
   --paignia-root "$PAIGNIA" --uogto-root "$UOGTO" --output "$OUT/games.json"
-.venv/bin/python -I -B tests/verify_track20_paignia_consumer.py \
-  --paignia-root "$PAIGNIA" --uogto-root "$UOGTO" > "$OUT/parity.json"
 ```
 
 Both paths are required for the opt-in route. The adapter uses committed
@@ -32,7 +30,7 @@ use rational endpoints. The representative social-welfare optima use
 Clarabel. Native results retain raw weights, including small negative
 residuals within the certified tolerance of 1e-8. They carry a null
 `joint_distribution_exact` and the provider certificate. The comparison
-checks three grids (1, 7 and 32), every enclosure field, each weight, the
+checks four grids (1, 7, 16 and 32), every enclosure field, each weight, the
 objective and the correspondence of named players and actions.
 
 The Paignia exporter uses the [UOGTO 1.1.0 core](https://github.com/edithatogo/UOGTO/blob/846d6c3fd31d4630a4da2a0295b9bcba8b345e49/ontologies/core/uogto-core.ttl)
@@ -42,3 +40,66 @@ label is absent from the pinned core declarations. Keep the native
 annotation distinct from the legacy JSON-LD shape. The parity test checks
 identities and serialization only. No ontology entailment, real commercial
 costs, causal effects, CARE approval or release is asserted.
+
+## Typed game exchange
+
+Use the [locked consumer dependencies](../requirements-contracts.txt)
+and [Arrow version](../requirements-outcomes.txt) with Python 3.15.1.
+Keep the two source checkouts and the historical control outside this repository.
+The [versioned manifest](../frontier/paignia-exchange.schema.json)
+binds each of the three operations to its provider revisions, the request,
+the response payload and the uncompressed Arrow IPC bytes. Each frame
+begins with a canonical JSON line. The [reader](../frontier/provider_ipc.py)
+requires one record batch and a complete stream. It uses signed 64-bit
+integers for rational components, binary64 for floating-point inputs,
+and separate columns for text, booleans, lengths and names. There are no
+real games or measured Australian costs in these frames.
+
+The [bridge](../frontier/paignia_exchange.py) reads the typed message
+and calls the Rust examples over JSON. Enclosure inputs are numerator
+and denominator pairs. The optimization example uses unsigned integer
+words for binary64 payoffs to avoid decimal parsing changes. The annotation
+example keeps the existing string fields. The verification driver replays
+each of the 24 requests directly against the same Rust examples with a
+separate input encoder and compares every response. This checks transport.
+The independent check of the numerical results uses the historical solver,
+the corner equilibria and exact arithmetic on all submitted doubles.
+Both dependency locks and the ontology core must match their reviewed hashes.
+
+## Frozen reference
+
+Set `REFERENCE` to a separate checkout at
+[#185](https://github.com/edithatogo/digitalequity/tree/6a6a79557f8afec96f767b72a4449ddbe2ab8a2e).
+Run from the current consumer root after the provisioning steps above.
+
+```sh
+set -eu
+py=.venv/bin/python
+test "$("$py" --version)" = "Python 3.15.1"
+test "$(git -C "$REFERENCE" rev-parse HEAD)" = "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"
+source_file="$REFERENCE/frontier/paignia_credal_cofunding.py"
+echo '6112b06362c45e7a5f13e727250978936256024d5e41e68915ed69e248effee5  '"$source_file" | sha256sum --check
+export DHE_PAIGNIA_REFERENCE_ROOT="$REFERENCE"
+export DHE_PAIGNIA_REFERENCES="$OUT/paignia-control"
+mkdir "$DHE_PAIGNIA_REFERENCES"
+for grid in 1 7 16 32; do
+  "$py" -I -B "$source_file" --offline --grid-divisions "$grid" --output "$DHE_PAIGNIA_REFERENCES/$grid.json"
+done
+"$py" -I -B tests/test_track19_paignia_cofunding.py
+"$py" -I -B tests/verify_track20_paignia_consumer.py \
+  --paignia-root "$PAIGNIA" --uogto-root "$UOGTO" > "$OUT/parity.json"
+```
+
+The driver requires byte equality between these controls and the earlier
+default route. Each native CLI result must reproduce the in-process
+native result exactly. The driver reruns the frozen native consumer on
+all four grids. Removing the new multipliers, the verification flag and
+four incentive diagnostics per game, then recomputing the replay digest,
+must reproduce the prior native bytes. The driver checks all four incentive inequalities,
+nonnegative dual multipliers, stationarity and the objective gap. Neither
+feasibility nor a small gap alone establishes equality with the controls.
+Conditional gains are reported only for a positive recommendation mass
+with no negative weight in its support. The four weighted constraints
+always use the raw provider weights.
+The job retains the comparison and logs, including all four control
+digests. The generated game files stay in the temporary workspace.
