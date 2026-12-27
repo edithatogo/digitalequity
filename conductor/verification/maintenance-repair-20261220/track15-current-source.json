@@ -97,7 +97,7 @@
     "tests/test_hospital_workforce.py": "8c88cf67d27a8b96efc757031e0cdf1b5af5286721fb330cb785b479ac51c131",
     "tests/test_jasper_asset.py": "d63c6a8dbc5c419730a74c257ca7b7f690d8b7543f853d72ab8f25a757159b1f",
     "tests/test_jasper_catalogue.py": "eb40d24dac462d6c09e5bf0b0195b7e06d813d4e713da2c6d4b562104d2deb70",
-    "tests/test_jasper_rainfall.py": "f450ce8f00efb1b5695ee349c90cf2169ed030a70269fd6be689b76d80498bff",
+    "tests/test_jasper_rainfall.py": "fee82eb668102c74dd817baf2a314aec12bf4cf34299048db2c0b7a0cfcf8b22",
     "tests/test_prepare_medallion_registration.py": "440274087a559066da8a1cf3e47c64dc7b71aa7ec6c9e775ef49a2a405b9731c",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
     "tests/test_rfds_references.py": "284a47078d568ae47d282ad2df458eb9e9d981d9e7714abef77b443326e6a8c7",
