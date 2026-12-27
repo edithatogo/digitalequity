@@ -49,7 +49,10 @@
       "minimum": 1
     },
     "request_sha256": {
-      "const": "6c88cce1ed3436e11b2ec407ecf945c2476d3b6ab9a819bbd8017a0340a2abf3"
+      "enum": [
+        "6c88cce1ed3436e11b2ec407ecf945c2476d3b6ab9a819bbd8017a0340a2abf3",
+        "da0ea384417dd502d702e8021180dcc1e63d094209cb70c6b19c02ebe2470d43"
+      ]
     },
     "ipc_sha256": {
       "type": "string",
@@ -61,6 +64,9 @@
       "properties": {
         "direction": {
           "const": "request"
+        },
+        "request_sha256": {
+          "const": "6c88cce1ed3436e11b2ec407ecf945c2476d3b6ab9a819bbd8017a0340a2abf3"
         },
         "rows": {
           "const": 8
@@ -75,8 +81,40 @@
         "direction": {
           "const": "reply"
         },
+        "request_sha256": {
+          "const": "6c88cce1ed3436e11b2ec407ecf945c2476d3b6ab9a819bbd8017a0340a2abf3"
+        },
         "rows": {
           "const": 6
+        }
+      }
+    },
+    {
+      "properties": {
+        "direction": {
+          "const": "request"
+        },
+        "request_sha256": {
+          "const": "da0ea384417dd502d702e8021180dcc1e63d094209cb70c6b19c02ebe2470d43"
+        },
+        "rows": {
+          "const": 32
+        },
+        "ipc_sha256": {
+          "const": "da0ea384417dd502d702e8021180dcc1e63d094209cb70c6b19c02ebe2470d43"
+        }
+      }
+    },
+    {
+      "properties": {
+        "direction": {
+          "const": "reply"
+        },
+        "request_sha256": {
+          "const": "da0ea384417dd502d702e8021180dcc1e63d094209cb70c6b19c02ebe2470d43"
+        },
+        "rows": {
+          "const": 3
         }
       }
     }
