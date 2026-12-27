@@ -240,7 +240,7 @@ parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`.
 | TRACK-22-PR-3 | AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents & RFDS/QLD ED summaries | TRACK-16-PR-1, TRACK-19-PR-3 | in_progress · [plan](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) |
 | TRACK-23-PR-1 | `BYM2` spatial smoothing & SII/RII/Kakwani/Oaxaca–Blinder decomposition | TRACK-21-PR-2, TRACK-22-PR-2 | in_progress · [synthetic spatial comparison](../docs/spatial-equity.md) · source gates open |
 | TRACK-23-PR-2 | Continuous-dose & staggered DiD with spatial spillovers & HonestDiD/Manski | TRACK-17-PR-3, TRACK-22-PR-1, TRACK-22-PR-2 | in_progress · [synthetic dose comparison](../docs/shutdown-dose.md) · actual exposure and service history unavailable |
-| TRACK-23-PR-3 | `N-k` network percolation & dynamic/minimax-regret VOI (`paignia`→`voiage`) | TRACK-19-PR-2, TRACK-22-PR-3 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |
+| TRACK-23-PR-3 | `N-k` network percolation & dynamic/minimax-regret VOI (`paignia`→`voiage`) | TRACK-19-PR-2, TRACK-22-PR-3 | in_progress · [synthetic failure times](../docs/timed-access.md) · observed histories and reliability inputs required |
 
 ## Research execution and optional graph: Tracks 25–26
 
