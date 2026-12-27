@@ -262,6 +262,12 @@ and denominator holds remain, so Track 09 is not eligible for archive.
 - [x] Clarify hospital and ACCHS coverage within existing facility acceptance.
   Organisation identity is not premise identity; registration, employment,
   capacity and utilisation remain distinct.
+- [~] Check the four [public hospital workforce locations](../../../docs/archive-packet-checks.md#public-hospital-workforce)
+  from the earlier review through trusted manual main. Observe response
+  identities and format indicators only. The workforce page contains
+  conflicting nurse FTE statements. Neither can be resolved from
+  file availability. Keep the workbook, its terms and the applicable
+  reporting levels under separate review.
 - [!] Acquire and retain current original OSR and hospital workforce tables,
   inspect embedded terms and independently reproduce source values.
   Browser/executor failures prevented this; no new admission is claimed.

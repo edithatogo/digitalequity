@@ -478,6 +478,39 @@ from a regional rate. To withdraw, remove this selector, its reference
 check and its tests, then restore the previous live bindings. Preserve
 all historical decisions.
 
+## Public hospital workforce
+
+Choose `aihw-hospital-resources` on trusted manual main. The
+[earlier hospital review](../conductor/verification/track-09-source-followup-20261220/README.md#hospital-workforce-and-outcome-sources)
+found conflicting nurse FTE statements. The original workbook request
+returned HTTP 403. No reviewed body hashes are available for the four
+candidate locations in this screen.
+
+The [reader](../tools/verify_hospital_workforce.py) takes the four
+addresses from the SHA-256-pinned [research record](../conductor/verification/track-09-source-followup-20261220/workforce-research.json).
+Check the copyright page, hospital workforce page, technical appendix
+and 2024–25 NPHED workbook in order. Each public location has its own
+result, including when an earlier request fails. Requests use direct
+HTTPS without credentials or redirects. The response bounds are 4 MiB
+for each web page, 16 MiB for the PDF and 32 MiB for the workbook.
+
+A successful observation requires four distinct SHA-256 values from
+complete HTTP 200 responses and the expected format indicators. Check
+publisher and topic words in the HTML and reject common error messages.
+Check the PDF header and terminator and the XLSX member names. No worksheet or PDF text is read. Temporary
+responses are discarded. The receipt retains status, length and
+fingerprints when available. It omits URLs, response bodies, headers
+and diagnostic text. Every reference is still unqualified, even if
+two runs agree.
+
+Do not resolve the workforce discrepancy from these checks. Obtain the
+original workbook and its release-specific terms in approved storage.
+Inspect the notes and independently verify the cells, units and reporting
+level before analysis. Establishment, network and state reporting cannot
+establish the staff at a particular site. To withdraw the check, revert
+the manual option, reader, tests, documentation and current source pins
+together. Keep the historical failure and the two source statements.
+
 ## Medicare processing months
 
 Track 22 PR 2 asks whether the
