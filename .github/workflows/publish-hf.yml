@@ -20,6 +20,7 @@ on:
       - 'tools/ed_activity.py'
       - 'tools/edition_bytes.py'
       - 'conductor/verification/track22-ed-files-20261226/decision.json'
+      - 'conductor/verification/track22-ed-layouts-20261227/decision.json'
       - 'requirements-description.txt'
       - 'conductor/verification/track22-ed-labels-20261226/decision.json'
       - 'tools/mbs_modality_support.py'
