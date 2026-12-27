@@ -85,6 +85,10 @@ Status: **in_progress** (public-data-first, Australia-only).
   Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
   for the Jasper quarter and three comparison periods first. Keep
   attendance estimates and calibration on hold.
+  - [~] Verify [Brisbane calendar-day bounds](../../../docs/jasper-rainfall.md)
+    with synthetic daily rain totals at a single station. Keep the
+    original data, terms, AWS identity, instrument history, observation
+    time, quality convention and site continuity unverified.
   - [!] Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)
     against the frozen primary and technical control windows. Keep missing
     imagery, pixel support, flood extent and calibration distinct.
