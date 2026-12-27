@@ -40,10 +40,15 @@ class Guide(HTMLParser):
              "textarea", "noembed", "noframes", "xmp", "svg", "canvas"}
     void = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
             "param", "source", "track", "wbr"}
-    inline = {"a", "b", "i", "strong", "u", "s", "span", "small", "mark", "em", "code",
-              "abbr", "bdi", "bdo", "cite", "del", "ins", "kbd", "q", "sub", "sup",
-              "time", "var", "wbr"}
     titles = {"h1", "h2", "h3", "h4", "h5", "h6"}
+    inline = set("a abbr b bdi bdo big cite code data del dfn em font i ins kbd label mark nobr "
+                 "output q rb rp rt rtc ruby s samp small span strike strong sub sup time tt u var wbr".split())
+    blocks = titles | void | set(
+        "address article audio blockquote button caption center colgroup datalist dd details dialog dir "
+        "div dl dt fieldset figcaption figure form header hgroup legend li main map menu meter object ol "
+        "optgroup option p picture pre progress search section select summary table tbody td tfoot th "
+        "thead tr ul video".split()) | {"nav", "footer", "aside"}
+    roots = {"html", "body", "head", "title"}
 
     def __init__(self):
         super().__init__()
@@ -60,42 +65,56 @@ class Guide(HTMLParser):
             self.runs.append("".join(self.fragments))
             self.fragments.clear()
 
+    def handle_decl(self, decl):
+        if self.seen or decl.strip().casefold() != "doctype html":
+            raise ValueError("unexpected document declaration")
+        self.seen.add("doctype")
+
     def handle_startendtag(self, tag, attrs):
         if tag not in self.void and not (tag == "svg" or "svg" in self.stack):
             raise ValueError("ambiguous self-closing element")
-        if tag not in self.inline:
-            self.flush()
+        self.handle_starttag(tag, attrs)
+        if tag not in self.void:
+            self.handle_endtag(tag)
 
     def handle_starttag(self, tag, attrs):
-        if len(self.stack) > 128:
+        if len(self.stack) >= 128:
             raise ValueError("excessive nesting")
-        if tag not in self.inline:
-            self.flush()
-        if tag in ("html", "head", "body"):
-            parent = [] if tag == "html" else ["html"]
-            if self.stack != parent or tag in self.seen or ("body" in self.seen and tag == "head"):
+        if tag == "title" and "svg" in self.stack:
+            self.stack.append(tag)
+            return
+        if tag in self.roots:
+            parent = {"html": [], "head": ["html"], "body": ["html"], "title": ["html", "head"]}
+            if self.stack != parent[tag] or tag in self.seen or ("body" in self.seen and tag == "head"):
                 raise ValueError("ambiguous guide structure")
             self.seen.add(tag)
-        if self.titles.intersection(self.stack) and tag not in self.inline | self.void:
+        elif len(self.stack) < 2 or "title" in self.stack:
+            raise ValueError("element outside head or body")
+        if self.titles.intersection(self.stack) and tag not in self.inline:
             raise ValueError("nested heading or block in a heading")
         if tag == "a" and "a" in self.stack:
             raise ValueError("nested link")
-        if "body" in self.stack and not self.inert.intersection(self.stack):
-            if tag == "h1":
-                self.headings.append([])
-            if tag == "a" and not self.titles.intersection(self.stack) and "title" not in self.stack:
-                links = [v for k, v in attrs if k == "href"]
-                if len(links) > 1:
-                    raise ValueError("ambiguous link")
-                if links and links[0] in (LICENCE, LICENCE+"deed.en", LICENCE+"legalcode.en"):
-                    self.licence = True
+        if not self.inert.intersection(self.stack):
+            if tag in self.blocks and tag not in self.inline:
+                self.flush()
+            elif tag not in self.inline | self.inert | self.roots:
+                raise ValueError("unsupported element")
+            if "body" in self.stack:
+                if tag == "h1":
+                    self.headings.append([])
+                if tag == "a" and not self.titles.intersection(self.stack):
+                    links = [v for k, v in attrs if k == "href"]
+                    if len(links) > 1:
+                        raise ValueError("ambiguous link")
+                    if links and links[0] in (LICENCE, LICENCE+"deed.en", LICENCE+"legalcode.en"):
+                        self.licence = True
         if tag not in self.void:
             self.stack.append(tag)
 
     def handle_endtag(self, tag):
         if not self.stack or self.stack.pop() != tag:
             raise ValueError("unbalanced guide")
-        if tag not in self.inline:
+        if tag in self.blocks and not self.inert.intersection(self.stack):
             self.flush()
 
     def handle_data(self, data):
@@ -108,31 +127,41 @@ class Guide(HTMLParser):
                 self.headings[-1].append(data)
             else:
                 self.fragments.append(data)
+        elif data.strip():
+            raise ValueError("text outside document body or title")
 
 
+HTTP_ERROR = r"[45]\d\d"
 ERROR = re.compile(
     r"\b(?:access (?:denied|blocked|restricted)|permission denied|request (?:blocked|denied|rejected)|"
-    r"page (?:not found|unavailable)|forbidden|attention required|are you a robot|"
+    r"page (?:not found|unavailable)|forbidden|unauthori[sz]ed|attention required|are you a robot|"
     r"(?:verify|confirm) (?:that )?you (?:are|re) (?:a )?human|just a moment|"
-    r"checking your browser|security check|captcha|bad gateway|service (?:temporarily )?unavailable|"
-    r"too many requests|gateway time.?out|internal server error|enable javascript|javascript is required|"
-    r"(?:error |http )?(?:401|403|404|429|500|502|503|504) (?:error|forbidden|not found))\b")
+    r"checking your browser|security check|captcha|bad gateway|(?:service )?temporarily unavailable|"
+    r"service unavailable|too many requests|gateway time ?out|internal server error|"
+    r"enable javascript|javascript is required|"
+    rf"(?:error|http) {HTTP_ERROR}|{HTTP_ERROR} (?:error|not found|not implemented|bad request))\b")
+
+
+def error_page(title, runs):
+    # Screen combined blocks for errors, while keeping separate literal blocks for product terms.
+    blocks = [re.sub(r"[\W_]+", " ", s.casefold()).strip() for s in [title, *runs]]
+    return (re.search(rf"\b(?:{HTTP_ERROR}|not found)\b", blocks[0])
+            or any(re.fullmatch(HTTP_ERROR, s) for s in blocks)
+            or ERROR.search(" ".join(filter(None, blocks))))
 
 
 def screen(raw):
     page = Guide()
     page.feed(raw.decode("utf-8-sig"))
     page.close()
+    page.flush()
     if page.stack or "body" not in page.seen or len(page.headings) != 1:
         raise ValueError("expected a complete guide with one heading")
     label = re.sub(r"\W+", " ", "".join(page.headings[0]).casefold()).strip()
     if not re.fullmatch(TITLE, label):
         raise ValueError("different product heading")
     text = [" ".join(s.casefold().split()) for s in page.runs]
-    label_text = " ".join("".join(page.title).casefold().split())
-    if (ERROR.search(" ".join([label_text, *text]))
-            or any(re.fullmatch(r"(?:(?:error|http) )?(?:401|403|404|429|500|502|503|504)", s)
-                   for s in [label_text, *text])):
+    if error_page("".join(page.title), text):
         raise ValueError("error page or challenge")
     return dict(licence_link=page.licence, **{k: any(re.search(v, s) for s in text)
                                            for k, v in MARKERS.items()})

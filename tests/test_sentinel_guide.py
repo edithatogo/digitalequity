@@ -57,7 +57,9 @@ class GuideTests(unittest.TestCase):
         self.assertFalse(any(v for k, v in guide.screen(neg).items() if k != "licence_link"))
 
     def test_inline_formatting_preserves_words_and_blocks_separate_fields(self):
-        for tag in (b"span", b"em", b"b", b"strong", b"i", b"small", b"mark", b"abbr", b"u", b"code"):
+        for tag in (b"span", b"em", b"b", b"strong", b"i", b"small", b"mark", b"abbr", b"u", b"code",
+                    b"data", b"dfn", b"samp", b"ruby", b"output", b"label", b"font", b"big", b"tt",
+                    b"time", b"bdi", b"del", b"ins", b"strike", b"s", b"bdo", b"kbd", b"var", b"cite"):
             with self.subTest(tag=tag):
                 def wrap(part):
                     return b"<"+tag+b">"+part+b"</"+tag+b">"
@@ -77,6 +79,53 @@ class GuideTests(unittest.TestCase):
             self.assertEqual(sum(guide.screen(PAGE.replace(CONTENT, data)).values()), 1)
         comment = b"Bi<!-- -->daily 1<!-- -->10 m 14 March 2023<!-- -->0"
         self.assertEqual(sum(guide.screen(PAGE.replace(CONTENT, comment)).values()), 1)
+
+    def test_unsupported_structure_and_ambiguous_headings_are_refused(self):
+        for prefix, suffix in [(b"<p>Access denied</p>", b""), (b"", b"unexpected"),
+                               (b"", b"<p>Access denied</p>"), (b"<br/>", b""), (b"", b"<hr>")]:
+            with self.subTest(prefix=prefix, suffix=suffix), self.assertRaises(ValueError):
+                guide.screen(prefix + PAGE + suffix)
+        for marker in (b"<hr/>", b"<hr>", b"<br>", b"<img/>", b"<x-unknown></x-unknown>"):
+            with self.subTest(marker=marker), self.assertRaises(ValueError):
+                guide.screen(PAGE.replace(b"Sentinel", b"Sent"+marker+b"inel"))
+        for bad in (b"<extra>daily</extra>", b"<title>daily</title>", b"<plaintext>daily</plaintext>"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                guide.screen(PAGE.replace(CONTENT, bad))
+        for marker in (b"", b"<!-- comment -->", b"<wbr/>", b"<wbr>", b"<script>test</script>"):
+            with self.subTest(marker=marker):
+                body = b"<p>Bi"+marker+b"daily 1"+marker+b"10 m</p>"
+                self.assertEqual(sum(guide.screen(PAGE.replace(CONTENT, body)).values()), 1)
+        self.assertEqual(guide.screen(b"<!doctype html>\n"+PAGE+b"<!-- footer -->\n"), guide.screen(PAGE))
+
+    def test_inert_illustration_is_not_a_second_document_title(self):
+        svg = (b'<svg><title>Access denied</title><path d="M0 0"/>'
+               b"<text>Daily</text>"+LINK+b"</svg>")
+        self.assertFalse(any(guide.screen(PAGE.replace(CONTENT+LINK, svg)).values()))
+        for marker in (b"<!doctype html>", b"<!DOCTYPE html>"):
+            with self.subTest(marker=marker), self.assertRaises(ValueError):
+                guide.screen(PAGE + marker)
+        for s in ("Not Found", "404 | DEA", "HTTP 401", "Access denied | 403",
+                  "Cloudflare | Page Not Found", "404: This page could not be found"):
+            head = b"<head><title>"+s.encode()+b"</title></head>"
+            with self.subTest(s=s), self.assertRaises(ValueError):
+                guide.screen(PAGE.replace(b"<body>", head+b"<body>"))
+
+    def test_normalise_error_punctuation_without_changing_indicators(self):
+        for s in ("Verify you're human", "Verify you’re human", "Confirm you’re a human",
+                  "404 | Not Found", "Error 404 - Not Found", "404: Not Found", "Error 404 — Not found",
+                  "401 Unauthorized", "501 Not Implemented", "HTTP 429", "404 - error", "Error 404",
+                  "403: Access Denied", "Access … blocked", "503 - temporarily unavailable"):
+            marker = s.encode()
+            pages = (PAGE.replace(b"<body>", b"<head><title>"+marker+b"</title></head><body>"),
+                     PAGE.replace(CONTENT, CONTENT+b"<p>"+marker+b"</p>"))
+            for i, raw in enumerate(pages):
+                with self.subTest(message=s, position=i), self.assertRaises(ValueError):
+                    guide.screen(raw)
+        for gap in (b"", b" ", b"\n", b"&nbsp;", b" \n\t "):
+            with self.subTest(gap=gap), self.assertRaises(ValueError):
+                guide.screen(PAGE.replace(CONTENT, CONTENT+b"<div>Access</div>"+gap+b"<div>denied</div>"))
+        clean = PAGE.replace(CONTENT, b"<p>14. March, 2023. 0.10 m. Unknown: accuracy.</p>")
+        self.assertEqual(sum(guide.screen(clean).values()), 1)
 
     def test_ambiguous_title_link_or_error_page_cannot_establish_support(self):
         bad = [PAGE.replace(b"Sentinel-2", b"Sentinel-<h2>2</h2>"),
