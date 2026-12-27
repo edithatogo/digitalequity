@@ -120,7 +120,10 @@ source, CARE and publication gates.
 The [registration helper](../tools/prepare_medallion_registration.py)
 can check a saved Parquet batch before any catalogue decision. Keep
 the approved source tree and the complete saved output in separate,
-unchanging directories outside Git. Obtain the exact batch SHA-256
+unchanging directories outside Git. The check rejects symlinks and then
+resolves both directories before comparing them. Neither directory can
+contain the other, even under alternate Linux path spellings.
+Obtain the exact batch SHA-256
 and the original top-level receipt SHA-256 from independent review.
 Computing either pin from the directory under inspection would lose
 evidence of a substitution.

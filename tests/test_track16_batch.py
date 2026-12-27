@@ -360,14 +360,44 @@ class BatchTests(unittest.TestCase):
         with self.assertRaises((ValueError, FileNotFoundError)):
             self.check_saved()
 
-    def test_summary_only_and_overlapping_locations_are_refused(self):
+    def test_summary_only_is_refused(self):
         self.retain(parquet=False)
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "a physical batch is required"):
             self.check_saved()
-        with self.assertRaises(ValueError):
-            self.check_saved(base=self.root)
-        with self.assertRaises(ValueError):
-            self.check_saved(base=self.root.parent)
+
+    def test_nested_saved_parquet_requires_disjoint_roots(self):
+        self.plan["jobs"] = self.plan["jobs"][:1]
+        self.retain()
+        self.assertEqual(self.check_saved()["table_count"], 1)
+        nested = self.output.rename(self.root / "saved")
+        sources = [self.root]
+        if sys.platform.startswith("linux"):
+            # Two leading slashes on Linux name the same directory, but
+            # pathlib preserves the different lexical anchor.
+            sources.append(Path("/" + str(self.root)))
+            self.assertTrue(sources[-1].samefile(self.root))
+        for source in sources:
+            for saved in (source, source.parent, nested):
+                with self.subTest(source=source, saved=saved), self.assertRaisesRegex(
+                        ValueError, "disjoint external roots required"):
+                    registration.check_retained_batch(source, "batch.json", self.pin,
+                                                      saved, self.proof)
+
+    def test_nested_source_rejected_before_replay(self):
+        self.plan["jobs"] = self.plan["jobs"][:1]
+        self.retain()
+        saved_roots = [self.output]
+        if sys.platform.startswith("linux"):
+            saved_roots.append(Path("/" + str(self.output)))
+            self.assertTrue(saved_roots[-1].samefile(self.output))
+        for saved in saved_roots:
+            self.assertEqual(self.check_saved(base=saved)["table_count"], 1)
+        source = self.root.rename(self.output / "nested")
+        for saved in saved_roots:
+            with self.subTest(saved=saved), self.assertRaisesRegex(
+                    ValueError, "disjoint external roots required"):
+                registration.check_retained_batch(source, "batch.json", self.pin, saved,
+                                                  self.proof)
 
     def test_retained_public_class_requires_trusted_manual_main(self):
         # Only the execution labels vary. The inputs are the same three inventions.

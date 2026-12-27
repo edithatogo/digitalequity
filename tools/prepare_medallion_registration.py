@@ -388,8 +388,12 @@ def check_retained_batch(source_root, batch_path, batch_sha256, retained, receip
     from tools import track16_batch as batch
 
     source_root, retained = batch.external(source_root), batch.external(retained)
-    require(source_root.is_dir() and retained.is_dir()
-            and not source_root.is_relative_to(retained)
+    require(source_root.is_dir() and retained.is_dir(), "two existing directories required")
+    # Keep external's symlink and traversal checks before canonicalisation.
+    # Compare and reuse the same physical directory names throughout.
+    source_root = source_root.resolve(strict=True)
+    retained = retained.resolve(strict=True)
+    require(not source_root.is_relative_to(retained)
             and not retained.is_relative_to(source_root), "disjoint external roots required")
     files = adapter.Files()
     # Pin the plan before following any links. A public plan requires the

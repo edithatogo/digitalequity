@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "8e0a3cb44fc7eadcf9c0b9b6bc2d2257db4b9dbedf65073fe27523c7129e1e9f",
+    ".github/opengrep-reviewed-findings.json": "164896cc7b8494ab207700b0bc0a8fb287de2ebffbc256e14e987f569523d32e",
     ".github/workflows/publish-hf.yml": "7e13adbae23dc4937cc1dbbb989b2c53f753faca3f7de7484c08ceaac82155e5",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "ca0ad036e949b22f871e337deffe97bb216095646749b747df34218372256233",
@@ -137,7 +137,7 @@
     "tests/test_study05.py": "92787364df859fdb4d8bfbddf2ece278cdf8e66ae69c1e6a9264621a2a74f477",
     "tests/test_study06.py": "d2a493adec789d4b38e83a94a9985ecf532b8234b1b9be7b21e49024f9be4178",
     "tests/test_temporal_graph.py": "96e80aac378b8a96c35d833fd35859252f5a4891b17925a60b638a632ab79bbc",
-    "tests/test_track16_batch.py": "5fbc595a3344cbb4f090148478bd6748d3eb9560236b20a66ad0339b2ffe11bd",
+    "tests/test_track16_batch.py": "86b0ad1418a5417075bbab2c6953ebcc42286f6755ed3f83e17338b2041d62cb",
     "tests/test_track16_broadband_uomo_barriers.py": "cfeb9a6a8a09bdb12e7caf6365c83a0b4b442653d111fb1f113a753c6c3070a4",
     "tests/test_track17_dapane_pr2a.py": "0a51bfbec4dbd5235c82bcbe0eacc08199028228b7468e9dba241a711798d434",
     "tests/test_track17_quasi_experimental.py": "8de5a88d05c58de2cd564814749be6d59f78bb226b136784bacff2418f53c352",
@@ -214,7 +214,7 @@
     "tools/jasper_rainfall.py": "83c3708f7880a18015b04b09d370c7b9b8ad67872ce9fb3088dbbd53bd98b70f",
     "tools/medallion_python.py": "50a4a373aa2dad5d66c6ac866a5069e7d7a2a6007236a4fcc342029f4ad2dfa0",
     "tools/native_support.py": "05ad512d633e799bc09d4132a2e772f936d8df49e3865a1454c54037f15e1eba",
-    "tools/prepare_medallion_registration.py": "d865f90a3c18f0a743984e4b56b24376d2d701a7d622af378600ff5594028c27",
+    "tools/prepare_medallion_registration.py": "b935698f0a82f18becbd17590c47bd52c869cfdc00a83ee3a823f3e85f3d7cdf",
     "tools/study01_health.py": "4bcaff62f3e0bddae53c3094c3c8ec833ae144f638058e53331b9a0125adc691",
     "tools/study01_support.py": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe",
     "tools/study02_joint_barriers.py": "52efcc1cf54a1d3307739ba850531860c35f74cf9e0d09a4951e1e5da93fd059",
