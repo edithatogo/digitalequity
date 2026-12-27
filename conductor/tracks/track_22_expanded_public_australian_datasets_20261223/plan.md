@@ -94,9 +94,16 @@ Status: **in_progress** (public-data-first, Australia-only).
     [Both runs](../../verification/track22-sentinel-guide-20261227/README.md)
     matched the legal code and received the same response. Neither
     established the identity of the guide. Retain the two failures.
-    - [~] Diagnose [that exact page](../../../docs/archive-packet-checks.md#sentinel-guide-readback)
+    - [x] Diagnose [that exact page](../../../docs/archive-packet-checks.md#sentinel-guide-readback)
       with a separate HTML5 parser after rechecking the legal code.
+      [Both comparisons](../../verification/track22-sentinel-readback-20261227/README.md)
+      reproduced the structural refusal. A second reader found the
+      heading and a licence link after reporting 13 parse errors.
       Keep the original rule and every admission decision unchanged.
+  - [~] Verify [Brisbane calendar-day bounds](../../../docs/jasper-rainfall.md)
+    with synthetic daily rain totals at a single station. Keep the
+    original data, terms, AWS identity, instrument history, observation
+    time, quality convention and site continuity unverified.
   - [!] Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)
     against the frozen primary and technical control windows. Keep missing
     imagery, pixel support, flood extent and calibration distinct.
