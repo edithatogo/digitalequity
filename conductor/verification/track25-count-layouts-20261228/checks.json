@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-25-PR-2",
+  "date_brisbane": "2026-12-28",
+  "status": "in_progress",
+  "accepted": [
+    {
+      "pr": 317,
+      "base": "f3b03e09da104d468cdc34b5553de6c224239cb0",
+      "head": "6d0fb730fbafede152df304e0cc77fcb920e6553",
+      "tree": "e19fec6871b8197db324d88b86d928918b0743a6",
+      "test_merge": "fa8700b7faf0a864839cae40b10912669c379dee",
+      "main": "8051535ee13050dd63cbd8f252e2d82545c26697",
+      "merged_at": "2026-12-28T02:46:57Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 18,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-disclosure-20261228T024317Z",
+          "scope": "Methods",
+          "evidence": "Reproduced all 49,152 classifications, including 13,012 implied outside-FNQ targets, and the 144 pooled comparisons. The fixed margins and positive denominators justify the complements and exact shares. No disclosure approval.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T25-DISCLOSURE-EG-20261228-283",
+          "scope": "Evidence and governance",
+          "evidence": "Matched all 63 keys per scope and the digest by independent enumeration. Only headings are accepted. Small groups and unresolved targets still require separate review.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-283-024330",
+          "scope": "Reproducibility and integration",
+          "evidence": "Confirmed test and head trees, three pin updates and the exact digest across 4,096 layouts. Verified 26 support tests and 94 continuation and seven estimator checks. Rust analysis pending at review.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52211282120,
+          "job": 161455551233,
+          "checks_passed": 27,
+          "artifact_id": 18015059536,
+          "archive_bytes": 50703,
+          "archive_sha256": "451f106220fe84561c249245a10113ca2047d02b53b8309f5ffbe7a7da699273"
+        },
+        "continuation": {
+          "run": 52211282664,
+          "job": 161455553243,
+          "checks_passed": 94,
+          "artifact_id": 18017000964,
+          "archive_bytes": 75150,
+          "archive_sha256": "f55d999a8eda48b09b9d0f38e03999d74f3fa3456d781b74f423f755ad63a13d"
+        },
+        "estimator": {
+          "run": 52211282183,
+          "job": 161455551453,
+          "checks_passed": 7,
+          "artifact_id": 18014929583,
+          "archive_bytes": 5901,
+          "archive_sha256": "618305932431338dbbafec13d5fe04d094066dd3f7ad3c1ca9815c1fa1bf841a"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "2a7e334e419dae86e8eb302b71cd5169fb260208cfcc8235e7d16aa0ca1c1ac4",
+        "tests/test_study01_support.py": "eeadb29c6925b68be0516b65450688e1d38e17385baee9501801aa87195e65c8",
+        "tools/study01_health.py": "0d35337df5bbe6acc7de4692b33b2ada136b46ed4d165ffb471698b94cc4a55e"
+      },
+      "replay": {
+        "name": "support-replay",
+        "run": 52211282113,
+        "job": 161455551024,
+        "tests": 26,
+        "checkout": "fa8700b7faf0a864839cae40b10912669c379dee",
+        "artifact_id": 18016581374,
+        "archive_sha256": "423f896b3cb723da0a517ee73a2a06ab0b3cac4a46da844b8b5e67d6b69f88b1",
+        "files": 4,
+        "archive_bytes": 2343,
+        "local_zip_replay": true
+      }
+    }
+  ],
+  "superseded": [],
+  "invented_count_layouts": {
+    "direct": 16384,
+    "implied": 25812,
+    "open": 6956,
+    "layouts": 4096,
+    "indirect_outside": 13012,
+    "any_implied": 4060,
+    "digest": "129466102624e29f31962323f5423a559f5916e196a8753609f82b993e640db1"
+  },
+  "independent_controls": {
+    "pooled_contrasts": 144,
+    "complements": 8
+  },
+  "empirical_admission": false,
+  "publication_authorised": false,
+  "care_approval": false,
+  "disclosure_clearance": false,
+  "real_values_used": false,
+  "local_zip_replay": true
+}
