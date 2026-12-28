@@ -125,6 +125,83 @@ def paired(codes, areas, selected):
             "publication_authorised": False}
 
 
+# Layout review uses no observations. With each frame and its scoring
+# margin treated as known, a missing count and its available complement
+# have opposite directions. The sign has no effect on membership in a span.
+_COUNT_STRATA = {
+    "frame": (), "scored": (), "irsd_missing": (),
+    "H+S+": (True,), "H-S+": (True,), "either_missing": (True,),
+    "joint": (True,), "among_scored": (True,),
+    "H+S-": (False,), "H-S-": (False,),
+    "health_missing": (True, False),
+    "value.eligible": (True, False), "value.missing": (True, False),
+}
+_AREA_GROUPS = ("fnq", "outside_fnq")
+_COUNT_AXES = tuple((place, outcome, scored)
+                    for place in _AREA_GROUPS for outcome in OUTCOMES for scored in (True, False))
+
+
+def _layout_keys(entries, *, proposed):
+    scopes = ("fnq", "national") if proposed else (*_AREA_GROUPS, "national")
+    if type(entries) is not list or (not proposed and not entries):
+        raise ValueError("provide lists of layout keys with at least one review target")
+    seen = set()
+    for key in entries:
+        if type(key) is not tuple or len(key) != 3 or any(type(x) is not str for x in key):
+            raise ValueError("each entry must be a scope, outcome and field without a value")
+        scope, outcome, field = key
+        if (key in seen or scope not in scopes or outcome not in (*OUTCOMES, "all")
+                or field not in _COUNT_STRATA or (outcome == "all" and field.startswith("value."))):
+            raise ValueError("duplicate or unsupported Study 01 count key")
+        seen.add(key)
+    return seen
+
+
+def _count_residual(key, basis):
+    """Return the first independent direction, or None for a dependent row."""
+    scope, group, field = key
+    row = [Fraction((scope == "national" or scope == place)
+                    and (group == "all" or group == outcome)
+                    and scored in _COUNT_STRATA[field])
+           for place, outcome, scored in _COUNT_AXES]
+    for index in range(len(row)):
+        value = row[index]
+        if not value:
+            continue
+        if index not in basis:
+            return index, [x / value for x in row]
+        row = [a - value * b for a, b in zip(row, basis[index])]
+    return None
+
+
+def review_coverage_layout(proposed, targets):
+    """Flag exact linear exposure from Study 01 field names alone.
+
+    Combine every proposed and already visible field in one review.
+    This screen assumes exact shares and fixed frame and score margins.
+    Nonlinear, small-group and disclosure decisions remain with reviewers.
+    """
+    visible = _layout_keys(proposed, proposed=True)
+    protected = _layout_keys(targets, proposed=False)
+    basis = {}
+    for key in sorted(visible):
+        extra = _count_residual(key, basis)
+        if extra is not None:
+            index, row = extra
+            basis[index] = row
+    fixed, implied, unresolved = [], [], []
+    for key in sorted(protected - visible):
+        if not _COUNT_STRATA[key[2]]:
+            fixed.append(key)
+        elif _count_residual(key, basis) is None:
+            implied.append(key)
+        else:
+            unresolved.append(key)
+    return {"direct": sorted(visible & protected), "fixed": fixed,
+            "implied": implied, "unresolved": unresolved,
+            "scientific_admission": False, "publication_authorised": False}
+
+
 def _study_cells(rows):
     """Filter already validated health.read_source records, retaining source coordinates."""
     columns = frozenset(health.OBS_FIELDS)

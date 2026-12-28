@@ -70,6 +70,12 @@ terms snapshots, the locked ABS and ADII inputs, and approved source
 intake/readback receipts. Preserve FNQ-before-national execution and
 the separate source-rights and publication holds.
 
+- [~] Check [overlap across proposed count tables](../../../docs/study01-disclosure.md)
+  before disclosing any Study 01 values. Review nested geographies,
+  paired score groups, exact shares and totals across outcomes from
+  field names alone. Use invented layouts for verification. Preserve
+  the independent disclosure, rights and CARE decisions.
+
 - [!] The [original AIHW intake](https://github.com/edithatogo/digitalequity/actions/runs/51924994433/job/160540856703)
   and the [next-day repeat](../../verification/track25-observation-selection-20261227/README.md#health-source-check-on-27-december)
   each received four HTTP 403 responses. Both used the same request
