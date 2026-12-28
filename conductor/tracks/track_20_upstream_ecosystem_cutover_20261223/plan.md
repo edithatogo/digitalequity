@@ -101,6 +101,11 @@ passing interop parity receipt verified).
   - [x] Check the 603 schedules through typed Arrow IPC in both
     directions with versioned manifests. Preserve exact dispatch order
     and the earlier independent input and result fingerprints.
+  - [~] Check [competing failure times](../../../docs/kairos-risk-clocks.md)
+    through the pinned Kairos survival clock and scheduler. Exercise
+    pauses, ties and observation cutoffs on fixed thresholds. Verify
+    the Arrow result independently and keep timing evidence and
+    empirical hazard rates outside this comparison.
   [Household fitting](../../../docs/household-fitting.md) checks the local
   count margins, convergence and integer allocation before a provider
   comparison. Preserve distinct integerisation policies.
