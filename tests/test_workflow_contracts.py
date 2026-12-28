@@ -39,6 +39,8 @@ class ContinuationContractTests(unittest.TestCase):
         for name, jobs in workflows.items():
             path = verify.ROOT / ".github/workflows" / f"{name}.yml"
             flow = yaml.load(path.read_text(encoding="utf-8"), Loader=WorkflowLoader)
+            with self.subTest(workflow=name, trigger="toolchain"):
+                self.assertIn("rust-toolchain.toml", flow["on"]["pull_request"]["paths"])
             for job in jobs:
                 with self.subTest(workflow=name, job=job):
                     spec = flow["jobs"][job]
