@@ -87,6 +87,89 @@ coverage or ranking of the procedures. Case 114 has `a = 1/4`,
 interval also excludes zero. The outer interval error concerns the
 representation of the conditional decisions.
 
+## Does containment survive between ticks?
+
+No, in six of the 216 main designs. Consider case 66. The conditional
+rule accepts ticks −15 to 11. Every one is also in the conservative
+range of −15 to 15. But at **−15.75 ticks** the ideal conditional
+rule accepts and the conservative rule rejects. Their left endpoints
+are about −15.83132 and −15.67971 ticks respectively.
+
+The [independent calculation](../tests/conditional_ranges.py)
+applies both mathematical rules to the same synthetic coefficients.
+It reconstructs the original grid from their continuous boundaries.
+The provider reported only the integer decisions. These continuous
+ranges describe the ideal Gaussian calculation under the assumptions
+above. They do not extend the provider's reported output or measure
+coverage.
+
+| Conditional set relative to conservative interval | On the grid | Continuous |
+| --- | ---: | ---: |
+| Entirely inside | 102 | 96 |
+| Overlaps with neither containing the other | 108 | 114 |
+| Disjoint | 6 | 6 |
+
+Only cases 57, 66, 75, 84, 93 and 102 change classification.
+Cases 168, 177, 186, 195, 204 and 213 are disjoint on both readings.
+In case 168 the conservative ticks −31 to −1 sit in the gap between
+−47 to −33 and 8 to 10. The different assumptions of the two rules
+matter even with no rounding.
+
+The table excludes the four search-window controls. All four have
+one continuous conditional interval inside the conservative one.
+For 216 and 217 both intervals lie outside the search window.
+For 218 and 219 a boundary of the search window cuts each interval.
+No main design touches the limits of the window. All 102 gaps in
+the main designs are visible on the grid.
+
+### Counting the crossings
+
+Use eighths of a coefficient unit for this argument. Let `x` denote
+the final change in slope, `m` the curvature limit and `s` the standard
+deviation of the final change. Write `Q` for the standard normal upper
+tail. If a historical change exists, let `A` be the larger of its two
+signed standardised excesses and `t` its standard deviation.
+
+On either outer side the selected excess `w = (|x| − m)/s` grows
+with distance from the centre. Once it is positive and wins, each
+historical competitor contributes an affine lower bound with slope
+`−q/(1 − q) < 1` in `w`. The opposite sign contributes the constant
+`−m/s`. Their maximum `L` never exceeds `w`. On each piece,
+`log(Q(w)/Q(L))` has derivative `−h(w) + L′ h(L) < 0`, since the
+normal hazard `h` is positive and increasing. Indeed
+`h′(w) = h(w)(h(w) − w)` and `h(w)` is the conditional mean of a
+standard normal above `w`. The ratio starts at one for a positive
+tie, or at least one half just above zero, and tends to zero since
+every slope is below one. Each outer side therefore crosses 0.05 once.
+
+If there is no positive historical excess, the centre is accepted.
+Otherwise the historical score `A` wins centrally, so the numerator
+is fixed. The final signs give one increasing and one decreasing
+affine bound in `x`. If `q` is the correlation of the winning
+historical sign with the positive final sign, those lines meet at
+`x = q(m + sA)` with value `−m/s`. The opposite historical sign
+adds `−m/t`. Thus the lowest central ratio is
+`Q(A) / Q(max(−m/s, −m/t))`. It is one at the two outer ties.
+Only a minimum below 0.05 opens a gap, and that gap is unique.
+
+### Checking all 220 designs
+
+Floating-point searches only propose endpoints. Each of the 644
+conditional and 440 conservative crossings must change the decision
+within a bracket of width 10⁻⁸ ticks. Integer square roots bound
+the standard deviations. Rational arithmetic bounds the scores and
+selection constraints. The normal tail uses 48 decimal places with
+outward rounding, Machin's identity for π and 180 terms of the
+integrated exponential series. For arguments up to eight in absolute
+value the omitted terms decrease, so the first bounds the remainder.
+The check stops on unresolved signs or overlapping brackets.
+
+The [tests](../tests/test_track20_ranges.py) compare the design with
+the original schema, then reconstruct all 35,420 paired decisions
+and all conditional components. The [received comparison](../conductor/verification/track20-clocks-and-sets-20261228/checks.json)
+supplies the three expected digests. Its Stage A and scientific holds
+still apply.
+
 ## Reproduce the comparison
 
 Use the same clean provider checkout and the isolated, locked
@@ -95,6 +178,7 @@ Run from a committed checkout after provisioning.
 
 ```sh
 .venv/bin/python --version
+.venv/bin/python -I -B tests/test_track20_ranges.py -v
 .venv/bin/python -I -B tests/test_track20_conditional.py -v
 .venv/bin/python -I -B tests/verify_track20_conditional.py --offline \
   --provider-root "$MODERNDID" --provider-python "$PROVIDER_PYTHON"
