@@ -12,6 +12,11 @@ passing interop parity receipt verified).
   schemas and Arrow IPC or Parquet at each provider boundary.
   The six default calculations below cover method agreement and
   consumer-side tables only.
+  - [~] Check [provider manifest separation](../../../docs/provider-manifests.md)
+    across all registered local provider schemas. Verify the data
+    layers, promotion holds, version and IPC digest fields. Require
+    cross-schema rejection and keep external provider file contracts
+    and native command interfaces explicit.
   - [x] Exchange requests and replies at the Voiage worker boundary
     using versioned manifests and typed Arrow data. Preserve the
     provider edition, scenario outputs and independent JSON comparator.
