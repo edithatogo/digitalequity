@@ -190,7 +190,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("kairos-parity", ["kairos-schedules", "clocks"]),
             ("cohort-parity", ["cohort", "people", "perturbation", "occupancy"]),
             ("mars-parity", ["mars"]),
-            ("bounds-parity", ["bounds", "conditional"]),
+            ("bounds-parity", ["bounds", "conditional", "manifests"]),
         ):
             steps = jobs[name]["steps"]
             upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
@@ -271,6 +271,24 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn('sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane"', script)
         self.assertLess(script.index("export DHE_DAPANE_BINARY_SHA256="),
                         script.index("python -I -B tests/test_track17_dapane_pr2a.py"))
+
+    def test_provider_schema_census_runs_with_the_provider_jobs(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        incoming = set(spec["on"]["pull_request"]["paths"])
+        unit = "tests/test_track20_manifests.py"
+        self.assertIn(unit, incoming)
+        schemas = {p.relative_to(verify.ROOT).as_posix() for directory in ("tests/interop", "frontier")
+                   for p in (verify.ROOT / directory).glob("*.schema.json")}
+        self.assertEqual(len(schemas), 20)
+        self.assertFalse(schemas - incoming)
+        steps = spec["jobs"]["bounds-parity"]["steps"]
+        comparison, = [s for s in steps if unit in s.get("run", "")]
+        self.assertNotIn("if", comparison)
+        lines = comparison["run"]
+        self.assertIn('record_parity.sh "$RUNNER_TEMP/track20-manifests.json" stdout', lines)
+        self.assertIn(f"python -I -B {unit} --receipt", lines)
+        self.assertLess(lines.index("verify_track20_conditional.py"), lines.index(unit))
 
     def test_conditional_sensitivity_uses_the_existing_offline_provider(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
