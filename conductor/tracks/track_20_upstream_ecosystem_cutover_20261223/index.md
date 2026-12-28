@@ -21,6 +21,9 @@ shared capacity, held file formats and an unchanged unheld diary.
 Four [population checks](../../verification/track20-synthetic-weights-20261228/README.md)
 follow invented weights into information and game comparisons,
 test household composition, and exercise perturbation and fitting.
+The [clock and sensitivity record](../../verification/track20-clocks-and-sets-20261228/README.md)
+checks competing event times, holes in conditional confidence sets
+and the 20 local provider manifest schemas.
 Causal and economic admission remain on hold. The providers differ on
 integer allocation and interval construction. Keep the local references.
 Slice 4 has a [local publication comparison](../../verification/track20-publication-20261226/README.md).

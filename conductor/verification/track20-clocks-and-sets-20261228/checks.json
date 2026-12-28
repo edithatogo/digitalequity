@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "work_packages": [
+    "TRACK-20-PR-3"
+  ],
+  "date_brisbane": "2026-12-28",
+  "scope": "Synthetic survival clocks, conditional tests and local schema separation",
+  "status": "in_progress",
+  "accepted": [
+    {
+      "pr": 305,
+      "base": "7080b7193a84413d4960a6c8e5ce4464a6836f77",
+      "head": "3718c85a01ffaef0ac43d2678fecccbe20046156",
+      "tree": "92b4e18190e0707a50b6bdccbc97fb50f9f514e7",
+      "test_merge": "d3e6f1c1bc526b6eac0db2ceb1ef34c1283a1b72",
+      "main": "3ba9808746ddf4aebb36b415ea589beb8c1206d5",
+      "merged_at": "2026-12-28T00:42:57Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "kairos-parity",
+        "run": 52195476428,
+        "job": 161404802870,
+        "completed_at": "2026-12-28T00:39:40Z",
+        "archive": 18009723658,
+        "archive_sha256": "b6e0b8821140a45a76c445682c84147c89e990686cbeff4b3d5462f250c140f4",
+        "archive_bytes": 8668,
+        "receipt_sha256": "27362bde5b9e06c2cb9c31af125209f63023a0c3b76567c88f28b4e4a917bbee"
+      },
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-kairos-recheck-20261228T003953Z",
+          "scope": "Methods",
+          "evidence": "Reproduced the 3,840 cases, ties, both deadline counts and all three grid hashes. The revised guide resolves both findings. Checked the receipt and 93 continuation tests.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T20-CLOCKS-EG-20261228-271",
+          "scope": "Evidence and governance",
+          "evidence": "Reconstructed all grid and receipt digests. Checked the eight pins, permissions, refusal controls and synthetic limits. The evidence grants no empirical or publication approval.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-271-004008",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified all 11 paths and five uv 0.14.0 jobs. Recreated the receipt and diagnostics. Six clock tests, 603 schedules and exact replay passed. All 28 active checks passed.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52195476430,
+          "job": 161404802528,
+          "checks_passed": 27,
+          "artifact_id": 18009703161,
+          "archive_bytes": 50669,
+          "archive_sha256": "32d2b292d343ef2a3d1cdeeeea9b249d8dec2284ef67373aa7452d4a905ed9d8"
+        },
+        "continuation": {
+          "run": 52195476603,
+          "job": 161404803119,
+          "checks_passed": 93,
+          "artifact_id": 18009992903,
+          "archive_bytes": 74128,
+          "archive_sha256": "244dde4c940430f2d12562f116ee3ef9f269abbd3353b944712a1d90754880d9"
+        },
+        "estimator": {
+          "run": 52195476309,
+          "job": 161404803075,
+          "checks_passed": 7,
+          "artifact_id": 18009218509,
+          "archive_bytes": 5896,
+          "archive_sha256": "3fa2e9537b63e8dcdd90991f060566f30c059fbaa9f00945bde1e48b56960635"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "4abbfb24029f517109516869b8ccbcbe7fb1952fb5e990f12807594dd107a788",
+        "tests/interop/risk-clocks.schema.json": "1289fd1eabda9eaf88de96579cfe74220509145b25890e42946d6a9ccf6c4ee9",
+        "tests/interop/risk_clocks.rs": "a8dd2b46c4b18cf2dee826eb7f3f2e3b4d4db15e16c1f25b541486a883ecbf25",
+        "tests/test_continuation_registry.py": "f0ff6a5e2921afdab66e8956d6b78fe99a8cabb06f9d87ef965eb7f64f4540f5",
+        "tests/test_track20_clocks.py": "cc2c44c16987734271b574ce0b5f55dc4022c2bebac1a432221412a59a975a0f",
+        "tests/test_workflow_contracts.py": "157f811670f65e103de0ad695d1c8b4123fbff8a60a28feb5c6c9340ecfe671a",
+        "tests/verify_track20_clocks.py": "0bb3faf4847c738664206130ce5c1dbbaf6d677e4d0213d84b2177ecc3031445",
+        "tests/verify_track20_kairos.py": "ed6a220848d89e821a88bb900bdec40b100d069142ea197a28f1fa3b1f446d58"
+      }
+    },
+    {
+      "pr": 306,
+      "base": "3ba9808746ddf4aebb36b415ea589beb8c1206d5",
+      "head": "e3abb842d92bfcdece847cfb2f4e65b925df5ee9",
+      "tree": "6bb9ad5a651ad8a0dd438d6f47b4a71d2ebe87f7",
+      "test_merge": "3f545f8fd71ca1d97fdfed2bff74fbaa88b2762a",
+      "main": "5bd152efefdc94279e085d28344e11607e3f7ea9",
+      "merged_at": "2026-12-28T00:56:24Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "bounds-parity",
+        "run": 52197070779,
+        "job": 161409927531,
+        "completed_at": "2026-12-28T00:45:25Z",
+        "archive": 18010183862,
+        "archive_sha256": "43d07f1cf4bf10a1cc3c373cdf0b2115ee61221e702c7cf61cfcbdd6c58717e2",
+        "archive_bytes": 4229,
+        "receipt_sha256": "a0e26f771f157dab85298c87b23820113a30f4d5a6cac06da2e2c281260aadba"
+      },
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-conditional-20261228T004636Z",
+          "scope": "Methods",
+          "evidence": "Numerical integration and covariance projection reproduced 35,420 decisions and four fingerprints. Verified the comparison of two distinct rules, including empty, disconnected and edge cases. The closest probability lay 0.00018325 from the cutoff.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T20-CONDITIONAL-EG-20261228-272",
+          "scope": "Evidence and governance",
+          "evidence": "Recreated all decisions, 56 hidden exclusions and 4,208 disagreements, checked the receipt and source pins. No coverage, CARE, empirical admission, publication or retirement follows.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-272-004650",
+          "scope": "Reproducibility and integration",
+          "evidence": "Validated the tree, seven updated source pins, 33 locked dependencies, 26 modules and the reconstructed receipt. Eight prior and nine new tests passed, as did all 93 continuation tests.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52197070736,
+          "job": 161409927529,
+          "checks_passed": 27,
+          "artifact_id": 18011166834,
+          "archive_bytes": 50641,
+          "archive_sha256": "8ee8a2972baca3f8b1821b8150a23ea535a1fc5a894545da89fba92aed78ac5d"
+        },
+        "continuation": {
+          "run": 52197071084,
+          "job": 161409928952,
+          "checks_passed": 93,
+          "artifact_id": 18009069880,
+          "archive_bytes": 74106,
+          "archive_sha256": "136d452ee9d973d9eb41b112f284729b61552250539ef69e620744ff3155974b"
+        },
+        "estimator": {
+          "run": 52197070729,
+          "job": 161409927674,
+          "checks_passed": 7,
+          "artifact_id": 18010986093,
+          "archive_bytes": 5901,
+          "archive_sha256": "a8050d80d561783fe8bfad844a096a5a67e57debf21e3792cd06130da4193923"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "2ad0edbd697231206055776508a80838494880ef3d852e4618af7ec93edc96ac",
+        "tests/interop/conditional.schema.json": "5fd52fab7fcc4da29c8d3d37ddac031087841a7ef006dfb39826d1af50c4fb11",
+        "tests/interop/conditional_worker.py": "8ff541e8894aa7c097ecf8dac174158f20f2cdd04a6fc617816e40945b9cc73a",
+        "tests/test_continuation_registry.py": "445a98022e1ef655a8510eacbe09bd3a9377cd1d54ace80dee15f019e30aaf3d",
+        "tests/test_track20_conditional.py": "399ab9fe485b11ee26a9912d5d5a60c79b68ab74ff1f68c007bb525686aedf10",
+        "tests/test_workflow_contracts.py": "eec4a1e21055bd995ef9f632fd9bf7f318c5f5b08f24e963831b4123b92af311",
+        "tests/verify_track20_conditional.py": "f27b50e018a6d3e92981337c8607901fafeba1124ab6b93f9401f384f02d1497"
+      }
+    },
+    {
+      "pr": 307,
+      "base": "5bd152efefdc94279e085d28344e11607e3f7ea9",
+      "head": "6bb7a610d8532e3ff8a49ec11a445073e31be56f",
+      "tree": "72d1f40c18d65df336e6167a48f11719e31bf276",
+      "test_merge": "cc4ed22407bb890a5a0d368f3d9158474324e73f",
+      "main": "b0a282fc6b7b268a4009e4af5dbc7685cca1f71a",
+      "merged_at": "2026-12-28T01:08:17Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "bounds-parity",
+        "run": 52198756957,
+        "job": 161415407881,
+        "completed_at": "2026-12-28T00:59:34Z",
+        "archive": 18011067332,
+        "archive_sha256": "7c5e7a1236b20ad23342d44e30ee51a53144432a6e425858a79e3439fd453542",
+        "archive_bytes": 6470,
+        "receipt_sha256": "a279f3cc1366127cc15a8eb62a3d687853ae118d9b3938d8aa1b61884e4e17a9"
+      },
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-manifests-20261228T010033Z",
+          "scope": "Methods",
+          "evidence": "Recreated 75 examples across 20 schemas, including 68 held, 20 Silver and 55 Gold. Verified the three refusal counts and both hashes. Claims apply to header shape only.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T20-MANIFESTS-EG-20261228-273",
+          "scope": "Evidence and governance",
+          "evidence": "Checked pins, triggers, rejection cases and the exact receipt. Seven unheld examples allow only the specified synthetic operations. They grant no rights or empirical admission.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-273-010047",
+          "scope": "Reproducibility and integration",
+          "evidence": "Reviewed all seven files and four updated hashes. Reproduced 75 header shapes and all three refusal counts, verified 24 inputs, four manifest tests and all 93 continuation tests.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52198757054,
+          "job": 161415408463,
+          "checks_passed": 27,
+          "artifact_id": 18011970748,
+          "archive_bytes": 50661,
+          "archive_sha256": "e5bfecde1515b646e2e041f80f7a4fb197cc076ccdce8de4e5f00a0ce2d85a4a"
+        },
+        "continuation": {
+          "run": 52198757486,
+          "job": 161415411563,
+          "checks_passed": 93,
+          "artifact_id": 18011178324,
+          "archive_bytes": 74230,
+          "archive_sha256": "4f89f44d50ef293fe6679fc370dafe72bcc77059210909892ff29553f20dd290"
+        },
+        "estimator": {
+          "run": 52198756987,
+          "job": 161415408018,
+          "checks_passed": 7,
+          "artifact_id": 18010604691,
+          "archive_bytes": 5890,
+          "archive_sha256": "82a3fc7102e50ce4ee92a641d6e1cd9bbc95b1be7f2d839a29ede8e3249280e4"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/track20-dapane-discount-receiving.yml": "5c4d747f89d6d16477521d5470e14c7f70b4771049298e66ad74e476c2e85c68",
+        "tests/test_continuation_registry.py": "012fbb77332dea8d974bb82049cd62f09d24899c84c40e65376e3b68638c362a",
+        "tests/test_track20_manifests.py": "c142e4294116366ad99989b63db74186fe7157b37bdb105a2b72ed4f4b4f1c9c",
+        "tests/test_workflow_contracts.py": "405c6064fe771c10264f1a7898eeb147c1b904c04ec9401eeb5ae05cf6d115b0"
+      }
+    }
+  ],
+  "description_corrections_after_merge": [
+    {
+      "pr": 305,
+      "obsolete_pending_label": true,
+      "corrected_utc": "2026-12-28",
+      "tested_checkout_unchanged": true
+    },
+    {
+      "pr": 306,
+      "obsolete_pending_label": true,
+      "corrected_utc": "2026-12-28",
+      "tested_checkout_unchanged": true
+    },
+    {
+      "pr": 307,
+      "obsolete_pending_label": true,
+      "corrected_utc": "2026-12-28",
+      "tested_checkout_unchanged": true
+    }
+  ],
+  "superseded": [
+    {
+      "pr": 305,
+      "head": "a34a0cb00ccef29e74bc74b84fb88460f49e3a8f",
+      "tree": "5f5e852cbbbe58f8ec339d985a7bb89d2824108a",
+      "test_merge": "b80195229063b3c23c0d7c1c77cd04f1682f510f",
+      "run": 52192837266,
+      "job": 161396378004,
+      "result": "success",
+      "successful_checks": 28,
+      "archive": 18008638617,
+      "archive_sha256": "077f61536fa32011dd1c89533696382d11fe14bd35eed1c4a24b7d58db110897",
+      "receipt_sha256": "c5aa13a3d86effb22f387816bc9ccd742821f3b551f4a079ec5fa41e49886127",
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-kairos-clocks-20261228T001821Z",
+          "scope": "Methods",
+          "evidence": "The code and fingerprints passed. Clarify that only 320 of 1,660 otherwise observed paused cases became censored. Specify the earliest threshold at deadline for the 370 cases.",
+          "disposition": "changes_required"
+        },
+        {
+          "run_id": "/root/evidence_review/T20-CLOCKS-EG-20261228-270",
+          "scope": "Evidence and governance",
+          "evidence": "Reproduced the complete grid, three fingerprints and receipt, and checked all eight pins, typed output, caller and permission boundaries. No empirical admission. Three other provider jobs remained in progress at review.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-270-001838",
+          "scope": "Reproducibility and integration",
+          "evidence": "Matched all eight pins, provider lock, both grid and hosted receipt fingerprints, six clock tests and previous 603 schedules. All 11 required checks passed. Two other provider jobs were pending at review.",
+          "disposition": "pass"
+        }
+      ],
+      "disposition": "superseded",
+      "scope": "The superseded guide used 320 for all paused runs that would have had an event and left the deadline diagnostic ambiguous. The corrected guide identifies 320 events moved past the cutoff among 1,660 otherwise observable events. The first event falls at the deadline in 370 cases. At least one potential threshold falls there in 750. The wording correction did not change the model. The new candidate also received the intervening dependency updates from #263 and #264. It repeated the comparisons on that new base. The numerical fingerprints were unchanged.",
+      "base": "b7c06033ced99a3458bbb1eaa0f133a91ebc2e37"
+    }
+  ],
+  "reconstructions": [
+    {
+      "pr": 305,
+      "job": 161404802870,
+      "bytes": 1971,
+      "archive": 18009723658,
+      "extracted_receipt_matches": true,
+      "local_offline_replay_matches": true,
+      "source_count": 8,
+      "receipt_sha256": "27362bde5b9e06c2cb9c31af125209f63023a0c3b76567c88f28b4e4a917bbee",
+      "results": {
+        "n": 305,
+        "head": "3718c85a01ffaef0ac43d2678fecccbe20046156",
+        "ref": "d3e6f1c1bc526b6eac0db2ceb1ef34c1283a1b72",
+        "receipt": "27362bde5b9e06c2cb9c31af125209f63023a0c3b76567c88f28b4e4a917bbee",
+        "msg": "9702f99f3b49e7a0fd703db12ab65ecd9fb42a9185b7910a1fadc76070777435",
+        "plan": "e41ff9465ea8e2b2b048aaa4a42ca4893751e0d4e591fda70ec9dde210632bf5",
+        "full": "ef83ee900ed277bf3adf7e137feadf1e8798dc64be5b0c4313d4db4b0696bafb",
+        "out": "98d5cbda526d281abcabf2c538ad9798ec087961ec7729d0a1c04c3893dcf61d",
+        "counts": [
+          27,
+          3,
+          6
+        ],
+        "job": 161404802870,
+        "source_files": 8,
+        "bytes": 1971
+      }
+    },
+    {
+      "pr": 306,
+      "job": 161409927531,
+      "bytes": 2786,
+      "archive": 18010183862,
+      "extracted_receipt_matches": true,
+      "local_offline_replay_matches": true,
+      "source_count": 8,
+      "receipt_sha256": "a0e26f771f157dab85298c87b23820113a30f4d5a6cac06da2e2c281260aadba",
+      "results": {
+        "n": 306,
+        "head": "e3abb842d92bfcdece847cfb2f4e65b925df5ee9",
+        "ref": "3f545f8fd71ca1d97fdfed2bff74fbaa88b2762a",
+        "receipt": "a0e26f771f157dab85298c87b23820113a30f4d5a6cac06da2e2c281260aadba",
+        "input": "f178a36193c8143d173c07b0b1c6471e4c4bfa8f9bcd54ded945de12900b6b20",
+        "reply": "8db38085cf94eaf1cd88c9886cb771f051cadb1111132ad4d43524aab8f42b1c",
+        "modules": "bb008073f4dd61dca892e894b4f612eb5ba6453a70d5515307acb498fca55001",
+        "component": "4786028d5cc5baee0ba4c338dc0f2760988384fd0ca4a27abc5fc54514cb3125",
+        "answers": "fbc151b8811aadf408425871b4635f49e69497a09ef907d65452e181d5a6210a",
+        "both": "7dff6f804857435fbf22233befc58628540af2ee1df7f888fc3c0da380ed0357",
+        "counts": [
+          8,
+          9
+        ],
+        "job": 161409927531,
+        "summary": {
+          "cases": 220,
+          "points": 35420,
+          "conditional": 6180,
+          "conservative": 8456,
+          "different": 4208,
+          "disconnected": 102,
+          "hull_hides_zero_exclusion": 56,
+          "empty_grid": 2,
+          "edge": 2,
+          "zero_conditional_only": 16,
+          "zero_conservative_only": 60
+        },
+        "bytes": 2786
+      }
+    },
+    {
+      "pr": 307,
+      "job": 161415407881,
+      "bytes": 3473,
+      "archive": 18011067332,
+      "extracted_receipt_matches": true,
+      "local_offline_replay_matches": true,
+      "source_count": 24,
+      "receipt_sha256": "a279f3cc1366127cc15a8eb62a3d687853ae118d9b3938d8aa1b61884e4e17a9",
+      "results": {
+        "n": 307,
+        "head": "6bb7a610d8532e3ff8a49ec11a445073e31be56f",
+        "ref": "cc4ed22407bb890a5a0d368f3d9158474324e73f",
+        "job": 161415407881,
+        "receipt": "a279f3cc1366127cc15a8eb62a3d687853ae118d9b3938d8aa1b61884e4e17a9",
+        "index": "2a030525ff1e6da58de7496a66ed3286c7a1d43da1dc3baa5658b956fffc399e",
+        "counts": [
+          8,
+          9,
+          4
+        ],
+        "summary": {
+          "pos": 75,
+          "neg": 1425,
+          "removed": 1000,
+          "governance": 523,
+          "layers": {
+            "silver": 20,
+            "gold": 55
+          },
+          "held": 68,
+          "typed": 75,
+          "versioned": 75
+        },
+        "bytes": 3473
+      }
+    }
+  ],
+  "independent_controls": {
+    "competing_clocks": {
+      "total": 3840,
+      "count": [
+        840,
+        1532,
+        1468
+      ],
+      "ties": 320,
+      "edge": 370,
+      "translated": 320,
+      "plan": "e41ff9465ea8e2b2b048aaa4a42ca4893751e0d4e591fda70ec9dde210632bf5",
+      "digest": "ef83ee900ed277bf3adf7e137feadf1e8798dc64be5b0c4313d4db4b0696bafb",
+      "result": "98d5cbda526d281abcabf2c538ad9798ec087961ec7729d0a1c04c3893dcf61d",
+      "sample": [
+        [
+          0,
+          4,
+          32,
+          0,
+          4,
+          0,
+          0,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        [
+          3839,
+          81,
+          144,
+          2,
+          11,
+          4,
+          1,
+          9,
+          11,
+          1,
+          11,
+          2
+        ]
+      ]
+    },
+    "deadline_and_pause_counts": {
+      "paused": 1920,
+      "eligible": 1660,
+      "retained": 1340,
+      "passed": 320,
+      "first": 370,
+      "either": 750,
+      "second_only": 380,
+      "censored_both": 260
+    },
+    "conditional_grid": {
+      "cases": 220,
+      "points": 35420,
+      "inside": 6180,
+      "local": 8456,
+      "diff": 4208,
+      "zero": 124,
+      "zeroLocalOnly": 60,
+      "zeroArpOnly": 16,
+      "empty": 2,
+      "gaps": 102,
+      "zeroGaps": 56,
+      "edges": 2,
+      "comps": {
+        "0": 2,
+        "1": 116,
+        "2": 102
+      },
+      "extreme": 36.76955262170047,
+      "tight": 0,
+      "margin": 0.0001832516396024289,
+      "danger": 96,
+      "nearest": [
+        168,
+        -33,
+        0.05018325163960243
+      ],
+      "nPos": 34626,
+      "starts": [
+        [
+          108,
+          [
+            [
+              -34,
+              -18
+            ],
+            [
+              -6,
+              -2
+            ]
+          ]
+        ],
+        [
+          109,
+          [
+            [
+              -36,
+              -17
+            ],
+            [
+              -5,
+              0
+            ]
+          ]
+        ],
+        [
+          111,
+          [
+            [
+              -38,
+              -20
+            ],
+            [
+              -3,
+              1
+            ]
+          ]
+        ],
+        [
+          112,
+          [
+            [
+              -40,
+              -19
+            ],
+            [
+              -2,
+              3
+            ]
+          ]
+        ],
+        [
+          113,
+          [
+            [
+              -42,
+              -12
+            ],
+            [
+              -2,
+              5
+            ]
+          ]
+        ]
+      ],
+      "firstEmpty": [
+        216,
+        217
+      ],
+      "digest": "7dff6f804857435fbf22233befc58628540af2ee1df7f888fc3c0da380ed0357"
+    },
+    "full_covariance": {
+      "mass": 6180,
+      "ntie": 96,
+      "worst": 7.105427357601002e-15,
+      "zeroGaps": 56,
+      "example": [
+        114,
+        -42,
+        -24,
+        1,
+        4
+      ],
+      "sha": "fbc151b8811aadf408425871b4635f49e69497a09ef907d65452e181d5a6210a"
+    },
+    "manifest_cases": {
+      "pos": 75,
+      "neg": 1425,
+      "removed": 1000,
+      "governance": 523,
+      "layers": {
+        "silver": 20,
+        "gold": 55
+      },
+      "held": 68,
+      "typed": 75,
+      "versioned": 75
+    }
+  },
+  "empirical_admission": false,
+  "public_promotion_hold": true,
+  "stage_a_complete": false,
+  "mirror_retired": false,
+  "care_approval": false,
+  "publication_authorised": false,
+  "confidence_set_equivalence": false,
+  "track_11_causal_status": "not_estimable",
+  "track_11_economic_status": "not_estimable"
+}
