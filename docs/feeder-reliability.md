@@ -83,3 +83,95 @@ precision and independent workbook readback before considering
 empirical use. Event timing would still require separate evidence.
 No service loss, telecom interruption, calibration or publication
 decision follows from this example.
+
+## How many minutes could fall inside a window?
+
+Consider a two-minute window in the middle of the invented year.
+There are 263,519 minutes on either side. A single customer loses
+263,522 minutes in one interruption. Neither outer part is long
+enough to contain it, even with one extra minute. The interruption
+must cover both minutes of the window. With **two** interruptions
+the same annual duration permits anything from zero to two minutes.
+
+Give another customer on a separate feeder one interruption lasting
+one minute. The original one-interruption case now gives two to three
+lost customer-minutes in the window across the two feeders. Pooling
+the annual data before the calculation would give zero to four.
+Keep the feeder that experienced each interruption.
+
+Use `event_window_bounds` with the same feeder frame, basis and rows
+as `summarise`. The keyword arguments `start` and `stop` are minute
+offsets from the beginning of the year. Include the start and exclude
+the stop. Leave the result unavailable when the annual inputs are
+incomplete or protected. Even a single possible value under the
+invented assumptions remains a hypothetical result.
+
+### Why the limits are attainable
+
+Use the annual integer projections for **one** feeder. Let `m` and
+`M` bound lost customer-minutes, let `I` be the upper interruption
+count, and set `q = min(n, I)` for the `n` customers. Write `w` for
+the window length and `p ≥ s` for the lengths of the two outer parts.
+
+The maximum is `min(M, q w)`. With at most `I` interruptions, at most
+`q` customers can lose service. Fill the window for those customers
+up to the available duration. Extend the intervals into the two
+outer parts as needed. The annual bounds allow `M` minutes with
+`I` interruptions, so there is enough room. Split lost runs into
+adjacent interruptions to reach `I` if necessary. This uses the
+assumption of no minimum recovery interval.
+
+For the minimum, suppose at most `z` customer-minutes may fall in the
+window, where `0 ≤ z ≤ q w`. The most that can then be lost in the
+year with at most `I` interruptions is
+
+```text
+q p + s min(q, I − q + floor(z / w)) + z.
+```
+
+Each affected customer can lose up to `p` minutes on one side.
+To lose service on both sides requires an extra interruption or
+one interruption spanning the entire window. With `a` affected
+customers the number using both sides is at most
+`min(a, I − a + floor(z / w))`. Raising `a` by one up to `q` adds
+`p` minutes and loses at most `s`. Thus the displayed total is
+an upper bound.
+
+To attain it, cover the longer outer part for each of the `q`
+customers. Spend complete windows first, extending those same runs
+through the shorter part. Spend the remaining budget on a partial
+window next to the longer part. Use remaining interruptions to cover
+the shorter part for other customers. This also works if an outer
+part is empty, by omitting intervals of length zero.
+
+Find the smallest integer budget with capacity at least `m` by
+binary search. Trim intervals from their ends or drop whole ones to
+reach exactly `m` minutes. This can only reduce the in-window loss,
+and a smaller budget was impossible. Split runs to reach
+`min(I, m)` interruptions. This count is at least the annual lower
+count and at most the number of minutes available. The zero-loss
+case needs no intervals. Finally sum the bounds across the fixed
+disjoint feeders. Their timelines have no shared constraints in
+this example.
+
+### Independent checks
+
+The [tests](../tests/test_track22_feeder.py) enumerate every binary
+loss pattern and every possible interruption count within a pattern.
+For periods of one to seven minutes and one to four customers, the
+84 windows give 38,976 feasible combinations of time, frame and
+annual totals. A separate enumeration generated histories minute
+by minute, allowing a new interruption, continuing one already in
+progress or restoring service. Sorting the eight integer fields
+`length,start,stop,customers,minutes,interruptions,minimum,maximum`
+numerically and hashing their comma-separated ASCII rows with LF
+endings gave SHA-256
+`ebae53f5a42ff85d326a8fc417a5c8aca0b62e4aa087141b525ee4a36198e99f`.
+
+A second test applies forward rounding at five larger frame sizes.
+The labels cover 0.00 through 0.04. All feasible labels require at
+most eleven lost minutes, so at most eleven customers can contribute.
+The 1,968 feasible groups include 1,496 with more than one annual
+pair. Compare both endpoints over every group. To withdraw the
+window calculation revert its helper, tests, plan entry and bindings
+together. Retain the annual comparison and all source holds.

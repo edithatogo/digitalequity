@@ -84,7 +84,7 @@ def compatible(customers, saidi, saifi, period_minutes):
     return m, top_m, i, top_i
 
 
-def summarise(basis, expected, rows):
+def _feeder_totals(basis, expected, rows):
     """Require the complete declared partition before examining any rates."""
     if type(basis) is not Basis or basis != SYNTHETIC:
         raise ValueError("only the invented annual reporting rule is supported")
@@ -108,11 +108,74 @@ def summarise(basis, expected, rows):
     if held or seen != set(expected):
         return None
     minutes = (basis.end - basis.start).days * 1440
-    sums = [0, 0, 0, 0]
+    feeders = []
     for row in rows:
         bounds = compatible(row.customers, row.saidi, row.saifi, minutes)
         if bounds is None:
             raise ValueError("no compatible integer totals")
+        feeders.append((row.customers, bounds))
+    return minutes, feeders
+
+
+def summarise(basis, expected, rows):
+    """Annual projections for the complete partition, before any window choice."""
+    checked = _feeder_totals(basis, expected, rows)
+    if checked is None:
+        return None
+    _, feeders = checked
+    sums = [0, 0, 0, 0]
+    for _, bounds in feeders:
         sums = [a + b for a, b in zip(sums, bounds, strict=True)]
     lo, hi, first, last = sums
-    return AnnualBounds(basis, sum(expected.values()), (lo, hi), (first, last))
+    return AnnualBounds(basis, sum(n for n, _ in feeders), (lo, hi), (first, last))
+
+
+@dataclass(frozen=True)
+class WindowBounds:
+    basis: Basis
+    start: int
+    stop: int
+    customers: int
+    possible_customer_minutes: tuple[int, int]
+    epistemic_class: str = field(default="modelled_scenario", init=False)
+    public_promotion_hold: bool = field(default=True, init=False)
+    empirical_admission: bool = field(default=False, init=False)
+    observed_event_minutes: None = field(default=None, init=False)
+
+
+def _window_extrema(customers, totals, length, start, stop):
+    """Sharp limits under the adjacent, non-overlapping interruption rule."""
+    least, most, _, events = totals
+    active = min(customers, events)
+    shorter, longer = sorted((start, length - stop))
+    width = stop - start
+
+    # One episode per active customer can cover the longer outer part.
+    # Covering both parts also needs a second episode or a full window.
+    low, high = 0, min(most, width * active)
+    maximum = high
+    while low < high:
+        budget = (low + high) // 2
+        both = min(active, events - active + budget // width)
+        capacity = longer * active + shorter * both + budget
+        if capacity >= least:
+            high = budget
+        else:
+            low = budget + 1
+    return low, maximum
+
+
+def event_window_bounds(basis, expected, rows, *, start, stop):
+    """Minute offsets in [start, stop) relative to the invented year's start."""
+    checked = _feeder_totals(basis, expected, rows)
+    if checked is None:
+        return None
+    length, feeders = checked
+    if type(start) is not int or type(stop) is not int or not 0 <= start < stop <= length:
+        raise ValueError("expected a nonempty whole-minute window inside the reporting year")
+    low = high = 0
+    for customers, totals in feeders:
+        first, last = _window_extrema(customers, totals, length, start, stop)
+        low += first
+        high += last
+    return WindowBounds(basis, start, stop, sum(n for n, _ in feeders), (low, high))
