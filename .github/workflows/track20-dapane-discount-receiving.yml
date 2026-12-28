@@ -172,7 +172,8 @@ jobs:
           set -euo pipefail
           export DHE_DAPANE_ROOT="$PWD/.provider-dapane"
           export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"
-          export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          export DHE_DAPANE_BINARY_SHA256
           python -I -B tests/test_track17_dapane_pr2a.py
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-dapane-discount.json" file \
             python -I -B tests/verify_track20_dapane_discount_interop.py \
@@ -224,7 +225,8 @@ jobs:
           set -euo pipefail
           export DHE_DAPANE_ROOT="$PWD/.provider-dapane"
           export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"
-          export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          export DHE_DAPANE_BINARY_SHA256
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study03.json" stdout \
             python -I -B tests/verify_study03_investment.py --offline
       - name: Compare synthetic Study 07 paired distributions
@@ -232,7 +234,8 @@ jobs:
           set -euo pipefail
           export DHE_DAPANE_ROOT="$PWD/.provider-dapane"
           python -I -B tests/test_track23_distribution.py
-          export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          export DHE_DAPANE_BINARY_SHA256
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study07.json" stdout \
             python -I -B tests/verify_track23_distribution.py --offline
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -495,7 +498,8 @@ jobs:
         run: |
           set -euo pipefail
           export DHE_DAPANE_ROOT="$PWD/.provider-dapane"
-          export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          export DHE_DAPANE_BINARY_SHA256
           export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
           python -I -B tests/test_track23_timing.py -v
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study-timing.json" stdout \
@@ -647,7 +651,8 @@ jobs:
           set -euo pipefail
           export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
           export DHE_DAPANE_ROOT="$PWD/.providers/dapane"
-          export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          export DHE_DAPANE_BINARY_SHA256
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-occupancy.json" stdout \
             python -I -B tests/verify_track20_occupancy.py --provider-root .providers/kairos --with-test-rates
           python -I -B tests/verify_track20_occupancy.py --check-receipt "$RUNNER_TEMP/track20-occupancy.json" --with-test-rates

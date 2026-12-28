@@ -2,8 +2,11 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
+import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -71,6 +74,76 @@ class ContinuationContractTests(unittest.TestCase):
 
 
 class MaintenanceProfileTests(unittest.TestCase):
+    @staticmethod
+    def _steps_containing(filename, token):
+        path = verify.ROOT / ".github/workflows" / filename
+        plan = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        return [
+            step["run"]
+            for job in plan["jobs"].values()
+            for step in job.get("steps", ())
+            if token in step.get("run", "")
+        ]
+
+    def test_checked_receipt_and_binary_steps(self):
+        receipts = self._steps_containing("publish-hf.yml", "record() {")
+        checksums = self._steps_containing(
+            "track20-dapane-discount-receiving.yml", "export DHE_DAPANE_BINARY_SHA256"
+        )
+        self.assertEqual((len(receipts), len(checksums)), (2, 5))
+        for script in receipts + checksums:
+            self.assertNotIn("$" + "{{", script)
+            subprocess.run(["bash", "-n"], input=script, text=True, check=True)
+            if os.environ.get("GITHUB_ACTIONS") == "true" or shutil.which("shellcheck"):
+                lint = subprocess.run(
+                    ["shellcheck", "--shell=bash", "-"], input=script,
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(lint.returncode, 0, lint.stdout + lint.stderr)
+
+        # Give Bash only literal quoted arguments. No command or variable expansion.
+        args = []
+        for script in receipts:
+            for literal in re.findall(r'"\.(?:[^"$\\`]|\\["$])*"', script):
+                if r"\$" not in literal:
+                    continue
+                args.append(subprocess.run(
+                    ["bash", "-c", "set -u; printf %s " + literal],
+                    env={}, capture_output=True, check=True, text=True,
+                ).stdout)
+        self.assertEqual(len(args), 5)
+        # Single-quoted programs at cd2551b, in workflow order after YAML indentation.
+        self.assertEqual(
+            hashlib.sha256(json.dumps(args, separators=(",", ":")).encode()).hexdigest(),
+            "c3ced7305447dbf1ae6a78c95524635237b84f72d3bb4dc04f7ec9d2eb8f4a91",
+        )
+
+        # Only the two known lines are run. The failing pipeline still has a
+        # successful cut, which export VAR=$(...) previously masked.
+        pair = (
+            'DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane"'
+            ' | cut -d\' \' -f1)"\nexport DHE_DAPANE_BINARY_SHA256'
+        )
+        for script in checksums:
+            self.assertTrue(script.startswith("set -euo pipefail\n"))
+            self.assertEqual(script.count("\n" + pair + "\n"), 1)
+        with tempfile.TemporaryDirectory() as root:
+            binary = Path(root, "target/debug/dapane")
+            binary.parent.mkdir(parents=True)
+            binary.write_bytes(b"test binary")
+            env = {"DHE_DAPANE_ROOT": root}
+            check = pair + '\nbash -c \'printf %s "$DHE_DAPANE_BINARY_SHA256"\''
+            ok = subprocess.run(
+                ["bash", "-c", "set -euo pipefail\n" + check],
+                env=env, text=True, capture_output=True, check=True,
+            )
+            self.assertEqual(ok.stdout, hashlib.sha256(binary.read_bytes()).hexdigest())
+            fail = subprocess.run(
+                ["bash", "-c", "set -euo pipefail\nsha256sum() { return 73; }\n" + check],
+                env=env, text=True, capture_output=True,
+            )
+            self.assertEqual((fail.returncode, fail.stdout), (73, ""))
+
     def test_study03_uses_the_verified_dapane_and_voiage_pair(self):
         wf = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         flow = yaml.load(wf.read_text(), Loader=WorkflowLoader)
@@ -88,7 +161,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         for line in (
             'export DHE_DAPANE_ROOT="$PWD/.provider-dapane"',
             'export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"',
-            'export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d\' \' -f1)"',
+            'DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d\' \' -f1)"',
+            'export DHE_DAPANE_BINARY_SHA256',
             'bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-study03.json" stdout',
             "python -I -B tests/verify_study03_investment.py --offline",
         ):
@@ -173,7 +247,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         paired, = [s for s in steps if "tests/verify_track23_distribution.py" in s.get("run", "")]
         self.assertLess(steps.index(earlier), steps.index(paired))
         self.assertNotIn("if", paired)
-        for part in ("export DHE_DAPANE_ROOT=", "export DHE_DAPANE_BINARY_SHA256=",
+        for part in ("export DHE_DAPANE_ROOT=", "export DHE_DAPANE_BINARY_SHA256",
                      'sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane"',
                      'record_parity.sh "$RUNNER_TEMP/track20-study07.json" stdout',
                      "python -I -B tests/test_track23_distribution.py",
@@ -269,7 +343,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn('export DHE_DAPANE_ROOT="$PWD/.provider-dapane"', script)
         self.assertIn('export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"', script)
         self.assertIn('sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane"', script)
-        self.assertLess(script.index("export DHE_DAPANE_BINARY_SHA256="),
+        self.assertLess(script.index("export DHE_DAPANE_BINARY_SHA256"),
                         script.index("python -I -B tests/test_track17_dapane_pr2a.py"))
 
     def test_provider_schema_census_runs_with_the_provider_jobs(self):
@@ -436,7 +510,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         run, = [s["run"] for s in steps if "verify_track20_occupancy.py" in s.get("run", "")]
         self.assertEqual(run.count("--with-test-rates"), 2)
         self.assertIn('export DHE_DAPANE_ROOT="$PWD/.providers/dapane"', run)
-        self.assertIn("export DHE_DAPANE_BINARY_SHA256=", run)
+        self.assertIn("export DHE_DAPANE_BINARY_SHA256", run)
         self.assertIn("CARGO_NET_OFFLINE=true", run)
         provision, = [s for s in steps if s.get("working-directory") == ".providers/dapane"]
         self.assertIn("cargo +1.100.1 build --locked -p dapane-cli", provision["run"])

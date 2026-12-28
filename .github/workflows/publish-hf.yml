@@ -303,14 +303,14 @@ jobs:
             :
           else
             status=$?
-            record --argjson exit "$status" '.status="source_retrieval_failed" | .curl_exit=$exit'
+            record --argjson exit "$status" ".status=\"source_retrieval_failed\" | .curl_exit=\$exit"
             exit "$status"
           fi
           workbook="$work/seifa/sa3-population-distribution.xlsx"
           actual_bytes="$(wc -c < "$workbook")"
           actual_digest="$(sha256sum "$workbook" | cut -d ' ' -f 1)"
           record --argjson bytes "$actual_bytes" --arg hash "$actual_digest" \
-            '.status="source_identity_check" | .observed_bytes=$bytes | .observed_sha256=$hash'
+            ".status=\"source_identity_check\" | .observed_bytes=\$bytes | .observed_sha256=\$hash"
           if test "$actual_bytes" -ne 399498 || test "$actual_digest" != "$digest"; then
             record '.status="source_identity_mismatch"'
             exit 1
@@ -323,13 +323,13 @@ jobs:
             :
           else
             status=$?
-            record --argjson exit "$status" '.status="exact_source_recovered_terms_retrieval_failed" | .curl_exit=$exit'
+            record --argjson exit "$status" ".status=\"exact_source_recovered_terms_retrieval_failed\" | .curl_exit=\$exit"
             exit "$status"
           fi
           actual_terms_bytes="$(wc -c < "$work/seifa/copyright.html")"
           actual_terms_digest="$(sha256sum "$work/seifa/copyright.html" | cut -d ' ' -f 1)"
           record --argjson bytes "$actual_terms_bytes" --arg hash "$actual_terms_digest" \
-            '.status="terms_identity_check" | .observed_terms_bytes=$bytes | .observed_terms_sha256=$hash'
+            ".status=\"terms_identity_check\" | .observed_terms_bytes=\$bytes | .observed_terms_sha256=\$hash"
           if test "$actual_terms_bytes" -ne 98540 || test "$actual_terms_digest" != "$terms_digest"; then
             record '.status="exact_source_recovered_terms_edition_changed_review_required"'
             exit 1
@@ -371,12 +371,12 @@ jobs:
             fi
             record --arg source "$source_id" --arg kind "$kind" --argjson code "$rc" \
               --arg expected "$digest" --argjson size "$size" --arg observed "$hash" \
-              --argjson bytes "$bytes" '.observations += [{
-                source_id:$source, kind:$kind, curl_exit:$code, expected_sha256:$expected,
-                expected_bytes:$size, observed_bytes:$bytes,
-                observed_sha256:(if $code == 0 then $observed else null end),
-                exact:($code == 0 and $observed == $expected and ($size == null or $size == $bytes))
-              }]'
+              --argjson bytes "$bytes" ".observations += [{
+                source_id:\$source, kind:\$kind, curl_exit:\$code, expected_sha256:\$expected,
+                expected_bytes:\$size, observed_bytes:\$bytes,
+                observed_sha256:(if \$code == 0 then \$observed else null end),
+                exact:(\$code == 0 and \$observed == \$expected and (\$size == null or \$size == \$bytes))
+              }]"
           }
           for source_id in SRC-G06-AIHW-PPH AIHW_MBS_LOCAL; do
             item="$(jq -ce --arg id "$source_id" '[.assets[] | select(.source_id == $id)] |

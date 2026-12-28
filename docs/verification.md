@@ -174,6 +174,30 @@ step. Its original source/build receipt and native-qualification boundary remain
 in force. The central Rust advisory audit remains a separate online check,
 because its result depends on the advisory database at execution time.
 
+### Workflow shell checks
+
+In GitHub Actions the contracts profile also requires ShellCheck on
+`PATH`. Local runs use it when installed. Bash parsing, argument and
+checksum tests always run. The
+[contract tests](../tests/test_workflow_contracts.py)
+read seven complete steps and check their syntax without downloading
+a source or running a provider.
+
+The [first weekly health check](https://github.com/edithatogo/digitalequity/actions/runs/52186676091/job/161376563615)
+on revision `cd2551b` reported five SC2016 and five SC2155 diagnostics.
+The [intake steps](../.github/workflows/publish-hf.yml) now escape
+the dollar signs and quotes for Bash. `jq` receives the literal filters.
+A test hashes all five arguments in order against the original
+programs after YAML indentation is removed. Historical receipts and
+publisher file pins stay fixed.
+
+The [provider steps](../.github/workflows/track20-dapane-discount-receiving.yml)
+compute the digest before exporting it. A failed checksum command
+stops the step even if `cut` succeeds. A separate check confirms a
+child process gets the exact digest on success. Passing these tests
+leaves the original scheduled failure in place. It gives no result
+for later lint stages, dependency policy, privacy or publication.
+
 ## Evidence and identity
 
 `verification-receipt.json` uses the central schema without extra top-level
