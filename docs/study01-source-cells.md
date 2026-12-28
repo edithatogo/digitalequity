@@ -16,7 +16,7 @@ endings. Each file begins with a header and one ignored record outside
 the selected tables. Each record spans two lines. For example, the
 first selected record in a file has ordinal 2 and ends on line 5.
 
-The table below traces two rate cells in area 30601. The record
+The examples below trace two rate cells in area 30601. The record
 hash covers every byte, including the embedded newline and final
 line ending. Each digest was calculated separately from the quoted
 fields before running the member reader.

@@ -13,7 +13,7 @@ These counts include repeated checks of the same references. They count
 the final outcome for each registered object, including when the reader
 followed one redirect.
 
-| Source and software review | First and second checks | Result and consequence |
+| Source and software review | First and second checks | Result and impact |
 | --- | --- | --- |
 | Ergon Energy [#181](https://github.com/edithatogo/digitalequity/pull/181) | [First](https://github.com/edithatogo/digitalequity/actions/runs/51971370154) · [Second](https://github.com/edithatogo/digitalequity/actions/runs/51975435641) | All three requests reached their deadlines. No workbook label counts or reliability estimates. |
 | ACCC carrier editions [#186](https://github.com/edithatogo/digitalequity/pull/186) | [First](https://github.com/edithatogo/digitalequity/actions/runs/51979427016) · [Second](https://github.com/edithatogo/digitalequity/actions/runs/51980479103) | The catalogue, guide and six annual files all returned HTTP 503. No schema readback, service date or 3G reliance measure. |

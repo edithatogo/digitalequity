@@ -107,8 +107,12 @@ assert sys.version_info[:3] == (3, 15, 1) and __debug__
 path = Path("conductor/verification/track20-extended-comparisons-20261227/decision.json")
 assert sha256(path.read_bytes()).hexdigest() == "7bdf51827e89a66ecc97c76d8abe27df9a513e707e9db384ffaceb04f40e90e8"
 decision = json.loads(path.read_bytes())
-assert decision["stage_a_complete"] is decision["mirror_retirement_authorised"] is False
-assert decision["publication_authorised"] is decision["scientific_admission"] is False
+assert (decision["stage_a_complete"]
+    is decision["mirror_retirement_authorised"]
+    is False)
+assert (decision["publication_authorised"]
+    is decision["scientific_admission"]
+    is False)
 earlier = path.parents[1] / "track20-provider-checks-20261227" / "decision.json"
 assert sha256(earlier.read_bytes()).hexdigest() == decision["previous_decision_sha256"]
 
@@ -116,7 +120,9 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 pairs = 0
-assert [g["software"]["pr"] for g in decision["checks"]] == [241, 242, 257, 258, 259, 260, 261]
+assert [g["software"]["pr"] for g in decision["checks"]] == [
+    241, 242, 257, 258, 259, 260, 261
+]
 for group in decision["checks"]:
     software = group["software"]
     main = software["main_commit"]
@@ -125,7 +131,10 @@ for group in decision["checks"]:
         assert run["job"]["conclusion"] == "success"
         assert run["reviewed_commit"] == software["reviewed_head"]
         for member in run["members"].values():
-            sources = {p: sha256(git("show", main + ":" + p)).hexdigest() for p in member["source_paths"]}
+            sources = {
+                p: sha256(git("show", main + ":" + p)).hexdigest()
+                for p in member["source_paths"]
+            }
             assert len(sources) == member["source_binding_count"]
             for side, revision, digest in (("local", "reviewed_commit", "local_sha256"),
                                            ("hosted", "receiving_merge", "receipt_sha256")):
@@ -134,7 +143,8 @@ for group in decision["checks"]:
                 if "binaries_sha256" in member:
                     data["separate_test_rates"]["provider_binary_sha256"] = member["binaries_sha256"][side]
                 items = list(data.items())
-                fields = [(member["revision_position"], member["revision_field"], run[revision]),
+                fields = [(member["revision_position"],
+                    member["revision_field"], run[revision]),
                           (member["sources_position"], member["source_field"], sources)]
                 for index, name, value in sorted(fields):
                     items.insert(index, (name, value))

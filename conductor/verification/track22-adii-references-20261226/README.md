@@ -9,12 +9,23 @@ direct responses from the [two earlier failed chart preflights](../track22-sourc
 the [original edition](../../protocols/track07-adii-2024-lock.json). Only
 the script matches that edition. A changed file can have the same length.
 
-| Reference | Original bytes | Later bytes | Literal indicators found |
-| --- | ---: | ---: | --- |
-| Terms | 54,680 | 54,680 | text, data, logo, 2024, sample size, export, licence link |
-| Methods | 134,663 | 134,708 | data, 2024, survey, small area, sample size |
-| Help | 141,078 | 141,204 | data, sample size, export |
-| Warning script | 48,053 | 48,053 | Checked as bytes only |
+- **Terms**
+  - **Original bytes** — 54,680
+  - **Later bytes** — 54,680
+  - **Literal indicators found** — text, data, logo, 2024, sample size, export,
+    licence link
+- **Methods**
+  - **Original bytes** — 134,663
+  - **Later bytes** — 134,708
+  - **Literal indicators found** — data, 2024, survey, small area, sample size
+- **Help**
+  - **Original bytes** — 141,078
+  - **Later bytes** — 141,204
+  - **Literal indicators found** — data, sample size, export
+- **Warning script**
+  - **Original bytes** — 48,053
+  - **Later bytes** — 48,053
+  - **Literal indicators found** — Checked as bytes only
 
 The [screen](../../../docs/adii-regional-replay.md#reference-edition) found a
 CC BY-NC-SA 4.0 link on the terms page. The indicators can occur in
@@ -48,7 +59,8 @@ for check in d["attempts"]:
                     run_id=str(check["run"]), run_attempt=str(check["attempt"]),
                     event=check["trigger"])
     payload = {**identity, **d["common_result"]}
-    raw = (json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode()
+    raw = (json.dumps(payload, indent=2, ensure_ascii=False,
+        allow_nan=False) + "\n").encode()
     assert sha256(raw).hexdigest() == check["receipt_sha256"]
 ```
 

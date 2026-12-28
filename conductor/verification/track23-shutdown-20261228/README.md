@@ -8,7 +8,7 @@ inside each software profile. The last two count GitHub checks completed
 before merge. Successful checks include the required ones. Skips are
 excluded.
 
-| PR | Signed merge | Contracts | Continuation | Estimator | Required | Successful |
+| PR | Signed merge | Contracts | Continuation | Estimator | Required | Passed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | [#284](https://github.com/edithatogo/digitalequity/pull/284) | [`cb1f74712691`](https://github.com/edithatogo/digitalequity/commit/cb1f74712691ec45351eb7eb3d8deecee776a80c) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52145306866/job/161243453417) | [88](https://github.com/edithatogo/digitalequity/actions/runs/52145307158/job/161243455107) | [7](https://github.com/edithatogo/digitalequity/actions/runs/52145306852/job/161243453061) | 11 | 19 |
 | [#285](https://github.com/edithatogo/digitalequity/pull/285) | [`3234cc6ed99b`](https://github.com/edithatogo/digitalequity/commit/3234cc6ed99b9ade683143e38a02ee4044cabfb0) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52146832860/job/161248331641) | [89](https://github.com/edithatogo/digitalequity/actions/runs/52146833580/job/161248333756) | [7](https://github.com/edithatogo/digitalequity/actions/runs/52146832850/job/161248331750) | 11 | 19 |

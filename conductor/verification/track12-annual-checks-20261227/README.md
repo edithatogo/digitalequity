@@ -1,8 +1,12 @@
 # Two checks of the Jasper healthcare reports
 
 Both manual main jobs on 27 December 2026 UTC failed the combined
-check after [#223](https://github.com/edithatogo/digitalequity/pull/223). The [decision](./decision.json) preserves both
-attempts, including the successful part. See the [first run](https://github.com/edithatogo/digitalequity/actions/runs/52043742923/job/160918311721) and the [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52043860379/job/160918697650).
+check after [#223](https://github.com/edithatogo/digitalequity/pull/223). The
+[decision](./decision.json) preserves both
+attempts, including the successful part. See the
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52043742923/job/160918311721)
+and the
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52043860379/job/160918697650).
 The two jobs used the same published reports, the same software and
 the same locks. They agree after removing run identity.
 
@@ -53,12 +57,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "failure"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 

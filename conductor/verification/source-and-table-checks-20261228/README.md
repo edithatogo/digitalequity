@@ -16,7 +16,7 @@ and test merge. The record binds those revisions, the three review
 IDs for each head, changed software digests and job and archive
 identities. The links below point to the accepting jobs.
 
-| Check and receiving commit | Contracts | Continuation | Estimator | Additional replay |
+| Check and receiving commit | Contracts | Continuation | Estimator | Replay |
 | --- | --- | --- | --- | --- |
 | [Annual reliability #301](https://github.com/edithatogo/digitalequity/pull/301) · [`cd2551b8a`](https://github.com/edithatogo/digitalequity/commit/cd2551b8a4092e977ecf798b6972aae4c19ef1fb) | [27 passes · 161363168081](https://github.com/edithatogo/digitalequity/actions/runs/52182537599/job/161363168081) | [93 passes · 161363169098](https://github.com/edithatogo/digitalequity/actions/runs/52182537973/job/161363169098) | [7 passes · 161363167889](https://github.com/edithatogo/digitalequity/actions/runs/52182537593/job/161363167889) | 11 feeder tests in continuation |
 | [Retained batch #302](https://github.com/edithatogo/digitalequity/pull/302) · [`0a0ef6f00`](https://github.com/edithatogo/digitalequity/commit/0a0ef6f00eb933b34b7d6d3bcdc47239cff41304) | [27 passes · 161376612484](https://github.com/edithatogo/digitalequity/actions/runs/52186693718/job/161376612484) | [93 passes · 161376613912](https://github.com/edithatogo/digitalequity/actions/runs/52186694158/job/161376613912) | [7 passes · 161376612805](https://github.com/edithatogo/digitalequity/actions/runs/52186693762/job/161376612805) | [23 tests · 161376612430](https://github.com/edithatogo/digitalequity/actions/runs/52186693767/job/161376612430) |

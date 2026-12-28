@@ -85,7 +85,8 @@ for group in proof["checks"]:
             for commit, field in (("reviewed_commit", "local_sha256"),
                                   ("receiving_merge", "receipt_sha256")):
                 items = list(result.items())
-                items.insert(member["revision_index"], (member["revision_key"], run[commit]))
+                items.insert(member["revision_index"],
+                    (member["revision_key"], run[commit]))
                 raw = (json.dumps(dict(items), indent=2) + "\n").encode()
                 assert sha256(raw).hexdigest() == member[field]
             pairs += 1

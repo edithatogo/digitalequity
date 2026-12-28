@@ -1,8 +1,13 @@
 # RFDS Queensland service references
 
-The [first run](https://github.com/edithatogo/digitalequity/actions/runs/52065031113/job/160986579750) and [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52065100693/job/160986789256) both used the
+The
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52065031113/job/160986579750)
+and
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52065100693/job/160986789256)
+both used the
 [manual source check](../../../docs/archive-packet-checks.md#queensland-aeromedical-retrieval)
-from [#239](https://github.com/edithatogo/digitalequity/pull/239). Each run requested only the registered Queensland
+from [#239](https://github.com/edithatogo/digitalequity/pull/239). Each run
+requested only the registered Queensland
 aeromedical retrieval page. Neither followed any link.
 
 Both requests returned HTTP 200. Both matched the same
@@ -49,12 +54,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "failure"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 

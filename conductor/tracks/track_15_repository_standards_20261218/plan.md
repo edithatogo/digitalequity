@@ -543,6 +543,10 @@ It does not create another integrator or mark the continuation received.
 
 ## Phase 10 — TRACK-15-PR-5 — Receiving maintenance repairs
 
+- [~] Repair Markdown formatting in the guides accompanying dated decisions.
+  Verify links, headings, tables and executable examples. Preserve
+  scientific definitions, evidence, machine records and decision holds.
+
 - [~] Repair Markdown formatting in current guides and the PR template.
   Verify links, headings, tables and executable examples. Preserve
   scientific definitions, evidence, machine records and decision holds.

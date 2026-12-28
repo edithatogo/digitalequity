@@ -1,6 +1,10 @@
 # SEIFA 2021 SA2 terms unavailable
 
-On 27 December 2026 UTC the [first run](https://github.com/edithatogo/digitalequity/actions/runs/52052077697/job/160945257640) and the [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52052182457/job/160945601778) on [#229](https://github.com/edithatogo/digitalequity/pull/229)
+On 27 December 2026 UTC the
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52052077697/job/160945257640)
+and the
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52052182457/job/160945601778)
+on [#229](https://github.com/edithatogo/digitalequity/pull/229)
 both ended in failure. In each job the final response to the terms
 request was **HTTP 503**, with curl exit 22. The [two receipts](decision.json)
 show one attempted resource each. Neither job requested the workbook,
@@ -43,12 +47,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "failure"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 

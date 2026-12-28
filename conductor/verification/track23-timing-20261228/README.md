@@ -10,7 +10,7 @@ required ones. Skips are excluded. For the two Paignia jobs the primary receipt
 identifies the new comparison. A separate hash identifies the earlier
 game checks in the same archive.
 
-| PR | Signed merge | Contracts | Continuation | Estimator | Required | Successful |
+| PR | Signed merge | Contracts | Continuation | Estimator | Required | Passed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | [#287](https://github.com/edithatogo/digitalequity/pull/287) | [`577176975f66`](https://github.com/edithatogo/digitalequity/commit/577176975f669b5eea2d55359c673bbedc2926a3) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52148341130/job/161253183421) | [90](https://github.com/edithatogo/digitalequity/actions/runs/52148341297/job/161253184186) | [7](https://github.com/edithatogo/digitalequity/actions/runs/52148341031/job/161253182894) | 11 | 19 |
 | [#288](https://github.com/edithatogo/digitalequity/pull/288) | [`b591f42d75c5`](https://github.com/edithatogo/digitalequity/commit/b591f42d75c518f3a207dfa4bad6dfe84bda7824) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52149218168/job/161255952790) | [91](https://github.com/edithatogo/digitalequity/actions/runs/52149218666/job/161255954418) | [7](https://github.com/edithatogo/digitalequity/actions/runs/52149218192/job/161255952953) | 11 | 19 |
@@ -57,7 +57,10 @@ The four corners per game combine marginal extremes that need not be
 jointly feasible. Equal weights are a deliberate scenario assumption.
 Both games use invented utility points and charges.
 
-| Game | Gross gain after one observation | After two | Perfect information | Best net gain | Advantage over best fixed plan |
+One, Two and Perfect show gross gains from one observation, two observations
+and perfect information respectively.
+
+| Game | One | Two | Perfect | Best net gain | Advantage over best fixed plan |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Commonwealth and state | 16 | 64 | 88 | 5704/147 | 1760/441 |
 | Disclosure | 0 | 29/2 | 139/4 | 0 | 0 |
@@ -90,7 +93,8 @@ with an equity loss and two are neutral.
 
 ## Provider checks
 
-[Job 161277071657](https://github.com/edithatogo/digitalequity/actions/runs/52155804731/job/161277071657) compared the two Paignia and UOGTO enclosures
+[Job 161277071657](https://github.com/edithatogo/digitalequity/actions/runs/52155804731/job/161277071657)
+compared the two Paignia and UOGTO enclosures
 with the Voiage Rust implementation and the eight paired welfare
 responses. For each replay the Rust runner refused 2,183 changed
 requests. The reader refused 1,899 changed responses. All 18 changes
@@ -101,7 +105,8 @@ in separate output directories. The second still omitted procedural
 macros. The corrected build uses the library directories reported by
 both locked builds. The record retains both failed jobs.
 
-[Job 161287014715](https://github.com/edithatogo/digitalequity/actions/runs/52158930188/job/161287014715) repeated the comparison and checked study
+[Job 161287014715](https://github.com/edithatogo/digitalequity/actions/runs/52158930188/job/161287014715)
+repeated the comparison and checked study
 timing. Its input included the current consumer revision and 23 file
 identities. Each of the 17,105 positions in the input was
 changed once. The reader refused all changes. The earlier and later
@@ -112,7 +117,8 @@ separate displayed price. A focused test rejects six altered fields.
 A separate reconstruction from 28 source hashes, game results and
 the hosted binary and input digests matched the 6,220-byte receipt.
 
-[Job 161294436267](https://github.com/edithatogo/digitalequity/actions/runs/52161240826/job/161294436267) ran [Study 07](../../../docs/distributional-health.md)
+[Job 161294436267](https://github.com/edithatogo/digitalequity/actions/runs/52161240826/job/161294436267)
+ran [Study 07](../../../docs/distributional-health.md)
 on four invented draws. The two partitions use the same population.
 Changing either partition cannot create another set of people. A
 protected cell withholds both sets of results. All 24 cell orders

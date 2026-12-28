@@ -1,8 +1,11 @@
 # Hospital workforce reference check, 27 December 2026
 
-After [#235](https://github.com/edithatogo/digitalequity/pull/235) reached main, the
-[first run](https://github.com/edithatogo/digitalequity/actions/runs/52059870503/job/160970227761) and the
-[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52059946275/job/160970474268) used the same four locations from the
+After [#235](https://github.com/edithatogo/digitalequity/pull/235) reached main,
+the
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52059870503/job/160970227761)
+and the
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52059946275/job/160970474268)
+used the same four locations from the
 [20 December review](../track-09-source-followup-20261220/README.md#hospital-workforce-and-outcome-sources).
 Both ran manually under the repository's read-only source preflight.
 The [record](./decision.json) binds the jobs, archived receipts, software,
@@ -54,10 +57,14 @@ d = json.loads((folder / "decision.json").read_bytes())
 assert len(d["attempts"]) == 2
 common = d["common_result"]
 assert common["status"] == "hospital_references_incomplete"
-assert [s["id"] for s in common["observations"]] == ["copyright", "workforce", "appendix", "workbook"]
+assert [s["id"] for s in common["observations"]] == [
+    "copyright", "workforce", "appendix", "workbook"
+]
 for row in common["observations"]:
     assert (row["http_status"], row["curl_exit"]) == ("403", 22)
-    assert not row["format_indicator"] and not row["exact"] and "observed_sha256" not in row
+    assert (not row["format_indicator"]
+        and not row["exact"]
+        and "observed_sha256" not in row)
 assert d["attempts"][0]["job_completed_at"] < d["attempts"][1]["run_created_at"]
 assert [a["run"] for a in d["attempts"]] == [52059870503, 52059946275]
 assert len({a["job"] for a in d["attempts"]}) == 2
@@ -66,12 +73,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "failure"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 

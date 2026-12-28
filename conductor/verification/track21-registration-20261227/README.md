@@ -10,7 +10,7 @@ The [decision](decision.json) records the archive and member hashes.
 
 | Release | Paths | Silver candidates | Other evidence |
 | --- | ---: | ---: | --- |
-| ABS geography and SEIFA | 29 | 18 | 10 supporting files and one jurisdiction check |
+| ABS geography and SEIFA | 29 | 18 | 10 support files + 1 jurisdiction check |
 | ADII 2024 provider areas | 8 | 2 | 6 supporting files |
 
 The 37 paths cover 36 distinct file digests. The 20 candidate paths
@@ -59,7 +59,8 @@ for run in (first, second):
     assert files["native-support-readback.json"] == decision["comparison"]["expected_readback_sha256"]
 for name, digest in decision["source_sha256"].items():
     ref = decision["software"]["main_commit"] + ":" + name
-    assert sha256(subprocess.check_output(["git", "show", ref])).hexdigest() == digest
+    assert sha256(subprocess.check_output(
+        ["git", "show", ref])).hexdigest() == digest
 ```
 
 The command and summary cannot establish fresh acquisition after the

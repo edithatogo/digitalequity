@@ -7,7 +7,7 @@ independent reviews. The first three counts below are checks in each
 software profile. Successful GitHub checks include the eleven required
 ones and exclude skipped jobs. All counts refer to the received revisions.
 
-| PR | Signed merge | Contracts | Continuation | Estimator | Required | Successful |
+| PR | Signed merge | Contracts | Continuation | Estimator | Required | Passed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | [#295](https://github.com/edithatogo/digitalequity/pull/295) | [`0c14b8e4446c`](https://github.com/edithatogo/digitalequity/commit/0c14b8e4446c3fc744bfcd7e928f403973dd4b49) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52166700464/job/161311981582) | [92](https://github.com/edithatogo/digitalequity/actions/runs/52166700846/job/161311983417) | [7](https://github.com/edithatogo/digitalequity/actions/runs/52166700453/job/161311981189) | 11 | 28 |
 | [#296](https://github.com/edithatogo/digitalequity/pull/296) | [`cdc355f28687`](https://github.com/edithatogo/digitalequity/commit/cdc355f286871024d6bc2841867b5f86bbdee8d2) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52169449745/job/161320874710) | [92](https://github.com/edithatogo/digitalequity/actions/runs/52169450037/job/161320876710) | [7](https://github.com/edithatogo/digitalequity/actions/runs/52169449768/job/161320874031) | 11 | 28 |
@@ -84,7 +84,7 @@ agreed on the direction of 4,242 paired welfare tests. A second
 calculation using the 32 earlier scores and two target pairs
 reproduced both the game and welfare request identities.
 
-| Support in the 34 examples | Both higher | Both lower | Mean higher, geometric mean lower | Both unchanged |
+| Support (34) | Both up | Both down | Mean up, geometric mean down | Same |
 | --- | ---: | ---: | ---: | ---: |
 | Equilibrium endpoints | 64 | 4 | 0 | 0 |
 | Rectangle corners | 91 | 43 | 2 | 0 |
@@ -131,7 +131,13 @@ could not be extracted locally while the Cloud workspace was offline.
 | [#297 · 161327548307](https://github.com/edithatogo/digitalequity/actions/runs/52171535987/job/161327548307) | 9 | 2,020 |
 | [#298 · 161333422429](https://github.com/edithatogo/digitalequity/actions/runs/52173360177/job/161333422429) | 18 | 4,132 |
 
-The earlier job [161308123935](https://github.com/edithatogo/digitalequity/actions/runs/52165504064/job/161308123935) failed. The hand-written positive example put the fourth interior point at b = 20, a boundary. The strict interior guard correctly refused it. Use (75, 25) to preserve the three-to-one ratio and the expected score of 500. Reject every lower and upper endpoint explicitly. No producer, worker, guard, pinned ensemble or expected score changed.
+The earlier job
+[161308123935](https://github.com/edithatogo/digitalequity/actions/runs/52165504064/job/161308123935)
+failed. The hand-written positive example put the fourth interior point at b =
+20, a boundary. The strict interior guard correctly refused it. Use (75, 25) to
+preserve the three-to-one ratio and the expected score of 500. Reject every
+lower and upper endpoint explicitly. No producer, worker, guard, pinned ensemble
+or expected score changed.
 
 The providers still differ on integer allocation and interval methods.
 No mirror has been retired on these results. Keep causal and economic

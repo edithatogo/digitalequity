@@ -14,14 +14,30 @@ intake packets and [hosted checks](../public-replay-20261226/README.md).
 Each reference has one disposition for public preservation. The evidence
 covers these editions only. It cannot establish what other archives contain.
 
-| Disposition | References | What the evidence supports |
-| --- | ---: | --- |
-| Original read back | 0 | No reviewed original has a complete public transfer and readback receipt here. |
-| Published derivative | 4 | A verified release contains a derived product. Its original needs separate review. |
-| Restricted | 49 | Access, licence conditions, third-party rights or research governance need separate handling. |
-| Metadata only | 29 | Only a reference, catalogue or supporting material counts toward public preservation. |
-| Missing readback | 37 | A release, sample or local preparation still lacks a verified public copy. |
-| Inapplicable | 31 | Supporting method, standard, policy, schema, software or terms reference. |
+- **Original read back**
+  - **References** — 0
+  - **What the evidence supports** — No reviewed original has a complete public
+    transfer and readback receipt here.
+- **Published derivative**
+  - **References** — 4
+  - **What the evidence supports** — A verified release contains a derived
+    product. Its original needs separate review.
+- **Restricted**
+  - **References** — 49
+  - **What the evidence supports** — Access, licence conditions, third-party
+    rights or research governance need separate handling.
+- **Metadata only**
+  - **References** — 29
+  - **What the evidence supports** — Only a reference, catalogue or supporting
+    material counts toward public preservation.
+- **Missing readback**
+  - **References** — 37
+  - **What the evidence supports** — A release, sample or local preparation
+    still lacks a verified public copy.
+- **Inapplicable**
+  - **References** — 31
+  - **What the evidence supports** — Supporting method, standard, policy,
+    schema, software or terms reference.
 
 Set aside supporting references first. Then use the first applicable
 class above. Restricted includes non-commercial and share-alike conditions,

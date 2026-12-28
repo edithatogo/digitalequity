@@ -108,7 +108,8 @@ assert two["synthetic"]["comparisons"] == 2 * 3 * 7
 b = two["conservative_bounds"]
 assert b["bounds_available"] + b["bounds_withheld"] == 2 * 42
 assert b["registered_upper_endpoints_attainable"] is False
-assert b["possible_distant_totals_checked"] == b["unresolved_resident_months_within_C"] + 1
+assert (b["possible_distant_totals_checked"]
+    == b["unresolved_resident_months_within_C"] + 1)
 assert three["synthetic"]["independent_observation_rules"] == 10 * (16 + 4 + 16)
 assert three["hosted"]["receiving_tree"] == three["software"]["git_tree"]
 assert d["scientific_admission"] is d["publication_authorised"] is False

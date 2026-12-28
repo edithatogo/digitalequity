@@ -1,6 +1,10 @@
 # Earlier Queensland emergency department editions
 
-The [first run](https://github.com/edithatogo/digitalequity/actions/runs/52040034122/job/160906363867) and [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52040117449/job/160906638921) on [#220](https://github.com/edithatogo/digitalequity/pull/220) reproduced the
+The
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52040034122/job/160906363867)
+and
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52040117449/job/160906638921)
+on [#220](https://github.com/edithatogo/digitalequity/pull/220) reproduced the
 [seven response identities and all four layout results](../track22-ed-layouts-20261227/README.md).
 Both jobs failed the locked layout requirement. The extra comparisons
 below leave that result unchanged.
@@ -49,12 +53,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "failure"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 

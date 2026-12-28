@@ -18,8 +18,10 @@ last three to [Voiage](../../../docs/voiage-runtime.md).
 ## Evidence in order
 
 The [first approval](../track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json)
-arrived through [#144](https://github.com/edithatogo/digitalequity/pull/144). The recorded qualification
-[run 51447136594](https://github.com/edithatogo/digitalequity/actions/runs/51447136594/job/158979024648) used an earlier head. The reviewed
+arrived through [#144](https://github.com/edithatogo/digitalequity/pull/144).
+The recorded qualification
+[run 51447136594](https://github.com/edithatogo/digitalequity/actions/runs/51447136594/job/158979024648)
+used an earlier head. The reviewed
 head added the plan update and receipt. We checked both checkout trees,
 all original source bindings and both archives. Across the two runs the
 parsed documents agreed after excluding only the run identifier and
@@ -122,11 +124,13 @@ a = d["stage_a"]
 f = a["source"]
 assert sha256(blob(a["main"] + ":" + f)).hexdigest() == a["record_sha256"]
 frozen = json.loads(blob(a["main"] + ":" + f))
-assert sorted(frozen["results"]) == d["default_routes"] and frozen["local_mirrors_removed"] == []
+assert (sorted(frozen["results"]) == d["default_routes"]
+    and frozen["local_mirrors_removed"] == [])
 assert all(frozen[k] is True for k in ("stage_a_complete", "parity_verified", "upstream_prs_merged"))
 for path, expected in frozen["qualification"]["source_bindings"].items():
     assert sha256(blob(a["main"] + ":" + path)).hexdigest() == expected
-cost, before, after = (d[k] for k in ("resource_and_funding", "opt_in_scenario", "default_scenario"))
+cost, before, after = (d[k]
+    for k in ("resource_and_funding", "opt_in_scenario", "default_scenario"))
 assert a["provider_pins"] == {"dapane": cost["provider"], "voiage": after["cli"]["provider_revision"]}
 prev = a["merged_at"]
 for step in (cost, before, after):
@@ -154,12 +158,19 @@ assert after["cross_fitted_comparator"] != after["in_sample_control"]
 for step in (before, after):
     cli = step["cli"]
     for path, expected in cli["source_sha256"].items():
-        assert sha256(blob(step["software"]["main_commit"] + ":" + path)).hexdigest() == expected
+        assert (sha256(blob(
+            step["software"]["main_commit"] + ":" + path)).hexdigest()
+            == expected)
     assert step["local_receipt_sha256"] == step["hosted"]["members"]["track20-voiage-cli"]["receipt_sha256"]
-    assert cli["runs"] == 2 and cli["direct_exchanges_checked"] == 27 and cli["resealed_changes_rejected"] == 21
+    assert (cli["runs"] == 2
+        and cli["direct_exchanges_checked"] == 27
+        and cli["resealed_changes_rejected"] == 21)
     assert cli["exchanges_sha256"] == before["cli"]["exchanges_sha256"]
     assert cli["bundle_sha256"] == before["cli"]["bundle_sha256"]
     assert cli["response_sha256"] == before["cli"]["response_sha256"]
-assert d["release_authorised"] is d["scientific_admission"] is d["formal_evsi_verified"] is False
+assert (d["release_authorised"]
+    is d["scientific_admission"]
+    is d["formal_evsi_verified"]
+    is False)
 print("Track 20 slice 1", len(d["default_routes"]), "routes", main)
 ```

@@ -14,15 +14,33 @@ for the private execution receipts.
 
 All inputs were invented. The recorded local results for the second kit
 show a matching comparison receipt across two runs, three passing
-command tests and eight passing contract tests under Rust 1.100.1. The Python comparator used 3.15.1.
+command tests and eight passing contract tests under Rust 1.100.1. The Python
+comparator used 3.15.1.
 
-| Check | Evidence | Boundary |
-| --- | --- | --- |
-| Uncertainty colours | 1,143 cells across seven statuses and cutoffs at 0.35, 0.5 and 0.65, plus nine polygons covering holes and hatch patterns | The bins and SVG structure agree. No pixel, geographic or topology validation. |
-| Suppression | All subsets of four hidden cells, with and without a total and a mock governance record | The 32 singleton findings count exposed strata across cases. These tests cannot rule out disclosure across overlapping releases. |
-| Four release gates | 97 cases including the suppression checks. The software checked the licence partition, singleton exposure, provenance and governance flags. | All 36 structural passes retained the publication hold. Invented governance inputs grant no CARE authority. |
-| PMTiles v3 | 304 headers, including one synthetic archive. Checked the integer coordinates and archive length before comparing the six-decimal reference. | No tile decoding or permission to release an archive. |
-| Invalid input | 57 messages returned an error and no output. | This is a finite set of refusals. |
+- **Uncertainty colours**
+  - **Evidence** — 1,143 cells across seven statuses and cutoffs at 0.35, 0.5
+    and 0.65, plus nine polygons covering holes and hatch patterns
+  - **Boundary** — The bins and SVG structure agree. No pixel, geographic or
+    topology validation.
+- **Suppression**
+  - **Evidence** — All subsets of four hidden cells, with and without a total
+    and a mock governance record
+  - **Boundary** — The 32 singleton findings count exposed strata across cases.
+    These tests cannot rule out disclosure across overlapping releases.
+- **Four release gates**
+  - **Evidence** — 97 cases including the suppression checks. The software
+    checked the licence partition, singleton exposure, provenance and governance
+    flags.
+  - **Boundary** — All 36 structural passes retained the publication hold.
+    Invented governance inputs grant no CARE authority.
+- **PMTiles v3**
+  - **Evidence** — 304 headers, including one synthetic archive. Checked the
+    integer coordinates and archive length before comparing the six-decimal
+    reference.
+  - **Boundary** — No tile decoding or permission to release an archive.
+- **Invalid input**
+  - **Evidence** — 57 messages returned an error and no output.
+  - **Boundary** — This is a finite set of refusals.
 
 ## Corrections and next decision
 

@@ -30,8 +30,8 @@ matched the independently unpacked local kit. The local memory test agreed
 apart from the launch mode. Only the hosted browser test verifies disk
 launch. Keep compiled bundles outside Git and retain third-party notices.
 
-The [Rust report transforms](../tabular-replay-20261226/README.md) from
-#162 used the [bounded ADII replay](../public-replay-20261226/README.md)
+The [Rust report transforms](../tabular-replay-20261226/README.md) from #162
+used the [bounded ADII replay](../public-replay-20261226/README.md)
 under Track 21 PR 2. Both main runs verified all 44 published cells at
 their reported geography. These are the prerequisite input and output
 contracts used here. Together with Track 18's inspector and the browser
@@ -53,8 +53,8 @@ item only. The proposed conductor schedule remains deferred under Track 15.
 
 ## Receiving order and withdrawal
 
-For #161 all eleven required checks passed before merge. For #178 and
-#179 all eleven finished **after** merge. Each atlas head ultimately had
+For #161 all eleven required checks passed before merge. For #178 and #179
+all eleven finished **after** merge. Each atlas head ultimately had
 20 successful checks. The final required results were at 15:07:32 and
 15:43:50 UTC respectively. This record distinguishes eventual software
 verification from enforcement at merge time. The run on the initial #178

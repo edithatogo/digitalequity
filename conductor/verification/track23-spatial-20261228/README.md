@@ -13,7 +13,7 @@ The first three counts in each row refer to checks within profiles.
 The last two count GitHub checks before merge. Required checks are
 a subset of all successful checks. Skipped jobs are excluded.
 
-| PR | Signed merge | Contracts | Continuation | Estimator | Required | Successful |
+| PR | Signed merge | Contracts | Continuation | Estimator | Required | Passed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | [#276](https://github.com/edithatogo/digitalequity/pull/276) | [`53b09ca6dc7c`](https://github.com/edithatogo/digitalequity/commit/53b09ca6dc7c027917c5b0ad097e68f152a68619) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52135069155/job/161210609136) | [87](https://github.com/edithatogo/digitalequity/actions/runs/52135069587/job/161210610885) | [3](https://github.com/edithatogo/digitalequity/actions/runs/52135069067/job/161210608722) | 11 | 19 |
 | [#277](https://github.com/edithatogo/digitalequity/pull/277) | [`3f4e988aa036`](https://github.com/edithatogo/digitalequity/commit/3f4e988aa03621c589f0089328ea73523e526bb0) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52136740217/job/161215994517) | [87](https://github.com/edithatogo/digitalequity/actions/runs/52136740883/job/161215997101) | [3](https://github.com/edithatogo/digitalequity/actions/runs/52136740248/job/161215994762) | 11 | 17 |
@@ -47,7 +47,8 @@ a subset of all successful checks. Skipped jobs are excluded.
    standard deviation 0.14521037. The additional 38 comparisons at
    order 56 test refinement only. The first head assigned an unrelated
    boundary vintage to an implicit parent. The corrected version
-   leaves the vintage null unless the parent supplies one. That second head failed the
+   leaves the vintage null unless the parent supplies one. That second head
+   failed the
    posterior suite. Its assertion trace could not be extracted. An
    independent calculation showed last-bit sensitivity to summation
    order. The third version uses a fixed reduction for each output

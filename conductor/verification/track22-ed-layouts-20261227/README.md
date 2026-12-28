@@ -2,7 +2,10 @@
 
 The [earlier file checks](../track22-ed-files-20261226/README.md)
 could not establish why three quarterly CSVs failed. The [first run](https://github.com/edithatogo/digitalequity/actions/runs/52035686395/job/160892438583)
-and the [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52035767860/job/160892711054) on [#217](https://github.com/edithatogo/digitalequity/pull/217) reproduced all seven responses, including
+and the
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52035767860/job/160892711054)
+on [#217](https://github.com/edithatogo/digitalequity/pull/217) reproduced all
+seven responses, including
 the sizes, SHA-256 digests and redirects. Both jobs failed the stricter
 [layout comparison](../../../docs/archive-packet-checks.md#earlier-table-layouts).
 The original first-observation flags remain unchanged.
@@ -11,7 +14,10 @@ Based on State of Queensland (Queensland Health) material. The catalogue,
 field dictionary and Creative Commons Attribution 4.0 deed still matched
 the [Track 09 record](../track-09-20261219/ed-activity/source-lock.json).
 
-| Catalogue label | Columns | First row | Third field matches the expected text on every later row |
+The last column checks the third field against the expected text on each
+later row.
+
+| Catalogue | Columns | First row | Field 3 matches on every later row |
 | --- | ---: | --- | --- |
 | October to December 2022 | 15 | Failed the nonblank string check | No |
 | July to September 2023 | 16 | 16 distinct nonblank names | Yes |
@@ -57,12 +63,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "failure"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 

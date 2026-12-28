@@ -81,7 +81,7 @@ also reproduced both trajectory digests during review.
 
 ## Paignia comparison
 
-| Representative game | Maximum joint payoff | Cells retained for grids 1, 7, 16, 32 |
+| Example game | Max joint payoff | Cells retained at grids 1, 7, 16, 32 |
 | --- | ---: | --- |
 | Co-investment and coverage disclosure | 12.875 | 1, 13, 22, 42 |
 | Commonwealth and state cost shifting | 13.25 | 1, 49, 256, 1,024 |

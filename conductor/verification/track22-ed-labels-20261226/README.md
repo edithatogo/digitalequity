@@ -57,7 +57,10 @@ for item in d["attempts"]:
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert item["conclusion"] == "failure"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
