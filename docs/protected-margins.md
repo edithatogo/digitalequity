@@ -60,8 +60,10 @@ wheels. Set `providers` to the parent of the verified checkout and
 .venv/bin/python --version
 .venv/bin/python -I -B tests/test_track20_perturbation.py -v
 export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
-bash tests/interop/record_parity.sh "$evidence/track20-perturbation.json" stdout \
-  .venv/bin/python -I -B tests/verify_track20_perturbation.py --offline --provider-root "$providers"
+bash tests/interop/record_parity.sh \
+    "$evidence/track20-perturbation.json" stdout \
+  .venv/bin/python -I -B tests/verify_track20_perturbation.py \
+    --offline --provider-root "$providers"
 ```
 
 To withdraw this comparison, revert the new method and schema entry

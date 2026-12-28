@@ -28,7 +28,8 @@ Only the separate unheld example may form the [manifest](../tests/interop/draws.
 and in-memory Arrow file. Check the exact 34-row response, column types,
 values, identifiers and order again. Pair each welfare request and
 response digest with its identifier. For matrix methods bind the ordered
-identifiers, payoffs, signals and gate result together. Providers never infer the correspondence using a population total or a row sort.
+identifiers, payoffs, signals and gate result together. Providers never infer
+the correspondence using a population total or a row sort.
 
 The provider's input digest now includes the draw identifier and
 interval design. An earlier local comparison with the

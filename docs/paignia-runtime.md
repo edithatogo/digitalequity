@@ -99,7 +99,9 @@ py=.venv/bin/python
 test "$("$py" --version)" = "Python 3.15.1"
 test "$(git -C "$REFERENCE" rev-parse HEAD)" = "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"
 source_file="$REFERENCE/frontier/paignia_credal_cofunding.py"
-echo '6112b06362c45e7a5f13e727250978936256024d5e41e68915ed69e248effee5  '"$source_file" | sha256sum --check
+echo \
+  '6112b06362c45e7a5f13e727250978936256024d5e41e68915ed69e248effee5  '\
+"$source_file" | sha256sum --check
 export DHE_PAIGNIA_ROOT="$PAIGNIA" DHE_UOGTO_ROOT="$UOGTO"
 export DHE_PAIGNIA_REFERENCE_ROOT="$REFERENCE"
 export DHE_PAIGNIA_REFERENCES="$OUT/paignia-control"

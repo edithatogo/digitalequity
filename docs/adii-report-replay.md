@@ -17,18 +17,31 @@ verifies all 37 immutable public release files and native support. The
 report step then retrieves one independently locked original. All
 processing after acquisition uses local files in GitHub Actions.
 
-| Layer | Evidence and checks |
-| --- | --- |
-| Bronze | The source lock, 4,946,520-byte PDF and its self-contained terms are independently pinned. The projected one-source lock must match its reviewed digest. |
-| Silver | The existing Figure 1 extractor on page 12 must return all four metrics on all 11 published supports. Check status, year, unit, finite range and one-decimal precision. Retain one CSV reference. |
-| Gold | Reproduce the Queensland and Australian context first, then the full published panel. Subtract the corresponding national value in decimal index points. Match both exact historical regional-equity CSVs, including order and bytes. |
-| Physical tables | Read back the two Parquet files with PyArrow 27.0.0, including the exact schema and rows. The catalogue registers CSV references only. |
-| Rust cross-check | Read Silver Parquet, write IPC in batches and verify the input SHA-256 in Rust. Match every Gold IPC row and a fresh Parquet readback against the existing Python contrasts. Repeat twice on the same inputs and require identical output digests. |
-| Catalogue | Use the embedded adapter to check the original, the producer files, Gold digests and the Silver projection of the known national output. Build and independently reverify a fresh native snapshot. |
+- **Bronze** — The source lock, 4,946,520-byte PDF and its self-contained terms
+  are independently pinned. The projected one-source lock must match its
+  reviewed digest.
+- **Silver** — The existing Figure 1 extractor on page 12 must return all four
+  metrics on all 11 published supports. Check status, year, unit, finite range
+  and one-decimal precision. Retain one CSV reference.
+- **Gold** — Reproduce the Queensland and Australian context first, then the
+  full published panel. Subtract the corresponding national value in decimal
+  index points. Match both exact historical regional-equity CSVs, including
+  order and bytes.
+- **Physical tables** — Read back the two Parquet files with PyArrow 27.0.0,
+  including the exact schema and rows. The catalogue registers CSV references
+  only.
+- **Rust cross-check** — Read Silver Parquet, write IPC in batches and verify
+  the input SHA-256 in Rust. Match every Gold IPC row and a fresh Parquet
+  readback against the existing Python contrasts. Repeat twice on the same
+  inputs and require identical output digests.
+- **Catalogue** — Use the embedded adapter to check the original, the producer
+  files, Gold digests and the Silver projection of the known national output.
+  Build and independently reverify a fresh native snapshot.
 
 The new `adii-report/1` adapter never executes retained programs. The
 runner records the installed Poppler version. That version can vary by
-runner image, so both independently retained CSV digests are mandatory. The publication and
+runner image, so both independently retained CSV digests are mandatory. The
+publication and
 scientific flags remain false. The aggregate receipt records the run,
 commit, original hash, extraction runtime, code, table and catalogue
 digests, and counts. The catalogue contains local paths. Delete it with

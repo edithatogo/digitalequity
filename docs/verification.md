@@ -139,7 +139,8 @@ profile commands above. Revert the checker, tests and active pins as a unit.
     [timed access](timed-access.md), [Study 05 interruptions](jasper-outage-time.md),
     [sequential decisions](sequential-information.md) and the
     [payoff arithmetic](credal-information.md). The separate
-    [native comparisons](../conductor/verification/track23-timing-20261228/README.md) exercise Voiage,
+    [native comparisons](../conductor/verification/track23-timing-20261228/README.md)
+    exercise Voiage,
     Paignia, UOGTO and Dapane, including Study 07.
   - **Existing hosted job** `continuation-contracts`
 - **Profile** `automation`

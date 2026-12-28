@@ -192,7 +192,8 @@ driver=tests/verify_track20_cohort.py
 export RUSTUP_TOOLCHAIN=1.100.1
 cargo fetch --locked --manifest-path "$providers/populate/Cargo.toml"
 cargo fetch --locked --manifest-path "$providers/Syspop/Cargo.toml"
-CARGO_TARGET_DIR="$evidence/provision" CARGO_PROFILE_DEV_DEBUG=0 RUSTUP_TOOLCHAIN=1.99.1 \
+CARGO_TARGET_DIR="$evidence/provision" CARGO_PROFILE_DEV_DEBUG=0 \
+    RUSTUP_TOOLCHAIN=1.99.1 \
   cargo build --locked --lib --jobs 2 -p kairo-ecs-des -p kairo-ecs-arrow \
   --features kairo-ecs-arrow/polars-native --manifest-path "$providers/kairos/Cargo.toml"
 

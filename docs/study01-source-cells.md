@@ -21,10 +21,18 @@ hash covers every byte, including the embedded newline and final
 line ending. Each digest was calculated separately from the quoted
 fields before running the member reader.
 
-| Member and outcome | Ordinal | Final line | Bytes | SHA-256 |
-| --- | ---: | ---: | ---: | --- |
-| Hospital, total PPH | 605 | 1,211 | 231 | `d4ca4aa197561bd6b48841bede89267e0c0c18efab34f9aaddd8255d6649d6a9` |
-| Medicare 2024–25, GP attendances | 4 | 9 | 189 | `19233f7e79dea09b6eb1b4541ad24ef5b025d6a0cf2bf5a415214a0983e00f27` |
+- **Hospital, total PPH**
+  - **Ordinal** — 605
+  - **Final line** — 1,211
+  - **Bytes** — 231
+  - **SHA-256** —
+    `d4ca4aa197561bd6b48841bede89267e0c0c18efab34f9aaddd8255d6649d6a9`
+- **Medicare 2024–25, GP attendances**
+  - **Ordinal** — 4
+  - **Final line** — 9
+  - **Bytes** — 189
+  - **SHA-256** —
+    `19233f7e79dea09b6eb1b4541ad24ef5b025d6a0cf2bf5a415214a0983e00f27`
 
 On a smaller example, switching to LF leaves the displayed number
 unchanged but changes both the member and record hashes. The original
@@ -43,7 +51,10 @@ rates. The first two in each block of four have scored residents.
 The last regional block contains two areas. The resulting counts below
 apply separately to each outcome.
 
-| Frame | Health and score | Health only | Score only | Neither | Joint share | Joint among scored |
+Both counts areas with health and score data. Joint is their share of the
+frame. Joint/scored is their share among scored areas.
+
+| Frame | Both | Health only | Score only | Neither | Joint | Joint/scored |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | FNQ | 2 | 1 | 2 | 1 | 2/6 | 2/4 |
 | National | 85 | 85 | 85 | 85 | 85/340 | 85/170 |

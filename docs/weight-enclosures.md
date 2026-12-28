@@ -94,9 +94,11 @@ fresh directory.
 .venv/bin/python --version
 export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0 RUSTUP_TOOLCHAIN=1.100.1
 .venv/bin/python -I -B tests/test_track20_draw_enclosures.py -v
-bash tests/interop/record_parity.sh "$evidence/track20-draw-enclosures.json" stdout \
+bash tests/interop/record_parity.sh \
+    "$evidence/track20-draw-enclosures.json" stdout \
   .venv/bin/python -I -B tests/verify_track20_draw_enclosures.py --offline \
-  --paignia "$paignia" --uogto "$uogto" --provider-root "$providers" --voiage-root "$voiage"
+  --paignia "$paignia" --uogto "$uogto" \
+    --provider-root "$providers" --voiage-root "$voiage"
 ```
 
 Revert the comparison, tests, workflow additions and source bindings

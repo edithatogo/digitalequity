@@ -80,7 +80,8 @@ make verify VERIFY_PROFILES=estimator
 An independent two-area check integrates against two standard normals
 using adaptive Gauss–Kronrod cubature on [−9, 9]². For these two adjacent
 areas the scaled intrinsic correlation is −1. The reference calculates
-the variance of the parent directly on the transformed rates. For observed fractions 1/3
+the variance of the parent directly on the transformed rates. For observed
+fractions 1/3
 and 3/4, the reference values should be as follows.
 
 | Area | Mean | Standard deviation |

@@ -2,7 +2,9 @@
 
 [The fixed example](../frontier/shutdown_frame.py) exercises the
 [Study 06 comparison](../conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-06.md)
-for [Track 23 PR 2](../conductor/tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md). It describes
+for
+[Track 23 PR 2](../conductor/tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md).
+It describes
 invented billing counts in Australia. A higher dependence area has a
 larger share of residents whose only supported service was 3G. Both groups
 contain areas with service losses. A difference between the two groups
@@ -59,7 +61,9 @@ and towards neither five-component floor. The overall minimum is 20.
 For each neighbour definition independently remove low areas adjacent
 to a baseline high area, then repeat the checks without moving the cuts.
 
-| Invented national comparison | Low only | High only | Mixed | Total | Difference available |
+This invented national comparison records whether a difference is available.
+
+| Invented comparison | Low only | High only | Mixed | Total | Difference? |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Video, original | 12 | 11 | 1 | 24 | Yes |
 | Video, exclude shared boundaries | 10 | 11 | 1 | 22 | Yes |

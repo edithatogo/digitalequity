@@ -1,6 +1,7 @@
 # How long are both paths unavailable?
 
-[Study 05](../conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-05.md) asks
+[Study 05](../conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-05.md)
+asks
 how backup power changes remote consultation time during Cyclone
 Jasper. The [Track 23 exercise](../frontier/jasper_outage.py)
 answers the timing question on an invented network. It cannot
@@ -88,7 +89,8 @@ This shortcut applies only to these simultaneous onsets with one
 possible gap after repair. A single digest binds the ten totals in
 pair-seconds for all 288 rows. Sort by hours, case name and draw.
 Within a row take both remote arms, change, then both joint arms,
-each lower before upper and baseline before backup. The six duty rosters and the matched schedules
+each lower before upper and baseline before backup. The six duty rosters and the
+matched schedules
 are retained with each run. With Python 3.15.1, use
 `make verify VERIFY_PROFILES=continuation`.
 

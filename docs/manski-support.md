@@ -33,8 +33,14 @@ must have an observed component and positive mass.
 
 ## Offline command
 
-Supply a `manski` object in a complete frontier bundle and run
-`.venv/bin/python -I -B frontier/quasi_experimental_frontier.py --offline --input INPUT --output OUTPUT`.
+Supply a `manski` object in a complete frontier bundle. Then run the
+following command.
+
+```bash
+.venv/bin/python -I -B frontier/quasi_experimental_frontier.py --offline \
+  --input INPUT --output OUTPUT
+```
+
 The required keys are `y_treated_obs`, `y_control_obs`, `treated_share`,
 `y_min` and `y_max`. Optional `p_missing_treated` and `p_missing_control`
 each default to zero. Use `assume_mts` as a boolean (default false) and

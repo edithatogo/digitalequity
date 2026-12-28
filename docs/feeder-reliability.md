@@ -50,7 +50,9 @@ endpoints together and the two upper endpoints together satisfy all
 the inequalities. The reported ranges are coordinate bounds under
 these constraints. Other combinations of endpoints can be impossible.
 
-| Invented feeder | Customers | SAIDI | SAIFI | Customer-minutes | Interruptions |
+The example uses invented feeders.
+
+| Test feeder | Customers | SAIDI | SAIFI | Customer-minutes | Interruptions |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | A | 400 | 0.01 | 0.00 | 2–5 | 1 |
 | B | 100 | 0.12 | 0.04 | 12 | 4 |

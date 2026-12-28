@@ -28,16 +28,34 @@ outage, transport or clinical records. The reported order of stages does
 not establish a time sequence. The [scheduler](kairos-schedules.md) has
 zero dispatches here.
 
-| Stage | Rule | Quantity per household reaching the stage |
-| --- | --- | --- |
-| Wind impact | `wind` below 0.18 | No ledger entry |
-| Flood inundation | `flood` below 0.12 | No ledger entry |
-| Power loss | `power` below 0.30 | 1 + floor(72 × draw for `power:duration`) ticks |
-| Battery depletion | Power loss and `battery` below 0.55 | Half the power ticks rounded down, at least one tick |
-| Tower backhaul loss | `tower` below 0.40 | No ledger entry |
-| Road severance | `road` below 0.25 | No ledger entry |
-| Retrieval delay | Road severance or power loss, counted once | 1 + floor(48 × draw for `retrieval`) ticks |
-| Emergency department surge | Retrieval delay and `ed` below 0.20 | One illustrative presentation |
+- **Wind impact**
+  - **Rule** — `wind` below 0.18
+  - **Quantity per household reaching the stage** — No ledger entry
+- **Flood inundation**
+  - **Rule** — `flood` below 0.12
+  - **Quantity per household reaching the stage** — No ledger entry
+- **Power loss**
+  - **Rule** — `power` below 0.30
+  - **Quantity per household reaching the stage** — 1 + floor(72 × draw for
+    `power:duration`) ticks
+- **Battery depletion**
+  - **Rule** — Power loss and `battery` below 0.55
+  - **Quantity per household reaching the stage** — Half the power ticks rounded
+    down, at least one tick
+- **Tower backhaul loss**
+  - **Rule** — `tower` below 0.40
+  - **Quantity per household reaching the stage** — No ledger entry
+- **Road severance**
+  - **Rule** — `road` below 0.25
+  - **Quantity per household reaching the stage** — No ledger entry
+- **Retrieval delay**
+  - **Rule** — Road severance or power loss, counted once
+  - **Quantity per household reaching the stage** — 1 + floor(48 × draw for
+    `retrieval`) ticks
+- **Emergency department surge**
+  - **Rule** — Retrieval delay and `ed` below 0.20
+  - **Quantity per household reaching the stage** — One illustrative
+    presentation
 
 Multiply each quantity by the cell count. A household-tick has no assigned
 clock duration or financial value. Counts can overlap across stages. The

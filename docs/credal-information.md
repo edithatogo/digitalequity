@@ -21,7 +21,10 @@ row and column payoffs multiplied by 64. Read each row of the following
 table in order of increasing row payoff, then increasing column payoff.
 The gross gains are relative to choosing an action with no observations.
 
-| Game | Agreement in four states | Current value | First observation | Both observations | Perfect information |
+First and Both give the gross gains from the first observation and both
+observations. Perfect gives the gross gain from perfect information.
+
+| Game | Agreement (4 states) | Current value | First | Both | Perfect |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Commonwealth and state | 160, 576, 608, 1024 | 592 | 16 | 64 | 88 |
 | Disclosure | 373, 636, 697, 960 | 1333/2 | 0 | 29/2 | 139/4 |
@@ -130,7 +133,8 @@ paired game comparison. The following calculation applies only to the
 two fixed examples above. Require the exact 17,105-byte output. Bind the
 provider evidence, both games and scientific holds to the accepted value
 digest. Recheck the consuming revision and all 23 source bindings against
-the checkout. Reject a one-bit alteration at every byte position. Retain the output and the
+the checkout. Reject a one-bit alteration at every byte position. Retain the
+output and the
 execution log even if the timing comparison fails.
 
 At either first observation a policy can choose one of two actions
@@ -159,7 +163,8 @@ in `$evidence`, use a fresh destination.
 ```sh
 .venv/bin/python --version
 .venv/bin/python -I -B tests/test_track23_timing.py
-bash tests/interop/record_parity.sh "$evidence/track20-study-timing.json" stdout \
+bash tests/interop/record_parity.sh \
+    "$evidence/track20-study-timing.json" stdout \
   .venv/bin/python -I -B tests/verify_track23_timing.py \
   --linked "$evidence/track20-linked.json"
 ```

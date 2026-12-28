@@ -13,12 +13,24 @@ Allow each run to finish before requesting the next because the workflow
 shares a concurrency group. Use the original packet identities and the
 same source-specific terms in any independent review.
 
-| Input | Original files | Additional comparisons |
-| --- | ---: | --- |
-| `abs-geography` | 4 | 2021 MB, SA1 and SA2 GDA2020 boundaries and Census MB counts share one [terms edition](../conductor/verification/continuation-20261218/sources/track07-geography-national.json). |
-| `mbsp` | 2 | Compare Queensland and national funded-programme responses with one layer description, one terms file, two counts and two ID lists. |
-| `phidu` | 2 | Check the Queensland and national LGA workbooks, notes and non-commercial licence separately from ABS. |
-| `aihw-deaths` | 1 | Compare PHE 229, search metadata, METEOR definitions and both terms editions. |
+- **`abs-geography`**
+  - **Original files** — 4
+  - **Additional comparisons** — 2021 MB, SA1 and SA2 GDA2020 boundaries and
+    Census MB counts share one
+    [terms edition](../conductor/verification/continuation-20261218/sources/track07-geography-national.json).
+- **`mbsp`**
+  - **Original files** — 2
+  - **Additional comparisons** — Compare Queensland and national
+    funded-programme responses with one layer description, one terms file, two
+    counts and two ID lists.
+- **`phidu`**
+  - **Original files** — 2
+  - **Additional comparisons** — Check the Queensland and national LGA
+    workbooks, notes and non-commercial licence separately from ABS.
+- **`aihw-deaths`**
+  - **Original files** — 1
+  - **Additional comparisons** — Compare PHE 229, search metadata, METEOR
+    definitions and both terms editions.
 
 The existing SEIFA, September mobile CSV and AIHW health choices stay
 separate. In particular, the geography and SEIFA terms have the same
@@ -180,13 +192,13 @@ publisher and resource. It checks a fixed list of names in
 Reject the presence of any key in the following groups, even with
 an empty value.
 
-* Errors and links include `error`, `errors`, `links` and `_links`.
-* Page and count fields include `pagination`, `page`, `pages`, `total_pages`,
+- Errors and links include `error`, `errors`, `links` and `_links`.
+- Page and count fields include `pagination`, `page`, `pages`, `total_pages`,
   `offset`, `limit`, `start`, `count` and `total`.
-* Direction fields include `next`, `previous`, `prev`, `next_page`,
+- Direction fields include `next`, `previous`, `prev`, `next_page`,
   `previous_page`, `prev_page`, `has_previous`, `has_prev`,
   `has_next_page`, `has_previous_page` and `has_prev_page`.
-* Cursor fields include `next_token`, `next_page_token`,
+- Cursor fields include `next_token`, `next_page_token`,
   `previous_page_token`, `page_token`, `continuation_token`,
   `cursor`, `next_cursor` and `previous_cursor`.
 
@@ -371,7 +383,8 @@ its resource's unique ID. The Track 09 source reader rejects duplicate
 JSON keys, error envelopes and incomplete responses. Also check finite
 numbers, canonical resource IDs, package membership and the active state
 where declared. A declared resource count must be an integer matching the
-complete list, including unrelated entries. Compare decoded path basenames to detect duplicate
+complete list, including unrelated entries. Compare decoded path basenames to
+detect duplicate
 filenames even with case differences, query strings, escapes and fragments.
 The link itself must match the exact expected spelling in the catalogue.
 
@@ -683,11 +696,13 @@ the original notices. A match gives no permission to redistribute or
 reformat these documents. The publicly available references provide
 a limited comparison with earlier editions.
 
-| Document | Limit on interpretation |
-| --- | --- |
-| GP methods | Survey FTE and claims-based workload use different definitions and locations. |
-| Medical summary | The earlier review identified 2025 as the latest year. Its headcount columns span several years. |
-| State summaries | The earlier review identified 2024 and recorded suppressed entries. Do not combine these tables with the later medical summary. |
+- **GP methods** — Survey FTE and claims-based workload use different
+  definitions and locations.
+- **Medical summary** — The earlier review identified 2025 as the latest year.
+  Its headcount columns span several years.
+- **State summaries** — The earlier review identified 2024 and recorded
+  suppressed entries. Do not combine these tables with the later medical
+  summary.
 
 Even four matches leave `source_exact` false. A workforce rate for
 Far North Queensland still needs permitted local data, workforce and
@@ -763,7 +778,8 @@ for each web page, 16 MiB for the PDF and 32 MiB for the workbook.
 A successful observation requires four distinct SHA-256 values from
 complete HTTP 200 responses and the expected format indicators. Check
 publisher and topic words in the HTML and reject common error messages.
-Check the PDF header and terminator and the XLSX member names. No worksheet or PDF text is read. Temporary
+Check the PDF header and terminator and the XLSX member names. No worksheet or
+PDF text is read. Temporary
 responses are discarded. The receipt retains status, length and
 fingerprints when available. It omits URLs, response bodies, headers
 and diagnostic text. Every reference is still unqualified, even if

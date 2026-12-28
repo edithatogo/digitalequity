@@ -44,12 +44,15 @@ dependency provisioning needs a connection.
 set -eu
 test "$(.venv/bin/python --version)" = "Python 3.15.1"
 stage=$(mktemp -d)
-cp tools/australian-atlas/package*.json tools/australian-atlas/verify-tiles.mjs "$stage/"
+cp tools/australian-atlas/package*.json \
+    tools/australian-atlas/verify-tiles.mjs "$stage/"
 (cd "$stage" && npm ci --ignore-scripts --no-audit --no-fund)
 
 .venv/bin/python -I -B tests/test_track18_australian_atlas.py -v
-.venv/bin/python -I -B tools/australian-atlas/build_tiles.py --offline --output "$stage/output"
-.venv/bin/python -I -B tests/verify_track21_tiles.py --offline --package "$stage/output" \
+.venv/bin/python -I -B tools/australian-atlas/build_tiles.py \
+    --offline --output "$stage/output"
+.venv/bin/python -I -B tests/verify_track21_tiles.py \
+    --offline --package "$stage/output" \
   --reader "$stage/verify-tiles.mjs"
 ```
 

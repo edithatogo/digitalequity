@@ -1,6 +1,8 @@
 # Fitting household and person totals together
 
-This [Track 20 comparison](../conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) uses two
+This
+[Track 20 comparison](../conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md)
+uses two
 invented areas. A has three homes and B has four. Each home contains
 either two adults or one adult and one child. All examples have a
 public promotion hold. Use these inputs only to test the two providers.
@@ -64,7 +66,8 @@ directory. The job checks the compiler, source trees and both lock files.
 .venv/bin/python -I -B tests/test_track20_people.py -v
 export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
 bash tests/interop/record_parity.sh "$evidence/track20-people.json" stdout \
-  .venv/bin/python -I -B tests/verify_track20_people.py --offline --provider-root "$providers"
+  .venv/bin/python -I -B tests/verify_track20_people.py \
+    --offline --provider-root "$providers"
 ```
 
 Each replay makes 46 fit calls and 24 population calls through typed
