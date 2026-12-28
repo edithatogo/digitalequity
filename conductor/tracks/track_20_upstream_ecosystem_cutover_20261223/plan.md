@@ -231,7 +231,8 @@ passing interop parity receipt verified).
     paired decisions and the conditional components. Six main cases
     lose apparent containment. Another six remain disjoint. Keep
     these mathematical comparisons separate from the provider output,
-    the four search-window controls and any empirical decision.
+    the four search-window controls and any empirical decision. See
+    the [record](../../verification/track20-ranges-20261228/README.md).
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.
