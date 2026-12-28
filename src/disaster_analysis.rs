@@ -400,7 +400,6 @@ fn validate_request(ctx: &Context, p: &Parameters) -> Result<Value> {
                 .tables
                 .facility
                 .rows
-                .as_slice()
                 .iter()
                 .any(|r| r["facility_id"] == f.facility_id
                     && r["facility_version"] == f.facility_version),
@@ -411,7 +410,6 @@ fn validate_request(ctx: &Context, p: &Parameters) -> Result<Value> {
                 .tables
                 .facility
                 .rows
-                .as_slice()
                 .iter()
                 .find(|r| {
                     r["facility_id"] == f.facility_id && r["facility_version"] == f.facility_version
