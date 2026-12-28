@@ -706,7 +706,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(checkout["with"]["path"], ".provider-voiage")
         self.assertEqual(checkout["with"]["persist-credentials"], "false")
         setup, = [s for s in steps if s.get("uses", "").startswith("astral-sh/setup-uv@")]
-        self.assertEqual((setup["with"]["version"], setup["with"]["enable-cache"]), ("0.13.6", "false"))
+        self.assertEqual((setup["with"]["version"], setup["with"]["enable-cache"]), ("0.14.0", "false"))
         prep, _ = stage("uv sync --locked --no-dev --no-editable --python 3.15.2")
         rust, pins = stage("cargo fetch --locked --manifest-path .provider-voiage/rust/Cargo.toml")
         self.assertIn("5bf270afe06ef21ba55ed6f57f2916231bc7e6ee883099c16933c924eb8ff6c4", pins)
