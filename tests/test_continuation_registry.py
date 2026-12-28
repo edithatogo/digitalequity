@@ -1540,6 +1540,7 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "tests/test_source_readiness.py",
             "tests/test_native_support.py",
             "frontier/calibration_mobile.py",
             "tests/test_calibration_mobile.py",

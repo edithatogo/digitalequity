@@ -21,6 +21,10 @@ Status: **in_progress** (public-data-first, Australia-only).
 ## Slice 2 — `TRACK-21-PR-2`: Real Public-Data Bronze → Silver → Gold Execution
 - [ ] Ingest real public Australian archives from `TRACK-16` outside Git with
   SHA-256 receipts and licence checks.
+  - [~] Reconcile the [historical source checks](../../verification/source-check-index-20261228/README.md)
+    with the first GitHub job for each run and the four subsequent
+    attempts. Distinguish document checks and diagnostics from source
+    acceptance. Keep the original failures and terms decisions.
   - [!] Locate Measuring Broadband Australia metadata through a
     [fixed catalogue check](../../../docs/archive-packet-checks.md#measuring-broadband-australia-catalogue).
     [Both attempts](../../verification/track21-broadband-reference-20261227/README.md)

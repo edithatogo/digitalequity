@@ -364,6 +364,116 @@ class ArchiveCoverageTests(unittest.TestCase):
             for run in runs if run["conclusion"] == "failure"})
         self.assertEqual(len(doc["failed_source_checks"]), 5)
 
+    def test_dispatch_records_and_retries(self):
+        """Cross-check the fixed dispatch history. No new intake or admission."""
+        root = self.root / "verification"
+        summary = strict_json(root / "source-check-index-20261228/index.json")
+        self.assertEqual(summary["schema_version"], 1)
+        self.assertEqual(summary["repository"], "edithatogo/digitalequity")
+        self.assertEqual((summary["branch"], summary["event"], summary["workflow"]),
+                         ("main", "workflow_dispatch", ".github/workflows/publish-hf.yml"))
+        self.assertIs(summary["original_receipts_replayed_here"], True)
+        self.assertEqual(summary["verified_receipt_archives"], 68)
+        for flag in ("publisher_requests_repeated", "empirical_admission",
+                     "publication_authorised", "care_approval"):
+            self.assertIs(summary[flag], False)
+        seen = set()
+
+        def document(entry):
+            name = entry["file"]
+            self.assertRegex(name, r"^[a-z0-9-]+/[a-z0-9-]+\.json\Z")
+            self.assertNotIn(name, seen)
+            seen.add(name)
+            path = root / name
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), entry["sha256"])
+            return strict_json(path)
+
+        originals = {}
+        for file in summary["files"]:
+            record = document(file)
+            self.assertTrue(file["first_attempts"])
+            for item in file["first_attempts"]:
+                row = record
+                self.assertTrue(item["record"].startswith("/"))
+                for token in item["record"][1:].split("/"):
+                    row = row[int(token)] if isinstance(row, list) else row[token]
+                # Three historical formats. The five packet-check records
+                # omit the checkout, which was recovered from the job itself.
+                if isinstance(row.get("run"), dict):
+                    run, job, artifact = row["run"], row["job"], row["artifact"]
+                    ident, attempt, main = run["id"], run["run_attempt"], run["head_sha"]
+                    job_id, verdict = job["id"], job["conclusion"]
+                    archive, digest = artifact["artifact_id"], artifact["sha256"]
+                    self.assertEqual((job["run_id"], job["head_sha"], job["run_attempt"]),
+                                     (ident, main, attempt))
+                    self.assertEqual((artifact["run_id"], artifact["bytes"]),
+                                     (ident, item["bytes"]))
+                    self.assertEqual(run["conclusion"], verdict)
+                else:
+                    ident = row.get("run", row.get("run_id"))
+                    job_id = row.get("job", row.get("job_id"))
+                    attempt, verdict = row["attempt"], row["conclusion"]
+                    if file["file"] == "packet-checks-20261226/actions.json":
+                        main = item["main"]
+                    else:
+                        main = row.get("main_commit", row.get("revision"))
+                    archive = row["artifact_id"]
+                    digest = row.get("archive_sha256", row.get("zip_sha256"))
+                receipt = row.get("receipt_sha256") or row["receipts_sha256"]["receipt.json"]
+                self.assertEqual((ident, attempt, main), (item["run"], 1, item["main"]))
+                self.assertRegex(main, r"^[0-9a-f]{40}\Z")
+                self.assertIn(verdict, ("success", "failure"))
+                self.assertNotIn(ident, originals)
+                originals[ident] = (ident, attempt, main, job_id, verdict, archive,
+                                    item["bytes"], digest, receipt)
+        self.assertEqual(len(seen), 22)
+        self.assertEqual(len(originals), 64)
+        self.assertEqual(sum(row[4] == "success" for row in originals.values()), 11)
+
+        retries = summary["second_attempts"]
+        self.assertEqual(retries["field"], "separate_failed_source_retries")
+        attempts = list(originals.values())
+        reopened = summary["second_attempt_readback"]
+        encoded = json.dumps(reopened, sort_keys=True, separators=(",", ":")) + "\n"
+        self.assertEqual(hashlib.sha256(encoded.encode()).hexdigest(),
+                         "f8607fbe4fbcd8d6aa3528f16b10b211eb20e49991fd2377a31622b14b5580d8")
+        self.assertEqual([a["failure_counts"] for a in reopened],
+                         [{"http_503": 1}, {"deadline": 3}, {"http_503": 8}, {"http_503": 5}])
+        retried = set()
+        for retry in document(retries)[retries["field"]]:
+            ident, main = retry["run"], retry["main_commit"]
+            self.assertNotIn(ident, retried)
+            retried.add(ident)
+            self.assertEqual((retry["attempt"], retry["conclusion"]), (2, "failure"))
+            first = originals[ident]
+            self.assertEqual(first[2:6], (main, retry["original_job"], "failure",
+                                          retry["original_archive"]))
+            self.assertEqual(first[7:], (retry["original_archive_sha256"],
+                                        retry["original_receipt_sha256"]))
+            # The first decision predates this separate archive readback.
+            self.assertIs(retry["archive_readback"], False)
+            record, = [a for a in reopened if a["run"] == ident]
+            self.assertEqual((record["source"], record["job"], record["artifact"]),
+                             (retry["source"], retry["job"], retry["artifact_id"]))
+            self.assertIs(record["unchanged_except_attempt"], True)
+            self.assertEqual(record["status"], "packet_incomplete_or_changed")
+            attempts.append((ident, 2, main, retry["job"], "failure", retry["artifact_id"],
+                             retry["archive_bytes"], retry["archive_sha256"], record["receipt_sha256"]))
+        self.assertEqual(len(retried), 4)
+        self.assertEqual(len({row[3] for row in attempts}), 68)
+        self.assertEqual(len({row[5] for row in attempts}), 68)
+        self.assertEqual(len({row[2] for row in attempts}), 38)
+        self.assertEqual(sum(row[6] for row in attempts), 63873)
+        encoded = json.dumps(sorted(attempts), separators=(",", ":")) + "\n"
+        self.assertEqual(hashlib.sha256(encoded.encode()).hexdigest(),
+                         "c4586525e3ea4b29490582017d857b8f38ab3d538763fcf4fb864e9f3b098ca2")
+        self.assertEqual(summary["totals"], {
+            "first_jobs": 64, "passed": 11, "failed": 53,
+            "second_jobs": 4, "failed_second_jobs": 4,
+            "distinct_commits": 38, "distinct_archives": 68, "compressed_bytes": 63873,
+            "attempts_sha256": hashlib.sha256(encoded.encode()).hexdigest(),
+        })
+
 
 if __name__ == "__main__":
     unittest.main()
