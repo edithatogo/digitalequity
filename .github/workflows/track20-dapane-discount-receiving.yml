@@ -178,7 +178,7 @@ jobs:
       - name: Install upstream-qualified uv
         uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: '0.13.6'
+          version: '0.14.0'
           enable-cache: false
       - name: Install Voiage in its own locked provider environment
         working-directory: .provider-voiage
@@ -314,7 +314,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: '0.13.6'
+          version: '0.14.0'
           enable-cache: false
       - name: Build locked Innovate separately from the consumer
         working-directory: .provider-innovate
@@ -441,7 +441,7 @@ jobs:
       - name: Install upstream-qualified uv
         uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: '0.13.6'
+          version: '0.14.0'
           enable-cache: false
       - name: Install Voiage in its own locked provider environment
         working-directory: .provider-voiage
@@ -687,7 +687,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: '0.13.6'
+          version: '0.14.0'
           enable-cache: false
       - name: Install the locked consumer, separate provider and matching IPC wheels
         shell: bash
@@ -748,7 +748,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
         with:
-          version: '0.13.6'
+          version: '0.14.0'
           enable-cache: false
       - name: Install the isolated solver wheels
         shell: bash
