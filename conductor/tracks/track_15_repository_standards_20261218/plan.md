@@ -543,6 +543,11 @@ It does not create another integrator or mark the continuation received.
 
 ## Phase 10 — TRACK-15-PR-5 — Receiving maintenance repairs
 
+- [~] Verify the three generated atlas links in source and assembled
+  form. Keep spelling checks across the full inventory and verify
+  exact source names, test expressions, licences and notices with
+  nearby deliberate errors. Retain the original scheduled failure.
+
 PR #66 reached main at `221369dba5d91396bc1950e50d7378754b9dec5f` with
 the unchanged reviewed tree, nineteen successful checks and twelve event skips.
 All eleven enforced contexts passed, no review threads remained, and its branch

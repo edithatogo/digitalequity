@@ -12,6 +12,18 @@ extend-ignore-identifiers-re = [
     '^0699d7ba4750819195f1e5b11c793a13_605af75a60648191a02355f2b028b722$',
 ]
 extend-ignore-re = [
+    # Exact regulator source ID, licence fragment and the upstream copyright line.
+    '\baer-ergon-rin\b',
+    '"by-nd"',
+    '\bStichting DuckDB Foundation\b',
+    # A nested heading deliberately splits the word Observations.
+    'Ob<strong>ser</strong>vations',
+    # Ordered counterfactual weights and backhaul components in the tests.
+    'aa, ab, ba, bb =',
+    'aa-ba\+ab-bb',
+    'ga, ra, ba, gap =',
+    '\(ba, gap\), \(bb, gapb\)',
+    '\[ga\], \[ra\], \[ba\]',
     # Locked audit licence label and exact regulator origin in the reader.
     '\bCC BY-NC-ND 3\.0\b',
     '"https://www\.aer\.gov\.au"',
@@ -58,3 +70,14 @@ SHS = "SHS"
 w_ba = "w_ba"
 bounded_public_aggregate_keeps_odbl_nd_and_source_omissions = "bounded_public_aggregate_keeps_odbl_nd_and_source_omissions"
 test_terrain_unknown_metadata_is_not_flat_or_ahd = "test_terrain_unknown_metadata_is_not_flat_or_ahd"
+# One fixed denominator key and the abbreviated Study 01 commit.
+synthetic_fitting_targets_16ths = "synthetic_fitting_targets_16ths"
+07deba6ba = "07deba6ba"
+
+# Signed competing-clock change, PR 305.
+3ba9808746dd = "3ba9808746dd"
+
+[type.py.extend-identifiers]
+# Equally distributed equivalent in the synthetic equity comparisons.
+ede = "ede"
+arm_ede = "arm_ede"

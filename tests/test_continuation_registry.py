@@ -1540,6 +1540,7 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            ".typos.toml",
             "tests/test_source_readiness.py",
             "tests/test_native_support.py",
             "frontier/calibration_mobile.py",
@@ -2706,7 +2707,10 @@ class PublicReceiptTests(unittest.TestCase):
         self.check_current_files(BASE.parent, record["preserved_receipts_sha256"])
         registry = "tests/test_continuation_registry.py"
         declaration = ".github/opengrep-reviewed-findings.json"
-        evolved = {declaration, "tools/historical_source.py", "tools/verify.py", *NATIVE_PLAN_INPUTS}
+        evolved = {
+            declaration, "tools/historical_source.py", "tools/verify.py", *NATIVE_PLAN_INPUTS,
+            ".typos.toml",
+        }
         for name in evolved:
             read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
         self.check_current_files(BASE.parent, {

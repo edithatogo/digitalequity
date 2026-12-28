@@ -33,6 +33,14 @@ try {
   await page.goto(url);
   await page.waitForFunction(() => ["ready", "error"].includes(document.body.dataset.state), null, {timeout: 45000});
   assert.equal(await page.getAttribute("body", "data-state"), "ready", await page.textContent("#status"));
+  const links = await page.locator("a").evaluateAll(anchors =>
+    anchors.map(a => [a.getAttribute("href"), a.hasAttribute("download")]));
+  assert.deepEqual(links, [
+    ["inspector/index.html", false],
+    ["synthetic-areas.pmtiles", true],
+    ["NOTICES.txt", false]
+  ]);
+  for (const [name] of links) assert(readFileSync(join(dir, name)).length > 0);
   assert.equal(await page.locator("#map .area").count(), 6);
   assert.equal(await page.locator("#rows button").count(), 6);
   assert.equal(await page.textContent("#mean"), "0.285");
