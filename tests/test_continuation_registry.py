@@ -1555,6 +1555,8 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/interop/conditional_worker.py",
             "tests/interop/conditional.schema.json",
             "tests/test_track20_conditional.py",
+            "tests/conditional_ranges.py",
+            "tests/test_track20_ranges.py",
             "tests/verify_track20_clocks.py",
             "tests/test_track20_clocks.py",
             "tests/interop/risk_clocks.rs",
@@ -2793,7 +2795,8 @@ class PublicReceiptTests(unittest.TestCase):
                      b'    "test_study05.py",\n'
                      b'    "test_track23_credal_information.py",\n'
                      b'    "test_track22_feeder.py",\n'
-                     b'    "test_calibration_mobile.py",\n')
+                     b'    "test_calibration_mobile.py",\n'
+                     b'    "test_track20_ranges.py",\n')
         spatial_posterior = b'''        checks.append(Check(
             "estimator/spatial-posterior",
             (*python, str(root / "tests/test_track23_spatial_posterior.py")),

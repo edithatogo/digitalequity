@@ -225,6 +225,13 @@ passing interop parity receipt verified).
     each ModernDiD decision independently and compare the conservative
     local interval under its own assumptions. Preserve empty sets,
     hold status and the separate shared Manski requirement.
+  - [x] Check [containment between ticks](../../../docs/conditional-sensitivity.md#does-containment-survive-between-ticks)
+    on the same 220 synthetic designs. The six
+    [tests](../../../tests/test_track20_ranges.py) reconstruct all 35,420
+    paired decisions and the conditional components. Six main cases
+    lose apparent containment. Another six remain disjoint. Keep
+    these mathematical comparisons separate from the provider output,
+    the four search-window controls and any empirical decision.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.
