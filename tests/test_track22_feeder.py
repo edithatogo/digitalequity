@@ -10,7 +10,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from frontier.feeder_reliability import Basis, Feeder, compatible, summarise
+from frontier.feeder_reliability import Basis, Feeder, _window_extrema, compatible, event_window_bounds, summarise
 
 
 BASIS = Basis("invented", "test-grid", "fixed-2023", date(2023, 7, 1), date(2024, 7, 1),
@@ -184,6 +184,122 @@ class FeederChecks(unittest.TestCase):
         self.assertEqual(reports[0], reports[1])
         self.assertEqual(reports[0].minutes, (60, 60))
         self.assertIsNone(reports[0].event_window_minutes)
+
+
+def histories(length, start, stop, customers, cap):
+    """Enumerate binary timelines and all possible cuts within each lost run."""
+    choices = set()
+    mask = ((1 << (stop - start)) - 1) << start
+    for bits in range(1 << length):
+        loss = bits.bit_count()
+        runs = (bits & ~(bits << 1)).bit_count()
+        for interruptions in range(runs, loss + 1):
+            choices.add((loss, interruptions, (bits & mask).bit_count()))
+    observed = {(0, 0): (0, 0)}
+    for _ in range(customers):
+        combined = {}
+        for (m, i), (low, high) in observed.items():
+            for loss, events, inside in choices:
+                if m + loss > cap:
+                    continue
+                key = m + loss, i + events
+                first, last = combined.get(key, (cap + 1, -1))
+                combined[key] = min(first, low + inside), max(last, high + inside)
+        observed = combined
+        yield observed
+
+
+class WindowChecks(unittest.TestCase):
+    def test_all_short_histories(self):
+        digest = sha256()
+        cases = tight_low = tight_high = exact = 0
+        for length in range(1, 8):
+            for start in range(length):
+                for stop in range(start + 1, length + 1):
+                    whole = histories(length, start, stop, 4, 4 * length)
+                    for n, table in enumerate(whole, 1):
+                        for (m, i), (low, high) in sorted(table.items()):
+                            actual = _window_extrema(n, (m, m, i, i), length, start, stop)
+                            self.assertEqual(actual, (low, high))
+                            digest.update(f"{length},{start},{stop},{n},{m},{i},{low},{high}\n".encode())
+                            cases += 1
+                            exact += low == high
+                            tight_low += low > max(0, m - n * (length - stop + start))
+                            tight_high += high < min(m, n * (stop - start))
+        self.assertEqual((cases, exact, tight_low, tight_high), (38976, 7096, 4250, 2520))
+        self.assertEqual(digest.hexdigest(),
+                         "ebae53f5a42ff85d326a8fc417a5c8aca0b62e4aa087141b525ee4a36198e99f")
+
+    def test_rounding_and_period_constraints_together(self):
+        # For these labels even the largest frame admits at most
+        # eleven lost minutes, hence at most eleven affected customers.
+        groups = matches = varied = 0
+        for length in range(1, 6):
+            for start in range(length):
+                for stop in range(start + 1, length + 1):
+                    *_, table = histories(length, start, stop, 11, 11)
+                    for n in (101, 199, 200, 201, 249):
+                        self.assertGreater(displayed(12, n), 4)
+                        pairs = {}
+                        for (m, i), value in table.items():
+                            x, y = displayed(m, n), displayed(i, n)
+                            if max(x, y) <= 4:
+                                pairs.setdefault((x, y), []).append(value)
+                        for x in range(5):
+                            for y in range(5):
+                                bounds = compatible(n, label(x), label(y), length)
+                                alternatives = pairs.get((x, y))
+                                if not alternatives:
+                                    self.assertIsNone(bounds)
+                                    continue
+                                self.assertIsNotNone(bounds)
+                                actual = _window_extrema(n, bounds, length, start, stop)
+                                lows, highs = zip(*alternatives, strict=True)
+                                self.assertEqual(actual, (min(lows), max(highs)))
+                                groups += 1
+                                varied += len(alternatives) > 1
+                                matches += len(alternatives)
+        self.assertEqual((groups, varied, matches), (1968, 1496, 5847))
+
+    def test_pooled_duration_cannot_replace_feeders(self):
+        a = Feeder(BASIS, "A", 1, "263522.00", "1.00")
+        b = Feeder(BASIS, "B", 1, "1.00", "1.00")
+        window = {"start": 263519, "stop": 263521}
+        result = event_window_bounds(BASIS, {"A": 1, "B": 1}, iter((b, a)), **window)
+        self.assertEqual(result.possible_customer_minutes, (2, 3))
+        self.assertEqual(result.customers, 2)
+        self.assertIsNone(result.observed_event_minutes)
+        self.assertTrue(result.public_promotion_hold)
+        self.assertFalse(result.empirical_admission)
+        # Identical customer count and annual totals. Different support.
+        pooled = Feeder(BASIS, "all", 2, "131761.50", "1.00")
+        combined = event_window_bounds(BASIS, {"all": 2}, [pooled], **window)
+        self.assertEqual(combined.possible_customer_minutes, (0, 4))
+
+    def test_an_extra_interruption_can_avoid_the_window(self):
+        for rate, expected in (("1.00", (2, 2)), ("2.00", (0, 2))):
+            row = Feeder(BASIS, "A", 1, "263522.00", rate)
+            overlap = event_window_bounds(BASIS, {"A": 1}, [row], start=263519, stop=263521)
+            self.assertEqual(overlap.possible_customer_minutes, expected)
+
+    def test_whole_period_and_empty_history(self):
+        aggregate = summarise(BASIS, FRAME, (A, B))
+        span = event_window_bounds(BASIS, FRAME, (A, B), start=0, stop=527040)
+        self.assertEqual(span.possible_customer_minutes, aggregate.minutes)
+        none = Feeder(BASIS, "X", 1, "0.00", "0.00")
+        outcome = event_window_bounds(BASIS, {"X": 1}, (none,), start=1, stop=2)
+        self.assertEqual(outcome.possible_customer_minutes, (0, 0))
+
+    def test_limits_coverage_and_protection(self):
+        for first, last in ((0, 0), (1, 0), (-1, 1), (1, 527041), (False, 2), (1, 2.0)):
+            with self.assertRaises(ValueError):
+                event_window_bounds(BASIS, FRAME, (A, B), start=first, stop=last)
+        for rows in ((A,), (B, replace(A, protected=True)),
+                     (A, replace(B, saidi=None, status="withheld"))):
+            self.assertIsNone(event_window_bounds(BASIS, FRAME, rows, start=0, stop=1))
+        for rows in ((A, B, B), (A, replace(B, saifi="1.00"))):
+            with self.assertRaises(ValueError):
+                event_window_bounds(BASIS, FRAME, rows, start=0, stop=1)
 
 
 if __name__ == "__main__":
