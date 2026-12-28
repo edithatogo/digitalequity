@@ -1540,6 +1540,9 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            ".github/health-immutable-markdown.json",
+            "tools/check_maintenance_contract.py",
+            "tests/test_maintenance_contract.py",
             ".typos.toml",
             "tests/test_source_readiness.py",
             "tests/test_native_support.py",
@@ -1771,7 +1774,8 @@ class PublicReceiptTests(unittest.TestCase):
         # Keep the original infrastructure receipt. Verify evolved source at
         # its original Git edition and the current forward source binding.
         evolved = {"tools/verify.py", "tests/test_continuation_registry.py",
-                   "tools/check_maintenance_contract.py", ".github/workflows/operational-acceptance.yml"}
+                   "tools/check_maintenance_contract.py", "tests/test_maintenance_contract.py",
+                   ".github/workflows/operational-acceptance.yml"}
         self.assertTrue(evolved.issubset(record["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
@@ -1798,12 +1802,10 @@ class PublicReceiptTests(unittest.TestCase):
             read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
         forward = json.loads((BASE / "verification/maintenance-repair-20261220/implementation.json").read_bytes())
         self.assertTrue(evolved.issubset(forward["current_source_sha256"]))
-        self.check_current_files(BASE.parent, {
-            name: forward["current_source_sha256"][name] for name in evolved
-            if name not in {"tests/test_continuation_registry.py", "tools/verify.py"}
-        })
-        read_historical_source(BASE.parent, "tools/verify.py", forward["current_source_sha256"]["tools/verify.py"],
-                               STAGE_B_MAIN)
+        workflow = ".github/workflows/operational-acceptance.yml"
+        self.check_current_files(BASE.parent, {workflow: forward["current_source_sha256"][workflow]})
+        for name in evolved - {workflow, "tests/test_continuation_registry.py"}:
+            read_historical_source(BASE.parent, name, forward["current_source_sha256"][name], STAGE_B_MAIN)
         registry = "tests/test_continuation_registry.py"
         read_historical_source(BASE.parent, registry, forward["current_source_sha256"][registry],
                                revision="611676922812b9f5286e46ff45c8b6fcb4eeda9c")
@@ -2590,11 +2592,12 @@ class PublicReceiptTests(unittest.TestCase):
                          check_maintenance_contract.MANAGED_CALLERS)
         original_checker = read_historical_source(
             BASE.parent, "tools/check_maintenance_contract.py", consumer["prior_checker_sha256"], anchor)
-        current_checker, digest = read_regular(BASE.parent, "tools/check_maintenance_contract.py")
-        self.assertEqual(current_checker.encode(), original_checker.replace(
+        adopted_checker = read_historical_source(
+            BASE.parent, "tools/check_maintenance_contract.py", consumer["candidate_checker_sha256"], STAGE_B_MAIN)
+        self.assertEqual(adopted_checker, original_checker.replace(
             b"fc085481ba10e2bc109fae7509ddd2ab787bbef8860a2ee5a646117c0f12a92c",
             b"8a302741ca346ddd162d3696a58979e1bae771b01629673ee739aa77e4143955"))
-        self.assertEqual(digest, consumer["candidate_checker_sha256"])
+        self.assertEqual(hashlib.sha256(adopted_checker).hexdigest(), consumer["candidate_checker_sha256"])
         read_historical_source(BASE.parent, ".github/opengrep-reviewed-findings.json",
                                consumer["candidate_declaration_sha256"], STAGE_B_MAIN)
         expected_workflows = {
@@ -2709,9 +2712,14 @@ class PublicReceiptTests(unittest.TestCase):
         declaration = ".github/opengrep-reviewed-findings.json"
         evolved = {
             declaration, "tools/historical_source.py", "tools/verify.py", *NATIVE_PLAN_INPUTS,
-            ".typos.toml",
+            ".typos.toml", ".github/health-immutable-markdown.json",
+            "tools/check_maintenance_contract.py", "tests/test_maintenance_contract.py",
         }
-        for name in evolved:
+        inventory = ".github/health-immutable-markdown.json"
+        snapshot = "conductor/verification/markdown-reception-20261228/immutable-markdown-before.json"
+        _, digest = read_regular(BASE.parent, snapshot)
+        self.assertEqual(digest, record["current_source_sha256"][inventory])
+        for name in evolved - {inventory}:
             read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()

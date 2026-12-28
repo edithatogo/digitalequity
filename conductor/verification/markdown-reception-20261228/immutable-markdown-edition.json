@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "immutable_markdown_inventory_edition",
+  "origin_revision": "3ba9808746ddf4aebb36b415ea589beb8c1206d5",
+  "prior": {
+    "path": ".github/health-immutable-markdown.json",
+    "snapshot_path": "conductor/verification/markdown-reception-20261228/immutable-markdown-before.json",
+    "sha256": "63c377a0d237a3d318cfdf214a0aedd507c57358acb98be6ac00380d054bc7ba",
+    "file_count": 70
+  },
+  "current": {
+    "path": ".github/health-immutable-markdown.json",
+    "sha256": "721d90eaafa09354866a2bd9a87cd4779d798dc6e7583ef3cf0226884ab91c9c",
+    "file_count": 75
+  },
+  "added_exact_editions": [
+    {
+      "path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-protocol.md",
+      "sha256": "d3ca02b57361d2eeb7a8cb4bdfe40f8138d10693c1ae49c0fb6ea4e4e969a100"
+    },
+    {
+      "path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-search.md",
+      "sha256": "2e774c3488e1655d883932de854a89c4f54f416d1c9119e03310dcb726f644c4"
+    },
+    {
+      "path": "conductor/verification/research-readiness-20261223/audit.md",
+      "sha256": "7363df7d33e2d7a82eb4a56c969747dd3c1e88e29269c05af98d33196be48a91"
+    },
+    {
+      "path": "docs/temporal-graph.md",
+      "sha256": "7a9dede15ecbf2e9f6144e169e2ce818bb1d2a6317e31961c7d6f03cc4e0df5b"
+    },
+    {
+      "path": "docs/temporal-lookup.md",
+      "sha256": "8b0248b2a62d4bca15ef9c697c2fcd40622515a7391e42861aad5687507e9655"
+    }
+  ],
+  "last_source_commits": {
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-protocol.md": "6517ff9c7957ab4f5b683f21d9d694647d4ba80c",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-search.md": "6517ff9c7957ab4f5b683f21d9d694647d4ba80c",
+    "conductor/verification/research-readiness-20261223/audit.md": "d666494753704bf8dcd65d0ce9a10f3128c6085f",
+    "docs/temporal-graph.md": "01d2de21f58525a7eb8f5a284325924b9693aee3",
+    "docs/temporal-lookup.md": "c9a0f64ee1a0455da209ce82285dfae8d9ab7d48"
+  },
+  "prior_entries_unchanged": true,
+  "original_evidence_bytes_unchanged": true,
+  "scope": "Formatting of five reviewed editions only. Keep the spelling and link inventory unchanged.",
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}
