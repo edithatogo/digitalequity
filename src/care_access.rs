@@ -46,11 +46,19 @@ struct Counts {
 
 impl Counts {
     fn conditional_fraction(&self) -> Option<f64> {
-        (self.joint_evaluable > 0.0).then(|| self.flagged / self.joint_evaluable)
+        if self.joint_evaluable > 0.0 {
+            Some(self.flagged / self.joint_evaluable)
+        } else {
+            None
+        }
     }
 
     fn total_fraction(&self) -> Option<f64> {
-        (self.total > 0.0).then(|| self.flagged / self.total)
+        if self.total > 0.0 {
+            Some(self.flagged / self.total)
+        } else {
+            None
+        }
     }
 }
 
