@@ -111,7 +111,8 @@ the manifest around altered outcomes must fail before fitting.
    relative tolerance. Require final RSS at most `65e-18`. Both MSE and GCV
    must be at most `1e-18` for the noiseless examples. Compare binary
    scores to the exact decimal bounds using fractions. This also
-   avoids rounding the smallest nonzero RSS to zero on division. The final GCV comes from
+   avoids rounding the smallest nonzero RSS to zero on division. The final GCV
+   comes from
    model selection and can differ from the refit MSE.
 5. Verify the intercept, both directions, weights and exact knot
    before and after export. Compare
@@ -139,7 +140,8 @@ actual area.
 The [third manifest](../tests/interop/mars-study04.schema.json)
 identifies the ordered cases and 201 test rows. Each row has an
 unsigned index, Access equal to half the index, context share
-`(index % 17) / 19` and year index 3. Include points outside training support to exercise
+`(index % 17) / 19` and year index 3. Include points outside training support to
+exercise
 the predictor. They provide no validation scores. The training
 outcomes stay in the consumer. Only the three numerical predictors
 enter the compiled evaluator.

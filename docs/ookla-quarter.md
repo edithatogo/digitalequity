@@ -47,7 +47,8 @@ mobile importer or a shutdown study through this check.
 Run `make verify VERIFY_PROFILES=contracts` for the offline tests. They
 cover a synthetic success and eighteen failures including changed terms,
 the same file in both roles with matching or distinct versions, altered
-and truncated objects, missing versions, timeout and a refused request. Public access is confined to a manual dispatch of the existing
+and truncated objects, missing versions, timeout and a refused request. Public
+access is confined to a manual dispatch of the existing
 preflight on main. Choose `ookla-2025q1`. The job has read-only contents
 permission and no credential for publication. No user URL, redirect,
 account or paid endpoint is accepted.

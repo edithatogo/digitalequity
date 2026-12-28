@@ -63,10 +63,12 @@ both ways. Both ends check the exact representation with the
 byte-for-byte round trip. An upgrade that changes the writer requires
 a separately reviewed format decision.
 
+For split conformal requests, the flag indicates holdout membership.
+
 | Operation | Request columns | Reply columns |
 | --- | --- | --- |
 | Prediction | Time | Time, levels by product, then signed rates by product |
-| Split conformal | Time, observed, predicted, holdout indicator | Time, mean, lower, upper |
+| Split conformal | Time, observed, predicted, flag | Time, mean, lower, upper |
 
 The stream uses finite binary64 values. Product positions start at one.
 Parameter maps, initial conditions and calibration settings stay in the
@@ -91,7 +93,9 @@ py=.venv/bin/python
 test "$("$py" --version)" = "Python 3.15.1"
 test "$(git -C "$reference" rev-parse HEAD)" = "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"
 source_file="$reference/frontier/uomo_paradox_diffusion.py"
-echo 'c5302aa43da99b4c726f8fb08d776da0cb32b2a9f8b189a20e2983d5fa897117  '"$source_file" | sha256sum --check
+echo \
+  'c5302aa43da99b4c726f8fb08d776da0cb32b2a9f8b189a20e2983d5fa897117  '\
+"$source_file" | sha256sum --check
 export DHE_INNOVATE_ROOT="$provider"
 export DHE_INNOVATE_REFERENCE="$evidence/innovate-control.json"
 "$py" -I -B "$source_file" --offline --output "$DHE_INNOVATE_REFERENCE"
@@ -100,7 +104,8 @@ export DHE_INNOVATE_REFERENCE="$evidence/innovate-control.json"
 ```
 
 Both drivers require control SHA-256
-`53a484307913130e7c36ed1dcdac4dec9e9ad8599ffd10fd7bce6346a0742244`. The receiving driver
+`53a484307913130e7c36ed1dcdac4dec9e9ad8599ffd10fd7bce6346a0742244`. The
+receiving driver
 compares the provider with this control, checks the actual
 request and reply bytes with PyArrow, and checks that the provider CLI
 output matches the in-process result. The control file and the full
@@ -121,7 +126,8 @@ The trajectory digest covers rounded output, so check provenance separately.
 
 Run the 3.15.1 `tests/verify_track20_innovate_consumer.py` driver with
 `--provider-root` pointing to that checkout. It compares all 147
-trajectory rows and unrounded predictions with the control and checks all scientific holds. The independent
+trajectory rows and unrounded predictions with the control and checks all
+scientific holds. The independent
 reference driver also checks direct Innovate calls and Arrow export.
 
 ## Receiving failure evidence

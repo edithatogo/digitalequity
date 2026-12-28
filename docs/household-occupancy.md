@@ -54,7 +54,7 @@ scheduler dispatches. The benchmark reconstructs the native schedule
 separately.
 
 | Seed | Dispatched | Usage entries | Presentations counted |
-|---:|---:|---:|---:|
+| ---: | ---: | ---: | ---: |
 | 1 | 487 | 246 | 367 |
 | 42 | 452 | 225 | 102 |
 | 20231213 | 471 | 258 | 317 |

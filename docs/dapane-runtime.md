@@ -34,7 +34,8 @@ in an external directory, use a fresh requirements file outside Git.
 ```bash
 test "$(.venv/bin/python --version)" = "Python 3.15.1"
 .venv/bin/python -I -B tests/verify_track20_cohort.py --wheel-pins > "$WHEEL_PINS"
-.venv/bin/python -I -B -m pip install --no-index --find-links "$WHEEL_DIRECTORY" \
+.venv/bin/python -I -B -m pip install --no-index \
+    --find-links "$WHEEL_DIRECTORY" \
   --only-binary=:all: --require-hashes -r "$WHEEL_PINS"
 ```
 
@@ -63,7 +64,8 @@ export DHE_DAPANE_ROOT
   test -z "$(git status --porcelain)"
   cargo +1.100.1 build --offline --locked -p dapane-cli
 )
-export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+export DHE_DAPANE_BINARY_SHA256="$(sha256sum \
+    "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
 .venv/bin/python -I -B tests/test_track17_dapane_pr2a.py
 ```
 

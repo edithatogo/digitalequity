@@ -9,14 +9,32 @@ The [handoff](../conductor/verification/track-21-20261223/medallion-registration
 binds the observed public Track 07 immutable release inventories and four
 historically executed health/regional runs to exact file identities.
 
-| Materialised family | Evidence | Disposition |
-| --- | --- | --- |
-| ABS geography and SEIFA public release | 29 pinned files | 18 candidate Silver data files, one reconciliation CSV and ten supporting files; retained-public-release adapter needed |
-| ADII 2024 provider-area release | 8 pinned files | Two candidate Silver data files and six supporting files; separate non-commercial/share-alike rights; no SA3 allocation |
-| FNQ/national health and regional-equity runs | Four historical receipts; 24 output files | Existing Python adapters support four Silver, 16 Gold descriptive/report and four supporting outputs; exact complete files and source closure must be materialised |
-| Mobile audit guide | Metadata-only current public edition | No analytical Bronze/Silver admission; historical five-file check refers to a different revision |
-| Track 16 batch | [Qualification](../conductor/tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) | Synthetic checks passed. Actual public batch outputs still require source and format review. |
-| Other external native/Python run inventories | Not accessible from Git receipts alone | Enumerate actual retained manifests and assets through the existing owner |
+- **ABS geography and SEIFA public release**
+  - **Evidence** — 29 pinned files
+  - **Disposition** — 18 candidate Silver data files, one reconciliation CSV and
+    ten supporting files; retained-public-release adapter needed
+- **ADII 2024 provider-area release**
+  - **Evidence** — 8 pinned files
+  - **Disposition** — Two candidate Silver data files and six supporting files;
+    separate non-commercial/share-alike rights; no SA3 allocation
+- **FNQ/national health and regional-equity runs**
+  - **Evidence** — Four historical receipts; 24 output files
+  - **Disposition** — Existing Python adapters support four Silver, 16 Gold
+    descriptive/report and four supporting outputs; exact complete files and
+    source closure must be materialised
+- **Mobile audit guide**
+  - **Evidence** — Metadata-only current public edition
+  - **Disposition** — No analytical Bronze/Silver admission; historical
+    five-file check refers to a different revision
+- **Track 16 batch**
+  - **Evidence** —
+    [Qualification](../conductor/tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md)
+  - **Disposition** — Synthetic checks passed. Actual public batch outputs still
+    require source and format review.
+- **Other external native/Python run inventories**
+  - **Evidence** — Not accessible from Git receipts alone
+  - **Disposition** — Enumerate actual retained manifests and assets through the
+    existing owner
 
 These are file references, not counts of distinct scientific datasets.
 The two public releases include duplicate byte identities across paths;
@@ -92,21 +110,27 @@ the current checkout. Check the metadata offline without original data.
 
 ```bash
 .venv/bin/python --version
-.venv/bin/python -I -B -c 'import sys; sys.path.insert(0, "."); from tools.prepare_medallion_registration import retained_adii_references; print(retained_adii_references())'
+.venv/bin/python -I -B -c '
+import sys
+sys.path.insert(0, ".")
+from tools.prepare_medallion_registration import retained_adii_references
+print(retained_adii_references())
+'
 ```
 
 The metadata check cannot verify retained originals. Before preparing
 an inventory, recover every archived response and the original terms.
-The [dashboard comparison](../conductor/verification/track22-adii-references-20261226/README.md) cannot supply those files.
+The
+[dashboard comparison](../conductor/verification/track22-adii-references-20261226/README.md)
+cannot supply those files.
 On a trusted manual main runner only, keep the following directories
 outside Git under a single external root. Use the exact release paths
 and source-lock paths relative to their respective directories.
 
-| Directory | Required inputs |
-| --- | --- |
-| `release/` | All eight published files at the reviewed revision |
-| `sources/` | All 36 original files, including terms and support files |
-| `producers/` | `adii_lga.py`, `source_readiness.py`, `acquire_mbsp_inventory.py` and `intervention_history.py` |
+- **`release/`** — All eight published files at the reviewed revision
+- **`sources/`** — All 36 original files, including terms and support files
+- **`producers/`** — `adii_lga.py`, `source_readiness.py`,
+  `acquire_mbsp_inventory.py` and `intervention_history.py`
 
 Use the existing 1.1.0 inventory and its approved interpreter. Supply
 an unused output path beside that inventory. Keep the existing
@@ -138,7 +162,8 @@ current bindings together. Preserve the original publication records.
 ## ABS 2021 geography and SEIFA
 
 The `abs-native-geography/1` adapter binds the
-[regional](../conductor/verification/continuation-20261218/sources/track07-geography-fnq.json) and
+[regional](../conductor/verification/continuation-20261218/sources/track07-geography-fnq.json)
+and
 [national](../conductor/verification/continuation-20261218/sources/track07-geography-national.json)
 geography receipts to the [ABS release](../conductor/verification/continuation-20261218/sources/track07-public-releases.json).
 Both preserve ASGS 2021 parent codes and special-purpose populations.
@@ -158,7 +183,8 @@ Never sum overlapping scopes or allocate special-purpose counts to
 polygons. Keep the SEIFA population and perturbed Mesh Block counts
 separate as described in [Track 07](./track-07-geography.md).
 
-Use the [intake plan](../conductor/protocols/hf-raw-archive-intake-20261223.json) solely
+Use the
+[intake plan](../conductor/protocols/hf-raw-archive-intake-20261223.json) solely
 as a source specification. The two ABS terms files have the same
 URL and length. Their SHA-256 values differ. The geography edition
 begins with `4171bcfa`, the SEIFA edition with `c48f2d79`.
@@ -182,11 +208,12 @@ below. Their original execution receipts identify the SEIFA profiles.
 The two published SEIFA summaries cannot replace those receipts.
 Keep three directories outside Git under the retained ABS root.
 
-| Directory | Required inputs |
-| --- | --- |
-| `release/` | All 29 files at the pinned paths |
-| `sources/` | Three geography archives, the Mesh Block count workbook and the original geography terms at the five receipt paths |
-| `producers/` | [Historical national_geography.py](https://github.com/edithatogo/digitalequity/blob/896afcb6140159d91999b5067e5b68a242a05ffa/tools/national_geography.py), read as evidence only |
+- **`release/`** — All 29 files at the pinned paths
+- **`sources/`** — Three geography archives, the Mesh Block count workbook and
+  the original geography terms at the five receipt paths
+- **`producers/`** —
+  [Historical national_geography.py](https://github.com/edithatogo/digitalequity/blob/896afcb6140159d91999b5067e5b68a242a05ffa/tools/national_geography.py),
+  read as evidence only
 
 ```bash
 python -I -B tools/prepare_medallion_registration.py \

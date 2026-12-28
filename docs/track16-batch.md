@@ -204,7 +204,7 @@ write or input carried forward from another run.
 | Track 16 quantity | Source at the selected SA2 |
 | --- | --- |
 | Usual residents | G01 `Tot_P_P` |
-| Aged 65 and over | G01 sum of `Age_65_74_yr_P`, `Age_75_84_yr_P` and `Age_85ov_P` |
+| Aged 65 and over | G01 `Age_65_74_yr_P` + `Age_75_84_yr_P` + `Age_85ov_P` |
 | Need for core activity assistance | G18 `P_Tot_Need_for_assistance` |
 
 Require observed integers and one selected record per table. Neither
@@ -223,7 +223,8 @@ Count parity does not imply share parity. The historical Rust assistance
 share uses the G18 total `P_Tot_Tot`, which can differ from the G01
 population used here. Check the support, nulls, shares and holds. Check
 that the saved adapter receipt marks dwelling-structure context unavailable.
-Repeat in a fresh output directory. Only the stage, run identity, aggregate check counts, digests
+Repeat in a fresh output directory. Only the stage, run identity, aggregate
+check counts, digests
 and holds go to `census-gate.json`. Repeating a conversion within a run
 does not replace an independent second acquisition. A verified result is
 a candidate for later catalogue review. No publication, CARE exception,

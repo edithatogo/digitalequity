@@ -22,7 +22,8 @@ and trust the interpreter, wheel and native dependencies separately.
 
 Return to the consumer checkout. Confirm Python 3.15.1 and the
 [locked consumer dependencies](#what-crosses-the-process-boundary).
-Use a fresh external output file. On an existing output path the native command fails.
+Use a fresh external output file. On an existing output path the native command
+fails.
 
 ```sh
 .venv/bin/python --version

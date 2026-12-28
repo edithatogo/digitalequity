@@ -47,7 +47,8 @@ The [examples](../tests/test_jasper_rainfall.py) include a 40-day
 total shared by both windows, gaps at either edge, changed file and
 date hashes, and rejected station and quality changes.
 
-An independent check enumerates the hours in each invented accumulation. Give an hour a score of +1 inside the event, −1 inside
+An independent check enumerates the hours in each invented accumulation. Give an
+hour a score of +1 inside the event, −1 inside
 the comparison and zero elsewhere. Placing the whole total in an hour
 with the smallest or largest score attains each extreme. One total
 shared by the windows can be assigned only once.

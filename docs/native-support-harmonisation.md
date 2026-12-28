@@ -90,7 +90,8 @@ annual/quarterly non-overlapping grain can be marked as a compatible
 descriptive pair. The source label must agree exactly with a complete UTC
 calendar year, Australian financial year or calendar quarter. Local-time
 publisher calendars, shortened windows and differently labelled intervals
-remain held until a separate reviewed calendar mapping is available. This intentionally does not bridge release editions,
+remain held until a separate reviewed calendar mapping is available. This
+intentionally does not bridge release editions,
 convert units, aggregate rates, infer missing observations or
 establish causal independence.
 
@@ -268,7 +269,8 @@ Register the verified retained-release references through the existing
 fixed medallion adapter, with the original source/terms/producer closure.
 Then bind independently reviewed real source-definition metadata to the
 compatibility helper, extend to other canonical measure families and
-qualify real integrated panel materialisation and catalogue registration. Add reviewed cross-vintage
+qualify real integrated panel materialisation and catalogue registration. Add
+reviewed cross-vintage
 population or area correspondences where justified.
 Do not infer a valid correspondence from equal labels or redistribute
 suppressed observations. Retain all existing scientific, CARE and
