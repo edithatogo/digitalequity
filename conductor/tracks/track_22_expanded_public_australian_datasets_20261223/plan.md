@@ -5,6 +5,15 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [x] Record [16 independent source checks](../../verification/track22-source-rechecks-20261226/README.md)
   on the registered editions. Preserve the eight paired failures and
   separate primary source access from implementation acceptance.
+- [x] Record eleven sequential `publish-hf.yml` preflights on `ff3095e3`
+  (`28` Dec UTC): among publisher receipt observations, only static
+  terms/format documents (`rrl-terms.txt`, `rrl-format.xlsx`, `cc_au`)
+  returned HTTP `200` (besides pinned Hub `rights.json` in
+  `mobile-september`); every attempted archive, page and directory check
+  failed (`403`, `503` or timeout) and gated downstream checks remained
+  unrequested. See the
+  [28 Dec preflights](../../verification/source-preflights-20261228/README.md).
+  All source, rights and calibration holds remain open.
 
 ## Slice 1 — `TRACK-22-PR-1`: ACMA RRL Snapshots & Ookla Open Data
 
