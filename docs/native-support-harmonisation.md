@@ -111,6 +111,47 @@ remains historical evidence, including successful complete public
 release readback. The expanded candidate requires its own hosted
 checks and agent-panel review.
 
+## Retained definition check
+
+Use `assess_retained_outcome_pair` when both previously validated
+`outcome_panel` rows fall under one reviewed definition. It first compares
+the supplied review bytes with an independently retained SHA-256 value.
+It reconstructs the entire review from the two rows, the three supplied
+evidence files and the reviewed denominator concept, geographic
+attribution and review ID. Only an exact match reaches
+`assess_outcome_pair`. The original compatibility function remains
+available for callers that already verify their own receipts.
+
+The review uses UTF-8 JSON with sorted keys at every level, compact
+separators, unescaped Unicode, finite numbers and one final LF. Use the
+Python 3.15.1 representation of canonical field values. The review binds
+
+- `schema` equal to `dhe-outcome-definition-pair-v1`, `decision` equal to
+  `definition_reviewed`, a nonempty `review_id` and the exact `input_class`.
+- `source_definition_sha256`, `producer_manifest_sha256` and `terms_sha256`
+  over the original nonempty bytes, with no line ending conversion.
+- The complete shared `OUTCOME_BINDING` and `GRID_MEASURE_FIELDS` fields
+  plus `denominator_basis` and `geographic_attribution`. A change in edition,
+  unit, multiplier, standard population or item definition needs review.
+- `ordered_supports` for the left and right rows in that order. Each has
+  area type, code, geography version, native support and every
+  `GRID_PERIOD_FIELDS` value. Even equivalent UTC instants with a different
+  spelling require a matching record.
+
+The [fictional example](../tests/test_native_support.py) covers two
+adjacent financial years. Matching review bytes still leave an incomplete
+year, a repeated window or a suppressed value ineligible. A different
+edition cannot use this single-definition entry point.
+
+Retain the review and inputs outside Git. Obtain the expected digest
+through independent review. A new digest computed from the submission
+does not establish authority. A byte match covers the declared definition
+and support only. It cannot authenticate the reviewer, verify a producer's
+claims about individual values or grant reuse, disclosure, causal or
+publication approval. Keep the native producer, canonical validation and
+rights checks. An admitted candidate requires GitHub Actions. Only
+fictional inputs are exercised here.
+
 ## Integrated longitudinal outcome view
 
 `build_outcome_grid` composes previously validated canonical outcome

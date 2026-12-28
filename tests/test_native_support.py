@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Known-answer native support and aggregation checks; no real observations."""
 
+import hashlib
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -8,7 +10,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.native_support import (assess_outcome_pair, build_index, build_outcome_grid,
+from tools.native_support import (assess_outcome_pair, assess_retained_outcome_pair,
+                                  build_index, build_outcome_grid,
                                   exact_support_key, rollup_counts, build_integrated_grid,
                                   materialise_integrated_grid, verify_materialised_grid)
 
@@ -148,6 +151,125 @@ class OutcomeSupportTests(unittest.TestCase):
     def compare(self, left=None, right=None, left_basis=None, right_basis=None):
         return assess_outcome_pair(self.index, left or self.row, right or self.later,
                                    left_basis or self.basis, right_basis or self.basis)
+
+    def retained(self, *, first=None, second=None, **changes):
+        evidence = {
+            "source_definition": b"Fictional events per thousand\n",
+            "producer_manifest": b"Fictional producer v1\n",
+            "terms": b"Fictional terms v1\n",
+        }
+        fields = ("area_type", "area_code", "geography_version", "native_support",
+                  "period_start", "period_end", "period_type", "date_precision",
+                  "source_period_label", "observation_window_type", "window_dependency")
+        document = {
+            "schema": "dhe-outcome-definition-pair-v1",
+            "decision": "definition_reviewed",
+            "review_id": "fictional-review-01",
+            "input_class": "synthetic_fixture",
+            **{k + "_sha256": hashlib.sha256(v).hexdigest() for k, v in evidence.items()},
+            **{k: v for k, v in self.basis.items() if k != "review_receipt_sha256"},
+            **{k: self.row[k] for k in (
+                "value_unit", "numerator_unit", "denominator_unit", "rate_multiplier",
+                "rate_multiplier_status", "reference_population_id", "item_definition_version")},
+            "ordered_supports": [{k: row[k] for k in fields}
+                                 for row in (first or self.row, second or self.later)],
+            **changes,
+        }
+        encoded = (json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        return dict(evidence, input_class="synthetic_fixture", review_receipt=encoded,
+                    expected_review_sha256=hashlib.sha256(encoded).hexdigest())
+
+    def test_retained_definition_known_answer(self):
+        packet = self.retained()
+        digest = "42b0445222afcb183e796040a2a2866b3b196bd629c840523d670118558e02c7"
+        self.assertEqual(len(packet["review_receipt"]), 1624)
+        self.assertEqual(packet["expected_review_sha256"], digest)
+        pair = assess_retained_outcome_pair(self.index, self.row, self.later, **packet)
+        self.assertTrue(pair["retained_definition_bytes_matched"])
+        self.assertEqual(pair["review_receipt_sha256"], [digest, digest])
+        self.assertTrue(pair["descriptive_comparison_eligible"])
+        self.assertEqual(pair["temporal_relation"], "adjacent_before")
+        for field in ("review_receipts_verified_here", "numerical_reconstruction_permitted",
+                      "causal_identification_granted", "publication_authorised"):
+            self.assertIs(pair[field], False)
+        for key in ("source_definition", "producer_manifest", "terms"):
+            self.assertEqual(pair[key + "_sha256"], hashlib.sha256(packet[key]).hexdigest())
+
+    def test_retained_definition_requires_the_independent_pin_and_all_files(self):
+        packet = self.retained()
+        for field in ("source_definition", "producer_manifest", "terms", "review_receipt"):
+            for bad in (b"", b"  ", None, bytearray(packet[field]), packet[field] + b" "):
+                with self.subTest(field=field, bad=type(bad)), self.assertRaises(ValueError):
+                    assess_retained_outcome_pair(self.index, self.row, self.later,
+                                                 **{**packet, field: bad})
+        for pin in (None, "", "f" * 64, packet["expected_review_sha256"].upper()):
+            with self.subTest(pin=pin), self.assertRaises(ValueError):
+                assess_retained_outcome_pair(self.index, self.row, self.later,
+                                             **dict(packet, expected_review_sha256=pin))
+
+    def test_retained_definition_rejects_rehashed_inconsistent_receipts(self):
+        for change in ({"schema": "new"}, {"review_id": " "}, {"decision": "held"},
+                       {"outcome_id": "other"}, {"review_receipt_sha256": "a" * 64},
+                       {"geographic_attribution": "unknown"}, {"denominator_basis": "unknown"},
+                       {"rate_multiplier": 1000.0}, {"source_definition_sha256": "b" * 64},
+                       {"producer_manifest_sha256": "c" * 64}, {"terms_sha256": "d" * 64},
+                       {"ordered_supports": []}, {"input_class": "admitted_outcome_candidate"},
+                       {"publication_authorised": True}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                assess_retained_outcome_pair(self.index, self.row, self.later,
+                                             **self.retained(**change))
+        packet = self.retained()
+        raw = packet["review_receipt"]
+        for data in (raw.rstrip(), b'{"decision":"held",' + raw[1:], b"[]", b"\xff"):
+            with self.subTest(size=len(data)), self.assertRaises(ValueError):
+                assess_retained_outcome_pair(self.index, self.row, self.later,
+                                             **dict(packet, review_receipt=data,
+                                                    expected_review_sha256=hashlib.sha256(
+                                                        data).hexdigest()))
+
+    def test_retained_definition_binds_both_native_windows_and_all_units(self):
+        packet = self.retained()
+        fields = ("source_release_id", "source_revision", "outcome_id",
+                  "outcome_definition_version", "measure_type", "subgroup_id", "value_unit",
+                  "numerator_unit", "denominator_unit", "rate_multiplier",
+                  "rate_multiplier_status", "reference_population_id", "item_definition_version",
+                  "area_type", "area_code", "geography_version", "native_support",
+                  "period_start", "period_end", "period_type", "date_precision",
+                  "source_period_label", "observation_window_type", "window_dependency")
+        for side in (0, 1):
+            for key in fields:
+                with self.subTest(side=side, key=key), self.assertRaises(ValueError):
+                    pair = [dict(self.row), dict(self.later)]
+                    pair[side][key] = 1000.0 if key == "rate_multiplier" else "changed"
+                    assess_retained_outcome_pair(self.index, *pair, **packet)
+        with self.assertRaises(ValueError):
+            assess_retained_outcome_pair(self.index, self.later, self.row, **packet)
+
+    def test_retained_definition_preserves_holds(self):
+        withheld = dict(self.later, value=None, value_status="suppressed",
+                        suppression_reason="fictional withholding")
+        for right, reason in ((withheld, "published_value_not_observed"),
+                              (self.row, "same_or_dependent_observation_windows"),
+                              (dict(self.later, period_end="2023-06-30T00:00:00Z"),
+                               "unqualified_calendar_window")):
+            with self.subTest(reason=reason):
+                result = assess_retained_outcome_pair(self.index, self.row, right,
+                                                       **self.retained(second=right))
+                self.assertTrue(result["retained_definition_bytes_matched"])
+                self.assertIn(reason, result["reasons"])
+                self.assertFalse(result["descriptive_comparison_eligible"])
+                self.assertFalse(result["publication_authorised"])
+
+    def test_retained_definition_separates_actions_and_synthetic_classes(self):
+        from unittest.mock import patch
+
+        packet = dict(self.retained(), input_class="admitted_outcome_candidate")
+        with patch.dict("os.environ", {}, clear=True), self.assertRaisesRegex(
+                ValueError, "GitHub Actions"):
+            assess_retained_outcome_pair(self.index, self.row, self.later, **packet)
+        with self.assertRaises(ValueError):
+            assess_retained_outcome_pair(self.index, self.row, self.later,
+                                         **dict(packet, input_class="unspecified"))
 
     def test_adjacent_half_open_periods_and_reviewed_measure(self):
         result = self.compare()

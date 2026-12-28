@@ -434,6 +434,70 @@ def _grid_series_basis(basis):
         require(scale is not None, "rate scale must be available")
 
 
+def _retained_digest(content):
+    require(type(content) is bytes and content.strip(), "nonempty retained bytes required")
+    return hashlib.sha256(content).hexdigest()
+
+
+def assess_retained_outcome_pair(index, left, right, *, input_class, review_receipt,
+                                 expected_review_sha256, source_definition,
+                                 producer_manifest, terms):
+    """Match one retained definition and two ordered supports before comparison.
+
+    Supply the expected digest from an independent review record. Byte equality
+    checks neither the reviewer's authority nor the provenance of row values.
+    The original contract, source, producer and rights gates still apply.
+    """
+    require(input_class in {"synthetic_fixture", "admitted_outcome_candidate"},
+            "explicit input class required")
+    if input_class == "admitted_outcome_candidate":
+        _panel_actions_identity()
+    digest = _retained_digest(review_receipt)
+    require(type(expected_review_sha256) is str and digest == expected_review_sha256,
+            "retained definition review digest mismatch")
+    receipt = json.loads(review_receipt.decode("utf-8"))
+    require(type(receipt) is dict and _nonempty(receipt.get("review_id")),
+            "explicit review identity required")
+    fields = OUTCOME_BINDING + GRID_MEASURE_FIELDS
+    require(all(type(row) is dict and all(k in row for k in fields)
+                for row in (left, right)), "complete outcome definitions required")
+    definition = {k: left[k] for k in fields}
+    definition.update(denominator_basis=receipt.get("denominator_basis"),
+                      geographic_attribution=receipt.get("geographic_attribution"))
+    require(all(type(definition[k]) is type(right[k]) and definition[k] == right[k]
+                for k in fields), "both rows must share the reviewed definition")
+    require(_nonempty(definition["geographic_attribution"]),
+            "reviewed geographic attribution required")
+    basis = dict(definition, review_receipt_sha256=digest,
+                 producer_manifest_sha256=_retained_digest(producer_manifest),
+                 terms_sha256=_retained_digest(terms))
+    _grid_series_basis(basis)
+
+    scope = ("area_type", "area_code", "geography_version", "native_support") + GRID_PERIOD_FIELDS
+    require(all(all(k in row and _nonempty(row[k]) for k in scope) for row in (left, right)),
+            "complete native supports required")
+    expected = {
+        "schema": "dhe-outcome-definition-pair-v1",
+        "decision": "definition_reviewed",
+        "review_id": receipt["review_id"],
+        "input_class": input_class,
+        "source_definition_sha256": _retained_digest(source_definition),
+        "producer_manifest_sha256": basis["producer_manifest_sha256"],
+        "terms_sha256": basis["terms_sha256"],
+        **definition,
+        "ordered_supports": [{k: row[k] for k in scope} for row in (left, right)],
+    }
+    encoded = json.dumps(expected, sort_keys=True, separators=(",", ":"),
+                         ensure_ascii=False, allow_nan=False) + "\n"
+    require(review_receipt == encoded.encode("utf-8"),
+            "retained review does not match the exact definition, evidence and supports")
+    result = assess_outcome_pair(index, left, right, basis, basis)
+    return dict(result, retained_definition_bytes_matched=True,
+                source_definition_sha256=expected["source_definition_sha256"],
+                producer_manifest_sha256=basis["producer_manifest_sha256"],
+                terms_sha256=basis["terms_sha256"], input_class=input_class)
+
+
 def build_outcome_grid(index, *, area_type, area_codes, periods, series, input_class):
     """Build an explicit common-support, multi-series longitudinal outcome view.
 

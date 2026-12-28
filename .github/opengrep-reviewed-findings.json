@@ -301,7 +301,7 @@
     },
     {
       "path": "tools/native_support.py",
-      "sha256": "05ad512d633e799bc09d4132a2e772f936d8df49e3865a1454c54037f15e1eba"
+      "sha256": "5de8df9d089549a2b2510902d35798b530358f47788a3a84c32ddf9662e35248"
     },
     {
       "path": "tools/operating_observations.py",

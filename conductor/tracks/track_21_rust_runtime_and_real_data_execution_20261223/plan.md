@@ -83,6 +83,11 @@ Actual public-source execution occurs entirely within GitHub Actions.
   Require all archived inputs and both terms editions. Separate the
   split crosswalk from its members, the duplicate population path
   from a second estimate and supporting files from Silver.
+- [~] Match a [retained outcome definition](../../../docs/native-support-harmonisation.md#retained-definition-check)
+  to the exact source definition, producer manifest, terms and both
+  native observation windows before comparing synthetic outcomes.
+  Preserve all comparison holds. Review authority, original data,
+  source rights and real panel execution remain separate.
 - [ ] Then qualify shared geography/temporal support and measure harmonisation,
   before downstream Gold analytical method families, graph projections or
   manuscript-specific execution. Independent oracles and scientific holds
