@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "date_brisbane": "2026-12-28",
+  "status": "in_progress",
+  "repository": "edithatogo/digitalequity",
+  "accepted": [
+    {
+      "pr": 319,
+      "base": "840486661013672aad4c993046291e3960c75adf",
+      "head": "951cd8b28eafbfd2ccd6fe0fafb1d34bf9af5826",
+      "tested_merge": "f60a28cde83769f7226889662eae2259716711e9",
+      "tree": "69d51153c769d83dc8b94a3cad959291304131e8",
+      "received": "df3059fffef122def1ddd6716ef737a0cc899626",
+      "merged_at": "2026-12-28T03:03:03Z",
+      "active_passed": 19,
+      "skipped": 12,
+      "required_before_merge": 11,
+      "panel_passes": [
+        "/root/methods_review/methods-atlas-links-20261228T025926Z",
+        "/root/evidence_review/T15-ATLAS-EG-20261228-285",
+        "/root/repro_review/repro-review-285-025939"
+      ],
+      "profiles": {
+        "contracts": {
+          "job_id": 161461831259,
+          "artifact_id": 18016773696,
+          "run_id": 52213248481,
+          "archive_sha256": "a3ede9c152dab8f438b7b597ea4b8ea32a3701157349d0f8d52c3d406e551476",
+          "commands": 27
+        },
+        "continuation-contracts": {
+          "job_id": 161461832555,
+          "artifact_id": 18017526623,
+          "run_id": 52213248820,
+          "archive_sha256": "b90370c0e67c4c071a06bd9b68eed5a6dc0350a154cdfd2073c3362961fda69b",
+          "commands": 94
+        },
+        "estimator": {
+          "job_id": 161461830922,
+          "artifact_id": 18016703804,
+          "run_id": 52213248472,
+          "archive_sha256": "4ba4d5c89f80692bbb22e3fb4eb3c8cac6443b646e8556f435fcb60078d72114",
+          "commands": 7
+        }
+      }
+    },
+    {
+      "pr": 320,
+      "base": "df3059fffef122def1ddd6716ef737a0cc899626",
+      "head": "66f637e32c7e94f3e7ba36ddf9ae3094232d11fa",
+      "tested_merge": "bf0e309c42cd539f2d8843edb841816535b19b17",
+      "tree": "bbb46de925cac479c339f20ee281d0afdbbed27f",
+      "received": "7ed84fbcd374c9ca96252eacf43dd760c94e96fd",
+      "merged_at": "2026-12-28T03:10:35Z",
+      "active_passed": 17,
+      "skipped": 12,
+      "required_before_merge": 11,
+      "panel_passes": [
+        "/root/methods_review/methods-markdown-20261228T030837Z",
+        "/root/evidence_review/T15-MARKDOWN-EG-20261228-286",
+        "/root/repro_review/repro-review-286-030657"
+      ],
+      "profiles": {
+        "contracts": {
+          "job_id": 161464570772,
+          "artifact_id": 18016493722,
+          "run_id": 52214102296,
+          "archive_sha256": "9a911d812eddf0e2fa99f695b23012db9fc02e50c68b6898f7573141b900bf3c",
+          "commands": 27
+        },
+        "continuation-contracts": {
+          "job_id": 161464571601,
+          "artifact_id": 18017931703,
+          "run_id": 52214102729,
+          "archive_sha256": "5923bb390f9c699c4569755da1ecce55525748eafc752e86ddafa7bb68a94152",
+          "commands": 94
+        },
+        "estimator": {
+          "job_id": 161464570717,
+          "artifact_id": 18018410185,
+          "run_id": 52214102408,
+          "archive_sha256": "4d85d57224c4358ceafff228c3f870277fd4f836df0b710b5a136bb8dff8ff4c",
+          "commands": 7
+        }
+      }
+    },
+    {
+      "pr": 321,
+      "base": "7ed84fbcd374c9ca96252eacf43dd760c94e96fd",
+      "head": "e0165731671bf26c1f2e86c60c9014ccd463b5ac",
+      "tested_merge": "3a740f6319b9c48b95a31668d4c61358c5c353a3",
+      "tree": "809fe572081ba8833ff64a974742a7c4a7a1e66b",
+      "received": "4d4f2769e1c9e05a40454c6444404127f62936c2",
+      "merged_at": "2026-12-28T03:17:45Z",
+      "active_passed": 19,
+      "skipped": 12,
+      "required_before_merge": 11,
+      "panel_passes": [
+        "/root/methods_review/methods-guides-20261228T031450Z",
+        "/root/evidence_review/T15-GUIDES-EG-20261228-287",
+        "/root/repro_review/repro-review-287-031400"
+      ],
+      "profiles": {
+        "contracts": {
+          "job_id": 161467354359,
+          "artifact_id": 18018405770,
+          "run_id": 52214976696,
+          "archive_sha256": "4b11acdbb3d3ac401af59ba85a29804b02cf936582d6be64456ce3aa8749c7c9",
+          "commands": 27
+        },
+        "continuation-contracts": {
+          "job_id": 161467358465,
+          "artifact_id": 18017672438,
+          "run_id": 52214977422,
+          "archive_sha256": "11df9dd1c5542ac0636c465f73f7e9d17808fd5d136609de4c8d0f0d69a6e8f9",
+          "commands": 94
+        },
+        "estimator": {
+          "job_id": 161467355446,
+          "artifact_id": 18018680207,
+          "run_id": 52214976750,
+          "archive_sha256": "5144cb73edea916a5211319c68c6afd65841b705a085d0908ec9a21883289703",
+          "commands": 7
+        }
+      }
+    },
+    {
+      "pr": 322,
+      "base": "4d4f2769e1c9e05a40454c6444404127f62936c2",
+      "head": "33bf339707b367de4aeed229b310a80820695cd7",
+      "tested_merge": "a27277b1429f58c095977fe932557a140853fedb",
+      "tree": "cdd393d951984710a7bfa1c664b189692988e052",
+      "received": "f0c2229d349bfe335b609c2c7284921d37400bcd",
+      "merged_at": "2026-12-28T03:24:34Z",
+      "active_passed": 17,
+      "skipped": 12,
+      "required_before_merge": 11,
+      "panel_passes": [
+        "/root/methods_review/methods-verification-guides-20261228T032306Z",
+        "/root/evidence_review/T15-REFLOW-EG-20261228-288",
+        "/root/repro_review/repro-review-288-032220"
+      ],
+      "profiles": {
+        "contracts": {
+          "job_id": 161470238505,
+          "artifact_id": 18018471289,
+          "run_id": 52215878335,
+          "archive_sha256": "b4f76068895ff75d947547cacd9ab4e7b8d157fbf4e1c7e1803095011b39f313",
+          "commands": 27
+        },
+        "continuation-contracts": {
+          "job_id": 161470240087,
+          "artifact_id": 18017289762,
+          "run_id": 52215878739,
+          "archive_sha256": "1f3fcb8b1ea711dbdf32c7935a9faab4683f89fecacba2a60849f6f12417c23a",
+          "commands": 94
+        },
+        "estimator": {
+          "job_id": 161470238797,
+          "artifact_id": 18018900475,
+          "run_id": 52215878326,
+          "archive_sha256": "4f28afa3ec22b644ab392558c35e1cf67923d1e01e244f3005508b7d1b5522ab",
+          "commands": 7
+        }
+      }
+    },
+    {
+      "pr": 323,
+      "base": "f0c2229d349bfe335b609c2c7284921d37400bcd",
+      "head": "7f5b932043485d8ef80e16289946ad13fe19b008",
+      "tested_merge": "796eee74bb3d0930330d87939eb416bd33f52245",
+      "tree": "b67b33b09f7fc8b131020dd2b58a41a5a3a12c49",
+      "received": "a4767bbc035b074651d0ab33b26673f90e8e57bf",
+      "merged_at": "2026-12-28T03:33:04Z",
+      "active_passed": 17,
+      "skipped": 12,
+      "required_before_merge": 11,
+      "panel_passes": [
+        "/root/methods_review/methods-conductor-20261228T032851Z",
+        "/root/evidence_review/T15-CONDUCTOR-EG-20261228-289",
+        "/root/repro_review/repro-review-289-032815"
+      ],
+      "profiles": {
+        "contracts": {
+          "job_id": 161473100769,
+          "artifact_id": 18018237707,
+          "run_id": 52216773516,
+          "archive_sha256": "1c48eda4c7cb3a267442faddb346371ad118d562eaef7357604aa48d46776902",
+          "commands": 27
+        },
+        "continuation-contracts": {
+          "job_id": 161473101077,
+          "artifact_id": 18017879416,
+          "run_id": 52216773794,
+          "archive_sha256": "5c6e5ad54f7d1ebe271ad28259c69fd016422fc85f6db19009b6d18e276c965b",
+          "commands": 94
+        },
+        "estimator": {
+          "job_id": 161473100468,
+          "artifact_id": 18019425147,
+          "run_id": 52216773599,
+          "archive_sha256": "ff1b189e7e5e24e7b682ec368169ee3d0f83a89dfa5639b1bfad74f25062164a",
+          "commands": 7
+        }
+      }
+    },
+    {
+      "pr": 324,
+      "base": "a4767bbc035b074651d0ab33b26673f90e8e57bf",
+      "head": "95b5c3cbe9ff5e37f6f7d5d18292949ab0947e43",
+      "tested_merge": "9e12cad3b6b34c882dbfc7f03d5fcfe0de97f85c",
+      "tree": "39759855f04098304c0331f068b03af8b43a1369",
+      "received": "369c95a01de02f53fca2c353eafae2aee0683f63",
+      "merged_at": "2026-12-28T03:52:21Z",
+      "active_passed": 23,
+      "skipped": 14,
+      "required_before_merge": 11,
+      "panel_passes": [
+        "/root/methods_review/methods-toolchain-20261228T034917Z",
+        "/root/evidence_review/T15-TOOLCHAIN-EG-20261228-291",
+        "/root/repro_review/repro-review-291-034854"
+      ],
+      "profiles": {
+        "contracts": {
+          "job_id": 161480853049,
+          "artifact_id": 18019461859,
+          "run_id": 52219197021,
+          "archive_sha256": "3d9af40c6b7e56325fd42f0f1b0baa6e21ad1d9c809340eecb02a5525cbdc0a2",
+          "commands": 27
+        },
+        "continuation-contracts": {
+          "job_id": 161480854262,
+          "artifact_id": 18018899169,
+          "run_id": 52219197479,
+          "archive_sha256": "99c925be82db9e49b16d08a2a2972d83613ccb0406035d58ccb8b9511d29d0ed",
+          "commands": 94
+        },
+        "estimator": {
+          "job_id": 161480853164,
+          "artifact_id": 18019886065,
+          "run_id": 52219196990,
+          "archive_sha256": "60b648c17fc6ba61397b311ac980e3c88534e19c5cdb37bfec0a117372171cec",
+          "commands": 7
+        }
+      }
+    }
+  ],
+  "offline_health": {
+    "runner_sha256": "0c3b8cad0e0c8dbe4eeb68034efd8b9e7800d1e922996c9b57302d34e50565c1",
+    "log_sha256": "a7073cfdf1804d136c5d1c3ce8825eceb532e70dc44d160de3e185081d14dc22",
+    "earlier_diagnostics": 431,
+    "edited_pages": 91,
+    "edited_diagnostics": 392,
+    "new_exact_editions": 5,
+    "retained_diagnostics": 39,
+    "protected_markdown": 75,
+    "mutable_markdown": 303,
+    "spelling_paths": 1643,
+    "binary_exclusions": 6,
+    "configuration_exclusions": 3,
+    "spelling_reports_at_318": 43,
+    "local_link_checks": 2629,
+    "excluded_link_checks": 1486,
+    "link_errors": 0
+  },
+  "synthetic_atlas": [
+    {
+      "pr": 313,
+      "job_id": 161440575947,
+      "artifact_id": 18015231102,
+      "archive_sha256": "a1529bc7b0e09b02e031c9fdd0388d0d58126be906e0d1b9d778cb4618d2d45c",
+      "run_id": 52206644055,
+      "bundle_sha256": "6964511e12f377a1f4407a09b6d52f70fa2c88861b59c4ec2b6a41020aecb051",
+      "files": 13,
+      "areas": 6,
+      "status_cases": 10,
+      "refusals": 2,
+      "remote_requests": 0
+    },
+    {
+      "pr": 319,
+      "job_id": 161461830984,
+      "artifact_id": 18017516099,
+      "archive_sha256": "4c1ea91484cfeaace2a209ddbefa7b132af7f279a0409f2b5eb11e8de1729ec6",
+      "run_id": 52213248513,
+      "bundle_sha256": "6964511e12f377a1f4407a09b6d52f70fa2c88861b59c4ec2b6a41020aecb051",
+      "files": 13,
+      "areas": 6,
+      "status_cases": 10,
+      "refusals": 2,
+      "remote_requests": 0
+    },
+    {
+      "pr": 324,
+      "job_id": 161480852638,
+      "artifact_id": 18019691203,
+      "archive_sha256": "6ccbf71db3728dedfccb19eef99b5d84bdb659c14d8cb51b5edb3c535aff3a31",
+      "run_id": 52219196952,
+      "bundle_sha256": "6964511e12f377a1f4407a09b6d52f70fa2c88861b59c4ec2b6a41020aecb051",
+      "files": 13,
+      "areas": 6,
+      "status_cases": 10,
+      "refusals": 2,
+      "remote_requests": 0
+    }
+  ],
+  "native_checks": [
+    {
+      "event": "pull_request",
+      "revision": "9e12cad3b6b34c882dbfc7f03d5fcfe0de97f85c",
+      "run_id": 52219196962,
+      "attempt": 1,
+      "platform_boundaries": {
+        "macos-15-intel": {
+          "job_id": 161480973469,
+          "artifact_id": 18020335681,
+          "archive_sha256": "a2bdbec1ce6e1c23dc344dce646de4e0353f382cd08ba25bb9f6902fd939f03c",
+          "refusals": 3
+        },
+        "windows-2025": {
+          "job_id": 161480972921,
+          "artifact_id": 18018843589,
+          "archive_sha256": "54ad496194a6e997845230936012369fb2398f6caa42572b72669259921c38dc",
+          "refusals": 3
+        }
+      }
+    },
+    {
+      "event": "workflow_dispatch",
+      "revision": "369c95a01de02f53fca2c353eafae2aee0683f63",
+      "run_id": 52220107712,
+      "attempt": 1,
+      "platform_boundaries": {
+        "macos-15-intel": {
+          "job_id": 161483797000,
+          "artifact_id": 18020376054,
+          "archive_sha256": "d3f552b2fdcc7dbb2b4d93f5d8cf88dd71eba601090f5b4a56900da5e91be994",
+          "refusals": 3
+        },
+        "windows-2025": {
+          "job_id": 161483797015,
+          "artifact_id": 18019417749,
+          "archive_sha256": "a05bd55d5de8f7b0031326b143419fa9011a59dd15200ed72f980262de60e710",
+          "refusals": 3
+        }
+      },
+      "build": {
+        "job_id": 161483796736,
+        "artifact_id": 18019711947,
+        "archive_sha256": "d1598c424f0859ee194733a5ce14833efad7b42367e60fb08705cc0bb15dec76",
+        "checks": 29,
+        "binary_sha256": "b7cf05eddb1a5898ee5b8d8a8c4bd4d3b7edd4faf98a9a8c9323017a01584db0",
+        "verified_files": 32
+      },
+      "linux_profiles": {
+        "care": {
+          "job_id": 161484741242,
+          "artifact_id": 18019059869,
+          "archive_sha256": "fc42c77e6c24b37a37f3a9f483291e29cab1d86f61980d9d08d00820b0d66142",
+          "verified_files": 25,
+          "steps": 5
+        },
+        "connectivity": {
+          "job_id": 161484741330,
+          "artifact_id": 18020905610,
+          "archive_sha256": "41d7daa2b1782a724ed439f356ab0793351f665e41077a6acf827cd1216aa861",
+          "verified_files": 17,
+          "steps": 3
+        },
+        "corridor": {
+          "job_id": 161484741219,
+          "artifact_id": 18020716942,
+          "archive_sha256": "13e0d932a8b9f91ff0cc4e9b8e5bd7a5f69bf37039c5505c8ab07e3e93202286",
+          "verified_files": 21,
+          "steps": 4
+        },
+        "disaster": {
+          "job_id": 161484741157,
+          "artifact_id": 18019904132,
+          "archive_sha256": "51705e43c72c47fa8cd67861d2bf2fd5f2ca6edb3fdd0622ceaf2443e693371a",
+          "verified_files": 21,
+          "steps": 4
+        },
+        "indoor": {
+          "job_id": 161484741202,
+          "artifact_id": 18021915757,
+          "archive_sha256": "0990760586a050c4395ea5c91f4a156f230316653a0b71c92006ea1a6afc365c",
+          "verified_files": 25,
+          "steps": 5
+        },
+        "outcomes": {
+          "job_id": 161484741252,
+          "artifact_id": 18021955912,
+          "archive_sha256": "0907a41e40970adaa9c0ce4493020ccb9b884054bdf52b35278b472c39d36858",
+          "verified_files": 21,
+          "steps": 4
+        },
+        "routing": {
+          "job_id": 161484741247,
+          "artifact_id": 18019843069,
+          "archive_sha256": "53bb719504863bb541fc5d05c530c87daea654ee26cf75e5c26aeb31b33b48d9",
+          "verified_files": 9,
+          "steps": 1
+        }
+      },
+      "total_steps": 26,
+      "total_verified_profile_files": 139
+    }
+  ],
+  "original_weekly_failure": 52186676091,
+  "observer_hold": 52199714442,
+  "macos_windows_native_execution": false,
+  "empirical_calibration": false,
+  "natural_schedule_clearance": false,
+  "publication_authorised": false,
+  "scientific_admission_granted": false,
+  "controller_clearance": false,
+  "privacy_clearance": false,
+  "licence_clearance": false
+}

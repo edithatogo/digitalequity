@@ -545,7 +545,11 @@ It does not create another integrator or mark the continuation received.
 
 ## Phase 10 — TRACK-15-PR-5 — Receiving maintenance repairs
 
-- [~] Check [project setup](../../../docs/verification.md) against
+The [28 December checks](../../verification/maintenance-checks-20261228/README.md)
+cover PRs #319 through #324. They leave the weekly failure and observer
+hold open. The later manual run qualifies the Linux synthetic producers.
+
+- [x] Check [project setup](../../../docs/verification.md) against
   the current Rust toolchain and the Voiage installation steps.
   Use the checked-in toolchain when provisioning three project builds
   across the native and Silver workflows. Verify the compiler in
@@ -553,26 +557,26 @@ It does not create another integrator or mark the continuation received.
   Keep provider builds separate from the main checkout and preserve
   historical qualification records.
 
-- [~] Repair Markdown formatting in the index, roadmap, workflow,
+- [x] Repair Markdown formatting in the index, roadmap, workflow,
   track plans and specifications.
   Verify links, headings, tables and executable examples. Preserve
   scientific definitions, evidence, machine records and decision holds.
 
-- [~] Repair Markdown formatting in the guides accompanying dated decisions.
+- [x] Repair Markdown formatting in the guides accompanying dated decisions.
   Verify links, headings, tables and executable examples. Preserve
   scientific definitions, evidence, machine records and decision holds.
 
-- [~] Repair Markdown formatting in current guides and the PR template.
+- [x] Repair Markdown formatting in current guides and the PR template.
   Verify links, headings, tables and executable examples. Preserve
   scientific definitions, evidence, machine records and decision holds.
 
-- [~] Preserve the reviewed Study 01 documents, final synthetic
+- [x] Preserve the reviewed Study 01 documents, final synthetic
   graph reports and dated readiness audit as five exact editions.
   Retain both prior Markdown inventories. Reject drift or missing
   records and keep all spelling and offline link checks. See the
   [edition record](../../verification/markdown-reception-20261228/README.md).
 
-- [~] Verify the three generated atlas links in source and assembled
+- [x] Verify the three generated atlas links in source and assembled
   form. Keep spelling checks across the full inventory and verify
   exact source names, test expressions, licences and notices with
   nearby deliberate errors. Retain the original scheduled failure.
