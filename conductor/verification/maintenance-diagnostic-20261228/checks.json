@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "repository": "edithatogo/digitalequity",
+  "date_brisbane": "2026-12-28",
+  "status": "in_progress",
+  "acceptance_status": "hold",
+  "scope": "Manual full-maintenance diagnostic on main ff3095e3 and exact commit-bound provenance for the four unreviewed Gitleaks detections.",
+  "run": {
+    "id": 52244484769,
+    "workflow_id": 458993732,
+    "path": ".github/workflows/standards-automation.yml",
+    "event": "workflow_dispatch",
+    "attempt": 1,
+    "branch": "main",
+    "head_sha": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+    "conclusion": "failure",
+    "created_at": "2026-12-28T07:03:08Z",
+    "updated_at": "2026-12-28T07:05:59Z",
+    "job_counts": {
+      "total": 19,
+      "passed": 13,
+      "failed": 3,
+      "skipped": 3,
+      "root_failures": [
+        "privacy",
+        "dependency-policy / dependency-policy"
+      ],
+      "aggregate_failures": [
+        "evidence"
+      ]
+    },
+    "jobs": [
+      {
+        "id": 161561281700,
+        "name": "lock-inventory",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:04:53Z"
+      },
+      {
+        "id": 161561282036,
+        "name": "intake",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:34Z"
+      },
+      {
+        "id": 161561282040,
+        "name": "zizmor",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:22Z"
+      },
+      {
+        "id": 161561282058,
+        "name": "conductor / configuration",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:25Z"
+      },
+      {
+        "id": 161561282066,
+        "name": "mutation",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:30Z"
+      },
+      {
+        "id": 161561282115,
+        "name": "coverage",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:05:41Z"
+      },
+      {
+        "id": 161561282166,
+        "name": "privacy",
+        "conclusion": "failure",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:41Z"
+      },
+      {
+        "id": 161561282197,
+        "name": "community",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:38Z"
+      },
+      {
+        "id": 161561282201,
+        "name": "opengrep / OpenGrep SAST (Python)",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:46Z"
+      },
+      {
+        "id": 161561282240,
+        "name": "policy",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:13Z",
+        "completed_at": "2026-12-28T07:03:32Z"
+      },
+      {
+        "id": 161561282266,
+        "name": "universal-health",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:13Z",
+        "completed_at": "2026-12-28T07:03:55Z"
+      },
+      {
+        "id": 161561282415,
+        "name": "alint",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:36Z"
+      },
+      {
+        "id": 161561282462,
+        "name": "dependency-policy / dependency-policy",
+        "conclusion": "failure",
+        "started_at": "2026-12-28T07:03:15Z",
+        "completed_at": "2026-12-28T07:04:08Z"
+      },
+      {
+        "id": 161561282596,
+        "name": "conflicts / reconcile",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:31Z"
+      },
+      {
+        "id": 161561282937,
+        "name": "scorecard",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:03:12Z",
+        "completed_at": "2026-12-28T07:03:35Z"
+      },
+      {
+        "id": 161561283751,
+        "name": "dependency-review",
+        "conclusion": "skipped",
+        "started_at": "2026-12-28T07:03:10Z",
+        "completed_at": "2026-12-28T07:03:10Z"
+      },
+      {
+        "id": 161561400740,
+        "name": "conductor / cycle",
+        "conclusion": "skipped",
+        "started_at": "2026-12-28T07:03:26Z",
+        "completed_at": "2026-12-28T07:03:25Z"
+      },
+      {
+        "id": 161562411929,
+        "name": "evidence",
+        "conclusion": "failure",
+        "started_at": "2026-12-28T07:05:43Z",
+        "completed_at": "2026-12-28T07:05:59Z"
+      },
+      {
+        "id": 161562413430,
+        "name": "codecov",
+        "conclusion": "skipped",
+        "started_at": "2026-12-28T07:05:41Z",
+        "completed_at": "2026-12-28T07:05:41Z"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 18027924695,
+        "name": "conflict-reconciliation-52244484769-1",
+        "size_bytes": 632,
+        "digest": "sha256:c6eee6ed3a5ef82790c2ca4c5fdc4258acfec3c791355b329d31564cb7307a2d"
+      },
+      {
+        "id": 18028084563,
+        "name": "rust-lcov-52244484769-1",
+        "size_bytes": 131057,
+        "digest": "sha256:fff01674b66ae3f8bc565d68ffa657b22734b45cedc4e2a70fb5ab7b95037927"
+      },
+      {
+        "id": 18028353824,
+        "name": "community-standards",
+        "size_bytes": 1295,
+        "digest": "sha256:c30cd44d2539dd4f47bac0a136c9268c97d4768f3aab5407845d2e9a6a67e4d5"
+      },
+      {
+        "id": 18028957145,
+        "name": "grype-52244484769-1",
+        "size_bytes": 38889,
+        "digest": "sha256:414643ea93ea9da1cedbd7191bcef4d6b0bdd2e3fda5b7f66cae75f1892b9341"
+      },
+      {
+        "id": 18029043020,
+        "name": "mutation-52244484769-1",
+        "size_bytes": 270,
+        "digest": "sha256:bfcf4b0b24ef0f297fac203b54625f59bb3e66da1abb9b6de59bf38be47d36e8"
+      },
+      {
+        "id": 18029241783,
+        "name": "scorecard-52244484769-1",
+        "size_bytes": 17588,
+        "digest": "sha256:25aab00e1ee5ba578548494cc134c98234ecd0d54cdf6aec3df52effd6931caf"
+      },
+      {
+        "id": 18030011441,
+        "name": "maintenance-results-52244484769-1",
+        "size_bytes": 939,
+        "digest": "sha256:2f6064cc00a315e657b8e4e325af1793b0413906690d059a698d8d53566cee81"
+      },
+      {
+        "id": 18030145297,
+        "name": "intake-52244484769-1",
+        "size_bytes": 1512,
+        "digest": "sha256:b9dddbff4b81d5f38677dd75aea27a5ea79abef64af8c373778b4635d4565da9"
+      },
+      {
+        "id": 18030315217,
+        "name": "cargo-inventory-52244484769-1",
+        "size_bytes": 33828,
+        "digest": "sha256:e1549db180345534acd99fa3adfb5d97609b3b0c5a397c0c964409b42df48b72"
+      }
+    ],
+    "maintenance_results_archive": {
+      "artifact_id": 18030011441,
+      "file": "maintenance-results-52244484769-1.zip",
+      "zip_bytes": 939,
+      "zip_sha256": "2f6064cc00a315e657b8e4e325af1793b0413906690d059a698d8d53566cee81",
+      "member": "profile.json",
+      "member_bytes": 1695,
+      "member_sha256": "9351802954e88a2166d5c7be32da807d6ec57e6b3ddd4296c40ffa0cc764f2ec",
+      "profile": {
+        "all_passed": false,
+        "attempt": 1,
+        "event": "workflow_dispatch",
+        "expected_skips": [
+          "codecov",
+          "dependency-review"
+        ],
+        "external_gates": {
+          "autonomous_changes": "F03 single writer, native receiving checks and verified rollback",
+          "branch_pruning": "explicit pruning authority and live branch revalidation",
+          "conductor_execution": "commissioned isolated runner, durable state and selected unit",
+          "issue_resolution": "reviewed enrollment and independent whole-issue acceptance",
+          "licence": "repository owner's choice",
+          "release": "owner release authority and verified artifact provenance",
+          "scientific_acceptance": "local validation and data rights"
+        },
+        "jobs": {
+          "alint": "success",
+          "codecov": "skipped",
+          "community": "success",
+          "conductor": "success",
+          "conflicts": "success",
+          "coverage": "success",
+          "dependency-policy": "failure",
+          "dependency-review": "skipped",
+          "intake": "success",
+          "lock-inventory": "success",
+          "mutation": "success",
+          "opengrep": "success",
+          "policy": "success",
+          "privacy": "failure",
+          "scorecard": "success",
+          "universal-health": "success",
+          "zizmor": "success"
+        },
+        "managed_sha256": {
+          ".github/workflows/standards-automation.yml": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+          ".github/workflows/standards-events.yml": "a20befe06da86fc739799bd057ba98f86888f493e05ec725f8d50b414325cbec"
+        },
+        "producer": "44a0142a952b3829d3a6fd3a3cad492c93413879",
+        "repository": "edithatogo/digitalequity",
+        "revision": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+        "run_id": 52244484769,
+        "schema_version": 1,
+        "unexpected_skips": []
+      }
+    }
+  },
+  "universal_health_readback": {
+    "job_id": 161561282266,
+    "conclusion": "success",
+    "markdown_scanned": 304,
+    "markdown_immutable_excluded": 75,
+    "markdown_issues": 0,
+    "typos_paths": 1647,
+    "typos_binary_excluded": 6,
+    "typos_config_excluded": 3,
+    "links_total": 4131,
+    "links_ok": 2640,
+    "links_errors": 0,
+    "links_excluded": 1491
+  },
+  "privacy_readback": {
+    "job_id": 161561282166,
+    "conclusion": "failure",
+    "gitleaks_version": "8.30.1",
+    "gitleaks_checksum_verified": true,
+    "detected_finding_count": 44,
+    "reviewed_nonsecret_count": 40,
+    "unreviewed_finding_count": 4,
+    "counts_by_rule": {
+      "generic-api-key": 4
+    },
+    "presidio_files_scanned": 1650,
+    "presidio_files_selected": 1658,
+    "presidio_coverage_complete": false,
+    "presidio_advisory_findings": 224,
+    "presidio_blocking_findings": 0,
+    "inventory_path": "conductor/verification/maintenance-repair-20261220/track15-current-source.json",
+    "inventory_blobs": {
+      "d29d15d2bdbd594cd8de81b772d0e4568ff8fb6c": "b2a5af48c3fd8b9a398155c97ad50f519aa7c0da",
+      "ad00cc0aac654913a3fb7a36098de4928f29a2eb": "76512f2cc475ebb822fac871db555d45732227cd"
+    },
+    "verified_origins": [
+      {
+        "commit": "d29d15d2bdbd594cd8de81b772d0e4568ff8fb6c",
+        "branch_context": "main (PR #173 merge)",
+        "path": "conductor/verification/maintenance-repair-20261220/track15-current-source.json",
+        "rule_id": "generic-api-key",
+        "line": 47,
+        "value_sha256": "b7fb12f0ded609b4b49ae94530d146e2bb04c2edd4c1bb0e330f2d12191e5319",
+        "referenced_file": "tools/access_routes.py",
+        "referenced_bytes": 6287,
+        "referenced_blob": "429a3b349ed99ca36cb08718dd63a6047dd8f4a2",
+        "role": "sha256_file_checksum_nonsecret"
+      },
+      {
+        "commit": "d29d15d2bdbd594cd8de81b772d0e4568ff8fb6c",
+        "branch_context": "main (PR #173 merge)",
+        "path": "conductor/verification/maintenance-repair-20261220/track15-current-source.json",
+        "rule_id": "generic-api-key",
+        "line": 48,
+        "value_sha256": "e590ede1912b2142c4fa29c3b9fce4236a099eef6e790ca007317e8bf6f03085",
+        "referenced_file": "tools/access_routes.sql",
+        "referenced_bytes": 2517,
+        "referenced_blob": "0996bc776a51ad3e4431e3cfcf45dfff1b3164c5",
+        "role": "sha256_file_checksum_nonsecret"
+      },
+      {
+        "commit": "ad00cc0aac654913a3fb7a36098de4928f29a2eb",
+        "branch_context": "origin/feat/track25-joint-access-feasibility (closed PR #204)",
+        "path": "conductor/verification/maintenance-repair-20261220/track15-current-source.json",
+        "rule_id": "generic-api-key",
+        "line": 60,
+        "value_sha256": "fd3c09ed1dd7c361728c00f6dd99c406b9b8268179e0f1b14469f6b073a08259",
+        "referenced_file": "tests/test_study02_access.py",
+        "referenced_bytes": 8300,
+        "referenced_blob": "28ea9505ab0e4d9933452c46c556f9da25f768c5",
+        "role": "sha256_file_checksum_nonsecret"
+      },
+      {
+        "commit": "ad00cc0aac654913a3fb7a36098de4928f29a2eb",
+        "branch_context": "origin/feat/track25-joint-access-feasibility (closed PR #204)",
+        "path": "conductor/verification/maintenance-repair-20261220/track15-current-source.json",
+        "rule_id": "generic-api-key",
+        "line": 99,
+        "value_sha256": "b3afd64e2385e05d64a7499a4e2a286f77bc0428a4df1ab312a6bb6552c7ea5a",
+        "referenced_file": "tools/study02_access.py",
+        "referenced_bytes": 7380,
+        "referenced_blob": "8af2a7499d7b426460c4c4330eaa275ebca0336b",
+        "role": "sha256_file_checksum_nonsecret"
+      }
+    ],
+    "upstream_review_patch": {
+      "repository": "edithatogo/repository-standards",
+      "base_revision": "acac24ccf4dda7fe2f685db1c62d3a70dd6db92f",
+      "local_commit": "95c03b1d25405f49553afb37fdbfa05e444bc118",
+      "branch": "privacy/digitalequity-track15-source-20261228",
+      "prior_entries": 370,
+      "candidate_entries": 374,
+      "registry_bytes": 260314,
+      "registry_limit_bytes": 262144,
+      "local_replay_detected": 44,
+      "local_replay_reviewed": 44,
+      "local_replay_blocking": 0,
+      "pushed_upstream": false,
+      "consumer_pin_updated": false,
+      "blocker": "Cross-repository push outside mounted token scope; owner reception required."
+    }
+  },
+  "dependency_policy_readback": {
+    "job_id": 161561282462,
+    "conclusion": "failure",
+    "cargo_deny_version": "0.22.2",
+    "advisories": "ok",
+    "bans": "ok",
+    "sources": "ok",
+    "licenses": "FAILED",
+    "duplicate_warnings": [
+      "foldhash",
+      "getrandom",
+      "hashbrown",
+      "syn",
+      "windows-link",
+      "windows-sys"
+    ],
+    "rejected_crates": [
+      {
+        "crate": "ar_archive_writer",
+        "version": "0.5.5",
+        "expression": "Apache-2.0 WITH LLVM-exception"
+      },
+      {
+        "crate": "xxhash-rust",
+        "version": "0.8.21",
+        "expression": "BSL-1.0"
+      },
+      {
+        "crate": "zstd",
+        "version": "0.13.6",
+        "expression": "BSD-3-Clause"
+      },
+      {
+        "crate": "zstd-safe",
+        "version": "7.4.2",
+        "expression": "BSD-3-Clause"
+      },
+      {
+        "crate": "zstd-sys",
+        "version": "2.2.0+zstd.1.6.0",
+        "expression": "BSD-3-Clause AND BSD-2-Clause"
+      }
+    ]
+  },
+  "preserved_holds": {
+    "natural_schedule_satisfied": false,
+    "privacy_producer_pin_updated": false,
+    "deny_toml_modified": false,
+    "ruleset_30015852_bypass_reconciled": false,
+    "ruleset_bypass_actor_id": 15080672,
+    "controller_enabled": false,
+    "scientific_acceptance": false,
+    "rights_approval": false,
+    "publication_authorised": false
+  }
+}
