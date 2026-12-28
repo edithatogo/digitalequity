@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "work_packages": [
+    "TRACK-21-PR-2"
+  ],
+  "date_brisbane": "2026-12-28",
+  "status": "in_progress",
+  "accepted": [
+    {
+      "pr": 313,
+      "base": "73dfdb4d37507c8714578f8d53a2471a3e1e4b26",
+      "head": "2c8ebf3a69d4b1c5d39946e890ec76266c8d734c",
+      "tree": "8fe9ebaa60338c9bf50f86f6ae2d074d61d9d440",
+      "test_merge": "c80b1916758fd51021c1bbcba308e543b0f89fb6",
+      "main": "693c302f76f9a406aa864458c83a7a09530b3a6f",
+      "merged_at": "2026-12-28T02:11:53Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-retained-outcomes-20261228T020900Z",
+          "scope": "Methods",
+          "evidence": "Reproduced the 1,624 bytes and digest, verified 45 alterations, two 365-day windows, the fictional 12.5 per thousand and source pins. Confirmed calendar, suppression and repeated-window holds and four hosted jobs.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T21-DEFINITION-EG-20261228-279",
+          "scope": "Evidence and governance",
+          "evidence": "Reproduced the fixture and checksum, confirmed live pins, two unchanged historical receipt hashes, 37 Silver tests, contracts, continuation and estimator. Expected digest, authority, provenance and rights remain external decisions.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-279-020917",
+          "scope": "Reproducibility and integration",
+          "evidence": "Reconstructed the 1,624 bytes and SHA-256, verified changes after 45 field deletions and support reversal, four pins, both hosted physical tests and all 11 required checks against the tested tree.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52206644137,
+          "job": 161440576919,
+          "checks_passed": 27,
+          "artifact_id": 18015455259,
+          "archive_bytes": 50707,
+          "archive_sha256": "287471d561a7ceaf342f4b59f51ccc218d14da0340057a43cdadd98832776823"
+        },
+        "continuation": {
+          "run": 52206644353,
+          "job": 161440578999,
+          "checks_passed": 94,
+          "artifact_id": 18014312331,
+          "archive_bytes": 74843,
+          "archive_sha256": "555343cc4e580344f3e8411ba429f4fb7fcec784d33c7162bacb60d8a976a85b"
+        },
+        "estimator": {
+          "run": 52206644924,
+          "job": 161440579396,
+          "checks_passed": 7,
+          "artifact_id": 18015036069,
+          "archive_bytes": 5905,
+          "archive_sha256": "8dc03441dbc744057ba473f81d71f5415cb1ac1f44f81756c2dd829ddf68c07a"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "98a1e3476c82113898092782502e05517943ac2e2f925da2756a94c8947f8be5",
+        "tests/test_continuation_registry.py": "6ae288dd3a3345495fbdee48d4fecbcadce6a98d375f1ef58b51d87a8a72db78",
+        "tests/test_native_support.py": "5ceae87406ba935c7d10771f42201a7d35b056c396864e0f5a3e0dfac0f438da",
+        "tools/native_support.py": "5de8df9d089549a2b2510902d35798b530358f47788a3a84c32ddf9662e35248"
+      },
+      "replay": {
+        "name": "synthetic-silver",
+        "run": 52206644055,
+        "job": 161440576456,
+        "tests": 37,
+        "checkout": "c80b1916758fd51021c1bbcba308e543b0f89fb6",
+        "artifact_id": 18013224388,
+        "archive_sha256": "bb8adfe624add605c8f7c231614ab99a2003f002e908c4f4ef05de4eaa2ef782",
+        "files": 10,
+        "archive_bytes": 7217,
+        "local_zip_replay": true
+      }
+    },
+    {
+      "pr": 314,
+      "base": "693c302f76f9a406aa864458c83a7a09530b3a6f",
+      "head": "2254522cbdbf06bcdb13e0a6c73d2d559104e942",
+      "tree": "6468a633e88f380657679b695ef48db42d0c36c0",
+      "test_merge": "bf258a992e7f7214f30ae02d78d73da9beb198cc",
+      "main": "5e392f4a5ab3466458d571ce3d93fae79e2817c0",
+      "merged_at": "2026-12-28T02:18:16Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 18,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-source-index-20261228T021519Z",
+          "scope": "Methods",
+          "evidence": "Reconstructed 64 original jobs and four repeats across 38 commits, 68 archives and 63,873 bytes. All 23 document hashes, both fingerprints, five omitted checkout identities and pairs of job records verified. Removing any attempt changed the fingerprint.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T21-SOURCE-EG-20261228-280",
+          "scope": "Evidence and governance",
+          "evidence": "Verified all 68 hosted jobs and archive identities, sizes and digests, 22 original records and the #304 retry record. Confirmed 11 successes, 53 initial failures and four failed repeats. Metadata scope only. Rights and admission remain open.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-280-021534",
+          "scope": "Reproducibility and integration",
+          "evidence": "Matched 22 original records, four repeats, all 68 checkout and upload identities, both test pins, tested tree and aggregate digest. Checked continuation, contracts and estimator. Later retry records require the candidate checkout. Local ZIP replay by the integrator.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52207822778,
+          "job": 161444345212,
+          "checks_passed": 27,
+          "artifact_id": 18013879152,
+          "archive_bytes": 50742,
+          "archive_sha256": "4d4e294e7f954aab47163f6280f554caea2b1e06ad14477ff2328444241d33ca"
+        },
+        "continuation": {
+          "run": 52207823105,
+          "job": 161444347212,
+          "checks_passed": 94,
+          "artifact_id": 18015411403,
+          "archive_bytes": 75039,
+          "archive_sha256": "61a5c92a5a64f98ca9eddc54ed38a483e28b63334123caad09f0d4aea85a6bfb"
+        },
+        "estimator": {
+          "run": 52207822823,
+          "job": 161444345530,
+          "checks_passed": 7,
+          "artifact_id": 18015026957,
+          "archive_bytes": 5893,
+          "archive_sha256": "809c3b79a60e47febd8ac71440271420b632ffb3463e8de591c458eb79c215ce"
+        }
+      },
+      "changed_software_sha256": {
+        "tests/test_continuation_registry.py": "86fd29aee28a706cac699d0324c2c7199d562a1daebf1c5c387f4e9652e57de9",
+        "tests/test_source_readiness.py": "44a7e6bd080ad67c7f7bf53464e023d5b04c22f7c60da14bce06f70e24091be6"
+      }
+    }
+  ],
+  "historical_attempts": {
+    "index_sha256": "6f7a1d7f97ce667cce5cad6198d278c52034972632ae461e4fde261b5970b588",
+    "source_index": {
+      "first_jobs": 64,
+      "passed": 11,
+      "failed": 53,
+      "second_jobs": 4,
+      "failed_second_jobs": 4,
+      "distinct_commits": 38,
+      "distinct_archives": 68,
+      "compressed_bytes": 63873,
+      "attempts_sha256": "c4586525e3ea4b29490582017d857b8f38ab3d538763fcf4fb864e9f3b098ca2"
+    },
+    "rejected_job_changes": [
+      "drop",
+      "duplicate",
+      "attempt",
+      "branch",
+      "status",
+      "run",
+      "job",
+      "archive_sha256",
+      "artifact_id"
+    ],
+    "rejected_index_changes": [
+      "missing_readback",
+      "substituted_receipt",
+      "other_http",
+      "unverified_archive",
+      "changed_size",
+      "wrong_checkout",
+      "missing_job",
+      "wrong_job",
+      "new_address",
+      "repeated_file",
+      "file_digest",
+      "changed_success_count",
+      "retry_digest",
+      "combined_digest"
+    ]
+  },
+  "superseded": [],
+  "controls": {
+    "bytes": 1624,
+    "digest": "42b0445222afcb183e796040a2a2866b3b196bd629c840523d670118558e02c7",
+    "changed": 45,
+    "census": "f1fb359d4c66c3b7007777a2fdbf0c4fed0ca9eba83ba18d01b967ade42417f5",
+    "refs": {
+      "source_definition": "62f098819a082b715ea5441c660821b0122c786037b59eade9d7f76c8919e9a4",
+      "producer_manifest": "4ad0241545ee8dd277a0c475881cd18881e7ed5cabca45dd78edede08f2d66b9",
+      "terms": "5211f083a3571e707b9fe55213bc231f2826b6a7ca0d7312c494de5493c95591"
+    },
+    "single_byte_review_changes": 1624,
+    "single_byte_support_file_changes": 71
+  },
+  "retained_definition_synthetic": true,
+  "empirical_admission": false,
+  "reviewer_authority_verified_by_match": false,
+  "real_input_accepted": false,
+  "catalogue_registration": false,
+  "care_approval": false,
+  "public_promotion_hold": true,
+  "publication_authorised": false
+}

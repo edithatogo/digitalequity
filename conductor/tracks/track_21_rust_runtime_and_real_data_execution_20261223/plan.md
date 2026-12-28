@@ -21,10 +21,11 @@ Status: **in_progress** (public-data-first, Australia-only).
 ## Slice 2 — `TRACK-21-PR-2`: Real Public-Data Bronze → Silver → Gold Execution
 - [ ] Ingest real public Australian archives from `TRACK-16` outside Git with
   SHA-256 receipts and licence checks.
-  - [~] Reconcile the [historical source checks](../../verification/source-check-index-20261228/README.md)
+  - [x] Reconcile the [historical source checks](../../verification/source-check-index-20261228/README.md)
     with the first GitHub job for each run and the four subsequent
     attempts. Distinguish document checks and diagnostics from source
     acceptance. Keep the original failures and terms decisions.
+    See the [receiving record](../../verification/track21-input-evidence-20261228/README.md#were-all-source-attempts-counted).
   - [!] Locate Measuring Broadband Australia metadata through a
     [fixed catalogue check](../../../docs/archive-packet-checks.md#measuring-broadband-australia-catalogue).
     [Both attempts](../../verification/track21-broadband-reference-20261227/README.md)
@@ -87,11 +88,12 @@ Actual public-source execution occurs entirely within GitHub Actions.
   Require all archived inputs and both terms editions. Separate the
   split crosswalk from its members, the duplicate population path
   from a second estimate and supporting files from Silver.
-- [~] Match a [retained outcome definition](../../../docs/native-support-harmonisation.md#retained-definition-check)
+- [x] Match a [retained outcome definition](../../../docs/native-support-harmonisation.md#retained-definition-check)
   to the exact source definition, producer manifest, terms and both
   native observation windows before comparing synthetic outcomes.
   Preserve all comparison holds. Review authority, original data,
   source rights and real panel execution remain separate.
+  See the [software check](../../verification/track21-input-evidence-20261228/README.md).
 - [ ] Then qualify shared geography/temporal support and measure harmonisation,
   before downstream Gold analytical method families, graph projections or
   manuscript-specific execution. Independent oracles and scientific holds
