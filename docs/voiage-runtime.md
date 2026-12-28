@@ -10,7 +10,7 @@ costs or policy values.
 Use a trusted clean checkout of
 [Voiage](https://github.com/edithatogo/voiage/tree/e69341fa6e38c41a9f7fa4b8ea094c699041c24d)
 at revision `e69341fa6e38c41a9f7fa4b8ea094c699041c24d`. From the provider
-directory use Rust 1.100.1 and uv 0.13.6 to run
+directory use Rust 1.100.1 and uv 0.14.0 to run
 `uv sync --locked --no-dev --no-editable --python 3.15.2`. This is a separate
 provisioning step. The consumer checks that revision, tracked changes, the
 lock, 190 Python source files in each copy, the import location and versions

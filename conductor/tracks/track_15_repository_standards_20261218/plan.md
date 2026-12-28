@@ -545,6 +545,14 @@ It does not create another integrator or mark the continuation received.
 
 ## Phase 10 — TRACK-15-PR-5 — Receiving maintenance repairs
 
+- [~] Check [project setup](../../../docs/verification.md) against
+  the current Rust toolchain and the Voiage installation steps.
+  Use the checked-in toolchain when provisioning three project builds
+  across the native and Silver workflows. Verify the compiler in
+  the observed contracts job without changing its workflow identity.
+  Keep provider builds separate from the main checkout and preserve
+  historical qualification records.
+
 - [~] Repair Markdown formatting in the index, roadmap, workflow,
   track plans and specifications.
   Verify links, headings, tables and executable examples. Preserve
