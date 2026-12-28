@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 
 import yaml
@@ -30,6 +31,78 @@ class WorkflowLoader(yaml.BaseLoader):
 
 
 class ContinuationContractTests(unittest.TestCase):
+    def test_checkout_builds_install_the_active_toolchain_before_fetching(self):
+        workflows = {
+            "native-qualification": ("build", "platform-boundary"),
+            "track21-silver-qualification": ("synthetic-silver",),
+        }
+        for name, jobs in workflows.items():
+            path = verify.ROOT / ".github/workflows" / f"{name}.yml"
+            flow = yaml.load(path.read_text(encoding="utf-8"), Loader=WorkflowLoader)
+            with self.subTest(workflow=name, trigger="toolchain"):
+                self.assertIn("rust-toolchain.toml", flow["on"]["pull_request"]["paths"])
+            for job in jobs:
+                with self.subTest(workflow=name, job=job):
+                    spec = flow["jobs"][job]
+                    steps = spec["steps"]
+                    for scope in (flow, spec, *steps):
+                        self.assertNotIn("RUSTUP_TOOLCHAIN", scope.get("env", {}))
+                    checkout, = (i for i, step in enumerate(steps)
+                                 if step.get("uses", "").startswith("actions/checkout@"))
+                    commands = [(i, line.strip()) for i, step in enumerate(steps)
+                                for line in step.get("run", "").splitlines()]
+                    installs = [(i, line) for i, line in commands
+                                if line.startswith("rustup toolchain install")]
+                    (i, command), = installs
+                    self.assertEqual(command, "rustup toolchain install --no-self-update")
+                    self.assertLess(checkout, i)
+                    self.assertNotIn("working-directory", steps[i])
+                    lines = [line for _, line in commands]
+                    self.assertLess(lines.index(command), lines.index("cargo fetch --locked"))
+
+    def test_setup_guides_follow_project_and_voiage_toolchains(self):
+        def read(path):
+            return (verify.ROOT / path).read_text(encoding="utf-8")
+
+        toolchain = tomllib.loads(read("rust-toolchain.toml"))["toolchain"]
+        version = toolchain["channel"]
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        guide = read("docs/verification.md")
+        command = (
+            f"rustup toolchain install {version} --profile {toolchain['profile']} "
+            f"--component {','.join(toolchain['components'])}"
+        )
+        self.assertEqual(
+            [line for line in guide.splitlines() if line.startswith("rustup toolchain install ")],
+            [command],
+        )
+        self.assertIn(f"Rust {version}", guide)
+        self.assertIn(f"Rust {version}", read("docs/foundation-runtime.md"))
+
+        flow = yaml.load(
+            read(".github/workflows/track20-dapane-discount-receiving.yml"),
+            Loader=WorkflowLoader,
+        )
+        provider = read("docs/voiage-runtime.md")
+        installs = 0
+        for name, job in flow["jobs"].items():
+            uv = None
+            for step in job["steps"]:
+                if step.get("uses", "").startswith("astral-sh/setup-uv@"):
+                    uv = step["with"]["version"]
+                if step.get("working-directory") != ".provider-voiage":
+                    continue
+                for line in step.get("run", "").splitlines():
+                    if not line.strip().startswith("uv sync "):
+                        continue
+                    with self.subTest(job=name):
+                        self.assertTrue(uv)
+                        rust = step["env"]["RUSTUP_TOOLCHAIN"]
+                        self.assertIn(f"Rust {rust} and uv {uv}", provider)
+                        self.assertIn(f"`{line.strip()}`", provider)
+                    installs += 1
+        self.assertGreater(installs, 0)
+
     def test_continuation_retains_history_for_offline_receipt_verification(self):
         path = verify.ROOT / ".github/workflows/repository-maintenance.yml"
         workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)

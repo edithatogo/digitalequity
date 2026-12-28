@@ -39,7 +39,7 @@ jobs:
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Provision existing build dependencies
         run: |
-          rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+          rustup toolchain install --no-self-update
           python -m pip install -r requirements-contracts.txt
           cargo fetch --locked
       - name: Qualify exact compiled source
@@ -173,7 +173,7 @@ jobs:
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Build the exact platform binary
         run: |
-          rustup toolchain install 1.100.1 --profile minimal
+          rustup toolchain install --no-self-update
           cargo fetch --locked
           cargo build --locked --offline
           cargo test --locked --offline --bin dhe publication_tests

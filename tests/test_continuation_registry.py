@@ -1540,6 +1540,7 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            ".github/workflows/native-qualification.yml",
             ".github/health-immutable-markdown.json",
             "tools/check_maintenance_contract.py",
             "tests/test_maintenance_contract.py",
@@ -1775,7 +1776,8 @@ class PublicReceiptTests(unittest.TestCase):
         # its original Git edition and the current forward source binding.
         evolved = {"tools/verify.py", "tests/test_continuation_registry.py",
                    "tools/check_maintenance_contract.py", "tests/test_maintenance_contract.py",
-                   ".github/workflows/operational-acceptance.yml"}
+                   ".github/workflows/operational-acceptance.yml",
+                   ".github/workflows/native-qualification.yml"}
         self.assertTrue(evolved.issubset(record["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
@@ -2712,6 +2714,7 @@ class PublicReceiptTests(unittest.TestCase):
         declaration = ".github/opengrep-reviewed-findings.json"
         evolved = {
             declaration, "tools/historical_source.py", "tools/verify.py", *NATIVE_PLAN_INPUTS,
+            ".github/workflows/native-qualification.yml",
             ".typos.toml", ".github/health-immutable-markdown.json",
             "tools/check_maintenance_contract.py", "tests/test_maintenance_contract.py",
         }

@@ -11,8 +11,26 @@ inventory, Rust pin and offline Cargo commands.
 ## Provision once, verify offline
 
 Use repo-local CPython 3.15.1 on Linux x86_64 for the qualified numerical
-environment and
-Rust 1.100.1. The continuation profile also needs Node.js 20 or newer on
+environment. Use Rust 1.101.0 for the main checkout, as specified in
+[rust-toolchain.toml](../rust-toolchain.toml). Older qualification records
+retain the compiler used at the time. Follow each provider's own build
+steps in its isolated directory. For example, the
+[Voiage installation](voiage-runtime.md) uses a separate toolchain.
+
+The native and synthetic Silver jobs run
+`rustup toolchain install --no-self-update` from the checkout.
+Rustup reads the active project file before Cargo fetches the locked
+dependencies. Keep the generated maintenance callers on the compiler
+from their reviewed producer.
+
+The [contracts job](../.github/workflows/contracts.yml) still provisions
+Rust 1.100.1 first. The [CI observer](repository-maintenance.md) binds
+its exact workflow contents. Until a coordinated update, Cargo must
+resolve the checked-in channel during the online fetch. The offline
+contracts profile selects that channel and disables automatic install.
+Check the toolchain log in the contracts receipt for the compiler used.
+
+The continuation profile also needs Node.js 20 or newer on
 `PATH` for the browser CSV checker. The contracts profile needs Bash, GNU
 coreutils and `jq` 1.6 or newer for its
 [archive workflow fixtures](../conductor/tracks/track_15_repository_standards_20261218/health-intake.md).
@@ -30,7 +48,7 @@ python3.15 -m venv --copies .venv
 .venv/bin/python -m pip install -r requirements-contracts.txt
 .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt
 .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-outcomes.txt
-rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+rustup toolchain install 1.101.0 --profile minimal --component rustfmt,clippy
 cargo fetch --locked
 make verify PYTHON=.venv/bin/python
 ```

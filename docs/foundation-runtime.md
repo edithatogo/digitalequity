@@ -11,7 +11,8 @@ in
 Component — Qualified version or boundary
 
 - **Platform** — Linux x86_64; kernel seccomp required
-- **Rust** — 1.100.1; exact dependency resolution in `Cargo.lock`
+- **Current build** — Rust 1.101.0 with exact resolution in `Cargo.lock`.
+  The [original qualification](track-00-completion.md) used Rust 1.100.1.
 - **DuckDB CLI / Spatial** — 2.0.1; extension ABI and both binary hashes
   checked
 - **GDAL / system PROJ** — 3.10.3 / 9.6.0; database and native library hashes
