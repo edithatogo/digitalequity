@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "scope": "Historical source preflight job identities only",
+  "repository": "edithatogo/digitalequity",
+  "event": "workflow_dispatch",
+  "branch": "main",
+  "workflow": ".github/workflows/publish-hf.yml",
+  "first_run_utc": "2026-12-26T08:00:35Z",
+  "last_run_utc": "2026-12-27T09:58:04Z",
+  "reference_revision": "b241da22e099807db7c596a31a9e1c7c39a52f40",
+  "files": [
+    {
+      "file": "public-replay-20261226/actions.json",
+      "sha256": "b2ec3422300cfbc6b6cf555b26c236c91f917a3df20df47033c37e082dfc9d13",
+      "first_attempts": [
+        {
+          "record": "/runs/7",
+          "run": 51918870601,
+          "main": "db486a391537f80036fd268249252dd53beae50a",
+          "bytes": 566
+        },
+        {
+          "record": "/runs/8",
+          "run": 51918875223,
+          "main": "db486a391537f80036fd268249252dd53beae50a",
+          "bytes": 515
+        },
+        {
+          "record": "/runs/4",
+          "run": 51924994433,
+          "main": "b4fca502965102368fb2b62b8942844aaa4bf0ee",
+          "bytes": 695
+        },
+        {
+          "record": "/runs/6",
+          "run": 51926760666,
+          "main": "ccb969e9a34a2fb1312e9fec556ca3a4c350f3d3",
+          "bytes": 566
+        },
+        {
+          "record": "/runs/5",
+          "run": 51926769562,
+          "main": "ccb969e9a34a2fb1312e9fec556ca3a4c350f3d3",
+          "bytes": 514
+        }
+      ]
+    },
+    {
+      "file": "packet-checks-20261226/actions.json",
+      "sha256": "f18d7836e487223a387421bea837fdab8c2f905ab7737a7715f142a7f0dc34f4",
+      "first_attempts": [
+        {
+          "record": "/runs/0",
+          "run": 51938301586,
+          "main": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+          "bytes": 928
+        },
+        {
+          "record": "/runs/1",
+          "run": 51938449865,
+          "main": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+          "bytes": 1070
+        },
+        {
+          "record": "/runs/2",
+          "run": 51938507012,
+          "main": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+          "bytes": 945
+        },
+        {
+          "record": "/runs/3",
+          "run": 51938814022,
+          "main": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+          "bytes": 915
+        },
+        {
+          "record": "/runs/4",
+          "run": 51940392541,
+          "main": "a19a6398cb9ba502f307380de63a3c2fe033d915",
+          "bytes": 929
+        }
+      ]
+    },
+    {
+      "file": "track22-telecom-20261226/registration.json",
+      "sha256": "2ae99a3f632ceee9fc325601d52e6f2d14e491aa8586381a0d6f01d034fb23d2",
+      "first_attempts": [
+        {
+          "record": "/ookla/runs/0",
+          "run": 51960130638,
+          "main": "d3cdd874d05d1ebb1ec646625fddf02d9d86b509",
+          "bytes": 967
+        },
+        {
+          "record": "/ookla/runs/1",
+          "run": 51960899392,
+          "main": "d3cdd874d05d1ebb1ec646625fddf02d9d86b509",
+          "bytes": 967
+        },
+        {
+          "record": "/acma/evidence",
+          "run": 51962135859,
+          "main": "07b8b6c25015e16cc22e4adf88be29c864308441",
+          "bytes": 685
+        }
+      ]
+    },
+    {
+      "file": "census-preflight-20261226/attempts.json",
+      "sha256": "f498a55ba3d1fe1fc2557772357c776054a20e0b5168fbf7a233e388c8af45c2",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 51961969430,
+          "main": "07b8b6c25015e16cc22e4adf88be29c864308441",
+          "bytes": 605
+        },
+        {
+          "record": "/attempts/1",
+          "run": 51969925330,
+          "main": "3718ba895ae2e82a3c4452f662e6a56041290d31",
+          "bytes": 604
+        }
+      ]
+    },
+    {
+      "file": "track22-source-rechecks-20261226/preflights.json",
+      "sha256": "c5728c7d88130560f513ac1d74be93781e8562dc62d603a4daa28b909d478524",
+      "first_attempts": [
+        {
+          "record": "/runs/0/attempts/0",
+          "run": 51971370154,
+          "main": "6470b50e21df60f62f4c91cb22d65d4e889920fd",
+          "bytes": 739
+        },
+        {
+          "record": "/runs/0/attempts/1",
+          "run": 51975435641,
+          "main": "c9a0f64ee1a0455da209ce82285dfae8d9ab7d48",
+          "bytes": 736
+        },
+        {
+          "record": "/runs/1/attempts/0",
+          "run": 51979427016,
+          "main": "38cf3b07d0b363ad392b74d749402942c43e82e9",
+          "bytes": 1031
+        },
+        {
+          "record": "/runs/1/attempts/1",
+          "run": 51980479103,
+          "main": "67e0394d13b242b7c7034e96163af55c31e15762",
+          "bytes": 1031
+        },
+        {
+          "record": "/runs/2/attempts/0",
+          "run": 51983328626,
+          "main": "835f0ad0d3f1938d5a18aa4446c1a9c717691233",
+          "bytes": 776
+        },
+        {
+          "record": "/runs/2/attempts/1",
+          "run": 51984235501,
+          "main": "96cd6e728db55c9a6eeb0cb68c0416b2fc7e0239",
+          "bytes": 775
+        },
+        {
+          "record": "/runs/3/attempts/0",
+          "run": 51987162558,
+          "main": "cf36746a1aec7c0d5561b7e24ab4b82343a72600",
+          "bytes": 798
+        },
+        {
+          "record": "/runs/3/attempts/1",
+          "run": 51989458249,
+          "main": "02942a75803a818b9e6a00cf4faa5d8d23cd00d5",
+          "bytes": 798
+        },
+        {
+          "record": "/runs/4/attempts/0",
+          "run": 51991052819,
+          "main": "6b70474dc1f9c89bfa7e7a5dd583cd9f2a3b1c7c",
+          "bytes": 1073
+        },
+        {
+          "record": "/runs/4/attempts/1",
+          "run": 51992578960,
+          "main": "be4a5e70b6d1fa463ade39296ccc4fc06cc4a7c7",
+          "bytes": 1072
+        },
+        {
+          "record": "/runs/5/attempts/0",
+          "run": 51995752993,
+          "main": "049a210779b1cd6d633c6397379bdf4c5996fbe7",
+          "bytes": 1127
+        },
+        {
+          "record": "/runs/5/attempts/1",
+          "run": 51997240141,
+          "main": "666c83ac66ccd22b3b05db8f095eba70a93bdb01",
+          "bytes": 1125
+        },
+        {
+          "record": "/runs/6/attempts/0",
+          "run": 51997272837,
+          "main": "666c83ac66ccd22b3b05db8f095eba70a93bdb01",
+          "bytes": 945
+        },
+        {
+          "record": "/runs/6/attempts/1",
+          "run": 51998688390,
+          "main": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+          "bytes": 946
+        },
+        {
+          "record": "/runs/7/attempts/0",
+          "run": 51998784988,
+          "main": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+          "bytes": 1402
+        },
+        {
+          "record": "/runs/7/attempts/1",
+          "run": 51999079536,
+          "main": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+          "bytes": 1402
+        }
+      ]
+    },
+    {
+      "file": "track22-adii-references-20261226/decision.json",
+      "sha256": "07b78abb0c38093df0801988baa1df28a73ed18537e62aca8a49b235a198f8ff",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52006240328,
+          "main": "a316a2d58310d702c3127e4ffe5b95daa7db68e0",
+          "bytes": 1315
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52006356581,
+          "main": "a316a2d58310d702c3127e4ffe5b95daa7db68e0",
+          "bytes": 1316
+        }
+      ]
+    },
+    {
+      "file": "track22-ed-labels-20261226/decision.json",
+      "sha256": "764f87b0e8883d4d6976a902565291e6d2791131c3a26a7570b86565c8e0e4ea",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52014703123,
+          "main": "c88d2509081acb2fbf20f3f0bf40f247c10cb377",
+          "bytes": 1270
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52014791805,
+          "main": "c88d2509081acb2fbf20f3f0bf40f247c10cb377",
+          "bytes": 1271
+        }
+      ]
+    },
+    {
+      "file": "track22-ed-files-20261226/decision.json",
+      "sha256": "de51e1c3bb15fb5405db1eef88926ea8a98a5bb4514afcd859bed64b21171728",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52020517832,
+          "main": "3cea2bf6b7c99020e51123dedea1d9ce682715fe",
+          "bytes": 1390
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52021502162,
+          "main": "3cea2bf6b7c99020e51123dedea1d9ce682715fe",
+          "bytes": 1390
+        }
+      ]
+    },
+    {
+      "file": "track22-ed-layouts-20261227/decision.json",
+      "sha256": "94c2eb3adc13b75d2a5d1c10e84ae598da6947493ac0b8a828074c979cd24db2",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52035686395,
+          "main": "f6f34448c4eb26924508d08a08ebb6e6bf851aca",
+          "bytes": 1603
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52035767860,
+          "main": "f6f34448c4eb26924508d08a08ebb6e6bf851aca",
+          "bytes": 1601
+        }
+      ]
+    },
+    {
+      "file": "track22-workforce-20261227/decision.json",
+      "sha256": "bbfd46e6ffe6a1e59c6052e4fe0281508048c454c27597831335fe5c3bf9504a",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52036936616,
+          "main": "c70bfac9633070a7151fd1abd94bcef35c867f7b",
+          "bytes": 881
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52037018498,
+          "main": "c70bfac9633070a7151fd1abd94bcef35c867f7b",
+          "bytes": 881
+        }
+      ]
+    },
+    {
+      "file": "track22-ed-comparison-20261227/decision.json",
+      "sha256": "8ee33590ec9de9d6e5208223f4dcd4f34ef28841bfb97de28bbb72384809807f",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52040034122,
+          "main": "2a4479256bff395399b719156e4048e901be67c2",
+          "bytes": 1739
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52040117449,
+          "main": "2a4479256bff395399b719156e4048e901be67c2",
+          "bytes": 1739
+        }
+      ]
+    },
+    {
+      "file": "track12-annual-checks-20261227/decision.json",
+      "sha256": "f4f0acf222341e69ac900e218c6af5cfce45834c9d2b9ae9664c0c24c5c22d35",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52043742923,
+          "main": "20741300e9d268b6871d9dc2038d7e9b108c54e1",
+          "bytes": 1020
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52043860379,
+          "main": "20741300e9d268b6871d9dc2038d7e9b108c54e1",
+          "bytes": 1020
+        }
+      ]
+    },
+    {
+      "file": "track22-radio-editions-20261227/decision.json",
+      "sha256": "40cc5b41da84972d7a1bc92118d2a848e2a5298f90186ee068546f628f0c3b59",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52045118511,
+          "main": "0284e0e2e11653a7ef07537e48560f0d0acf25a8",
+          "bytes": 783
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52045249154,
+          "main": "0284e0e2e11653a7ef07537e48560f0d0acf25a8",
+          "bytes": 784
+        }
+      ]
+    },
+    {
+      "file": "track22-seifa-sa2-20261227/decision.json",
+      "sha256": "10743a3c4edafe947c64fdfb4424d9e32d1950bef1322e117e487ea6677bdaa6",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52052077697,
+          "main": "edf18a1681021f86074af386a290254be5eae09c",
+          "bytes": 618
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52052182457,
+          "main": "edf18a1681021f86074af386a290254be5eae09c",
+          "bytes": 618
+        }
+      ]
+    },
+    {
+      "file": "track09-hospital-references-20261227/decision.json",
+      "sha256": "b5f4f403037b91bede921bcbd801fcc5a9c2626fa5b9695a1d18729c0c241954",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52059870503,
+          "main": "2ebfba5466916a925b18c252144ddd7a929a50ca",
+          "bytes": 776
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52059946275,
+          "main": "2ebfba5466916a925b18c252144ddd7a929a50ca",
+          "bytes": 775
+        }
+      ]
+    },
+    {
+      "file": "track22-rfds-references-20261227/decision.json",
+      "sha256": "e63d9495e4fc0de99bc4209dd4e3c7adc16d9aec7763146144e563964c091d33",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52065031113,
+          "main": "aaa700be91b843b820c0a8664d098f4dc5e93444",
+          "bytes": 780
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52065100693,
+          "main": "aaa700be91b843b820c0a8664d098f4dc5e93444",
+          "bytes": 779
+        }
+      ]
+    },
+    {
+      "file": "track22-sentinel-guide-20261227/decision.json",
+      "sha256": "e8c940b43c99fe2150202c879afa504cf51b378c8ebab1c1bb9dc8ed931782f4",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52073119181,
+          "main": "c49fc7bc40eb3f9d4e1afd2bc04a2d3553f25bf0",
+          "bytes": 800
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52073202402,
+          "main": "c49fc7bc40eb3f9d4e1afd2bc04a2d3553f25bf0",
+          "bytes": 804
+        }
+      ]
+    },
+    {
+      "file": "track12-asset-reader-20261227/decision.json",
+      "sha256": "af4ba2da107f8dc4453dd65548cb6e3073a20b9b62c058a5ead1dd634045854a",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52076203533,
+          "main": "50a71a58074255adc9f0eb2a864fee1bbc90f862",
+          "bytes": 918
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52076921483,
+          "main": "50a71a58074255adc9f0eb2a864fee1bbc90f862",
+          "bytes": 918
+        }
+      ]
+    },
+    {
+      "file": "track22-sentinel-readback-20261227/decision.json",
+      "sha256": "fdfb01d27d228007d1cfa3355d799bcf747408ff8bc08230c09c5f86a6e60a04",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52078648943,
+          "main": "1e548bbe973d5e468e1d6613573c828b6bf99cff",
+          "bytes": 932
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52078889378,
+          "main": "1e548bbe973d5e468e1d6613573c828b6bf99cff",
+          "bytes": 932
+        }
+      ]
+    },
+    {
+      "file": "track12-catalogue-review-20261227/decision.json",
+      "sha256": "7b3f34aa883777cb7cf2149a485eea2df420a4ccf2331a738f72c1b92f434f69",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52084386765,
+          "main": "42a66a6588ce53ac7a1d80bd4a67dc9da718fb3d",
+          "bytes": 814
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52084603549,
+          "main": "42a66a6588ce53ac7a1d80bd4a67dc9da718fb3d",
+          "bytes": 813
+        }
+      ]
+    },
+    {
+      "file": "track25-observation-selection-20261227/intake-repeat.json",
+      "sha256": "ba91660393e704ab1a9aa0b61b8e376072adf8eaf68acfc34ae7ab3cf1d63e2b",
+      "first_attempts": [
+        {
+          "record": "/repeat",
+          "run": 52086475427,
+          "main": "f97f9cda98cdfbc79669b5b0b228c72ce04e4a6c",
+          "bytes": 695
+        }
+      ]
+    },
+    {
+      "file": "track21-broadband-reference-20261227/decision.json",
+      "sha256": "0a70e1ebb1003fc6497bcac05f15f1645a0d948d52b9900288362ce4dd49b1ec",
+      "first_attempts": [
+        {
+          "record": "/attempts/0",
+          "run": 52091371182,
+          "main": "82d9ad4fe5c550645af4cf935c0e32cbbff5f70e",
+          "bytes": 675
+        },
+        {
+          "record": "/attempts/1",
+          "run": 52091457391,
+          "main": "82d9ad4fe5c550645af4cf935c0e32cbbff5f70e",
+          "bytes": 674
+        }
+      ]
+    }
+  ],
+  "second_attempts": {
+    "file": "source-and-table-checks-20261228/checks.json",
+    "sha256": "637dcedf360dd79116825d9d2fe21c1ea92bdfd6f29c85ddcc3d6c5eefa2cc1e",
+    "field": "separate_failed_source_retries"
+  },
+  "totals": {
+    "first_jobs": 64,
+    "passed": 11,
+    "failed": 53,
+    "second_jobs": 4,
+    "failed_second_jobs": 4,
+    "distinct_commits": 38,
+    "distinct_archives": 68,
+    "compressed_bytes": 63873,
+    "attempts_sha256": "c4586525e3ea4b29490582017d857b8f38ab3d538763fcf4fb864e9f3b098ca2"
+  },
+  "original_receipts_replayed_here": true,
+  "verified_receipt_archives": 68,
+  "second_attempt_readback": [
+    {
+      "artifact": 17998016268,
+      "failure_counts": {
+        "http_503": 1
+      },
+      "job": 161306390833,
+      "receipt_sha256": "3803cbf7170bc63e44264afc3eedd86580c19a69fd34aefb36ec0f7b51caeaae",
+      "run": 51969925330,
+      "source": "abs-gcp-qld",
+      "status": "packet_incomplete_or_changed",
+      "unchanged_except_attempt": true
+    },
+    {
+      "artifact": 17998805182,
+      "failure_counts": {
+        "deadline": 3
+      },
+      "job": 161306889732,
+      "receipt_sha256": "0f30cec7f0d5769357ce25500a58ed2a8ba79a2661e96c337df43e336aed653e",
+      "run": 51975435641,
+      "source": "aer-ergon-rin",
+      "status": "packet_incomplete_or_changed",
+      "unchanged_except_attempt": true
+    },
+    {
+      "artifact": 17998476330,
+      "failure_counts": {
+        "http_503": 8
+      },
+      "job": 161308336889,
+      "receipt_sha256": "9814f8ed1e7c56d9627040e446c5c90cb17abef529bc027e2e33592e7b400d2e",
+      "run": 51980479103,
+      "source": "accc-site-years",
+      "status": "packet_incomplete_or_changed",
+      "unchanged_except_attempt": true
+    },
+    {
+      "artifact": 17998800740,
+      "failure_counts": {
+        "http_503": 5
+      },
+      "job": 161309790375,
+      "receipt_sha256": "a6f3c29c17aeddc0579709fdc2b849b118f62b06e9b93075e6addbab5b0865a4",
+      "run": 51940392541,
+      "source": "abs-geography",
+      "status": "packet_incomplete_or_changed",
+      "unchanged_except_attempt": true
+    }
+  ],
+  "publisher_requests_repeated": false,
+  "empirical_admission": false,
+  "publication_authorised": false,
+  "care_approval": false
+}
