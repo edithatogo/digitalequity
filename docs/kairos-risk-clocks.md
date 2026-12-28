@@ -48,11 +48,17 @@ advances active exposure tick by tick and collects all crossings.
 | Neither observed | 840 |
 | Total | 3,840 |
 
-Among these cases 320 have an observed tie and 370 reach a threshold
-exactly at the cutoff. There are 320 paused cases whose leading cause
-would have been observed without the pause. These are overlapping
-diagnostics. Their frequencies describe the grid, with no probability
-interpretation.
+There are 320 observed ties. In 370 cases the earlier of the two
+potential threshold times falls exactly at the observation cutoff,
+including ties at that time. In 750 cases at least one threshold time
+equals the cutoff. In the other 380 of those cases the first event
+has already occurred.
+
+Of the 1,920 paused cases, 1,660 would have an observed event without
+the pause. With the pause, 1,340 of those events remain observable
+and 320 move past the cutoff. The other 260 paused cases would be
+censored in either scenario. These diagnostics overlap. Their counts
+describe the grid and have no probability interpretation.
 
 Use the same clean Kairos checkout, lock, wheels and toolchain as for
 the schedule comparison. After provisioning, from a clean project
@@ -62,7 +68,8 @@ checkout run the following commands with the provider path set in
 ```sh
 .venv/bin/python --version
 .venv/bin/python -I -B tests/test_track20_clocks.py -v
-.venv/bin/python -I -B tests/verify_track20_clocks.py --offline --provider-root "$KAIROS"
+.venv/bin/python -I -B tests/verify_track20_clocks.py --offline \
+    --provider-root "$KAIROS"
 ```
 
 The native executable accepts no arguments or input bytes. It returns
