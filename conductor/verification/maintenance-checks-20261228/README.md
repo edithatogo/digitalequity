@@ -30,8 +30,8 @@ undergo identity, spelling and link checks.
 | #323 | Project and track instructions | 26 | 182 | 427 | 1 |
 
 The rendered link and image targets matched each parent. PR #322 corrected
-two descriptions of numbered lists. PR #323 retained the diagram and
-decision holds.
+two references to former tables after their content moved to bulleted lists.
+PR #323 retained the diagram and decision holds.
 
 PR #324 used the checked-in Rust toolchain in three installation steps.
 The first panel found that a toolchain-only change could skip the Silver
