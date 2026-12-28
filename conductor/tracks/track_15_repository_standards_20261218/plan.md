@@ -609,3 +609,12 @@ preserves that result. This phase continues the existing held package.
 - [x] Complete each producer family's fresh native qualification and retain its
   complete evidence. See [the later decision](../../verification/native-reception-20261226/README.md).
   Controller, natural-schedule and research gates remain open.
+- [x] Diagnose manual `standards-automation.yml` run
+  [`52244484769`](https://github.com/edithatogo/digitalequity/actions/runs/52244484769)
+  on `ff3095e3` (`universal-health` passed; only `privacy` and
+  `dependency-policy` failed) and bind all four Gitleaks detections to
+  their exact commits and file checksums without changing `deny.toml` or
+  the producer pin. See
+  [the 28 December diagnostic](../../verification/maintenance-diagnostic-20261228/README.md).
+  Upstream review reception, licence decisions, ruleset bypass
+  reconciliation, natural weekly schedules and controller holds stay open.
