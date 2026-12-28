@@ -66,9 +66,24 @@ for (const [name, paths] of Object.entries(licensePaths)) {
   notices.push(name + " " + metadata.version, ...paths.map(p => read(join(root, p)).toString()));
 }
 
+// The source checkout links to instructions and notices. Only a complete
+// offline bundle can offer the inspector and a downloadable tile archive.
+let page = read("explore.html").toString("utf8");
+for (const [source, bundled] of [
+  ['href="README.md#offline-guarantees">Inspector guide</a>',
+   'href="inspector/index.html">Bundle inspector</a>'],
+  ['href="README.md#build-and-verify-a-complete-pmtiles-v3-archive">Build PMTiles</a>',
+   'href="synthetic-areas.pmtiles" download>↓ &nbsp; Download PMTiles</a>'],
+  ['href="THIRD-PARTY.txt"',
+   'href="NOTICES.txt"'],
+]) {
+  assert.equal(page.split(source).length, 2, "Expected exactly one " + source);
+  page = page.replace(source, bundled);
+}
+
 mkdirSync(output);
 mkdirSync(join(output, "inspector"));
-put("index.html", read("explore.html"));
+put("index.html", page);
 put("explore.css", read("explore.css"));
 put("explore.js", main);
 put("engine.js", "globalThis.atlasRuntime=" + JSON.stringify({
