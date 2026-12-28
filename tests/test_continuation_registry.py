@@ -1807,7 +1807,8 @@ class PublicReceiptTests(unittest.TestCase):
         forward = json.loads((BASE / "verification/maintenance-repair-20261220/implementation.json").read_bytes())
         self.assertTrue(evolved.issubset(forward["current_source_sha256"]))
         workflow = ".github/workflows/operational-acceptance.yml"
-        self.check_current_files(BASE.parent, {workflow: forward["current_source_sha256"][workflow]})
+        read_historical_source(BASE.parent, workflow, forward["current_source_sha256"][workflow],
+                               revision="eb65c0545250531d605f8c61a9c79dbbcc5980c5")
         for name in evolved - {workflow, "tests/test_continuation_registry.py"}:
             read_historical_source(BASE.parent, name, forward["current_source_sha256"][name], STAGE_B_MAIN)
         registry = "tests/test_continuation_registry.py"
@@ -2677,21 +2678,27 @@ class PublicReceiptTests(unittest.TestCase):
         self.check_current_files(BASE.parent, {
             history["prior_adoption_path"]: history["prior_adoption_sha256"],
         })
+        obs_baseline = "eb65c0545250531d605f8c61a9c79dbbcc5980c5"
         counts = consumer["pin_occurrences"]
         self.assertEqual(sum(counts.values()), 28)
         for name, count in counts.items():
             original = read_historical_source(BASE.parent, name, consumer["prior_sha256"][name], anchor)
-            current, digest = read_regular(BASE.parent, name)
+            current = read_historical_source(BASE.parent, name, consumer["candidate_sha256"][name], obs_baseline)
             self.assertEqual(original.count(old_pin.encode()), count)
-            self.assertEqual(current.encode(), original.replace(old_pin.encode(), pin.encode()))
-            self.assertEqual(digest, consumer["candidate_sha256"][name])
-        setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
+            self.assertEqual(current, original.replace(old_pin.encode(), pin.encode()))
+        setup = json.loads(read_historical_source(
+            BASE.parent, ".github/repository-standards.json",
+            consumer["candidate_sha256"][".github/repository-standards.json"], obs_baseline))
         self.assertEqual(setup["upstream"]["revision"], pin)
         self.assertEqual(setup["maintenance_profile"]["template_sha256"],
                          check_maintenance_contract.MANAGED_CALLERS)
         old_cat = json.loads(read_historical_source(
             BASE.parent, "conductor/sources.json", history["prior_catalogue_sha256"], anchor))["sources"]
-        cur_cat = json.loads((BASE / "sources.json").read_bytes())["sources"]
+        obs_cat_sha = hashlib.sha256(
+            subprocess.check_output(["git", "show", f"{obs_baseline}:conductor/sources.json"], cwd=BASE.parent)
+        ).hexdigest()
+        cur_cat = json.loads(read_historical_source(
+            BASE.parent, "conductor/sources.json", obs_cat_sha, obs_baseline))["sources"]
         identity = "REPOSITORY_STANDARDS_PINNED"
         prev, = [row for row in old_cat if row["id"] == identity]
         inst, = [row for row in cur_cat if row["id"] == identity]
@@ -2704,6 +2711,41 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(inst["qualification_evidence"], f"conductor/{relative}")
         self.check_current_files(BASE, inst["continuation_updates"][-1]["evidence_sha256"])
 
+    def test_privacy_track15_source_adoption_preserves_exact_source_bindings(self):
+        from tools import check_maintenance_contract
+        relative = "verification/maintenance-20261228/privacy-track15-source-adoption.json"
+        record = json.loads((BASE / relative).read_bytes())
+        history, producer, consumer = record["history"], record["producer"], record["consumer"]
+        anchor = "eb65c0545250531d605f8c61a9c79dbbcc5980c5"
+        old_pin = "44a0142a952b3829d3a6fd3a3cad492c93413879"
+        pin = "28404ad0200f1b4e63cb715347c0c9a5f5d3068e"
+        self.assertEqual(record["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(history["prior_consumer_revision"], anchor)
+        self.assertEqual((producer["prior_revision"], producer["revision"]), (old_pin, pin))
+        self.assertEqual(producer["privacy_pr"], 722)
+        self.assertIs(producer["received_on_main"], True)
+        self.assertEqual((producer["reviewed_privacy_findings_before"],
+                          producer["reviewed_privacy_findings_after"]), (408, 412))
+        self.assertTrue(record["limits"] and all(v is False for v in record["limits"].values()))
+        self.check_current_files(BASE.parent, {
+            history["prior_adoption_path"]: history["prior_adoption_sha256"],
+        })
+        counts = consumer["pin_occurrences"]
+        self.assertEqual(sum(counts.values()), 28)
+        for name, count in counts.items():
+            original = read_historical_source(BASE.parent, name, consumer["prior_sha256"][name], anchor)
+            current, digest = read_regular(BASE.parent, name)
+            self.assertEqual(original.count(old_pin.encode()), count)
+            self.assertEqual(current.encode(), original.replace(old_pin.encode(), pin.encode()))
+            self.assertEqual(digest, consumer["candidate_sha256"][name])
+        setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
+        self.assertEqual(setup["upstream"]["revision"], pin)
+        self.assertEqual(setup["maintenance_profile"]["template_sha256"],
+                         check_maintenance_contract.MANAGED_CALLERS)
+        self.check_current_files(BASE.parent, {
+            "conductor/sources.json": history["sources_json_preserved_sha256"],
+        })
+
     def test_maintenance_repairs_bind_current_source_without_rewriting_evidence(self):
         folder = BASE / "verification/maintenance-repair-20261220"
         record = json.loads((folder / "implementation.json").read_bytes())
@@ -2713,10 +2755,11 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(record["prior_opengrep_adoption_revision"], RECEIVING_BASELINE)
         self.check_current_files(BASE.parent, record["preserved_receipts_sha256"])
         registry = "tests/test_continuation_registry.py"
+        workflow = ".github/workflows/operational-acceptance.yml"
         declaration = ".github/opengrep-reviewed-findings.json"
         evolved = {
             declaration, "tools/historical_source.py", "tools/verify.py", *NATIVE_PLAN_INPUTS,
-            ".github/workflows/native-qualification.yml",
+            ".github/workflows/native-qualification.yml", workflow,
             ".typos.toml", ".github/health-immutable-markdown.json",
             "tools/check_maintenance_contract.py", "tests/test_maintenance_contract.py",
         }
@@ -2724,8 +2767,10 @@ class PublicReceiptTests(unittest.TestCase):
         snapshot = "conductor/verification/markdown-reception-20261228/immutable-markdown-before.json"
         _, digest = read_regular(BASE.parent, snapshot)
         self.assertEqual(digest, record["current_source_sha256"][inventory])
-        for name in evolved - {inventory}:
+        for name in evolved - {inventory, workflow}:
             read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
+        read_historical_source(BASE.parent, workflow, record["current_source_sha256"][workflow],
+                               revision="eb65c0545250531d605f8c61a9c79dbbcc5980c5")
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
             if name != registry and name not in evolved

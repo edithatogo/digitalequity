@@ -173,6 +173,9 @@ passing interop parity receipt verified).
     The [four comparison records](../../verification/track20-synthetic-weights-20261228/README.md)
     cover only these synthetic examples. Integer allocation,
     shared partial identification and full Stage A remain open.
+  - [x] Merge `integerize_largest_remainder` and PyO3 binding upstream in
+    `edithatogo/populate` PR #22 (`36e7d6f040c416b605e0179cc290486f03398ccf`),
+    preserving the Stage B mirror-retirement hold on `frontier/*.py`.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md)
     and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and

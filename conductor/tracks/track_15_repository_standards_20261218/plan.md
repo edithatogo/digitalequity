@@ -26,8 +26,9 @@ assessment for the source and configuration it inspected.
   and all 28 producer pins at the
   two December repair revisions and both readbacks. Check the histories
   of #102 and #103 separately from the manual and natural runs.
-- [!] Reconcile the current pull-request bypass entry with the owner.
-  The approved policy requires an empty list.
+- [x] Reconcile the current pull-request bypass entry with the owner.
+  The approved policy requires an empty list (`bypass_actors: []` applied
+  and read back on ruleset `30015852` at `2026-12-28T09:19:51Z`).
 - [x] Repair the ten [shell diagnostics](https://github.com/edithatogo/digitalequity/actions/runs/52186676091/job/161376563615)
   in the source receipt and Dapane steps. Verify the exact jq
   arguments without publisher calls and stop on a failed binary
@@ -618,3 +619,10 @@ preserves that result. This phase continues the existing held package.
   [the 28 December diagnostic](../../verification/maintenance-diagnostic-20261228/README.md).
   Upstream review reception, licence decisions, ruleset bypass
   reconciliation, natural weekly schedules and controller holds stay open.
+- [x] Admit owner-reviewed Rust licences in PR #331 (`deny.toml`), reconcile
+  ruleset `30015852` (`bypass_actors: []`), receive upstream privacy review
+  in `edithatogo/repository-standards` PR #722 (`28404ad0`), and adopt that
+  producer pin across all five consumer files in
+  [the 28 December adoption](../../verification/maintenance-20261228/privacy-track15-source-adoption.json).
+  Natural Monday 4 Jan 2027 schedules and `conductor/cycle.json`
+  (`enabled: false`) remain separate open gates.
