@@ -42,6 +42,11 @@ and compare against the current uncalibrated baseline.
 - [x] Freeze a training-only candidate and test replay against the
   prespecified fictional baseline.
 - [x] Verify real summary refusals, review and fix the fixture writer.
+- [~] Check the [paired mobile exercise](../../../docs/paired-mobile-calibration.md)
+  against the three Track 05 thresholds. Freeze the training-only
+  probabilities, compare them with the outdoor rating on separate
+  blocks and dates, and repeat after omitting each cluster.
+  Preserve the empirical measurement and validation holds.
 - [!] Qualify actual measurements, holdouts and the real baseline before
   empirical fitting or scientific review.
 
