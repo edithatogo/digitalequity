@@ -4,8 +4,8 @@ A reader who keeps only the two outside endpoints can reverse a
 decision. In synthetic case 114 the conditional test accepts ticks
 −42 through −24 and 1 through 4. It rejects zero. Reporting a single
 interval from −42 to 4 would include zero. One tick is 1/32 of a
-coefficient unit. The intervening continuous parameter values have
-not been tested.
+coefficient unit. The provider tested only the integer ticks. The
+independent calculation below checks what happens between them.
 
 This [comparison](../tests/verify_track20_conditional.py) complements
 the [identified sets and fixed-length intervals](moderndid-bounds.md).
