@@ -3,6 +3,7 @@
 Status: **in_progress** (public-data-first, Australia-only).
 
 ## Slice 1 — `TRACK-21-PR-1`: Unified Python Packaging & Track 15 Admission
+
 - [x] Verify the [five groups and offline wheel set](../../../docs/verification.md#complete-python-wheelhouse)
   against the existing individual requirements and isolate sibling runtimes.
   Keep the individual requirements for profile compatibility.
@@ -19,6 +20,7 @@ Status: **in_progress** (public-data-first, Australia-only).
   existing automation policy. No scheduling change accompanies the CLI.
 
 ## Slice 2 — `TRACK-21-PR-2`: Real Public-Data Bronze → Silver → Gold Execution
+
 - [ ] Ingest real public Australian archives from `TRACK-16` outside Git with
   SHA-256 receipts and licence checks.
   - [x] Reconcile the [historical source checks](../../verification/source-check-index-20261228/README.md)
@@ -100,6 +102,7 @@ Actual public-source execution occurs entirely within GitHub Actions.
   remain separate; no whole-track completion inferred from this increment.
 
 ## Slice 3 — `TRACK-21-PR-3`: Rust-First `dhe::tabular` Pipeline & Live Atlas
+
 - [x] Wire `dhe::tabular` (`polars-core`/`polars-arrow`) into Silver → Gold
   Arrow IPC/Parquet transforms while keeping `cargo-audit` clean.
   Compare [Rust and Python contrasts](../../../docs/adii-report-replay.md#rust-tabular-cross-check)

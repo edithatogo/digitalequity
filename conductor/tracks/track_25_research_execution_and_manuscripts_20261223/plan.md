@@ -1,6 +1,7 @@
 # TRACK-25 — Plan
 
-Status: **in_progress**. Prerequisites are accepted bounded receipts, not whole-track completion. Do not mark completed on specification alone.
+Status: **in_progress**. Prerequisites are accepted bounded receipts, not
+whole-track completion. Do not mark completed on specification alone.
 
 ## Slice 1 — `TRACK-25-PR-1`: Protocol and novelty/feasibility review
 
@@ -18,8 +19,11 @@ records the final three independent reviews and eleven required checks
 for #151. This supersedes the pending-review status in the immutable
 candidate. Analytical replay and publication remain separate decisions.
 
-- [x] Freeze descriptive protocol, review literature with search dates and inclusion rationale, map variables to exact source support and register candidate estimands; independent protocol review or explicit defer decision.
-- [x] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [x] Freeze descriptive protocol, review literature with search dates and
+  inclusion rationale, map variables to exact source support and register
+  candidate estimands; independent protocol review or explicit defer decision.
+- [x] Independently review exact source, outputs and acceptance evidence; retain
+  negative findings and receiving CI.
 
 ## Slice 2 — `TRACK-25-PR-2`: Bounded reproducible analytical snapshot
 
@@ -83,14 +87,18 @@ the separate source-rights and publication holds.
   step and packet. Regenerate FNQ then national health
   inputs only after exact archive and terms recovery, approved readback
   and source-cell, denominator and sensitivity review.
-- [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [ ] Independently review exact source, outputs and acceptance evidence; retain
+  negative findings and receiving CI.
 
 ## Slice 3 — `TRACK-25-PR-3`: First manuscript and atlas release package
 
 Prerequisites: `TRACK-25-PR-2`.
 
-- [ ] Produce tables, figures, draft manuscript, reproducibility appendix, source/rights and CARE checklist; independent scientific and disclosure review, no submission or publication.
-- [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [ ] Produce tables, figures, draft manuscript, reproducibility appendix,
+  source/rights and CARE checklist; independent scientific and disclosure
+  review, no submission or publication.
+- [ ] Independently review exact source, outputs and acceptance evidence; retain
+  negative findings and receiving CI.
 
 ## Slice 4 — `TRACK-25-PR-4`: Double exclusion and conditional decision portfolio
 
@@ -110,10 +118,16 @@ estimate empirical causal or economic results.
   on invented month counts and score ranks only. Check common and
   available pairs, sensitivity, missing weights and full-frame bounds.
   Keep the boundary, operating service, journey and connectivity holds.
-- [x] Test [Study 03 break-even capital costs](../../../docs/study03-thresholds.md) and forgone value on an
+- [x] Test
+  [Study 03 break-even capital costs](../../../docs/study03-thresholds.md) and
+  forgone value on an
   invented one-year project. Compare the same independent joint states
   under full resource costs and half recovery. Keep payer cash separate.
   Require held-out comparisons and preserve the decision against empirical
   EVSI and net sampling benefit.
-- [x] Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite.
-- [x] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [x] Prioritise compatible digital/physical support and conditional VOI; freeze
+  separate protocols and feasibility receipts for remaining studies. Use
+  existing method owners; empirical inference only after independent Track 11
+  gates; no graph prerequisite.
+- [x] Independently review exact source, outputs and acceptance evidence; retain
+  negative findings and receiving CI.

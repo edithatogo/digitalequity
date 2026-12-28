@@ -100,12 +100,14 @@ in open contracts while external First Nations outreach is deferred to the
 roadmap. **Platinum** remains a conceptual promotion boundary above Gold (no
 fourth Rust tier in `src/medallion.rs` yet).
 
-- [x] **TRACK-16 — Public Australian telemetry, broadband and health outcomes** —
+- [x] **TRACK-16 — Public Australian telemetry, broadband and health outcomes**
+  —
   [index](./tracks/track_16_public_telemetry_and_outcomes_20261222/index.md).
   IODA, Cloudflare Radar, NASA Black Marble VIIRS, BoM, ACCC MBA, NBN SIP,
   ACMA UOMO, ABS barriers, AIHW SA3 mental health, MBS video-vs-phone, ABDS,
   and Closing the Gap Target 17 (CARE structural safeguards; zero outreach).
-- [x] **TRACK-17 — Dapane microcosting, voiage VOI and quasi-experimental frontier** —
+- [x] **TRACK-17 — Dapane microcosting, voiage VOI and quasi-experimental frontier**
+  —
   [index](./tracks/track_17_dapane_voiage_decision_analytics_20261222/index.md).
   Replaces fictional `tools/economic_support.py` with `dapane` (absorbing
   deprecated standalone `mchs` NWAU), executes `TRACK-11-PR-2a`, wires
@@ -120,7 +122,8 @@ fourth Rust tier in `src/medallion.rs` yet).
   `innovate` (UOMO Paradox), `paignia` + `UOGTO` (credal Nash / correlated
   equilibrium), and `kairos` + `populate` (Cyclone Jasper twin streaming into
   `dapane` and `voiage`).
-- [~] **TRACK-20 — Upstream ecosystem cutover and non-destructive mirror retirement** —
+- [~] **TRACK-20 — Upstream ecosystem cutover and non-destructive mirror retirement**
+  —
   [index](./tracks/track_20_upstream_ecosystem_cutover_20261223/index.md).
   Two-stage cutover of reusable logic from `frontier/*.py` into owning sibling
   repos (`dapane`, `voiage`, `innovate`, `paignia`, `UOGTO`, `kairos`,
@@ -134,19 +137,22 @@ fourth Rust tier in `src/medallion.rs` yet).
   reference files as test controls. No ontology entailment is claimed.
   The [publication prototype](./verification/track20-publication-20261226/README.md)
   has a local comparison only. Stage A remains open.
-- [~] **TRACK-21 — Rust-first runtime convergence, packaging, and real public-data execution** —
+- [~] **TRACK-21 — Rust-first runtime convergence,
+  packaging, and real public-data execution** —
   [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).
   The [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md)
   records the unified wheel set, CLI logging, tabular replay and offline
   atlas checks. The controller workflow is deferred. Real Track 16
   execution still requires qualified originals and terms.
-- [~] **TRACK-22 — Expanded public Australian datasets (AU-only, zero outreach)** —
+- [~] **TRACK-22 — Expanded public Australian datasets (AU-only, zero outreach)**
+  —
   [index](./tracks/track_22_expanded_public_australian_datasets_20261223/index.md).
   ACMA RRL/Radcomms snapshots, Ookla Open Data (non-commercial gated), ABS
   SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, monthly
   MBS/PBS, AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents, and RFDS/QLD ED
   summaries.
-- [~] **TRACK-23 — Frontier econometric, spatial, and decision-analytic extensions** —
+- [~] **TRACK-23 — Frontier econometric, spatial, and decision-analytic extensions**
+  —
   [index](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/index.md).
   `BYM2` spatial smoothing, SII/RII/Kakwani/Oaxaca–Blinder equity
   decompositions, continuous-dose staggered DiD with spatial spillovers, `N-k`
@@ -156,13 +162,15 @@ fourth Rust tier in `src/medallion.rs` yet).
 
 ## Research delivery and optional graph — authorised 23 December 2026
 
-The [dated readiness audit](./verification/research-readiness-20261223/audit.md) is the historical baseline.
+The [dated readiness audit](./verification/research-readiness-20261223/audit.md)
+is the historical baseline.
 TRACK-24 is deliberately not assigned by this change: retain the separate
 versioned-source-intake owner's pending numbering/receiving reconciliation.
 Both tracks began at the planning stage. The entries below record subsequent work.
 
 - [~] **TRACK-25 — Research execution and manuscripts** —
-  [index](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md). P0 first bounded paper; P1 conditional
+  [index](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md).
+  P0 first bounded paper; P1 conditional
   study portfolio. Use existing accepted descriptions and disclosure
   receipts; no dependency on graph completion or all source families.
 - [x] **TRACK-26 — Versioned graph projection and optional hybrid retrieval** —

@@ -11,7 +11,9 @@ Rust medallion tier.
 ## Work Packages
 
 ### TRACK-18-PR-1 — Five Provenance-Stamped Static Figures
+
 Generate deterministic SVG/PDF/PNG figures from verified Gold/scenario tables:
+
 1. **VSUP bivariate SA3 choropleth** (*Health Deficit x Digital Gap*) with
    desaturation and hatching for `suppressed`, `unknown`, and low-support SA3s.
 2. **National Lorenz & concentration curves** across 340 SA3s ordered by SEIFA
@@ -24,6 +26,7 @@ Generate deterministic SVG/PDF/PNG figures from verified Gold/scenario tables:
    loss stratified by ABS Census dwelling structure (`STRD`).
 
 ### TRACK-18-PR-2 — Zero-Server Offline Interactive Australian Atlas
+
 - Extend the static browser pattern in `tools/mobile-audit/` into an offline
   interactive Atlas using **PMTiles + DuckDB-Wasm** (or pure static HTML/JS)
   with no runtime server or external network requests.

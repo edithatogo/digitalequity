@@ -3,6 +3,7 @@
 Status: **completed** (`TRACK-17-PR-1`, `TRACK-17-PR-2`, and `TRACK-17-PR-3`).
 
 ## Slice 1 — `TRACK-17-PR-1`: `dapane` Adapter & `TRACK-11-PR-2a` (Wave 1)
+
 - [x] Pin and integrate `dapane` (including absorbed NWAU pricing; no
   standalone `mchs` dependency) via a thin offline adapter replacing fictional
   `tools/economic_support.py` arithmetic while keeping exact-decimal
@@ -13,6 +14,7 @@ Status: **completed** (`TRACK-17-PR-1`, `TRACK-17-PR-2`, and `TRACK-17-PR-3`).
 - [x] Verify `TRACK-11` empirical statuses remain `not_estimable`.
 
 ## Slice 2 — `TRACK-17-PR-2`: `voiage` VOI, VOP, VOH & DCEA (Wave 2)
+
 - [x] Implement scenario-tagged EVPI/EVPPI/ENBS "Blocker Bounty" table ranking
   unmet `TRACK-07`–`13` evidence gates via `voiage`.
 - [x] Add `value_of_perspective` (State HHS / Commonwealth / Societal) and
@@ -22,6 +24,7 @@ Status: **completed** (`TRACK-17-PR-1`, `TRACK-17-PR-2`, and `TRACK-17-PR-3`).
   policy levers with explicit `modelled_scenario` epistemic tags.
 
 ## Slice 3 — `TRACK-17-PR-3`: 3G Shutdown, Partial-ID & `mars` (Wave 3)
+
 - [x] Write feasibility memo and synthetic/public-panel check for the October
   2024 Australian 3G shutdown across 340 SA3s.
 - [x] Add HonestDiD / Manski partial-identification bound helper (and scope

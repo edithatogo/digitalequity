@@ -24,6 +24,7 @@ empirical holds.
 ## Work Packages
 
 ### TRACK-17-PR-1 — `dapane` Valuation Adapter & `TRACK-11-PR-2a`
+
 - Replace the fictional `Fraction` arithmetic in `tools/economic_support.py`
   with a thin adapter to `dapane` exact-decimal microcosting, conserving
   shared-cost allocation (charging shared tower/backhaul/battery assets once),
@@ -38,6 +39,7 @@ empirical holds.
   empirical causal/ICER holds intact.
 
 ### TRACK-17-PR-2 — `voiage` Blocker-Bounty, VOP, VOH & DCEA
+
 - Wire [`voiage`](https://github.com/edithatogo/voiage) over transparent,
   bounded priors (tagged `modelled_scenario`) to compute EVPI/EVPPI/ENBS
   ranking the unmet `TRACK-07`–`13` evidence gates by value of resolution.
@@ -50,6 +52,7 @@ empirical holds.
   `tutorial_methods_equity`).
 
 ### TRACK-17-PR-3 — Public Quasi-Experimental & Non-Linear Frontier
+
 - Assess the **October 2024 Australian 3G shutdown** as a sharp, national
   natural-experiment candidate across 340 SA3s (checking pre-periods,
   anticipation, and heterogeneous regional exposure using public MBS/ED/PPH

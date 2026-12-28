@@ -6,6 +6,7 @@ prerequisites for any application to actual areas. No study is admitted
 by the presence of a working example.
 
 ## Slice 1 — `TRACK-23-PR-1`: `BYM2` Spatial Smoothing & Equity Decomposition
+
 - [x] Retain the initial synthetic smoothing and decomposition examples
   as the baseline. The neighbour iteration did not establish a scaled
   BYM2 fit or full support through the parent chain.
@@ -42,6 +43,7 @@ by the presence of a working example.
   cover training, outer comparison and compiled prediction.
 
 ## Slice 2 — `TRACK-23-PR-2`: Continuous-Dose & Staggered DiD with Spillovers
+
 - [x] Check [one invented October 2024 shutdown scenario](../../../docs/shutdown-dose.md)
   with two onset groups. Qualify the continuous dose curve, the common
   event window, the comparison with exposed neighbours, the relative
@@ -57,6 +59,7 @@ by the presence of a working example.
   Preserve all Track 11 identification and economic holds.
 
 ## Slice 3 — `TRACK-23-PR-3`: `N-k` Network Percolation & Dynamic/Robust VOI
+
 - [x] Verify [timed failures](../../../docs/timed-access.md) of
   power, road, backhaul and tower backup across two synthetic route
   configurations. Exercise the static contingency rules separately.

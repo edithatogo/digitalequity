@@ -3,6 +3,7 @@
 Status: **completed** (`TRACK-18-PR-1` and `TRACK-18-PR-2` complete).
 
 ## Slice 1 — `TRACK-18-PR-1`: Five Static Provenance-Stamped Figures (Wave 2)
+
 - [x] Build offline figure generator emitting SVG/PDF outputs with embedded
   input hashes, epistemic class badge, suppression hatching, and licence
   footer (`CC BY 4.0` vs. `CC BY-NC-SA 4.0`).
@@ -13,6 +14,7 @@ Status: **completed** (`TRACK-18-PR-1` and `TRACK-18-PR-2` complete).
   suppression handling, and zero network calls.
 
 ## Slice 2 — `TRACK-18-PR-2`: Offline Interactive Australian Atlas (Wave 3)
+
 - [x] Extend `tools/mobile-audit/` static pattern with a zero-server PMTiles +
   DuckDB-Wasm (or static bundle) Australian Digital Health Equity Atlas viewer.
 - [x] Attach the four-gate Platinum readiness checklist (conceptual boundary

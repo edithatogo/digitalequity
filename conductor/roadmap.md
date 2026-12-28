@@ -22,15 +22,51 @@ Twelve bounded work packages are reviewed and archived in
 
 Seven continuation tracks remain open in [tracks.md](./tracks.md):
 
-| Track | Status | Verified progress on `main` | Remaining blocker / note |
-| --- | --- | --- | --- |
-| `TRACK-07` | blocked | PR-1 & PR-2 complete; ABS/ADII public releases verified; Sept 2026 mobile audit diagnostic qualified (#75) | PR-3 blocked on licensed carrier extract & audit edition crosswalk |
-| `TRACK-08` | in_progress | PR-1 complete; original FNQROC KMZ qualified offline (#78); unsent custodian requests closed (#99, `emails_sent: 0`) | 13 identities, 5 timing conflicts, PR-3 outage rights/logs open |
-| `TRACK-09` | blocked | PR-1 & PR-2 complete; mortality supplements reproduced; ED directory vs wait-time feed separated (#82) | PR-3 blocked on dated facility/workforce premises & capability |
-| `TRACK-11` | blocked | PR-1 complete; conditional SAP & economic protocols received (#79, #83); public-data agent review complete (#99) | `causal` & `economic` remain `not_estimable` (5 passable, 5 partial, 7 blocked) |
-| `TRACK-12` | blocked | PR-1 complete; bounded Jasper healthcare recovery evidence admitted (#72) | PR-2/PR-3 blocked on matched outage/restoration & road-segment histories |
-| `TRACK-13` | blocked | PR-1 complete; radio & trajectory diagnostics received (#80, #85) | PR-2/PR-3 blocked on eligible same-episode holdout calibration pairs |
-| `TRACK-15` | in_progress | PR-1–PR-4 complete; medallion catalogue & Python adapters received (#52, #58, #64); producer/observer bindings adopted (#98); LCOV/privacy receipts reconciled (#87, #89, #92); `#651` privacy review & markdownlint cleanup merged (#102) | PR-5 & PR-6 active; scheduled standards automation tracked in issue #90 |
+- **`TRACK-07`**
+  - **Status** — blocked
+  - **Verified progress on `main`** — PR-1 & PR-2 complete; ABS/ADII public
+    releases verified; Sept 2026 mobile audit diagnostic qualified (#75)
+  - **Remaining blocker / note** — PR-3 blocked on licensed carrier extract &
+    audit edition crosswalk
+- **`TRACK-08`**
+  - **Status** — in_progress
+  - **Verified progress on `main`** — PR-1 complete; original FNQROC KMZ
+    qualified offline (#78); unsent custodian requests closed (#99,
+    `emails_sent: 0`)
+  - **Remaining blocker / note** — 13 identities, 5 timing conflicts, PR-3
+    outage rights/logs open
+- **`TRACK-09`**
+  - **Status** — blocked
+  - **Verified progress on `main`** — PR-1 & PR-2 complete; mortality
+    supplements reproduced; ED directory vs wait-time feed separated (#82)
+  - **Remaining blocker / note** — PR-3 blocked on dated facility/workforce
+    premises & capability
+- **`TRACK-11`**
+  - **Status** — blocked
+  - **Verified progress on `main`** — PR-1 complete; conditional SAP & economic
+    protocols received (#79, #83); public-data agent review complete (#99)
+  - **Remaining blocker / note** — `causal` & `economic` remain `not_estimable`
+    (5 passable, 5 partial, 7 blocked)
+- **`TRACK-12`**
+  - **Status** — blocked
+  - **Verified progress on `main`** — PR-1 complete; bounded Jasper healthcare
+    recovery evidence admitted (#72)
+  - **Remaining blocker / note** — PR-2/PR-3 blocked on matched
+    outage/restoration & road-segment histories
+- **`TRACK-13`**
+  - **Status** — blocked
+  - **Verified progress on `main`** — PR-1 complete; radio & trajectory
+    diagnostics received (#80, #85)
+  - **Remaining blocker / note** — PR-2/PR-3 blocked on eligible same-episode
+    holdout calibration pairs
+- **`TRACK-15`**
+  - **Status** — in_progress
+  - **Verified progress on `main`** — PR-1–PR-4 complete; medallion catalogue &
+    Python adapters received (#52, #58, #64); producer/observer bindings adopted
+    (#98); LCOV/privacy receipts reconciled (#87, #89, #92); `#651` privacy
+    review & markdownlint cleanup merged (#102)
+  - **Remaining blocker / note** — PR-5 & PR-6 active; scheduled standards
+    automation tracked in issue #90
 
 ## 2. Scope Rules (Australia-First, Public-Data-First, Ponytail)
 
@@ -158,14 +194,14 @@ All 11 frontier slices in `TRACK-16` through `TRACK-19` completed on
 22 December 2026 with verified receipts. The next phase executes in three
 additional waves (`TRACK-20`–`TRACK-23`):
 
-4. **Wave 4 (`TRACK-20` — Two-stage upstream cutover):** Move reusable logic
+1. **Wave 4 (`TRACK-20` — Two-stage upstream cutover):** Move reusable logic
    from `frontier/*.py` into owning sibling repos (`dapane`, `voiage`,
    `innovate`, `paignia`, `UOGTO`, `kairos`, `populate`, `mars`, `moderndid`,
    and a shared epistemic publication crate). **Non-destructive two-stage
    rule:** current local capabilities **must only be removed after Stage A
    confirms** the upstream PR is merged, its commit/tag SHA is pinned, and
    interop parity receipts pass.
-5. **Wave 5 (`TRACK-21` & `TRACK-22` — Runtime maturity & expanded public AU
+2. **Wave 5 (`TRACK-21` & `TRACK-22` — Runtime maturity & expanded public AU
    data):** Consolidate Python packaging (`pyproject.toml` + `uv.lock`), complete
    Track 15 admission for `dhe::logging` CLI flags and `conductor-cycle.yml`,
    execute real `TRACK-16` public AU archives outside Git, wire `dhe::tabular`
@@ -173,7 +209,7 @@ additional waves (`TRACK-20`–`TRACK-23`):
    expanded public AU datasets (ACMA RRL, licence-gated Ookla, SEIFA 2021
    suite, ADII/GSS, NHWDS, monthly MBS/PBS, SAIDI/SAIFI, DEA floods,
    RFDS/QLD ED summaries).
-6. **Wave 6 (`TRACK-23` — Frontier methods):** `BYM2` spatial smoothing,
+3. **Wave 6 (`TRACK-23` — Frontier methods):** `BYM2` spatial smoothing,
    SII/RII/Kakwani/Oaxaca–Blinder equity decomposition, continuous-dose
    staggered DiD with spatial spillovers and HonestDiD/Manski bounds, `N-k`
    network percolation, and dynamic/minimax-regret VOI linking `paignia` credal
@@ -181,20 +217,48 @@ additional waves (`TRACK-20`–`TRACK-23`):
 
 ## Research execution priority — 23 December 2026 audit
 
-The [dated audit](./verification/research-readiness-20261223/audit.md) distinguishes repository maturity, actual
+The [dated audit](./verification/research-readiness-20261223/audit.md)
+distinguishes repository maturity, actual
 archive contents and empirical research readiness. It supersedes the earlier
 execution priority where necessary, not historical evidence or gates.
 
-| Priority | Incumbent or new track | Deliverable |
-| --- | --- | --- |
-| P0 | Source-intake owner / TRACK-15-PR-6 | Reconcile every required source release and HF revision; classify original, derivative, metadata-only, restricted, missing or inapplicable; retain terms and checksum receipts |
-| P0 | TRACK-21-PR-2 | Real Australian Bronze–Silver–Gold execution on pinned admissible assets, not only synthetic fixtures |
-| P0 | [TRACK-25](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md), slices 1–3 | Frozen bounded protocol, reproducible national/FNQ dataset and draft atlas/methodology manuscript |
-| P1 | TRACK-22 with TRACK-07–13 | Targeted source expansion based on study feasibility and decision value |
-| P1 | TRACK-25 slice 4, TRACK-17/23 | Double exclusion and conditional investment/VOI portfolio; route methods to incumbent owners |
-| P1 | [TRACK-26](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md), slices 1–2; TRACK-23-PR-3 | Minimal temporal graph projection and one network-science comparison |
-| P2 | TRACK-26 slice 3 | Optional retrieval benchmark and go/defer decision; no mandatory embeddings or GraphRAG |
-| P2 | TRACK-11/23 | Empirical causal and cost-effectiveness execution only after identification and economic evidence gates |
+- **P0**
+  - **Incumbent or new track** — Source-intake owner / TRACK-15-PR-6
+  - **Deliverable** — Reconcile every required source release and HF revision;
+    classify original, derivative, metadata-only, restricted, missing or
+    inapplicable; retain terms and checksum receipts
+- **P0**
+  - **Incumbent or new track** — TRACK-21-PR-2
+  - **Deliverable** — Real Australian Bronze–Silver–Gold execution on pinned
+    admissible assets, not only synthetic fixtures
+- **P0**
+  - **Incumbent or new track** —
+    [TRACK-25](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md),
+    slices 1–3
+  - **Deliverable** — Frozen bounded protocol, reproducible national/FNQ dataset
+    and draft atlas/methodology manuscript
+- **P1**
+  - **Incumbent or new track** — TRACK-22 with TRACK-07–13
+  - **Deliverable** — Targeted source expansion based on study feasibility and
+    decision value
+- **P1**
+  - **Incumbent or new track** — TRACK-25 slice 4, TRACK-17/23
+  - **Deliverable** — Double exclusion and conditional investment/VOI portfolio;
+    route methods to incumbent owners
+- **P1**
+  - **Incumbent or new track** —
+    [TRACK-26](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md),
+    slices 1–2; TRACK-23-PR-3
+  - **Deliverable** — Minimal temporal graph projection and one network-science
+    comparison
+- **P2**
+  - **Incumbent or new track** — TRACK-26 slice 3
+  - **Deliverable** — Optional retrieval benchmark and go/defer decision; no
+    mandatory embeddings or GraphRAG
+- **P2**
+  - **Incumbent or new track** — TRACK-11/23
+  - **Deliverable** — Empirical causal and cost-effectiveness execution only
+    after identification and economic evidence gates
 
 The first study can run concurrently with source intake, runtime convergence
 and ecosystem work, using already accepted study-specific receipts. GraphRAG,

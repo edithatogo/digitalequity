@@ -21,7 +21,9 @@ assessment for the source and configuration it inspected.
 
 - [x] Verify the two historical first attempts, the 22 December manual
   repair and the active rule configuration using the installed observer.
-- [x] Cross-check the [five installed files](../../verification/operational-readback-20261226/binding-20261227.json) and all 28 producer pins at the
+- [x] Cross-check the
+  [five installed files](../../verification/operational-readback-20261226/binding-20261227.json)
+  and all 28 producer pins at the
   two December repair revisions and both readbacks. Check the histories
   of #102 and #103 separately from the manual and natural runs.
 - [!] Reconcile the current pull-request bypass entry with the owner.
@@ -542,6 +544,11 @@ It does not create another integrator or mark the continuation received.
   their separate commissioning gates.
 
 ## Phase 10 — TRACK-15-PR-5 — Receiving maintenance repairs
+
+- [~] Repair Markdown formatting in the index, roadmap, workflow,
+  track plans and specifications.
+  Verify links, headings, tables and executable examples. Preserve
+  scientific definitions, evidence, machine records and decision holds.
 
 - [~] Repair Markdown formatting in the guides accompanying dated decisions.
   Verify links, headings, tables and executable examples. Preserve

@@ -22,6 +22,7 @@ scientific holds.
 ## Work Packages
 
 ### TRACK-16-PR-1 — Independent Cyclone Jasper Outage & Power Telemetry
+
 - Ingest public UTC-timestamped regional network telemetry from **IODA**
   (Georgia Tech) and **Cloudflare Radar**, plus **NASA Black Marble
   (`VNP46A2`)** daily gap-filled VIIRS nighttime lights and **BoM** tropical
@@ -32,6 +33,7 @@ scientific holds.
   carrier cell-site outage logs.
 
 ### TRACK-16-PR-2 — Broadband, UOMO Policy & Compounding-Barrier Context
+
 - Ingest public **ACCC Measuring Broadband Australia (MBA)** quarterly open
   data (`data.gov.au`, concluded mid-2026), **NBN SIP / technology footprint**
   layers, and **ACMA UOMO / 2 GHz MSS** public consultation/spectrum records.
@@ -41,6 +43,7 @@ scientific holds.
   footprints against existing MS/OSM inputs.
 
 ### TRACK-16-PR-3 — Higher-Sensitivity Health & Equity Outcomes
+
 - Ingest **AIHW Regional Profiles of Mental Health Service Activity** (native
   SA3), **Services Australia** monthly MBS video-vs-telephone telehealth item
   groups, **AIHW ABDS / Disease Expenditure / Australian Atlas of Healthcare
@@ -50,6 +53,7 @@ scientific holds.
   modal ratios distinct from individual clinical quality claims.
 
 ## Deferred / Out of Scope
+
 - Licensed carrier coverage extracts, closed-unsent `TRACK-08` custodian/FOI
   requests, private outage logs, HILDA, Norman EQ-5D-5L individual profiles,
   and all non-Australian datasets (see [roadmap.md](../../roadmap.md)).

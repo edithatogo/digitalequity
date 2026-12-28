@@ -12,8 +12,12 @@ existing Silver workflow. The [receiving decision](../../verification/track-26-2
 records the checks of both readers and the two matching Parquet digests
 on #170. The Actions build and local build had different binary hashes.
 
-- [x] Reuse existing catalogue/contracts; version typed node/edge tables and source identities; test endpoint integrity, time, native geography, missingness, source-vs-derived distinction and deterministic replay on inert fixtures.
-- [x] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [x] Reuse existing catalogue/contracts; version typed node/edge tables and
+  source identities; test endpoint integrity, time, native geography,
+  missingness, source-vs-derived distinction and deterministic replay on inert
+  fixtures.
+- [x] Independently review exact source, outputs and acceptance evidence; retain
+  negative findings and receiving CI.
 
 ## Slice 2 — `TRACK-26-PR-2`: Bounded graph research demonstration
 
@@ -26,8 +30,12 @@ with Track 23. The [receiving record](../../verification/track-26-20261226/pr2-r
 retains the two earlier failures on #173. All required checks on #174
 succeeded. The evidence job finished after the merge.
 
-- [x] Use accepted study-specific real source receipts where available or explicitly synthetic scenarios. Compare one multi-hop/redundancy task against relational baseline; hand off to TRACK-23-PR-3 without duplicating estimators; record coverage and scientific limits.
-- [x] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [x] Use accepted study-specific real source receipts where available or
+  explicitly synthetic scenarios. Compare one multi-hop/redundancy task against
+  relational baseline; hand off to TRACK-23-PR-3 without duplicating estimators;
+  record coverage and scientific limits.
+- [x] Independently review exact source, outputs and acceptance evidence; retain
+  negative findings and receiving CI.
 
 ## Slice 3 — `TRACK-26-PR-3`: Conditional hybrid retrieval benchmark and decision
 
@@ -44,5 +52,10 @@ Rust binary and source revision differed. Apply the preregistered
 rule and keep fixed SQL and exact words on this fixture. Defer vector
 and hybrid services. See the [decision and limits](../../verification/track-26-20261226/README.md).
 
-- [x] Pre-register evidence questions and independently adjudicated answers. Compare SQL/lexical, traversal, and only justified vector/hybrid variants; measure accuracy/provenance, coverage, precision/recall, latency, cost, maintenance, reproducibility and rights. Adopt simplest passing or defer; no mandatory model or database.
-- [x] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [x] Pre-register evidence questions and independently adjudicated answers.
+  Compare SQL/lexical, traversal, and only justified vector/hybrid variants;
+  measure accuracy/provenance, coverage, precision/recall, latency, cost,
+  maintenance, reproducibility and rights. Adopt simplest passing or defer; no
+  mandatory model or database.
+- [x] Independently review exact source, outputs and acceptance evidence; retain
+  negative findings and receiving CI.

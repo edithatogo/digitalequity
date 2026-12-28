@@ -19,6 +19,7 @@ decision analysis.
 ## Work Packages
 
 ### TRACK-23-PR-1 — Spatial Hierarchical Bayes (`BYM2`) & Equity Decomposition
+
 - Implement `BYM2` hierarchical Bayes smoothing across SA1 → SA2 → SA3 → PHN
   for small-area stability while preserving complementary suppression without
   reconstruction.
@@ -28,6 +29,7 @@ decision analysis.
   Paradox.
 
 ### TRACK-23-PR-2 — Continuous-Dose & Staggered DiD with Spatial Spillovers
+
 - Run `moderndid` + HonestDiD exploiting RRL 3G-only cell reliance for the
   Oct 2024 3G shutdown with spatial spillover controls and Manski partial-ID
   bounds.
@@ -35,6 +37,7 @@ decision analysis.
   point causal estimate.
 
 ### TRACK-23-PR-3 — Network Percolation (`N-k`) & Dynamic/Robust VOI
+
 - Model `N-k` cascading power, backhaul, MNHP-battery, and road reliability
   using network percolation metrics grounded in `TRACK-22-PR-3` data.
 - Add multi-period/staged EVSI in `voiage` and minimax-regret robust
