@@ -1,8 +1,13 @@
 # Sentinel-2 near real-time guide
 
-The [first run](https://github.com/edithatogo/digitalequity/actions/runs/52073119181/job/161012279148) and [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52073202402/job/161012543677) used the same
+The
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52073119181/job/161012279148)
+and
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52073202402/job/161012543677)
+used the same
 [manual check](../../../docs/archive-packet-checks.md#sentinel-2-water-guide)
-from [#243](https://github.com/edithatogo/digitalequity/pull/243). Both received the exact 49,542-byte CC BY 4.0
+from [#243](https://github.com/edithatogo/digitalequity/pull/243). Both received
+the exact 49,542-byte CC BY 4.0
 legal code before requesting the
 [registered product guide](../../sources.md#dea_water_sentinel_nrt--dea-water-observations-sentinel-2-near-real-time).
 
@@ -45,12 +50,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "failure"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 

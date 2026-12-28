@@ -8,7 +8,11 @@ with `70a06f8b`. The [original lock](../track-12-20261220/health-source-lock.jso
 and both failures stand.
 
 [#249](https://github.com/edithatogo/digitalequity/pull/249) added a [separate check](../../../docs/archive-packet-checks.md#alternative-jasper-catalogue).
-On the same main revision, the [first run](https://github.com/edithatogo/digitalequity/actions/runs/52084386765/job/161048372499) and the [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52084603549/job/161049076195) used the manual
+On the same main revision, the
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52084386765/job/161048372499)
+and the
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52084603549/job/161049076195)
+used the manual
 `jasper-catalogue-review` selection. Each was a new run after the
 software passed the required checks. The [decision](./decision.json)
 retains both identities, the producer hashes and each result separately.
@@ -61,7 +65,9 @@ for item in d["attempts"]:
     assert item["conclusion"] == "failure"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
@@ -69,19 +75,26 @@ for item in d["attempts"]:
     result = item["result"]
     row, = result["observations"]
     assert result["status"] == "alternative_not_matched" and row["id"] == "catalogue"
-    assert row["http_status"] == "200" and row["curl_exit"] == row["redirects"] == 0
-    assert row["observed_bytes"] == result["alternative"]["bytes"] == row["expected_bytes"] == 25337
+    assert (row["http_status"] == "200"
+        and row["curl_exit"] == row["redirects"] == 0)
+    assert (row["observed_bytes"]
+        == result["alternative"]["bytes"]
+        == row["expected_bytes"]
+        == 25337)
     assert row["exact"] is False and result["alternative_matched"] is False
     assert result["reference"] is result["evidence_sha256"] is None
     assert all(result[k] is False for k in ("source_exact", "terms_exact", "historical_replay",
-               "report_requested", "care_approval", "clinical_restoration_identified", "empirical_validation",
+               "report_requested", "care_approval",
+               "clinical_restoration_identified", "empirical_validation",
                "analytical_admission", "publication_authorised", "redistribution_authorised"))
     assert result["hub_bytes_uploaded"] == 0
     observed.append(row["observed_sha256"])
     raw = json.dumps({**identity, **result}, sort_keys=True, indent=2) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 assert [h[:8] for h in observed] == ["4b9c157e", "f1efe598"]
-assert len(set([*observed, row["expected_sha256"], result["alternative"]["sha256"]])) == 4
+assert (len(set([
+    *observed, row["expected_sha256"],
+    result["alternative"]["sha256"]])) == 4)
 a, b = [item["result"] for item in d["attempts"]]
 assert a == {**b, "observations": [{**row, "observed_sha256": observed[0]}]}
 ```

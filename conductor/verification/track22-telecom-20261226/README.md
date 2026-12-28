@@ -14,10 +14,16 @@ on the same main revision used the official public bucket. The first
 finished before the [second](https://github.com/edithatogo/digitalequity/actions/runs/51960899392/job/160653693927)
 started. Their receipts agree on every field except the run ID.
 
-| Global publisher object | Observation | Permitted interpretation |
-| --- | --- | --- |
-| Mobile | The pinned version, 186,490,624 bytes and digest matched the [prior release](../track-01/source-availability.json). | The earlier eleven-tile check remains confined to Brinsmead SA2. No new local coverage is established. |
-| Fixed | The current and pinned requests returned the same version, 350,077,086 bytes and digest in both runs. The digest differs from mobile. | Register the version only. Fixed schema, contents, Australian support and analytical suitability are unchecked. |
+- **Mobile**
+  - **Observation** — The pinned version, 186,490,624 bytes and digest matched
+    the [prior release](../track-01/source-availability.json).
+  - **Permitted interpretation** — The earlier eleven-tile check remains
+    confined to Brinsmead SA2. No new local coverage is established.
+- **Fixed**
+  - **Observation** — The current and pinned requests returned the same version,
+    350,077,086 bytes and digest in both runs. The digest differs from mobile.
+  - **Permitted interpretation** — Register the version only. Fixed schema,
+    contents, Australian support and analytical suitability are unchecked.
 
 The publisher README matched the earlier pinned digest. The current
 legal text contained the licence name. A name check does not establish

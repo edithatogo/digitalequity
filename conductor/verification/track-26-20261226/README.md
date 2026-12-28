@@ -23,7 +23,7 @@ responses on two local invocations and a [hosted invocation](https://github.com/
 Each invocation rebuilt the same input twice. Each method made ten
 timed builds and 6,400 timed lookups per invocation.
 
-| Per method, per repetition | SQL and exact words | Directed traversal and exact words |
+| Per method and repeat | SQL + exact words | Directed traversal + exact words |
 | --- | ---: | ---: |
 | Valid questions answered correctly, with complete lineage | 26/26 | 26/26 |
 | Requests declined without citations or provenance | 6/6 | 6/6 |

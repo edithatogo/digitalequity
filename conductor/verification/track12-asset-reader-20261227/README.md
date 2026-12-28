@@ -1,8 +1,13 @@
 # Second reader for the 2024–25 Jasper report
 
-The [first run](https://github.com/edithatogo/digitalequity/actions/runs/52076203533/job/161022076848) and [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52076921483/job/161024353942) used the
+The
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52076203533/job/161022076848)
+and
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52076921483/job/161024353942)
+used the
 [separate report comparison](../../../docs/archive-packet-checks.md#independent-check-of-the-later-report)
-from [#245](https://github.com/edithatogo/digitalequity/pull/245). The [2024–25 source lock](../track-12-20261221/asset-disposition-lock.json)
+from [#245](https://github.com/edithatogo/digitalequity/pull/245). The
+[2024–25 source lock](../track-12-20261221/asset-disposition-lock.json)
 identifies one Torres and Cape Hospital and Health Service report.
 Each job was restricted to that report.
 
@@ -55,12 +60,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "success"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 

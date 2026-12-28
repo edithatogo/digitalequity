@@ -12,7 +12,7 @@ evidence. The first three counts are checks inside the named profiles.
 The last two count GitHub checks before merge. Successful checks
 include the required checks. Skips are excluded.
 
-| PR | Signed merge | Contracts | Continuation | Estimator | Required | Successful |
+| PR | Signed merge | Contracts | Continuation | Estimator | Required | Passed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | [#280](https://github.com/edithatogo/digitalequity/pull/280) | [`aec2b07815ec`](https://github.com/edithatogo/digitalequity/commit/aec2b07815ecf8e88673c87d885b5f13f5e18c16) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52140768775/job/161228946093) | [88](https://github.com/edithatogo/digitalequity/actions/runs/52140769294/job/161228948502) | [5](https://github.com/edithatogo/digitalequity/actions/runs/52140768845/job/161228946561) | 11 | 19 |
 | [#281](https://github.com/edithatogo/digitalequity/pull/281) | [`131bb09ae87d`](https://github.com/edithatogo/digitalequity/commit/131bb09ae87d5edac54eab70f3394ec6bcf70388) | [27](https://github.com/edithatogo/digitalequity/actions/runs/52141615912/job/161231708117) | [88](https://github.com/edithatogo/digitalequity/actions/runs/52141616348/job/161231707943) | [6](https://github.com/edithatogo/digitalequity/actions/runs/52141615955/job/161231706159) | 11 | 19 |
@@ -35,7 +35,9 @@ include the required checks. Skips are excluded.
   comparison. This exercise checks the rule for reporting a result.
   It provides no evidence of a threshold in real data.
 * The [prediction exchange](../../../docs/mars-prediction.md#grouped-study-04-predictions)
-  used the [isolated provider job](https://github.com/edithatogo/digitalequity/actions/runs/52142586873/job/161234763201) with 45 consumer tests
+  used the
+  [isolated provider job](https://github.com/edithatogo/digitalequity/actions/runs/52142586873/job/161234763201)
+  with 45 consumer tests
   and 88 compiled prediction calls. Eight of the calls belong to
   earlier checks. Each of 80 eligible grouped models evaluated the
   same 201 points. The largest reported absolute discrepancy across

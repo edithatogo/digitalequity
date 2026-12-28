@@ -85,7 +85,7 @@ admission, public release and valuation remain separate decisions.
 
 Run the two offline commands in [household fitting](household-fitting.md#independent-checks).
 At seed 20231213 the five example areas contain 2,500 synthetic households
-in 235 active cells. The stage totals in table order are 444, 159, 783,
+in 235 active cells. In the order listed above, stage totals are 444, 159, 783,
 531, 890, 568, 1,246 and 317. There are 258 usage entries and 25 strategy
 rows. The replay SHA-256 is
 `eb49e0952cbb417b7cb73d283dabf4f5557f8e41bdc9cde29a09ce8cddeaecbf`.

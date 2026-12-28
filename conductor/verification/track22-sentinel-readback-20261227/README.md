@@ -1,8 +1,13 @@
 # Why the Sentinel guide was refused
 
-The [first run](https://github.com/edithatogo/digitalequity/actions/runs/52078648943/job/161029883463) and [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52078889378/job/161030663497) used the
+The
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52078648943/job/161029883463)
+and
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52078889378/job/161030663497)
+used the
 [HTML5 diagnostic](../../../docs/archive-packet-checks.md#sentinel-guide-readback)
-from [#246](https://github.com/edithatogo/digitalequity/pull/246). The [original decision](../track22-sentinel-guide-20261227/README.md)
+from [#246](https://github.com/edithatogo/digitalequity/pull/246). The
+[original decision](../track22-sentinel-guide-20261227/README.md)
 records two failures. Both had received the same 70,678 bytes.
 These earlier failures remain in force.
 
@@ -54,12 +59,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "success"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 

@@ -27,7 +27,9 @@ years, measures, subgroups and outcomes. Only then does it pass
 the observations to the selector. It reverses the national rows
 and checks the known answers in both scopes.
 
-| Scope | Hospital rows | Medicare rows | Area and outcome pairs | Direct references | Excluded rows |
+Pairs count area and outcome combinations. Direct counts direct references.
+
+| Scope | Hospital rows | Medicare rows | Pairs | Direct | Excluded rows |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Far North Queensland | 4,900 | 882 | 24 | 4 | 5,754 |
 | Australia | 249,200 | 43,722 | 1,360 | 4 | 291,558 |
@@ -45,7 +47,8 @@ Python 3.15.1 and run the tests. No source files are needed.
 
 ```sh
 .venv/bin/python --version
-.venv/bin/python -I -B tests/test_study01_support.py CompleteSelection ObservationSelection PairedStudy
+.venv/bin/python -I -B tests/test_study01_support.py \
+    CompleteSelection ObservationSelection PairedStudy
 ```
 
 With the merge in local Git history, use the same interpreter to
@@ -107,12 +110,16 @@ assert second["job"]["id"] == 161054999104
 assert second["job"]["conclusion"] == second["run"]["conclusion"] == "failure"
 for attempt in (prior, second):
     errors = attempt["curl_errors_from_job_log"]
-    assert len(errors) == 4 and all(line.endswith("returned error: 403") for line in errors)
-fields = ("source_id kind curl_exit expected_sha256 expected_bytes observed_bytes observed_sha256 exact").split()
-keys = ("schema_version status git_revision run_id run_attempt event source_exact terms_exact "
+    assert (len(errors) == 4 and all(
+        line.endswith("returned error: 403") for line in errors))
+fields = ("source_id kind curl_exit expected_sha256 "
+    "expected_bytes observed_bytes observed_sha256 exact").split()
+keys = ("schema_version status git_revision run_id "
+    "run_attempt event source_exact terms_exact "
         "publication_authorised analytical_admission hub_bytes_uploaded observations").split()
 for head, run, receipt, workflow in (
-    (prior["revision"], prior["run_id"], prior["receipts_sha256"]["receipt.json"], r["prior_workflow_sha256"]),
+    (prior["revision"], prior["run_id"],
+        prior["receipts_sha256"]["receipt.json"], r["prior_workflow_sha256"]),
     (second["run"]["head_sha"], second["run"]["id"], second["receipt_sha256"], r["repeat_workflow_sha256"]),
 ):
     def read(name):

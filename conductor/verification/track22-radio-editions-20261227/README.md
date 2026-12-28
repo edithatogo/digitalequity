@@ -1,8 +1,13 @@
 # ACMA register references, 27 December 2026 UTC
 
 Both trusted main checks of the [registered page](https://www.acma.gov.au/radiocomms-licence-data)
-timed out before receiving an HTTP status. The [first run](https://github.com/edithatogo/digitalequity/actions/runs/52045118511/job/160922779487) and the [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52045249154/job/160923194134)
-ran on the exact revision from [#224](https://github.com/edithatogo/digitalequity/pull/224). Both jobs failed. Their
+timed out before receiving an HTTP status. The
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52045118511/job/160922779487)
+and the
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52045249154/job/160923194134)
+ran on the exact revision from
+[#224](https://github.com/edithatogo/digitalequity/pull/224). Both jobs failed.
+Their
 [aggregate observations](./decision.json) agree after removing run identity.
 
 ## Reading the result
@@ -48,14 +53,20 @@ for item in d["attempts"]:
     assert item["conclusion"] == "failure"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 
 To withdraw this record, revert the [decision](./decision.json),
-this note and the Track 22 plan and metadata entries together. Preserve the earlier receipts.
+this note and the Track 22 plan and metadata entries together. Preserve the
+earlier receipts.

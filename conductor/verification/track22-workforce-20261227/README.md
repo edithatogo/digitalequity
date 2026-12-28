@@ -1,18 +1,22 @@
 # Health Workforce Data reference checks, 27 December 2026 UTC
 
-Both the [first run](https://github.com/edithatogo/digitalequity/actions/runs/52036936616/job/160896486746) and the [repeat](https://github.com/edithatogo/digitalequity/actions/runs/52037018498/job/160896742212) on [#218](https://github.com/edithatogo/digitalequity/pull/218) matched all four
+Both the
+[first run](https://github.com/edithatogo/digitalequity/actions/runs/52036936616/job/160896486746)
+and the
+[repeat](https://github.com/edithatogo/digitalequity/actions/runs/52037018498/job/160896742212)
+on [#218](https://github.com/edithatogo/digitalequity/pull/218) matched all four
 [previously recorded fingerprints](../track-09-source-followup-20261220/workforce-research.json).
 Each direct HTTPS request returned HTTP 200 with the original byte
 length and SHA-256. The Australian Government Department of Health,
 Disability and Ageing copyright notice matched before each run checked
 the other three references.
 
-| Reference | Scope of the earlier review |
-| --- | --- |
-| Copyright | Limited unaltered use with notices retained. No permission inferred for a reformatted release. |
-| GP methods | Survey FTE and claims-based workload differ in scope and location. |
-| Medical summary | The inspected edition extended through 2025. |
-| State summaries | The earlier review recorded 2024 and suppressed cells. |
+- **Copyright** — Limited unaltered use with notices retained. No permission
+  inferred for a reformatted release.
+- **GP methods** — Survey FTE and claims-based workload differ in scope and
+  location.
+- **Medical summary** — The inspected edition extended through 2025.
+- **State summaries** — The earlier review recorded 2024 and suppressed cells.
 
 The [reference check](../../../docs/archive-packet-checks.md#health-workforce-data-references)
 reproduced document identities. It did not restore custody of the lost
@@ -50,12 +54,17 @@ for item in d["attempts"]:
     assert item["conclusion"] == "success"
     assert item["trigger"] == "workflow_dispatch" and item["attempt"] == 1
     for path, expected in item["producer_sha256"].items():
-        blob = subprocess.check_output(["git", "show", item["main_commit"] + ":" + path])
+        blob = subprocess.check_output(
+            ["git", "show", item["main_commit"] + ":" + path]
+        )
         assert sha256(blob).hexdigest() == expected
     identity = dict(schema_version=d["schema_version"], git_revision=item["main_commit"],
                     run_id=str(item["run"]), run_attempt=str(item["attempt"]),
                     event=item["trigger"])
-    raw = json.dumps({**identity, **d["common_result"]}, sort_keys=True, indent=2) + "\n"
+    raw = json.dumps(
+        {**identity, **d["common_result"]},
+        sort_keys=True, indent=2,
+    ) + "\n"
     assert sha256(raw.encode()).hexdigest() == item["receipt_sha256"]
 ```
 
