@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve()
 RUST = HERE.parent / "interop" / "kairos.rs"
 DIARY = HERE.parent / "interop" / "diary.rs"
 OCCUPANCY = HERE.parent / "interop" / "occupancy.rs"
+CLOCKS = HERE.parent / "interop" / "risk_clocks.rs"
 LOCK_SHA256 = "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417"
 sys.path.insert(0, str(ROOT))
 
@@ -41,7 +42,7 @@ def checked_provider(provider: Path) -> str:
 
 
 def build(provider: Path, target: Path, *, source=RUST) -> Path:
-    if source not in (RUST, DIARY, OCCUPANCY):
+    if source not in (RUST, DIARY, OCCUPANCY, CLOCKS):
         raise ValueError("unregistered Kairos comparison")
     env = dict(os.environ, RUSTUP_TOOLCHAIN="1.99.1", RUSTUP_AUTO_INSTALL="0",
                CARGO_TARGET_DIR=str(target), CARGO_NET_OFFLINE="true",
@@ -56,7 +57,9 @@ def build(provider: Path, target: Path, *, source=RUST) -> Path:
         raise ValueError("unexpected Kairos lock")
     flags = ["-p", "kairo-ecs-des", "-p", "kairo-ecs-arrow", "--features", "kairo-ecs-arrow/polars-native"]
     libraries = {"kairo_ecs_des", "kairo_ecs_types", "kairo_ecs_arrow"}
-    if source in (RUST, OCCUPANCY):
+    if source == CLOCKS:
+        libraries.update({"kairo_ecs_core", "kairo_ecs_rng"})
+    if source in (RUST, OCCUPANCY, CLOCKS):
         libraries.add("polars")
     libraries.add("serde_json")
     log = run("cargo", "build", "--offline", "--locked", "--lib", "--jobs", "2",

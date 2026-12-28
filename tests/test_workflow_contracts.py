@@ -187,7 +187,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("discount-parity", ["dapane-discount", "voiage-evppi", "voiage-cli", "study03", "study07", "draws"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer", "linked", "study-timing", "draw-enclosures"]),
-            ("kairos-parity", ["kairos-schedules"]),
+            ("kairos-parity", ["kairos-schedules", "clocks"]),
             ("cohort-parity", ["cohort", "people", "perturbation", "occupancy"]),
             ("mars-parity", ["mars"]),
             ("bounds-parity", ["bounds"]),
@@ -597,6 +597,23 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      "--check-receipt", str(candidate)], capture_output=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(b"cohort receipt mismatch", result.stderr)
+
+    def test_competing_clocks_use_only_the_locked_offline_scheduler(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for name in ("tests/verify_track20_kairos.py", "tests/verify_track20_clocks.py",
+                     "tests/test_track20_clocks.py", "tests/interop/risk-clocks.schema.json",
+                     "tests/interop/risk_clocks.rs"):
+            self.assertIn(name, spec["on"]["pull_request"]["paths"])
+        steps = spec["jobs"]["kairos-parity"]["steps"]
+        run, = [s["run"] for s in steps if "verify_track20_clocks.py" in s.get("run", "")]
+        expected = ("set -euo pipefail", "export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0",
+                    "python -I -B tests/test_track20_clocks.py -v",
+                    'record_parity.sh "$RUNNER_TEMP/track20-clocks.json" stdout',
+                    "python -I -B tests/verify_track20_clocks.py --offline --provider-root .provider-kairos")
+        self.assertEqual([run.index(item) for item in expected], sorted(run.index(item) for item in expected))
+        self.assertIsNone(steps[-2].get("if"))
+        self.assertEqual(steps[-2]["run"], run)
 
     def test_kairos_step_refuses_success_with_incomplete_or_unbound_receipt(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
