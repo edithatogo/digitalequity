@@ -11,6 +11,7 @@ telehealth, affordability, and cyclone resilience unsolved*).
 ## Work Packages
 
 ### TRACK-19-PR-1 — `innovate` Technology Substitution & Complementarity
+
 - Model overlapping Australian connectivity transitions (3G shutdown Oct 2024
   → 4G/5G → NBN Fixed Wireless / Sky Muster → Dec 2027 UOMO D2D) using
   [`innovate`](https://github.com/edithatogo/innovate) (`Norton–Bass` /
@@ -20,6 +21,7 @@ telehealth, affordability, and cyclone resilience unsolved*).
   intervals compatible with `TRACK-13` holdout conventions.
 
 ### TRACK-19-PR-2 — `paignia` (+ `UOGTO`) Strategic Co-Investment & Cost-Shifting
+
 - Model Government vs. MNO bidding, co-investment, and coverage-disclosure
   incentives and Commonwealth–State health/telecom cost-shifting using
   [`paignia`](https://github.com/edithatogo/paignia) (`UOGTO` semantics).
@@ -29,6 +31,7 @@ telehealth, affordability, and cyclone resilience unsolved*).
   co-funding contracts.
 
 ### TRACK-19-PR-3 — `kairos` (+ `populate`) Deterministic FNQ Disaster Twin
+
 - Generate privacy-preserving synthetic Mesh Block/SA1 households from public
   ABS DataPacks via [`populate`](https://github.com/edithatogo/populate)
   (avoiding restricted patient microdata).

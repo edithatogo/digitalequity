@@ -1,4 +1,4 @@
-# TRACK-21 — Specification: Rust-First Runtime Convergence, Packaging & Real Public-Data Execution
+# TRACK-21 — Rust-first runtime convergence, packaging and public-data runs
 
 ## Objective
 
@@ -21,6 +21,7 @@ public Australian archives across the 3-tier Bronze → Silver → Gold catalogu
 ## Work Packages
 
 ### TRACK-21-PR-1 — Unified Python Packaging & Track 15 Hash-Pin Admission
+
 - Consolidate the five `requirements-*.txt` files into `pyproject.toml` +
   `uv.lock` with hash-locked offline wheel installs and align Python
   `3.15.1` / `>=3.15.2` toolchain expectations across sibling repos.
@@ -30,6 +31,7 @@ public Australian archives across the 3-tier Bronze → Silver → Gold catalogu
   `tests/test_frontier_roadmap.py` in `tools/verify.py`.
 
 ### TRACK-21-PR-2 — Real Public-Data Bronze → Silver → Gold Execution
+
 - Ingest real public Australian archives scoped in `TRACK-16` (`IODA`,
   `Cloudflare Radar`, `VIIRS VNP46A2`, `BoM`, `ACCC MBA`, `NBN SIP`,
   `ACMA UOMO`, `ABS Census 2021`, `AIHW SA3 Mental Health`,
@@ -39,6 +41,7 @@ public Australian archives across the 3-tier Bronze → Silver → Gold catalogu
   empirical holds (`not_estimable`) and CARE `ILOC`/`IARE` promotion holds.
 
 ### TRACK-21-PR-3 — Rust-First `dhe::tabular` Pipeline & Live Atlas Execution
+
 - Wire `dhe::tabular` (`--features tabular`, `polars-core`/`polars-arrow`)
   into Silver → Gold Arrow IPC/Parquet transforms.
 - Add real PMTiles generation and DuckDB-Wasm offline query execution to

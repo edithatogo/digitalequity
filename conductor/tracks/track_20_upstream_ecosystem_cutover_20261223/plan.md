@@ -32,12 +32,14 @@ passing interop parity receipt verified).
   and records the four provider jobs that finished after #256 merged.
 
 ## Slice 1 — `TRACK-20-PR-1`: `dapane` & `voiage` Upstream Cutover
+
 - [x] **Stage A:** Six bounded capabilities qualified with merged, pinned upstream
   providers and verified hosted parity. See the [Slice 1 acceptance receipt](../../verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json).
   Consumer Python 3.15.1; Dapane native CLI; Voiage locked Python 3.15.2 provider.
   EVPPI parity is against the versioned current cross-fitted implementation;
   historical in-sample differences remain preserved. Formal EVSI, observed costs,
-  scientific promotion and production mirror retirement are not accepted by this gate.
+  scientific promotion and production mirror retirement are not accepted by this
+  gate.
 - [x] **Stage B** began with the opt-in NEP26 discount comparison in
   [#145](https://github.com/edithatogo/digitalequity/pull/145). The
   [six default routes](../../verification/track20-stage-b1/README.md)
@@ -55,6 +57,7 @@ passing interop parity receipt verified).
     `mchs` dependency. Reopen this decision with any provider change.
 
 ## Slice 2 — `TRACK-20-PR-2`: `innovate`, `paignia` & `UOGTO` Upstream Cutover
+
 - [x] **Stage A:** Confirm upstream PRs merged in `innovate-core`,
   `paignia-solve`/`paignia-io`, and `UOGTO`, pin SHAs, and record passing
   parity receipts via `verify_track19_innovate_interop.py` and
@@ -71,7 +74,8 @@ passing interop parity receipt verified).
     temporal calibration. Remove the local diffusion solvers, recheck
     all scenarios against the frozen control, and fail closed when
     the configured worker or control cannot be verified.
-  - [x] Run the two Australian games through [pinned Paignia](../../../docs/paignia-runtime.md) solve and
+  - [x] Run the two Australian games through
+    [pinned Paignia](../../../docs/paignia-runtime.md) solve and
     export crates. Check the released UOGTO namespace and the two complete
     enclosures, numerical certificates and annotations against the
     synthetic benchmarks. Keep ontology membership and scientific holds
@@ -91,7 +95,8 @@ passing interop parity receipt verified).
   [#159](https://github.com/edithatogo/digitalequity/pull/159).
   Keep failed jobs failed and do not advance provider admission on failure.
 
-## Slice 3 — `TRACK-20-PR-3`: `kairos`, `populate`, `mars` & `moderndid` Upstream Cutover
+## Slice 3 `TRACK-20-PR-3` Cutover to `kairos`, `populate`, `mars`, `moderndid`
+
 - [~] **Stage A:** Confirm upstream PRs merged in `kairos`, `populate`,
   `mars-earth`, and `moderndid`, pin SHAs, and record passing parity receipts
   against `frontier/kairos_populate_fnq_twin.py` and
@@ -118,7 +123,8 @@ passing interop parity receipt verified).
   [Household fitting](../../../docs/household-fitting.md) checks the local
   count margins, convergence and integer allocation before a provider
   comparison. Preserve distinct integerisation policies.
-  - [x] Compare [row and column fitting](../../../docs/cohort-interop.md) against known fractional cells,
+  - [x] Compare [row and column fitting](../../../docs/cohort-interop.md)
+    against known fractional cells,
     check the seeded integer totals separately and verify a small
     synthetic population and diary with the pinned Syspop provider.
     Keep all generated rows ephemeral and require the protected hold.
@@ -134,7 +140,9 @@ passing interop parity receipt verified).
     on both paths through fitting, rounding and population construction.
     Keep a protected population out of diary generation and scheduling.
     Retain both integerisation policies and all Stage A requirements.
-  - [x] Check the [common eight-person fixture](../../verification/track20-held-cohort/README.md) on merged Populate and
+  - [x] Check the
+    [common eight-person fixture](../../verification/track20-held-cohort/README.md)
+    on merged Populate and
     Syspop revisions. Verify counts in the held cohort before assigning
     agents across strata in the same area. Check capacity limits and
     keep failed fits, diaries and public promotion on hold.
@@ -142,7 +150,8 @@ passing interop parity receipt verified).
     Reopen their two temporary Arrow files before use. Bind the
     producer revision, exact path, verified bytes and protected status.
     Retain only aggregate evidence after the comparison. Keep the
-    [failed checks and corrected aggregate](../../verification/track20-held-cohort/README.md#why-the-two-summaries-differ) with the original reference.
+    [failed checks and corrected aggregate](../../verification/track20-held-cohort/README.md#why-the-two-summaries-differ)
+    with the original reference.
   - [x] Pass only the unheld [synthetic weight draws](../../../docs/cohort-draws.md)
     to the paired welfare and information checks. Keep the 34 draw
     identities and both boundary cases separate from the 32-state
@@ -164,7 +173,8 @@ passing interop parity receipt verified).
     The [four comparison records](../../verification/track20-synthetic-weights-20261228/README.md)
     cover only these synthetic examples. Integer allocation,
     shared partial identification and full Stage A remain open.
-  - [x] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
+  - [x] Compare all eight [event gates](../../../docs/household-occupancy.md)
+    and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
     committed resource occupancy. Keep presentations as discrete counts.
   - [x] Reconcile the four resource quantities from each of the
@@ -193,7 +203,9 @@ passing interop parity receipt verified).
     metadata and unlabelled predictors. Keep the original absent scores.
     The [receipt](../../verification/track23-study04-20261228/README.md) records
     the bounded comparison. The Stage A gate remains open.
-  Compare the [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with exact enumerations
+  Compare the
+  [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with
+  exact enumerations
   and the local sensitivity routine. Retain empty smoothness sets when
   the pre-periods contradict the proposed restriction. This comparison
   leaves confidence set equivalence and Manski provider support open.
@@ -218,11 +230,14 @@ passing interop parity receipt verified).
   tags and `TRACK-11` empirical holds.
 
 ## Slice 4 — `TRACK-20-PR-4`: Shared Epistemic Publication & Governance Crate Extraction
+
 - [~] **Stage A:** Confirm shared `edithatogo` epistemic publication and
   governance crate/package published and pinned with passing parity receipts
   for VSUP rendering, complementary suppression auditing, PMTiles v3 bounds
   validation, and four-gate Platinum promotion checks.
-  - [x] Record the [local synthetic comparison](../../verification/track20-publication-20261226/README.md) and both review rounds.
+  - [x] Record the
+    [local synthetic comparison](../../verification/track20-publication-20261226/README.md)
+    and both review rounds.
     Recheck all four historical reference hashes, including the old
     Voiage dependency. Preserve the hold on all structural passes.
   - [ ] Receive the upstream package, pin the reviewed revision and

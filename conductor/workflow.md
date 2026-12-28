@@ -90,11 +90,15 @@ required. Historical receipts and approvals are not rewritten.
 Use at least three distinct reviewer-agent executions, separate from the
 implementing agent, with complementary responsibilities:
 
-| Reviewer | Primary remit |
-| --- | --- |
-| Methods and substantive validity | Estimands, assumptions, inference, applicability, uncertainty and strength of claims; for documentation, consistency and acceptance boundaries |
-| Evidence and data governance | Source identities, licences, provenance, geography/time support, missingness, disclosure, suppression and CARE requirements |
-| Reproducibility and integration | Exact candidate and prerequisites, contracts, independent reference evidence, checks, replay, dependency ownership and receiving status |
+- **Methods and substantive validity** — Estimands, assumptions, inference,
+  applicability, uncertainty and strength of claims; for documentation,
+  consistency and acceptance boundaries
+- **Evidence and data governance** — Source identities, licences, provenance,
+  geography/time support, missingness, disclosure, suppression and CARE
+  requirements
+- **Reproducibility and integration** — Exact candidate and prerequisites,
+  contracts, independent reference evidence, checks, replay, dependency
+  ownership and receiving status
 
 Each agent reviews the same frozen candidate (exact commit/artifact hashes),
 the relevant specification, actual results and acceptance gates. Record

@@ -7,6 +7,7 @@ Status: **in_progress** (public-data-first, Australia-only).
   separate primary source access from implementation acceptance.
 
 ## Slice 1 — `TRACK-22-PR-1`: ACMA RRL Snapshots & Ookla Open Data
+
 - [x] [Match the ACMA terms and format dictionary](../../verification/track22-telecom-20261226/README.md#acma)
   to the historical receipt. Keep technical archive access separate and
   exclude client information.
@@ -30,6 +31,7 @@ Status: **in_progress** (public-data-first, Australia-only).
   all eight objects.
 
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
+
 - [x] Reproduce the locked ADII 2025 report at its published geography.
   [Both hosted runs](../../verification/public-replay-20261226/README.md)
   matched. Keep the dashboard and remaining source requirements separate.
@@ -67,6 +69,7 @@ Status: **in_progress** (public-data-first, Australia-only).
     requirements. No item file or clinical interpretation follows.
 
 ## Slice 3 — `TRACK-22-PR-3`: Energy Reliability, DEA Floods & ED Calibration
+
 - [~] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
   Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
   - [x] Exercise [annual feeder summaries](../../../docs/feeder-reliability.md)
@@ -135,7 +138,8 @@ Status: **in_progress** (public-data-first, Australia-only).
     remain missing. Both jobs failed without requesting a data file.
     Keep the independent edition and period checks open.
   - [x] Observe [file identities](../../../docs/archive-packet-checks.md#four-candidate-file-editions)
-    behind the four reviewed alternative links. Require the exact catalogue, terms and dictionary again.
+    behind the four reviewed alternative links. Require the exact catalogue,
+    terms and dictionary again.
     [Both runs](../../verification/track22-ed-files-20261226/README.md)
     matched all seven response digests and sizes.
   - [!] The three candidate CSVs failed the initial format check twice.

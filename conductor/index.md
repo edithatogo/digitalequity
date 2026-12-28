@@ -79,7 +79,8 @@ frontier tracks with their limits.
 - [26 December update](./verification/public-replay-20261226/README.md)
   records the ADII catalogue, separate standalone support checks and
   failed attempts to recover original health, deprivation and audit inputs.
-- [Dated evidence audit](./verification/research-readiness-20261223/audit.md) — snapshot of archive completeness,
+- [Dated evidence audit](./verification/research-readiness-20261223/audit.md) —
+  snapshot of archive completeness,
   verified software status, research opportunity and limitations.
 - [Research execution and manuscripts — TRACK-25](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md).
 - [Graph projection and optional retrieval — TRACK-26](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md).
