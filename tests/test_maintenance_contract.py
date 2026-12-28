@@ -268,7 +268,7 @@ class HarnessAdoptionTests(unittest.TestCase):
     def test_formatting_scope_cannot_expand_to_active_files(self):
         path = self.root / ".github/health-immutable-markdown.json"
         data = json.loads(path.read_bytes())
-        self.assertEqual(len(data["files"]), 70)
+        self.assertEqual(len(data["files"]), 75)
         active = "conductor/workflow.md"
         data["files"].append({"path": active, "sha256": hashlib.sha256((ROOT / active).read_bytes()).hexdigest()})
         path.write_text(json.dumps(data))
@@ -286,7 +286,8 @@ class HarnessAdoptionTests(unittest.TestCase):
 
     def test_markdown_edition_preserves_all_previous_entries(self):
         prior = json.loads((self.root / PRIOR_MARKDOWN_INVENTORY).read_bytes())["files"]
-        current = json.loads((self.root / IMMUTABLE_MARKDOWN).read_bytes())["files"]
+        snapshot = self.root / "conductor/verification/markdown-reception-20261228/immutable-markdown-before.json"
+        current = json.loads(snapshot.read_bytes())["files"]
         self.assertEqual(len(prior), 68)
         self.assertTrue(all(entry in current for entry in prior))
         additions = [entry for entry in current if entry not in prior]
@@ -294,14 +295,45 @@ class HarnessAdoptionTests(unittest.TestCase):
             "conductor/verification/medallion-20261220/README.md",
             "conductor/verification/track-09-20261220/aihw-mortality/README.md",
         })
-        edition = next(name for name in MARKDOWN_EDITION_INPUTS if name != PRIOR_MARKDOWN_INVENTORY)
+        edition = "conductor/verification/maintenance-repair-20261220/immutable-markdown-edition.json"
         record = json.loads((self.root / edition).read_bytes())
         self.assertEqual(record["added_exact_editions"], additions)
         self.assertEqual(record["prior"]["sha256"], MARKDOWN_EDITION_INPUTS[PRIOR_MARKDOWN_INVENTORY])
         self.assertEqual(record["current"]["sha256"],
-                         hashlib.sha256((self.root / IMMUTABLE_MARKDOWN).read_bytes()).hexdigest())
+                         hashlib.sha256(snapshot.read_bytes()).hexdigest())
         self.assertTrue(record["prior_entries_unchanged"])
         self.assertTrue(record["original_evidence_bytes_unchanged"])
+
+    def test_exact_protocol_and_review_editions_remain_bound(self):
+        previous = self.root / "conductor/verification/markdown-reception-20261228/immutable-markdown-before.json"
+        record = json.loads((self.root / "conductor/verification/markdown-reception-20261228/immutable-markdown-edition.json").read_bytes())
+        current = self.root / IMMUTABLE_MARKDOWN
+        old_files = json.loads(previous.read_bytes())["files"]
+        files = json.loads(current.read_bytes())["files"]
+        self.assertEqual(len(old_files), 70)
+        self.assertEqual(len(files), 75)
+        self.assertEqual(record["prior"]["sha256"], hashlib.sha256(previous.read_bytes()).hexdigest())
+        self.assertEqual(record["current"]["sha256"], hashlib.sha256(current.read_bytes()).hexdigest())
+        entries = [entry for entry in files if entry not in old_files]
+        self.assertEqual(entries, record["added_exact_editions"])
+        self.assertEqual([entry["path"] for entry in entries], [
+            "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-protocol.md",
+            "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-search.md",
+            "conductor/verification/research-readiness-20261223/audit.md",
+            "docs/temporal-graph.md",
+            "docs/temporal-lookup.md",
+        ])
+        self.assertEqual([e for e in files if e not in entries], old_files)
+        for row in entries:
+            with self.subTest(file=row["path"]):
+                path = self.root / row["path"]
+                original = path.read_bytes()
+                self.assertEqual(row["sha256"], hashlib.sha256(original).hexdigest())
+                try:
+                    path.write_bytes(original + b"\n")
+                    self.assert_rejected("reviewed Markdown changed")
+                finally:
+                    path.write_bytes(original)
 
     def test_markdown_edition_drift_missing_files_and_symlinks_are_refused(self):
         for name in MARKDOWN_EDITION_INPUTS:

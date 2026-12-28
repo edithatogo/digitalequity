@@ -24,13 +24,17 @@ FORBIDDEN_TRACKED_ROOTS = {"data", "artifacts", "outputs", "secrets"}
 HARNESS_SCHEMA = "tools/standards/verification-receipt.schema.json"
 HARNESS_PROFILES = ["automation", "contracts", "continuation", "estimator"]
 IMMUTABLE_MARKDOWN = ".github/health-immutable-markdown.json"
-IMMUTABLE_MARKDOWN_SHA256 = "63c377a0d237a3d318cfdf214a0aedd507c57358acb98be6ac00380d054bc7ba"
-# Preserve the first declaration as an exact edition, without admitting general
+IMMUTABLE_MARKDOWN_SHA256 = "721d90eaafa09354866a2bd9a87cd4779d798dc6e7583ef3cf0226884ab91c9c"
+# Preserve both prior declarations as exact editions, without admitting general
 # historical fallback for either the current inventory or retained evidence.
 PRIOR_MARKDOWN_INVENTORY = "conductor/verification/maintenance-repair-20261220/immutable-markdown-before.json"
 PRIOR_MARKDOWN_SHA256 = "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654"
 MARKDOWN_EDITION_INPUTS = {
     PRIOR_MARKDOWN_INVENTORY: PRIOR_MARKDOWN_SHA256,
+    "conductor/verification/markdown-reception-20261228/immutable-markdown-before.json":
+        "63c377a0d237a3d318cfdf214a0aedd507c57358acb98be6ac00380d054bc7ba",
+    "conductor/verification/markdown-reception-20261228/immutable-markdown-edition.json":
+        "b8ae07b73fe7d6447beba707237accd6cab4351f00368a212e2aa6773f9e3d86",
     "conductor/verification/maintenance-repair-20261220/immutable-markdown-edition.json":
         "fbaffdfd231f2569d78bb0d3cd0783db3b36f0df6408c5c721046c0ed77ce061",
 }

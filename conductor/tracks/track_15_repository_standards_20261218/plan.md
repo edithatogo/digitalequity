@@ -543,6 +543,12 @@ It does not create another integrator or mark the continuation received.
 
 ## Phase 10 — TRACK-15-PR-5 — Receiving maintenance repairs
 
+- [~] Preserve the reviewed Study 01 documents, final synthetic
+  graph reports and dated readiness audit as five exact editions.
+  Retain both prior Markdown inventories. Reject drift or missing
+  records and keep all spelling and offline link checks. See the
+  [edition record](../../verification/markdown-reception-20261228/README.md).
+
 - [~] Verify the three generated atlas links in source and assembled
   form. Keep spelling checks across the full inventory and verify
   exact source names, test expressions, licences and notices with

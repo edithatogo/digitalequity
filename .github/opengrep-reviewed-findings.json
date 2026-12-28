@@ -85,7 +85,7 @@
     },
     {
       "path": "tools/check_maintenance_contract.py",
-      "sha256": "569aca296ea9fecfedcbc353f468a666574b0f38a8f549928891ab6d5be0ff62"
+      "sha256": "d987b2639423e7131906d1c9f0c95a2f9218eb72e62cfd1c1940c5af1af51394"
     },
     {
       "path": "tools/check_medallion.py",

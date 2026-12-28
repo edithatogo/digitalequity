@@ -146,8 +146,20 @@
       "sha256": "5cd8e13440c7710da611e3b7d8f13631c6ea7da47d61c58ebfd07299895cf9b1"
     },
     {
+      "path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-protocol.md",
+      "sha256": "d3ca02b57361d2eeb7a8cb4bdfe40f8138d10693c1ae49c0fb6ea4e4e969a100"
+    },
+    {
+      "path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-search.md",
+      "sha256": "2e774c3488e1655d883932de854a89c4f54f416d1c9119e03310dcb726f644c4"
+    },
+    {
       "path": "conductor/verification/medallion-20261220/README.md",
       "sha256": "12f4480821b4b1374e8d9409ac59e0840a6253bf2309267abf60765eb4897c26"
+    },
+    {
+      "path": "conductor/verification/research-readiness-20261223/audit.md",
+      "sha256": "7363df7d33e2d7a82eb4a56c969747dd3c1e88e29269c05af98d33196be48a91"
     },
     {
       "path": "conductor/verification/track-09-20261220/aihw-mortality/README.md",
@@ -244,6 +256,14 @@
     {
       "path": "docs/reviews/track-06-sources-archive-review.md",
       "sha256": "d68e706f6895456617ffe10d1ad5d3cef49d182e7cd64b7b8cf735529b7beee0"
+    },
+    {
+      "path": "docs/temporal-graph.md",
+      "sha256": "7a9dede15ecbf2e9f6144e169e2ce818bb1d2a6317e31961c7d6f03cc4e0df5b"
+    },
+    {
+      "path": "docs/temporal-lookup.md",
+      "sha256": "8b0248b2a62d4bca15ef9c697c2fcd40622515a7391e42861aad5687507e9655"
     },
     {
       "path": "docs/track-00-completion.md",
