@@ -8,7 +8,7 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "98a1e3476c82113898092782502e05517943ac2e2f925da2756a94c8947f8be5",
+    ".github/opengrep-reviewed-findings.json": "2a7e334e419dae86e8eb302b71cd5169fb260208cfcc8235e7d16aa0ca1c1ac4",
     ".github/workflows/publish-hf.yml": "388d030bef74957a2414703f56d3412c0cb0df126eb281d8d14dffb18ab8c64d",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "16fa2330d0440b679954c42adb7da695a97f2de28a29d7dca5a6ae7980f9163c",
@@ -138,7 +138,7 @@
     "tests/test_sentinel_guide.py": "623989fe04318d4bb85fc4a16eac77af994828c8b8d0d66441eb2d06ebc073c7",
     "tests/test_sentinel_readback.py": "afb37786ac37408c3c70ca09cd6c701484c6f1455af49b18b410f601f34b689e",
     "tests/test_source_readiness.py": "44a7e6bd080ad67c7f7bf53464e023d5b04c22f7c60da14bce06f70e24091be6",
-    "tests/test_study01_support.py": "515a18f500404a0dd575a5fef2f5f8562f64a9a58baac6e43b5f7b93aa0e9562",
+    "tests/test_study01_support.py": "eeadb29c6925b68be0516b65450688e1d38e17385baee9501801aa87195e65c8",
     "tests/test_study02_joint_barriers.py": "6fc68af9159f51381fd9d0ce13af09ae08f841e398aeb4716c8678b7f8eee681",
     "tests/test_study03_thresholds.py": "db9ca48eedcb1ce65978cda45c3e81cd60fc0f829745964301dc0449740b4776",
     "tests/test_study04.py": "fdd3ad2d3470bbbb6bd615dcfc1645373fa7b6d22b70757826f5637d8bd3b5f4",
@@ -229,7 +229,7 @@
     "tools/medallion_python.py": "50a4a373aa2dad5d66c6ac866a5069e7d7a2a6007236a4fcc342029f4ad2dfa0",
     "tools/native_support.py": "5de8df9d089549a2b2510902d35798b530358f47788a3a84c32ddf9662e35248",
     "tools/prepare_medallion_registration.py": "b935698f0a82f18becbd17590c47bd52c869cfdc00a83ee3a823f3e85f3d7cdf",
-    "tools/study01_health.py": "4bcaff62f3e0bddae53c3094c3c8ec833ae144f638058e53331b9a0125adc691",
+    "tools/study01_health.py": "0d35337df5bbe6acc7de4692b33b2ada136b46ed4d165ffb471698b94cc4a55e",
     "tools/study01_support.py": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe",
     "tools/study02_joint_barriers.py": "52efcc1cf54a1d3307739ba850531860c35f74cf9e0d09a4951e1e5da93fd059",
     "tools/study03_thresholds.py": "d498fdcd2ef0c6515955d5e0bd4898c7840b23f853eb4ba99b5042c8d4973e5f",

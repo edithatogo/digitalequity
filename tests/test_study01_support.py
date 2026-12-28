@@ -50,6 +50,123 @@ def observation(geo, outcome, value="2", *, national=False):
                 source_flag_explanation="" if value else ("Not published" if pph else "Not provided"))
 
 
+class CoverageLayoutTests(unittest.TestCase):
+    health = "total_pph"
+
+    def test_all_single_outcome_count_layouts(self):
+        """Compare against all 16 binary patterns in four invented areas."""
+        import hashlib
+        from study01_health import review_coverage_layout
+
+        cells = ("H+S+", "H+S-", "H-S+", "H-S-")
+        candidates = [(scope, self.health, field)
+                      for scope in ("fnq", "national")
+                      for field in (*cells, "health_missing", "either_missing")]
+        protected = [(scope, self.health, field)
+                     for scope in ("fnq", "national", "outside_fnq") for field in cells]
+        # Two disjoint groups with one scored and one unscored area
+        # apiece. Pair artificial health availability with these fixed flags.
+        from study01_health import _coverage
+
+        scenarios = []
+        for bits in range(16):
+            rows = [(F(1) if bits & (1 << i) else None, "unavailable", i % 2 == 0)
+                    for i in range(4)]
+            tables = [_coverage(group) for group in (rows[:2], rows, rows[2:])]
+            counts = [tuple(table["cells"][k] for k in cells) for table in tables]
+            observed = tuple(v for group, table in zip(counts[:2], tables[:2])
+                             for v in (*group, table["health_missing"], table["either_missing"]))
+            scenarios.append((observed, sum(counts, ())))
+        digest = hashlib.sha256()
+        for mask in range(1 << len(candidates)):
+            shown = [key for i, key in enumerate(candidates) if mask & (1 << i)]
+            result = review_coverage_layout(shown, protected)
+            self.assertFalse(result["publication_authorised"])
+            self.assertFalse(result["scientific_admission"])
+            self.assertEqual(result["fixed"], [])
+            labels = {}
+            for group, code in (("direct", "D"), ("implied", "I"), ("unresolved", "U")):
+                for key in result[group]:
+                    self.assertNotIn(key, labels)
+                    labels[key] = code
+            self.assertEqual(set(labels), set(protected))
+            equivalent = {}
+            varies = set()
+            indexes = [i for i in range(12) if mask & (1 << i)]
+            for view, targets in scenarios:
+                key = tuple(view[i] for i in indexes)
+                first = equivalent.setdefault(key, targets)
+                varies.update(i for i in range(12) if first[i] != targets[i])
+            expected = ["D" if item in shown else "U" if i in varies else "I"
+                        for i, item in enumerate(protected)]
+            self.assertEqual([labels[k] for k in protected], expected, mask)
+            digest.update(("".join(labels[k] for k in protected) + "\n").encode())
+        self.assertEqual(digest.hexdigest(),
+                         "129466102624e29f31962323f5423a559f5916e196a8753609f82b993e640db1")
+
+    def test_all_outcomes_and_both_areas_are_a_single_review(self):
+        from study01_health import OUTCOMES, review_coverage_layout
+
+        # The reported "all" counts are over outcome-area pairs.
+        for outcome in OUTCOMES:
+            for score, other in (("+", "-"), ("-", "+")):
+                shown = [(scope, key, "H+S" + score) for scope in ("fnq", "national")
+                         for key in ("all", *OUTCOMES) if key != outcome]
+                target = ("outside_fnq", outcome, "H-S" + score)
+                control = ("outside_fnq", outcome, "H-S" + other)
+                hidden = [target, control]
+                result = review_coverage_layout(shown, hidden)
+                self.assertEqual(result["implied"], [target])
+                self.assertEqual(result["unresolved"], [control])
+                self.assertEqual(result, review_coverage_layout(shown[::-1], hidden[::-1]))
+                for i in range(len(shown)):
+                    partial = review_coverage_layout(shown[:i] + shown[i+1:], hidden)
+                    self.assertEqual(partial["unresolved"], sorted(hidden))
+                    self.assertFalse(partial["publication_authorised"])
+
+    def test_exposure_from_margins_and_exact_shares(self):
+        from study01_health import review_coverage_layout
+
+        hidden = [("fnq", self.health, "H+S-")]
+        for share in ("joint", "among_scored", "either_missing"):
+            for total in ("health_missing", "value.eligible", "value.missing"):
+                shown = [("fnq", self.health, field) for field in (share, total)]
+                self.assertEqual(review_coverage_layout(shown, hidden)["implied"], hidden)
+                for key in shown:
+                    self.assertEqual(review_coverage_layout([key], hidden)["unresolved"], hidden)
+
+    def test_separate_visible_fixed_implied_and_unresolved_entries(self):
+        from study01_health import review_coverage_layout
+
+        labels = [("national", self.health, name) for name in
+                  ("H-S-", "frame", "H+S-", "H-S+", "scored", "irsd_missing")]
+        expected = {"direct": labels[:1], "fixed": sorted(labels[1:2] + labels[4:]),
+                    "implied": labels[2:3], "unresolved": labels[3:4],
+                    "publication_authorised": False, "scientific_admission": False}
+        self.assertEqual(review_coverage_layout(labels[:1], labels[::-1]), expected)
+        self.assertEqual(review_coverage_layout([], labels)["fixed"], expected["fixed"])
+        self.assertEqual(review_coverage_layout([labels[1]], [labels[1]])["direct"], [labels[1]])
+
+    def test_forbid_values_unsupported_dimensions_and_ambiguous_requests(self):
+        from study01_health import review_coverage_layout
+
+        cell = ("fnq", self.health, "H+S+")
+        self.assertFalse(review_coverage_layout([], [cell])["publication_authorised"])
+        for item in (None, "fnq", list(cell), {}, cell[:2], (*cell, 7),
+                     ("other", *cell[1:]), ("fnq", "unrelated", cell[2]),
+                     ("fnq", "all", "value.eligible"), (*cell[:2], "ratio"),
+                     (*cell[:2], "health_reasons"), (*cell[:2], False)):
+            with self.assertRaises(ValueError):
+                review_coverage_layout([item], [cell])
+            with self.assertRaises(ValueError):
+                review_coverage_layout([], [item])
+        for proposed, targets in (([], []), ([], (cell,)), ("", [cell]), ([], None),
+                                  ([cell, cell], [cell]), ([], [cell, cell]),
+                                  ([("outside_fnq", *cell[1:])], [cell])):
+            with self.assertRaises(ValueError):
+                review_coverage_layout(proposed, targets)
+
+
 class PairedStudy(unittest.TestCase):
     def setUp(self):
         self.areas = [area(f"{i:05}", f"X{i}", 1 if i % 2 else 0, 5 if i % 2 else 0)
@@ -58,6 +175,27 @@ class PairedStudy(unittest.TestCase):
         self.cells = [observation(a, outcome, value) for outcome in HEALTH
                       for a, value in zip(self.areas, ["0", "3", None, None], strict=True)]
         self.refs = [observation(None, outcome, national=True) for outcome in HEALTH]
+
+    def test_layout_screen_matches_the_paired_count_columns(self):
+        from study01_health import review_coverage_layout
+
+        result = paired(self.codes, self.areas, self.cells + self.refs)
+        tables = {"all": result["all"]}
+        tables.update({key: row["coverage"] for key, row in result["outcomes"].items()})
+        labels = []
+        for outcome, table in tables.items():
+            columns = set(table["cells"]) | (set(table) - {"cells", "health_reasons", "irsd_reasons"})
+            if outcome != "all":
+                values = result["outcomes"][outcome]["value"]
+                self.assertEqual(values["missing"], table["health_missing"])
+                self.assertEqual(values["eligible"] + values["missing"], table["frame"])
+                columns.update(("value.eligible", "value.missing"))
+            labels.extend(("national", outcome, key) for key in columns)
+        self.assertEqual(len(labels), 63)
+        review = review_coverage_layout(labels, labels)
+        self.assertEqual(review["direct"], sorted(labels))
+        hidden = [("fnq", name, "H-S-") for name in HEALTH]
+        self.assertEqual(review_coverage_layout(labels, hidden)["unresolved"], sorted(hidden))
 
     def test_four_cells_and_unweighted_contrasts(self):
         result = paired(self.codes, self.areas, self.cells + self.refs)
