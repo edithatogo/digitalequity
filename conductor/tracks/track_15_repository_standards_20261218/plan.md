@@ -626,3 +626,19 @@ preserves that result. This phase continues the existing held package.
   [the 28 December adoption](../../verification/maintenance-20261228/privacy-track15-source-adoption.json).
   Natural Monday 4 Jan 2027 schedules and `conductor/cycle.json`
   (`enabled: false`) remain separate open gates.
+
+## Phase 11 — TRACK-15-PR-5 — Owner maintenance candidates
+
+- [~] Verify a separate public owner dispatch against the automation profile.
+  Keep observation read-only and require both write switches for a new branch.
+  Reject changes to the reviewed caller, mismatched pins and additional writers.
+  The source check originally refused both the writer and the unregistered
+  component. The caller now uses the reviewed profile revision from PR #332
+  and the existing template digest check. The generated profile is unchanged.
+  See the [verification procedure](../../../docs/verification.md#owner-maintenance-candidates).
+- [x] Verify the locked automation profile on CPython 3.15.1. All seven
+  checks passed, including 49 maintenance tests. The independent workflow
+  suite passed 103 tests. Native evidence tests originally rejected the
+  host temporary directory because it contained a Git marker. With a new
+  external temporary directory both baseline and candidate passed, without
+  changing the rule. Hosted preview and branch publication remain separate.

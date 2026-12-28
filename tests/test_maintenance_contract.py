@@ -64,7 +64,8 @@ class MaintenanceContractTests(unittest.TestCase):
             target.write_bytes((source / relative).read_bytes())
         observer = ".github/workflows/merge-conflict-reconcile.yml"
         (self.root / observer).write_bytes((source / observer).read_bytes())
-        for relative in current["maintenance_profile"]["template_sha256"]:
+        for relative in (*current["maintenance_profile"]["template_sha256"],
+                         ".github/workflows/local-agent-maintenance.yml"):
             data = (source / relative).read_text()
             (self.root / relative).write_text(data.replace(current["upstream"]["revision"], self.pin))
         (self.root / OPERATIONAL_CALLER).write_text(
@@ -423,6 +424,30 @@ class HarnessAdoptionTests(unittest.TestCase):
         content = path.read_text()
         path.write_text(content.replace("actions: read", "actions: write"))
         self.assert_rejected("managed caller drift")
+        path.unlink()
+        self.assert_rejected("managed caller missing")
+
+    def test_owner_caller_authority_is_limited_to_its_reviewed_template(self):
+        path = self.root / ".github/workflows/local-agent-maintenance.yml"
+        original = path.read_text()
+        pin = json.loads(self.config_path.read_text())["upstream"]["revision"]
+        for before, after in (
+            ("default: false", "default: true"),
+            ("private == false", "private == true"),
+            ("github.repository_owner &&", "github.actor &&"),
+            ("pull-requests: read", "pull-requests: write"),
+            ("@" + pin, "@" + "d" * 40),
+            ("VERIFY_PROFILES=automation", "VERIFY_PROFILES=contracts"),
+        ):
+            with self.subTest(before=before):
+                self.assertIn(before, original)
+                path.write_text(original.replace(before, after))
+                self.assert_rejected("managed caller drift")
+        path.write_text(original)
+        duplicate = path.with_name("copied-owner.yml")
+        duplicate.write_text(original)
+        self.assert_rejected("write permission")
+        duplicate.unlink()
         path.unlink()
         self.assert_rejected("managed caller missing")
 

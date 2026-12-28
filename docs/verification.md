@@ -322,6 +322,29 @@ against the producer with `--check`. The [operating guide](repository-maintenanc
 describes evidence, permissions and commissioning. Revert the coherent
 integration commit for rollback and retain the earlier receipts.
 
+### Owner maintenance candidates
+
+The [manual caller](../.github/workflows/local-agent-maintenance.yml) uses the
+same reviewed revision for its workflow and tooling. Update both references
+when updating the producer. The two profile-generated files remain separate.
+Check the owner, public repository, default branch, dispatch, permission and
+validation conditions before updating the normalized digest in
+`REVIEWED_CALLERS`. A change to the manifest alone cannot authorize a new
+template.
+
+Use the [maintenance procedure](https://github.com/edithatogo/repository-standards/blob/28404ad0200f1b4e63cb715347c0c9a5f5d3068e/docs/local-agentic-maintenance-standard.md#publish-a-public-candidate)
+with public software tasks only. Keep all source snapshots, private material
+and analytical outputs out of assignments. The standard Linux runner uses
+the local model and the locked contracts group. It runs the automation
+profile before and after editing.
+
+Preview the task and inspect the actual patch and evidence. A separate
+owner dispatch with `dry_run` off and `allow_write_branch` on can publish a
+fresh validated candidate branch. Compare the actual branch with the request
+before opening a PR. A second run can yield a different patch. This caller
+cannot open, approve or merge a PR. The existing CI observer remains read-only.
+Revert the caller, contract and tests together to retire the option.
+
 ## Retained binary verification
 
 From a clean checkout, use the same revision, interpreter and binary that passed
