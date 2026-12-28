@@ -33,7 +33,7 @@ hazards = [
     "tifffile==2026.12.12",
 ]
 native-audit = [
-    "mpmath==1.3.0",
+    "mpmath==1.4.1",
 ]
 outcomes = [
     "formulaic==1.2.2",
