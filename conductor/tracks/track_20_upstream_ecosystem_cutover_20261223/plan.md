@@ -12,11 +12,15 @@ passing interop parity receipt verified).
   schemas and Arrow IPC or Parquet at each provider boundary.
   The six default calculations below cover method agreement and
   consumer-side tables only.
-  - [~] Check [provider manifest separation](../../../docs/provider-manifests.md)
+  - [x] Check [provider manifest separation](../../../docs/provider-manifests.md)
     across all registered local provider schemas. Verify the data
     layers, promotion holds, version and IPC digest fields. Require
     cross-schema rejection and keep external provider file contracts
     and native command interfaces explicit.
+    The [receiving record](../../verification/track20-clocks-and-sets-20261228/README.md)
+    verifies the 20 registered local schemas. External file contracts
+    and native implementation APIs have separate checks. Shared
+    publication and partial-identification routes remain open.
   - [x] Exchange requests and replies at the Voiage worker boundary
     using versioned manifests and typed Arrow data. Preserve the
     provider edition, scenario outputs and independent JSON comparator.
@@ -106,7 +110,7 @@ passing interop parity receipt verified).
   - [x] Check the 603 schedules through typed Arrow IPC in both
     directions with versioned manifests. Preserve exact dispatch order
     and the earlier independent input and result fingerprints.
-  - [~] Check [competing failure times](../../../docs/kairos-risk-clocks.md)
+  - [x] Check [competing failure times](../../../docs/kairos-risk-clocks.md)
     through the pinned Kairos survival clock and scheduler. Exercise
     pauses, ties and observation cutoffs on fixed thresholds. Verify
     the Arrow result independently and keep timing evidence and
@@ -204,7 +208,7 @@ passing interop parity receipt verified).
     against an independent calculation. Report numerical tolerances
     and distinguish the conservative local interval from the provider
     interval under a fixed Gaussian error model. Keep the empirical hold.
-  - [~] Compare [conditional confidence sets](../../../docs/conditional-sensitivity.md)
+  - [x] Compare [conditional confidence sets](../../../docs/conditional-sensitivity.md)
     on complete synthetic grids, including disconnected sets. Check
     each ModernDiD decision independently and compare the conservative
     local interval under its own assumptions. Preserve empty sets,
