@@ -25,6 +25,12 @@ assessment for the source and configuration it inspected.
   of #102 and #103 separately from the manual and natural runs.
 - [!] Reconcile the current pull-request bypass entry with the owner.
   The approved policy requires an empty list.
+- [~] Repair the ten [shell diagnostics](https://github.com/edithatogo/digitalequity/actions/runs/52186676091/job/161376563615)
+  in the source receipt and Dapane steps. Verify the exact jq
+  arguments without publisher calls and stop on a failed binary
+  checksum. Preserve the original job and separate schedule,
+  dependency, privacy and controller decisions.
+
 - [~] Check the original weekly maintenance and standards schedules on
   the new workflow editions. The 20 December success and failure and
   the successful manual standards dispatch stand separately.
