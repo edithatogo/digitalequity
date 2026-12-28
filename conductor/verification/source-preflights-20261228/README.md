@@ -23,10 +23,9 @@ inner `receipt.json` digests appear in [preflights.json](preflights.json).
 Each entry below counts **distinct target objects**, not `curl` retry
 attempts. For the three inline-bash steps (`aihw-health`, `abs-seifa`
 and `mobile-september`), archived `receipt.json` records `curl_exit`
-alone; HTTP `403`/`503` codes, `--retry 2` attempt counts, the `~60s`
-(`60002 ms`) timeout and the pinned Hub `rights.json` verification
-(`1,361` bytes) come from the GitHub Actions job logs (`161561433981`,
-`161562073395` and `161566880399`).
+as the transport result. The GitHub Actions job logs (`161561433981`,
+`161562073395` and `161566880399`) supply the HTTP `403` and `503`
+errors, retry counts and timeout durations.
 
 - `aihw-health` — run `52244532399`, job `161561433981`, `696` B
   - Status: `health_retrieval_failed` (`4` targets: curl exit `22`,
@@ -60,16 +59,21 @@ alone; HTTP `403`/`503` codes, `--retry 2` attempt counts, the `~60s`
   - Status: `packet_incomplete_or_changed` (`8` targets: curl exit `22`,
     HTTP `503`)
 - `mobile-september` — run `52246240869`, job `161566880399`, `515` B
-  - Status: `source_retrieval_failed` (pinned Hub `rights.json` verified
-    exact in job log; `1` publisher target, `AUDIT_NONALIGNMENT_CSV`:
-    curl exit `28` timeout after `~60s` across `3` curl attempts via
-    `--retry 2` in job log)
+  - The job recorded `source_retrieval_failed` for one publisher target,
+    `AUDIT_NONALIGNMENT_CSV`. The initial request and two retries each
+    timed out after `60002 ms` with zero bytes received (curl exit `28`).
 
 Among publisher receipt observations, only static licence and format
 documents (`rrl-terms.txt`, `rrl-format.xlsx` and `cc_au`) returned HTTP
-`200` matching their locked digests; in `mobile-september`, the pinned
-project-owner Hub `rights.json` (`1,361` bytes) was also verified exact
-before retrieval. Every attempted data archive, portal notice and
+`200` and matched their locked digests.
+
+Before requesting the CSV, the September mobile job checked the pinned
+project-owner Hub `rights.json` against its expected size (`1,361` bytes),
+SHA-256 and source binding. The workflow records no HTTP status for
+that request. In `preflights.json`, `http_status: null` means the status
+is unknown. The exact match applies only to the rights file.
+
+Every attempted data archive, portal notice and
 directory page failed with HTTP `403`, HTTP `503`, `curl` timeout or
 subprocess deadline from GitHub Actions runners, while gated downstream
 targets (`ABS_TERMS` in `abs-seifa`, SA2 workbook in `abs-seifa-sa2`,
@@ -100,6 +104,7 @@ All eleven receipts record `hub_bytes_uploaded: 0`,
 record also keeps `care_approval: false` and preserves every Track 07,
 08, 09, 11, 12, 13, 21, 22 and 25 source and research hold.
 
-To revert, remove `conductor/verification/source-preflights-20261228/`
-and remove the three dated links added in the Track 21, Track 22 and
-Track 25 plans.
+To withdraw this record, remove `conductor/verification/source-preflights-20261228/`
+and restore the complete plan passages changed by #329 in Track 21,
+Track 22 and Track 25 to their wording at `9af33db6`. Preserve unrelated
+later edits and the prior source check index.
