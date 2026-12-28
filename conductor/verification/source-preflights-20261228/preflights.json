@@ -16,10 +16,10 @@
   },
   "observation_provenance": {
     "counting_unit": "distinct target objects (not curl retry attempts)",
-    "inline_bash_receipt_limitation": "For aihw-health, abs-seifa and mobile-september, archived receipt.json records curl_exit alone; HTTP status codes, --retry 2 attempt counts, the 60002 ms timeout text and the pinned Hub rights.json verification come from GitHub Actions job logs (161561433981, 161562073395, 161566880399).",
+    "inline_bash_receipt_limitation": "For aihw-health, abs-seifa and mobile-september, the archived receipt.json records curl_exit as the transport result. GitHub Actions job logs 161561433981, 161562073395 and 161566880399 supply the observed HTTP errors, retries and timeouts. The mobile job verified the pinned Hub rights.json before requesting the publisher CSV. Its Hub HTTP status was not recorded.",
     "mobile_september_hub_rights_json": {
       "job_id": 161566880399,
-      "http_status": "200",
+      "http_status": null,
       "exact": true,
       "bytes": 1361,
       "sha256": "bb8e652cd4e01de2a2eaef74ff855c5c1ec16f4c7a9c5ca44aad23329ff9184c"
@@ -266,8 +266,8 @@
       "archive_sha256": "826b912e2753a125f6277ecc4be2a683bf574bdd022423e26e2ab9985b615809",
       "receipt_sha256": "593f42f4fa8ebcf39c04a942cbf76ec05b8dfbbe34026613e4febc2d36defe4f",
       "status": "source_retrieval_failed",
-      "failure_summary": "pinned Hub rights.json verified exact in job log; 1 publisher target (AUDIT_NONALIGNMENT_CSV): curl exit 28 timeout (~60s) across 3 curl attempts (--retry 2 in job log)",
-      "job_log_notes": "receipt.json records curl_exit 28; job log 161566880399 confirms pinned Hub rights.json (1,361 bytes, HTTP 200 exact) verified before retrieval, then AUDIT_NONALIGNMENT_CSV timed out at 60002 ms across 3 curl attempts (--retry 2).",
+      "failure_summary": "The pinned Hub rights.json matched. One publisher target (AUDIT_NONALIGNMENT_CSV) timed out on each of three curl attempts (exit 28).",
+      "job_log_notes": "The receipt records curl_exit 28. Job 161566880399 verified the pinned Hub rights.json (1,361 bytes and SHA-256) without recording its HTTP status. The three AUDIT_NONALIGNMENT_CSV attempts (--retry 2) each timed out after 60002 ms with zero bytes received.",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false

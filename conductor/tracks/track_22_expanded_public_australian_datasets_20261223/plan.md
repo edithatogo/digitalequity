@@ -6,12 +6,13 @@ Status: **in_progress** (public-data-first, Australia-only).
   on the registered editions. Preserve the eight paired failures and
   separate primary source access from implementation acceptance.
 - [x] Record eleven sequential `publish-hf.yml` preflights on `ff3095e3`
-  (`28` Dec UTC): among publisher receipt observations, only static
-  terms/format documents (`rrl-terms.txt`, `rrl-format.xlsx`, `cc_au`)
-  returned HTTP `200` (besides pinned Hub `rights.json` in
-  `mobile-september`); every attempted archive, page and directory check
-  failed (`403`, `503` or timeout) and gated downstream checks remained
-  unrequested. See the
+  (28 Dec UTC). Among publisher targets, only `rrl-terms.txt`,
+  `rrl-format.xlsx` and `cc_au` recorded HTTP `200`. The September mobile
+  job also verified the pinned Hub `rights.json` by size and digest.
+  It did not record the Hub HTTP status. Each of the three subsequent
+  attempts to retrieve the publisher CSV timed out. Every attempted
+  archive, page and directory check failed (`403`, `503` or timeout).
+  Gated downstream checks remained unrequested. See the
   [28 Dec preflights](../../verification/source-preflights-20261228/README.md).
   All source, rights and calibration holds remain open.
 
