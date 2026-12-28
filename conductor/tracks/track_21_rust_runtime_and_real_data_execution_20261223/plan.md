@@ -102,7 +102,8 @@ Actual public-source execution occurs entirely within GitHub Actions.
   remain separate; no whole-track completion inferred from this increment.
 - [x] Recheck `abs-geography`, `abs-seifa`, `abs-gcp-qld`, `abs-seifa-sa2`
   and `accc-mba-reference` sequentially on `ff3095e3` (`28` Dec UTC): all
-  returned HTTP `503`. See the
+  returned HTTP `503` on their attempted requests (with downstream terms,
+  SA2 workbook and portal search unrequested). See the
   [28 Dec preflights](../../verification/source-preflights-20261228/README.md).
   All recovery, terms and analytical holds remain open.
 

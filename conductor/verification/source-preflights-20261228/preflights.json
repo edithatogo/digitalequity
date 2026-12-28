@@ -14,6 +14,18 @@
     "cancelled_concurrent_runs": 2,
     "total_compressed_bytes": 8100
   },
+  "observation_provenance": {
+    "counting_unit": "distinct target objects (not curl retry attempts)",
+    "inline_bash_receipt_limitation": "For aihw-health, abs-seifa and mobile-september, archived receipt.json records curl_exit alone; HTTP status codes, --retry 2 attempt counts, the 60002 ms timeout text and the pinned Hub rights.json verification come from GitHub Actions job logs (161561433981, 161562073395, 161566880399).",
+    "mobile_september_hub_rights_json": {
+      "job_id": 161566880399,
+      "http_status": "200",
+      "exact": true,
+      "bytes": 1361,
+      "sha256": "bb8e652cd4e01de2a2eaef74ff855c5c1ec16f4c7a9c5ca44aad23329ff9184c"
+    },
+    "non_inference": "Runner-observed HTTP 403/503 responses, curl timeouts and subprocess deadlines do not establish publisher root cause, permanent unavailability or upstream content changes."
+  },
   "sequential_runs": [
     {
       "run_id": 52244532399,
@@ -32,7 +44,8 @@
       "archive_sha256": "4bcd362c5f8196d3d5644a2203cb4afd4ff9c716994a4e3f7b154948dcb3491b",
       "receipt_sha256": "02dac9346ac8b0baf2ca1322ea6169b4090d95a2453aad14899b5b8f3e82ad90",
       "status": "health_retrieval_failed",
-      "failure_summary": "4x curl exit 22 (HTTP 403)",
+      "failure_summary": "4 targets: curl exit 22 (HTTP 403 in job log)",
+      "job_log_notes": "receipt.json records curl_exit 22 for 4 distinct targets; job log 161561433981 records HTTP 403 responses.",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -54,7 +67,7 @@
       "archive_sha256": "778c690cabe351782d5c307ded67de7790f7c304bb3a4fd85780a6376266cd75",
       "receipt_sha256": "6692dbb738560574ae06781203fb72ff5f98266eff032843780faa6870192c61",
       "status": "packet_incomplete_or_changed",
-      "failure_summary": "5x curl exit 22 (HTTP 503)",
+      "failure_summary": "5 targets: curl exit 22 (HTTP 503)",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -76,7 +89,8 @@
       "archive_sha256": "0b3a4175bf1671c9c2e2dd6ba5ee1b4a23cbd7ca143a3323e1922e8f7e089aed",
       "receipt_sha256": "3a590b2195ad09ef84a7d616335a26f254c75cc115a14c854a90c0d4c6a9106c",
       "status": "source_retrieval_failed",
-      "failure_summary": "3x curl exit 22 (HTTP 503)",
+      "failure_summary": "1 target (ABS_SEIFA_SA3_2021 workbook): curl exit 22, HTTP 503 across 3 curl attempts (--retry 2 in job log); ABS_TERMS not requested",
+      "job_log_notes": "receipt.json records curl_exit 22; job log 161562073395 records HTTP 503 across 3 curl attempts (--retry 2) for ABS_SEIFA_SA3_2021 workbook; ABS_TERMS was not requested.",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -98,7 +112,7 @@
       "archive_sha256": "a611459eb2de03d4d44fe37f535fa57b130dab7f3566b6cb4b5b4695635852d3",
       "receipt_sha256": "91cb152cdc5c789be42aaf1edecba500e53e36bb6af4dd019cfb1bf800f9d097",
       "status": "packet_incomplete_or_changed",
-      "failure_summary": "1x curl exit 22 (HTTP 503)",
+      "failure_summary": "1 target (ABS_GCP2021_QLD_SA2): curl exit 22 (HTTP 503)",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -120,7 +134,7 @@
       "archive_sha256": "4242ac6bd84f7748b18854f8d726a9d569bd0594f323e31856b3d44259ad6f8f",
       "receipt_sha256": "817d6c0c4d6e282322d4128d7d3e87a73d0678b123cfc798b25ed2c88a14655b",
       "status": "sa2_input_changed_or_unavailable",
-      "failure_summary": "1x curl exit 22 (HTTP 503)",
+      "failure_summary": "1 target (terms): curl exit 22 (HTTP 503); SA2 workbook not requested",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -142,7 +156,7 @@
       "archive_sha256": "4c53320cd3e11cd4cc55d339bf256f576c83177843266f263b2fc09a01c8120a",
       "receipt_sha256": "7ffedaae6a3d840649a94370d1e39ea451d84928a27e01bd056385f9dcb34c0b",
       "status": "portal_notice_unverified",
-      "failure_summary": "1x curl exit 22 (HTTP 503) on data_terms; portal search not requested",
+      "failure_summary": "1 target (data_terms): curl exit 22 (HTTP 503); CKAN portal search not requested",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -164,7 +178,7 @@
       "archive_sha256": "c4f7b9c647f08daa74ca604698e7316a3fd58257798f37dd93d1a24e9d527ff2",
       "receipt_sha256": "43c3b68093478f76d7b512d8fb99ce648d3a9299e2029972c0a32a93ab894bae",
       "status": "dated_links_unverified",
-      "failure_summary": "2x HTTP 200 exact (rrl-terms.txt, rrl-format.xlsx); page curl exit 28 (HTTP 000 timeout)",
+      "failure_summary": "2 targets HTTP 200 exact (rrl-terms.txt, rrl-format.xlsx); 1 page target curl exit 28 (HTTP 000 timeout); RRL ZIP archives not requested",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -186,7 +200,7 @@
       "archive_sha256": "036844c9e1345146c6f30e3d166c3e84ff8a59583ee542fcb731cbf87057c40e",
       "receipt_sha256": "5487920ae0fda7762811f62ec0b13163d9e717eee0be8252d4181ae9a178f463",
       "status": "packet_incomplete_or_changed",
-      "failure_summary": "1x HTTP 200 exact (cc_au); 3x HTTP 503; 2x deadline",
+      "failure_summary": "1 target HTTP 200 exact (cc_au); 3 targets HTTP 503; 2 targets deadline",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -208,7 +222,7 @@
       "archive_sha256": "b407c43121b735fa7eb998adf5ef3d361a9b63fc645d4cd64fa5a7f7763266cc",
       "receipt_sha256": "f1c54926320d5d3d03bc37daf0cf59e455944de73ba087494763ae68e779fd8b",
       "status": "packet_incomplete_or_changed",
-      "failure_summary": "3x deadline",
+      "failure_summary": "3 targets: deadline",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -230,7 +244,7 @@
       "archive_sha256": "ba956b4af700081668e8be165b7fceef45e13bcd82275bca836af9d5cf3b27aa",
       "receipt_sha256": "95c7cf9eeead66353c11206df97eaa7fd2dab9ae239b1d1b3c1ae218c3231e7c",
       "status": "packet_incomplete_or_changed",
-      "failure_summary": "8x curl exit 22 (HTTP 503)",
+      "failure_summary": "8 targets: curl exit 22 (HTTP 503)",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
@@ -252,7 +266,8 @@
       "archive_sha256": "826b912e2753a125f6277ecc4be2a683bf574bdd022423e26e2ab9985b615809",
       "receipt_sha256": "593f42f4fa8ebcf39c04a942cbf76ec05b8dfbbe34026613e4febc2d36defe4f",
       "status": "source_retrieval_failed",
-      "failure_summary": "3x curl exit 28 (operation timed out after ~60s)",
+      "failure_summary": "pinned Hub rights.json verified exact in job log; 1 publisher target (AUDIT_NONALIGNMENT_CSV): curl exit 28 timeout (~60s) across 3 curl attempts (--retry 2 in job log)",
+      "job_log_notes": "receipt.json records curl_exit 28; job log 161566880399 confirms pinned Hub rights.json (1,361 bytes, HTTP 200 exact) verified before retrieval, then AUDIT_NONALIGNMENT_CSV timed out at 60002 ms across 3 curl attempts (--retry 2).",
       "hub_bytes_uploaded": 0,
       "analytical_admission": false,
       "publication_authorised": false
