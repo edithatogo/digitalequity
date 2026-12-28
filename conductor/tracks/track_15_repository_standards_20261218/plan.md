@@ -6,11 +6,12 @@ and verified work complete.
 
 ## Registry review on 28 December 2026
 
-- [~] Reconcile the current [register](../../stacked-prs.md) and
+- [x] Reconcile the current [register](../../stacked-prs.md) and
   [roadmap](../../roadmap.md) with each package's own status. Check
   archived records and active work against the same inventory.
   Verify each dependency list and each status or archived plan link.
   Preserve prior reviews and the separate operational requirements.
+  See the [receiving evidence](../../verification/operational-readback-20261228/README.md).
 
 ## Current reception, 26 and 27 December 2026
 
@@ -25,15 +26,18 @@ assessment for the source and configuration it inspected.
   of #102 and #103 separately from the manual and natural runs.
 - [!] Reconcile the current pull-request bypass entry with the owner.
   The approved policy requires an empty list.
-- [~] Repair the ten [shell diagnostics](https://github.com/edithatogo/digitalequity/actions/runs/52186676091/job/161376563615)
+- [x] Repair the ten [shell diagnostics](https://github.com/edithatogo/digitalequity/actions/runs/52186676091/job/161376563615)
   in the source receipt and Dapane steps. Verify the exact jq
   arguments without publisher calls and stop on a failed binary
   checksum. Preserve the original job and separate schedule,
   dependency, privacy and controller decisions.
-
-- [~] Check the original weekly maintenance and standards schedules on
+  See the [fix and remaining checks](../../verification/operational-readback-20261228/README.md#shell-diagnostics).
+- [x] Check the original weekly maintenance and standards schedules on
   the new workflow editions. The 20 December success and failure and
   the successful manual standards dispatch stand separately.
+  See the [two original runs](../../verification/operational-readback-20261228/README.md#original-schedules).
+  Require passing natural runs, compliant rules and the separate
+  controller decision for operational acceptance.
 - [!] Keep the later #173 historical privacy review and the controller
   commissioning decision separate from the manual repair.
 

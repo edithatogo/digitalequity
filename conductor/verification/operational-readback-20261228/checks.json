@@ -1,0 +1,985 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "repository": "edithatogo/digitalequity",
+  "date_brisbane": "2026-12-28",
+  "status": "in_progress",
+  "acceptance_status": "hold",
+  "accepted": [
+    {
+      "pr": 300,
+      "base": "6f9c9f5f25a79ae8601bd32e80bb3d9595060c1d",
+      "head": "7d9300f10b8411f2548a2933db13bf8f1a470346",
+      "tree": "fb94752ca7b884c410771066561cf2665c7d01c6",
+      "test_merge": "0b59081f17b3e8f91ef62f1ec5142bae577b13d2",
+      "main": "b241da22e099807db7c596a31a9e1c7c39a52f40",
+      "merged_at": "2026-12-27T22:33:50Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 17,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-27",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-register-20261227T223145Z",
+          "scope": "Methods",
+          "evidence": "Reconciled 29 owner records, 98 dependencies, 37 archive links, 61 displayed statuses and 23 open packages. Track 02 retains four completions. Track 17 synthetic work leaves all 17 Track 11 requirements unresolved. Continuation job 161353183945 passed 92 checks. No material discrepancy.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T15-REGISTER-EG-20261227-264",
+          "scope": "Evidence and governance",
+          "evidence": "Checked every owner and prerequisite, archived plan link and displayed status. Confirmed 75 completed, 13 active, nine blocked and one planned. The prior archive and both source hashes match. All 17 active checks passed. No changes to scientific, release, disclosure or operational gates.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-264-223145",
+          "scope": "Reproducibility and integration",
+          "evidence": "Matched the head and tested merge to the same tree and both updated source pins. Verified every package and prerequisite list, 37 archive links and 61 displayed statuses. All 92 continuation and 11 required checks passed, with no unresolved review threads.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52179463470,
+          "job": 161353182227,
+          "checks_passed": 27,
+          "artifact_id": 18003378947,
+          "archive_bytes": 50596,
+          "archive_sha256": "399aae7054517af9ec3630f0c0c878418574fddd6d29e73b9a621959620d514e"
+        },
+        "continuation": {
+          "run": 52179463748,
+          "job": 161353183945,
+          "checks_passed": 92,
+          "artifact_id": 18004965022,
+          "archive_bytes": 73350,
+          "archive_sha256": "770147c708af166788a777ab79a36c4ab4288bb25b89ddaf190ce95d71b66499"
+        },
+        "estimator": {
+          "run": 52179463358,
+          "job": 161353181697,
+          "checks_passed": 7,
+          "artifact_id": 18004880744,
+          "archive_bytes": 5881,
+          "archive_sha256": "c1adcf6d3322e60e38fd5456e8da08ac775d57ff77ebbd90c2e018ea94534729"
+        }
+      },
+      "changed_software_sha256": {
+        "conductor/tracks/track_15_repository_standards_20261218/plan.md": "a28416a810c50ea9b3b630aec149cf1ed89ccecbcb316af84b075c20da212809",
+        "tests/test_continuation_registry.py": "88028207d14d0c5ab44d14ac1c6ab45fed148aa8cdeda67a795d69e3e6401bc5"
+      }
+    },
+    {
+      "pr": 309,
+      "base": "e199319ad23046ca3dd2d916612afe9861acc0ec",
+      "head": "25465407bb43d5c3ba1965941f7fdd5485f41511",
+      "tree": "76e5a932bd87dac1f38b91e8dbc209dad12791a1",
+      "test_merge": "a54494841b1e4bbd71ea8a4411a299e67aa15eff",
+      "main": "cf1b31317f3e98c3bec3e93ea9b20a94ac4f192d",
+      "merged_at": "2026-12-28T01:35:24Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 28,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "provider_check": {
+        "name": "discount-parity",
+        "run": 52201514140,
+        "job": 161424142782,
+        "completed_at": "2026-12-28T01:30:51Z",
+        "archive": 18013601115,
+        "archive_sha256": "ee1f70ed374b71ded8f523de6981cc9e96f097a1be5c638d180fec83c28153e1",
+        "archive_bytes": 35572,
+        "receipt_sha256": "b896de8b880d9713dc5f9b18c80b835278da3deef81d4e969c0c3c042658334a"
+      },
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-workflow-shell-20261228T013108Z",
+          "scope": "Methods",
+          "evidence": "Verified the original findings, all five unchanged literal jq arguments including indentation and digest, child-process inheritance and checksum exit 73. Confirmed four pins, contracts, preflight, discount, Paignia, cohort and continuation.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T15-SHELL-EG-20261228-275",
+          "scope": "Evidence and governance",
+          "evidence": "Recomputed the five arguments and digest. Verified the ten original findings, checksum refusals, matching pins, unchanged permissions and holds. All 28 active checks passed. Flagged the manual dispatch wording in the PR description, corrected before reception.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-275-013123",
+          "scope": "Reproducibility and integration",
+          "evidence": "Candidate and tested trees agree. Verified the five argument and checksum controls, four pins, 27 contracts, 39 preflight tests, discount and 93 continuation successes. Flagged the manual source steps in the PR description, corrected before reception.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52201514145,
+          "job": 161424142503,
+          "checks_passed": 27,
+          "artifact_id": 18012168771,
+          "archive_bytes": 50708,
+          "archive_sha256": "2cd587b919eeae8b8a58816504bf5360e814ae723eb6bde57ebf9ec605d66b58"
+        },
+        "continuation": {
+          "run": 52201514646,
+          "job": 161424144176,
+          "checks_passed": 93,
+          "artifact_id": 18012692285,
+          "archive_bytes": 74260,
+          "archive_sha256": "41d83455456e23592397bf1e7fd345aaca50c2ca6af3d256e6e411a6663affa0"
+        },
+        "estimator": {
+          "run": 52201514135,
+          "job": 161424142333,
+          "checks_passed": 7,
+          "artifact_id": 18011389193,
+          "archive_bytes": 5895,
+          "archive_sha256": "0671dc89eae1cac67cfe61309a719c6a0cada0925bdd4a292571c02188744ae7"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/workflows/publish-hf.yml": "388d030bef74957a2414703f56d3412c0cb0df126eb281d8d14dffb18ab8c64d",
+        ".github/workflows/track20-dapane-discount-receiving.yml": "16fa2330d0440b679954c42adb7da695a97f2de28a29d7dca5a6ae7980f9163c",
+        "conductor/tracks/track_15_repository_standards_20261218/plan.md": "82b771d48f642ba0684da7863076703e2836bd5c07151b1e16cadb94ea955ad4",
+        "tests/test_workflow_contracts.py": "227f990ad11b72a762595055133419b0636482683aa593ca0648fb9e4ff03cda"
+      },
+      "other_jobs": {
+        "source-preflight": {
+          "job": 161424142392,
+          "archive": 18011927873,
+          "digest": "sha256:0cf76a2c32eb0de0458a989c96a9149be3555db8ecf792b12b951c18ade2db28",
+          "run": 52201514115,
+          "checkout": "a54494841b1e4bbd71ea8a4411a299e67aa15eff"
+        },
+        "support-replay": {
+          "job": 161424142142,
+          "archive": 18013015986,
+          "digest": "sha256:f035465a211dc576a23705a52deebdc3cf3c611e24f1b42dce82d9990da3c920",
+          "run": 52201514094,
+          "checkout": "a54494841b1e4bbd71ea8a4411a299e67aa15eff"
+        },
+        "synthetic-atlas": {
+          "job": 161424142378,
+          "archive": 18013235454,
+          "digest": "sha256:2698151026cd58343815226f53611bd9e2a57ca95bfde543d96c926dac5705c8",
+          "run": 52201514099,
+          "checkout": "a54494841b1e4bbd71ea8a4411a299e67aa15eff"
+        },
+        "synthetic-silver": {
+          "job": 161424141929,
+          "archive": 18011479873,
+          "digest": "sha256:f741d216460b7177340e77c82397cb65a6cccaed23660825733346c42869ebd7",
+          "run": 52201514099,
+          "checkout": "a54494841b1e4bbd71ea8a4411a299e67aa15eff"
+        }
+      }
+    }
+  ],
+  "superseded": [],
+  "standards_findings": {
+    "run": 52186676091,
+    "head": "cd2551b8a4092e977ecf798b6972aae4c19ef1fb",
+    "health": {
+      "job": 161376563615,
+      "diagnostics": [
+        {
+          "file": ".github/workflows/publish-hf.yml",
+          "line": 306,
+          "column": 45,
+          "code": "SC2016"
+        },
+        {
+          "file": ".github/workflows/publish-hf.yml",
+          "line": 313,
+          "column": 13,
+          "code": "SC2016"
+        },
+        {
+          "file": ".github/workflows/publish-hf.yml",
+          "line": 326,
+          "column": 45,
+          "code": "SC2016"
+        },
+        {
+          "file": ".github/workflows/publish-hf.yml",
+          "line": 332,
+          "column": 13,
+          "code": "SC2016"
+        },
+        {
+          "file": ".github/workflows/publish-hf.yml",
+          "line": 374,
+          "column": 40,
+          "code": "SC2016"
+        },
+        {
+          "file": ".github/workflows/track20-dapane-discount-receiving.yml",
+          "line": 166,
+          "column": 18,
+          "code": "SC2155"
+        },
+        {
+          "file": ".github/workflows/track20-dapane-discount-receiving.yml",
+          "line": 218,
+          "column": 18,
+          "code": "SC2155"
+        },
+        {
+          "file": ".github/workflows/track20-dapane-discount-receiving.yml",
+          "line": 226,
+          "column": 18,
+          "code": "SC2155"
+        },
+        {
+          "file": ".github/workflows/track20-dapane-discount-receiving.yml",
+          "line": 489,
+          "column": 18,
+          "code": "SC2155"
+        },
+        {
+          "file": ".github/workflows/track20-dapane-discount-receiving.yml",
+          "line": 641,
+          "column": 18,
+          "code": "SC2155"
+        }
+      ],
+      "later_checks_confirmed": false
+    },
+    "history_scan": {
+      "job": 161376563711,
+      "scanner": "gitleaks",
+      "mode": "full_history",
+      "detected": 44,
+      "reviewed_nonsecret": 40,
+      "unresolved": 4,
+      "rule": "generic-api-key",
+      "file": "conductor/verification/maintenance-repair-20261220/track15-current-source.json",
+      "head_line_comparison": [
+        {
+          "line": 47,
+          "source_at_run_head": "frontier/dapane_exchange.py",
+          "checksum_matches_run_head_source": true
+        },
+        {
+          "line": 48,
+          "source_at_run_head": "frontier/feeder_reliability.py",
+          "checksum_matches_run_head_source": true
+        },
+        {
+          "line": 60,
+          "source_at_run_head": "frontier/paignia_provider.py",
+          "checksum_matches_run_head_source": true
+        },
+        {
+          "line": 99,
+          "source_at_run_head": "tests/interop/flci.schema.json",
+          "checksum_matches_run_head_source": true
+        }
+      ],
+      "historical_commits_identified": false,
+      "scanner_suppression": false
+    },
+    "content_scan": {
+      "job": 161376563711,
+      "engine": "presidio",
+      "advisory_findings": 222,
+      "blocking_findings": 0,
+      "files_selected": 1620,
+      "files_scanned": 1612,
+      "coverage_complete": false,
+      "skipped_count": 8,
+      "skipped_counts_by_reason": {
+        "binary": 6,
+        "submodule": 1,
+        "symlink": 1
+      },
+      "status": "incomplete"
+    },
+    "dependency_policy": {
+      "job": 161376564296,
+      "tool": "cargo-deny 0.22.2",
+      "features": "all",
+      "advisories": "pass",
+      "bans": "pass",
+      "sources": "pass",
+      "licenses": "failed",
+      "lock_sha256": "0a53dded48aa0ae4340a35f0385ca935419c1c76a1dd36136b65bbc7da32c79c",
+      "config_sha256": "698f52fc215649e75c11b69b2c5b4b8bb21e42d0ea501a6b15f8648fb9e98947",
+      "crates": [
+        {
+          "name": "ar_archive_writer",
+          "version": "0.5.5",
+          "required_by": [
+            "psm"
+          ],
+          "spdx": "Apache-2.0 WITH LLVM-exception",
+          "sha256": "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec",
+          "registry_checksum_matched": true,
+          "yanked_at_check": false
+        },
+        {
+          "name": "xxhash-rust",
+          "version": "0.8.21",
+          "required_by": [
+            "polars-core"
+          ],
+          "spdx": "BSL-1.0",
+          "sha256": "40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5",
+          "registry_checksum_matched": true,
+          "yanked_at_check": false
+        },
+        {
+          "name": "zstd",
+          "version": "0.13.6",
+          "required_by": [
+            "polars-arrow"
+          ],
+          "spdx": "BSD-3-Clause",
+          "sha256": "b04655dc7bf4abd8ebe23dac6bef20fceea52a29ad19e37a4101b3951d7e8b45",
+          "registry_checksum_matched": true,
+          "yanked_at_check": false
+        },
+        {
+          "name": "zstd-safe",
+          "version": "7.4.2",
+          "required_by": [
+            "zstd"
+          ],
+          "spdx": "BSD-3-Clause",
+          "sha256": "df2575690b2a3eccad509fe7898cdde32a5afca06a06449ff4dcfb318c7b7281",
+          "registry_checksum_matched": true,
+          "yanked_at_check": false
+        },
+        {
+          "name": "zstd-sys",
+          "version": "2.2.0+zstd.1.6.0",
+          "required_by": [
+            "zstd-safe"
+          ],
+          "spdx": "BSD-3-Clause AND BSD-2-Clause",
+          "sha256": "c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160",
+          "registry_checksum_matched": true,
+          "yanked_at_check": false
+        }
+      ],
+      "spdx_license_list_data": {
+        "Apache-2.0": {
+          "path": "text/Apache-2.0.txt",
+          "edition": "v3.26.0",
+          "hash": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+          "bytes": 10280
+        },
+        "LLVM-exception": {
+          "path": "text/LLVM-exception.txt",
+          "edition": "v3.26.0",
+          "hash": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+          "bytes": 919
+        },
+        "BSL-1.0": {
+          "path": "text/BSL-1.0.txt",
+          "edition": "v3.26.0",
+          "hash": "84c6ef3ea9e3254a54d0acf5d3e0c61ae011b8fef7dd6940591cf060e6380a8f",
+          "bytes": 1338
+        },
+        "BSD-3-Clause": {
+          "path": "text/BSD-3-Clause.txt",
+          "edition": "v3.26.0",
+          "hash": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d",
+          "bytes": 1460
+        },
+        "BSD-2-Clause": {
+          "path": "text/BSD-2-Clause.txt",
+          "edition": "v3.26.0",
+          "hash": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+          "bytes": 1267
+        }
+      },
+      "policy_changed": false
+    },
+    "evidence": {
+      "job": 161377517249,
+      "aggregate_inputs": 17,
+      "conclusion": "failure"
+    },
+    "superseded_by_pr": false
+  },
+  "prior_observations_sha256": {
+    "conductor/verification/operational-readback-20261226/binding-20261227.json": "342bd13e01e95d05a24a3868a3263bec00ded290e2073ac4b4701393ac7564b0",
+    "conductor/verification/operational-readback-20261226/receipt.json": "a9cc9d82010398bd222dc434aabb380d18e5f9b5d476cb967e26556e2d56e685"
+  },
+  "observations": [
+    {
+      "scope": "first scheduled run, exact source and job outcomes only",
+      "workflow_state_checked": false,
+      "workflow_id": 458930804,
+      "path": ".github/workflows/repository-maintenance.yml",
+      "cron": "23 19 * * 0",
+      "status": "pass",
+      "natural_event_observed": true,
+      "reasons": [],
+      "run": {
+        "id": 52185110994,
+        "run_attempt": 1,
+        "event": "schedule",
+        "head_branch": "main",
+        "head_sha": "cd2551b8a4092e977ecf798b6972aae4c19ef1fb",
+        "workflow_id": 458930804,
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-27T23:02:01Z",
+        "updated_at": "2026-12-27T23:03:30Z",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/52185110994"
+      },
+      "workflow_sha256": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+      "current_workflow_sha256": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+      "jobs": [
+        {
+          "id": 161371487765,
+          "name": "ci-observation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161371487978,
+          "name": "continuation-contracts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161371488035,
+          "name": "source-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161371488102,
+          "name": "rust-advisory / advisory-audit",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "evidence": {
+        "checked": {
+          "source-contract": {
+            "name": "maintenance-source-52185110994-1",
+            "job": 161371488035,
+            "job_conclusion": "success",
+            "archive_id": 18005259111,
+            "archive_bytes": 17510,
+            "archive_sha256": "52ad0d2b07a4f0270aa4cd4fedc20d27a511c1d5d3ddca3888fab5101bb61a3d"
+          },
+          "continuation-contracts": {
+            "name": "verification-continuation-52185110994-1",
+            "job": 161371487978,
+            "job_conclusion": "success",
+            "archive_id": 18005448067,
+            "archive_bytes": 74175,
+            "archive_sha256": "428095e5eb0183c6b2c07669924f9506a1fcbf6dd509d532745ac4d799470c3f"
+          },
+          "ci-observation": {
+            "name": "ci-observation-52185110994-1",
+            "job": 161371487765,
+            "job_conclusion": "success",
+            "archive_id": 18006970120,
+            "archive_bytes": 2236,
+            "archive_sha256": "1648530042f0506f4f1f45ef54c34dcd6596f3fdc95b3c6e5592d42c0faf3532",
+            "producer": "44a0142a952b3829d3a6fd3a3cad492c93413879"
+          }
+        },
+        "aggregate_input": null,
+        "reported_summary": null
+      },
+      "installation": {
+        "main_commit": "cd2551b8a4092e977ecf798b6972aae4c19ef1fb",
+        "pinned_producer": "44a0142a952b3829d3a6fd3a3cad492c93413879",
+        "source_sha256": {
+          ".github/repository-standards.json": "c8df957597d8b2a6e410095ffd9bcf764521986559698fc78000ca90208c4e48",
+          ".github/workflows/repository-maintenance.yml": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+          ".github/workflows/standards-automation.yml": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+          ".github/workflows/standards-events.yml": "a20befe06da86fc739799bd057ba98f86888f493e05ec725f8d50b414325cbec",
+          ".github/workflows/operational-acceptance.yml": "d59ec5b145e382d1cc9dc30c227f8b9404dd485ca3c5fce93cfa08f30c6e8845",
+          ".github/operational-acceptance.json": "b4ea9a57e45b0c2671406e8f95e656b28ab8be5d6bb504d967ff04bb00ee74ad",
+          "tools/operational_acceptance.py": "e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59"
+        },
+        "counts": {
+          ".github/repository-standards.json": 1,
+          ".github/workflows/repository-maintenance.yml": 2,
+          ".github/workflows/standards-automation.yml": 18,
+          ".github/workflows/standards-events.yml": 6,
+          ".github/workflows/operational-acceptance.yml": 1
+        },
+        "differences": [],
+        "matches": true
+      }
+    },
+    {
+      "scope": "first scheduled run, exact source and job outcomes only",
+      "workflow_state_checked": false,
+      "workflow_id": 458993732,
+      "path": ".github/workflows/standards-automation.yml",
+      "cron": "47 19 * * 0",
+      "status": "hold",
+      "natural_event_observed": true,
+      "reasons": [
+        "scheduled_run_not_successful",
+        "missing_successful_job_group:privacy",
+        "missing_successful_job_group:universal-health",
+        "missing_successful_job_group:dependency-policy",
+        "missing_successful_job_group:evidence",
+        "nonpassing_job:universal-health",
+        "nonpassing_job:privacy",
+        "nonpassing_job:dependency-policy / dependency-policy",
+        "nonpassing_job:evidence"
+      ],
+      "run": {
+        "id": 52186676091,
+        "run_attempt": 1,
+        "event": "schedule",
+        "head_branch": "main",
+        "head_sha": "cd2551b8a4092e977ecf798b6972aae4c19ef1fb",
+        "workflow_id": 458993732,
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-27T23:15:10Z",
+        "updated_at": "2026-12-27T23:18:06Z",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/52186676091"
+      },
+      "workflow_sha256": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+      "current_workflow_sha256": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+      "jobs": [
+        {
+          "id": 161376563341,
+          "name": "community",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563615,
+          "name": "universal-health",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 161376563644,
+          "name": "mutation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563677,
+          "name": "policy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563692,
+          "name": "alint",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563706,
+          "name": "scorecard",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563709,
+          "name": "lock-inventory",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563711,
+          "name": "privacy",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 161376563822,
+          "name": "conductor / configuration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563842,
+          "name": "intake",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563868,
+          "name": "conflicts / reconcile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563870,
+          "name": "zizmor",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563873,
+          "name": "coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376563926,
+          "name": "opengrep / OpenGrep SAST (Python)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161376564296,
+          "name": "dependency-policy / dependency-policy",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 161376564728,
+          "name": "dependency-review",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161376652613,
+          "name": "conductor / cycle",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161377517249,
+          "name": "evidence",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 161377519117,
+          "name": "codecov",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "evidence": {
+        "checked": {
+          "evidence": {
+            "name": "maintenance-results-52186676091-1",
+            "job": 161377517249,
+            "job_conclusion": "failure",
+            "archive_id": 18006109268,
+            "archive_bytes": 933,
+            "archive_sha256": "aa6f5a98730ca5318b09c47e3575c8b4fe5a4351bc08212c7bea1200e20415be",
+            "producer": "44a0142a952b3829d3a6fd3a3cad492c93413879"
+          }
+        },
+        "aggregate_input": {
+          "policy": "success",
+          "dependency-review": "skipped",
+          "lock-inventory": "success",
+          "privacy": "failure",
+          "coverage": "success",
+          "codecov": "skipped",
+          "intake": "success",
+          "conflicts": "success",
+          "conductor": "success",
+          "mutation": "success",
+          "universal-health": "failure",
+          "community": "success",
+          "alint": "success",
+          "opengrep": "success",
+          "dependency-policy": "failure",
+          "zizmor": "success",
+          "scorecard": "success"
+        },
+        "reported_summary": null
+      },
+      "installation": {
+        "main_commit": "cd2551b8a4092e977ecf798b6972aae4c19ef1fb",
+        "pinned_producer": "44a0142a952b3829d3a6fd3a3cad492c93413879",
+        "source_sha256": {
+          ".github/repository-standards.json": "c8df957597d8b2a6e410095ffd9bcf764521986559698fc78000ca90208c4e48",
+          ".github/workflows/repository-maintenance.yml": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+          ".github/workflows/standards-automation.yml": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+          ".github/workflows/standards-events.yml": "a20befe06da86fc739799bd057ba98f86888f493e05ec725f8d50b414325cbec",
+          ".github/workflows/operational-acceptance.yml": "d59ec5b145e382d1cc9dc30c227f8b9404dd485ca3c5fce93cfa08f30c6e8845",
+          ".github/operational-acceptance.json": "b4ea9a57e45b0c2671406e8f95e656b28ab8be5d6bb504d967ff04bb00ee74ad",
+          "tools/operational_acceptance.py": "e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59"
+        },
+        "counts": {
+          ".github/repository-standards.json": 1,
+          ".github/workflows/repository-maintenance.yml": 2,
+          ".github/workflows/standards-automation.yml": 18,
+          ".github/workflows/standards-events.yml": 6,
+          ".github/workflows/operational-acceptance.yml": 1
+        },
+        "differences": [],
+        "matches": true
+      }
+    },
+    {
+      "scope": "first scheduled run, exact source and job outcomes only",
+      "workflow_state_checked": false,
+      "workflow_id": 461105106,
+      "path": ".github/workflows/operational-acceptance.yml",
+      "cron": "17 21 * * 0",
+      "status": "pass",
+      "natural_event_observed": true,
+      "reasons": [],
+      "run": {
+        "id": 52199714442,
+        "run_attempt": 1,
+        "event": "schedule",
+        "head_branch": "main",
+        "head_sha": "5bd152efefdc94279e085d28344e11607e3f7ea9",
+        "workflow_id": 461105106,
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-28T01:06:09Z",
+        "updated_at": "2026-12-28T01:06:37Z",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/52199714442"
+      },
+      "workflow_sha256": "d59ec5b145e382d1cc9dc30c227f8b9404dd485ca3c5fce93cfa08f30c6e8845",
+      "current_workflow_sha256": "d59ec5b145e382d1cc9dc30c227f8b9404dd485ca3c5fce93cfa08f30c6e8845",
+      "jobs": [
+        {
+          "id": 161418455610,
+          "name": "observe",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "evidence": {
+        "checked": {
+          "observe": {
+            "name": "operational-acceptance-52199714442-1",
+            "job": 161418455610,
+            "job_conclusion": "success",
+            "archive_id": 18011317632,
+            "archive_bytes": 26597,
+            "archive_sha256": "5fc6ea0319b3e193a6a0676988e2cd24452d5808ff409c4369804447676a5a44"
+          }
+        },
+        "aggregate_input": null,
+        "reported_summary": {
+          "collection_status": "completed",
+          "acceptance_status": "hold"
+        }
+      },
+      "installation": {
+        "main_commit": "5bd152efefdc94279e085d28344e11607e3f7ea9",
+        "pinned_producer": "44a0142a952b3829d3a6fd3a3cad492c93413879",
+        "source_sha256": {
+          ".github/repository-standards.json": "c8df957597d8b2a6e410095ffd9bcf764521986559698fc78000ca90208c4e48",
+          ".github/workflows/repository-maintenance.yml": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+          ".github/workflows/standards-automation.yml": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+          ".github/workflows/standards-events.yml": "a20befe06da86fc739799bd057ba98f86888f493e05ec725f8d50b414325cbec",
+          ".github/workflows/operational-acceptance.yml": "d59ec5b145e382d1cc9dc30c227f8b9404dd485ca3c5fce93cfa08f30c6e8845",
+          ".github/operational-acceptance.json": "b4ea9a57e45b0c2671406e8f95e656b28ab8be5d6bb504d967ff04bb00ee74ad",
+          "tools/operational_acceptance.py": "e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59"
+        },
+        "counts": {
+          ".github/repository-standards.json": 1,
+          ".github/workflows/repository-maintenance.yml": 2,
+          ".github/workflows/standards-automation.yml": 18,
+          ".github/workflows/standards-events.yml": 6,
+          ".github/workflows/operational-acceptance.yml": 1
+        },
+        "differences": [],
+        "matches": true
+      }
+    }
+  ],
+  "inventory": {
+    "runs": 3,
+    "distinct_jobs": 24,
+    "distinct_archives": 5,
+    "status": [
+      {
+        "workflow": 458930804,
+        "run": 52185110994,
+        "conclusion": "success",
+        "job_groups_qualified": true,
+        "success": 4,
+        "skipped": 0,
+        "other": 0
+      },
+      {
+        "workflow": 458993732,
+        "run": 52186676091,
+        "conclusion": "failure",
+        "job_groups_qualified": false,
+        "success": 12,
+        "skipped": 3,
+        "other": 4
+      },
+      {
+        "workflow": 461105106,
+        "run": 52199714442,
+        "conclusion": "success",
+        "job_groups_qualified": true,
+        "success": 1,
+        "skipped": 0,
+        "other": 0
+      }
+    ]
+  },
+  "protection": {
+    "observed_utc": "2026-12-28 02:30:19 UTC",
+    "head": "01e37dedf2b670433747f78f11373d68b2338f80",
+    "protected": true,
+    "declared_conditions_checked": true,
+    "ruleset_id": 30015852,
+    "contexts": 11,
+    "bypass_count": 1,
+    "bypass_modes": [
+      "pull_request"
+    ],
+    "effective_rule_endpoint_checked": false,
+    "operational_pass_claimed": false,
+    "reasons": [
+      "bypass_actors_present"
+    ],
+    "required_contexts": [
+      "continuation-contracts",
+      "contracts",
+      "coverage",
+      "estimator",
+      "evidence",
+      "lock-inventory",
+      "mutation",
+      "policy",
+      "privacy",
+      "rust-advisory / advisory-audit",
+      "source-contract"
+    ],
+    "configured_integration": 15368
+  },
+  "reviewed_installation": {
+    "main_commit": "01e37dedf2b670433747f78f11373d68b2338f80",
+    "pinned_producer": "44a0142a952b3829d3a6fd3a3cad492c93413879",
+    "source_sha256": {
+      ".github/repository-standards.json": "c8df957597d8b2a6e410095ffd9bcf764521986559698fc78000ca90208c4e48",
+      ".github/workflows/repository-maintenance.yml": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+      ".github/workflows/standards-automation.yml": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+      ".github/workflows/standards-events.yml": "a20befe06da86fc739799bd057ba98f86888f493e05ec725f8d50b414325cbec",
+      ".github/workflows/operational-acceptance.yml": "d59ec5b145e382d1cc9dc30c227f8b9404dd485ca3c5fce93cfa08f30c6e8845",
+      ".github/operational-acceptance.json": "b4ea9a57e45b0c2671406e8f95e656b28ab8be5d6bb504d967ff04bb00ee74ad",
+      "tools/operational_acceptance.py": "e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59"
+    },
+    "counts": {
+      ".github/repository-standards.json": 1,
+      ".github/workflows/repository-maintenance.yml": 2,
+      ".github/workflows/standards-automation.yml": 18,
+      ".github/workflows/standards-events.yml": 6,
+      ".github/workflows/operational-acceptance.yml": 1
+    },
+    "differences": [],
+    "matches": true
+  },
+  "register": {
+    "packages": {
+      "completed": 75,
+      "blocked": 9,
+      "in_progress": 13,
+      "new": 1
+    },
+    "numbered_tracks": {
+      "completed": 12,
+      "archived": 2,
+      "blocked": 5,
+      "in_progress": 7
+    },
+    "extensions": 3,
+    "metadata_files": 29,
+    "single_owner_packages": 98,
+    "register_and_metadata_sha256": "48135bf4ecf89a051d47b4444dbb6c564685ebf3e5bbac5f83486756f13e85ed"
+  },
+  "required_schedules_both_passed_job_checks": false,
+  "negative_examples": [
+    "participant",
+    "rerun",
+    "manual",
+    "branch",
+    "producer",
+    "job",
+    "duplicate",
+    "privacystep",
+    "aggregate",
+    "receipt",
+    "other_archive",
+    "result"
+  ],
+  "local_zip_replay": true,
+  "checked_archive_contents": {
+    "source-contract": {
+      "archive": 18005259111,
+      "entries": 10,
+      "checks": 9,
+      "files": 9,
+      "receipt": "b6549a0fbe93deeb5ebb3aef61cb50c61f3b0164a7f7bfb891d48a6c1401f3f5"
+    },
+    "continuation-contracts": {
+      "archive": 18005448067,
+      "entries": 95,
+      "checks": 95,
+      "files": 94,
+      "receipt": "8e22f02759ec58747df600043522dd61f86a1c891038c06bafc1a26fa6cad727"
+    },
+    "ci-observation": {
+      "archive": 18006970120,
+      "entries": 1,
+      "receipt": "c9d5cd24cf3ec3616dfb80c281160e169442ec5273035427daf144a4807ca353"
+    },
+    "evidence": {
+      "archive": 18006109268,
+      "entries": 1,
+      "receipt": "c18f1018dad208f864a830c7514d85640fac6988d12f19e622c6747563e09af0"
+    },
+    "observe": {
+      "archive": 18011317632,
+      "entries": 1,
+      "receipt": "508d9bf3a13d400e2660e63d1730331ec57e3b17f58b0d36284ce9d1f28c6ecb",
+      "collection": "completed",
+      "acceptance": "hold",
+      "rule_reasons": [
+        "bypass_configuration_unobservable"
+      ],
+      "workflows": [
+        {
+          "run": 52185110994,
+          "jobs": 4,
+          "status": "pass",
+          "reasons": []
+        },
+        {
+          "run": 52186676091,
+          "jobs": 19,
+          "status": "hold",
+          "reasons": [
+            "scheduled_run_not_successful",
+            "missing_successful_job_group:privacy",
+            "missing_successful_job_group:universal-health",
+            "missing_successful_job_group:dependency-policy",
+            "missing_successful_job_group:evidence",
+            "nonpassing_job:universal-health",
+            "nonpassing_job:privacy",
+            "nonpassing_job:dependency-policy / dependency-policy",
+            "nonpassing_job:evidence"
+          ]
+        }
+      ]
+    }
+  },
+  "manual_substitution": false,
+  "controller_accepted": false,
+  "settings_changed": false,
+  "empirical_admission": false,
+  "publication_authorised": false,
+  "care_approval": false
+}
