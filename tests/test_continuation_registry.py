@@ -1540,6 +1540,10 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "tests/verify_track20_conditional.py",
+            "tests/interop/conditional_worker.py",
+            "tests/interop/conditional.schema.json",
+            "tests/test_track20_conditional.py",
             "tests/verify_track20_clocks.py",
             "tests/test_track20_clocks.py",
             "tests/interop/risk_clocks.rs",
