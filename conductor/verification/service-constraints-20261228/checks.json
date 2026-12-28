@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "work_packages": [
+    "TRACK-22-PR-3",
+    "TRACK-13-PR-2"
+  ],
+  "date_brisbane": "2026-12-28",
+  "status": "in_progress",
+  "accepted": [
+    {
+      "pr": 310,
+      "base": "cf1b31317f3e98c3bec3e93ea9b20a94ac4f192d",
+      "head": "fd87f2032650c9d80d77dc1cde87a63b1c7353d2",
+      "tree": "be8b81359bee9a85592d771b3dfb6f482d05270b",
+      "test_merge": "5ac1c4ca837e8060a50f28c0a5b1b2a3531edc6b",
+      "main": "793a1a940fc4a4ba2557223d15fb929ecc3746ea",
+      "merged_at": "2026-12-28T01:43:56Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 17,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-feeder-window-20261228T013922Z",
+          "scope": "Methods",
+          "evidence": "All 369,710 exact cases through ten minutes and five customers matched. Reproduced the 38,976-case digest and all 1,968 rounded groups. Verified attainment under the adjacent-episode and disjoint-feeder assumptions and two pins.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T22-FEEDER-EG-20261228-276",
+          "scope": "Evidence and governance",
+          "evidence": "Matched 38,976 cases across 84 windows, 1,968 rounded groups and the digest. Confirmed fixed denominators, half-open minutes, whole-frame withholding, two source pins and separate source and rights holds.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-276-013938",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified both annual fingerprints, new digest, 1,968 groups, 186,084 additional cases, two pins, matching trees and all 11 required checks. Timings and empirical admission remain withheld.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52203421830,
+          "job": 161430251199,
+          "checks_passed": 27,
+          "artifact_id": 18014335178,
+          "archive_bytes": 50693,
+          "archive_sha256": "fcbf444d2786069c636aced5d3d3d25549e0853f595485f186a9faefac6007e0"
+        },
+        "continuation": {
+          "run": 52203422187,
+          "job": 161430252802,
+          "checks_passed": 93,
+          "artifact_id": 18014025514,
+          "archive_bytes": 74387,
+          "archive_sha256": "86a919b109f7d910091707a706df67e8e87666ee33a021066b66554f9eed6bd0"
+        },
+        "estimator": {
+          "run": 52203421822,
+          "job": 161430251163,
+          "checks_passed": 7,
+          "artifact_id": 18013282496,
+          "archive_bytes": 5886,
+          "archive_sha256": "f757010447d9378a0af80bc472237d90bf0e46f056210363c09d4f3196df587e"
+        }
+      },
+      "changed_software_sha256": {
+        "frontier/feeder_reliability.py": "bd3b68e50e131d3e1ba2c53be31dfee1add3cdd8d2f46cc97bc7927045a9c2c5",
+        "tests/test_track22_feeder.py": "81f41fe33c5f5ebad07f609ea152119311b255afeb692984e76795847249fbe3"
+      }
+    },
+    {
+      "pr": 311,
+      "base": "793a1a940fc4a4ba2557223d15fb929ecc3746ea",
+      "head": "e321005543f21137fa0dfe7c523a4861ed000eed",
+      "tree": "f4e6ed9646d952baa8f4d44de437a8f68a6901a6",
+      "test_merge": "f50fc031618c1f08dcbbb61d5f7b1fb6dd646cfa",
+      "main": "f25c2b338c1e79b4536b8474d14edd0a4e2adfc6",
+      "merged_at": "2026-12-28T01:51:09Z",
+      "verified_merge_signature": true,
+      "required_passed_before_merge": 11,
+      "successful_before_merge": 19,
+      "skipped": 12,
+      "unresolved_review_threads": 0,
+      "review_date_utc": "2026-12-28",
+      "panel": [
+        {
+          "run_id": "/root/methods_review/methods-mobile-20261228T014753Z",
+          "scope": "Methods",
+          "evidence": "Matched both digests, seven training tables, thirteen comparisons and all 78 threshold outcomes. Confirmed pairing, splits, weighting and refits. Mean change −77/1152 with stratum B worse every time. The consistency criterion fails.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/T13-MOBILE-EG-20261228-277",
+          "scope": "Evidence and governance",
+          "evidence": "Reproduced both digests, 192 pairs, seven fits and 13 comparisons. Verified 51 improvements and 27 deteriorations, the unchanged eligibility command and guide, six bindings, 94 continuation, 27 contract and seven estimator checks. No validation or release.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/repro-review-277-014808",
+          "scope": "Reproducibility and integration",
+          "evidence": "Recomputed both digests across 384 episodes and all seven training fits. Matched thirteen comparisons, all 78 outcomes, six bindings, the prior guide and travel controls. The signed parent, head, test merge and all required checks agree.",
+          "disposition": "pass"
+        }
+      ],
+      "profiles": {
+        "contracts": {
+          "run": 52204545056,
+          "job": 161433887034,
+          "checks_passed": 27,
+          "artifact_id": 18014575075,
+          "archive_bytes": 50681,
+          "archive_sha256": "6d7958bb34ef53f68b00f7cf68ab65ef9d868231f0560e635a468f07e5ff85ce"
+        },
+        "continuation": {
+          "run": 52204545327,
+          "job": 161433889377,
+          "checks_passed": 94,
+          "artifact_id": 18012683714,
+          "archive_bytes": 74853,
+          "archive_sha256": "f444d0f838d19ec1064c99f0a40dbc10fb41538ce0ac5a1549bed2497b51bbda"
+        },
+        "estimator": {
+          "run": 52204545007,
+          "job": 161433886887,
+          "checks_passed": 7,
+          "artifact_id": 18013227764,
+          "archive_bytes": 5886,
+          "archive_sha256": "794917b4ab6b013a31f62a6482506d73e44cb12ed03361c4e49d69b967582d28"
+        }
+      },
+      "changed_software_sha256": {
+        ".github/opengrep-reviewed-findings.json": "6f2c3112140ddc68ff0cc057c5d343725435545d57878e3782461aa74a9e6f31",
+        "frontier/calibration_mobile.py": "d8fe56e70ebb0674b41694562f26befa57470958cde90e061b0abb9556ad83b3",
+        "tests/test_calibration_mobile.py": "1cf130b04fb0f4c2da7e2ca308800b4bcecb4abb2212b262651810da6406ff4f",
+        "tests/test_continuation_registry.py": "dfd7f9a81d09cf09c3c0f81688af7ddb86ba6bf57ffd4fb7a3fb58fb0801925e",
+        "tools/verify.py": "ba613003a23263ae3f9f15cea52a2741ae49db28362080bedc5cd89e8602574e"
+      }
+    }
+  ],
+  "superseded": [],
+  "controls": {
+    "unrounded": {
+      "nw": 84,
+      "rows": 38976,
+      "tight": 4250,
+      "nontrivial": 2520,
+      "single": 7096,
+      "hybrid": 19400,
+      "digest": "ebae53f5a42ff85d326a8fc417a5c8aca0b62e4aa087141b525ee4a36198e99f"
+    },
+    "rounded": {
+      "count": 5847,
+      "groups": 1968,
+      "varies": 1496
+    },
+    "mobile": {
+      "pairs": 192,
+      "counter": 384,
+      "orders": [
+        96,
+        96
+      ],
+      "cells": [
+        110,
+        110,
+        97,
+        67
+      ],
+      "sites": 12,
+      "lower_scores": 51,
+      "higher_scores": 27,
+      "equal": 0,
+      "training_sha256": "c5b8dc58c8498e0308283b36c2a75bb4001441fb96225c9f55da4ba14be4ea65",
+      "comparison_sha256": "128fca0cec3c172f7005b5f7992f6873c0ca385f53823407c93cc5ea817ef63e",
+      "full": {
+        "A": {
+          "baseline": [
+            "5/24",
+            "37/144",
+            "17/72"
+          ],
+          "forecast": [
+            "13/108",
+            "53/432",
+            "77/5184"
+          ],
+          "residual": [
+            "0",
+            "5/144",
+            "-1/48"
+          ],
+          "ranked_change": "-2299/15552"
+        },
+        "B": {
+          "baseline": [
+            "0",
+            "7/144",
+            "5/144"
+          ],
+          "forecast": [
+            "37/2592",
+            "227/5184",
+            "13/192"
+          ],
+          "residual": [
+            "-1/72",
+            "1/72",
+            "7/72"
+          ],
+          "ranked_change": "55/3888"
+        },
+        "overall": "-77/1152"
+      },
+      "overall_change_by_omission": {
+        "none": "-77/1152",
+        "trainA1": "-7997/124416",
+        "trainA2": "-253/3888",
+        "trainA3": "-8381/124416",
+        "trainB1": "-1945/31104",
+        "trainB2": "-1103/15552",
+        "trainB3": "-1001/15552",
+        "testA1": "-547/7776",
+        "testA2": "-1729/31104",
+        "testA3": "-145/1944",
+        "testB1": "-2213/31104",
+        "testB2": "-1979/31104",
+        "testB3": "-2045/31104"
+      },
+      "strict_improvement_in_every_case": false
+    }
+  },
+  "synthetic": true,
+  "empirical_admission": false,
+  "scientific_validation": false,
+  "calibration_accepted": false,
+  "observed_outages": null,
+  "heldout_accuracy": null,
+  "public_promotion_hold": true,
+  "publication_authorised": false,
+  "care_approval": false
+}

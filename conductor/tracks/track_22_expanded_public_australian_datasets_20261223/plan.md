@@ -75,11 +75,12 @@ Status: **in_progress** (public-data-first, Australia-only).
     and show why annual indices cannot identify a Jasper service window.
     Keep the exclusion reports, source identities and use rights separate.
     See the [receiving record](../../verification/source-and-table-checks-20261228/README.md).
-  - [~] Compute the [range of customer-minutes within a window](../../../docs/feeder-reliability.md#how-many-minutes-could-fall-inside-a-window)
+  - [x] Compute the [range of customer-minutes within a window](../../../docs/feeder-reliability.md#how-many-minutes-could-fall-inside-a-window)
     under the same invented annual reporting rule. Check that the
     bounds can be attained when an interruption may span either
     edge. Keep reported annual totals, hypothetical event windows
     and observed outage times distinct.
+    See the [software checks](../../verification/service-constraints-20261228/README.md).
   - [!] All three Ergon requests timed out twice. Withhold estimates
     pending source, rights, denominator and readback review.
 - [!] Check the [RFDS Queensland service page](../../../docs/archive-packet-checks.md#queensland-aeromedical-retrieval)
