@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "status": "adopted_pending_hosted_dispatch",
+  "history": {
+    "prior_consumer_revision": "eb65c0545250531d605f8c61a9c79dbbcc5980c5",
+    "prior_adoption_path": "conductor/verification/maintenance-20261222/privacy-tile-y-adoption.json",
+    "prior_adoption_sha256": "23b9bdd43a30177379c69dcca8369f0639a23a56379f6334ca2bd22e0db808b3",
+    "sources_json_preserved_sha256": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93"
+  },
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "prior_revision": "44a0142a952b3829d3a6fd3a3cad492c93413879",
+    "revision": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+    "privacy_pr": 722,
+    "received_on_main": true,
+    "reviewed_privacy_findings_before": 408,
+    "reviewed_privacy_findings_after": 412
+  },
+  "consumer": {
+    "pin_occurrences": {
+      ".github/repository-standards.json": 1,
+      ".github/workflows/repository-maintenance.yml": 2,
+      ".github/workflows/standards-automation.yml": 18,
+      ".github/workflows/standards-events.yml": 6,
+      ".github/workflows/operational-acceptance.yml": 1
+    },
+    "prior_sha256": {
+      ".github/repository-standards.json": "c8df957597d8b2a6e410095ffd9bcf764521986559698fc78000ca90208c4e48",
+      ".github/workflows/repository-maintenance.yml": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+      ".github/workflows/standards-automation.yml": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+      ".github/workflows/standards-events.yml": "a20befe06da86fc739799bd057ba98f86888f493e05ec725f8d50b414325cbec",
+      ".github/workflows/operational-acceptance.yml": "d59ec5b145e382d1cc9dc30c227f8b9404dd485ca3c5fce93cfa08f30c6e8845"
+    },
+    "candidate_sha256": {
+      ".github/repository-standards.json": "561de8bb76a1c3ad8257aab57d50ff8b057e53775b08dd166ee7e613bc7148df",
+      ".github/workflows/repository-maintenance.yml": "09926aa530ef1035b480b6ea9452e694aa2a040359e1a8f783cfc31b8ca34cf4",
+      ".github/workflows/standards-automation.yml": "60680d6003c292579a1fbddb0de1608677a861891e1d904c38f6e66464121e37",
+      ".github/workflows/standards-events.yml": "13406d6633da292999feeeb992eec151d7b3a7e53a73d536c952c801fee36661",
+      ".github/workflows/operational-acceptance.yml": "495045bd6ac8232781869988a4f62330062409043353e1458f7843ea137b2c24"
+    },
+    "deny_toml_pr": 331,
+    "deny_toml_merge_sha": "eb65c0545250531d605f8c61a9c79dbbcc5980c5",
+    "ruleset_30015852_bypass_actors": []
+  },
+  "limits": {
+    "natural_schedule_passed": false,
+    "controller_enabled": false,
+    "scientific_acceptance": false,
+    "authorises_release": false
+  }
+}
