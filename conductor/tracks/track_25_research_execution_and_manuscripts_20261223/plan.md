@@ -84,7 +84,10 @@ the separate source-rights and publication holds.
 - [!] The [original AIHW intake](https://github.com/edithatogo/digitalequity/actions/runs/51924994433/job/160540856703)
   and the [next-day repeat](../../verification/track25-observation-selection-20261227/README.md#health-source-check-on-27-december)
   each received four HTTP 403 responses. Both used the same request
-  step and packet. Regenerate FNQ then national health
+  step and packet. A Monday `28` Dec recheck (`52244532399`) received
+  four HTTP `403` responses again; see the
+  [28 Dec preflights](../../verification/source-preflights-20261228/README.md).
+  Regenerate FNQ then national health
   inputs only after exact archive and terms recovery, approved readback
   and source-cell, denominator and sensitivity review.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain
