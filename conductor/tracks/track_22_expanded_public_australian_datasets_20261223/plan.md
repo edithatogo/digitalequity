@@ -69,11 +69,12 @@ Status: **in_progress** (public-data-first, Australia-only).
 ## Slice 3 — `TRACK-22-PR-3`: Energy Reliability, DEA Floods & ED Calibration
 - [~] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.
   Begin with the [Ergon 2023–24 workbook screen](../../../docs/archive-packet-checks.md#ergon-energy-reliability-workbook).
-  - [~] Exercise [annual feeder summaries](../../../docs/feeder-reliability.md)
+  - [x] Exercise [annual feeder summaries](../../../docs/feeder-reliability.md)
     on invented values. Bind the reporting period, denominator,
     operator and inclusion rule. Check rounding and customer weighting
     and show why annual indices cannot identify a Jasper service window.
     Keep the exclusion reports, source identities and use rights separate.
+    See the [receiving record](../../verification/source-and-table-checks-20261228/README.md).
   - [!] All three Ergon requests timed out twice. Withhold estimates
     pending source, rights, denominator and readback review.
 - [!] Check the [RFDS Queensland service page](../../../docs/archive-packet-checks.md#queensland-aeromedical-retrieval)
