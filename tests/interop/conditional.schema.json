@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conditional inversion of a fixed synthetic ModernDiD grid",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "dhe.moderndid.conditional.v1"
+    },
+    "revision": {
+      "const": "1c2b59220f6ccb8fbae15717136b0599396eacca"
+    },
+    "design_sha256": {
+      "const": "ed8979a0aaa6a889d19f0aa892fd2b8e2e740b2a0e07ef00ddf5b1aa37b07f3f"
+    },
+    "method": {
+      "const": "smoothness_arp"
+    },
+    "covariance": {
+      "const": "ar1"
+    },
+    "level_percent": {
+      "const": 95
+    },
+    "points_per_case": {
+      "const": 161
+    },
+    "theta_units_per_one": {
+      "const": 32
+    },
+    "coefficient_units_per_one": {
+      "const": 8
+    },
+    "rho_units_per_one": {
+      "const": 4
+    },
+    "standard_error_eighths": {
+      "const": 1
+    },
+    "theta_min_tick": {
+      "const": -80
+    },
+    "theta_max_tick": {
+      "const": 80
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "format": {
+      "const": "arrow_ipc_stream"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "empirical_admission": {
+      "const": false
+    },
+    "publication_authorised": {
+      "const": false
+    },
+    "care_approval": {
+      "const": false
+    },
+    "track_11_causal_status": {
+      "const": "not_estimable"
+    },
+    "track_11_economic_status": {
+      "const": "not_estimable"
+    },
+    "role": {
+      "enum": [
+        "request",
+        "reply"
+      ]
+    },
+    "rows": {
+      "enum": [
+        220,
+        35420
+      ]
+    },
+    "ipc_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "revision",
+    "design_sha256",
+    "method",
+    "covariance",
+    "level_percent",
+    "points_per_case",
+    "theta_units_per_one",
+    "coefficient_units_per_one",
+    "rho_units_per_one",
+    "standard_error_eighths",
+    "theta_min_tick",
+    "theta_max_tick",
+    "medallion_layer",
+    "format",
+    "synthetic",
+    "epistemic_class",
+    "public_promotion_hold",
+    "empirical_admission",
+    "publication_authorised",
+    "care_approval",
+    "track_11_causal_status",
+    "track_11_economic_status",
+    "role",
+    "rows",
+    "ipc_sha256"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "role": {
+          "const": "request"
+        },
+        "rows": {
+          "const": 220
+        }
+      },
+      "not": {
+        "required": [
+          "request_sha256"
+        ]
+      }
+    },
+    {
+      "properties": {
+        "role": {
+          "const": "reply"
+        },
+        "rows": {
+          "const": 35420
+        }
+      },
+      "required": [
+        "request_sha256"
+      ]
+    }
+  ]
+}

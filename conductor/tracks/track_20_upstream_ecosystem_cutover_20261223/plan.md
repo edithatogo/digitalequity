@@ -199,6 +199,11 @@ passing interop parity receipt verified).
     against an independent calculation. Report numerical tolerances
     and distinguish the conservative local interval from the provider
     interval under a fixed Gaussian error model. Keep the empirical hold.
+  - [~] Compare [conditional confidence sets](../../../docs/conditional-sensitivity.md)
+    on complete synthetic grids, including disconnected sets. Check
+    each ModernDiD decision independently and compare the conservative
+    local interval under its own assumptions. Preserve empty sets,
+    hold status and the separate shared Manski requirement.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.

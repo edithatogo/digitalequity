@@ -92,6 +92,10 @@ on:
       - 'tests/verify_track20_bounds.py'
       - 'tests/interop/bounds_worker.py'
       - 'tests/interop/bounds.schema.json'
+      - 'tests/verify_track20_conditional.py'
+      - 'tests/interop/conditional_worker.py'
+      - 'tests/interop/conditional.schema.json'
+      - 'tests/test_track20_conditional.py'
       - 'tests/interop/bounds-known.schema.json'
       - 'tests/interop/flci.py'
       - 'tests/interop/flci.schema.json'
@@ -783,6 +787,10 @@ jobs:
             Track17QuasiExperimentalTests.test_two_noisy_pre_periods_require_the_complete_held_design \
             Track17QuasiExperimentalTests.test_flci_compares_coefficients_and_coverage_without_equating_methods \
             Track17QuasiExperimentalTests.test_noisy_pre_exchange_rejects_incomplete_and_unordered_answers
+          python -I -B tests/test_track20_conditional.py -v
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-conditional.json" stdout \
+            python -I -B tests/verify_track20_conditional.py --offline --provider-root .provider-moderndid \
+            --provider-python "$RUNNER_TEMP/bounds/bin/python"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -790,6 +798,8 @@ jobs:
           path: |
             ${{ runner.temp }}/track20-bounds.json
             ${{ runner.temp }}/track20-bounds.log
+            ${{ runner.temp }}/track20-conditional.json
+            ${{ runner.temp }}/track20-conditional.log
           if-no-files-found: error
           retention-days: 14
 

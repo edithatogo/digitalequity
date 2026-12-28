@@ -190,7 +190,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("kairos-parity", ["kairos-schedules", "clocks"]),
             ("cohort-parity", ["cohort", "people", "perturbation", "occupancy"]),
             ("mars-parity", ["mars"]),
-            ("bounds-parity", ["bounds"]),
+            ("bounds-parity", ["bounds", "conditional"]),
         ):
             steps = jobs[name]["steps"]
             upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
@@ -271,6 +271,26 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn('sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane"', script)
         self.assertLess(script.index("export DHE_DAPANE_BINARY_SHA256="),
                         script.index("python -I -B tests/test_track17_dapane_pr2a.py"))
+
+    def test_conditional_sensitivity_uses_the_existing_offline_provider(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        for name in ("tests/verify_track20_conditional.py", "tests/interop/conditional_worker.py",
+                     "tests/interop/conditional.schema.json", "tests/test_track20_conditional.py"):
+            self.assertIn(name, spec["on"]["pull_request"]["paths"])
+        steps = spec["jobs"]["bounds-parity"]["steps"]
+        selection, = [s for s in steps if "verify_track20_conditional.py" in s.get("run", "")]
+        self.assertNotIn("if", selection)
+        run = selection["run"]
+        expected = ("set -euo pipefail", 'record_parity.sh "$RUNNER_TEMP/track20-bounds.json"',
+                    '--check-receipt "$RUNNER_TEMP/track20-bounds.json"',
+                    "python -I -B tests/test_track20_conditional.py -v",
+                    'record_parity.sh "$RUNNER_TEMP/track20-conditional.json" stdout',
+                    "python -I -B tests/verify_track20_conditional.py --offline --provider-root .provider-moderndid",
+                    '--provider-python "$RUNNER_TEMP/bounds/bin/python"')
+        position = 0
+        for part in expected:
+            position = run.index(part, position) + len(part)
 
     def test_bounds_use_the_merged_release_and_one_worker_environment(self):
         path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
