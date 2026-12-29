@@ -88,9 +88,10 @@ Only the two local runs supplied tables for comparison.
 
 The local comparison matched 10,735 synthetic rows across 451 Parquet
 files, including 8,015 rows in 427 declared outputs. It preserved
-multiplicity and exact numeric values. The remaining 24 files were
-inputs. None of these observations extends the native qualification
-to a different binary or to macOS or Windows.
+multiplicity and exact numeric values. The other 24 files comprised
+15 connectivity fixtures with 47 rows and nine indoor map files with
+2,673 rows, including negative test copies. None of these observations
+extends native qualification to a different binary or to macOS or Windows.
 
 ## Track 20 provider comparison
 
@@ -126,7 +127,8 @@ parity evidence, including shared outcome bounds. No mirror retires.
 
 Two concurrent runs were cancelled without jobs and are excluded.
 The latest SA2 IRSD check received HTTP 503 on the terms request.
-It stopped before the workbook request and uploaded zero bytes.
+It stopped before the workbook request and uploaded zero bytes to the
+Hub. GitHub Actions retained a 619-byte diagnostic archive.
 A passing document or diagnostic check conveys no source rights.
 The original public inputs and matching terms still govern each replay.
 
