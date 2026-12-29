@@ -84,6 +84,7 @@ class HistoricalSourceTests(unittest.TestCase):
         self.reviewed_inputs = (
             "frontier/dapane_adapter.py", "frontier/track11_pr2a_audit.py",
             "frontier/voiage_decision_analytics.py", ".github/opengrep-reviewed-findings.json",
+            "conductor/work-packages.json",
         )
         self.reviewed_inputs += NATIVE_PLAN_INPUTS
         for name in self.reviewed_inputs:
@@ -99,6 +100,8 @@ class HistoricalSourceTests(unittest.TestCase):
             ".github/repository-standards.json.backup",
             ".github/copilot-instructions.md",
             "conductor/protocols/protocol.json",
+            "conductor/work-packages.json.backup",
+            "conductor/dependencies.json",
             "conductor/sources.json.backup",
             ".typos.toml.backup",
             "config/.typos.toml",
@@ -237,6 +240,78 @@ class HistoricalSourceTests(unittest.TestCase):
 
 
 class ContinuationRegistryTests(unittest.TestCase):
+    def test_controller_matches_the_verified_milestones(self):
+        plan = json.loads((BASE / "architecture-plan.json").read_bytes())
+        parts = {item["id"]: item for item in plan["pull_request_slices"]}
+        manifest = json.loads((BASE / "work-packages.json").read_bytes())
+        graph = json.loads((BASE / "dependencies.json").read_bytes())
+        milestones = {row["id"]: row for row in graph["milestones"]}
+        self.assertEqual(len(milestones), len(graph["milestones"]))
+        self.assertEqual(set(milestones), {k for k in parts if parts[k]["track_id"] == "TRACK-15"})
+        for name, row in milestones.items():
+            part = parts[name]
+            self.assertEqual(row["requires"], part["depends_on"])
+            expected = "complete" if part["status"] == "completed" else part["status"]
+            self.assertEqual(row["status"], expected, name)
+
+        packages = {item["id"]: item for item in manifest["packages"]}
+        active, native = packages["TRACK-15-PR-5"], packages["TRACK-15-PR-6"]
+        self.assertEqual(active["status"], "held")
+        self.assertEqual(native["status"], "received")
+        self.assertEqual(native["milestones"], [native["id"]])
+        self.assertEqual(parts[native["id"]]["status"], "completed")
+        self.assertFalse(json.loads((BASE / "cycle.json").read_bytes())["enabled"])
+        evidence = {(item["kind"], item["path"]): item.get("source_sha")
+                    for item in native["evidence"]}
+        self.assertEqual(len(evidence), len(native["evidence"]))
+        folder = BASE / parts[native["id"]]["verification"]
+        self.assertEqual(evidence["acceptance", folder.relative_to(BASE.parent).as_posix()],
+                         "c4ddcac7bc5356baeaa1805c4d280820e7bbd3a2")
+        receipt = "conductor/verification/infrastructure-acceptance-20261220/receiving-main-d550f352.json"
+        self.assertEqual(evidence["receiving", receipt], RECEIVING_BASELINE)
+        for run in (51930238503, 51935218267):
+            path = folder.with_name(f"{run}.json")
+            self.assertEqual(evidence["execution", path.relative_to(BASE.parent).as_posix()],
+                             json.loads(path.read_bytes())["revision"])
+
+    def test_reconciliation_preserves_attempts_and_holds(self):
+        folder = BASE / "verification"
+        filename = folder / "reconciliation-20261229/record.json"
+        record = json.loads(filename.read_bytes())
+        manifest = json.loads((BASE / "work-packages.json").read_bytes())
+        packages = {item["id"]: item for item in manifest["packages"]}
+        evidence = {item["path"]: item for item in packages[record["work_package"]]["evidence"]}
+        binding = evidence[filename.relative_to(BASE.parent).as_posix()]
+        self.assertEqual(binding["sha256"], hashlib.sha256(filename.read_bytes()).hexdigest())
+        self.assertEqual(binding["source_sha"], record["through"])
+        received = {row["pr"]: row["merged"] for row in record["received"]}
+        self.assertEqual(record["through"], received[333])
+        self.assertEqual(record["manual_standards"]["revision"], received[332])
+        self.assertEqual(record["manual_standards"]["event"], "workflow_dispatch")
+        preview = record["maintenance_candidate"]
+        self.assertEqual(preview["revision"], received[333])
+        self.assertEqual(preview["branch_publication_job"], "skipped")
+        self.assertEqual(preview["pull_request_job"], "skipped")
+
+        initial = json.loads((folder / "source-check-index-20261228/index.json").read_bytes())["totals"]
+        later = json.loads((folder / "source-preflights-20261228/preflights.json").read_bytes())["totals"]
+        last = record["later_source_check"]
+        self.assertEqual(last["revision"], received[332])
+        self.assertEqual(last["terms_http_status"], 503)
+        self.assertIs(last["source_attempted"], False)
+        self.assertEqual(last["hub_bytes_uploaded"], 0)
+        self.assertEqual(record["source_check_totals"], {
+            "completed": initial["first_jobs"] + initial["second_jobs"] + later["completed_sequential_runs"] + 1,
+            "passed": initial["passed"] + later["completed_passed"],
+            "failed": initial["failed"] + initial["failed_second_jobs"] + later["completed_failed"] + 1,
+            "cancelled_without_jobs": later["cancelled_concurrent_runs"],
+        })
+        self.assertIs(record["allocate"]["stage_a_complete"], False)
+        self.assertIs(record["allocate"]["mirrors_retired"], False)
+        for gate in ("natural_schedule_accepted", "controller_enabled", "additional_source_admission",
+                     "clinical_effect_estimated", "care_approval", "publication_authorised"):
+            self.assertIs(record["limits"][gate], False, gate)
+
     def test_queue_has_one_owner_and_matches_each_metadata_file(self):
         plan = json.loads((BASE / "architecture-plan.json").read_bytes())
         queue = (BASE / "stacked-prs.md").read_text().splitlines()
@@ -1540,6 +1615,8 @@ class PublicReceiptTests(unittest.TestCase):
         # Bind every live input separately, including the registry itself.
         live = self.current_maintenance_sources()
         self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "conductor/work-packages.json", "conductor/dependencies.json",
+            "conductor/verification/reconciliation-20261229/record.json",
             ".github/workflows/native-qualification.yml",
             ".github/health-immutable-markdown.json",
             "tools/check_maintenance_contract.py",
@@ -1781,9 +1858,14 @@ class PublicReceiptTests(unittest.TestCase):
                    ".github/workflows/operational-acceptance.yml",
                    ".github/workflows/native-qualification.yml"}
         self.assertTrue(evolved.issubset(record["current_source_sha256"]))
+        # The infrastructure receipt describes the manifest at #67. Its
+        # successor and graph have separate live bindings above.
+        manifest = "conductor/work-packages.json"
+        read_historical_source(BASE.parent, manifest, record["current_source_sha256"][manifest],
+                               revision="18a210007c084ed0e3a915f95b96efcc67b5a973")
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
-            if name not in evolved | {"tests/test_workflow_contracts.py", "tools/medallion_python.py", "src/main.rs",
+            if name not in evolved | {manifest, "tests/test_workflow_contracts.py", "tools/medallion_python.py", "src/main.rs",
                                       "tests/test_verification_harness.py"}
         })
         harness = "tests/test_verification_harness.py"

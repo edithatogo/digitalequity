@@ -4,6 +4,21 @@ Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice
 owns one concrete contract and retains independent evidence. Mark only executed
 and verified work complete.
 
+## Registry reconciliation on 29 December 2026 UTC
+
+- [x] Reconcile the native milestone, work package evidence, outstanding
+  decisions and maintenance runs through #333. Keep the operational,
+  source and publication gates separate.
+  The [decision and evidence](../../verification/reconciliation-20261229/README.md)
+  align all six milestones with the architecture plan. PR-6 is received.
+  PR-5 stays held. Only the manual standards run and candidate preview
+  passed on the adopted editions.
+- [ ] Review the next original weekly maintenance and standards runs
+  on 4 January 2027 Brisbane time. Verify their exact workflow editions,
+  profiles and effective checks before reconsidering the operational hold.
+  Keep community decisions and controlled execution separate.
+  Preserve the charged attempt and leave the cycle disabled.
+
 ## Registry review on 28 December 2026
 
 - [x] Reconcile the current [register](../../stacked-prs.md) and
@@ -13,10 +28,10 @@ and verified work complete.
   Preserve prior reviews and the separate operational requirements.
   See the [receiving evidence](../../verification/operational-readback-20261228/README.md).
 
-## Current reception, 26 and 27 December 2026
+## Reception on 26 and 27 December 2026
 
 This [readback](../../verification/operational-readback-20261226/README.md)
-updates the live status for Phases 8 to 10 below. Keep each dated
+records the earlier status for Phases 8 to 10 below. Keep each dated
 assessment for the source and configuration it inspected.
 
 - [x] Verify the two historical first attempts, the 22 December manual
@@ -41,8 +56,13 @@ assessment for the source and configuration it inspected.
   See the [two original runs](../../verification/operational-readback-20261228/README.md#original-schedules).
   Require passing natural runs, compliant rules and the separate
   controller decision for operational acceptance.
-- [!] Keep the later #173 historical privacy review and the controller
-  commissioning decision separate from the manual repair.
+- [x] Preserve the failed #173 privacy and evidence jobs. The later
+  producer reviewed four checksum identities. That decision neither
+  accepts a wider set of entries nor commissions the controller.
+
+The phases below preserve the work and outstanding gates at each
+earlier review. The 29 December reconciliation records subsequent
+receipts. Each acceptance applies only to its stated revision.
 
 ## Phase 1 — TRACK-15-PR-1 — Standards integration
 
@@ -603,10 +623,10 @@ preserves that result. This phase continues the existing held package.
   evidence is incomplete. Keep the original partial artifact visible.
 - [~] Run focused regression checks, the current full static-analysis census,
   independent review and fresh hosted checks before receiving the repair.
-- [!] Admit only independently reviewed, exact historical privacy identities
-  through the pinned central registry. The four synthetic coordinate spans and
-  full-history findings remain blocking until the producer change is received
-  and the actual scan passes.
+- [!] At this review the four synthetic coordinate spans and full-history
+  findings blocked acceptance pending central review and a passing scan.
+  Preserve those identities separately from the four later checksum
+  findings. See the [earlier adoption](../../verification/maintenance-20261222/privacy-tile-y-adoption.json).
 - [x] Complete each producer family's fresh native qualification and retain its
   complete evidence. See [the later decision](../../verification/native-reception-20261226/README.md).
   Controller, natural-schedule and research gates remain open.
@@ -617,8 +637,9 @@ preserves that result. This phase continues the existing held package.
   their exact commits and file checksums without changing `deny.toml` or
   the producer pin. See
   [the 28 December diagnostic](../../verification/maintenance-diagnostic-20261228/README.md).
-  Upstream review reception, licence decisions, ruleset bypass
-  reconciliation, natural weekly schedules and controller holds stay open.
+  At that diagnostic the producer review, licence decisions and ruleset
+  correction were outstanding. The following adoption resolved those
+  items. Original schedules and controller commissioning remain open.
 - [x] Admit owner-reviewed Rust licences in PR #331 (`deny.toml`), reconcile
   ruleset `30015852` (`bypass_actors: []`), receive upstream privacy review
   in `edithatogo/repository-standards` PR #722 (`28404ad0`), and adopt that
@@ -629,13 +650,16 @@ preserves that result. This phase continues the existing held package.
 
 ## Phase 11 — TRACK-15-PR-5 — Owner maintenance candidates
 
-- [~] Verify a separate public owner dispatch against the automation profile.
+- [x] Verify a separate public owner dispatch against the automation profile.
   Keep observation read-only and require both write switches for a new branch.
   Reject changes to the reviewed caller, mismatched pins and additional writers.
   The source check originally refused both the writer and the unregistered
   component. The caller now uses the reviewed profile revision from PR #332
   and the existing template digest check. The generated profile is unchanged.
   See the [verification procedure](../../../docs/verification.md#owner-maintenance-candidates).
+  [Run 52310806671](https://github.com/edithatogo/digitalequity/actions/runs/52310806671)
+  verified the patch and diagnostics on #333. Both publication jobs
+  were skipped. This completes the preview only.
 - [x] Verify the locked automation profile on CPython 3.15.1. All seven
   checks passed, including 49 maintenance tests. The independent workflow
   suite passed 103 tests. Native evidence tests originally rejected the

@@ -8,12 +8,19 @@
 - [Receiving Codecov verification](../../verification/continuation-20261219/receiving-codecov.json)
 - [Medallion catalogue contract and commands](../../../docs/medallion.md)
 
+## Status on 29 December 2026
+
+The [controller and hosted evidence](../../verification/reconciliation-20261229/README.md)
+record PR-6 as received and PR-5 as held. Ruleset 30015852 now has an
+empty bypass list. The manual standards check passed. Both schedules,
+community decisions and controller commissioning remain separate.
+
 ## Native reception on 26 December 2026
 
 The [two main runs](../../verification/native-reception-20261226/README.md)
 complete PR-6 for the catalogue and the seven synthetic Linux families.
 PR-5 retains the separate operational requirements. See the
-[current readback](../../verification/operational-readback-20261226/README.md)
+[earlier readback](../../verification/operational-readback-20261226/README.md)
 for the ruleset discrepancy and the original schedules.
 
 ## Infrastructure priority — 20 December 2026

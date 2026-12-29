@@ -97,6 +97,11 @@ the separate source-rights and publication holds.
 
 Prerequisites: `TRACK-25-PR-2`.
 
+The [29 December review](../../verification/reconciliation-20261229/README.md#tracks-23-and-25-research-limits)
+keeps the internal feasibility work and synthetic atlas separate from
+this planned package. The full snapshot, scientific review, disclosure
+checks and publication decision are still outstanding.
+
 - [ ] Produce tables, figures, draft manuscript, reproducibility appendix,
   source/rights and CARE checklist; independent scientific and disclosure
   review, no submission or publication.

@@ -89,9 +89,16 @@ estimate effects only when its evidence gates pass.
   distribution automation** —
   [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
   PR-6 is complete for the [catalogue and native profiles](./verification/native-reception-20261226/README.md)
-  at two verified revisions. PR-5 remains open for operational acceptance.
+  at two verified revisions. The [29 December review](./verification/reconciliation-20261229/README.md)
+  records the manual standards pass and the maintenance preview.
+  PR-5 remains open for the original schedules and separate decisions.
 
 ## Australian public data, providers and methods
+
+The [29 December evidence](./verification/reconciliation-20261229/README.md)
+connects provider comparisons, source attempts and synthetic methods to
+the open decisions in Tracks 20 to 23 and 25. The latest SA2 terms check
+stopped before the workbook request. Research release stays on hold.
 
 Sequenced in [roadmap.md](./roadmap.md). Active scope is **Australia only**
 and **public/open data only** (zero external outreach). Standalone `mchs` NWAU
@@ -129,7 +136,9 @@ fourth Rust tier in `src/medallion.rs` yet).
   repos (`dapane`, `voiage`, `innovate`, `paignia`, `UOGTO`, `kairos`,
   `populate`, `mars`, `moderndid`, and a shared epistemic publication crate).
   Current capabilities are removed only after upstream merge, pinned SHA, and
-  passing parity receipt (Stage A).
+  passing parity receipt (Stage A). The
+  [allocation comparison](./verification/reconciliation-20261229/README.md#track-20-provider-comparison)
+  retains the local reference after Populate #22.
   [Six routes](./verification/track20-stage-b1/README.md) use Dapane
   and Voiage by default. All six retain their scientific holds.
   The [three diffusion scenarios and two games](./verification/track20-stage-b2/README.md)

@@ -1,6 +1,13 @@
 # Project Context — Australian Digital Health Equity
 
-## Current position on 28 December 2026
+## Current position on 29 December 2026
+
+The [latest review](./verification/reconciliation-20261229/README.md)
+covers #331 to #333. The licence and privacy changes passed the manual
+standards run. The repository rules now show an empty bypass list.
+The maintenance preview validated a documentation patch without
+publishing it. Track 15 still needs the original scheduled runs and a
+separate controller decision.
 
 The [work register](./stacked-prs.md) contains **98 slices**. Of these,
 75 are complete, 13 are in progress, nine are blocked and one is
@@ -43,8 +50,8 @@ Each row highlights the next evidence or decision needed.
 | [11](./tracks/track_11_causal_health_economics_20261218/plan.md) | 2 blocked, 3 blocked | Check nine causal and eight economic requirements against verified originals. Identification, resource use and utility mapping remain open. |
 | [12](./tracks/track_12_disaster_resilience_20261218/plan.md) | 2 blocked, 3 blocked | Match disruptions to provider episodes and recovery logs. Verify the population and emergency care available during each event. |
 | [13](./tracks/track_13_empirical_calibration_20261218/plan.md) | 2 blocked, 3 blocked | Obtain permitted independent measurements and compare predictions on held-out places and times. |
-| [15](./tracks/track_15_repository_standards_20261218/plan.md) | 5 active | Reconcile the bypass entry, review original scheduled evidence and verify the separate controller decision. |
-| [20](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) | 3 active, 4 active | Resolve integer allocation and shared outcome bounds. Receive the shared publication checks upstream before retiring the remaining local implementations. |
+| [15](./tracks/track_15_repository_standards_20261218/plan.md) | 5 active | Review both original weekly runs on the adopted workflows. Keep community decisions and controller commissioning separate. |
+| [20](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) | 3 active, 4 active | Resolve exact allocation ties and shared outcome bounds after Populate #22. Receive the shared publication checks upstream before retiring the remaining local implementations. |
 | [21](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) | 1 active, 2 active | Keep the controller cycle deferred. Verify the original files and terms, then replay and register the public data products. |
 | [22](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) | 1 active, 2 active, 3 active | Verify historical radio and shutdown records, equity and health releases, power reliability, flood and emergency care series. Keep each source's terms separate. |
 | [23](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) | 1 active, 2 active, 3 active | Verify geographic support, exposure histories, outcomes and network dependencies before applying the synthetic methods to real areas. |

@@ -1,9 +1,30 @@
 {
   "milestones": [
     {
-      "id": "TRACK-15-PR-4",
+      "id": "TRACK-15-PR-1",
       "status": "complete",
       "requires": []
+    },
+    {
+      "id": "TRACK-15-PR-2",
+      "status": "complete",
+      "requires": [
+        "TRACK-15-PR-1"
+      ]
+    },
+    {
+      "id": "TRACK-15-PR-3",
+      "status": "complete",
+      "requires": [
+        "TRACK-15-PR-2"
+      ]
+    },
+    {
+      "id": "TRACK-15-PR-4",
+      "status": "complete",
+      "requires": [
+        "TRACK-15-PR-2"
+      ]
     },
     {
       "id": "TRACK-15-PR-5",
@@ -14,7 +35,7 @@
     },
     {
       "id": "TRACK-15-PR-6",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "TRACK-15-PR-4"
       ]

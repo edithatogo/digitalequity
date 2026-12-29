@@ -1,6 +1,6 @@
 # Stacked PR register
 
-The [current position](./index.md#current-position-on-28-december-2026)
+The [current position](./index.md#current-position-on-29-december-2026)
 covers the full register of 98 slices. The first 37 link directly to
 archived plans. The remaining rows give each slice's current status.
 

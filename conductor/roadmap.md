@@ -1,6 +1,6 @@
 # Roadmap and Public-Data Frontier — Australia
 
-For the [28 December 2026 status](./index.md#current-position-on-28-december-2026)
+For the [29 December 2026 status](./index.md#current-position-on-29-december-2026)
 use the [work register](./stacked-prs.md). The dated baseline and
 priority order below describe the earlier plan.
 

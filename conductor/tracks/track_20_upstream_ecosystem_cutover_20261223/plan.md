@@ -171,11 +171,16 @@ passing interop parity receipt verified).
     payoff support separately from the reported outer bounds. Never
     use a protected population to form a game or welfare request.
     The [four comparison records](../../verification/track20-synthetic-weights-20261228/README.md)
-    cover only these synthetic examples. Integer allocation,
+    cover only these synthetic examples. Exact allocation parity,
     shared partial identification and full Stage A remain open.
   - [x] Merge `integerize_largest_remainder` and PyO3 binding upstream in
     `edithatogo/populate` PR #22 (`36e7d6f040c416b605e0179cc290486f03398ccf`),
     preserving the Stage B mirror-retirement hold on `frontier/*.py`.
+  - [x] Replay the [five synthetic allocations](../../verification/reconciliation-20261229/README.md#track-20-provider-comparison)
+    on the merged tree. The Python binding matched 240 counts. A
+    separate two-cell control showed that binary64 rounding can change
+    the order of exact remainders. The exact-rational proposal is
+    separate. Retain the current consumer pin and reference.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md)
     and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and

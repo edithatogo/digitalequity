@@ -148,6 +148,18 @@
           "path": "conductor/verification/maintenance-repair-20261220/receiving-main-221369d.json",
           "sha256": "bb227dfb140d687f2872d8d9a6fd06556a7ab6c9bf1447eb92a6c0a6c08d8b39",
           "source_sha": "221369dba5d91396bc1950e50d7378754b9dec5f"
+        },
+        {
+          "kind": "implementation",
+          "path": "conductor/verification/maintenance-20261228/privacy-track15-source-adoption.json",
+          "sha256": "9f5ba0d9b10b00c2b0f046d8dca2821fa06afed631daf3cf2e37e49ab2465462",
+          "source_sha": "68e2e303bbf39cb179eb545bc86006f44e119c6b"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/reconciliation-20261229/record.json",
+          "sha256": "94f4e8c47fe431859bd6891a1f72328d0f16e1db181914776b8d56030fcf6f3b",
+          "source_sha": "886bbd0ab385da01d9c4ed2db2eb8cf5f118c509"
         }
       ],
       "exclusions": [
@@ -160,7 +172,7 @@
     {
       "id": "TRACK-15-PR-6",
       "objective": "Extend and qualify the frozen medallion catalogue with explicit Python receipt adapters and native producer-family checks",
-      "status": "review",
+      "status": "received",
       "milestones": [
         "TRACK-15-PR-6"
       ],
@@ -256,6 +268,30 @@
           "path": "conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-865.json",
           "sha256": "1a66af31d9294c9862647416ff8dc301adbcf5fca9cb0445356ef9201cbd490f",
           "source_sha": "eaaf3875f121d1bc0a9ec71aa7575cfe6de88e13"
+        },
+        {
+          "kind": "receiving",
+          "path": "conductor/verification/infrastructure-acceptance-20261220/receiving-main-d550f352.json",
+          "sha256": "b5a3381032a2905708fbc08eb5e9c0d45eb50acef08a1e2fd9bbd9659092c4a1",
+          "source_sha": "d550f352435fca5fd7614a823660be37f7aa496b"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/native-reception-20261226/51930238503.json",
+          "sha256": "893a61d5a8ece1d30b9fe16db2ca3182c9aca053a2e34c29bdb125d711352231",
+          "source_sha": "8e62cc269663fbe7e85503e1be1eac36b981681d"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/native-reception-20261226/51935218267.json",
+          "sha256": "4f0a41870d016b03376cb5b29f333566937db5624db2df2380de933f66854f29",
+          "source_sha": "ebe056d484742353fbf8e62463c82b663115bc2c"
+        },
+        {
+          "kind": "acceptance",
+          "path": "conductor/verification/native-reception-20261226/README.md",
+          "sha256": "c49d569cc8613f9c5040525ec148ebc1b596d2ae60948c912a3b476a788fd4ba",
+          "source_sha": "c4ddcac7bc5356baeaa1805c4d280820e7bbd3a2"
         }
       ],
       "exclusions": [
