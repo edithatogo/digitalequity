@@ -9,6 +9,8 @@ Status: **in_progress** (public-data-first, Australia-only).
   Keep the individual requirements for profile compatibility.
   [Two offline installs](../../verification/atlas-execution-20261226/README.md#installation)
   matched all 36 selected distributions on Linux x86-64.
+  The [29 December review](../../verification/reconciliation-20261229/README.md)
+  distinguishes the software replay from native and source qualification.
 - [x] Admit `dhe::logging` CLI flags through the [Track 15 forward binding](https://github.com/edithatogo/digitalequity/pull/157).
   The original CLI hash stays bound to its verified Git edition. Exercise
   the binary's JSON output, precedence, invalid flags and offline refusal
@@ -27,6 +29,9 @@ Status: **in_progress** (public-data-first, Australia-only).
     with the first GitHub job for each run and the four subsequent
     attempts. Distinguish document checks and diagnostics from source
     acceptance. Keep the original failures and terms decisions.
+  - [x] Reconcile the [additional preflights](../../verification/reconciliation-20261229/README.md#tracks-21-and-22-source-checks)
+    through #333. Across 80 completed jobs, 11 passed and 69 failed.
+    Exclude two cancellations without jobs. No further input was admitted.
     See the [receiving record](../../verification/track21-input-evidence-20261228/README.md#were-all-source-attempts-counted).
   - [!] Locate Measuring Broadband Australia metadata through a
     [fixed catalogue check](../../../docs/archive-packet-checks.md#measuring-broadband-australia-catalogue).

@@ -3,7 +3,10 @@
 Status: **in_progress**. All fixtures in the software comparisons are
 synthetic. The [Track 21 and 22 inputs](../../stacked-prs.md) remain
 prerequisites for any application to actual areas. No study is admitted
-by the presence of a working example.
+by the presence of a working example. The
+[29 December review](../../verification/reconciliation-20261229/README.md#tracks-23-and-25-research-limits)
+links the synthetic sensitivity controls to the continuing source and
+inference requirements.
 
 ## Slice 1 — `TRACK-23-PR-1`: `BYM2` Spatial Smoothing & Equity Decomposition
 

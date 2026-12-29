@@ -46,6 +46,11 @@ class FrontierRoadmapTests(unittest.TestCase):
                 ]
                 self.assertEqual(len(parts), owner["planned_pr_count"])
                 self.assertCountEqual(record["pr_ids"], [p["id"] for p in parts])
+                # One actionable entry per open package, including planned work.
+                todo = [part["id"] for part in parts if part["status"] != "completed"]
+                actions = [line.split(maxsplit=1) for line in owner["remaining_work"]]
+                self.assertTrue(all(len(action) == 2 for action in actions))
+                self.assertCountEqual([action[0] for action in actions], todo)
                 self.assertIn(f"- [{INDICATORS[status]}] **{track} —", registry)
                 for state, field in SLICE_FIELDS.items():
                     self.assertCountEqual(
@@ -63,10 +68,13 @@ class FrontierRoadmapTests(unittest.TestCase):
                         row.split("|")[4].strip(),
                         "^" + re.escape(part["status"]) + r"\b",
                     )
-                    if part["status"] == "completed":
-                        ref = part["verification"]
-                        self.assertIsInstance(ref, str)
-                        self.assertTrue((BASE / ref).is_file(), ref)
+                    if part["status"] == "new":
+                        continue
+                    ref = part["verification"]
+                    self.assertIsInstance(ref, str)
+                    evidence = BASE / ref
+                    self.assertTrue(evidence.resolve().is_relative_to(BASE.resolve()))
+                    self.assertTrue(evidence.is_file(), ref)
 
 
     def test_decision_portfolio_binds_protocols_and_retains_all_scientific_holds(self):

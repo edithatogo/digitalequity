@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "in_progress",
   "created_at": "2026-12-23",
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "description": "Add BYM2 spatial hierarchical Bayes smoothing and equity decompositions (SII/RII, Kakwani, Oaxaca-Blinder/Kitagawa), continuous-dose staggered DiD with spatial spillovers and HonestDiD/Manski bounds, and N-k network percolation plus dynamic/minimax-regret VOI linking paignia to voiage.",
   "repositories": [
     "."
@@ -37,5 +37,9 @@
   ],
   "completed_slices": [],
   "blocked_slices": [],
-  "remaining_work": []
+  "remaining_work": [
+    "TRACK-23-PR-1 Admit geographic support and population inputs, reconcile boundaries and complete governance and disclosure review before applying the spatial models.",
+    "TRACK-23-PR-2 Verify service reliance, shutdown timing, outcomes and comparison support under Track 11 before estimating effects.",
+    "TRACK-23-PR-3 Verify event histories, network dependencies and reliability inputs before applying the synthetic decision models."
+  ]
 }

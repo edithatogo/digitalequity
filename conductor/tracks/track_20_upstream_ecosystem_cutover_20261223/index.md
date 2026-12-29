@@ -24,8 +24,11 @@ test household composition, and exercise perturbation and fitting.
 The [clock and sensitivity record](../../verification/track20-clocks-and-sets-20261228/README.md)
 checks competing event times, holes in conditional confidence sets
 and the 20 local provider manifest schemas.
-Causal and economic admission remain on hold. The providers differ on
-integer allocation and interval construction. Keep the local references.
+Causal and economic admission remain on hold. The
+[Populate #22 comparison](../../verification/reconciliation-20261229/README.md#track-20-provider-comparison)
+matched the five synthetic panels. The close remainders in a separate
+control gave different allocations. Keep the local allocation and
+interval references pending full parity.
 Slice 4 has a [local publication comparison](../../verification/track20-publication-20261226/README.md).
 There is no accepted upstream release. Keep both Australian modules.
 

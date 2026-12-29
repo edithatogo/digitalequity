@@ -2721,13 +2721,15 @@
       "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
       "verification": "docs/repository-maintenance.md",
-      "acceptance_note": "Two generated callers, 12 jobs and five shared components verified on the feature revision. The Codecov mapping passed on main. Recheck adoption, community defaults and effective rules on the receiving revision and observe scheduled execution. The three producer tests have passing evidence. All 22 diagnostics were resolved. The pinned head has two cancelled engine cases with passes on adjacent revisions only. No receiving deployment inferred.",
+      "acceptance_note": "The owner reconciled the bypass list and the licence policy. The adopted producer passed the 28 December manual standards run. The maintenance preview validated a patch without publishing it. Original weekly schedules, community decisions and controller commissioning remain separate.",
       "runtime_review": "verification/continuation-20261219/shared-runtime.json",
       "followup_evidence": [
         "verification/followup-20261219/runtime.json",
         "verification/followup-20261219/producer-tests.json",
         "verification/followup-20261219/spelling.json",
-        "verification/followup-20261219/receiving.json"
+        "verification/followup-20261219/receiving.json",
+        "verification/maintenance-20261228/privacy-track15-source-adoption.json",
+        "verification/reconciliation-20261229/record.json"
       ]
     },
     {
@@ -3010,8 +3012,11 @@
       "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
       "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
-      "verification": null,
-      "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing parity receipts in kairos, populate, mars-earth, and moderndid before Stage B retires frontier/kairos_populate_fnq_twin.py or frontier/quasi_experimental_frontier.py mirrors."
+      "verification": "verification/track20-ranges-20261228/README.md",
+      "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing parity receipts in kairos, populate, mars-earth, and moderndid before Stage B retires frontier/kairos_populate_fnq_twin.py or frontier/quasi_experimental_frontier.py mirrors.",
+      "followup_evidence": [
+        "verification/reconciliation-20261229/record.json"
+      ]
     },
     {
       "id": "TRACK-20-PR-4",
@@ -3047,8 +3052,8 @@
       "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
       "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
-      "verification": null,
-      "acceptance_note": "Consolidate five requirements-*.txt files with hash-locked offline wheel installs and align Python toolchain; admit dhe::logging CLI flags, conductor-cycle.yml, and test_frontier_roadmap.py via reviewed Track 15 update."
+      "verification": "verification/atlas-execution-20261226/README.md",
+      "acceptance_note": "The five dependency groups, offline wheel checks, CLI flags and frontier registry checks are in place. The controller workflow remains deferred under Track 15."
     },
     {
       "id": "TRACK-21-PR-2",
@@ -3068,7 +3073,10 @@
       "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
       "verification": "verification/public-replay-20261226/README.md",
-      "acceptance_note": "Execute real public AU archives outside Git with SHA-256 receipts, preserving TRACK-11 empirical holds (not_estimable) and CARE ILOC/IARE promotion holds."
+      "acceptance_note": "Execute real public AU archives outside Git with SHA-256 receipts, preserving TRACK-11 empirical holds (not_estimable) and CARE ILOC/IARE promotion holds.",
+      "followup_evidence": [
+        "verification/reconciliation-20261229/record.json"
+      ]
     },
     {
       "id": "TRACK-21-PR-3",
@@ -3104,7 +3112,7 @@
       "plan_path": "tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
       "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track22-radio-editions-20261227/README.md",
       "acceptance_note": "Public AU spectrum and 3G decommissioning snapshots plus Ookla CC BY-NC-SA 4.0 tiles quarantined behind the Platinum non-commercial licence gate; emails_sent = 0."
     },
     {
@@ -3123,7 +3131,10 @@
       "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
       "verification": "verification/public-replay-20261226/README.md",
-      "acceptance_note": "Public AU socioeconomic, digital-ability, workforce, and telehealth time-series tables preserving native geography and suppression rules. Healthdirect NHSD remains deferred behind its existing access gate in sources.md."
+      "acceptance_note": "Public AU socioeconomic, digital-ability, workforce, and telehealth time-series tables preserving native geography and suppression rules. Healthdirect NHSD remains deferred behind its existing access gate in sources.md.",
+      "followup_evidence": [
+        "verification/reconciliation-20261229/record.json"
+      ]
     },
     {
       "id": "TRACK-22-PR-3",
@@ -3142,7 +3153,7 @@
       "plan_path": "tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
       "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/source-preflights-20261228/README.md",
       "acceptance_note": "Public energy reliability, satellite flood extent, and ED/retrieval summaries grounding Cyclone Jasper twin calibration; emails_sent = 0."
     },
     {
@@ -3162,7 +3173,7 @@
       "plan_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
       "spec_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track23-spatial-20261228/README.md",
       "acceptance_note": "SA1->SA2->SA3->PHN hierarchical Bayes smoothing preserving complementary suppression without reconstruction, plus UOMO Paradox equity decompositions."
     },
     {
@@ -3183,7 +3194,7 @@
       "plan_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
       "spec_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track23-shutdown-20261228/README.md",
       "acceptance_note": "Oct 2024 3G shutdown RRL exposure analysis with spillover controls and Manski partial-ID bounds, strictly gated by TRACK-11 identification holds."
     },
     {
@@ -3203,7 +3214,7 @@
       "plan_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
       "spec_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track23-timing-20261228/README.md",
       "acceptance_note": "Cascading power/backhaul/MNHP-battery/road reliability plus multi-period EVSI and minimax-regret RDM linking paignia credal payoff hulls into voiage DCEA/VOI."
     },
     {

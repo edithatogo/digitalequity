@@ -181,7 +181,7 @@
     },
     {
       "path": "tools/historical_source.py",
-      "sha256": "a05dede8bcf3fe78303901b075d8dc6b33e99ec9073e77c09dcea53bfff8253e"
+      "sha256": "2ef3bd9f9db845bb5c1d7889627e5eed914a980791ff61b2b954ea108b0e7940"
     },
     {
       "path": "tools/indoor_fixture_raster.py",

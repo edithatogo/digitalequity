@@ -50,8 +50,11 @@ Status: **in_progress** (public-data-first, Australia-only).
   - [!] Recheck the [bounded SA2 IRSD example](../../../docs/archive-packet-checks.md#seifa-2021-sa2-example)
     from Track 00. The [two checks on main](../../verification/track22-seifa-sa2-20261227/README.md)
     received HTTP 503 for the required terms. Neither requested the
-    workbook. Preserve the separate SA3 terms edition and withhold
-    the comparison pending recovery of both registered SA2 inputs.
+    workbook. The [28 December series](../../verification/source-preflights-20261228/README.md)
+    and [further SA2 run on #332](../../verification/reconciliation-20261229/README.md#tracks-21-and-22-source-checks)
+    also stopped on HTTP 503 for the terms. Preserve the separate SA3
+    edition and withhold comparison until both registered SA2 inputs
+    are recovered.
   - [!] Recheck the [2024 ADII dashboard](../../../docs/adii-regional-replay.md)
     at its registered Queensland and Far North Queensland support.
     Two acquisitions matched the script. Page digests differed from

@@ -4,7 +4,7 @@
   "type": "infrastructure",
   "status": "in_progress",
   "created_at": "2026-12-23",
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-29",
   "description": "Consolidate Python packaging (pyproject.toml + uv.lock), admit dhe::logging CLI flags and standards workflows via Track 15, execute real TRACK-16 public Australian archives through Bronze->Silver->Gold outside Git, and wire dhe::tabular (polars-core/polars-arrow) plus live PMTiles/DuckDB-Wasm.",
   "repositories": [
     "."
@@ -39,5 +39,8 @@
     "TRACK-21-PR-3"
   ],
   "blocked_slices": [],
-  "remaining_work": []
+  "remaining_work": [
+    "TRACK-21-PR-1 Keep the controller workflow deferred until Track 15 qualifies controlled execution. Preserve the verified wheel set, CLI checks and isolated provider runtimes.",
+    "TRACK-21-PR-2 Recover the exact public inputs and terms in trusted Actions. Verify lineage, geographic support and each join before registering real outputs."
+  ]
 }

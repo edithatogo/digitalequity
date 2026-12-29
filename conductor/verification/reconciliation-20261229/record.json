@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "through": "886bbd0ab385da01d9c4ed2db2eb8cf5f118c509",
+  "date_utc": "2026-12-29",
+  "repository": "edithatogo/digitalequity",
+  "work_package": "TRACK-15-PR-5",
+  "received": [
+    {
+      "pr": 331,
+      "head": "c593d0f573d45f0ddad18ec16d015754cea880c3",
+      "merged": "eb65c0545250531d605f8c61a9c79dbbcc5980c5",
+      "tree": "97ee0dece60668c08fdf856fb6647536d02f1e45",
+      "merged_at": "2026-12-28T10:38:58Z",
+      "checks_passed": 17,
+      "checks_skipped": 12,
+      "required_passed_before_merge": 11
+    },
+    {
+      "pr": 332,
+      "head": "5a5a9c61e0f48a1f220999324739aa48ba7c0775",
+      "merged": "68e2e303bbf39cb179eb545bc86006f44e119c6b",
+      "tree": "717b7ca42acbc82acc8071f72ed3e1a77e83aaec",
+      "merged_at": "2026-12-28T11:11:26Z",
+      "checks_passed": 17,
+      "checks_skipped": 12,
+      "required_passed_before_merge": 11
+    },
+    {
+      "pr": 333,
+      "head": "4e55dd626f71d0b04878b1f041f5133d3831db86",
+      "merged": "886bbd0ab385da01d9c4ed2db2eb8cf5f118c509",
+      "tree": "6e354794d5b38b844bda836fa1eaeab4f9d33647",
+      "merged_at": "2026-12-28T12:16:46Z",
+      "checks_passed": 17,
+      "checks_skipped": 12,
+      "required_passed_before_merge": 11
+    }
+  ],
+  "software": [
+    {
+      "revision": "5b67f53ed7e1648e5e6ba3a61a35e9ccd8fd56bf",
+      "passed": 138,
+      "receipt_sha256": "5d53f626c458de40f2291c6f0557df7b94f8a80d1a8196eaeaa8be36696d859d"
+    },
+    {
+      "revision": "886bbd0ab385da01d9c4ed2db2eb8cf5f118c509",
+      "passed": 138,
+      "receipt_sha256": "0ffb96e84269f4237e07d205868454f14585a47bf61727a83af128313b9b631e"
+    }
+  ],
+  "branch_rule": {
+    "id": 30015852,
+    "enforcement": "active",
+    "updated_at": "2026-12-28T09:19:51.982Z",
+    "bypass_actors": [],
+    "required_checks": 11
+  },
+  "manual_standards": {
+    "run_id": 52285254276,
+    "revision": "68e2e303bbf39cb179eb545bc86006f44e119c6b",
+    "event": "workflow_dispatch",
+    "producer": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+    "artifact_id": 18046960953,
+    "archive_sha256": "3886149487adf89dd22d4255a7fb9bf687e41dd527b1a779905b29c367e8fdee",
+    "profile_sha256": "546e6ac8e0215f5e6b31e086b5dc9bdcdd950f67d6eb24597834731b9ebf41aa",
+    "jobs": {
+      "success": 16,
+      "skipped": 3
+    },
+    "expected_profile_skips": [
+      "codecov",
+      "dependency-review"
+    ],
+    "cycle_job": "skipped",
+    "unexpected_skips": [],
+    "preceding_cancelled_runs": [
+      52282732449,
+      52282778355
+    ]
+  },
+  "maintenance_candidate": {
+    "run_id": 52310806671,
+    "revision": "886bbd0ab385da01d9c4ed2db2eb8cf5f118c509",
+    "event": "workflow_dispatch",
+    "jobs": {
+      "success": 2,
+      "skipped": 3
+    },
+    "candidate": {
+      "artifact_id": 18055158761,
+      "archive_sha256": "2236fa64323236da3d78757163e34e27a57caedf90deab75c849a3112525b377"
+    },
+    "diagnostics": {
+      "artifact_id": 18055383672,
+      "archive_sha256": "001541e4689746595bac666c5daec4e77783eae715fa4f018c95599788966a9e"
+    },
+    "patch_sha256": "72f4a376a296303349b9f0de503363ff559cb1a98501544575c47cceb87ef90d",
+    "paths": [
+      "README.md"
+    ],
+    "branch_publication_job": "skipped",
+    "pull_request_job": "skipped"
+  },
+  "allocate": {
+    "repository": "edithatogo/populate",
+    "pr": 22,
+    "head": "a4b4a2975969849deabcf51e9aaf9ec9f9d3e89b",
+    "merged": "36e7d6f040c416b605e0179cc290486f03398ccf",
+    "tree": "370e25be914b44b35b17ed974889187aeac44844",
+    "stage_a_complete": false,
+    "mirrors_retired": false,
+    "synthetic_replay": {
+      "factors": [
+        [
+          220,
+          130,
+          1050,
+          400
+        ],
+        [
+          900,
+          300,
+          400,
+          100
+        ],
+        [
+          750,
+          450,
+          500
+        ]
+      ],
+      "totals": [
+        1,
+        48,
+        111,
+        500,
+        5209
+      ],
+      "matched_cells": 240,
+      "reference_sha256": "456c50a0c11b427c503157611f560e57e8d81f612745ff7cb8a9aadfdf2cb8c9",
+      "near_tie": {
+        "exact_weights": [
+          "499999999999999999/1000000000000000000",
+          "500000000000000001/1000000000000000000"
+        ],
+        "exact_counts": [
+          0,
+          1
+        ],
+        "binary64_counts": [
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "later_source_check": {
+    "artifact_id": 18043758708,
+    "archive_sha256": "a259778fda71eed538f370a5f86fd5174471dc468ab591a05b2342f39913010e",
+    "run_id": 52282783371,
+    "job_id": 161686900963,
+    "revision": "68e2e303bbf39cb179eb545bc86006f44e119c6b",
+    "source": "abs-seifa-sa2",
+    "receipt_sha256": "2078d427964661a81e1cff5616371ba79a4e8aaee4f7bf218e8c90bff5ea0c35",
+    "terms_http_status": 503,
+    "source_attempted": false,
+    "hub_bytes_uploaded": 0,
+    "status": "sa2_input_changed_or_unavailable"
+  },
+  "source_check_totals": {
+    "completed": 80,
+    "passed": 11,
+    "failed": 69,
+    "cancelled_without_jobs": 2
+  },
+  "limits": {
+    "natural_schedule_accepted": false,
+    "controller_enabled": false,
+    "additional_source_admission": false,
+    "clinical_effect_estimated": false,
+    "care_approval": false,
+    "publication_authorised": false
+  }
+}
