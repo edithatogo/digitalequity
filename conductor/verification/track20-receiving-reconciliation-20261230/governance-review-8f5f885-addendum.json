@@ -1,0 +1,180 @@
+{
+  "schema_version": "track20.manski.consumer.governance-review.v1",
+  "reviewer": "/root/provider_evidence_review",
+  "role": "independent governance, source identity and hosted evidence review",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 344,
+  "candidate_revision": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+  "candidate_tree": "7a1db6f118179781445d08f8fa540aadfe2eec59",
+  "local_same_tree_revision": "5613803c4edf70bc3d54cf227fd7523d88fc4eff",
+  "stacked_baseline_revision": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+  "disposition": "PASS_FOR_FROZEN_GOVERNANCE_AND_REVIEWED_NATIVE_EVIDENCE",
+  "material_findings": [],
+  "scope": "Eight integration paths relative to the frozen publication V8 baseline, preserved two-file consumer history, exact source/lock/runtime bindings, explicit verification inventory and installed native workflow, plus actual retained archive/receipt governance. This review does not replace the third independent native reproducibility review or confer protected receiving.",
+  "bounded_native_profile_executed": true,
+  "upstream_received": false,
+  "downstream_received": false,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "implementation_review": [
+    "All eight remote changed blobs and the whole local/remote tree match. Seven exact prior/current source-forward bindings were independently checked; the two new files correctly have null prior bindings.",
+    "The publication V8 source-forward record is unchanged. Root remains the sole writer of shared integration paths; this reviewer changed only its own evidence records.",
+    "The estimator profile explicitly registers test_track20_manski.py with its existing locked dependency prerequisite. Workflow triggers, permitted artifact inventory, selected-Python checks, exact test/source inventories and continuation readers explicitly include the new capability.",
+    "The Opengrep reviewed-findings document changes only the exact tools/verify.py inventory digest. Independent whole-document comparison after that one expected substitution confirms finding entries and rules are unchanged.",
+    "The new workflow pins provider5c85795/tree2106adb and both lock digests, checks source cleanliness, uses non-editable frozen installation, and separates consumer Python3.15.1/PyArrow27 from provider Python3.15.2/PyArrow26.0.1. Both use Polars2.2.0; the provider checks jsonschema4.26.0.",
+    "The job uses the installed public Arrow/Polars API, real compiled-extension checks and exact source/build metadata. It retains logs and incomplete evidence, indexes exact bytes, refuses hidden/symlink evidence and pre-existing root indices, and uses a trusted run/attempt upload path independent of initialization environment publication.",
+    "Upstream-received, StageA and StageB states are separate from a passing candidate replay. Source and runtime receipts retain false upstream_received, stage_a_complete, scientific_acceptance, publication_authorised and production_route_changed, with no retired implementation."
+  ],
+  "historical_controls_and_methods": {
+    "original_control_function_preserved_except_name": true,
+    "controls_v1": {
+      "cases": 81,
+      "sha256": "0903c8a8753a07e3bbdb1f26471d6091f58929356d4f04fb904f8c0024f66570"
+    },
+    "controls_v2": {
+      "cases": 82,
+      "sha256": "25a3c90d4e7200568297c29fc7f6400890eab836609a2ccada5cbbb6114e1e11"
+    },
+    "resolved_in_reviewed_source": [
+      {
+        "id": "MANSKI-CONSUMER-METHODS-OBS-001",
+        "resolution": "The additional valid-input control retains the positive exact interval [0,5e-325], while the local binary64 reporting function correctly refuses underflow."
+      },
+      {
+        "id": "MANSKI-CONSUMER-METHODS-002",
+        "resolution": "The normal-return path rejects nonzero exact oracle outputs that would collapse to binary64 zero; spurious underflow and unrelated failures also remain refusals."
+      }
+    ],
+    "methods_review": "evidence/manski-consumer/methods-review-8f5f885-addendum.json",
+    "methods_review_sha256": "7ba8098a6c29341a0eed28db2455b8e31d2aa272acbc84b2a68ca7946a32a0d0",
+    "full_oracle_suite_rerun_by_this_reviewer": false,
+    "numeric_contract_limits": "Exact rational bounds, local shortest-decimal input policy, local binary64 reporting refusal, true zero singleton and incompatible empty set remain distinct. No tolerance or zero coercion was introduced."
+  },
+  "actual_hosted_native": {
+    "run_id": 52775007343,
+    "job_id": 163349178526,
+    "head": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+    "conclusion": "success",
+    "api_success_independently_observed": true,
+    "artifact_id": 18252725504,
+    "archive": "evidence/manski-consumer/manski-8f5f885-native.zip",
+    "archive_bytes": 177101,
+    "archive_sha256": "c75342d684448e049bd413ad83942b859f00f7ccfa45242b96f9623e44ee2425",
+    "downloaded_by": "root receiving integrator",
+    "second_download_by_reviewer": false,
+    "large_extraction_by_reviewer": false,
+    "index_sha256": "5baa09d804fa1801c0fc4e0e7136523502ed7bc2d41ae0037c9be60bac207167",
+    "receipt_sha256": "c4cfb9f6584b1eeab01c7c32c21c1be1bc883c959e87c405d91135496a1d0941",
+    "indexed_files_verified": 24,
+    "archive_files_including_index": 25,
+    "missing_indexed_files": [],
+    "unindexed_files_other_than_root_index": [],
+    "all_indexed_sizes_and_digests_recomputed": true,
+    "actual_case_records": 94,
+    "actual_native_calls": 188,
+    "actual_returned_cases": 83,
+    "actual_refused_cases": 11,
+    "API_paths": [
+      "arrow",
+      "polars"
+    ],
+    "per_case_native_call_count_checked": true,
+    "both_API_returned_payloads_equal": true,
+    "recorded_independent_boundary_decodes": 9,
+    "recorded_independent_parameter_decodes": 94,
+    "installed_python_source_digests_checked_against_provider_sources": 191,
+    "provider_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+    "provider_tree": "2106adb7e408d008068310e39469facbeaf18fc0",
+    "provider_native_library_sha256_recorded": "0005287857fe15643c683e3ac3f0a166efc1be7fbf7ed69c85799434c41926a8",
+    "provider_build_id": "11aed8140009c986cf66bd0575cedf36c6b9b6fe603e595f57f689faef7f8492",
+    "provider_source_state_sha256": "92ed0053cd4e70e7974e514cca23733e445b5e04069776a6a73595abdf2910de",
+    "native_library_bytes_rehashed_by_reviewer": false,
+    "aggregate_output_digest_independently_recomputed": "05bc49cf91cd429bb45d11f977679b4c5f4b5047ac9b95b8eb7169ac3e0ab20f",
+    "individual_returned_content_digests_independently_recomputed": true,
+    "six_packet_file_and_IPC_byte_digests_checked": true,
+    "packet_bodies_independently_decoded_by_this_governance_reviewer": false,
+    "native_provider_or_numerical_oracle_reexecuted_by_reviewer": false
+  },
+  "actual_semantic_and_governance_checks": {
+    "all_returned_outcome_units_match_requests": true,
+    "all_returned_support_treatment_share_missingness_and_assumptions_match_requests": true,
+    "all_returned_exact_provider_method_precision_and_epistemic_class_checked": true,
+    "all_returned_provider_revision_tree_dirty_state_source_state_and_build_identity_match": true,
+    "scientific_limitations_retained": true,
+    "suppressed_coerced_to_zero_false": true,
+    "protected_request_refused_without_numerical_output": true,
+    "caller_hold_false_preserved_in_its_separate_case": true,
+    "overall_synthetic_profile_hold_retained": true,
+    "actual_underflow_case_keeps_exact_positive_5e_minus_325": true,
+    "actual_zero_singleton_keeps_zero_without_incompatibility": true,
+    "incompatible_tightened_bounds_and_width_remain_null": true,
+    "local_policy_case_counts": {
+      "equal_after_single_binary64_reporting_conversion": 74,
+      "local_raises_upstream_returns_null_incompatibility": 5,
+      "outside_local_shortest_decimal_input_policy": 3,
+      "local_refuses_binary64_output_underflow_exact_provider_retains_positive_width": 1,
+      "documented_native_input_refusal": 11
+    },
+    "publication_authority_granted": false,
+    "empirical_scientific_acceptance_claimed": false
+  },
+  "evidence_history": {
+    "original_missing_installed_provider_preflight_preserved": true,
+    "original_75d32a0_governance_review_preserved": true,
+    "both_historical_methods_findings_and_receipts_preserved": true,
+    "first_workflow_and_continuation_preflight_failures_preserved": true,
+    "second_workflow_selector_failure_preserved": true,
+    "corrected_source_profiles_retained": {
+      "workflow_tests": 110,
+      "continuation_tests": 67,
+      "oracle_exchange_tests": 11
+    },
+    "historical_source_forward_executed_native_calls_zero_not_rewritten": "The frozen source-forward was written before hosted execution. This review is the separate actual-execution addendum; the historical planning record remains unchanged.",
+    "reviewer_probe_failure_preserved": "The initial aggregate-digest probe used UTF8 JSON serialization for the transport hash and failed. Inspection confirmed provider_ipc.encode uses ASCII escaping, while the inner provider JCS digest uses UTF8. The corrected independent calculations pass; this review did not change source or archive bytes."
+  },
+  "protected_receiving": {
+    "publication_stack_dependency": {
+      "repository": "edithatogo/digitalequity",
+      "pull_request": 339,
+      "head": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+      "merged_at_observation": false
+    },
+    "upstream_dependency": {
+      "repository": "edithatogo/voiage",
+      "pull_request": 1499,
+      "head": "5c85795843f36910cd7a085a8e252ad96174afa2",
+      "merged_at_observation": false
+    },
+    "candidate_PR344_draft": true,
+    "all_required_checks_or_final_panel_complete_claimed": false,
+    "remaining_evidence": [
+      "Complete the third independent native reproducibility review, including packet-body decoding and numerical comparisons on the retained exact-head artifact.",
+      "Receive the qualified privacy producer/consumer dependency and protected Voiage upstream merge. Bind the actual merged provider revision through a versioned provenance/qualification record before downstream receiving.",
+      "Receive the stacked publication prerequisite PR339 before protected receiving of PR344; complete applicable current downstream required checks and final panel.",
+      "Record actual upstream/downstream acceptance and rollback evidence before StageA completion. Any production replacement remains a separate StageB decision with full application-context equivalence."
+    ]
+  },
+  "evidence": [
+    {
+      "path": "evidence/manski-consumer/governance-source-probe-8f5f885.json",
+      "bytes": 4576,
+      "sha256": "45de2322181746ec677e3545d4d43b758e5b3477de8aed805fbfcea780eaeaec"
+    },
+    {
+      "path": "evidence/manski-consumer/governance-archive-probe-8f5f885.json",
+      "bytes": 6025,
+      "sha256": "eea988ccef11407560cb1e8cd94e6a500412f0cce1635fa88b32a4601b76c7bc"
+    },
+    {
+      "path": "evidence/manski-consumer/governance-remote-probe-8f5f885.json",
+      "bytes": 2037,
+      "sha256": "d69b0cc1f4bc04fadddc8bfdd7609a01b7bc884d4f6ca7495f009357ff7058b6"
+    }
+  ],
+  "source_modified_by_reviewer": false,
+  "shared_registers_modified": false,
+  "remote_mutations": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "production_implementations_retired": []
+}

@@ -51,11 +51,25 @@ qualification artifact rather than being copied into this summary.
 
 The provider is Voiage `5c85795843f36910cd7a085a8e252ad96174afa2` from
 [upstream PR #1499](https://github.com/edithatogo/voiage/pull/1499).
-Its upstream protected receiving and the remaining consumer panel are
-separate gates. PR344 follows PR339; the upstream provider must be received
+Its upstream protected receiving remains open. The three independent
+methods, governance and reproducibility reviews now pass; the
+[panel receipt](./manski-receiving-panel-8f5f885.json) records their scopes
+and exact evidence identities. PR344 follows PR339; the upstream provider must be received
 before this consumer. Exact-rational bounds, incompatible assumptions,
 true zero and binary64 reporting underflow remain distinct. No units,
 missingness, protected status or publication authority are inferred.
+
+## EVPI regression correction and failed full qualification
+
+Voiage PR1500 at `80689a1a4c14a815c6a02d373dbe957ad1eb10fd` passed
+Operational Assurance with 6,598 tests and full changed-line/branch coverage.
+The separate [full-tox failure receipt](./evpi-full-tox-failure-80689a1-v1.json)
+preserves run 52776590285: fourteen of fifteen default environments pass;
+`typecheck` fails on six pre-existing `typer.Option(min=1)` deprecation
+diagnostics after resolving Typer 0.33.0. A scoped compatibility correction
+is in progress. That failure is not a numerical comparison failure, and
+full qualification remains incomplete. The 1,257 independent finite-input
+controls retain 1,241 exact and sixteen one-ULP results.
 
 ## Exact privacy handoffs to the existing central writer
 
@@ -104,3 +118,9 @@ Existing Stage B1/B2 accepted providers retain their original qualified scope;
 the independently demonstrated EVPI common-offset regression is a separate
 open correction. Synthetic comparisons establish software behavior, not
 empirical scientific findings or permission to release research.
+
+## Capability and provider revision matrix
+
+The [versioned matrix](./provider-revisions-v1.json) separates received bounded
+capabilities from unreceived candidates and remaining production migrations.
+Its status does not expand any historical qualification domain.

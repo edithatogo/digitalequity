@@ -27,10 +27,21 @@ and the 20 local provider manifest schemas.
 Causal and economic admission remain on hold. The
 [Populate #22 comparison](../../verification/reconciliation-20261229/README.md#track-20-provider-comparison)
 matched the five synthetic panels. The close remainders in a separate
-control gave different allocations. Keep the local allocation and
-interval references pending full parity.
-Slice 4 has a [local publication comparison](../../verification/track20-publication-20261226/README.md).
-There is no accepted upstream release. Keep both Australian modules.
+control gave different allocations. The separate exact-rational contract and
+bounded MARS prediction/null-score exchange are now qualified and received in
+[PR341](https://github.com/edithatogo/digitalequity/pull/341) at
+`9832498c4a1b7f4b6bca73b4e23f486be29e34b5`. Keep unbounded local allocation,
+distinct fitting policies and interval controls until their own Stage B gates pass.
+
+Slice 4's generic package is in `packages/epistemic-publication` in this
+repository. PR339 has passing native qualification and three independent
+reviews; its required privacy check still prevents protected receiving.
+[Current receiving evidence](../../verification/track20-receiving-reconciliation-20261230/README.md)
+records the exact identities, complete archive and central privacy handoffs.
+Both Australian production modules remain in place. Shared Manski consumer
+native qualification passed in PR344, but upstream receiving and the remaining
+panel are separate. The demonstrated EVPI regression and additional Kairos
+stateful/payload requirements remain open in the plan.
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)

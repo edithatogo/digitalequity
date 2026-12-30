@@ -137,15 +137,21 @@ fourth Rust tier in `src/medallion.rs` yet).
   `populate`, `mars`, `moderndid`, and a shared epistemic publication crate).
   Current capabilities are removed only after upstream merge, pinned SHA, and
   passing parity receipt (Stage A). The
-  [allocation comparison](./verification/reconciliation-20261229/README.md#track-20-provider-comparison)
-  retains the local reference after Populate #22.
+  [historical allocation comparison](./verification/reconciliation-20261229/README.md#track-20-provider-comparison)
+  retains the original Populate #22 near-tie difference. The separate exact
+  allocation and bounded MARS prediction/null-score exchanges were received
+  in PR341; [current receiving evidence](./verification/track20-receiving-reconciliation-20261230/README.md)
+  records exact revisions, native results and remaining gates.
   [Six routes](./verification/track20-stage-b1/README.md) use Dapane
   and Voiage by default. All six retain their scientific holds.
   The [three diffusion scenarios and two games](./verification/track20-stage-b2/README.md)
   use Innovate, Paignia and the pinned UOGTO core. Retain the historical
   reference files as test controls. No ontology entailment is claimed.
-  The [publication prototype](./verification/track20-publication-20261226/README.md)
-  has a local comparison only. Stage A remains open.
+  The [historical publication prototype](./verification/track20-publication-20261226/README.md)
+  is preserved. Its generic package successor in PR339 has native qualification
+  and a passing panel; required privacy admission and protected receiving remain
+  open. Shared Manski, the EVPI correction, additional Kairos bindings and Stage B
+  production replays remain explicit requirements.
 - [~] **TRACK-21 — Rust-first runtime convergence,
   packaging, and real public-data execution** —
   [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).

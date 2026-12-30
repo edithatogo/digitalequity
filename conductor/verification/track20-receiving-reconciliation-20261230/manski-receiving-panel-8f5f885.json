@@ -1,0 +1,193 @@
+{
+  "schema_version": "track20.manski.consumer.panel.v1",
+  "client_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 344,
+  "candidate_revision": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+  "candidate_tree": "7a1db6f118179781445d08f8fa540aadfe2eec59",
+  "stacked_publication_prerequisite": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+  "provider_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+  "provider_tree": "2106adb7e408d008068310e39469facbeaf18fc0",
+  "assembler": "/root receiving integrator; source author, not an independent reviewer",
+  "disposition": "PASS_FOR_BOUNDED_NATIVE_QUALIFICATION_AND_REVIEWED_SOURCE",
+  "reviews": [
+    {
+      "reviewer": "/root/publication_provider",
+      "role": "independent_methods",
+      "file": "methods-review-8f5f885-addendum.json",
+      "sha256": "7ba8098a6c29341a0eed28db2455b8e31d2aa272acbc84b2a68ca7946a32a0d0",
+      "disposition": "PASS",
+      "scope": "Independent methods and qualification-design review of the corrected two-file Manski consumer and its explicit integration above the unchanged stacked publication baseline. This approves the reviewed source/preflight scope, not completed installed native qualification or protected receiving.",
+      "candidate_authored_by_reviewer": false
+    },
+    {
+      "reviewer": "/root/provider_evidence_review",
+      "role": "independent governance, source identity and hosted evidence review",
+      "file": "governance-review-8f5f885-addendum.json",
+      "sha256": "e763d74aca942572ed6fa5da7e0472b1c292c8e87e53dbf55a8284cc872b89d5",
+      "disposition": "PASS_FOR_FROZEN_GOVERNANCE_AND_REVIEWED_NATIVE_EVIDENCE",
+      "scope": "Eight integration paths relative to the frozen publication V8 baseline, preserved two-file consumer history, exact source/lock/runtime bindings, explicit verification inventory and installed native workflow, plus actual retained archive/receipt governance. This review does not replace the third independent native reproducibility review or confer protected receiving.",
+      "candidate_authored_by_reviewer": false
+    },
+    {
+      "reviewer": "/root/manski_repro_review",
+      "role": "independent_reproducibility_and_integration",
+      "file": "repro-review-8f5f885.json",
+      "sha256": "392dc927e8923e81137b5c67064133bcc9bca79afd34177431453e90776bf4a3",
+      "disposition": "PASS",
+      "scope": "Exact-candidate source integration, retained installed native qualification and independent archive/typed/numerical provenance review. This pass does not grant upstream or downstream receiving or complete Stage A.",
+      "candidate_authored_by_reviewer": false
+    }
+  ],
+  "independent_reviewers": 3,
+  "independent_panel_complete": true,
+  "native_artifact": {
+    "id": 18252725504,
+    "name": "track20-manski-52775007343-1",
+    "run_id": 52775007343,
+    "job_id": 163349178526,
+    "head_revision": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+    "job_conclusion": "success",
+    "run_conclusion": "success",
+    "sha256": "c75342d684448e049bd413ad83942b859f00f7ccfa45242b96f9623e44ee2425",
+    "bytes": 177101,
+    "zip_entries": 25,
+    "indexed_files": 24,
+    "qualification_receipt_sha256": "c4cfb9f6584b1eeab01c7c32c21c1be1bc883c959e87c405d91135496a1d0941",
+    "missing_files": [],
+    "unindexed_evidence_files": [],
+    "duplicate_paths": []
+  },
+  "verified_counts": {
+    "native_calls": 188,
+    "api_calls": 188,
+    "returned_results_across_both_apis": 166,
+    "numerical_cases": 83,
+    "feasible_cases": 78,
+    "incompatible_assumption_cases": 5,
+    "refused_cases": 11,
+    "refusal_results_across_both_apis": 22,
+    "hosted_independent_boundary_decodes": 9,
+    "hosted_independent_parameter_decodes": 94,
+    "reviewer_retained_packet_decodes_pyarrow": 6,
+    "reviewer_additional_native_polars_request_decodes": 3,
+    "reviewer_reconstructed_parameter_decodes": 94,
+    "installed_python_source_files": 191,
+    "independent_result_schema_and_digest_comparisons": 166,
+    "direct_local_production_edge_checks": 3
+  },
+  "numerical_comparison": {
+    "method": "Independent exact interval algebra and feasible endpoint witnesses; no provider numerical function or qualification oracle imported.",
+    "tolerance_used": false,
+    "discrepancies": [],
+    "result_status_counts": {
+      "feasible": 78,
+      "incompatible_assumptions": 5
+    },
+    "assumption_counts": [
+      {
+        "mtr": null,
+        "mts": false,
+        "count": 14
+      },
+      {
+        "mtr": null,
+        "mts": true,
+        "count": 13
+      },
+      {
+        "mtr": "nonnegative",
+        "mts": false,
+        "count": 12
+      },
+      {
+        "mtr": "nonnegative",
+        "mts": true,
+        "count": 20
+      },
+      {
+        "mtr": "nonpositive",
+        "mts": false,
+        "count": 12
+      },
+      {
+        "mtr": "nonpositive",
+        "mts": true,
+        "count": 12
+      }
+    ],
+    "distinct_local_contract_outcomes": {
+      "equal_after_single_binary64_reporting_conversion": 74,
+      "local_raises_upstream_returns_null_incompatibility": 5,
+      "outside_local_shortest_decimal_input_policy": 3,
+      "local_refuses_binary64_output_underflow_exact_provider_retains_positive_width": 1,
+      "documented_native_input_refusal": 11
+    },
+    "preserved_v1_controls": {
+      "count": 81,
+      "sha256": "0903c8a8753a07e3bbdb1f26471d6091f58929356d4f04fb904f8c0024f66570"
+    },
+    "versioned_v2_controls": {
+      "count": 82,
+      "sha256": "25a3c90d4e7200568297c29fc7f6400890eab836609a2ccada5cbbb6114e1e11"
+    },
+    "outputs_sha256": "05bc49cf91cd429bb45d11f977679b4c5f4b5047ac9b95b8eb7169ac3e0ab20f",
+    "focused_local_checks": [
+      {
+        "case": "zero-singleton",
+        "status": "true_zero_returned",
+        "tightened_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "near-incompatible",
+        "status": "expected_refusal",
+        "message": "assumptions are mutually incompatible (lb > ub)"
+      },
+      {
+        "case": "binary64-output-underflow",
+        "status": "expected_refusal",
+        "message": "sensitivity result underflow"
+      }
+    ],
+    "reporting_underflow": {
+      "exact_tightened_interval": [
+        "0",
+        "5e-325"
+      ],
+      "exact_width_positive": true,
+      "binary64_width": 0.0,
+      "local_status": "expected ValueError: sensitivity result underflow",
+      "native_status": "feasible exact rational interval; positive width preserved"
+    },
+    "remaining_semantic_differences": [
+      "The exact upstream contract admits rational inputs outside the local shortest-decimal input policy; three controls intentionally preserve that distinction.",
+      "Five incompatible treatment-assumption cases return explicit null bounds upstream and raise the documented local error.",
+      "The local binary64 reporting contract refuses positive output underflow that the exact upstream contract can represent."
+    ]
+  },
+  "limitations": [
+    "No author worktree, production code, scanner, registry, workflow or remote state was modified. The archive was not downloaded again.",
+    "The reviewer inspected the actual hosted native execution and its retained packets. The provider binary was not rebuilt or reexecuted locally; the independent numerical and typed comparisons operated on the retained evidence.",
+    "This archive records the installed native-library SHA-256 rather than retaining the wheel or shared-library bytes. Source/build identity and observed execution are verified through authenticated source, the guarded exact worker, the hosted job and its archive; standalone binary replay from this ZIP alone is not claimed.",
+    "The94 parameter streams inside the hosted worker are transient. Their execution counts are substantiated by the exact guarded source and retained replies; the reviewer separately reconstructed and decoded all94 request tables.",
+    "Qualification is bounded to these synthetic inputs, six assumption sets and declared exact-rational method. It does not establish empirical treatment identification, disclosure safety, general model validation or publication rights.",
+    "Source equivalence is bounded to the eight-path Manski delta above publicationPR339. The separately reviewed publication implementation was not requalified here.",
+    "The complete native job pass is not a declaration that every downstream protection gate passes or that either upstream prerequisite has been received."
+  ],
+  "remaining_requirements": [
+    "Receive upstream Voiage PR1499 through its current protections and bind the exact merged provider revision with a reviewed provenance addendum.",
+    "Receive stacked publication PR339 and complete the current downstream protection gates, including privacy and evidence.",
+    "Perform separately reviewed accepted-domain application routing and rollback before any Stage B retirement."
+  ],
+  "upstream_received": false,
+  "downstream_received": false,
+  "stage_a_complete": false,
+  "stage_b_complete": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "production_implementations_retired": []
+}

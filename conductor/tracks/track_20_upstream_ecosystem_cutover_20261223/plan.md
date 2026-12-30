@@ -188,11 +188,16 @@ passing interop parity receipt verified).
     exact `[0, 1]` and binary64 `[1, 0]` near-tie results, and the prior
     offline-cache failure. The native binding passed 1,034 comparisons
     and 14 refusals; an independent integer oracle reproduced its digest.
-  - [~] Receive the [exact allocation exchange](../../../docs/exact-populate-allocation.md)
-    through linked Arrow manifests and independent Polars decoding. Require
-    the merged provider, actual native result, current source bindings and
-    protected consumer receiving before changing the production allocator.
-    Preserve the separate cohort/TRS pin and exact local fitting policy.
+  - [x] Receive the [exact allocation exchange](../../../docs/exact-populate-allocation.md)
+    through linked Arrow manifests and independent Polars decoding in
+    [PR #341](https://github.com/edithatogo/digitalequity/pull/341), received at
+    `9832498c4a1b7f4b6bca73b4e23f486be29e34b5`. The 267 controls passed
+    534 native calls, 1,068 independent message decodes and six refusals.
+    All eleven required checks and the three-role panel passed. Preserve
+    the separate cohort/TRS pin and exact local fitting policy. This
+    bounded exchange does not narrow unbounded local inputs or retire
+    the production allocator; the [receiving receipt](../../verification/track20-receiving-reconciliation-20261230/protected-receiving-9832498.json)
+    keeps that Stage B decision open.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md)
     and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
@@ -228,10 +233,14 @@ passing interop parity receipt verified).
     per-term scores through model import/export. The three-role panel,
     native Python matrix and all 16 binding jobs passed. Keep the recorded
     skips, expected failures and unrelated welcome-workflow startup failure.
-  - [~] Qualify that merged MARS revision through the existing three consumer
-    exchanges. Require null-score identity instead of the historical
-    null-to-zero accommodation. Preserve the original grouped-fit control,
-    historical receipts, empirical holds and distinct fitting policies.
+  - [x] Qualify that merged MARS revision through the existing three consumer
+    exchanges and receive it in PR #341. The 88 native calls cover 80
+    model specifications and 16,080 predictions; the maximum absolute
+    difference is `2.689046148265808e-13`. Null scores retain their
+    identity. Preserve the original grouped-fit control, historical
+    receipts, empirical holds and distinct fitting policies. Five Python
+    synthetic fits remain separate from compiled native fitting, for
+    which this receiving evidence records zero fits.
   Compare the
   [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with
   exact enumerations
@@ -277,8 +286,15 @@ passing interop parity receipt verified).
     and both review rounds.
     Recheck all four historical reference hashes, including the old
     Voiage dependency. Preserve the hold on all structural passes.
-  - [ ] Receive the upstream package, pin the reviewed revision and
-    repeat the comparison in the receiving environment.
+  - [~] Receive the canonical generic package under
+    `packages/epistemic-publication` in the existing Digital Equity repository.
+    [PR #339](https://github.com/edithatogo/digitalequity/pull/339) at
+    `f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29` has three passing independent
+    reviews and a verified native archive: 3,032 comparisons, 52 refusals,
+    ten independent IPC decodes and no missing indexed file. The
+    [panel receipt](../../verification/track20-receiving-reconciliation-20261230/publication-panel-f9c84ce.json)
+    retains the separate privacy/protected-receiving gate. Normal application
+    provisioning and Australian consumer delegation follow accepted Stage A.
 - [ ] **Stage B (gated on Stage A):** Consume the upstream crate and slim
   `frontier/epistemic_figures.py` and `frontier/australian_atlas.py` to
   AU-specific data bindings.
@@ -300,3 +316,56 @@ route exact nonsecret/synthetic finding evidence to the operational automation
 and Repository Standards owner. Trusted scanner admission remains their
 implementation responsibility. No privacy gate, scientific hold or production
 implementation is retired by this receiving correction.
+
+
+### Receiving reconciliation V4 — 30 December 2026
+
+[Receiving evidence](../../verification/track20-receiving-reconciliation-20261230/README.md)
+records protected PR341 delivery and completed-branch pruning. The original
+V3 failures and reviews above remain historical evidence. The current upstream
+and consumer revisions are recorded separately; no production mirror is
+retired by this reconciliation.
+
+- [~] Receive exact shared Manski bounds from Voiage PR1499 at
+  `5c85795843f36910cd7a085a8e252ad96174afa2`. Its declared fifteen-environment
+  full-tox gate passed. Digital Equity PR344 at
+  `8f5f8854435bbc0e4b3054a3615677e2d33dc136` passed 188 installed native
+  calls, 83 numerical cases and eleven refusals through Arrow/Polars.
+  The [native summary](../../verification/track20-receiving-reconciliation-20261230/manski-native-8f5f885-summary.json)
+  retains exact identities, output digests, true-zero versus reporting-underflow
+  behavior and all holds. The three independent consumer reviews now pass;
+  the [panel](../../verification/track20-receiving-reconciliation-20261230/manski-receiving-panel-8f5f885.json)
+  retains their bounded scopes. Receive the upstream provider before the
+  downstream candidate; do not infer Stage A from a passed job.
+- [~] Resolve the demonstrated Voiage common-offset EVPI regression through
+  upstream PR1500. Candidate `80689a1a4c14a815c6a02d373dbe957ad1eb10fd`
+  passed Operational Assurance with 6,598 tests and 100% changed-line/branch
+  coverage. The independent 1,257-control comparison retains 1,241 exact and
+  sixteen one-ULP results. Full-tox run 52776590285 failed only its typecheck
+  environment on six Typer 0.33.0 deprecation diagnostics; fourteen other
+  default environments passed. A scoped CLI compatibility correction and
+  fresh full qualification are required before protected receiving. Preserve
+  the [failed run](../../verification/track20-receiving-reconciliation-20261230/evpi-full-tox-failure-80689a1-v1.json), distinct runtime
+  profiles and narrower Blocker-Bounty refusal domain. Do not repeat unrelated
+  accepted provider qualifications.
+- [~] Qualify the additional Kairos stateful scheduler and occupancy contract
+  on current upstream main `a022f0be7380025b53a5f35933aa944ebfd11a76`.
+  PR554 freezes test/changelog candidate `9eeb9d19518f17896b42c7e6e6a28270645a15db`;
+  PR555 freezes additive binding `690ecd65f0785adb0681c030d94871a3bdb50ec8`.
+  Require the authoritative payload/dispatch identity and copied event-log
+  contract to pass native qualification and independent review before receiving
+  either successor or replacing the production scheduler.
+  Preserve the accepted 603 schedules, 3,840 clock cases and occupancy controls.
+- [!] Receive the exact reviewed privacy classification through the existing
+  Repository Standards PR805 writer. The [native V2 handoffs and independent
+  reviews](../../verification/track20-receiving-reconciliation-20261230/README.md#exact-privacy-handoffs-to-the-existing-central-writer)
+  contain publication's two checksum identities, Manski's four checksum
+  identities and EVPI's sixteen synthetic numeric spans. The failed gate is
+  preserved. A received producer, approved adoption handoff and fresh consumer
+  checks are required; this integrator does not write a competing registry.
+
+Generic publication ownership is within the existing repository; ModernDiD's
+actual owner is `jordandeklerk/moderndid`, not an `edithatogo` sibling. Its
+previously qualified bounded procedures remain distinct from conservative local
+intervals and the new shared Manski contract. Technical synthetic qualification
+supplies no empirical or publication authority.
