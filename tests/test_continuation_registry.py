@@ -1497,8 +1497,35 @@ class PublicReceiptTests(unittest.TestCase):
             live["current_source_sha256"][name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(successor[name], False)
+        kairos_path = BASE / "verification/track20-kairos-stateful-20261230/source-forward-v1.json"
+        self.assertTrue(kairos_path.is_file() and not kairos_path.is_symlink())
+        kairos = json.loads(kairos_path.read_bytes())
+        self.assertEqual(kairos["schema_version"], 1)
+        self.assertEqual(kairos["handoff_id"], "TRACK20-KAIROS-STATEFUL-SOURCE-20261230-V1")
+        self.assertEqual(kairos["prior_revision"], "9832498c4a1b7f4b6bca73b4e23f486be29e34b5")
+        self.assertEqual(kairos["preserved_receipts_sha256"], {
+            "conductor/verification/track20-upstream-receiving-20261230/source-forward-v3.json":
+            "bbd322829107e4d7bb994361b57fecac92aa2e104fa9ba5b713c0bc7ca02d476",
+            "conductor/verification/track20-kairos-stateful-20261230/source-integration-v1.json":
+            "1e23c2156a4ffadcd6ea787c6b9bfea2b234619180298fa86ab89a08d8862066",
+        })
+        self.check_current_files(BASE.parent, kairos["preserved_receipts_sha256"])
+        self.assertEqual(set(kairos["source_sha256"]), {
+            ".github/opengrep-reviewed-findings.json", "tools/verify.py",
+            ".github/workflows/track20-kairos-stateful-receiving.yml",
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+            "tests/verify_track20_kairos_stateful.py", "tests/test_track20_kairos_stateful.py",
+            "tests/interop/kairos_stateful.py", "tests/interop/kairos-stateful.schema.json",
+        })
+        for name, binding in kairos["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received", "upstream_received"):
+            self.assertIs(kairos[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
-                                             for name in expected | set(successor["source_sha256"])})
+                                             for name in expected | set(successor["source_sha256"])
+                                             | set(kairos["source_sha256"])})
         return live
 
     def check_squashed_edition(self, receipt, revision):
@@ -1863,6 +1890,9 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/temporal_routes.py", "tools/temporal_routes.sql",
             ".github/workflows/study01-support-replay.yml",
             ".github/workflows/outcomes-estimator.yml",
+            ".github/workflows/track20-kairos-stateful-receiving.yml",
+            "tests/verify_track20_kairos_stateful.py", "tests/test_track20_kairos_stateful.py",
+            "tests/interop/kairos_stateful.py", "tests/interop/kairos-stateful.schema.json",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
         self.assertFalse(evppi["independent_review_completed"])
@@ -2968,6 +2998,9 @@ class PublicReceiptTests(unittest.TestCase):
         exact_allocation = b'        checks.append(test("estimator", "test_track20_exact_allocation.py", ("estimator/python-dependencies",)))\n'
         self.assertEqual(current_driver.count(exact_allocation), 1)
         current_driver = current_driver.replace(exact_allocation, b"", 1)
+        kairos_stateful = b'        checks.append(test("estimator", "test_track20_kairos_stateful.py", ("estimator/python-dependencies",)))\n'
+        self.assertEqual(current_driver.count(kairos_stateful), 1)
+        current_driver = current_driver.replace(kairos_stateful, b"", 1)
         # Keep the exact additional offline suites and one CLI check. Check the previous driver
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
