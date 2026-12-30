@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "source_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "purpose": "Independent historical test controls; never an importable production dependency",
+  "controls": {
+    "frozen_epistemic_figures.py": {
+      "source_path": "frontier/epistemic_figures.py",
+      "source_sha256": "11a131c4e5513584521c3515375cfcde9034cd916f52bc56a489997f19488da5",
+      "frozen_sha256": "63c5c13accbba6f8100bea01ea6d884b06ed6c83e731fd973132ac5f45b686c7",
+      "selected_source_elements_sha256": {
+        "SLICE_ID": "ad85a6a291b77126ecc8556302e603c299e6289c6eeb375e4ec3b44d997f7d70",
+        "CANVAS_WIDTH": "1b4d7fda9102cb8324f9c14725c2d2e4116892a896c64b34e47ace626a3b6e02",
+        "CANVAS_HEIGHT": "450dff346955865ff0d1dea6b78d0284799a993eaa63ec1994bac8b6b52b21fa",
+        "ALLOWED_CELL_STATUSES": "863d92debc5f4f11516507f955fdcd339392000acd61343136994167b73ccb8a",
+        "NON_NUMERIC_STATUSES": "44e55957672a662a36e8c1194c32260e88abf2f5895c10d753ac1bf3862c1458",
+        "VSUP_COLORS": "cc550e04b6a2ad2b5b5471363f6703553d7988ea469b5a35e0c59862916b6350",
+        "require": "5a212007149d55ef65c9d42546acb8468e3dfb2fe4288aa0208f13f563fd818b",
+        "_finite_float": "8ad5fce295d17f8d6cc07933789d8784593f024a1555e7ad276033dc4470a4ee",
+        "classify_vsup_cell": "4cb7d53168b585e8a3ff1802dcc7947b42f3469acb705df5ba5aab2d71b7155e",
+        "_hex_to_rgb01": "e70a568a81eadaa9d04fc7641d40c3f92f6d9f732a1675b66bf1b7b24a72eb11",
+        "_pdf_ascii_text": "4a5fedbf170681630861768965e3f4e98d69c98c1a209919274a5cad524b57a7",
+        "VectorCanvas": "a6ed639e118699e3b53463204d8f6ec2127bbfb92705979fd5e7e562c9b5ecb4",
+        "_clip_segment_to_rect": "dc407d7959a29897c646c55e2001f60a5c0896d44e94c3805a2105aa983e1f36"
+      }
+    },
+    "frozen_australian_atlas.py": {
+      "source_path": "frontier/australian_atlas.py",
+      "source_sha256": "1a8fc216b951dcab38f9aea29adc84393e5064f3796f0041337a726ca2080922",
+      "frozen_sha256": "e27cefd96e6d0a879d22b573f99b16e0beeef967323500326f18b2042908777a",
+      "selected_source_elements_sha256": {
+        "ATLAS_SCHEMA_VERSION": "55ffd9ce4ec0af8e28d41d75dca84471b132a1269838c382fd1a158f35e3f22f",
+        "COUNTRY_CODE": "41d4aff16a6af6d646bb18c36267aa40fd1283d94cc93ee2312d334d714b0ec5",
+        "PMTILES_HEADER_BYTES": "89b4a7d06c48d3355668032b0bbca832f57e0525c26b517ed015049b0c24b99b",
+        "PMTILES_HEADER_STRUCT": "90352d40de41a6119211403bad68477b8fde480f37b904dfaf135335e3b4520e",
+        "ALLOWED_EPISTEMIC_CLASSES": "f516dad8791f1483d380a657952a546dd66a443abd41bcb6c2b11becbb447bbb",
+        "OBSERVED_VALUE_EPISTEMIC_CLASSES": "f753b9d92408c78c7467cba86c5d6e595c61951b1b84b1a9180bc416667a02d7",
+        "ALLOWED_VALUE_STATUSES": "753da545847221e1ee42187cac9a17c84b6ed0550d3ef49f408308684c9c49e9",
+        "ADMITTED_LICENCE_PARTITIONS": "a8dc7600c7cdd704e096f6efa530539cf4ee62f501222bb9ba1dae7a5d38f741",
+        "ALLOWED_LICENCES": "236d38bc930c8bb0e52fee8e5e19553ff9aab04ecf9e27e3495ca8e70250b8f3",
+        "AUSTRALIAN_STATES": "875c39dcbf4cfcfe9f90fd9e5b0564adb3085f3cfe78ce32d36153ab8ac354c5",
+        "CARE_GEOGRAPHY_TYPES": "78c1e737ec7995cc6496eb4553ba3f0352fbc77b84a562b5e3d9d9ff4514b3dd",
+        "ALLOWED_GEOGRAPHY_TYPES": "784e35510ff7da8bc1ccd825823e916d51371b763f022e38ba692d9798cf2f3d",
+        "SA3_CODE_RE": "2582f162a804007654e9a4f28890218b47038c5e28e3d6e04e2c5259db52dfa8",
+        "GEOGRAPHY_CODE_RES": "e8997e081a43d4b10f07ee7863bdeaa988570fe48130cb33fe16aa2338dba4c2",
+        "GEOGRAPHY_CODE_FIELDS": "439d08df30d360e912d4bec9a71ec83bbde5d1f5eef4ed260c94372245307492",
+        "_extract_geography_code": "3d67bc962489fb2a62b6b8902388646946abafe812bc67ebcb6184a732c43d92",
+        "PMTILES_TILE_TYPES": "bfa26ff7016192acd60d51d96024b301ee66b2363249be47e83bc75986cd9281",
+        "PMTILES_COMPRESSIONS": "d6769ce281d3d1831d009765157e689e5fdfefc6092333ba0d9a40126ba18139",
+        "_base_holds": "a62d68affe2a72179b01ed3e035980af5c9c2e2028c74292b46b06d61a464d3d",
+        "require": "5a212007149d55ef65c9d42546acb8468e3dfb2fe4288aa0208f13f563fd818b",
+        "_finite_float": "57feef4972edaa225864b1cf1267babfa2f8bca2ab5bb61105d09c879bbe2ff9",
+        "validate_care_receipt": "c314eba12ab596d403ddeed5dc88f6b345f7a1140f24fa80d73f01a75a0eaf2c",
+        "_contains_synthetic_token": "8e3c65a684a5c68a0137d948c2576d2eadb8a9679983560a8d41df78bf442bdc",
+        "has_synthetic_provenance": "ef196eaa45c1b6ce3b29bdb946d8defe4beec5f28a8f32a6042f32bfaa748b31",
+        "build_synthetic_pmtiles_header": "0a53641d6c97dde220eb4aaa7490314d07085c3b70f35acb1046d1182607f3cd",
+        "inspect_pmtiles_header": "1db479311f67876e3d021e0adc7d4c77481738d1f06388cff347650d7fe6c316",
+        "evaluate_platinum_checklist": "d1a1f9aca2ea7744ae4d07d0d40177f96f2e7d51f848fbf78c47702ba49ffce4",
+        "build_synthetic_demo_bundle": "c4b0badf6496bc74629eebbb92e29647c1397f68242705f7b1864971c4be48a2"
+      }
+    }
+  }
+}

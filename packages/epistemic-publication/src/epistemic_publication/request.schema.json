@@ -1,0 +1,557 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/edithatogo/digitalequity/epistemic-publication/request/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "epistemic.publication.request.v1"
+    },
+    "method": {
+      "enum": [
+        "vsup",
+        "suppression",
+        "pmtiles",
+        "publication",
+        "render"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protected": {
+          "type": "boolean"
+        },
+        "public_promotion_hold": {
+          "const": true
+        },
+        "publication_authorised": {
+          "const": false
+        },
+        "epistemic_class": {
+          "const": "modelled_scenario"
+        },
+        "scientific_limitations": {
+          "const": [
+            "Synthetic software qualification; no empirical findings."
+          ]
+        }
+      },
+      "required": [
+        "protected",
+        "public_promotion_hold",
+        "publication_authorised",
+        "epistemic_class",
+        "scientific_limitations"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "method",
+    "cases",
+    "context"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "vsup"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cases": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "y": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "uncertainty": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "observed",
+                    "derived_descriptive",
+                    "modelled_scenario",
+                    "partial_id_bound",
+                    "low_support",
+                    "suppressed",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "uncertainty",
+                "status"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "suppression"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cases": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "records": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "stratum": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "value_status": {
+                        "enum": [
+                          "observed",
+                          "suppressed",
+                          "unknown",
+                          "low_support"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "stratum",
+                      "value_status",
+                      "id"
+                    ]
+                  }
+                },
+                "published_totals": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "required": [
+                "records",
+                "published_totals"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "pmtiles"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cases": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "header_hex": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{254}$"
+                },
+                "envelope": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "archive_size": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]{0,19})$"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "header_hex",
+                "envelope",
+                "archive_size"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "publication"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cases": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "records": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "stratum": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "value_status": {
+                        "enum": [
+                          "observed",
+                          "suppressed",
+                          "unknown",
+                          "low_support"
+                        ]
+                      },
+                      "epistemic_class": {
+                        "enum": [
+                          "observed",
+                          "derived_descriptive",
+                          "modelled_scenario",
+                          "partial_id_bound",
+                          "suppressed",
+                          "unknown"
+                        ]
+                      },
+                      "values": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "licence": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "protected": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "stratum",
+                      "value_status",
+                      "epistemic_class",
+                      "values",
+                      "licence",
+                      "protected"
+                    ]
+                  }
+                },
+                "published_totals": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "licence_partitions": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "declared_bundle_licence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "licence_separation_enforced": {
+                  "type": "boolean"
+                },
+                "synthetic_demonstration": {
+                  "type": "boolean"
+                },
+                "data_origin": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "provenance_labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "units": {
+                  "const": [
+                    "dimensionless",
+                    "dimensionless"
+                  ]
+                },
+                "precision": {
+                  "const": "ieee754-binary64"
+                },
+                "public_promotion_hold": {
+                  "type": "boolean"
+                },
+                "scientific_limitations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "governance_receipt": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "receipt_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "signed_by": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "receipt_id",
+                        "signed_by"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "records",
+                "published_totals",
+                "licence_partitions",
+                "declared_bundle_licence",
+                "licence_separation_enforced",
+                "synthetic_demonstration",
+                "data_origin",
+                "provenance_labels",
+                "units",
+                "precision",
+                "public_promotion_hold",
+                "scientific_limitations",
+                "governance_receipt"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "render"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cases": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "classification_input": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "x": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "y": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "uncertainty": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "observed",
+                        "derived_descriptive",
+                        "modelled_scenario",
+                        "partial_id_bound",
+                        "low_support",
+                        "suppressed",
+                        "unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "uncertainty",
+                    "status"
+                  ]
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "classification_input",
+                "x",
+                "y",
+                "width",
+                "height",
+                "label"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

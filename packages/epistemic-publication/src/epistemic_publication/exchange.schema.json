@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/edithatogo/digitalequity/epistemic-publication/exchange/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "epistemic.publication.exchange.v1"
+    },
+    "contract_version": {
+      "const": "epistemic.publication.v1"
+    },
+    "package": {
+      "const": "epistemic-publication"
+    },
+    "package_version": {
+      "const": "0.1.0"
+    },
+    "provider_repository": {
+      "const": "edithatogo/digitalequity"
+    },
+    "provider_revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "provider_tree": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "provider_source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "python_version": {
+      "const": "3.15.1"
+    },
+    "format": {
+      "const": "arrow_ipc_stream"
+    },
+    "method": {
+      "enum": [
+        "vsup",
+        "suppression",
+        "pmtiles",
+        "publication",
+        "render"
+      ]
+    },
+    "direction": {
+      "enum": [
+        "request",
+        "reply"
+      ]
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 1000000
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "ipc_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "precision": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protected": {
+          "type": "boolean"
+        },
+        "public_promotion_hold": {
+          "const": true
+        },
+        "publication_authorised": {
+          "const": false
+        },
+        "epistemic_class": {
+          "const": "modelled_scenario"
+        },
+        "scientific_limitations": {
+          "const": [
+            "Synthetic software qualification; no empirical findings."
+          ]
+        }
+      },
+      "required": [
+        "protected",
+        "public_promotion_hold",
+        "publication_authorised",
+        "epistemic_class",
+        "scientific_limitations"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "package",
+    "package_version",
+    "provider_repository",
+    "provider_revision",
+    "provider_tree",
+    "provider_source_sha256",
+    "python_version",
+    "format",
+    "method",
+    "direction",
+    "rows",
+    "payload_sha256",
+    "request_sha256",
+    "ipc_sha256",
+    "units",
+    "precision",
+    "context"
+  ]
+}
