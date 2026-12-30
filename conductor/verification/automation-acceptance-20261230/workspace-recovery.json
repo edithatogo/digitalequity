@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-30T22:33:36.478173+10:00",
+  "event": "executor disconnected, reconnected with temporary filesystem cleared",
+  "missing_paths": [
+    "/tmp/digitalequity-6fdfc58fecbe-committed-profiles",
+    "/tmp/digitalequity-6fdfc58fecbe-final-profiles",
+    "/tmp/digitalequity-6fdfc58fecbe-verification-retry",
+    "/tmp/digitalequity-6fdfc58fecbe-venv"
+  ],
+  "retained": [
+    "all committed source/evidence on GitHub",
+    "three independent local source reviews and their original hashes",
+    "original failed full and intermediate receipt+manifest copies in qualification/",
+    "initial interrupted full-run workspace logs",
+    "original hosted run/job/artifact snapshots under operational-evidence and producer-evidence"
+  ],
+  "lost": "Original temporary log directories and the local 104-check raw receipt were lost after all three reviewers had independently verified them. The compact committed summary and review records survive. No missing bytes have been reconstructed or declared present.",
+  "source_modified_by_recovery": false,
+  "controller_state_reset": false,
+  "next_evidence_route": "Fresh hosted qualification was dispatched on exact published revision ab1e292e. Original server artifacts are retained in the workspace and this Library archive."
+}

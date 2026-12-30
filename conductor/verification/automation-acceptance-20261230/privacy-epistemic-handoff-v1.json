@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "handoff_id": "privacy-epistemic-handoff-v1",
+  "version": 1,
+  "date": "2026-12-30",
+  "status": "proposed_public_source_checksum_classification_pending_independent_review_and_central_writer_acceptance",
+  "scope": {
+    "repository": "edithatogo/digitalequity",
+    "owning_automation_package": "TRACK-15-PR-5",
+    "purpose": "An exact existing-schema classification handoff for the one original full-history finding; no scanner rule or scope change.",
+    "repository_source_edits": false,
+    "registry_or_test_edits": false,
+    "model_runs": 0,
+    "scientific_acquisition": false,
+    "remote_posts_or_mutations": false
+  },
+  "ownership": {
+    "ecosystem_pr": 339,
+    "ecosystem_head": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+    "central_privacy_pr": 805,
+    "central_privacy_head": "79961dfa9d032b75443fb7d4584b38f338389ead",
+    "reserved_paths": [
+      "repository-standards/privacy/reviewed-findings.json",
+      "repository-standards/tests/test_secrets_digitalequity_review.py",
+      "repository-standards/scripts/secrets_scan.py",
+      "repository-standards/conductor/tracks/privacy_secrets_rollout_20261110/plan.md"
+    ],
+    "instruction": "The active central privacy writer owns implementation and acceptance. This handoff grants no competing edit or merge authority."
+  },
+  "original_observation": {
+    "standards_run_id": 52749564071,
+    "run_attempt": 1,
+    "event": "workflow_dispatch",
+    "run_head": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+    "privacy_job_id": 163262846510,
+    "privacy_job_conclusion": "failure",
+    "installed_producer": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+    "gitleaks_version": "8.30.1",
+    "checksum_verified_in_original_log": true,
+    "safe_log_path": "operational-evidence/current-candidate/privacy-original-163262846510.log",
+    "safe_log_sha256": "894ee8d01ecfdbac4d23f974d0b3a3beb0c8831a4391c0376137236a19eb7275",
+    "safe_log_bytes": 77883,
+    "safe_summary": {
+      "counts_by_rule": {
+        "generic-api-key": 1
+      },
+      "detected_finding_count": 45,
+      "finding_count": 1,
+      "findings": [
+        {
+          "file": "packages/epistemic-publication/tests/frozen-controls.json",
+          "line": 53,
+          "rule_id": "generic-api-key"
+        }
+      ],
+      "mode": "full_history",
+      "reviewed_nonsecret_count": 44,
+      "scanner": "gitleaks",
+      "status": "findings",
+      "summary_truncated": false
+    },
+    "separate_presidio_observation": {
+      "status": "incomplete",
+      "blocking_findings": 0,
+      "advisory_findings": 228,
+      "coverage_complete": false,
+      "skipped_count": 8,
+      "skipped_counts_by_reason": {
+        "binary": 6,
+        "submodule": 1,
+        "symlink": 1
+      }
+    },
+    "failure_preserved": true,
+    "raw_native_match_retained": false,
+    "native_exact_tuple_replayed": false
+  },
+  "source_introduction": {
+    "commit": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+    "parent": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "tree": "614ce04de9e09b7e2c7d06f10a49c53cef4ddc94",
+    "change_type": "added",
+    "automation_candidate": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+    "absent_from_parent": true,
+    "absent_from_automation_candidate": true,
+    "path_history_contains_only_introducing_commit_at_reviewed_pr_head": true,
+    "full_history_explanation": "The installed scanner deliberately uses --all --full-history --diff-merges=first-parent; an open branch can be included although the path is absent from the dispatched candidate tree. Preserve that scope."
+  },
+  "source_element_reference": {
+    "symbol": "_contains_synthetic_token",
+    "baseline_path": "frontier/australian_atlas.py",
+    "baseline_lines": [
+      292,
+      293
+    ],
+    "frozen_path": "packages/epistemic-publication/tests/frozen_australian_atlas.py",
+    "frozen_lines": [
+      177,
+      178
+    ],
+    "semantic_role": "Two-line predicate checks whether a value is a string containing the word synthetic, case-insensitively. It is not an authentication operation.",
+    "identity_role": "The manifest stores a checksum of this verbatim historical control element; the symbol and digest are deliberately recorded separately here."
+  },
+  "manifest_identity": {
+    "revision": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+    "path": "packages/epistemic-publication/tests/frozen-controls.json",
+    "git_blob": "b8a0d2ccabf97cfc4c46dfb1500fdd9c021babbd",
+    "bytes": 4902,
+    "sha256": "277b0a8567ecaf81489ad28ba12fd1caed2935e047cee61315e34dad064c9175",
+    "blob_url": "https://api.github.com/repos/edithatogo/digitalequity/git/blobs/b8a0d2ccabf97cfc4c46dfb1500fdd9c021babbd"
+  },
+  "whole_context_checks": [
+    {
+      "baseline_file": {
+        "revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+        "path": "frontier/epistemic_figures.py",
+        "git_blob": "5e378fa6419f5b77dc43803d2e01c38460b49ae1",
+        "bytes": 106971,
+        "sha256": "11a131c4e5513584521c3515375cfcde9034cd916f52bc56a489997f19488da5",
+        "blob_url": "https://api.github.com/repos/edithatogo/digitalequity/git/blobs/5e378fa6419f5b77dc43803d2e01c38460b49ae1"
+      },
+      "frozen_file": {
+        "revision": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+        "path": "packages/epistemic-publication/tests/frozen_epistemic_figures.py",
+        "git_blob": "1c1881a075927e1d2d08a7c758a1706e804c245c",
+        "bytes": 19681,
+        "sha256": "63c5c13accbba6f8100bea01ea6d884b06ed6c83e731fd973132ac5f45b686c7",
+        "blob_url": "https://api.github.com/repos/edithatogo/digitalequity/git/blobs/1c1881a075927e1d2d08a7c758a1706e804c245c"
+      },
+      "selected_elements": 13,
+      "all_declared_hashes_reproduced": true,
+      "all_selected_source_bytes_identical": true
+    },
+    {
+      "baseline_file": {
+        "revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+        "path": "frontier/australian_atlas.py",
+        "git_blob": "11a8102c94ffd26bfb734dccf5d3801edb851a4b",
+        "bytes": 35683,
+        "sha256": "1a8fc216b951dcab38f9aea29adc84393e5064f3796f0041337a726ca2080922",
+        "blob_url": "https://api.github.com/repos/edithatogo/digitalequity/git/blobs/11a8102c94ffd26bfb734dccf5d3801edb851a4b"
+      },
+      "frozen_file": {
+        "revision": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+        "path": "packages/epistemic-publication/tests/frozen_australian_atlas.py",
+        "git_blob": "1498f1aeb80b4b2bc2172a98cfb19a2b918bd9b3",
+        "bytes": 27321,
+        "sha256": "e27cefd96e6d0a879d22b573f99b16e0beeef967323500326f18b2042908777a",
+        "blob_url": "https://api.github.com/repos/edithatogo/digitalequity/git/blobs/1498f1aeb80b4b2bc2172a98cfb19a2b918bd9b3"
+      },
+      "selected_elements": 28,
+      "all_declared_hashes_reproduced": true,
+      "all_selected_source_bytes_identical": true
+    }
+  ],
+  "context_contract": {
+    "manifest_schema_version": 1,
+    "declared_purpose": "Independent historical test controls; never an importable production dependency",
+    "readme": {
+      "revision": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+      "path": "packages/epistemic-publication/README.md",
+      "git_blob": "944691e73f417d9a9e24b074997352540dbe5251",
+      "bytes": 5512,
+      "sha256": "fe2e2b7852f84abde4033611cb744770b31a46cd5021f33d4dd55b62363ed19b",
+      "blob_url": "https://api.github.com/repos/edithatogo/digitalequity/git/blobs/944691e73f417d9a9e24b074997352540dbe5251"
+    },
+    "qualification_driver": {
+      "revision": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+      "path": "tests/verify_epistemic_publication.py",
+      "git_blob": "d97431779a893da2d02ab073932f18105e5d0e3a",
+      "bytes": 29741,
+      "sha256": "b363e8b20888800bc0785ecf2d8bddb28dbc7b747320a30f44f77a6d7329ce75",
+      "blob_url": "https://api.github.com/repos/edithatogo/digitalequity/git/blobs/d97431779a893da2d02ab073932f18105e5d0e3a"
+    },
+    "production_or_scientific_execution_performed": false,
+    "boundary": "Only public source identity and the checksum role are qualified. Historical controls, package runtime, scientific validity, data rights and publication authority are not requalified."
+  },
+  "derived_identity": {
+    "algorithm": "sha256",
+    "selection": "Parse the pinned baseline with ast.parse; select the top-level source element by name; join splitlines(keepends=True)[lineno-1:end_lineno]; UTF-8 encode without modification.",
+    "representation": "Verbatim complete AST-selected source lines, including final LF; not ast.dump serialization.",
+    "element_bytes": 118,
+    "source_element_sha256": "8e3c65a684a5c68a0137d948c2576d2eadb8a9679983560a8d41df78bf442bdc",
+    "classification_digest_algorithm": "sha256 of the 64-character recorded hexadecimal checksum encoded as UTF-8, with no quote or newline",
+    "classification_value_sha256": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27",
+    "original_matched_key_value_line_copied": false
+  },
+  "proposed_review_entry": {
+    "commit": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+    "path": "packages/epistemic-publication/tests/frozen-controls.json",
+    "rule_id": "generic-api-key",
+    "line": 53,
+    "value_sha256": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27",
+    "reason": "Public SHA-256 of a 118-byte verbatim source element preserved as a historical test control. Recomputed from frontier/australian_atlas.py at 0c3127c9e2ddecdb085865cce50257f5ceda0393, complete lines 292-293 including the final LF, and the frozen copy. Whole manifest, source and frozen blobs reproduce their identities. This exact classification establishes source identity only, not runtime or scientific qualification.",
+    "evidence_urls": [
+      "https://github.com/edithatogo/digitalequity/blob/6069c9a742c6e33a9b8752cd783b408cddd9a3b0/packages/epistemic-publication/tests/frozen-controls.json#L53",
+      "https://api.github.com/repos/edithatogo/digitalequity/git/blobs/b8a0d2ccabf97cfc4c46dfb1500fdd9c021babbd",
+      "https://github.com/edithatogo/digitalequity/blob/0c3127c9e2ddecdb085865cce50257f5ceda0393/frontier/australian_atlas.py#L292",
+      "https://api.github.com/repos/edithatogo/digitalequity/git/blobs/11a8102c94ffd26bfb734dccf5d3801edb851a4b",
+      "https://github.com/edithatogo/digitalequity/blob/6069c9a742c6e33a9b8752cd783b408cddd9a3b0/packages/epistemic-publication/tests/frozen_australian_atlas.py#L177"
+    ]
+  },
+  "central_writer_base": {
+    "revision": "79961dfa9d032b75443fb7d4584b38f338389ead",
+    "registry": {
+      "path": "privacy/reviewed-findings.json",
+      "bytes": 317955,
+      "sha256": "ac7e8fb8d980e4d08c39f7a7665ad87d7b170316c139f77d3af36e90189f1d59",
+      "schema_version": 1,
+      "entry_count": 460,
+      "existing_entries_for_proposed_path": 0
+    },
+    "scanner": {
+      "revision": "79961dfa9d032b75443fb7d4584b38f338389ead",
+      "path": "scripts/secrets_scan.py",
+      "git_blob": "748c021d3944f06bd7376db5244aa8e2418c4a71",
+      "bytes": 25770,
+      "sha256": "3c08d736e3f902694bf5decd01b8c7222870284cd27eb65f9ddc8f835863fd11",
+      "blob_url": "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/748c021d3944f06bd7376db5244aa8e2418c4a71"
+    },
+    "owning_tests": {
+      "revision": "79961dfa9d032b75443fb7d4584b38f338389ead",
+      "path": "tests/test_secrets_digitalequity_review.py",
+      "git_blob": "65f86e4b635aa50a6a887ee637c7ce70ccb708e8",
+      "bytes": 8959,
+      "sha256": "7695d232f2784e6ffb7592fdbe7ae5185c5c52c567fb60cc81ee60f645d787ca",
+      "blob_url": "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/65f86e4b635aa50a6a887ee637c7ce70ccb708e8"
+    },
+    "review_registry_bound_bytes": 327680,
+    "compact_entry_bytes": 1344,
+    "instruction": "Reconcile any newer owner head before applying. Preserve prior registry entries and existing byte bounds; do not reformat or edit shared files from this handoff."
+  },
+  "verification": {
+    "python": "3.15.1",
+    "selected_elements_verified": 41,
+    "whole_source_and_frozen_file_hashes_match": true,
+    "selected_elements_match_baseline_and_frozen_bytes": true,
+    "existing_schema_entry_fields_exact": true,
+    "native_scanner_replay_performed": false,
+    "scanner_admission_claimed": false,
+    "overall_privacy_pass_claimed": false,
+    "checks_not_used_as_evidence": [
+      "AST dump without location attributes does not reproduce the recorded checksum.",
+      "ast.get_source_segment without the final LF does not reproduce the recorded checksum."
+    ],
+    "reproduction_result": {
+      "native_scanner_replayed": false,
+      "registry_digest_verified": true,
+      "selected_elements_verified": 41,
+      "source_identity_verified": true
+    }
+  },
+  "reproduction": {
+    "requires": "CPython 3.15.1 and a Git object store containing the exact immutable consumer commits; no module is imported or executed from the repository.",
+    "invocation": "python3.15 -c <join python_source_lines with newline> /path/to/digitalequity /path/to/privacy-epistemic-handoff-v1.json",
+    "python_source_lines": [
+      "import ast, hashlib, json, subprocess, sys",
+      "from pathlib import Path",
+      "repo, handoff_path = map(Path, sys.argv[1:3])",
+      "h = json.loads(handoff_path.read_text())",
+      "assert sys.version_info[:3] == (3, 15, 1)",
+      "def git(*args):",
+      "    return subprocess.check_output([\"git\", \"--no-replace-objects\", \"-C\", str(repo), *args])",
+      "def read(rev, path):",
+      "    return git(\"show\", rev + \":\" + path)",
+      "def digest(data):",
+      "    return hashlib.sha256(data).hexdigest()",
+      "def names(text):",
+      "    found = {}",
+      "    for item in ast.parse(text).body:",
+      "        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):",
+      "            found[item.name] = item",
+      "        elif isinstance(item, ast.Assign):",
+      "            for target in item.targets:",
+      "                if isinstance(target, ast.Name):",
+      "                    found[target.id] = item",
+      "        elif isinstance(item, ast.AnnAssign) and isinstance(item.target, ast.Name):",
+      "            found[item.target.id] = item",
+      "    return found",
+      "def selected(text, node):",
+      "    return \"\".join(text.splitlines(keepends=True)[node.lineno - 1:node.end_lineno]).encode(\"utf-8\")",
+      "intro = h[\"source_introduction\"][\"commit\"]",
+      "base = h[\"source_introduction\"][\"parent\"]",
+      "fixture = h[\"manifest_identity\"]",
+      "raw = read(intro, fixture[\"path\"])",
+      "assert len(raw) == fixture[\"bytes\"] and digest(raw) == fixture[\"sha256\"]",
+      "assert git(\"rev-parse\", intro + \":\" + fixture[\"path\"]).decode().strip() == fixture[\"git_blob\"]",
+      "assert git(\"show\", \"-s\", \"--format=%P\", intro).decode().strip() == base",
+      "assert git(\"diff-tree\", \"--no-commit-id\", \"--name-status\", \"-r\", intro, \"--\", fixture[\"path\"]).decode().strip() == \"A\\t\" + fixture[\"path\"]",
+      "for revision in (base, h[\"source_introduction\"][\"automation_candidate\"]):",
+      "    assert not git(\"ls-tree\", \"-r\", \"--name-only\", revision, \"--\", fixture[\"path\"]).strip()",
+      "manifest = json.loads(raw)",
+      "assert manifest[\"source_revision\"] == base",
+      "count = 0",
+      "for proof in h[\"whole_context_checks\"]:",
+      "    texts = []",
+      "    for role in (\"baseline_file\", \"frozen_file\"):",
+      "        record = proof[role]",
+      "        content = read(record[\"revision\"], record[\"path\"])",
+      "        assert len(content) == record[\"bytes\"] and digest(content) == record[\"sha256\"]",
+      "        assert git(\"rev-parse\", record[\"revision\"] + \":\" + record[\"path\"]).decode().strip() == record[\"git_blob\"]",
+      "        texts.append(content.decode(\"utf-8\"))",
+      "    original, frozen = texts",
+      "    left, right = names(original), names(frozen)",
+      "    declared = manifest[\"controls\"][Path(proof[\"frozen_file\"][\"path\"]).name][\"selected_source_elements_sha256\"]",
+      "    assert len(declared) == proof[\"selected_elements\"]",
+      "    for name, expected in declared.items():",
+      "        element = selected(original, left[name])",
+      "        assert digest(element) == expected and element == selected(frozen, right[name])",
+      "        count += 1",
+      "symbol = h[\"source_element_reference\"][\"symbol\"]",
+      "source = read(base, h[\"source_element_reference\"][\"baseline_path\"]).decode(\"utf-8\")",
+      "node = names(source)[symbol]",
+      "value = digest(selected(source, node))",
+      "assert len(selected(source, node)) == h[\"derived_identity\"][\"element_bytes\"]",
+      "assert value == h[\"derived_identity\"][\"source_element_sha256\"]",
+      "assert digest(value.encode(\"utf-8\")) == h[\"proposed_review_entry\"][\"value_sha256\"]",
+      "field_line = raw.decode(\"utf-8\").splitlines()[h[\"proposed_review_entry\"][\"line\"] - 1].strip().rstrip(\",\")",
+      "assert json.loads(\"{\" + field_line + \"}\") == {symbol: value}",
+      "assert count == h[\"verification\"][\"selected_elements_verified\"]",
+      "print(json.dumps({\"source_identity_verified\": True, \"selected_elements_verified\": count, \"registry_digest_verified\": True, \"native_scanner_replayed\": False}, sort_keys=True))"
+    ],
+    "public_output": "Only verification booleans and the checked-element count; no original matched line."
+  },
+  "remaining_acceptance": [
+    "Obtain the root-requested independent classification review of the exact manifest/source/frozen blob identities and both digest roles.",
+    "The existing PR805 writer must reconcile the current owning head, accept only the exact proposed tuple through the existing registry/schema, preserve all prior entries and add its source-binding/unknown-neighbor refusal regression in its owned test surface.",
+    "The central writer must reproduce the actual native Gitleaks finding identity under the pinned tool and verify exact matching remains fail-closed for other commits, paths, rules, lines and values; the safe original summary does not retain raw matched fields.",
+    "Complete required producer review, qualification and protected receiving. Update the consumer only through its existing reviewed producer/adoption boundary; installed 28404ad0 cannot consume a later registry entry automatically.",
+    "Retain the original failed run and perform fresh full-history consumer privacy and aggregate qualification at the received producer. Do not reduce --all/full-history scope, add inline or wildcard exclusions, or treat this proposal as a scan pass.",
+    "Preserve the separate Presidio incomplete observation and all original scheduled/controller/scientific holds; this handoff changes none of them."
+  ]
+}

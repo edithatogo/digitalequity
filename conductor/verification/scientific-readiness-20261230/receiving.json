@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "record_kind": "observed_protected_receiving",
+  "repository": "edithatogo/digitalequity",
+  "observed_at_utc": "2026-12-30T12:33:39Z",
+  "pr_number": 335,
+  "pr_url": "https://github.com/edithatogo/digitalequity/pull/335",
+  "state": "closed",
+  "merged": true,
+  "merged_at_utc": "2026-12-30T12:29:09Z",
+  "head_revision": "f67aed33a2447c6b4efc97f195511d6452772197",
+  "head_tree": "5b0e2b09a2c763342261520b9107ec9cded8f0e0",
+  "base_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "merge_revision": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+  "required_checks": [
+    {
+      "name": "contracts",
+      "id": 163246631609,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T11:59:50Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488321/job/163246631609"
+    },
+    {
+      "name": "continuation-contracts",
+      "id": 163246861142,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T11:58:02Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488780/job/163246861142"
+    },
+    {
+      "name": "estimator",
+      "id": 163245831578,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T11:56:22Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488359/job/163245831578"
+    },
+    {
+      "name": "source-contract",
+      "id": 163246861596,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T11:56:38Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488780/job/163246861596"
+    },
+    {
+      "name": "rust-advisory / advisory-audit",
+      "id": 163246861599,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T11:57:07Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488780/job/163246861599"
+    },
+    {
+      "name": "policy",
+      "id": 163253292677,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:15:54Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488776/job/163253292677"
+    },
+    {
+      "name": "lock-inventory",
+      "id": 163253292393,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:15:31Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488776/job/163253292393"
+    },
+    {
+      "name": "privacy",
+      "id": 163253292075,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:15:11Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488776/job/163253292075"
+    },
+    {
+      "name": "coverage",
+      "id": 163253292483,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:17:58Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488776/job/163253292483"
+    },
+    {
+      "name": "mutation",
+      "id": 163253292598,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:15:54Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488776/job/163253292598"
+    },
+    {
+      "name": "evidence",
+      "id": 163258614889,
+      "head_sha": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:29:05Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52744488776/job/163258614889"
+    }
+  ],
+  "ruleset": {
+    "id": 30015852,
+    "enforcement": "active",
+    "bypass_actors": [],
+    "strict_up_to_date": true,
+    "resolved_threads_required": true,
+    "required_approvals": 0
+  },
+  "independent_panel": {
+    "corrected_scientific_candidate": "d4f03e788a2880fc5a1cd8d1e8d31a8b9f4ba67c",
+    "record": "reviews-v2.json",
+    "roles": [
+      "methods",
+      "evidence",
+      "reproducibility"
+    ],
+    "all_passed": true,
+    "final_head_metadata_reconciliation": "All three independent executions passed final head f67aed33a2447c6b4efc97f195511d6452772197; dispositions retained in PR #335."
+  },
+  "branch_pruning": {
+    "branch": "science/readiness-qualification-20261230",
+    "remote_branch_absent": true,
+    "verification": "git ls-remote --heads origin science/readiness-qualification-20261230 returned no matching ref and exit code 0 after receiving."
+  },
+  "hosted_estimator": {
+    "run_id": 52744488359,
+    "artifact_id": 18237972665,
+    "artifact_sha256": "388e817a061dd624b99ebac3acfd1c389c8afe2f44b95b31ab867bf3c0c06508",
+    "tested_merge_ref": "dcafdea36cf05771ee08cf05c483d681b60d4dfe",
+    "tested_tree": "5b0e2b09a2c763342261520b9107ec9cded8f0e0",
+    "head_tree_equal": true,
+    "profile_checks_passed": 7,
+    "source_identity_checks_passed": 2,
+    "durable_archive": "digitalequity-scientific-receiving-checkpoint-20261230.zip"
+  },
+  "scope": {
+    "empirical_estimates": false,
+    "causal_evidence_requirements": 9,
+    "economic_evidence_requirements": 8,
+    "empirical_holds_unchanged": true,
+    "shared_conductor_registers_changed": false,
+    "numerical_source_changed_since_execution": false
+  },
+  "subsequent_metadata_receipt": "This receipt records completed PR #335; its own metadata publication is a separate protected change and does not reopen or repeat scientific qualification.",
+  "merge_tree": "5b0e2b09a2c763342261520b9107ec9cded8f0e0",
+  "merge_tree_equals_reviewed_head": true
+}

@@ -1,0 +1,548 @@
+{
+  "skill": "conductor-status",
+  "observed_at": "2026-12-30T23:02:46.141596+10:00",
+  "revision": "2a8687399fbeb7a7e140020b05871a2928fb999a",
+  "accepted_main": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+  "context_sha256": {
+    "conductor/index.md": "c7ba0ec55cbdce4fae99721e4d48fcc5215a634f66ab342742a1b5ee41066006",
+    "conductor/product.md": "99758979d69e67570e92c7a17d052932cdec3227bc70bf6253d91227abd5c822",
+    "conductor/tech-stack.md": "b8ee1a73e5ca75b2b26747dec857788e9c17ce41b0ad5580c545f3125f139244",
+    "conductor/workflow.md": "59f291d94776029e24ce0cee71aa811da1e0bafebd0e9921f48457ca6436d449",
+    "conductor/tracks.md": "5f2b52af52fe0093e5801d0d350561b5f0cd4b2a65651df237d7dd748184ee0c",
+    "conductor/cycle.json": "62081721ed6f850e76bc34d6f5f6daca40d014407bae6c19c5bcc64e7d68b302",
+    "conductor/work-packages.json": "9c3d103ad9758e70f68bca4b89b8ffcea05975ba3e4c94e7ea21c524dc168d48",
+    "conductor/dependencies.json": "0b6858f1efd832800022c795ef726f5dd9ac31de3ecb204e600682fb69ad01a5"
+  },
+  "track_plans_read": 29,
+  "major_sections": 186,
+  "task_counts": {
+    "x": 765,
+    "!": 100,
+    "~": 23,
+    " ": 14,
+    "-": 1
+  },
+  "task_total": 903,
+  "completed_percentage": 84.72,
+  "scope": "Registered historical Markdown checkboxes; not a fresh operational or scientific completion score. Incoming integration worktree excluded.",
+  "plans": [
+    {
+      "track": "track_06_source_extensions_20261216",
+      "plan": "conductor/archive/track_06_source_extensions_20261216/plan.md",
+      "sha256": "78a295af4b88727064a06753290f3eba9cb2d35b24d9892e00379bf227c0061b",
+      "phases": 5,
+      "counts": {
+        "x": 8
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_06_inventory_verification_20261216",
+      "plan": "conductor/archive/track_06_inventory_verification_20261216/plan.md",
+      "sha256": "3463b69e0ebef44794192de61954c34871dcc1ffc35d5fda52136b83c74e1e24",
+      "phases": 2,
+      "counts": {
+        "x": 14
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_06_medicare_admission_20261216",
+      "plan": "conductor/archive/track_06_medicare_admission_20261216/plan.md",
+      "sha256": "e74db59166ff9369422632d25442dc0f0596ac6ab0d93fb9b51e70de458641c0",
+      "phases": 2,
+      "counts": {
+        "x": 14
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_07_national_sources_20261218",
+      "plan": "conductor/tracks/track_07_national_sources_20261218/plan.md",
+      "sha256": "00752c1a36dca716b82d7120b25165532c6d298b1ea01b9cafd7b1bbfd98e256",
+      "phases": 11,
+      "counts": {
+        "x": 49,
+        "!": 10
+      },
+      "in_progress": [],
+      "blocked": [
+        "Admit the original national audit CSV with source-specific terms and",
+        "Admit permitted carrier tiers with explicit model and standard evidence.",
+        "Independently review the complete national slice after both sources pass",
+        "Confirm permitted uses and validate both mobile sources before final",
+        "Track 07 PR-3 remains blocked on use terms, a verified road frame,",
+        "PR-3 still needs permission and matched observation, road and",
+        "Both January inventories predate the June 2026 mapping standard.",
+        "PR-3 needs the road survey frame, definitions, prediction edition,",
+        "Obtain definitions for the three contradictory feedback records, the complete",
+        "No survey frame, row-specific prediction version or permission has been"
+      ],
+      "next_pending": null
+    },
+    {
+      "track": "track_08_intervention_history_20261218",
+      "plan": "conductor/tracks/track_08_intervention_history_20261218/plan.md",
+      "sha256": "ef42224c1e0b6dbeeb29df765289f0c4d83ba53816dcb6decc7ab4af38dedd3b",
+      "phases": 11,
+      "counts": {
+        "x": 41,
+        "~": 2,
+        "!": 14
+      },
+      "in_progress": [
+        "Execute positive and negative acceptance checks; retain commands,",
+        "Resolve the 13 remaining regional identities and verify first public"
+      ],
+      "blocked": [
+        "Execute positive and negative acceptance checks; retain commands,",
+        "Verify outage reporting rights, zoned clocks, completeness,",
+        "Up to 30,000 mobile users offline is an aggregate bound. PR-3",
+        "PR-2 retains 17 regional matches, including 12 one-sided bounds and",
+        "PR-3 still needs matched asset identities and independently",
+        "A January deployment snapshot cannot establish first retail service.",
+        "PR-2 still lacks verified service intervals. Failure to receive a",
+        "The later records cannot establish first use. Neither the",
+        "PR-2 retains 13 unresolved survey identities and five timing",
+        "The Rust analysis job completed 128 seconds after merge. Preserve",
+        "Retain all 13 identity discrepancies and five timing conflicts until",
+        "Independent review of the original attachment, author crosswalks",
+        "Validate all 13 remaining identities and five first-service conflicts",
+        "Further Track 08 and Track 11 work uses public data and independent"
+      ],
+      "next_pending": null
+    },
+    {
+      "track": "track_09_health_atlas_20261218",
+      "plan": "conductor/tracks/track_09_health_atlas_20261218/plan.md",
+      "sha256": "ef17080c589db7882a1ccd1d84521cdc72be04e615b73ee027029f925eb594c8",
+      "phases": 8,
+      "counts": {
+        "x": 39,
+        "!": 15
+      },
+      "in_progress": [],
+      "blocked": [
+        "Verify permissions, operating premises, service capability,",
+        "Complete the full facility and workforce review once the outstanding",
+        "Keep PR-3 open. Registration does not establish current staffing.",
+        "Nine entries specify a nurse practitioner. Provider type for 61",
+        "None of the six facility checks establishes an operating premises",
+        "Keep the net difference of one unresolved in PR-3. No provider",
+        "PR-3 still lacks the release's State allocation method,",
+        "The historical help text predates the current files. PR-3 still needs",
+        "PR-3 needs verified operating sites, service availability, provider",
+        "A national or overlapping multi-year table cannot close the annual local",
+        "Resolve the interpretation of published fractional PHIDU numbers before",
+        "Verify the hospital workbook, applicable terms and reporting",
+        "Acquire and retain current original OSR and hospital workforce tables,",
+        "Complete operating-premises, staffing, denominator and geography",
+        "Execute applicable native verification and receiving after original"
+      ],
+      "next_pending": null
+    },
+    {
+      "track": "track_11_causal_health_economics_20261218",
+      "plan": "conductor/tracks/track_11_causal_health_economics_20261218/plan.md",
+      "sha256": "3780229581b790d25ab30c650714cef54cf4e2e49d54a0ed5454a89c690b726e",
+      "phases": 11,
+      "counts": {
+        "x": 38,
+        "!": 12,
+        "~": 1
+      },
+      "in_progress": [
+        "Complete protected receiving through"
+      ],
+      "blocked": [
+        "Verify actual timing and counterfactual support before freezing",
+        "Identify benefits, resource use, prices, utilities and the joint",
+        "Both studies remain blocked. The nine causal and eight economic",
+        "PR-2 remains unidentifiable. No local date, cohort, untreated",
+        "Six lead-acid and three zinc-bromine labels identify upgrade",
+        "These are conditional counts under selected attribution rules.",
+        "PR-2 needs supported onsets, comparison histories, independent",
+        "The full continuation verification was interrupted by executor loss.",
+        "Empirical design, effects, incremental costs, QALYs, ICERs, net monetary",
+        "Independent Track-15 `observe-startup` maintenance checks failed on",
+        "Subsequently received Track-13 radio/trajectory diagnostics and pending",
+        "Preserve `causal.status=not_estimable`, `economic.status=not_estimable`,"
+      ],
+      "next_pending": null
+    },
+    {
+      "track": "track_12_disaster_resilience_20261218",
+      "plan": "conductor/tracks/track_12_disaster_resilience_20261218/plan.md",
+      "sha256": "e162100f7e92ba338bedd484490cf975729104a435e6f193b27bcb267fbf860a",
+      "phases": 9,
+      "counts": {
+        "x": 35,
+        "!": 14
+      },
+      "in_progress": [],
+      "blocked": [
+        "Verify geolocated segments and incident coverage, first access,",
+        "Link eligible PR-2 observations to time-specific population and",
+        "PR-2 lacks a continuous, matched incident and restoration series.",
+        "PR-3 cannot assign lost person-hours or reliability from the",
+        "The 67,885 residents counted in whole blocks with a paired centre",
+        "PR-2 still lacks matched provider logs and the first and permanent",
+        "The two-date screen cannot establish affected residents, duration",
+        "PR-2 needs dated, linked recovery logs. The 585 exclusion entries",
+        "PR-2 still lacks matched provider/site episodes, continuous incident",
+        "PR-3 still lacks time-specific population, healthcare capability and",
+        "Obtain independent review of the asset disposition",
+        "Keep PR-2/PR-3 and regional resilience acceptance blocked. A later asset",
+        "Recover the exact catalogue for 2023\u201324. Review any replacement",
+        "Review the [other observed catalogue edition](../../../docs/archive-packet-checks.md#alternative-jasper-catalogue)"
+      ],
+      "next_pending": null
+    },
+    {
+      "track": "track_13_empirical_calibration_20261218",
+      "plan": "conductor/tracks/track_13_empirical_calibration_20261218/plan.md",
+      "sha256": "0b07b78563dbd3c5528fab9f0a1d168d8d8bc780f0b4bbaf915021eb2ff2c784",
+      "phases": 9,
+      "counts": {
+        "x": 33,
+        "!": 12
+      },
+      "in_progress": [],
+      "blocked": [
+        "PR-2 and PR-3 remain scientifically blocked. No observations were",
+        "Qualify actual measurements, holdouts and the real baseline before",
+        "Require a qualified real fit and independent validation evidence",
+        "Independent empirical acceptance remains blocked. No fitted model,",
+        "Neither source provides an eligible trip packet. No qualifying",
+        "The two travel surveys and the speed profiles do not meet the",
+        "Keep PR-2 and PR-3 open. No paired positions, measured reference",
+        "PR-2 still needs eligible reference journeys or matched mobile",
+        "The constant-speed fixture cannot validate the routing engine.",
+        "PR-2 needs permitted independent measurements with paired journeys",
+        "Separate maintenance event observer refusals",
+        "**Scientific PR-2 and PR-3 remain blocked** for source rights and"
+      ],
+      "next_pending": null
+    },
+    {
+      "track": "track_15_repository_standards_20261218",
+      "plan": "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+      "sha256": "fdfdbbac1e3bac8218e8cc444d9d395cb27900224a81dfb6f4332ba5e0ca7d87",
+      "phases": 19,
+      "counts": {
+        "x": 93,
+        "~": 9,
+        "!": 5,
+        " ": 1
+      },
+      "in_progress": [
+        "Verify installed workflows, health, community and effective checks",
+        "Qualify the received source through native run",
+        "PR-5 stays open. The receiving snapshot at de285f6 failed one",
+        "Observe the original natural schedules: Monday 21 December at 05:23 and",
+        "Receive the producer, regenerate and review the complete consumer binding,",
+        "Qualify the incoming Chrono replacement at 04ffca9. The integration",
+        "Bind the ten independently reviewed static-analysis boundaries through",
+        "Retain effective required-check evidence from Phase 8 and qualify natural",
+        "Run focused regression checks, the current full static-analysis census,"
+      ],
+      "blocked": [
+        "PR-5 requires installation on the receiving revision, successful",
+        "Receive the broader continuation only after the historical privacy",
+        "Complete controlled controller execution. The actual single attempt is",
+        "Resolve historical privacy provenance and review the four synthetic",
+        "At this review the four synthetic coordinate spans and full-history"
+      ],
+      "next_pending": "Review the next original weekly maintenance and standards runs"
+    },
+    {
+      "track": "track_16_public_telemetry_and_outcomes_20261222",
+      "plan": "conductor/tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md",
+      "sha256": "9ce464f111855c2aadaaf6b649a49e5053098a8d76e757bea457e38dd098bb87",
+      "phases": 3,
+      "counts": {
+        "x": 9
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_17_dapane_voiage_decision_analytics_20261222",
+      "plan": "conductor/tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md",
+      "sha256": "f0e9b4dfe055d59bc45f6a8e7435bfb25ff4d7638b78a20480168e0c81d960ed",
+      "phases": 4,
+      "counts": {
+        "x": 11
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_18_visualisation_and_atlas_20261222",
+      "plan": "conductor/tracks/track_18_visualisation_and_atlas_20261222/plan.md",
+      "sha256": "67dcbcbb967c01ef38f80634cd0137c9e848658e788c2584da8228d75a4b685e",
+      "phases": 2,
+      "counts": {
+        "x": 6
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_19_ecosystem_simulation_and_policy_frontier_20261222",
+      "plan": "conductor/tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md",
+      "sha256": "e647cb1c2a2ecb39f80c48547cef04e2da6acb86f88cf694b182e47dc20dce64",
+      "phases": 3,
+      "counts": {
+        "x": 6
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_20_upstream_ecosystem_cutover_20261223",
+      "plan": "conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
+      "sha256": "37c59f74dd752535fd403f8e167375689144ba411b6409f9ca279abfca9f9416",
+      "phases": 4,
+      "counts": {
+        "~": 3,
+        "x": 42,
+        " ": 3
+      },
+      "in_progress": [
+        "Verify the track-wide exchange requirement for versioned JSON",
+        "**Stage A:** Confirm upstream PRs merged in `kairos`, `populate`,",
+        "**Stage A:** Confirm shared `edithatogo` epistemic publication and"
+      ],
+      "blocked": [],
+      "next_pending": "**Stage B (gated on Stage A):** Rewire callers to consume upstream"
+    },
+    {
+      "track": "track_21_rust_runtime_and_real_data_execution_20261223",
+      "plan": "conductor/tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
+      "sha256": "87f3c67464287f537cffb541e2f082088cce0a27e5359321da38af626a49b882",
+      "phases": 3,
+      "counts": {
+        "x": 14,
+        " ": 3,
+        "!": 2,
+        "~": 4
+      },
+      "in_progress": [
+        "Generate verified Bronze \u2192 Silver \u2192 Gold descriptive/scenario outputs",
+        "Verify one 2021 Queensland SA2 against the historical Track 00",
+        "Verify the [retained ADII 2024 release](../../../docs/medallion-registration-handoff.md#adii-2024-provider-areas)",
+        "Verify the [retained ABS release](../../../docs/medallion-registration-handoff.md#abs-2021-geography-and-seifa)"
+      ],
+      "blocked": [
+        "Locate Measuring Broadband Australia metadata through a",
+        "Recover the exact Track 00 Queensland Census archive and embedded"
+      ],
+      "next_pending": "The conductor-cycle workflow remains deferred under Track 15's"
+    },
+    {
+      "track": "track_22_expanded_public_australian_datasets_20261223",
+      "plan": "conductor/tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
+      "sha256": "f0af26205527f78b32cf22381a3ae63c88d4145a1854d7ab01808f326e05e6f7",
+      "phases": 3,
+      "counts": {
+        "x": 17,
+        "!": 14,
+        " ": 1,
+        "~": 4
+      },
+      "in_progress": [
+        "Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and",
+        "Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS",
+        "Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.",
+        "Ingest BoM AWS, DEA Sentinel-2/Landsat flood extents, and RFDS / QLD ED"
+      ],
+      "blocked": [
+        "Check direct references to dated ZIP files around October 2024",
+        "Verify [six January site editions](../../../docs/archive-packet-checks.md#carrier-annual-editions)",
+        "Recheck the [bounded SA2 IRSD example](../../../docs/archive-packet-checks.md#seifa-2021-sa2-example)",
+        "Recheck the [2024 ADII dashboard](../../../docs/adii-regional-replay.md)",
+        "Check the [Services Australia catalogue](../../../docs/archive-packet-checks.md#medicare-processing-months)",
+        "All three Ergon requests timed out twice. Withhold estimates",
+        "Check the [RFDS Queensland service page](../../../docs/archive-packet-checks.md#queensland-aeromedical-retrieval)",
+        "Recheck the [registered Sentinel-2 water guide](../../../docs/archive-packet-checks.md#sentinel-2-water-guide)",
+        "The original data, terms, AWS identity, instrument history,",
+        "Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)",
+        "None of the four expected quarter links matched the frozen rule.",
+        "The three candidate CSVs failed the initial format check twice.",
+        "Both [layout checks](../../verification/track22-ed-layouts-20261227/README.md)",
+        "Keep both failures. Verify reporting-unit identity, period"
+      ],
+      "next_pending": "Capture ACMA Radcomms / RRL historical snapshots with 700\u20133500 MHz site"
+    },
+    {
+      "track": "track_23_frontier_econometric_spatial_decision_methods_20261223",
+      "plan": "conductor/tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
+      "sha256": "7feea988627b9d8984b925d72255c3352bac853bffc140b48cae25885cdf2484",
+      "phases": 4,
+      "counts": {
+        "x": 17,
+        "!": 1,
+        " ": 3
+      },
+      "in_progress": [],
+      "blocked": [
+        "Admitted sources, empirical adapters where specified, scientific and"
+      ],
+      "next_pending": "Require admitted source support, boundary reconciliation,"
+    },
+    {
+      "track": "track_25_research_execution_and_manuscripts_20261223",
+      "plan": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/plan.md",
+      "sha256": "fd9d58d9da5bf655fd9413c1ba04266650f7ec6bd107e943f88b6861e6d4d2b4",
+      "phases": 4,
+      "counts": {
+        "x": 11,
+        "!": 1,
+        " ": 3
+      },
+      "in_progress": [],
+      "blocked": [
+        "The [original AIHW intake](https://github.com/edithatogo/digitalequity/actions/runs/51924994433/job/160540856703)"
+      ],
+      "next_pending": "Independently review exact source, outputs and acceptance evidence; retain"
+    },
+    {
+      "track": "track_26_graph_projection_and_optional_retrieval_20261223",
+      "plan": "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
+      "sha256": "0d53aeb2bfa87b6df13efbe63b480354df93e856f2f431a58389f0bb7e8a5dd9",
+      "phases": 3,
+      "counts": {
+        "x": 6
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_00_foundation_20261214",
+      "plan": "conductor/archive/track_00_foundation_20261214/plan.md",
+      "sha256": "857fac07f25fc1648b7e5cd3deff4bd5284dcb1d092e5b0e30cd5792441672dc",
+      "phases": 12,
+      "counts": {
+        "x": 53
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_01_coverage_discrepancy_20261214",
+      "plan": "conductor/archive/track_01_coverage_discrepancy_20261214/plan.md",
+      "sha256": "8dc9bd230c93fb576c8d5c6b0eb4b362f50309cb8383be2426ebe2e113440729",
+      "phases": 7,
+      "counts": {
+        "x": 34
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_02_care_access_20261214",
+      "plan": "conductor/archive/track_02_care_access_20261214/plan.md",
+      "sha256": "0fb837a40395f7af7d98153c39b95e6454fa77d4555e6ebc1c5c432b4199fa21",
+      "phases": 7,
+      "counts": {
+        "x": 32
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_03_emergency_corridors_20261214",
+      "plan": "conductor/archive/track_03_emergency_corridors_20261214/plan.md",
+      "sha256": "3eb318e169deb1e75f2e1e04a8fa4d6cb0239b6451d98f6fc0e4bccc4e5e1c33",
+      "phases": 7,
+      "counts": {
+        "x": 38
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_04_disaster_continuity_20261214",
+      "plan": "conductor/archive/track_04_disaster_continuity_20261214/plan.md",
+      "sha256": "9b69e5d789527718f71a21596bcfaaf6fad905ee1b53265fabaa61dabac6841d",
+      "phases": 8,
+      "counts": {
+        "x": 34,
+        "-": 1
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_05_indoor_reception_20261214",
+      "plan": "conductor/archive/track_05_indoor_reception_20261214/plan.md",
+      "sha256": "c8f9031a89e5f1f7326d96519b741a240fb202427f457d0921d51741d1ee3427",
+      "phases": 7,
+      "counts": {
+        "x": 22
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_06_intervention_outcomes_20261214",
+      "plan": "conductor/archive/track_06_intervention_outcomes_20261214/plan.md",
+      "sha256": "cc7ed3aecae5c1444685fbdcac4a463de55ac77b5c517fc6d040c7da54e3c6c2",
+      "phases": 8,
+      "counts": {
+        "x": 23
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_10_digital_health_description_20261218",
+      "plan": "conductor/archive/track_10_digital_health_description_20261218/plan.md",
+      "sha256": "6d8cfc6bda1ec01a1e1fd4c39c64991e18f7e0430b768710f18a1e84008e0cd4",
+      "phases": 5,
+      "counts": {
+        "x": 13
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    },
+    {
+      "track": "track_14_reproducible_research_20261218",
+      "plan": "conductor/archive/track_14_reproducible_research_20261218/plan.md",
+      "sha256": "dc56f37898dc97bb79f0edd9f9f6a3326aceb80681fe09919c76b9f3423d9cdc",
+      "phases": 5,
+      "counts": {
+        "x": 13
+      },
+      "in_progress": [],
+      "blocked": [],
+      "next_pending": null
+    }
+  ],
+  "owning_status": {
+    "TRACK-15-PR-5": "held: original current-edition schedules, full manual-main standards acceptance, protected receiving and controller commissioning remain open",
+    "TRACK-21-PR-1": "three recorded tasks complete; controller workflow deferred pending Track15 controlled execution qualification",
+    "native_PR6": "previous qualification remains distinct; not reopened or inferred from these checks"
+  },
+  "shared_registers_modified": false
+}

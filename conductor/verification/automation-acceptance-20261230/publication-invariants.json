@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-30",
+  "scope": "Read-only qualification of the existing owner-dispatched maintenance publisher for TRACK-15-PR-5; no competing F03 or CF-D implementation.",
+  "inspection": {
+    "new_test_executions": 0,
+    "model_runs": 0,
+    "workflow_dispatches_or_reruns": 0,
+    "remote_mutations": 0,
+    "repository_edits": 0,
+    "fresh_provider_queries": 0,
+    "basis": "Pinned Git objects, retained original provider run/job/artifact receipts, existing test logs, and read-only local digest/ancestry comparisons.",
+    "conductor_tests_used_to_qualify_publisher_idempotency": false
+  },
+  "revisions": {
+    "installed_producer": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+    "inspected_upstream_candidate": "f14c833617086707ad373495822147efb4bf5a15",
+    "accepted_upstream_main": "720d04ed5258714d9c1e2dbcf206f346a33157ab",
+    "existing_test_run_base": "6874349bd7089e488f40b107d9d3417fb01d1788",
+    "published_commit": "5ad631ee4233b1bd5cbe980cb6f536b59fab504a",
+    "combined_candidate": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+    "published_commit_is_combined_candidate_parent": true
+  },
+  "source_parity": {
+    "write_branch_body_sha256": "8916ea0eec7f7a5e19099076221fb783dbe27bbd39d7bf46aa08cebae3aa62d2",
+    "write_branch_body_identical_at_all_three_producers": true,
+    "scope": "Raw job body between the write-branch and create-pr YAML keys.",
+    "unchanged_function_sha256": {
+      "_build_branch_name": "2bcb19bc5e15e30c37c5eb021074c5c84289931e4fadf3efac857f13d8dc3e30",
+      "route_model_tier": "c3f61e206fbcc2f4af0b85ee447668104fae4884d65deed313d4da1981d8bb44",
+      "check_command_allowed": "f1700a513bfded625d5fff65f0ef9620836c480686cc67a0083d9655fce2fdb0",
+      "build_sanitized_env": "7410cf778f3574730e68d6c496697bcac5847c224d345b629e76d6abf31fc443",
+      "validate_candidate_diff": "fe7084d13a7d41e1c20426f3b6689132ad6cf5cc5753136ccb5ce79b9a79b8f6",
+      "_extract_guardrails": "83c4e2522b9bf5e2805ebd7d80ed791753e7a4973d811d3fa4b896be23c17325",
+      "run_agent": "504900f12b54be041eb47d4ce5a5c37f0f96d45f1cbe6039670404c80ecc0be3"
+    },
+    "native_test_run_modules_equal_inspected_candidate": {
+      "scripts/local_agent_maintenance.py": true,
+      "tests/test_local_agent_maintenance.py": true,
+      "scripts/local_agent_pr_credential.py": true,
+      "tests/test_local_agent_pr_credential.py": true
+    },
+    "file_sha256": {
+      ".github/workflows/local-agent-maintenance.yml": {
+        "28404ad0200f1b4e63cb715347c0c9a5f5d3068e": "56d390e57305e336f997386aaac55f22144dcdd19c831035ad6cd0c90aa85bdf",
+        "f14c833617086707ad373495822147efb4bf5a15": "737581c60432c2b2645d1eb74aa278f49b8b8854b9c789956ba15e798d697da4",
+        "720d04ed5258714d9c1e2dbcf206f346a33157ab": "737581c60432c2b2645d1eb74aa278f49b8b8854b9c789956ba15e798d697da4"
+      },
+      "scripts/local_agent_maintenance.py": {
+        "28404ad0200f1b4e63cb715347c0c9a5f5d3068e": "98b6ff8eae7905404fff53f7cf1fe57c9655128b2674e22404bc62322f47a2cd",
+        "f14c833617086707ad373495822147efb4bf5a15": "fa56a7d0a142e189383643465fcd94283fd3f108f55c003dd61beb6471612c25",
+        "720d04ed5258714d9c1e2dbcf206f346a33157ab": "fa56a7d0a142e189383643465fcd94283fd3f108f55c003dd61beb6471612c25"
+      },
+      "tests/test_local_agent_maintenance.py": {
+        "28404ad0200f1b4e63cb715347c0c9a5f5d3068e": "3dcc202a6683b78c9aa481067fc8e730bcc79c5958028f79eabf11bfb79999f2",
+        "f14c833617086707ad373495822147efb4bf5a15": "03f4ac4d399333e1263f0c8fb2fd873dc7c1c4ba0546fc56966a3b92863b289d",
+        "720d04ed5258714d9c1e2dbcf206f346a33157ab": "03f4ac4d399333e1263f0c8fb2fd873dc7c1c4ba0546fc56966a3b92863b289d"
+      },
+      "scripts/local_agent_pr_credential.py": {
+        "28404ad0200f1b4e63cb715347c0c9a5f5d3068e": "a23f260d76475e03a75c5c4070c8f56e8e86f2c15baca311f0efcb8b30c84b5a",
+        "f14c833617086707ad373495822147efb4bf5a15": "a23f260d76475e03a75c5c4070c8f56e8e86f2c15baca311f0efcb8b30c84b5a",
+        "720d04ed5258714d9c1e2dbcf206f346a33157ab": "a23f260d76475e03a75c5c4070c8f56e8e86f2c15baca311f0efcb8b30c84b5a"
+      },
+      "tests/test_local_agent_pr_credential.py": {
+        "28404ad0200f1b4e63cb715347c0c9a5f5d3068e": "cd0e2c0bdba7cb065a12e893a7ff16f4bbeea2ed30f7f867476c5f67a0c927b2",
+        "f14c833617086707ad373495822147efb4bf5a15": "cd0e2c0bdba7cb065a12e893a7ff16f4bbeea2ed30f7f867476c5f67a0c927b2",
+        "720d04ed5258714d9c1e2dbcf206f346a33157ab": "cd0e2c0bdba7cb065a12e893a7ff16f4bbeea2ed30f7f867476c5f67a0c927b2"
+      },
+      "config/mini_swe_agent.yaml": {
+        "28404ad0200f1b4e63cb715347c0c9a5f5d3068e": "59e76aeeb2e03083c60b3271b6de3d71346b349c1fa3107fda41fc637e9a8d0b",
+        "f14c833617086707ad373495822147efb4bf5a15": "59e76aeeb2e03083c60b3271b6de3d71346b349c1fa3107fda41fc637e9a8d0b",
+        "720d04ed5258714d9c1e2dbcf206f346a33157ab": "59e76aeeb2e03083c60b3271b6de3d71346b349c1fa3107fda41fc637e9a8d0b"
+      }
+    },
+    "upstream_delta": "The relevant workflow changes are the central schedule and RS-only models_lang validation pin. The helper adds offline semantic CLI commands. Branch publication, route, diff validation, guardrail extraction and agent completion behavior are unchanged. The policy test adds the schedule expectation and updates the same RS-only pin."
+  },
+  "hosted_publication": {
+    "run_id": 52743832121,
+    "run_attempt": 1,
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "url": "https://github.com/edithatogo/digitalequity/actions/runs/52743832121",
+    "actor_id": 15080672,
+    "triggering_actor_id": 15080672,
+    "base_sha": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "producer_sha": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+    "branch": "refs/heads/agent/maintenance-docs-52743832121",
+    "commit": "5ad631ee4233b1bd5cbe980cb6f536b59fab504a",
+    "tree": "6912a6ce43c550868a4fb0a0a1a06ee9c4ff77df",
+    "patch_sha256": "ff1e2f91d9b0c29253ace9bb2dedebe83955712345a8bca459617a93d4ef1f9d",
+    "patch_bytes": 789,
+    "changed_files": [
+      "docs/repository-maintenance.md"
+    ],
+    "changed_text_lines": 2,
+    "candidate_artifact_id": 18237757827,
+    "artifact_checks": [
+      {
+        "id": 18237757827,
+        "sha256": "fe1ac39a5a7a36814b37a853b07457c4d489abf5d03ac7d6d7453b926e4dfc97",
+        "provider_digest_matches": true,
+        "original_archive_preserved": true
+      },
+      {
+        "id": 18237163967,
+        "sha256": "c795f20b33a0d226d150a313de23de75a218f21599e56c9a9c3e079cd3e1d1cb",
+        "provider_digest_matches": true,
+        "original_archive_preserved": true
+      }
+    ],
+    "patch_equals_reviewed_preview": true,
+    "published_tree_equals_retained_preview_tree": true,
+    "publisher_job_id": 163247937152,
+    "publisher_job_conclusion": "success",
+    "actual_token_permissions": [
+      "contents:write",
+      "metadata:read"
+    ],
+    "precheck_passes": 7,
+    "post_validation_passes": 7,
+    "agent_status": "Submitted",
+    "agent_steps": 5,
+    "agent_limit": 12,
+    "pr_job": "skipped",
+    "protected_receiving_claimed": false
+  },
+  "invariants": [
+    {
+      "id": "authorization",
+      "qualified": "Source gates and the hosted positive branch path.",
+      "source": [
+        "digitalequity/.github/workflows/local-agent-maintenance.yml",
+        "repository-standards/.github/workflows/local-agent-maintenance.yml:jobs.write-branch"
+      ],
+      "details": "Only owner/default-branch workflow_dispatch can write; original and triggering actors must match owner 15080672; dry_run=false, allow_write_branch=true, allow_write_pr=false and patch_ready=true are required. Consumer defaults are preview/no-write. Publication modes are exclusive.",
+      "tests": [
+        "test_permissions_triggers_concurrency_and_pins"
+      ],
+      "hosted": "Run 52743832121 records the owner as both actors and successful isolated branch publisher; no PR job ran."
+    },
+    {
+      "id": "observation_and_privilege",
+      "qualified": "Source permissions plus observed route/publisher permissions.",
+      "source": [
+        "repository-standards/.github/workflows/local-agent-maintenance.yml:jobs.route-model-tier",
+        "repository-standards/.github/workflows/local-agent-maintenance.yml:jobs.agent-maintenance",
+        "repository-standards/scripts/local_agent_maintenance.py:build_sanitized_env"
+      ],
+      "details": "Route and candidate-generation GitHub tokens are read-only, checkout credentials are not persisted, and the agent environment strips GitHub/cloud tokens. Local working-tree edits are permitted for candidate generation. Only the separate branch publisher receives contents:write; it applies the artifact without running the project validation command again.",
+      "limit": "This is a least-privilege workflow assessment, not a claim that command filtering is an operating-system sandbox."
+    },
+    {
+      "id": "candidate_bounds",
+      "qualified": "Source validation, existing functional tests and the actual bounded text patch.",
+      "source": [
+        "repository-standards/scripts/local_agent_maintenance.py:validate_candidate_diff",
+        "repository-standards/scripts/local_agent_maintenance.py:_extract_guardrails",
+        "repository-standards/config/mini_swe_agent.yaml"
+      ],
+      "details": "Central limits are 25 changed files and 800 changed text lines. Empty diffs, protected paths, traversal, symlinks, gitlinks and whitespace failures are rejected; consumer overrides may only tighten central restrictions. The actual patch is one documentation file, two changed lines and 789 bytes.",
+      "tests": [
+        "test_validate_candidate_diff_in_temp_git_repo",
+        "test_consumer_config_only_tightens_the_central_limits"
+      ],
+      "limit": "File/text-line limits are not a general binary byte-size budget. Acceptance here is the independently inspected documentation patch, not unrestricted data or scientific output."
+    },
+    {
+      "id": "source_and_artifact_binding",
+      "qualified": "Source checks and actual hosted artifact/commit readback.",
+      "source": [
+        "repository-standards/.github/workflows/local-agent-maintenance.yml:authoritative-workflow-identity",
+        "repository-standards/.github/workflows/local-agent-maintenance.yml:jobs.write-branch"
+      ],
+      "details": "Tooling is checked out at authoritative job.workflow_sha and optional standards_ref must match. The publisher downloads the same-run artifact ID with digest mismatch as an error, checks expected base and patch SHA-256, and uses git apply --index --check before applying. Both original ZIP digests and preview/actual patch identity were independently rechecked in this review.",
+      "limit": "Publication regenerates a candidate; it does not replay the preview artifact. Exact preview equivalence was separately established for this run."
+    },
+    {
+      "id": "safe_refusal_and_noop",
+      "qualified": "Publisher-specific local-Git tests and retained failure/preview receipts, with bounded hosted claims.",
+      "source": [
+        "repository-standards/tests/test_local_agent_maintenance.py:LocalAgentMaintenanceWorkflowTests.test_candidate_only_on_new_ref_and_unchanged_public_default",
+        "repository-standards/scripts/local_agent_maintenance.py:main",
+        "repository-standards/.github/workflows/local-agent-maintenance.yml:deterministic-post-validation"
+      ],
+      "details": "The publisher test uses real local refs/pushes and verifies zero remote-ref change for wrong patch digest, default-branch target, repository identity/visibility/owner drift, existing candidate and moved default. A clean precheck with no semantic prompt skips inference; an empty or unfinished agent edit is refused rather than treated as a published no-op.",
+      "hosted": "Failed preview 52741081004 retained LimitsExceeded at 12/12 steps, no candidate artifact, skipped post-validation and skipped writers. Preview 52742336719 produced the exact reviewed patch while both writers remained skipped.",
+      "limit": "Both previews disabled writes; they do not independently isolate the failed-prerequisite behavior of an otherwise authorised hosted publisher."
+    },
+    {
+      "id": "idempotency",
+      "qualified": "Run-scoped duplicate refusal is directly tested in the existing publisher, not inferred from Conductor.",
+      "source": [
+        "repository-standards/scripts/local_agent_maintenance.py:_build_branch_name",
+        "repository-standards/scripts/local_agent_maintenance.py:route_model_tier",
+        "repository-standards/tests/test_local_agent_maintenance.py:LocalAgentMaintenanceWorkflowTests.test_candidate_only_on_new_ref_and_unchanged_public_default"
+      ],
+      "details": "Branch names use task plus github.run_id, not run_attempt. The local-Git test publishes once and then refuses an existing candidate without changing remote refs. The route also holds a non-preview request while an agent/maintenance-* PR is open.",
+      "limit": "No hosted repeat-publication receipt exists in the inspected evidence. A fresh run ID selects a fresh branch; this is not task/content deduplication across new dispatches, and a branch without an open PR is not the open-PR guard."
+    },
+    {
+      "id": "concurrency",
+      "qualified": "Declared caller/callee concurrency controls and serial ref guards.",
+      "source": [
+        "digitalequity/.github/workflows/local-agent-maintenance.yml:concurrency",
+        "repository-standards/.github/workflows/local-agent-maintenance.yml:concurrency",
+        "repository-standards/.github/workflows/local-agent-maintenance.yml:jobs.write-branch"
+      ],
+      "details": "The consumer uses local-agent-maintenance-caller-${{ github.ref }} with cancellation disabled. The callee uses a distinct execution namespace keyed by caller workflow/event/ref and only cancels pull_request runs. Immediately before its normal, non-forced push it rechecks repository identity and both refs.",
+      "limit": "No original concurrent-dispatch/queue receipt or concurrent-writer test was inspected. The readback and push are separate operations; serial refusal tests do not establish an atomic transaction across default and candidate refs or exactly-once cross-run publication."
+    },
+    {
+      "id": "review_and_reception",
+      "qualified": "Actual controlled branch publication only; protected reception remains separate.",
+      "source": [
+        "repository-standards/docs/agentic-development.md:Public maintenance writes",
+        "repository-standards/docs/local-agentic-maintenance-standard.md:Publish a public candidate",
+        "digitalequity/conductor/verification/automation-acceptance-20261230/controlled-publication.json"
+      ],
+      "details": "Published commit 5ad631ee is preserved as parent of combined candidate ab1e292e. The original artifact, commit and tree remain distinguishable from later integration changes. Independent review, actual required checks and protected merge must bind the final combined head.",
+      "limit": "The optional App PR path is not enabled by this consumer and was skipped. Its separate existing implementation is scripts/local_agent_pr_credential.py; no App commissioning or new writer is needed merely to receive the owner-directed branch through the normal PR lane."
+    }
+  ],
+  "existing_test_evidence": {
+    "path": "producer-evidence/concurrency-focused-final.log",
+    "sha256": "40837ff0137beb66a08a0931c38f61683a51f7ea311020ec12d167d8bf12465b",
+    "summary": "63 tests passed, zero failures/errors/skips; includes the publisher-specific tests listed below. No tests were rerun for this inspection.",
+    "publisher_tests_observed_passed": [
+      "test_candidate_only_on_new_ref_and_unchanged_public_default",
+      "test_permissions_triggers_concurrency_and_pins",
+      "test_partial_edit_is_not_a_submission",
+      "test_consumer_config_only_tightens_the_central_limits",
+      "test_validate_candidate_diff_in_temp_git_repo",
+      "test_receiver_precheck_sees_only_its_own_checkout"
+    ],
+    "complete_suite_warning": "The separate 5090-test full-suite log remains a failed overall result with 154 skips; individual publisher test passes do not convert that suite into success."
+  },
+  "remaining_prerequisites": [
+    {
+      "id": "protected_receiving",
+      "required_for": "Closing controlled-publication reception, beyond the completed branch write.",
+      "owner": "Digital Equity Track 15 integrator",
+      "existing_capability": "Normal reviewed candidate PR and existing protected merge/check policy.",
+      "next_evidence": "Final combined-head panel reviews, required-check conclusions, protected receiving commit and post-merge readback; prune only completed branches."
+    },
+    {
+      "id": "hosted_repeat_and_concurrency",
+      "required_for": "Only a stronger claim that these failure/repeat/concurrency behaviors were exercised on GitHub.",
+      "owner": "Existing F03 maintenance integrator, with consumer Track 15 reception.",
+      "existing_paths": [
+        ".github/workflows/local-agent-maintenance.yml",
+        "scripts/local_agent_maintenance.py",
+        "tests/test_local_agent_maintenance.py"
+      ],
+      "next_evidence": "Keep current source/local-Git qualification separate from absent original hosted repeat/overlap receipts. No new dispatch, retry, model run or writer was performed or proposed as part of this read-only review."
+    },
+    {
+      "id": "cross_run_or_atomic_transactions",
+      "required_for": "Any future claim of unattended task-level deduplication or atomic multi-ref publication.",
+      "owner": "Existing F03 transaction/candidate-publication work package; not the Conductor controller or CF-D implementation.",
+      "existing_paths": [
+        "conductor/tracks/frontier_03_managed_remediation_20261113/plan.md",
+        "conductor/tracks/frontier_03_managed_remediation_20261113/remote-transaction-canary-20261203.md"
+      ],
+      "next_evidence": "Use that capability and its own commissioning gate if the stronger contract is required. The current owner-directed single-branch result does not grant it."
+    },
+    {
+      "id": "schedule_and_controller",
+      "required_for": "Original scheduled acceptance and controller commissioning.",
+      "owner": "Digital Equity Track 15/Track 21 integration owners",
+      "existing_capability": "Existing operational-acceptance collector and commissioning policy.",
+      "next_evidence": "Original natural scheduled receipts and the separately satisfied controller prerequisites. The manual publication run grants neither."
+    }
+  ],
+  "evidence_files": {
+    "operational-evidence/controlled-publication/run.json": "a7acf5834add45b94bf23da46d0e83adf4dde327fb7f55cadee3a4aae5d43f94",
+    "operational-evidence/controlled-publication/jobs.json": "21bb9fbd2b81ec38f7793a22a3f0e93ea9f682a08d7628267d2f3781d8e752e4",
+    "operational-evidence/controlled-publication/artifacts.json": "1e27d2c167bc45cb3437285419e31fd92fb11f07f8cc1fcb3669608307d408c9",
+    "operational-evidence/controlled-publication/outcome.json": "b675b80d93d9c2dd7379b0c4611fb5e9048ba0b691c4371db0a0730e7955fb00",
+    "operational-evidence/controlled-publication/published-commit.json": "3241c3aba8ce4f074701de43d5cae1521b52d212b1de66a7a591bda981382b34",
+    "operational-evidence/controlled-publication/publisher-job-163247937152.log": "446e4dab1c274a982a43a2f2e4e60d0d92945688df87c101a976a081e998b6a8",
+    "operational-evidence/new-preview/outcome.json": "5b35446c48cc6a046a04228babbb93e502823061ad9b9f227a6bafde361cd93b",
+    "operational-evidence/narrow-preview/outcome.json": "db2a8183685d115a912598c1fb3e4e03a108bc53ead4b72126863d1c7e6fed35"
+  },
+  "conclusion": "Controlled branch publication is verified for the exact installed producer and reviewed documentation patch. The same publisher safeguards are present in both inspected upstream revisions. Software/local-Git refusal and run-scoped repeat behavior are qualified by the publisher own tests; hosted repeat/concurrent execution and protected reception must not be inferred from this one successful publication or from Conductor tests."
+}

@@ -1,5 +1,18 @@
 # TRACK-13 implementation plan
 
+## Scientific execution handoff — 30 December 2026
+
+- [x] Prepare precise mobile/indoor and travel evidence contracts in the
+  [versioned scientific handoff](../../verification/scientific-readiness-20261230/empirical-handoffs-v1.json).
+  Preserve independent measured references, repeated-device/journey clusters,
+  disjoint geography/time blocks, planned observation denominators, precision
+  targets and subgroup harm. Fixture cluster minima do not qualify empirical
+  validation. Observed-packet checking exists; the current fit/score exercises
+  remain fictional and require a separately qualified empirical adapter.
+- [!] PR-2 and PR-3 remain scientifically blocked. No observations were
+  acquired, no model was calibrated on real data and no accuracy was inferred.
+  This continuation does not repeat the accepted synthetic arithmetic.
+
 Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice
 owns one concrete contract and retains independent evidence. Mark only executed
 and verified work complete.

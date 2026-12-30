@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "versioned_incoming_operational_adoption_requirements",
+  "record_id": "incoming-operational-adoption-20261230-v1",
+  "reviewer_task_id": "/root/review_validity",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "observed_at_utc": "2026-12-30T12:47:16Z",
+  "independent_of_implementation": true,
+  "scope": "Read-only substantive validity review of exact source identity, privacy boundaries, fixed input scope and verification inventory correctness for minimal operational adoption patches. This is not a complete receiving review of either PR and is not empirical acceptance.",
+  "disposition": "ready_for_minimal_operational_candidate_patches_with_receiving_holds",
+  "summary": "Both handoffs provide matching exact source/test identities and sufficient bounded interface information for the single operational writer to prepare the requested source-inventory and forward-binding integration. Missing inventory-dependent passes must not create a circular prerequisite. Neither PR is qualified for protected receiving by this record alone.",
+  "source_revisions": {
+    "common_base": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "automation_candidate": {
+      "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "tree": "1df10938c0e8381eb5e988ace039a994932e62ef",
+      "published_scope_paths": 24
+    },
+    "accepted_science": {
+      "revision": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+      "tree": "5b0e2b09a2c763342261520b9107ec9cded8f0e0",
+      "pull_request": "https://github.com/edithatogo/digitalequity/pull/335"
+    },
+    "source_pr338": {
+      "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+      "tree": "fc57f783099bde9861f821dc7a538511ecbab769",
+      "pull_request": "https://github.com/edithatogo/digitalequity/pull/338",
+      "observed_draft": true
+    },
+    "formatter_pr336": {
+      "revision": "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1",
+      "tree": "7e3d9afe786a7cd321b207d7554fca770b450939",
+      "pull_request": "https://github.com/edithatogo/digitalequity/pull/336",
+      "observed_draft": true
+    },
+    "formatter_corrected_code_freeze": {
+      "revision": "1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d",
+      "tree": "5f979ad4885e0814f8d41ebbadc80e62defd0b53"
+    },
+    "documentation_pr337_live_observation": {
+      "revision": "c42cfc8580d4231413ab0f0c144cb0c1e7514533",
+      "base": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+      "pull_request": "https://github.com/edithatogo/digitalequity/pull/337",
+      "state": "open",
+      "merged": false,
+      "observed_at_utc": "2026-12-30T12:44:50Z",
+      "meaning": "A live dependency observation only; this review does not qualify this newer documentation revision."
+    }
+  },
+  "policy": {
+    "single_writer": "Workstream 2 / Track 15 operational owner; one receiving integrator for any overlapping shared registers.",
+    "inventory": {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "sha256": "3d22ab2fc076a9553af89eb850e1a23f820e5a6cc1ef9fb5973d530a7ccec950",
+      "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "schema_version": 1,
+      "engine_version": "1.33.1",
+      "source_path": "tools",
+      "file_count": 134,
+      "reviewed_findings_count": 10,
+      "affected_existing_finding_rows": 0
+    },
+    "requirements": [
+      "Maintain the complete current tracked tools Python census; no path relocation, omission or source-scope relaxation.",
+      "Keep the existing ten reviewed finding fingerprints, reasons and review references as historical evidence. An inventory update does not pre-approve a new or changed native finding.",
+      "Retain old receipts and their original exact source access. Add a bounded successor binding rather than replacing historical hashes with new bytes.",
+      "Add new continuation suites through tools/verify.py CONTINUATION_TESTS; retain explicit enumeration and all existing checks.",
+      "Use three independent reviewer executions on the final exact candidate, with methods/substantive, evidence/governance and reproducibility/integration roles.",
+      "Require the actual current hosted required checks and protected receiving; source snapshots, derived research outputs and runtime inventories stay outside Git and routine CI artifacts."
+    ],
+    "evidence": [
+      {
+        "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+        "path": "AGENTS.md",
+        "sha256": "2519d1b987d5a3e1431df156fad73e6f7191f170167be1df5e36f0956da88b77",
+        "git_blob": "18791a9533e999f46f22fa1af67ea8f994524768",
+        "url": "https://github.com/edithatogo/digitalequity/blob/ab1e292e87ac8a53e2decec037144984f2a445c5/AGENTS.md"
+      },
+      {
+        "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+        "path": "conductor/workflow.md",
+        "sha256": "59f291d94776029e24ce0cee71aa811da1e0bafebd0e9921f48457ca6436d449",
+        "git_blob": "54a4290c186299c27a154163417ea48332d150b6",
+        "url": "https://github.com/edithatogo/digitalequity/blob/ab1e292e87ac8a53e2decec037144984f2a445c5/conductor/workflow.md"
+      },
+      {
+        "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+        "path": "docs/verification.md",
+        "sha256": "ddeedb796ffe6201fe1173610ad485c4cbe28d261d63f0dec408e70c2a141071",
+        "git_blob": "f05c0043fe3dd70525bb9fad31250627fd57f233",
+        "url": "https://github.com/edithatogo/digitalequity/blob/ab1e292e87ac8a53e2decec037144984f2a445c5/docs/verification.md"
+      },
+      {
+        "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+        "path": "docs/repository-maintenance.md",
+        "sha256": "7c35ad8917d8e07ea65652244ce9fd63317a51d2d5076a41d3c2a9b5fded0cb6",
+        "git_blob": "48bdfb4134320d708e1feeb3dd8f794f2d871680",
+        "url": "https://github.com/edithatogo/digitalequity/blob/ab1e292e87ac8a53e2decec037144984f2a445c5/docs/repository-maintenance.md"
+      }
+    ]
+  },
+  "handoffs": [
+    {
+      "id": "PR338-source-adapters",
+      "disposition": "ready_for_minimal_operational_candidate_patch",
+      "files": [
+        {
+          "path": "tools/acquire_descriptive_sources.py",
+          "prior_sha256": "7599a0e61be0e45edff5e9ac5836c736bb4825b97999750ca165d9fd9b18de25",
+          "candidate_sha256": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909",
+          "git_blob": "a5f7a60db9a36d437fff2d361879a1af6e75696a",
+          "bytes": 10486,
+          "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+          "url": "https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/tools/acquire_descriptive_sources.py",
+          "declared_hash_matches_actual_bytes": true
+        },
+        {
+          "path": "tools/ed_activity.py",
+          "prior_sha256": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7",
+          "candidate_sha256": "8a1dfc72517ca24a748eb62630214fbf2daaeb420e83141fec5f731141aa97b1",
+          "git_blob": "903b2e72fee327f91e65e1e90d83e396d906fbd0",
+          "bytes": 14158,
+          "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+          "url": "https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/tools/ed_activity.py",
+          "declared_hash_matches_actual_bytes": true
+        },
+        {
+          "path": "tests/test_source_readiness.py",
+          "prior_sha256": "44a7e6bd080ad67c7f7bf53464e023d5b04c22f7c60da14bce06f70e24091be6",
+          "candidate_sha256": "939e2baef5d1dd80233cfedc14aed7d7a77bc0dfa4591adfb59413840fab6a10",
+          "git_blob": "743b412f3047588355386acee8e852be78deffae",
+          "bytes": 35837,
+          "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+          "url": "https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/tests/test_source_readiness.py",
+          "declared_hash_matches_actual_bytes": true
+        },
+        {
+          "path": "tests/test_ed_activity.py",
+          "prior_sha256": "f2efae72dea60049b8174f45f7b4adee855ee0c0fe295d3d338b5bf11c6eb195",
+          "candidate_sha256": "313e4728a99402f52e45dd964ba2d78b3b64f66b8dd70c338f82aca6b1ce31c7",
+          "git_blob": "30728255226a5a6a952d551b15bd0a9a7cb9c3b1",
+          "bytes": 42549,
+          "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+          "url": "https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/tests/test_ed_activity.py",
+          "declared_hash_matches_actual_bytes": true
+        }
+      ],
+      "evidence": [
+        {
+          "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+          "path": "conductor/verification/data-recovery-20261230/operational-owner-handoff.json",
+          "sha256": "7d9ce7587d1740a75322f0f95c7f5c7096ea9bb04bc8b2bd3c8ebba250ea1445",
+          "git_blob": "9439904ec6d6a572044a9a4886968d849b22c407",
+          "url": "https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/conductor/verification/data-recovery-20261230/operational-owner-handoff.json"
+        },
+        {
+          "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+          "path": "conductor/verification/data-recovery-20261230/adapter-software-evidence.json",
+          "sha256": "5391b4e58cd40cd49a2416371e622cd4f3e902f232a6054495d2050084005d83",
+          "git_blob": "73b6589aa69ba0675274a6990e941c855cc1787e",
+          "url": "https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/conductor/verification/data-recovery-20261230/adapter-software-evidence.json"
+        },
+        {
+          "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+          "path": "conductor/verification/data-recovery-20261230/verification-attempt-1.json",
+          "sha256": "9bd28da693a80ac9a3a3a0ca5da27e5f1210a9079b3e82769d688cf32660eb84",
+          "git_blob": "6a380d8e973d5ef1a78fa1a80eb8704988997264",
+          "url": "https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/conductor/verification/data-recovery-20261230/verification-attempt-1.json"
+        }
+      ],
+      "verified_source_properties": [
+        "All four declared SHA-256 identities match exact PR head blobs. Their previous bytes at the incoming common base also match automation ab1e.",
+        "The acquisition helper retains the existing online ABS/ADII host set and 10,000,000-byte per-source ceiling. It prechecks the source selection, binds cache state to exact lock bytes, validates size and digest, and does not replace existing cached objects.",
+        "Cache-only and retained-root modes have no network request path; retained-root reuses the existing source/rights/terms validator and rechecks the staged copies.",
+        "Source, cache and output are external, separate directories; failed cache attempts preserve separate metadata receipts. Success receipts keep analysis, catalogue, scientific and publication flags false.",
+        "The ED extension is an explicit library entrypoint for exactly four declared historical editions and one exact dictionary. It leaves the current ED CLI unchanged.",
+        "The ED extension checks original identities before parsing, retains native row locators/values, and normalises only five fields. Unknown/suppressed attendance totals fail instead of being replaced by zero; historical identity and triage completeness remain false, aggregates/rates remain null.",
+        "New tests exercise synthetic source/cache and historical ED fixtures with refusal cases, exact identity assertions, separate scopes and false admission flags. The two suites already occur in CONTINUATION_TESTS."
+      ],
+      "owner_reported_software_evidence": {
+        "python": "3.15.1",
+        "focused_passes": {
+          "tests.test_source_readiness": 36,
+          "tests.test_ed_activity": 33
+        },
+        "new_tests": {
+          "tests.test_source_readiness": 7,
+          "tests.test_ed_activity": 8
+        },
+        "combined_profile_result": "fail",
+        "combined_profile_counts": {
+          "pass": 103,
+          "fail": 1
+        },
+        "failing_module": "continuation/test_continuation_registry",
+        "failed_assertions": 7,
+        "original_receipt_sha256": "c0f02d07571e9012d8a617edc952fd0a31f1fd42fb1414d0860e969576796c05",
+        "original_manifest_sha256": "a4a25bc5d88de40775679030b2bef73bd3d1c13af06115ae9d21bb7ab90702a4",
+        "failed_log_sha256": "7ac20d9ec4ee883408e0a2192d8324b6bb6bb1d92b46619eb4e713daf945f3bf",
+        "source_unchanged_during_run": true,
+        "review_panel_complete": false,
+        "hosted_checks_complete": false,
+        "review_limit": "The committed evidence projection and source hashes were inspected; the original external logs and full receipt were not read by this reviewer, and no software suite was rerun."
+      },
+      "owner_input_required_before_patch_preparation": [],
+      "owner_input_required_before_receiving": [
+        "Provide or reconcile the source owner's independent panel disposition against the final source candidate; adapter-software-evidence.json explicitly leaves this incomplete.",
+        "Make the original focused/profile logs and receipt named by digest available to the receiving reviewer, or retain a fresh exact combined-candidate run through the declared harness. The preserved 103/1 failure remains a failure.",
+        "Reissue the versioned handoff if the four source/test bytes change. Keep source-specific admission, terms, native support and scientific decisions with the source/scientific owners; they are not prerequisites to this software-only inventory correction."
+      ],
+      "operational_writer_actions": [
+        "Update the two existing tools entries to the exact candidate hashes only when those corresponding source bytes are present in the proposed receiving tree. PR338 alone keeps the census at 134.",
+        "Forward-bind tests/test_source_readiness.py, tests/test_ed_activity.py and tools/ed_activity.py while checking their prior versions and preserving the original track15-current-source and maintenance receipts.",
+        "Reconcile both named registry assertions and the newer ab1e automation source-forward chain. Do not drop changed paths from current-source checks.",
+        "Keep both existing explicit test suites and all workflow permissions/triggers unchanged; this handoff requests no new workflow or acquisition route."
+      ],
+      "receiving_status": "held_pending_combined_candidate_review_scan_profiles_and_required_hosted_checks",
+      "non_acceptances": [
+        "source admission",
+        "catalogue registration",
+        "real ED execution",
+        "historical reporting-unit qualification",
+        "triage completeness",
+        "scientific acceptance",
+        "native runtime qualification",
+        "redistribution",
+        "publication"
+      ]
+    },
+    {
+      "id": "PR336-study01-formatter",
+      "disposition": "ready_for_held_minimal_operational_candidate_patch_documentation_first_before_receiving",
+      "files": [
+        {
+          "path": "tools/study01_report.py",
+          "candidate_sha256": "37b106b243372a14bb45e97af78ad5b8ec1edd8295a4f17f4b64dfbf3adface1",
+          "git_blob": "eae3e7ac08662d850f35ed7fb8b0e587a2881e68",
+          "bytes": 11793,
+          "revision": "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1",
+          "url": "https://github.com/edithatogo/digitalequity/blob/80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1/tools/study01_report.py",
+          "declared_hash_matches_actual_bytes": true,
+          "matches_corrected_code_freeze": true
+        },
+        {
+          "path": "tests/test_study01_report.py",
+          "candidate_sha256": "ebe557c6cb2ee24dfe66e18dea3ac79cdfe03ab30e0f1a3b9e5a5d1af64e2d71",
+          "git_blob": "545ebec2db13b90c5a8a67388c4560088ec2cdd8",
+          "bytes": 6809,
+          "revision": "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1",
+          "url": "https://github.com/edithatogo/digitalequity/blob/80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1/tests/test_study01_report.py",
+          "declared_hash_matches_actual_bytes": true,
+          "matches_corrected_code_freeze": true
+        }
+      ],
+      "evidence": [
+        {
+          "revision": "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1",
+          "path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json",
+          "sha256": "ef5753602159a067e002612ed11c979e7b2756aa61c4ed041290925c589b5c53",
+          "git_blob": "34419b4cca362401343275db96322d52634de590",
+          "url": "https://github.com/edithatogo/digitalequity/blob/80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1/conductor/tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json"
+        },
+        {
+          "revision": "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1",
+          "path": "conductor/verification/track25-preparation-20261230/panel-initial.json",
+          "sha256": "7297e6fad9e4e491e1ec9211bffda19e372880c31a850d32055acfa09292f60f",
+          "git_blob": "d841e7d0279a7bfa687f2524893b0f4173e69c5b",
+          "url": "https://github.com/edithatogo/digitalequity/blob/80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1/conductor/verification/track25-preparation-20261230/panel-initial.json"
+        },
+        {
+          "revision": "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1",
+          "path": "conductor/verification/track25-preparation-20261230/panel-final.json",
+          "sha256": "ab649a934c72a5b3b52db7767dad02c6d3fc0498743b67b04c8407670c8e83f2",
+          "git_blob": "5ff254fa52b8e47aa11a38cf228210faf6292c84",
+          "url": "https://github.com/edithatogo/digitalequity/blob/80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1/conductor/verification/track25-preparation-20261230/panel-final.json"
+        },
+        {
+          "revision": "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1",
+          "path": "conductor/verification/track25-preparation-20261230/validation.json",
+          "sha256": "eda7b8bbd5b40889d72f8a548198f9af18e792a582d847cb4c90a4ac91de9ebc",
+          "git_blob": "5d502a3697d0385b286b5834d818d092b9b6e3c3",
+          "url": "https://github.com/edithatogo/digitalequity/blob/80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1/conductor/verification/track25-preparation-20261230/validation.json"
+        }
+      ],
+      "verified_source_properties": [
+        "Both declared source/test SHA-256 identities match the exact PR head and corrected-code freeze 1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d.",
+        "The CLI exposes only --output-dir and generates empty shells. Supplied in-memory summaries are formatted, not estimated; there is no source loader, network request, analysis dispatch or release switch.",
+        "The formatter uses existing outcome/protocol definitions, requires separate fnq/national summaries, retains exact fraction text and distinguishes zero, UNAVAILABLE and PENDING.",
+        "Output is a fresh external directory; output/formatter/input-summary digests and an immutable manuscript source-context pointer are recorded. Scientific/publication flags remain false.",
+        "The focused tests reuse existing invented Study 01 fixtures, assert expected known summaries, scope/period/refusal behaviour, deterministic output and false authority.",
+        "Tests/test_study01_report.py is absent from the current explicit continuation inventory. The formatter is absent from the current tools census; these are delegated operational integration tasks."
+      ],
+      "review_evidence_interpretation": {
+        "initial_panel": "Three independent roles reviewed an earlier preparation candidate. Methods and reproducibility requested changes, including a broken flat manuscript export and the missing source inventory. That review is useful history, not a final pass for the current integrated executable candidate.",
+        "final_panel": "panel-final.json binds documentation PR337 candidate 4bd714b6a6c59efbc7720fe622e2f43f89969d3e, explicitly excludes Python/shared-register changes and records formatter_pr336_received=false. Its 104-check pass cannot be used as formatter receiving evidence.",
+        "corrected_code_evidence": "validation.json reports five focused tests passing at 1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d with unchanged source. It retains a 67-test registry run with 66 passes and one source-inventory failure.",
+        "review_limit": "Exact source/test bytes and committed review/validation records were read. External runtime/PDF artifacts and original logs were not inspected here; no formatter execution was performed."
+      },
+      "owner_input_required_before_patch_preparation": [],
+      "owner_input_required_before_receiving": [
+        "Follow the explicit documentation-first sequence: receive PR337 through its own policy, then reconcile PR336 to actual main so the executable delta is only the formatter/test plus the operational integration.",
+        "Provide the corrected-code review reconciliation or participate in a fresh three-role review of the final combined executable candidate. The documentation-only final panel does not supply this.",
+        "Preserve failed verification attempts, bind any successor to exact unchanged source bytes, and provide the original focused/registry receipts or a fresh exact combined-candidate harness run.",
+        "Keep real inputs and disclosure/scientific decisions outside this software receiving claim; no real report is authorised by source-inventory adoption."
+      ],
+      "operational_writer_actions": [
+        "Keep tools/study01_report.py in the existing scanned tools path and add its exact hash to the complete current census. Formatter adoption adds one Python tool, producing 135 only if no other tool changes intervene.",
+        "Add exactly test_study01_report.py to tools/verify.py CONTINUATION_TESTS; retain the fixed harness interface and the existing synthetic source test helpers.",
+        "Update the tools/verify.py hash in the complete source inventory and successor source map after the harness edit; do not assume that adding only the formatter entry is sufficient.",
+        "Reconcile the registry's exact harness-extension assertion, current source bindings and declared_tool_count through a bounded successor record, preserving all original driver/receipt bytes."
+      ],
+      "receiving_status": "held_pending_documentation_receiving_and_combined_executable_review_scan_profiles_hosted_checks",
+      "non_acceptances": [
+        "real input qualification",
+        "source admission",
+        "new estimator qualification",
+        "scientific acceptance",
+        "empirical result",
+        "disclosure release",
+        "publication"
+      ]
+    }
+  ],
+  "shared_adoption_requirements": {
+    "candidate_only_patch_preparation_permitted": true,
+    "rationale": "The producer handoffs explicitly delegate these shared-path edits. Preparing an exact versioned patch closes a software integration prerequisite; it does not declare the producers or their evidence received.",
+    "overlapping_paths": [
+      ".github/opengrep-reviewed-findings.json",
+      "tests/test_continuation_registry.py"
+    ],
+    "formatter_additional_shared_path": "tools/verify.py",
+    "one_writer_rules": [
+      "One operational writer may prepare separate held branches at each exact producer head. Every branch/handoff must state its producer revision/tree, operational base, narrow changed-path manifest, unchanged source/test hashes and pending receiving gates.",
+      "Separate branches that edit the same inventory or registry are alternatives requiring serial reconciliation; neither can be merged as though its current-source identities already include the other branch.",
+      "Do not cherry-pick an inventory-only declaration onto a tree missing the declared producer source. Verify the final assembled tree's complete census, bindings and explicit test inventory.",
+      "Refresh exact-head review and verification after either producer changes bytes or the receiving base changes. A new owner handoff is needed for changed source bytes, not for unchanged evidence-only rebinding."
+    ],
+    "existing_forward_chain": {
+      "original_live_map_path": "conductor/verification/maintenance-repair-20261220/track15-current-source.json",
+      "original_live_map_sha256": "9486f6f002e3134fea5ae165abd39ed899a5d1da970d5887550beca4b9c6c089",
+      "automation_successor": {
+        "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+        "path": "conductor/verification/automation-acceptance-20261230/source-forward.json",
+        "sha256": "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213",
+        "git_blob": "9f7dde67465a5be7b0f6634d2afaa6b89efb61f6",
+        "url": "https://github.com/edithatogo/digitalequity/blob/ab1e292e87ac8a53e2decec037144984f2a445c5/conductor/verification/automation-acceptance-20261230/source-forward.json"
+      },
+      "automation_registry_sha256": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+      "current_harness_sha256": "89ffabd065e25e584e7e30eb96d4416ef494cfd0c1250168699df80fcd19d92c",
+      "instruction": "Preserve these accepted bytes. A later registry edit needs an exact new successor binding, including historical validation of the ab1e registry/current-source stage. Do not rewrite the ab1e record as if its original review had covered the new source."
+    },
+    "verification_before_protected_receiving": [
+      "Run the declared automation and continuation profiles on the frozen, clean assembled candidate; require source/unchanged and every required suite to execute. Source-adapter-only adoption adds no profile suite; formatter adoption adds one explicit continuation suite.",
+      "Run the installed pinned standards scan with the existing privacy safeguards and full tools census. No new or changed finding may be silently absorbed into the historical ten dispositions.",
+      "Retain original failed receipts and create fresh evidence for the corrected candidate; do not relabel 103/1 or 66/1 results as passes.",
+      "Obtain the required independent three-role candidate panel covering the actual implementation and operational integration; this scoped record is not that complete panel.",
+      "Inspect actual current required-check results and base/head state before protected receiving. Neither observed draft PR is accepted here."
+    ]
+  },
+  "accepted_science_base_reconciliation": {
+    "disposition": "no_new_track15_source_binding_conflict_identified_by_static_review",
+    "common_ancestor": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "science_changed_path_count": 19,
+    "automation_changed_path_count": 24,
+    "direct_path_overlap": [],
+    "science_changed_tools_paths": [],
+    "unchanged_by_science": [
+      ".github/opengrep-reviewed-findings.json",
+      "tools/verify.py",
+      "conductor/work-packages.json",
+      "conductor/dependencies.json",
+      "conductor/cycle.json",
+      "conductor/verification/maintenance-repair-20261220/track15-current-source.json"
+    ],
+    "checked_binding_maps": [
+      "conductor/verification/infrastructure-acceptance-20261220/source-binding.json",
+      "conductor/verification/maintenance-repair-20261220/implementation.json",
+      "conductor/verification/maintenance-repair-20261220/track15-current-source.json",
+      "conductor/verification/automation-acceptance-20261230/source-forward.json"
+    ],
+    "science_paths_bound_in_these_maps": [],
+    "qualifier_changes": [
+      {
+        "path": "tests/qualify_outcomes_estimator.py",
+        "prior_sha256": "ff21451ede389ad9e14d2fbacd9ffb50da7bafeee8ab657079f2857c2b151dc0",
+        "accepted_sha256": "f1011c3f0cf8c37567d5875a798aca38f07dff9ea20e3c7523bc58456e747db2",
+        "inventory_status": "Already invoked by estimator/numerical-qualification in tools/verify.py; no new suite registration requested."
+      },
+      {
+        "path": "tests/qualify_outcomes_operating_characteristics.py",
+        "prior_sha256": null,
+        "accepted_sha256": "8686283234c752041ba8a66c5bb4b73d309879f2ffddabd83e17fd715341861e",
+        "inventory_status": "Explicit opt-in repeated-sampling experiment, outside automatic software profiles by the accepted owner's handoff."
+      }
+    ],
+    "evidence": {
+      "revision": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+      "path": "conductor/verification/scientific-readiness-20261230/empirical-handoffs-v1.json",
+      "sha256": "263d0c865fa7dd53863d5788c957609c281f15e2a0d0b0af400a48311cb88d18",
+      "git_blob": "7abd4cc921533aa2c09e390c20f04090aea7a70f",
+      "url": "https://github.com/edithatogo/digitalequity/blob/0a22a74d963ad92607f5dad7b99dfe8ca6e907f9/conductor/verification/scientific-readiness-20261230/empirical-handoffs-v1.json"
+    },
+    "historical_references": "Existing Track06 completion and 20261218 registry-review receipts mention earlier qualifier/plan bytes; no current Track15 baseline assertion was found that requires rewriting them.",
+    "limitations": "This review does not execute the estimator, repeated-sampling experiment or post-merge suite. Preserve scientific limitations and re-run the declared integration checks on any actual receiving merge.",
+    "parent_reported_followup": {
+      "revision": "2a8687399fbeb7a7e140020b05871a2928fb999a",
+      "tree": "b1ef8df68148a94e0b580cd46283b88dddac80f3",
+      "tests": 171,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "evidence": "qualification/de-main-reconciliation-regressions.json and .log",
+      "verification_status": "Reported by root after this static review; not independently rerun or used to qualify incoming source/formatter bytes."
+    }
+  },
+  "review_execution": {
+    "source_edits": 0,
+    "shared_register_edits": 0,
+    "external_posts": 0,
+    "merges": 0,
+    "data_acquisitions": 0,
+    "scientific_runs": 0,
+    "software_test_runs": 0,
+    "performed": [
+      "Read exact Git blobs and diffs.",
+      "Recomputed six source/test SHA-256 identities and Git blob identities.",
+      "Compared current inventory schema, all 134 entries, ten disposition rows, forward maps and explicit harness assertions.",
+      "Read committed owner evidence and initial/final review scope.",
+      "Read live PR metadata and discussion timelines; no comments/reviews were returned for PR336 or PR338 at observation.",
+      "Compared accepted science scope, static source references and Track15 binding-map intersections."
+    ],
+    "counts_as_complete_three_role_panel": false,
+    "all_reviewed_source_hashes_must_remain_exact": true
+  },
+  "authority": {
+    "protected_receiving_authorised_by_this_record": false,
+    "source_admission": false,
+    "catalogue_registration": false,
+    "real_data_execution": false,
+    "scientific_acceptance": false,
+    "publication_authorised": false,
+    "native_qualification": false,
+    "scheduled_acceptance": false,
+    "controller_commissioning": false,
+    "remaining_catalogue_interface": "docs/medallion-registration-handoff.md remains the existing Track15 receiving interface; this record introduces no new accepting authority."
+  }
+}

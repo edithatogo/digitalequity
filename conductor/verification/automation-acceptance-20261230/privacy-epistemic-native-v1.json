@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "native exact source identity replay; no registry admission",
+  "observed_at": "2026-12-30T22:58:22.078744+10:00",
+  "repository": "edithatogo/digitalequity",
+  "source_revision": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+  "base_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "producer_source_revision": "f14c833617086707ad373495822147efb4bf5a15",
+  "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+  "gitleaks_version": "8.30.1",
+  "gitleaks_binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "installer_checksum_verified": true,
+  "source_blob": "b8a0d2ccabf97cfc4c46dfb1500fdd9c021babbd",
+  "source_file_sha256": "277b0a8567ecaf81489ad28ba12fd1caed2935e047cee61315e34dad064c9175",
+  "expected_identity": [
+    "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+    "packages/epistemic-publication/tests/frozen-controls.json",
+    "generic-api-key",
+    53,
+    "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27"
+  ],
+  "observed_identities": [
+    [
+      "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+      "packages/epistemic-publication/tests/frozen-controls.json",
+      "generic-api-key",
+      53,
+      "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27"
+    ]
+  ],
+  "exit_code": 1,
+  "summary": {
+    "scanner": "gitleaks",
+    "status": "findings",
+    "finding_count": 1,
+    "counts_by_rule": {
+      "generic-api-key": 1
+    },
+    "findings": [
+      {
+        "rule_id": "generic-api-key",
+        "file": "packages/epistemic-publication/tests/frozen-controls.json",
+        "line": 53
+      }
+    ],
+    "summary_truncated": false,
+    "detected_finding_count": 1,
+    "reviewed_nonsecret_count": 0,
+    "mode": "commit_range"
+  },
+  "elapsed_seconds": 0.584,
+  "central_registry_modified": false,
+  "consumer_source_executed": false,
+  "privacy_acceptance": false,
+  "scientific_acceptance": false,
+  "scheduled_acceptance": false,
+  "identity_matches": true,
+  "expected_unreviewed_refusal_observed": true
+}

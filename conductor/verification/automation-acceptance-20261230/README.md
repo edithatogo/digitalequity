@@ -2,13 +2,14 @@
 
 This continues TRACK-15-PR-5 and the automation dependency of TRACK-21-PR-1.
 It does not reopen native PR-6 or accept a scientific or data product.
-The inspected consumer is `0c3127c9e2ddecdb085865cce50257f5ceda0393`; the
+The initial consumer baseline was `0c3127c9e2ddecdb085865cce50257f5ceda0393`; the
 installed producer remains `28404ad0200f1b4e63cb715347c0c9a5f5d3068e`.
 
 The [final committed automation and continuation profiles](committed-profiles.json)
 passed all 104 checks with clean, unchanged source before and after execution.
 All [three independent panel reviews](panel-20261230.json) passed on the same
-frozen candidate. Required hosted checks and protected receiving remain open.
+frozen candidate. Three subsequent hosted verification runs passed; the Standards
+run failed and protected receiving remains open.
 The added review records and this status update preserve the reviewed
 implementation bytes and every earlier failed receipt.
 
@@ -43,7 +44,8 @@ with signal 9. A scoped [source transition](source-forward.json) now verifies
 both original and current bytes without rewriting the historical inventory or
 receipts. All 67 registry tests passed afterward; the killed study case also
 passed when run alone. The failed full attempt and earlier disk-space
-interruption remain retained. Hosted contracts are still required.
+interruption remain retained. Subsequent hosted contracts passed; that result
+does not rewrite the failed local attempt.
 
 The later [automation and continuation attempt](profiles-before-doc-binding-fix.json)
 passed 103 checks and failed the single registry check after the published
@@ -121,3 +123,81 @@ receiving integrator. Shared Conductor registers, source intake, numerical
 providers, scientific qualification and manuscript ownership are unchanged.
 TRACK-15-PR-5 and TRACK-21-PR-1 must remain open until their respective
 operational and controller prerequisites are supported by actual evidence.
+
+## Subsequent hosted qualification and receiving
+
+The [original manual readback](hosted-manual-v1.json) binds four attempt-1
+dispatches to `ab1e292e87ac8a53e2decec037144984f2a445c5`, tree
+`1df10938c0e8381eb5e988ace039a994932e62ef`.
+
+| Original workflow | Outcome | Verified evidence |
+| --- | --- | --- |
+| [Contracts 52748703142](https://github.com/edithatogo/digitalequity/actions/runs/52748703142) | Success | 29 passing records; binary, build, source, lockfile and embedded verification hashes agree. |
+| [Maintenance 52749181555](https://github.com/edithatogo/digitalequity/actions/runs/52749181555) | Success | Nine source-contract and 97 continuation records passed, as did the Rust advisory job. |
+| [Estimator 52749454670](https://github.com/edithatogo/digitalequity/actions/runs/52749454670) | Success | Nine passing records, clean source binding and verified payload hashes. |
+| [Standards 52749564071](https://github.com/edithatogo/digitalequity/actions/runs/52749564071) | Failure | Policy, coverage, lock inventory and mutation passed; privacy and aggregate evidence failed. |
+
+Counts include source identity records. The three passing profiles contain no
+failed or skipped records and used CPython 3.15.1. These software checks grant
+no native, scientific or release admission. All ten original artifact ZIPs were
+matched to GitHub's digests and safely inspected.
+
+The [original Standards receipt](standards-original-failed-receipt.json) retains
+`all_passed: false`, its privacy failure and ten unqualified main-only scopes.
+Both managed workflow hashes and all 17 input job conclusions match the
+provider. The two ordinary event skips and ten main-only skips cannot be
+represented as complete manual-main acceptance. The scanner flagged a checksum
+in an unmerged ecosystem fixture. Its [versioned handoff](privacy-epistemic-handoff-v1.json)
+reproduces the exact public source digest. A separate [native replay](privacy-epistemic-native-v1.json)
+with checksum-verified Gitleaks 8.30.1 confirmed the complete proposed identity
+and preserved its current unreviewed refusal. Central privacy-policy receiving
+remains required. The [independent classification review](privacy-epistemic-independent-review-v2.json)
+passed the source identity and native-tuple evidence while retaining that hold.
+No scan scope, rule or receipt semantics was relaxed. The separate Presidio coverage remains incomplete.
+
+The Standards inventory matches all 214 exact Cargo package/version entries.
+Grype consumed that inventory byte for byte and reports 213 identified packages
+and no matches under its existing critical-severity policy; retain its coverage
+limits. All three mutation cases were killed. LCOV contains 44 complete source
+records. These successful constituent checks do not override the failed receipt.
+
+Accepted science PR #335 advanced main to
+`0a22a74d963ad92607f5dad7b99dfe8ca6e907f9`. A normal merge preserves its 19
+nonoverlapping paths and the 24 automation paths. [Focused post-merge checks](receiving-base-regression.json)
+passed 171 registry and workflow tests without failures, errors or skips on
+clean local candidate `2a8687399fbeb7a7e140020b05871a2928fb999a`. No hosted
+result is reassigned to that later candidate.
+
+The [publisher assessment](publication-invariants.json) binds the installed
+publisher, its specific local-Git refusal tests and the original hosted branch
+write. Repeat handling refuses an existing run-scoped branch. Cross-dispatch
+deduplication, overlapping hosted publishers and atomic multi-ref transactions
+are not established; stronger unattended claims retain the F03 commissioning gate.
+
+The [upstream receiving review](upstream-receiving-policy.json) holds PR #809 at
+`f14c833617086707ad373495822147efb4bf5a15`. All three enforced checks passed;
+its policy job ran 5,149 tests without failures or errors. Applicable Node and
+Docs starter checks still fail on dependency and unreviewed upstream advisory
+requirements. Renovate owns the dependency update. A separate zero-job startup
+failure records GitHub's public-repository `pull_request_target` policy.
+No failed check is waived and this producer candidate is not installed here.
+
+[Incoming operational handoffs](incoming-operational-adoption-v1.json) identify
+the exact source-intake and formatter identities. Inventory and harness patches
+can be prepared by the single operational writer; source-owner review, the
+pinned scan, required hosted checks and protected receiving remain necessary.
+Preparation PR #337 precedes formatter PR #336. No data acquisition, provider
+implementation or scientific method is duplicated by this workstream.
+
+The [workspace recovery record](workspace-recovery.json) identifies temporary
+local logs lost when the executor reconnected. Three independent reviewers had
+verified the original 104-check receipt and logs before the loss; their compact
+committed record survives. Missing bytes were not reconstructed or claimed as
+retained. Original hosted ZIPs, failed local receipt copies and review records
+remain retained separately.
+
+The Digital Equity candidate remains unsubmitted because the public maintenance
+procedure requires verifying that automatic reviews cannot spend paid credits.
+The settings page was blocked and confirmation for this repository is pending.
+That prerequisite is separate from hosted Standards, scheduled and controller
+qualification. Shared Conductor registers remain with the receiving integrator.

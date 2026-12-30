@@ -1,0 +1,58 @@
+{
+  "all_passed": false,
+  "attempt": 1,
+  "event": "workflow_dispatch",
+  "expected_skips": [
+    "codecov",
+    "dependency-review"
+  ],
+  "external_gates": {
+    "autonomous_changes": "F03 single writer, native receiving checks and verified rollback",
+    "branch_pruning": "explicit pruning authority and live branch revalidation",
+    "conductor_execution": "commissioned isolated runner, durable state and selected unit",
+    "issue_resolution": "reviewed enrollment and independent whole-issue acceptance",
+    "licence": "repository owner's choice",
+    "release": "owner release authority and verified artifact provenance",
+    "scientific_acceptance": "local validation and data rights"
+  },
+  "jobs": {
+    "alint": "skipped",
+    "codecov": "skipped",
+    "community": "skipped",
+    "conductor": "skipped",
+    "conflicts": "skipped",
+    "coverage": "success",
+    "dependency-policy": "skipped",
+    "dependency-review": "skipped",
+    "intake": "skipped",
+    "lock-inventory": "success",
+    "mutation": "success",
+    "opengrep": "skipped",
+    "policy": "success",
+    "privacy": "failure",
+    "scorecard": "skipped",
+    "universal-health": "skipped",
+    "zizmor": "skipped"
+  },
+  "managed_sha256": {
+    ".github/workflows/standards-automation.yml": "60680d6003c292579a1fbddb0de1608677a861891e1d904c38f6e66464121e37",
+    ".github/workflows/standards-events.yml": "13406d6633da292999feeeb992eec151d7b3a7e53a73d536c952c801fee36661"
+  },
+  "producer": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+  "repository": "edithatogo/digitalequity",
+  "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+  "run_id": 52749564071,
+  "schema_version": 1,
+  "unexpected_skips": [
+    "alint",
+    "community",
+    "conductor",
+    "conflicts",
+    "dependency-policy",
+    "intake",
+    "opengrep",
+    "scorecard",
+    "universal-health",
+    "zizmor"
+  ]
+}

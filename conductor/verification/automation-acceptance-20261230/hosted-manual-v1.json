@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+  "latest_provider_observation": "2026-12-30T12:50:31.950Z",
+  "generated_at": "2026-12-30T12:52:28.057457+00:00",
+  "mode": "read-only bounded original attempt observation",
+  "runs": [
+    {
+      "label": "contracts",
+      "run_id": 52748703142,
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52748703142",
+      "head": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "branch": "agent/maintenance-docs-52743832121",
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 163259917084,
+          "name": "contracts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 18241600386,
+          "name": "qualified-dhe-52748703142-1",
+          "digest": "sha256:15c78a997056681ed227bfe98368ffa5da11030703913f14e1c90a27284cd141",
+          "expired": false,
+          "created_at": "2026-12-30T12:32:20Z",
+          "expires_at": "2027-01-02T12:32:18Z"
+        },
+        {
+          "id": 18239853790,
+          "name": "verification-contracts-52748703142-1",
+          "digest": "sha256:76ca306e0a09ee448041800228092916f181821ce46ee8b03374a8c3ae1508a9",
+          "expired": false,
+          "created_at": "2026-12-30T12:32:17Z",
+          "expires_at": "2027-01-13T12:32:17Z"
+        }
+      ]
+    },
+    {
+      "label": "maintenance",
+      "run_id": 52749181555,
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749181555",
+      "head": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "branch": "agent/maintenance-docs-52743832121",
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 163261523562,
+          "name": "source-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163261523842,
+          "name": "continuation-contracts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163261523996,
+          "name": "rust-advisory / advisory-audit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163261526526,
+          "name": "ci-observation",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 18240952664,
+          "name": "verification-continuation-52749181555-1",
+          "digest": "sha256:711e384e3c91940e4e7fc6fc3bcf442a7e28c56e5ecbe53dfddd4fb0db7fd842",
+          "expired": false,
+          "created_at": "2026-12-30T12:33:11Z",
+          "expires_at": "2027-01-13T12:33:09Z"
+        },
+        {
+          "id": 18239853512,
+          "name": "maintenance-source-52749181555-1",
+          "digest": "sha256:ee3d5e7d14c011733cd2f0cc401ec1cbedb8d3f2c98436f8ae017947f76a7c83",
+          "expired": false,
+          "created_at": "2026-12-30T12:30:23Z",
+          "expires_at": "2027-01-13T12:30:22Z"
+        }
+      ]
+    },
+    {
+      "label": "estimator",
+      "run_id": 52749454670,
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749454670",
+      "head": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "branch": "agent/maintenance-docs-52743832121",
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 163262456152,
+          "name": "estimator",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 18239844304,
+          "name": "qualified-outcomes-estimator-52749454670-1",
+          "digest": "sha256:913fffb3e9d34675a0de14d74cad5a93a586e0a20a8d7a226fb75ffa116774eb",
+          "expired": false,
+          "created_at": "2026-12-30T12:32:40Z",
+          "expires_at": "2027-01-13T12:32:39Z"
+        }
+      ]
+    },
+    {
+      "label": "standards",
+      "run_id": 52749564071,
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071",
+      "head": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "branch": "agent/maintenance-docs-52743832121",
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 163262846510,
+          "name": "privacy",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 163262846798,
+          "name": "policy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163262846885,
+          "name": "coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163262846925,
+          "name": "lock-inventory",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163262848565,
+          "name": "dependency-review",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262848726,
+          "name": "universal-health",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262848838,
+          "name": "community",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262848978,
+          "name": "intake",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262849036,
+          "name": "opengrep",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262849167,
+          "name": "zizmor",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262849173,
+          "name": "conflicts",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262849184,
+          "name": "scorecard",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262849189,
+          "name": "dependency-policy",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262849327,
+          "name": "alint",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262849485,
+          "name": "conductor",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 163262851293,
+          "name": "mutation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163269898884,
+          "name": "evidence",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 163269900193,
+          "name": "codecov",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 18241946811,
+          "name": "maintenance-results-52749564071-1",
+          "digest": "sha256:c5d103c242d908360f4acd85ba88bdfaf209aaed6624b53e17be0d62631d0564",
+          "expired": false,
+          "created_at": "2026-12-30T12:49:59Z",
+          "expires_at": "2027-01-13T12:49:59Z"
+        },
+        {
+          "id": 18241880826,
+          "name": "rust-lcov-52749564071-1",
+          "digest": "sha256:f389a76b67f1838694c3b7710cd3509e1101bc196a82c8d18da51372e67b443f",
+          "expired": false,
+          "created_at": "2026-12-30T12:38:40Z",
+          "expires_at": "2027-01-13T12:38:39Z"
+        },
+        {
+          "id": 18241840641,
+          "name": "grype-52749564071-1",
+          "digest": "sha256:a73b742b6d76af8933eb48fdcfd6ac8d367709209fd0ea102b7bc1751f809772",
+          "expired": false,
+          "created_at": "2026-12-30T12:37:24Z",
+          "expires_at": "2027-03-30T12:25:46Z"
+        },
+        {
+          "id": 18241765701,
+          "name": "mutation-52749564071-1",
+          "digest": "sha256:7b3f585244261e8cfe987acdb00a06b4460e2b704d42c24753c9a87887c33c34",
+          "expired": false,
+          "created_at": "2026-12-30T12:36:32Z",
+          "expires_at": "2027-01-13T12:36:31Z"
+        },
+        {
+          "id": 18241406057,
+          "name": "cargo-inventory-52749564071-1",
+          "digest": "sha256:484dba3e7c710c5921e09d318dcef3f2591e66485e6151436cfd429d419e6889",
+          "expired": false,
+          "created_at": "2026-12-30T12:36:04Z",
+          "expires_at": "2027-01-13T12:36:03Z"
+        }
+      ]
+    }
+  ],
+  "verified_artifacts": [
+    {
+      "file": "contracts-verification-verification.json",
+      "artifact_id": 18239853790,
+      "artifact_name": "verification-contracts-52748703142-1",
+      "archive_sha256": "76ca306e0a09ee448041800228092916f181821ce46ee8b03374a8c3ae1508a9",
+      "provider_digest_matches": true,
+      "receipt_schema_valid": true,
+      "receipt_result": "pass",
+      "receipt_check_count": 29,
+      "nonpassing_checks": [],
+      "source_revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "embedded_verification_matches_separate_artifact": null
+    },
+    {
+      "file": "contracts-binary-verification.json",
+      "artifact_id": 18241600386,
+      "artifact_name": "qualified-dhe-52748703142-1",
+      "archive_sha256": "15c78a997056681ed227bfe98368ffa5da11030703913f14e1c90a27284cd141",
+      "provider_digest_matches": true,
+      "receipt_schema_valid": null,
+      "receipt_result": null,
+      "receipt_check_count": null,
+      "nonpassing_checks": [],
+      "source_revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "embedded_verification_matches_separate_artifact": true
+    },
+    {
+      "file": "estimator-verification-verification.json",
+      "artifact_id": 18239844304,
+      "artifact_name": "qualified-outcomes-estimator-52749454670-1",
+      "archive_sha256": "913fffb3e9d34675a0de14d74cad5a93a586e0a20a8d7a226fb75ffa116774eb",
+      "provider_digest_matches": true,
+      "receipt_schema_valid": true,
+      "receipt_result": "pass",
+      "receipt_check_count": 9,
+      "nonpassing_checks": [],
+      "source_revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "embedded_verification_matches_separate_artifact": null
+    },
+    {
+      "file": "maintenance-source-verification.json",
+      "artifact_id": 18239853512,
+      "artifact_name": "maintenance-source-52749181555-1",
+      "archive_sha256": "ee3d5e7d14c011733cd2f0cc401ec1cbedb8d3f2c98436f8ae017947f76a7c83",
+      "provider_digest_matches": true,
+      "receipt_schema_valid": true,
+      "receipt_result": "pass",
+      "receipt_check_count": 9,
+      "nonpassing_checks": [],
+      "source_revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "embedded_verification_matches_separate_artifact": null
+    },
+    {
+      "file": "continuation-verification.json",
+      "artifact_id": 18240952664,
+      "artifact_name": "verification-continuation-52749181555-1",
+      "archive_sha256": "711e384e3c91940e4e7fc6fc3bcf442a7e28c56e5ecbe53dfddd4fb0db7fd842",
+      "provider_digest_matches": true,
+      "receipt_schema_valid": true,
+      "receipt_result": "pass",
+      "receipt_check_count": 97,
+      "nonpassing_checks": [],
+      "source_revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "embedded_verification_matches_separate_artifact": null
+    },
+    {
+      "file": "/workspace/scratch/6fdfc58fecbe/operational-evidence/current-candidate/standards-original-52749564071-attempt-1/artifact-verification-complete.json",
+      "artifact_id": 18241880826,
+      "artifact_name": "rust-lcov-52749564071-1",
+      "archive_sha256": "f389a76b67f1838694c3b7710cd3509e1101bc196a82c8d18da51372e67b443f",
+      "provider_digest_matches": true
+    },
+    {
+      "file": "/workspace/scratch/6fdfc58fecbe/operational-evidence/current-candidate/standards-original-52749564071-attempt-1/artifact-verification-complete.json",
+      "artifact_id": 18241840641,
+      "artifact_name": "grype-52749564071-1",
+      "archive_sha256": "a73b742b6d76af8933eb48fdcfd6ac8d367709209fd0ea102b7bc1751f809772",
+      "provider_digest_matches": true
+    },
+    {
+      "file": "/workspace/scratch/6fdfc58fecbe/operational-evidence/current-candidate/standards-original-52749564071-attempt-1/artifact-verification-complete.json",
+      "artifact_id": 18241765701,
+      "artifact_name": "mutation-52749564071-1",
+      "archive_sha256": "7b3f585244261e8cfe987acdb00a06b4460e2b704d42c24753c9a87887c33c34",
+      "provider_digest_matches": true
+    },
+    {
+      "file": "/workspace/scratch/6fdfc58fecbe/operational-evidence/current-candidate/standards-original-52749564071-attempt-1/artifact-verification-complete.json",
+      "artifact_id": 18241406057,
+      "artifact_name": "cargo-inventory-52749564071-1",
+      "archive_sha256": "484dba3e7c710c5921e09d318dcef3f2591e66485e6151436cfd429d419e6889",
+      "provider_digest_matches": true
+    },
+    {
+      "file": "/workspace/scratch/6fdfc58fecbe/operational-evidence/current-candidate/standards-original-52749564071-attempt-1/artifact-verification-complete.json",
+      "artifact_id": 18241946811,
+      "artifact_name": "maintenance-results-52749564071-1",
+      "archive_sha256": "c5d103c242d908360f4acd85ba88bdfaf209aaed6624b53e17be0d62631d0564",
+      "provider_digest_matches": true
+    }
+  ],
+  "advisory_warnings": [
+    {
+      "crate": "chrono",
+      "id": "RUSTSEC-2026-0543",
+      "classification": "unmaintained",
+      "observed_policy_outcome": "allowed warning"
+    },
+    {
+      "crate": "chrono-tz",
+      "id": "RUSTSEC-2026-0555",
+      "classification": "unmaintained",
+      "observed_policy_outcome": "allowed warning"
+    }
+  ],
+  "boundaries": {
+    "original_scheduled_acceptance": false,
+    "native_runtime_acceptance": false,
+    "scientific_acceptance": false,
+    "controller_commissioning": false,
+    "controlled_maintenance_publication": "Not exercised by these four manual verification workflows; earlier separate original publication receipt remains authoritative.",
+    "pr_or_paid_review": "No PR/review action performed by this observer; parent reports confirmation pending.",
+    "temporary_local_logs": "No assertion that cleared temporary local verification logs remain; retained current hosted originals are stored under this workspace directory."
+  },
+  "pending": [
+    "Standards original run52749564071 failed: privacy failed and ten main-only scopes were unqualified on this branch dispatch. Original aggregate all_passed=false is preserved.",
+    "Any later qualified verification requires its own original receipt and must not replace or reinterpret this failed attempt.",
+    "Original scheduled acceptance and controller commissioning remain separate held gates."
+  ],
+  "standards_original_failure": {
+    "schema_version": 1,
+    "repository": "edithatogo/digitalequity",
+    "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+    "producer": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+    "run_id": 52749564071,
+    "run_url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071",
+    "run_attempt": 1,
+    "event": "workflow_dispatch",
+    "branch": "agent/maintenance-docs-52743832121",
+    "status": "completed",
+    "conclusion": "failure",
+    "last_provider_observation": "2026-12-30T12:50:31.950Z",
+    "job_counts": {
+      "failure": 2,
+      "success": 4,
+      "skipped": 12
+    },
+    "jobs": [
+      {
+        "id": 163262846510,
+        "name": "privacy",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262846510"
+      },
+      {
+        "id": 163262846798,
+        "name": "policy",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262846798"
+      },
+      {
+        "id": 163262846885,
+        "name": "coverage",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262846885"
+      },
+      {
+        "id": 163262846925,
+        "name": "lock-inventory",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262846925"
+      },
+      {
+        "id": 163262848565,
+        "name": "dependency-review",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262848565"
+      },
+      {
+        "id": 163262848726,
+        "name": "universal-health",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262848726"
+      },
+      {
+        "id": 163262848838,
+        "name": "community",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262848838"
+      },
+      {
+        "id": 163262848978,
+        "name": "intake",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262848978"
+      },
+      {
+        "id": 163262849036,
+        "name": "opengrep",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262849036"
+      },
+      {
+        "id": 163262849167,
+        "name": "zizmor",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262849167"
+      },
+      {
+        "id": 163262849173,
+        "name": "conflicts",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262849173"
+      },
+      {
+        "id": 163262849184,
+        "name": "scorecard",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262849184"
+      },
+      {
+        "id": 163262849189,
+        "name": "dependency-policy",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262849189"
+      },
+      {
+        "id": 163262849327,
+        "name": "alint",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262849327"
+      },
+      {
+        "id": 163262849485,
+        "name": "conductor",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262849485"
+      },
+      {
+        "id": 163262851293,
+        "name": "mutation",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163262851293"
+      },
+      {
+        "id": 163269898884,
+        "name": "evidence",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163269898884"
+      },
+      {
+        "id": 163269900193,
+        "name": "codecov",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/digitalequity/actions/runs/52749564071/job/163269900193"
+      }
+    ],
+    "aggregate": {
+      "artifact_id": 18241946811,
+      "archive_sha256": "c5d103c242d908360f4acd85ba88bdfaf209aaed6624b53e17be0d62631d0564",
+      "profile_sha256": "e0c09db6995885f1853d587b941ade37b80db3d67e6db8913f8114c96cef2f2d",
+      "all_passed": false,
+      "expected_skips": [
+        "codecov",
+        "dependency-review"
+      ],
+      "unexpected_skips": [
+        "alint",
+        "community",
+        "conductor",
+        "conflicts",
+        "dependency-policy",
+        "intake",
+        "opengrep",
+        "scorecard",
+        "universal-health",
+        "zizmor"
+      ],
+      "exit_code": 1,
+      "all_original_job_results_reconciled": true,
+      "managed_source_hashes_verified": true
+    },
+    "artifact_count": 5,
+    "all_artifact_digests_verified": true,
+    "privacy_failure_preserved": true,
+    "main_only_scopes_unqualified": [
+      "alint",
+      "community",
+      "conductor",
+      "conflicts",
+      "dependency-policy",
+      "intake",
+      "opengrep",
+      "scorecard",
+      "universal-health",
+      "zizmor"
+    ],
+    "scope": "Constituent check outcomes and original failed aggregate only; no full Standards, schedule, native/scientific or controller acceptance.",
+    "mutations_performed": "Scratch evidence retention only; no repository source change, dispatch, rerun, merge, PR or protection change."
+  }
+}

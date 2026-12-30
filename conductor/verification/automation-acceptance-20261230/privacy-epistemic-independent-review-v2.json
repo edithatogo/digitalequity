@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "review_id": "privacy-epistemic-independent-review-v2",
+  "reviewer": "/root/review_governance",
+  "date": "2026-12-30",
+  "client_timezone": "Australia/Brisbane",
+  "handoff_path": "qualification/privacy-epistemic-handoff-v1.json",
+  "handoff_sha256": "2cb376d90f7048cd92234a22501ed2ef1cff0da464a43162cfd5a5069fb020de",
+  "disposition": "PASS",
+  "scope": "Public source-checksum classification, existing-schema compatibility, and independent inspection of the separate exact native identity replay receipt.",
+  "source_revision": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+  "baseline_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "manifest_sha256": "277b0a8567ecaf81489ad28ba12fd1caed2935e047cee61315e34dad064c9175",
+  "checks": {
+    "whole_file_identities_verified": true,
+    "all_41_declared_elements_recomputed_and_byte_identical": true,
+    "introduced_manifest_and_parent_absence_verified": true,
+    "recorded_118_byte_source_element_verified": true,
+    "source_checksum_and_classification_digest_roles_verified": true,
+    "exact_existing_entry_schema_compatible": true,
+    "duplicate_path_absent_from_current_owner_registry": true,
+    "existing_registry_byte_bound_preserved_by_compact_entry": true,
+    "safe_original_failure_log_digest_verified": true,
+    "production_source_executed": false,
+    "native_receipt_source_digest_and_tuple_match": true,
+    "native_binary_digest_matches_retained_binary": true,
+    "native_expected_unreviewed_refusal_present": true,
+    "native_scanner_executed_by_reviewer": false
+  },
+  "semantic_assessment": "The declared value is reproducibly the SHA-256 of a historical two-line string predicate. Its source role is a public test-control identity, with no authentication operation. This supports nonsecret classification of those exact bytes.",
+  "proposed_identity": {
+    "commit": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+    "path": "packages/epistemic-publication/tests/frozen-controls.json",
+    "rule_id": "generic-api-key",
+    "line": 53,
+    "value_sha256": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27"
+  },
+  "central_writer": {
+    "pull_request": 805,
+    "historical_handoff_head": "79961dfa9d032b75443fb7d4584b38f338389ead",
+    "current_observed_head": "15c2c1fee15c66cac73c5aab825b5b53503042b3",
+    "current_bound_files": [
+      {
+        "path": "privacy/reviewed-findings.json",
+        "historical_revision": "79961dfa9d032b75443fb7d4584b38f338389ead",
+        "current_observed_revision": "15c2c1fee15c66cac73c5aab825b5b53503042b3",
+        "sha256": "ac7e8fb8d980e4d08c39f7a7665ad87d7b170316c139f77d3af36e90189f1d59",
+        "same_bytes": true
+      },
+      {
+        "path": "scripts/secrets_scan.py",
+        "historical_revision": "79961dfa9d032b75443fb7d4584b38f338389ead",
+        "current_observed_revision": "15c2c1fee15c66cac73c5aab825b5b53503042b3",
+        "sha256": "3c08d736e3f902694bf5decd01b8c7222870284cd27eb65f9ddc8f835863fd11",
+        "same_bytes": true
+      },
+      {
+        "path": "tests/test_secrets_digitalequity_review.py",
+        "historical_revision": "79961dfa9d032b75443fb7d4584b38f338389ead",
+        "current_observed_revision": "15c2c1fee15c66cac73c5aab825b5b53503042b3",
+        "sha256": "7695d232f2784e6ffb7592fdbe7ae5185c5c52c567fb60cc81ee60f645d787ca",
+        "same_bytes": true
+      }
+    ],
+    "competing_writer_created": false,
+    "registry_entries_before": 460,
+    "registry_bytes_before": 317955,
+    "entry_compact_bytes": 1344,
+    "registry_bound_bytes": 327680
+  },
+  "receiving_disposition": "HOLD pending active central writer acceptance at the reconciled live head, exact-neighbor refusal checks, producer receiving, consumer adoption and fresh full-history qualification. The native exact-tuple identity prerequisite is now evidenced.",
+  "limits": [
+    "The earlier safe original full-history summary remains unmodified and lacks raw Secret and Commit fields. The new commit-range native replay separately establishes the exact tuple; it does not rewrite or replace that original failure.",
+    "The native replay retains the expected unreviewed refusal. No registry entry has been admitted, and this review establishes no overall privacy pass or resolution of the separate incomplete Presidio observation.",
+    "Central PR805 remains the sole writer. Its observed head moved to 15c2c1fee15c66cac73c5aab825b5b53503042b3 while relevant files remain byte-identical; the writer must reconcile its latest actual head.",
+    "The independent reviewer verified pinned source identities, the derived checksum, native receipt identity, retained binary digest and exact matcher/installer source. It did not repeat the download or execute the scanner or consumer source."
+  ],
+  "authority": {
+    "registry_edits": false,
+    "scanner_changes": false,
+    "github_writes": false,
+    "privacy_gate_waived": false,
+    "scientific_qualification": false,
+    "data_or_publication_authority": false
+  },
+  "python": "3.15.1",
+  "version": 2,
+  "supersedes_for_current_assessment": {
+    "path": "qualification/privacy-epistemic-independent-review-v1.json",
+    "sha256": "bf7d6af27aaec94312daca924ce8f37bdb563f122dec2e255d7c7eb7e41ca985",
+    "historical_receipt_preserved": true
+  },
+  "native_evidence": {
+    "path": "qualification/privacy-epistemic-native-v1.json",
+    "sha256": "7bb0ce335075918da1d8ff89cfa9b734ab11068765f28da0c1595a8e455597af",
+    "source_revision": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+    "producer_source_revision": "f14c833617086707ad373495822147efb4bf5a15",
+    "gitleaks_version": "8.30.1",
+    "binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+    "installer_checksum_verified": {
+      "reported_in_original_receipt": true,
+      "installer_checksum_gate_inspected": true,
+      "release_archive_download_repeated_by_reviewer": false
+    },
+    "exact_tuple_matches": true,
+    "exit_code": 1,
+    "reviewed_nonsecret_count": 0,
+    "mode": "commit_range",
+    "source_refs": [
+      {
+        "revision": "f14c833617086707ad373495822147efb4bf5a15",
+        "path": "scripts/install_gitleaks.py",
+        "sha256": "5995885e3d1e39da26680ebe5e18cf32f03a2a28ffdaeb37ccad6c1a9f29c711"
+      },
+      {
+        "revision": "f14c833617086707ad373495822147efb4bf5a15",
+        "path": "scripts/secrets_scan.py",
+        "sha256": "e9b97dc3f6becbb65845d2aa93675ad96384327179b61e77ef9256bcd1609182"
+      }
+    ],
+    "performed_by": "root receiving integrator; independently inspected by this reviewer"
+  }
+}
