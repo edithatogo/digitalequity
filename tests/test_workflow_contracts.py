@@ -3516,6 +3516,14 @@ class MaintenanceProfileTests(unittest.TestCase):
         job = flow["jobs"]["publication-package-parity"]
         self.assertEqual(job["timeout-minutes"], "20")
         self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", job["if"])
+        # The runner context exists in steps, not in job-level env expressions.
+        self.assertFalse(any("runner." in value for value in job["env"].values()))
+        initialize = job["steps"][0]["run"]
+        self.assertIn('>> "$GITHUB_ENV"', initialize)
+        self.assertIn("$RUNNER_TEMP/track20-publication-", initialize)
+        for variable in ("PUB_EVIDENCE", "PUB_ENVIRONMENT", "PUB_BUILD_CACHE"):
+            self.assertNotIn(variable, job["env"])
+            self.assertIn(variable + "=%s", initialize)
         provider, = [step["with"] for step in job["steps"]
                      if step.get("with", {}).get("path") == ".provider-epistemic-publication"]
         self.assertEqual(provider["ref"], "692f74b2c9e004e9c4febe53accd8135bf9908b2")

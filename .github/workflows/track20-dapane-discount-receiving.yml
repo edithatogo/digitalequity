@@ -946,18 +946,20 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     env:
-      PUB_EVIDENCE: ${{ runner.temp }}/track20-publication-${{ github.run_id }}-${{ github.run_attempt }}
       PUB_PROVIDER_ROOT: ${{ github.workspace }}/.provider-epistemic-publication
-      PUB_ENVIRONMENT: ${{ runner.temp }}/track20-publication-installed-${{ github.run_id }}-${{ github.run_attempt }}
-      PUB_BUILD_CACHE: ${{ runner.temp }}/track20-publication-build-cache-${{ github.run_id }}-${{ github.run_attempt }}
       PUB_CONSUMER_REVISION: ${{ github.event.pull_request.head.sha }}
     steps:
       - name: Start a fresh external evidence directory
         shell: bash
         run: |
           set -euo pipefail
-          mkdir "$PUB_EVIDENCE"
-          printf 'qualification not yet complete\n' > "$PUB_EVIDENCE/started.txt"
+          publication_evidence="$RUNNER_TEMP/track20-publication-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          publication_environment="$RUNNER_TEMP/track20-publication-installed-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          publication_build_cache="$RUNNER_TEMP/track20-publication-build-cache-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$publication_evidence"
+          printf 'PUB_EVIDENCE=%s\nPUB_ENVIRONMENT=%s\nPUB_BUILD_CACHE=%s\n' \
+            "$publication_evidence" "$publication_environment" "$publication_build_cache" >> "$GITHUB_ENV"
+          printf 'qualification not yet complete\n' > "$publication_evidence/started.txt"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
