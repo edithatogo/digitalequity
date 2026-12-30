@@ -102,6 +102,18 @@ Evidence:
 
 ## Compatibility and rollback
 
+### Independent scientific qualification — 30 December 2026
+
+- [~] Qualify the existing estimator's finite-sample operating characteristics
+  in a prespecified synthetic domain, including a known analytical coverage
+  law and the separately labelled simultaneous multiplier bootstrap. Keep the
+  nine causal and eight economic requirements and all empirical holds intact.
+- [~] Prepare versioned evidence requirements and method limitations for the
+  source and manuscript owners. Shared Conductor registers remain with the
+  receiving integrator; no provider replacement or source acquisition is owned
+  by this continuation. See the
+  [ownership record](../../verification/scientific-readiness-20261230/ownership-v1.json).
+
 Existing accepted contracts and archived receipts remain unchanged. New tools
 are explicit supplements, not an alternative orchestration stack. Roll back by
 reverting the source commit and retaining the immutable original evidence. A

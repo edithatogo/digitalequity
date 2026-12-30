@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "workstream": 4,
+  "scope": "independent scientific and methodological qualification",
+  "baseline_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "branch": "science/readiness-qualification-20261230",
+  "integrator": "scientific qualification root agent",
+  "owned_paths": [
+    "tests/qualify_outcomes_operating_characteristics.py",
+    "tests/qualify_outcomes_estimator.py",
+    "docs/scientific-readiness.md",
+    "conductor/verification/scientific-readiness-20261230/",
+    "conductor/tracks/track_11_causal_health_economics_20261218/plan.md",
+    "conductor/tracks/track_13_empirical_calibration_20261218/plan.md",
+    "conductor/tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md",
+    "conductor/tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md"
+  ],
+  "other_owners": {
+    "source_acquisition_medallion_and_source_qualification": "workstream_1",
+    "automation_workflows_and_verification_inventory": "workstream_2",
+    "upstream_providers_parity_and_frontier_mirror_changes": "workstream_3",
+    "portfolio_and_manuscripts": "workstream_5",
+    "shared_conductor_registers": "single_receiving_integrator"
+  },
+  "shared_registers_edited": false,
+  "empirical_analysis_authorised_by_this_record": false,
+  "historical_receipts_rewritten": false
+}
