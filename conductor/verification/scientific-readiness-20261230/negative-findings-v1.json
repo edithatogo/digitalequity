@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EVPI-COMMON-OFFSET-1",
+  "owner_workstream": 3,
+  "status": "confirmed_local_reference_limitation_provider_unassessed",
+  "kind": "synthetic_known_answer",
+  "source_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "path": "frontier/voiage_decision_analytics.py",
+  "source_sha256": "f617ab7145356060d88818ffb77a740929806d06df40cb22bdebe5fe563da404",
+  "function": "compute_evpi",
+  "base_matrix": [
+    [
+      10000000000000000,
+      10000000000000002
+    ],
+    [
+      10000000000000002,
+      10000000000000000
+    ]
+  ],
+  "cases": [
+    {
+      "rows": 2,
+      "exact_evpi": "1",
+      "local_evpi": 2.0,
+      "centred_evpi": 1.0
+    },
+    {
+      "rows": 20,
+      "exact_evpi": "1",
+      "local_evpi": 0.0,
+      "centred_evpi": 1.0
+    },
+    {
+      "rows": 40,
+      "exact_evpi": "1",
+      "local_evpi": 0.0,
+      "centred_evpi": 1.0
+    },
+    {
+      "rows": 200,
+      "exact_evpi": "1",
+      "local_evpi": 0.0,
+      "centred_evpi": 1.0
+    }
+  ],
+  "root_cause": "Separate rounded means lose the decision-relevant difference under a common large offset.",
+  "active_route": [
+    "run_decision_analytics_bundle",
+    "compute_blocker_bounty",
+    "compute_evpi supplies evpi_reference",
+    "_voiage_evppi_view checks provider against local reference"
+  ],
+  "provider_executed_on_counterexample": false,
+  "bounded_existing_receipts_invalidated": false,
+  "required_acceptance": [
+    "Compare active local reference and installed provider with exact rational answers for common offsets and repeated support.",
+    "Preserve supported input precision or refuse explicitly; do not merely relax the parity tolerance.",
+    "Receive correction in workstream 3 with its own exact-source review and parity evidence."
+  ],
+  "empirical_policy_conclusion": null
+}

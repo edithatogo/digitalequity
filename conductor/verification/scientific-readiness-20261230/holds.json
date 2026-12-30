@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "scientific_hold_preservation",
+  "source_revision": "b5bd07877c38f501c8c226032784a50206cc825f",
+  "causal_gates": [
+    "operational_timing",
+    "comparison_support",
+    "independent_clusters",
+    "pre_intervention_outcomes",
+    "outcome_comparability",
+    "positivity",
+    "spillovers_and_reversals",
+    "reviewed_estimand",
+    "reviewed_design"
+  ],
+  "economic_gates": [
+    "identified_effects",
+    "resource_quantities",
+    "unit_costs_and_price_year",
+    "perspective_and_horizon",
+    "discounting",
+    "outcome_utility_mapping",
+    "joint_uncertainty",
+    "reviewed_economic_protocol"
+  ],
+  "new_empirical_inputs": false,
+  "checks": [
+    {
+      "protocol": "conductor/protocols/track-11-study-readiness-20261220.json",
+      "sha256": "9a56c3132bb70e0f9df54311f6c73a514790bb11b3546f8a95f8d95c384ddcd3",
+      "result": {
+        "schema_version": "1.0.0",
+        "study_id": "fnq-mobile-intervention-health-economics-v2-preparation",
+        "descriptive_analysis_requires_causal_feasibility": false,
+        "causal_effect": null,
+        "icer": null,
+        "qaly_gain": null,
+        "causal": {
+          "status": "not_estimable",
+          "blockers": [
+            {
+              "gate": "operational_timing",
+              "status": "insufficient",
+              "reason": "No identified area-level first-service history; positive signals and national activations do not assign a local cohort."
+            },
+            {
+              "gate": "comparison_support",
+              "status": "missing",
+              "reason": "No complete adjudicated public untreated/not-yet-treated service inventory or qualified empirical complete-inventory producer."
+            },
+            {
+              "gate": "independent_clusters",
+              "status": "missing",
+              "reason": "Six native FNQ SA3 outcome units cannot meet the existing production floor of 20 independent clusters; service and assignment dependence remains unresolved."
+            },
+            {
+              "gate": "pre_intervention_outcomes",
+              "status": "insufficient",
+              "reason": "HPF50 has conditional calendar support only; no accepted cohort, comparison history or qualified native historical panel."
+            },
+            {
+              "gate": "outcome_comparability",
+              "status": "insufficient",
+              "reason": "Source editions have different geography and overlapping values; no pooled panel or accepted study-specific outcome mapping."
+            },
+            {
+              "gate": "positivity",
+              "status": "missing",
+              "reason": "Common support cannot be assessed without accepted treatment, comparison and assignment definitions."
+            },
+            {
+              "gate": "spillovers_and_reversals",
+              "status": "missing",
+              "reason": "No evidence-backed area service footprint, interference map or complete reversal/restoration history."
+            },
+            {
+              "gate": "reviewed_estimand",
+              "status": "missing",
+              "reason": "A conditional candidate estimand is documented; no identified empirical target has received scientific approval."
+            },
+            {
+              "gate": "reviewed_design",
+              "status": "missing",
+              "reason": "The preparatory protocol freezes admission rules only; no identified empirical design has received scientific approval."
+            }
+          ]
+        },
+        "economic": {
+          "status": "not_estimable",
+          "blockers": [
+            {
+              "gate": "identified_effects",
+              "status": "missing",
+              "reason": "No independently accepted effect for this population, intervention, horizon and outcome scale."
+            },
+            {
+              "gate": "resource_quantities",
+              "status": "insufficient",
+              "reason": "Funded-site labels and aggregate hospital quantities do not establish incremental project resource use."
+            },
+            {
+              "gate": "unit_costs_and_price_year",
+              "status": "insufficient",
+              "reason": "HWE108 averages, NEP benchmarks and unmatched MBS prices do not establish local marginal project costs."
+            },
+            {
+              "gate": "perspective_and_horizon",
+              "status": "missing",
+              "reason": "The proposed restricted perspective and horizon rule require scientific acceptance and exact follow-up."
+            },
+            {
+              "gate": "discounting",
+              "status": "missing",
+              "reason": "Method options are inspected; the decision-specific rate, base date and timing remain unselected."
+            },
+            {
+              "gate": "outcome_utility_mapping",
+              "status": "missing",
+              "reason": "No compatible health profiles, utility durations or validated mapping from aggregate outcomes."
+            },
+            {
+              "gate": "joint_uncertainty",
+              "status": "missing",
+              "reason": "No accepted joint effect-resource-price-utility distribution or decision-uncertainty interpretation."
+            },
+            {
+              "gate": "reviewed_economic_protocol",
+              "status": "missing",
+              "reason": "Preparation document exists; independent scientific acceptance and empirical activation are pending."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocol": "conductor/protocols/continuation-20261218-study-readiness.json",
+      "sha256": "9271707b6a92d197da7e648bb95c8fc4b3f1cb2234c9201023edb80f4964ae21",
+      "result": {
+        "schema_version": "1.0.0",
+        "study_id": "fnq-mobile-intervention-health-economics-v1",
+        "descriptive_analysis_requires_causal_feasibility": false,
+        "causal_effect": null,
+        "icer": null,
+        "qaly_gain": null,
+        "causal": {
+          "status": "not_estimable",
+          "blockers": [
+            {
+              "gate": "operational_timing",
+              "status": "insufficient",
+              "reason": "Current programme statuses and historical operational upper bounds do not identify actual onset or complete treatment history."
+            },
+            {
+              "gate": "comparison_support",
+              "status": "missing",
+              "reason": "No adjudicated complete untreated/not-yet-treated inventory."
+            },
+            {
+              "gate": "independent_clusters",
+              "status": "missing",
+              "reason": "Independent treatment and comparison clusters have not been established."
+            },
+            {
+              "gate": "pre_intervention_outcomes",
+              "status": "insufficient",
+              "reason": "The available 2017\u20132024 panel is not yet aligned to validated onset intervals."
+            },
+            {
+              "gate": "outcome_comparability",
+              "status": "insufficient",
+              "reason": "Source-conformed native outcomes are available, but protocol-specific comparability and observation costs require review."
+            },
+            {
+              "gate": "positivity",
+              "status": "missing",
+              "reason": "Overlap cannot be assessed without accepted treatment/control definitions."
+            },
+            {
+              "gate": "spillovers_and_reversals",
+              "status": "missing",
+              "reason": "No evidence-backed radio service boundaries, network reversals or spillover protocol."
+            },
+            {
+              "gate": "reviewed_estimand",
+              "status": "missing",
+              "reason": "No scientific estimand approval is recorded."
+            },
+            {
+              "gate": "reviewed_design",
+              "status": "missing",
+              "reason": "No scientifically reviewed identified design is recorded."
+            }
+          ]
+        },
+        "economic": {
+          "status": "not_estimable",
+          "blockers": [
+            {
+              "gate": "identified_effects",
+              "status": "missing",
+              "reason": "No accepted evidence for identified effects."
+            },
+            {
+              "gate": "resource_quantities",
+              "status": "missing",
+              "reason": "No accepted evidence for resource quantities."
+            },
+            {
+              "gate": "unit_costs_and_price_year",
+              "status": "missing",
+              "reason": "No accepted evidence for unit costs and price year."
+            },
+            {
+              "gate": "perspective_and_horizon",
+              "status": "missing",
+              "reason": "No accepted evidence for perspective and horizon."
+            },
+            {
+              "gate": "discounting",
+              "status": "missing",
+              "reason": "No accepted evidence for discounting."
+            },
+            {
+              "gate": "outcome_utility_mapping",
+              "status": "missing",
+              "reason": "No accepted evidence for outcome utility mapping."
+            },
+            {
+              "gate": "joint_uncertainty",
+              "status": "missing",
+              "reason": "No accepted evidence for joint uncertainty."
+            },
+            {
+              "gate": "reviewed_economic_protocol",
+              "status": "missing",
+              "reason": "No accepted evidence for reviewed economic protocol."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
