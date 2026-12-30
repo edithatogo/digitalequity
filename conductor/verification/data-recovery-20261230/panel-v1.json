@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "independent_agent_panel_initial_review",
+  "date": "2026-12-30",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 338,
+  "candidate_commit": "701e345e99f3654af7eb35cb6272da660f82f53b",
+  "candidate_tree": "fc57f783099bde9861f821dc7a538511ecbab769",
+  "reviews": [
+    {
+      "agent_id": "/root/source_methods_panel",
+      "role": "methods_and_substantive_validity",
+      "original_review_sha256": "250dd221b65e7c63043441b05219f071709ef4e20b6c5d8d4206de0a2afe5225",
+      "original_filename": "source-methods-panel-20261230/review.json",
+      "disposition": "pass",
+      "material_findings": [],
+      "candidate_commit": "701e345e99f3654af7eb35cb6272da660f82f53b",
+      "candidate_tree": "fc57f783099bde9861f821dc7a538511ecbab769",
+      "review_date": "2026-12-30",
+      "independent_of_implementation": true
+    },
+    {
+      "agent_id": "/root/source_governance_panel",
+      "role": "independent_evidence_and_data_governance",
+      "original_review_sha256": "1d5566ae9ee7575f5b512c784d7584715d09c1128f173dfb2a4d93f139f7e165",
+      "original_filename": "source-governance-panel-20261230/review.json",
+      "disposition": "pass",
+      "material_findings": [],
+      "candidate_commit": "701e345e99f3654af7eb35cb6272da660f82f53b",
+      "candidate_tree": "fc57f783099bde9861f821dc7a538511ecbab769",
+      "review_date": "2026-12-30",
+      "independent_of_implementation": true
+    },
+    {
+      "agent_id": "/root/source_reproducibility_panel",
+      "role": "reproducibility_and_integration",
+      "original_review_sha256": "10667f05ee70566b16b074eeba7282af5a75f56dd1b463d873dd505b5244e0c7",
+      "original_filename": "source-reproducibility-panel-20261230/review.json",
+      "disposition": "changes_required",
+      "material_findings": [
+        {
+          "id": "REPRO-01",
+          "severity": "required",
+          "category": "evidence_identity",
+          "path": "conductor/verification/data-recovery-20261230/downstream-handoff.json",
+          "json_pointer": "/evidence/1",
+          "finding": "The downstream evidence entry binds an earlier recovery.json, not the frozen candidate file. The entry declares 11705 bytes and SHA-256 c489f5b8bf89dab8673c38b3d0edce8711d80c3294f7d6047f23a79b7aa62e00; the candidate file is 12086 bytes and SHA-256 3bdba00a77e756b83da20732b05c771fa064da460a5b72ab56d0986594f51e3d. This new file does not exist at the stated historical baseline, so the global baseline-resolution field cannot explain the mismatch.",
+          "required_correction": "Update the current handoff entry to the candidate recovery.json exact length/hash, preserving the earlier candidate in Git history. Recompute all current packet path/hash/size bindings and freeze the corrected candidate for affected review.",
+          "verification": "recursive-binding-review.json: 46 repository path/hash bindings checked, one unexplained mismatch."
+        },
+        {
+          "id": "REPRO-02",
+          "severity": "required",
+          "category": "interface_handoff_accuracy",
+          "path": "conductor/verification/data-recovery-20261230/operational-owner-handoff.json",
+          "json_pointer": "/current_cli_changed",
+          "finding": "The unqualified top-level current_cli_changed:false covers a handoff naming both modified tools, while acquire_descriptive_sources.py adds --cache, --cache-only and --retained-root. Only the current ED CLI is unchanged. A machine consumer cannot safely infer the narrower ED scope from this global flag.",
+          "required_correction": "Scope the false flag explicitly to the ED CLI, and record the acquisition CLI extension and its backward-compatible existing invocation separately. Preserve the exact source hashes; no code change is required for this clarification.",
+          "verification": "Candidate acquisition main() argparse additions and unchanged ED __main__ invocation were inspected."
+        }
+      ],
+      "candidate_commit": "701e345e99f3654af7eb35cb6272da660f82f53b",
+      "candidate_tree": "fc57f783099bde9861f821dc7a538511ecbab769",
+      "review_date": "2026-12-30",
+      "independent_of_implementation": true
+    }
+  ],
+  "consolidated_disposition": "changes_required",
+  "required_corrections": [
+    "REPRO-01: update the stale recovery.json bytes/hash reference.",
+    "REPRO-02: scope the unchanged CLI flag to ED and describe the acquisition CLI extension separately."
+  ],
+  "additional_clarification": "State explicitly that the 52,913 national-vs-summed-SA3 unscored/excluded residual has unresolved cause and cannot be allocated or adjusted.",
+  "software_test_result": "Two independent reviewers reran the 69 focused source-readiness and ED tests: all passed, zero skips.",
+  "full_candidate_receiving": "Blocked by current-source forward bindings and scan-inventory adoption; 103 passing checks/one failing module remains a failure.",
+  "documentation_only_receiving": "All three roles allow an independently reviewed evidence-only split excluding the four modified tool/test paths and docs/regional-equity.md, with exact candidate attribution and pending-software status.",
+  "source_science_and_publication_holds_unchanged": true
+}

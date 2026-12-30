@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "retained_source_recovery",
+  "date": "2026-12-30",
+  "repository": "edithatogo/digitalequity",
+  "baseline_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "recovery_route": "Previously saved owner evidence archive; no publisher request repeated.",
+  "archive": {
+    "filename": "digitalequity-executed-evidence-2026-12-18.zip",
+    "bytes": 42059680,
+    "sha256": "bd55c538de11cc97e85b1bff533795b61c8762823f013497f09e385db2a8fd28",
+    "manifest_member": "digitalequity-evidence-manifest-2026-12-18.json",
+    "manifest_sha256": "77b3ddf8b8bcd4ae8991ca13b04b6639c7631f64e4e4ddddcdee1ce7903185a0",
+    "whole_archive_redistribution": "not_permitted_by_retained_package_notice"
+  },
+  "registration_handoff": {
+    "path": "conductor/verification/track-21-20261223/medallion-registration-handoff.json",
+    "sha256": "874f1be276bbdde1e21f19b93178b95d15b5510975bc8b6b58ecba0003660d2a"
+  },
+  "health_source_lock": {
+    "path": "conductor/protocols/health-recovered-source-lock-20261230.json",
+    "sha256": "868c9a47b37ba2dd1287077b2687e4386c35db6c8d627e91949ce0529b40cda1"
+  },
+  "files": [
+    {
+      "archive_member": "data/health/pph-2017-2024-csv.zip",
+      "retained_path": "sources/health/pph-2017-2024-csv.zip",
+      "bytes": 6906798,
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332"
+    },
+    {
+      "archive_member": "data/health/copyright-hpf76.html",
+      "retained_path": "sources/health/copyright-hpf76.html",
+      "bytes": 111559,
+      "sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5"
+    },
+    {
+      "archive_member": "data/health/aihw-phc-019-csv-file-2324-2425.zip",
+      "retained_path": "sources/health/aihw-phc-019-csv-file-2324-2425.zip",
+      "bytes": 7089403,
+      "sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea"
+    },
+    {
+      "archive_member": "data/health/copyright-phc19.html",
+      "retained_path": "sources/health/copyright-phc19.html",
+      "bytes": 111569,
+      "sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4"
+    },
+    {
+      "archive_member": "data/seifa/sa3-population-distribution.xlsx",
+      "retained_path": "sources/regional/seifa/sa3-population-distribution.xlsx",
+      "bytes": 399498,
+      "sha256": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6"
+    },
+    {
+      "archive_member": "data/seifa/copyright.html",
+      "retained_path": "sources/regional/seifa/copyright.html",
+      "bytes": 98540,
+      "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575"
+    },
+    {
+      "archive_member": "data/digital-inclusion/ADII-Report-2025_V6-Remediated.pdf",
+      "retained_path": "sources/regional/digital-inclusion/ADII-Report-2025_V6-Remediated.pdf",
+      "bytes": 4946520,
+      "sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec"
+    },
+    {
+      "archive_member": "data/health/fnq-descriptive-v3/changes.csv",
+      "retained_path": "health/fnq/changes.csv",
+      "bytes": 91564,
+      "sha256": "2d30767344e08f81dec017d527bad3d0466c9cb793fcf9dcfe35e73da2fce5f9"
+    },
+    {
+      "archive_member": "data/health/fnq-descriptive-v3/comparisons.csv",
+      "retained_path": "health/fnq/comparisons.csv",
+      "bytes": 453620,
+      "sha256": "d4b2ac030d9da5c4a0078b578a5472f6953d64b7b768e94e17ce00ac3e2dca16"
+    },
+    {
+      "archive_member": "data/health/fnq-descriptive-v3/distributions.csv",
+      "retained_path": "health/fnq/distributions.csv",
+      "bytes": 64699,
+      "sha256": "5b31573fc8689adb5e9c2763610d5f7c0498afbf7e6356a21a4736675f090377"
+    },
+    {
+      "archive_member": "data/health/fnq-descriptive-v3/observations.csv",
+      "retained_path": "health/fnq/observations.csv",
+      "bytes": 1623908,
+      "sha256": "72e9cfb730fdaba871ccee4067c0d1cd5dee430417cad61ed9eef7055a9b9883"
+    },
+    {
+      "archive_member": "data/health/fnq-descriptive-v3/report.md",
+      "retained_path": "health/fnq/report.md",
+      "bytes": 6052,
+      "sha256": "4b020d7418e85e66ea20255d4c2e250c75868dc322ff56f7ddbade26612909a1"
+    },
+    {
+      "archive_member": "data/health/fnq-descriptive-v3/source-inventory.json",
+      "retained_path": "health/fnq/source-inventory.json",
+      "bytes": 6057,
+      "sha256": "4da7209f95c368321a4bdfb974ba4ab1956f91081a33a7621716d8ef8a1e228e"
+    },
+    {
+      "archive_member": "data/health/fnq-descriptive-v3/receipt.json",
+      "retained_path": "health/fnq/receipt.json",
+      "bytes": 4804,
+      "sha256": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288"
+    },
+    {
+      "archive_member": "data/health/national-descriptive-v3/changes.csv",
+      "retained_path": "health/national/changes.csv",
+      "bytes": 4497956,
+      "sha256": "23049912fa9e7e63489ccd2c750c5db8ae19c511e25ab7d3dafc5b0b4d56235e"
+    },
+    {
+      "archive_member": "data/health/national-descriptive-v3/comparisons.csv",
+      "retained_path": "health/national/comparisons.csv",
+      "bytes": 28033026,
+      "sha256": "c4f756ba8674e7eaca6f92bae6c9ef9495d57c1d8718b8543bbb5b5d0fe2f314"
+    },
+    {
+      "archive_member": "data/health/national-descriptive-v3/distributions.csv",
+      "retained_path": "health/national/distributions.csv",
+      "bytes": 66432,
+      "sha256": "d07fdaffda87e238021bb41e30e2263bc7fb919bce8a1330e67ce10671dfb02d"
+    },
+    {
+      "archive_member": "data/health/national-descriptive-v3/observations.csv",
+      "retained_path": "health/national/observations.csv",
+      "bytes": 85103778,
+      "sha256": "b9b5da2964566058488be3c3d3ce4874883bb87c1e8d4e5c98609145fd74be2b"
+    },
+    {
+      "archive_member": "data/health/national-descriptive-v3/report.md",
+      "retained_path": "health/national/report.md",
+      "bytes": 9435,
+      "sha256": "c2c926c5f6f587b628e45642af80e58385f85cdeecbaabf0897ab3105f85f8e6"
+    },
+    {
+      "archive_member": "data/health/national-descriptive-v3/source-inventory.json",
+      "retained_path": "health/national/source-inventory.json",
+      "bytes": 6061,
+      "sha256": "74a824ab2a41eb2cb4c1a349967ce2d0ed3cb0fd16f48546ba7b215348f2d230"
+    },
+    {
+      "archive_member": "data/health/national-descriptive-v3/receipt.json",
+      "retained_path": "health/national/receipt.json",
+      "bytes": 9516,
+      "sha256": "53dbdf690a49de1aa6582f6caf01c04ce944ba9d80bca077e6c31784d4ed6fe9"
+    },
+    {
+      "archive_member": "analysis/fnq-equity-v3/adii_geographic_context.csv",
+      "retained_path": "description/fnq/adii_geographic_context.csv",
+      "bytes": 1405,
+      "sha256": "83f919a36763582670eae16eb55c2511c38c36e2b15af12b52e179b3919ef1a7"
+    },
+    {
+      "archive_member": "analysis/fnq-equity-v3/health_linkage_exclusions.csv",
+      "retained_path": "description/fnq/health_linkage_exclusions.csv",
+      "bytes": 31,
+      "sha256": "98262533d1906689f64540c3da81d535f3605e46d9643c14660787172a88f5ba"
+    },
+    {
+      "archive_member": "analysis/fnq-equity-v3/health_seifa_profiles.csv",
+      "retained_path": "description/fnq/health_seifa_profiles.csv",
+      "bytes": 6091,
+      "sha256": "832c07b22a0a5f4ce441adaca066a2ef232d0e657501ba9a52f9685f82957934"
+    },
+    {
+      "archive_member": "analysis/fnq-equity-v3/report.md",
+      "retained_path": "description/fnq/report.md",
+      "bytes": 5373,
+      "sha256": "54450c30163acea5cab2f7dee4956e6b0e0b02b9596c5a2a163a2371751ce0bb"
+    },
+    {
+      "archive_member": "analysis/fnq-equity-v3/seifa_profiles.csv",
+      "retained_path": "description/fnq/seifa_profiles.csv",
+      "bytes": 1297,
+      "sha256": "4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9"
+    },
+    {
+      "archive_member": "analysis/fnq-equity-v3/summary.json",
+      "retained_path": "description/fnq/summary.json",
+      "bytes": 673,
+      "sha256": "28040c5bc2776a3df800ba7846f3ef5a3b39f1cdde9af388cd57f16368f1fea1"
+    },
+    {
+      "archive_member": "analysis/fnq-equity-v3/receipt.json",
+      "retained_path": "description/fnq/receipt.json",
+      "bytes": 3781,
+      "sha256": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1"
+    },
+    {
+      "archive_member": "analysis/national-equity-v3/adii_geographic_context.csv",
+      "retained_path": "description/national/adii_geographic_context.csv",
+      "bytes": 7133,
+      "sha256": "8f2dfa201b72e5ba760c02aaae498214acd6674e16f0e29509b5758ad2c31a6b"
+    },
+    {
+      "archive_member": "analysis/national-equity-v3/health_linkage_exclusions.csv",
+      "retained_path": "description/national/health_linkage_exclusions.csv",
+      "bytes": 31,
+      "sha256": "98262533d1906689f64540c3da81d535f3605e46d9643c14660787172a88f5ba"
+    },
+    {
+      "archive_member": "analysis/national-equity-v3/health_seifa_profiles.csv",
+      "retained_path": "description/national/health_seifa_profiles.csv",
+      "bytes": 316321,
+      "sha256": "71b6370413eb2b62cd6d6e669782e2373b95f8ac3ece55112b10ee9d5603c9dd"
+    },
+    {
+      "archive_member": "analysis/national-equity-v3/report.md",
+      "retained_path": "description/national/report.md",
+      "bytes": 3899,
+      "sha256": "861793624e3bf1ba2f9c812271055b6a0783e1cc2d980995e16961e59c2bfef5"
+    },
+    {
+      "archive_member": "analysis/national-equity-v3/seifa_profiles.csv",
+      "retained_path": "description/national/seifa_profiles.csv",
+      "bytes": 54684,
+      "sha256": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b"
+    },
+    {
+      "archive_member": "analysis/national-equity-v3/summary.json",
+      "retained_path": "description/national/summary.json",
+      "bytes": 748,
+      "sha256": "73138913c6d09e2de398b3897d427b9b8ec0635b770807b58468bb573fb9bab6"
+    },
+    {
+      "archive_member": "analysis/national-equity-v3/receipt.json",
+      "retained_path": "description/national/receipt.json",
+      "bytes": 8270,
+      "sha256": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70"
+    },
+    {
+      "git_revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/health_descriptive.py",
+      "retained_path": "producers/health_descriptive.py",
+      "bytes": 34272,
+      "sha256": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685"
+    },
+    {
+      "git_revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/regional_equity.py",
+      "retained_path": "producers/regional_equity.py",
+      "bytes": 26490,
+      "sha256": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8"
+    },
+    {
+      "git_revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/source_readiness.py",
+      "retained_path": "producers/source_readiness.py",
+      "bytes": 8838,
+      "sha256": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+    }
+  ],
+  "counts": {
+    "original_inputs_and_terms": 7,
+    "historical_output_files": 24,
+    "historical_execution_receipts": 4,
+    "historical_producer_files": 3
+  },
+  "decisions": {
+    "exact_retained_bytes_verified": true,
+    "new_acquisition_from_publisher": false,
+    "new_analytical_execution": false,
+    "catalogue_registration": false,
+    "scientific_acceptance": false,
+    "publication_authorised": false,
+    "hf_bytes_uploaded": 0,
+    "source_rights_review": "completed_independent_source_specific_review_with_explicit_holds"
+  },
+  "remaining_execution_requirements": [
+    "Track15 PR6 approved external inventory 1.1.0 and interpreter decision",
+    "Trusted GitHub Actions materialisation through admitted source transfer route",
+    "Existing prepare_medallion_registration.py then native dhe snapshot/verify",
+    "Distinct scientific and publication decisions"
+  ],
+  "source_rights_review": {
+    "path": "conductor/verification/data-recovery-20261230/rights.json",
+    "sha256": "fadecc9c201a479598eab24135acd9961d44b9ade080b3f864d44679a7a4b353",
+    "scope": "Nine AIHW/ABS data packages and five terms objects; the ADII report retains its prior decision. This is not the final code-receiving panel."
+  }
+}
