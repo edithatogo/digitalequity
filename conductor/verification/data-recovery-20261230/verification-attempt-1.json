@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "failed_verification_receipt_projection",
+  "date": "2026-12-30",
+  "command": "make verify PYTHON=.venv/bin/python VERIFY_PROFILES=\"automation continuation\"",
+  "original_receipt_sha256": "c0f02d07571e9012d8a617edc952fd0a31f1fd42fb1414d0860e969576796c05",
+  "original_manifest_sha256": "a4a25bc5d88de40775679030b2bef73bd3d1c13af06115ae9d21bb7ab90702a4",
+  "result": "fail",
+  "checks": [
+    {
+      "evidence": "manifest.json",
+      "name": "source/identity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.05907615900014207,
+      "evidence": "00-continuation-python-dependencies.log",
+      "name": "continuation/python-dependencies",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3464132649996827,
+      "evidence": "01-continuation-test_source_readiness.log",
+      "name": "continuation/test_source_readiness",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.19559327700062568,
+      "evidence": "02-continuation-test_health_atlas_readiness.log",
+      "name": "continuation/test_health_atlas_readiness",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2084075530001428,
+      "evidence": "03-continuation-test_intervention_history.log",
+      "name": "continuation/test_intervention_history",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.13204064199999266,
+      "evidence": "04-continuation-test_health_descriptive.log",
+      "name": "continuation/test_health_descriptive",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09486578700034443,
+      "evidence": "05-continuation-test_regional_equity.log",
+      "name": "continuation/test_regional_equity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.18207034599981853,
+      "evidence": "06-continuation-test_seifa_reconciliation.log",
+      "name": "continuation/test_seifa_reconciliation",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.47225738799988903,
+      "evidence": "07-continuation-test_national_geography.log",
+      "name": "continuation/test_national_geography",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5347376390000136,
+      "evidence": "08-continuation-test_adii_lga.log",
+      "name": "continuation/test_adii_lga",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.34651482500066777,
+      "evidence": "09-continuation-test_track07_release.log",
+      "name": "continuation/test_track07_release",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1329502729995511,
+      "evidence": "10-continuation-test_equity_join_audit.log",
+      "name": "continuation/test_equity_join_audit",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.10303497699987929,
+      "evidence": "11-continuation-test_publication_readiness.log",
+      "name": "continuation/test_publication_readiness",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09270073499919818,
+      "evidence": "12-continuation-test_dea_water.log",
+      "name": "continuation/test_dea_water",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 4.920301088999622,
+      "evidence": "13-continuation-test_calibration_protocol.log",
+      "name": "continuation/test_calibration_protocol",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.8803723499995613,
+      "evidence": "14-continuation-test_calibration_holdout.log",
+      "name": "continuation/test_calibration_holdout",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.36608370100020693,
+      "evidence": "15-continuation-test_intervention_windows.log",
+      "name": "continuation/test_intervention_windows",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.10044563500014192,
+      "evidence": "16-continuation-test_cci_measurements.log",
+      "name": "continuation/test_cci_measurements",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2559314219997759,
+      "evidence": "17-continuation-test_gotrack_measurements.log",
+      "name": "continuation/test_gotrack_measurements",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.186539563000224,
+      "evidence": "18-continuation-test_operating_observations.log",
+      "name": "continuation/test_operating_observations",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.37830370499978017,
+      "evidence": "19-continuation-test_pph_feasibility.log",
+      "name": "continuation/test_pph_feasibility",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5415928439997515,
+      "evidence": "20-continuation-test_mobile_audit.log",
+      "name": "continuation/test_mobile_audit",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.18106345100022736,
+      "evidence": "21-continuation-test_medicare_ucc.log",
+      "name": "continuation/test_medicare_ucc",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.34935793800013926,
+      "evidence": "22-continuation-test_pharmacy_approvals.log",
+      "name": "continuation/test_pharmacy_approvals",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.506924039000296,
+      "evidence": "23-continuation-test_gp_headcount_review.log",
+      "name": "continuation/test_gp_headcount_review",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1499111820003236,
+      "evidence": "24-continuation-test_mbsp_identity_review.log",
+      "name": "continuation/test_mbsp_identity_review",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.27564805400015757,
+      "evidence": "25-continuation-test_carrier_site_editions.log",
+      "name": "continuation/test_carrier_site_editions",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.4162321460007661,
+      "evidence": "26-continuation-test_carrier_map_support.log",
+      "name": "continuation/test_carrier_map_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.11772260999987338,
+      "evidence": "27-continuation-test_mbsp_parcel_review.log",
+      "name": "continuation/test_mbsp_parcel_review",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1348088300001109,
+      "evidence": "28-continuation-test_mbs_modality_support.log",
+      "name": "continuation/test_mbs_modality_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1012264069995581,
+      "evidence": "29-continuation-test_mbs_enrolment_support.log",
+      "name": "continuation/test_mbs_enrolment_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.38057206600024074,
+      "evidence": "30-continuation-test_round_calendar_support.log",
+      "name": "continuation/test_round_calendar_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3279922709998573,
+      "evidence": "31-continuation-test_commissioning_sensitivity.log",
+      "name": "continuation/test_commissioning_sensitivity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.6577167409996036,
+      "evidence": "32-continuation-test_economic_support.log",
+      "name": "continuation/test_economic_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.38873800199962716,
+      "evidence": "33-continuation-test_route_time_support.log",
+      "name": "continuation/test_route_time_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2853942840001764,
+      "evidence": "34-continuation-test_health_irsd_overlap.log",
+      "name": "continuation/test_health_irsd_overlap",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.24907106399950862,
+      "evidence": "35-continuation-test_phidu_atlas.log",
+      "name": "continuation/test_phidu_atlas",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.21358738600065408,
+      "evidence": "36-continuation-test_rogs_gp.log",
+      "name": "continuation/test_rogs_gp",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.25503103000028204,
+      "evidence": "37-continuation-test_abs_telehealth.log",
+      "name": "continuation/test_abs_telehealth",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3019531680001819,
+      "evidence": "38-continuation-test_phidu_mortality.log",
+      "name": "continuation/test_phidu_mortality",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3693639249995613,
+      "evidence": "39-continuation-test_aihw_mortality.log",
+      "name": "continuation/test_aihw_mortality",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5294749750000847,
+      "evidence": "40-continuation-test_workforce_verification.log",
+      "name": "continuation/test_workforce_verification",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.13142570099989825,
+      "evidence": "41-continuation-test_school_primary_care.log",
+      "name": "continuation/test_school_primary_care",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.11265064300005179,
+      "evidence": "42-continuation-test_study_calendar.log",
+      "name": "continuation/test_study_calendar",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.07405562100029783,
+      "evidence": "43-continuation-test_jasper_water.log",
+      "name": "continuation/test_jasper_water",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09412998300012987,
+      "evidence": "44-continuation-test_cairns_travel_sources.log",
+      "name": "continuation/test_cairns_travel_sources",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09056194000004325,
+      "evidence": "45-continuation-test_public_area_snapshots.log",
+      "name": "continuation/test_public_area_snapshots",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09761936300037632,
+      "evidence": "46-continuation-test_jasper_restoration.log",
+      "name": "continuation/test_jasper_restoration",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.40164289500080486,
+      "evidence": "47-continuation-test_outage_validation.log",
+      "name": "continuation/test_outage_validation",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09043591400040896,
+      "evidence": "48-continuation-test_jasper_support.log",
+      "name": "continuation/test_jasper_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2015072650001457,
+      "evidence": "49-continuation-test_jasper_service_windows.log",
+      "name": "continuation/test_jasper_service_windows",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.06284419500025251,
+      "evidence": "50-continuation-test_jasper_gfm.log",
+      "name": "continuation/test_jasper_gfm",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2806457249998857,
+      "evidence": "51-continuation-test_jasper_sensitivity.log",
+      "name": "continuation/test_jasper_sensitivity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.07573904300079448,
+      "evidence": "52-continuation-test_jasper_stage.log",
+      "name": "continuation/test_jasper_stage",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2322874680003224,
+      "evidence": "53-continuation-test_coastal_support.log",
+      "name": "continuation/test_coastal_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09914907599977596,
+      "evidence": "54-continuation-test_fnq_traffic.log",
+      "name": "continuation/test_fnq_traffic",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.06657484399966052,
+      "evidence": "55-continuation-test_bitre_support.log",
+      "name": "continuation/test_bitre_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.13372006699955818,
+      "evidence": "56-continuation-test_mobile_pair_support.log",
+      "name": "continuation/test_mobile_pair_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.06004964200019458,
+      "evidence": "57-continuation-test_mobile_audit_support.log",
+      "name": "continuation/test_mobile_audit_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.38503338400005305,
+      "evidence": "58-continuation-test_audit_route_inventory.log",
+      "name": "continuation/test_audit_route_inventory",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.24868585799958964,
+      "evidence": "59-continuation-test_audit_vintages.log",
+      "name": "continuation/test_audit_vintages",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.15495265200024733,
+      "evidence": "60-continuation-test_mbsp_award_history.log",
+      "name": "continuation/test_mbsp_award_history",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1420281700002306,
+      "evidence": "61-continuation-test_mbsp_funding_audit.log",
+      "name": "continuation/test_mbsp_funding_audit",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.26664283300033276,
+      "evidence": "62-continuation-test_gp_billing.log",
+      "name": "continuation/test_gp_billing",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09082954099994822,
+      "evidence": "63-continuation-test_licensed_facilities.log",
+      "name": "continuation/test_licensed_facilities",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.1457795719998103,
+      "evidence": "64-continuation-test_ed_activity.log",
+      "name": "continuation/test_ed_activity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.13902175099974556,
+      "evidence": "65-continuation-test_jasper_palmerston.log",
+      "name": "continuation/test_jasper_palmerston",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.07238695199976064,
+      "evidence": "66-continuation-test_jasper_power.log",
+      "name": "continuation/test_jasper_power",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.12471233599990228,
+      "evidence": "67-continuation-test_priority_links.log",
+      "name": "continuation/test_priority_links",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 5.624856665999687,
+      "evidence": "68-continuation-test_continuation_registry.log",
+      "name": "continuation/test_continuation_registry",
+      "result": "fail"
+    },
+    {
+      "duration_seconds": 0.08748793799986743,
+      "evidence": "69-continuation-test_frontier_roadmap.log",
+      "name": "continuation/test_frontier_roadmap",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.6755078530004539,
+      "evidence": "70-continuation-test_prepare_medallion_registration.log",
+      "name": "continuation/test_prepare_medallion_registration",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.6408639860001131,
+      "evidence": "71-continuation-test_adii_context.log",
+      "name": "continuation/test_adii_context",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 18.107805284999813,
+      "evidence": "72-continuation-test_study01_support.log",
+      "name": "continuation/test_study01_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.12232616900018911,
+      "evidence": "73-continuation-test_study02_joint_barriers.log",
+      "name": "continuation/test_study02_joint_barriers",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.07974904300044727,
+      "evidence": "74-continuation-test_study03_thresholds.log",
+      "name": "continuation/test_study03_thresholds",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.13314768799955345,
+      "evidence": "75-continuation-test_python_wheels.log",
+      "name": "continuation/test_python_wheels",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.13333306900040043,
+      "evidence": "76-continuation-test_temporal_graph.log",
+      "name": "continuation/test_temporal_graph",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5632615140002599,
+      "evidence": "77-continuation-test_seifa_sa2.log",
+      "name": "continuation/test_seifa_sa2",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2817751250004221,
+      "evidence": "78-continuation-test_hospital_workforce.log",
+      "name": "continuation/test_hospital_workforce",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.48025304900056653,
+      "evidence": "79-continuation-test_rfds_references.log",
+      "name": "continuation/test_rfds_references",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.15929202799998166,
+      "evidence": "80-continuation-test_sentinel_guide.log",
+      "name": "continuation/test_sentinel_guide",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.16724237899961736,
+      "evidence": "81-continuation-test_jasper_asset.log",
+      "name": "continuation/test_jasper_asset",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.16068585399989388,
+      "evidence": "82-continuation-test_sentinel_readback.log",
+      "name": "continuation/test_sentinel_readback",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.15002261900008307,
+      "evidence": "83-continuation-test_jasper_catalogue.log",
+      "name": "continuation/test_jasper_catalogue",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.8153621080000448,
+      "evidence": "84-continuation-test_jasper_rainfall.log",
+      "name": "continuation/test_jasper_rainfall",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.12632679699981963,
+      "evidence": "85-continuation-test_broadband_reference.log",
+      "name": "continuation/test_broadband_reference",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.20978562799973588,
+      "evidence": "86-continuation-test_track23_spatial_equity.log",
+      "name": "continuation/test_track23_spatial_equity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 2.296519096999873,
+      "evidence": "87-continuation-test_study04.log",
+      "name": "continuation/test_study04",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.6086701249996622,
+      "evidence": "88-continuation-test_study06.log",
+      "name": "continuation/test_study06",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3380353570000807,
+      "evidence": "89-continuation-test_track23_percolation_robust_voi.log",
+      "name": "continuation/test_track23_percolation_robust_voi",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 2.962866519000272,
+      "evidence": "90-continuation-test_study05.log",
+      "name": "continuation/test_study05",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.14218087299923354,
+      "evidence": "91-continuation-test_track23_credal_information.log",
+      "name": "continuation/test_track23_credal_information",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5807660190002935,
+      "evidence": "92-continuation-test_track22_feeder.log",
+      "name": "continuation/test_track22_feeder",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.19383130000005622,
+      "evidence": "93-continuation-test_calibration_mobile.log",
+      "name": "continuation/test_calibration_mobile",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5818918280001526,
+      "evidence": "94-continuation-test_track20_ranges.log",
+      "name": "continuation/test_track20_ranges",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09131878900006996,
+      "evidence": "95-automation-source-contract.log",
+      "name": "automation/source-contract",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.4026080389994604,
+      "evidence": "96-automation-test_maintenance_contract.log",
+      "name": "automation/test_maintenance_contract",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09181555099985417,
+      "evidence": "97-automation-test_operational_acceptance.log",
+      "name": "automation/test_operational_acceptance",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5560873429994899,
+      "evidence": "98-automation-test_native_suite.log",
+      "name": "automation/test_native_suite",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5351128989996141,
+      "evidence": "99-automation-test_native_evidence.log",
+      "name": "automation/test_native_evidence",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.0781684330004282,
+      "evidence": "100-automation-test_coverage_reconciliation.log",
+      "name": "automation/test_coverage_reconciliation",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.8619032400001743,
+      "evidence": "101-automation-test_verification_harness.log",
+      "name": "automation/test_verification_harness",
+      "result": "pass"
+    },
+    {
+      "name": "source/unchanged",
+      "reason": "source identity is unchanged",
+      "result": "pass"
+    }
+  ],
+  "counts": {
+    "pass": 103,
+    "fail": 1
+  },
+  "source_unchanged_during_run": true,
+  "failing_module": "continuation/test_continuation_registry",
+  "assertion_failures": 7,
+  "failure_reason": "Three changed source/test files are still bound by two historical current-source forward records, and two changed tools differ from the current OpenGrep source inventory. Source/test behavioral suites pass; shared adoption is not implemented by this workstream.",
+  "failed_log": {
+    "filename": "68-continuation-test_continuation_registry.log",
+    "sha256": "7ac20d9ec4ee883408e0a2192d8324b6bb6bb1d92b46619eb4e713daf945f3bf"
+  },
+  "receiving_owner": "Workstream 2 / Track15 operational owner and shared receiving integrator",
+  "checks_reinterpreted_as_pass": false,
+  "historical_receipts_modified": false
+}
