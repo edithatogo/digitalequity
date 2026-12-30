@@ -13,7 +13,7 @@ Shared Conductor registers and operational code remain with their owners.
 
 | Scope | Evidence and remaining decision |
 | --- | --- |
-| Manuscript, literature, protocol addenda, disclosure materials and Typst templates | Prepared for independent three-role review and protected receiving. No empirical result is populated. |
+| Manuscript, literature, protocol addenda, disclosure materials and Typst templates | Three-role panel accepted preparation at `4bd714b6a6c59efbc7720fe622e2f43f89969d3e`; protected receiving remains a separate actual PR check. No empirical result is populated. |
 | Formatter and five focused tests | Implemented and tested at `1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d`, retained in [draft PR #336](https://github.com/edithatogo/digitalequity/pull/336). Receiving is held for the operational owner's current-source inventory and explicit-test adoption. |
 
 The [implementation handoff](../../tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json)
@@ -37,7 +37,9 @@ stable-source verification, and identified the inventory integration hold.
 The governance role passed preparation only. All initial findings remain
 recorded. The corrected T6/appendix and observed workstream 4 handoff were
 separately reconciled by the methods reviewer; final candidate reconciliation
-and actual hosted receiving evidence remain separate records.
+is in [panel-final.json](./panel-final.json). All three roles passed the same
+exact documentation/template candidate. Actual hosted receiving evidence
+remains in [PR #337](https://github.com/edithatogo/digitalequity/pull/337).
 
 ## Executed evidence and retained failures
 
@@ -47,6 +49,12 @@ attempt lacked Rust, then ran out of filesystem space before it could write
 a complete receipt. A follow-up profile run recorded 108 passing and three
 failing checks: current tools inventory, duplicated Track 25 metadata and
 source change during verification. It is not a clean candidate pass.
+
+The documentation-only candidate then passed **104 of 104** continuation and
+automation checks, including exact source identity and unchanged-source
+checks. Its receipt and manifest digests are in the final panel record.
+This supersedes neither the failed attempts nor the executable's adoption
+hold, and it does not replace the required hosted checks.
 
 The corrected, unchanged executable candidate passed five formatter tests
 and three frontier/metadata tests. Its official registry suite passed 66 of
@@ -68,8 +76,24 @@ identity. There is no alternate publication engine or release endpoint.
 
 ## Next receiving and research actions
 
-Complete the final exact-candidate panel reconciliation and the eleven
-protected-branch required checks for the document/template slice. The
+### Conductor status
+
+The status review read all 29 registered plans through their exact
+`architecture-plan.json` paths, including archived locations, at the frozen
+documentation candidate. All five core Conductor files exist; the index and
+track-register links resolve. The unchanged shared register has 75 completed
+and 23 open slices: 13 in progress, nine blocked and one new. These are
+planning states, not empirical or publication acceptance counts.
+
+For Track 25, protocol and conditional-portfolio acceptance remain complete;
+the full snapshot is active with missing-source requirements and the release
+package remains planned. Only the independent preparation subtasks advance.
+Track 14's accepted historical work is unchanged; its practical research
+disclosure follow-ons are prepared here. The single receiving integrator
+owns any shared-register addition for this preparation PR.
+
+Reconcile the final evidence-only metadata against the accepted candidate
+and inspect the eleven protected-branch required checks. The
 single receiving integrator can then record its actual PR and merge in
 the shared register as preparation within the existing manuscript slice.
 The formatter has its own explicit operational receiving hold.
