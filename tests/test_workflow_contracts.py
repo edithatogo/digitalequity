@@ -3541,6 +3541,38 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(job["steps"][-1]["if"], "always()")
         self.assertEqual(job["steps"][-1]["with"]["path"],
                          "${{ runner.temp }}/track20-publication-${{ github.run_id }}-${{ github.run_attempt }}/")
+        self.assertEqual(job["steps"][-1]["with"].get("include-hidden-files", "false"), "false")
+
+    def test_publication_index_excludes_only_the_verified_uv_marker(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        job = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["publication-package-parity"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "wheel").mkdir()
+            marker = root / "wheel/.gitignore"
+            marker.write_bytes(b"*")
+            payload = root / "wheel/synthetic.bin"
+            payload.write_bytes(b"synthetic artifact")
+            environment = {"PATH": os.defpath, "PUB_EVIDENCE": str(root),
+                           "PUB_JOB_STATUS": "success", "GITHUB_RUN_ID": "123",
+                           "GITHUB_RUN_ATTEMPT": "2", "PUB_CONSUMER_REVISION": "1" * 40}
+            command = ["bash", "-c", job["steps"][-2]["run"]]
+            result = subprocess.run(command, env=environment, capture_output=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            index = json.loads((root / "artifact-index.json").read_bytes())
+            self.assertEqual(set(index["files"]), {"wheel/synthetic.bin"})
+            self.assertEqual(index["files"]["wheel/synthetic.bin"]["sha256"],
+                             hashlib.sha256(payload.read_bytes()).hexdigest())
+            self.assertEqual(set(index["excluded_non_evidence"]), {"wheel/.gitignore"})
+            self.assertEqual(index["excluded_non_evidence"]["wheel/.gitignore"]["sha256"],
+                             hashlib.sha256(b"*").hexdigest())
+            marker.write_bytes(b"changed")
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True,
+                                               check=False).returncode, 0)
+            marker.write_bytes(b"*")
+            (root / ".unexpected").write_bytes(b"synthetic hidden artifact")
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True,
+                                               check=False).returncode, 0)
 
     def test_publication_archive_remains_scoped_when_initialization_fails(self):
         path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"

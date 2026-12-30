@@ -1144,6 +1144,18 @@ jobs:
           from pathlib import Path
           root = Path(os.environ["PUB_EVIDENCE"])
           root.mkdir(parents=True, exist_ok=True)
+          marker = root / "wheel/.gitignore"
+          excluded = {}
+          if marker.exists():
+              assert not marker.is_symlink() and marker.is_file() and marker.read_bytes() == b"*"
+              excluded["wheel/.gitignore"] = {
+                  "bytes": 1, "sha256": hashlib.sha256(marker.read_bytes()).hexdigest(),
+                  "reason": "Verified uv output-directory marker; not qualification evidence.",
+              }
+          retained = [p for p in sorted(root.rglob("*"))
+                      if p.is_file() and p.name != "artifact-index.json"
+                      and p.relative_to(root).as_posix() not in excluded]
+          assert not any(part.startswith(".") for p in retained for part in p.relative_to(root).parts)
           index = {
               "schema_version": "track20.publication.hosted-artifacts.v1",
               "job_status_before_archive": os.environ["PUB_JOB_STATUS"],
@@ -1151,9 +1163,10 @@ jobs:
               "consumer_revision": os.environ["PUB_CONSUMER_REVISION"],
               "provider_revision": "692f74b2c9e004e9c4febe53accd8135bf9908b2",
               "publication_authorised": False, "stage_a_complete": False,
+              "excluded_non_evidence": excluded,
               "files": {p.relative_to(root).as_posix(): {"bytes": p.stat().st_size,
                         "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-                        for p in sorted(root.rglob("*")) if p.is_file() and p.name != "artifact-index.json"},
+                        for p in retained},
           }
           (root / "artifact-index.json").write_text(json.dumps(index, indent=2) + "\n")
           print("Artifact index SHA256:", hashlib.sha256((root / "artifact-index.json").read_bytes()).hexdigest())

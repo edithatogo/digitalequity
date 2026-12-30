@@ -1578,10 +1578,32 @@ class PublicReceiptTests(unittest.TestCase):
             live["current_source_sha256"][name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(archive[name], False)
+        census_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v7.json"
+        self.assertTrue(census_path.is_file() and not census_path.is_symlink())
+        census = json.loads(census_path.read_bytes())
+        self.assertEqual(census["schema_version"], 1)
+        self.assertEqual(census["handoff_id"], "TRACK20-PUBLICATION-RECEIVING-20261230-V7")
+        self.assertEqual(census["prior_revision"], "fbf5d356b515ac6fe3877b523f9644644b578c4d")
+        self.assertEqual(census["preserved_receipts_sha256"], {
+            "conductor/verification/track20-publication-receiving-20261230/source-forward-v6.json":
+            "f2db0794893c1a4c5e4772ff300f1d8801be2e55253a0f4ef75f3f967db924e5",
+        })
+        self.check_current_files(BASE.parent, census["preserved_receipts_sha256"])
+        self.assertEqual(set(census["source_sha256"]), {
+            ".github/workflows/track20-dapane-discount-receiving.yml",
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+        })
+        for name, binding in census["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(census[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"])
                                              | set(publication["source_sha256"])
-                                             | set(runtime["source_sha256"]) | set(archive["source_sha256"])})
+                                             | set(runtime["source_sha256"]) | set(archive["source_sha256"])
+                                             | set(census["source_sha256"])})
         return live
 
     def check_squashed_edition(self, receipt, revision):
