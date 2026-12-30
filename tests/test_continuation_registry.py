@@ -1523,9 +1523,31 @@ class PublicReceiptTests(unittest.TestCase):
             live["current_source_sha256"][name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received", "upstream_received"):
             self.assertIs(kairos[name], False)
+        census_path = BASE / "verification/track20-kairos-stateful-20261230/source-forward-v2.json"
+        self.assertTrue(census_path.is_file() and not census_path.is_symlink())
+        census = json.loads(census_path.read_bytes())
+        self.assertEqual(census["schema_version"], 1)
+        self.assertEqual(census["handoff_id"], "TRACK20-KAIROS-STATEFUL-SOURCE-20261231-V2")
+        self.assertEqual(census["prior_revision"], "b824a30c456e7198436d363b58083b0c59c1dd9a")
+        self.assertEqual(census["preserved_receipts_sha256"], {
+            "conductor/verification/track20-kairos-stateful-20261230/source-forward-v1.json":
+            "2479b34c80b71e95bffee30d3be78a596d91f59c1f2e24781488b3533bb91ed7",
+        })
+        self.check_current_files(BASE.parent, census["preserved_receipts_sha256"])
+        self.assertEqual(set(census["source_sha256"]), {
+            ".github/workflows/track20-kairos-stateful-receiving.yml",
+            "tests/test_track20_manifests.py", "tests/test_workflow_contracts.py",
+            "tests/test_continuation_registry.py",
+        })
+        for name, binding in census["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received", "upstream_received"):
+            self.assertIs(census[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"])
-                                             | set(kairos["source_sha256"])})
+                                             | set(kairos["source_sha256"]) | set(census["source_sha256"])})
         return live
 
     def check_squashed_edition(self, receipt, revision):

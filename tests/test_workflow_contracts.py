@@ -427,8 +427,19 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn(unit, incoming)
         schemas = {p.relative_to(verify.ROOT).as_posix() for directory in ("tests/interop", "frontier")
                    for p in (verify.ROOT / directory).glob("*.schema.json")}
-        self.assertEqual(len(schemas), 21)
-        self.assertFalse(schemas - incoming)
+        dedicated = {"tests/interop/kairos-stateful.schema.json"}
+        self.assertEqual(len(schemas), 22)
+        self.assertTrue(dedicated <= schemas)
+        self.assertEqual(len(schemas - dedicated), 21)
+        self.assertFalse((schemas - dedicated) - incoming)
+        stateful = yaml.load((verify.ROOT / ".github/workflows/track20-kairos-stateful-receiving.yml").read_text(),
+                             Loader=WorkflowLoader)
+        self.assertTrue(dedicated | {unit} <= set(stateful["on"]["pull_request"]["paths"]))
+        stateful_check, = [s for s in stateful["jobs"]["stateful-parity"]["steps"]
+                          if "tests/test_track20_kairos_stateful.py" in s.get("run", "")]
+        self.assertNotIn("if", stateful_check)
+        self.assertNotIn("continue-on-error", stateful_check)
+        self.assertIn(f"python -I -B {unit} --receipt", stateful_check["run"])
         steps = spec["jobs"]["bounds-parity"]["steps"]
         comparison, = [s for s in steps if unit in s.get("run", "")]
         self.assertNotIn("if", comparison)

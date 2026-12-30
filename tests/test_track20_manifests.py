@@ -14,6 +14,9 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 PINS = ROOT / "conductor/verification/maintenance-repair-20261220/track15-current-source.json"
 FLOW = ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+STATEFUL_FLOW = ROOT / ".github/workflows/track20-kairos-stateful-receiving.yml"
+STATEFUL_SCHEMA = ROOT / "tests/interop/kairos-stateful.schema.json"
+STATEFUL_PINS = ROOT / "conductor/verification/track20-kairos-stateful-20261230/source-forward-v1.json"
 
 # Number of combinations of direction, operation, provider, design,
 # output type or hold and the reviewed protocol version for each.
@@ -111,7 +114,17 @@ class ManifestTests(unittest.TestCase):
         workflow = FLOW.read_text()
         files = {p.relative_to(ROOT).as_posix() for folder in ("frontier", "tests/interop")
                  for p in (ROOT / folder).glob("*.schema.json")}
-        self.assertEqual(files, expected)
+        # The stateful protocol has its own nested identity/artifact contract and
+        # provider job. Keep the historical 21-schema shape product unchanged.
+        stateful = STATEFUL_SCHEMA.relative_to(ROOT).as_posix()
+        self.assertEqual(files, expected | {stateful})
+        binding = json.loads(STATEFUL_PINS.read_bytes())["source_sha256"][stateful]
+        self.assertEqual(binding["current"], sha256(STATEFUL_SCHEMA.read_bytes()).hexdigest())
+        self.assertIn(f"      - '{stateful}'", STATEFUL_FLOW.read_text())
+        self.assertIn("python -I -B tests/test_track20_kairos_stateful.py", STATEFUL_FLOW.read_text())
+        stateful_schema = json.loads(STATEFUL_SCHEMA.read_bytes())
+        Draft202012Validator.check_schema(stateful_schema)
+        self.assertIs(stateful_schema["additionalProperties"], False)
         for path in expected:
             self.assertEqual(pins[path], sha256((ROOT / path).read_bytes()).hexdigest())
             self.assertIn(f"      - '{path}'", workflow)
@@ -182,7 +195,9 @@ class ManifestTests(unittest.TestCase):
 
 
 def bindings():
-    paths = [PINS, FLOW, Path(__file__).resolve(), ROOT / "tests/interop/record_parity.sh",
+    paths = [PINS, FLOW, STATEFUL_FLOW, STATEFUL_SCHEMA, STATEFUL_PINS,
+             ROOT / "tests/test_track20_kairos_stateful.py", Path(__file__).resolve(),
+             ROOT / "tests/interop/record_parity.sh",
              *(ROOT / filename(name) for name in CONTRACTS)]
     result = {}
     for path in paths:
@@ -208,6 +223,8 @@ def report():
                         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                     consumer_python="3.15.1", index_sha256=INDEX, tests=result.testsRun,
                     schemas=len(CONTRACTS), shapes=sum(len(rows) for rows in ManifestTests.rows.values()),
+                    schema_inventory_files=len(CONTRACTS) + 1,
+                    dedicated_schema_contracts=[STATEFUL_SCHEMA.relative_to(ROOT).as_posix()],
                     silver=24, gold=55, held=72, cross_schema_denials=1580,
                     missing_field_denials=1088, changed_field_denials=551, synthetic=True,
                     native_payloads_checked=False, empirical_admission=False, public_promotion_hold=True,

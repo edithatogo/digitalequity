@@ -6,6 +6,7 @@ on:
       - '.github/workflows/track20-kairos-stateful-receiving.yml'
       - 'tests/verify_track20_kairos_stateful.py'
       - 'tests/test_track20_kairos_stateful.py'
+      - 'tests/test_track20_manifests.py'
       - 'tests/interop/kairos_stateful.py'
       - 'tests/interop/kairos-stateful.schema.json'
       - 'frontier/kairos_populate_fnq_twin.py'
@@ -204,6 +205,9 @@ jobs:
           set -euo pipefail
           python -I -B tests/test_track20_kairos_stateful.py \
             2>&1 | tee "$KAIROS_EVIDENCE/offline-unit-tests.log"
+          python -I -B tests/test_track20_manifests.py --receipt \
+            > "$KAIROS_EVIDENCE/manifest-shapes.json" \
+            2> "$KAIROS_EVIDENCE/manifest-shapes.log"
           python -I -B tests/verify_track20_kairos_stateful.py \
             --provider-python "$KAIROS_PROVIDER_PYTHON" \
             --provider-wheel "$KAIROS_PROVIDER_WHEEL" \
@@ -247,6 +251,10 @@ jobs:
               "independent_response_decodes": 39, "independently_decoded_log_streams": 36}
           assert {key: receipt[key] for key in expected} == expected
           assert receipt["independent_decoder"] == {"library": "polars", "version": "2.2.0", "streams": 40}
+          shapes = json.loads((evidence / "manifest-shapes.json").read_bytes())
+          assert shapes["status"] == "passed" and shapes["consumer_revision"] == receipt["consumer_revision"]
+          assert (shapes["schemas"], shapes["shapes"], shapes["schema_inventory_files"]) == (21, 79, 22)
+          assert shapes["native_payloads_checked"] is False
           assert receipt["reset_identity_reuse"] is True and receipt["public_promotion_hold"] is True
           assert receipt["empirical_status"] == "not_estimable"
           assert receipt["production_mirrors_retired"] == []
@@ -267,6 +275,7 @@ jobs:
               output.write("## Kairos bounded stateful candidate comparison\n\n")
               output.write(f"Consumer: `{receipt['consumer_revision']}`\n\nProvider: `{receipt['provider_revision']}`\n\n")
               output.write("Passed: 7 dispatches, 18 snapshots, 13 refusals and 40 independent Polars IPC decodes.\n\n")
+              output.write("Schema census: 21 legacy contracts/79 shape cases plus one separately qualified stateful contract.\n\n")
               output.write("Actual native-data build; provider Python 3.15.2/PyArrow 26.0.1; consumer Python 3.15.1/PyArrow 27.0.0.\n\n")
               output.write("Upstream receiving, Stage A and Stage B remain incomplete. No production implementation retired or publication authorised.\n\n")
               output.write(f"Evidence artifact: `track20-kairos-stateful-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}`\n")
