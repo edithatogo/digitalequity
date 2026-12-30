@@ -2,6 +2,33 @@
 
 Status: **in_progress** (public-data-first, Australia-only).
 
+- [x] Reconcile the [30 December retained-source recovery](../../verification/data-recovery-20261230/README.md)
+  with the historical acquisition attempts. The original ABS geography,
+  Queensland Census, SA2/SA3 SEIFA and AIHW HPF76/PHC19 bytes and terms
+  are recovered. Keep all previous HTTP failures and changed-edition
+  refusals; do not replace their pinned identities with current pages.
+- [x] Complete the [independent object/member rights review](../../verification/data-recovery-20261230/rights.json)
+  and the [per-track handoff](../../verification/data-recovery-20261230/downstream-handoff.md).
+  Three exact ABS boundary ZIPs and 130 exact source members are
+  conditionally eligible for the existing publisher. Six whole data
+  containers and four HTML terms wrappers retain redistribution holds.
+  No new analytical admission, catalogue partition or publication is claimed.
+- [!] Receive the staged objects through the existing Track 15 publisher
+  and catalogue owner. ADII 2024's 36 original inputs remain missing;
+  monthly MBS/PBS, historical radio/service timing, event-scale power,
+  independent calibration and source-specific scientific requirements
+  remain open where recorded in the handoff.
+- [x] Recover all four historical Queensland ED originals and diagnose
+  the exact header/literal-period failures. Add an explicit edition-bound
+  reader in the existing ED module; 33 synthetic tests pass. Preserve
+  native fields, source-row locators and unqualified historical identity,
+  triage, suppression and scientific decisions. No real attendance values
+  were extracted locally.
+- [x] Retain the [bounded MBA follow-up](../../verification/data-recovery-20261230/mba-acquisition.json):
+  four terms/release documents acquired, seven documented routes returned
+  HTTP 403, zero original data or guides recovered, no unchanged retries.
+  Preserve dataset-specific CC BY 2.5 Australia and the mapping hold.
+
 - [x] Record [16 independent source checks](../../verification/track22-source-rechecks-20261226/README.md)
   on the registered editions. Preserve the eight paired failures and
   separate primary source access from implementation acceptance.
@@ -52,9 +79,11 @@ Status: **in_progress** (public-data-first, Australia-only).
     received HTTP 503 for the required terms. Neither requested the
     workbook. The [28 December series](../../verification/source-preflights-20261228/README.md)
     and [further SA2 run on #332](../../verification/reconciliation-20261229/README.md#tracks-21-and-22-source-checks)
-    also stopped on HTTP 503 for the terms. Preserve the separate SA3
-    edition and withhold comparison until both registered SA2 inputs
-    are recovered.
+    also stopped on HTTP 503 for the terms. Both registered SA2 inputs
+    were subsequently [recovered exactly](../../verification/data-recovery-20261230/foundation-recovery.json)
+    from the retained Track 00 package. Preserve the separate SA3
+    edition, prior failures and whole-workbook publication hold; the
+    reviewed real comparison still requires trusted Actions execution.
   - [!] Recheck the [2024 ADII dashboard](../../../docs/adii-regional-replay.md)
     at its registered Queensland and Far North Queensland support.
     Two acquisitions matched the script. Page digests differed from

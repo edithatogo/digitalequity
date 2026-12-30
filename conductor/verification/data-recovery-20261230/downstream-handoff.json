@@ -1,0 +1,2264 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "versioned_downstream_source_recovery_handoff",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "https://github.com/edithatogo/digitalequity",
+  "historical_baseline_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "status": "source_recovery_qualified_registration_pending",
+  "scope": "Source intake workstream: exact-byte recovery, bounded acquisition, source and rights qualification, source-adapter software, and handoff through existing catalogue/automation owners. No new real analytical execution, catalogue registration or publication.",
+  "counts": {
+    "recovered_original_data_objects": 10,
+    "recovered_terms_support_objects": 5,
+    "exact_pinned_public_release_paths": 37,
+    "distinct_public_release_digests": 36,
+    "candidate_public_silver_paths": 20,
+    "distinct_candidate_public_silver_digests": 19,
+    "recovered_historical_output_files": 24,
+    "recovered_historical_execution_receipts": 4,
+    "distinct_historical_producer_files": 7,
+    "missing_adii_originals": 36,
+    "new_source_admissions": 0,
+    "new_catalogue_partitions": 0,
+    "new_analytical_executions": 0,
+    "new_publications": 0,
+    "hf_bytes_uploaded_by_this_handoff": 0,
+    "conditionally_eligible_exact_original_archives": 3,
+    "conditionally_eligible_exact_source_members": 130,
+    "historical_ed_originals_recovered": 4,
+    "mba_original_datasets_acquired": 0,
+    "mba_supporting_documents_acquired": 4,
+    "new_mba_http403_responses_preserved": 7,
+    "additional_mobile_metadata_paths_verified": 13,
+    "distinct_additional_mobile_metadata_digests": 10,
+    "raw_mobile_observation_files_recovered": 0
+  },
+  "decisions": {
+    "retained_original_availability": "verified_by_recovery_receipts",
+    "public_derivative_readback": "37_exact_files_at_two_fixed_revisions",
+    "source_admission": "no_new_admission",
+    "research_use": "existing_source_specific_admissions_preserved",
+    "redistribution": "three_exact_ABS_boundary_archives_and_130_exact_members_conditionally_eligible; whole_container_and_terms_wrapper_holds_preserved",
+    "catalogue_registration": false,
+    "catalogue_revision": null,
+    "scientific_acceptance": false,
+    "publication": false
+  },
+  "integration_owner": {
+    "role": "Existing Track15 PR6 canonical catalogue owner and shared receiving integrator",
+    "named_current_agent": null,
+    "canonical_docs": "docs/medallion-registration-handoff.md",
+    "canonical_packet": "conductor/verification/track-21-20261223/medallion-registration-handoff.json",
+    "canonical_packet_sha256": "874f1be276bbdde1e21f19b93178b95d15b5510975bc8b6b58ecba0003660d2a",
+    "do_not_replace": [
+      "existing versioned-source intake",
+      "Track15 PR6 catalogue/embedded adapters",
+      "Track15 PR5 automation",
+      "Track21 real-data execution",
+      "scientific-methods and manuscript owners"
+    ],
+    "required_receiving_actions": [
+      "Review exact health lock and recovered per-source rights without changing historical terms or failed attempts.",
+      "Obtain existing external inventory1.1.0 and its approved interpreter decision; do not fabricate or downgrade these gates.",
+      "Stage individually admitted retained files via a permitted transfer route on trusted manual main Actions, outside Git and routine public artifacts.",
+      "Prepare health-fnq, health-national, regional-fnq and regional-national while preserving exact dependency edges.",
+      "Prepare ABS from all29 fixed-release files, the five original requirements and exact historical national_geography producer.",
+      "Keep ADII preparation blocked until all36 exact originals are recovered and reviewed; preserve the existing public_release_adapter_pending contract.",
+      "Seal and independently verify the canonical snapshot, retain immutable inventory/snapshot hashes and actual runner receipts, then register only verified partitions.",
+      "Obtain required independent receiving panel and protected merge checks under existing policy; update owning plans and conductor-status through the existing owner.",
+      "Supply source-admission, catalogue, scientific and publication decisions separately to every consuming track."
+    ]
+  },
+  "track24_numbering": {
+    "current_registry_state": "TRACK-24 explicitly unassigned pending incumbent versioned-source-intake reconciliation; absent from architecture-plan.json",
+    "canonical_existing_protocols": [
+      "conductor/protocols/hf-raw-archive-intake-20261223.json",
+      "conductor/protocols/hf-raw-archive-intake-tranche2-20261223.json"
+    ],
+    "required_owner_action": "Existing intake incumbent and Track15 receiving integrator must reconcile canonical registry numbering; do not create a competing intake or treat TRACK-24 as newly assigned.",
+    "registry_edited_by_this_handoff": false
+  },
+  "rights": {
+    "abs": {
+      "license": "CC BY 4.0 with product, third-party, branding and logo exclusions",
+      "research_use": "existing_permitted_decision_retained",
+      "redistribution": "three exact boundary ZIPs conditionally eligible; whole GCP/counts/SEIFA containers held; eligible GCP members enumerated in rights.json",
+      "new_rights_decision": true,
+      "terms": [
+        "ABS_GEOGRAPHY_TERMS",
+        "ABS_TERMS",
+        "ABS_GCP2021_TERMS"
+      ],
+      "limitations": "Geography and SEIFA HTML terms have the same URL and length but different hashes; retain both. Exact embedded GCP readme recovered; receipt mapping and receiving review remain."
+    },
+    "aihw": {
+      "license": "CC BY 4.0 with AIHW exclusions",
+      "research_use": "permitted_as_recorded_in_recovered_lock",
+      "redistribution": "whole ZIPs held; three exact CSV members conditionally eligible",
+      "new_rights_decision": true,
+      "independent_recovered_lock_review": "source-rights review complete; frozen candidate panel receiving still required",
+      "terms": [
+        "SRC-G06-AIHW-PPH_TERMS",
+        "AIHW_MBS_LOCAL_TERMS"
+      ]
+    },
+    "adii_report": {
+      "license": "CC BY-NC-SA 4.0 text/data only; logos excluded",
+      "research_use": "permitted_as_recorded_in_existing_regional_lock",
+      "redistribution": "permitted_with_conditions_as_recorded_no_new_publication",
+      "new_rights_decision": false,
+      "terms": [
+        "ADII_2025"
+      ]
+    },
+    "adii_provider": {
+      "license": "CC BY-NC-SA 4.0 text/data only; logos excluded",
+      "research_use": "permitted_as_recorded_in_historical_lock",
+      "redistribution": "not_assessed_for_missing_originals",
+      "new_rights_decision": false,
+      "terms": [
+        "ADII_2024_TERMS"
+      ],
+      "limitations": "Existing pinned public derivative readback does not grant redistribution of original dashboard responses, scripts, terms or whole Library archive."
+    },
+    "retained_package": {
+      "whole_archive_redistribution": "not_permitted_by_retained_package_notice",
+      "individual_file_review": "completed_for_14_original_objects; no blanket publication permission"
+    }
+  },
+  "original_assets": [
+    {
+      "source_id": "ABS_GEOGRAPHY_TERMS",
+      "source_id_note": "ABS_GEOGRAPHY_TERMS and ABS_GCP2021_TERMS are descriptive handoff references only; preserve the existing owning lock identifiers when integrating.",
+      "filename": "abs_copyright.html",
+      "recorded_retained_path": "data/foundation/abs_copyright.html",
+      "bytes": 98540,
+      "sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "kind": "terms_support",
+      "original_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "archive_filename": "digital-health-equity-track00-source-snapshots-20261215.zip",
+      "archive_member": "workspace/investigation_pr3_5/abs_copyright.html",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/foundation-recovery.json",
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "source_id_note": null,
+      "filename": "abs_gcp_sa2_qld_2021.zip",
+      "recorded_retained_path": "data/foundation/abs_gcp_sa2_qld_2021.zip",
+      "bytes": 12635378,
+      "sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "kind": "original_data_asset",
+      "original_url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA2_for_QLD_short-header.zip",
+      "archive_filename": "digital-health-equity-track00-source-snapshots-20261215.zip",
+      "archive_member": "workspace/investigation_pr3_5/abs_gcp_sa2_qld_2021.zip",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/foundation-recovery.json",
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ABS_ASGS2021_MB",
+      "source_id_note": null,
+      "filename": "abs_mb_2021_gda2020.zip",
+      "recorded_retained_path": "data/foundation/abs_mb_2021_gda2020.zip",
+      "bytes": 228000896,
+      "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+      "kind": "original_data_asset",
+      "original_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/MB_2021_AUST_SHP_GDA2020.zip",
+      "archive_filename": "digital-health-equity-track00-source-snapshots-20261215.zip",
+      "archive_member": "workspace/investigation_pr3_5/abs_mb_2021_gda2020.zip",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/foundation-recovery.json",
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ABS_MB_COUNTS2021",
+      "source_id_note": null,
+      "filename": "abs_mb_counts_2021.xlsx",
+      "recorded_retained_path": "data/foundation/abs_mb_counts_2021.xlsx",
+      "bytes": 15147466,
+      "sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+      "kind": "original_data_asset",
+      "original_url": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021/Mesh%20Block%20Counts%2C%202021.xlsx",
+      "archive_filename": "digital-health-equity-track00-source-snapshots-20261215.zip",
+      "archive_member": "workspace/investigation_pr3_5/abs_mb_counts_2021.xlsx",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/foundation-recovery.json",
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ABS_ASGS2021_SA1",
+      "source_id_note": null,
+      "filename": "abs_sa1_2021_gda2020.zip",
+      "recorded_retained_path": "data/foundation/abs_sa1_2021_gda2020.zip",
+      "bytes": 100630598,
+      "sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+      "kind": "original_data_asset",
+      "original_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA1_2021_AUST_SHP_GDA2020.zip",
+      "archive_filename": "digital-health-equity-track00-source-snapshots-20261215.zip",
+      "archive_member": "workspace/investigation_pr3_5/abs_sa1_2021_gda2020.zip",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/foundation-recovery.json",
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ABS_ASGS2021_SA2",
+      "source_id_note": null,
+      "filename": "abs_sa2_2021_gda2020.zip",
+      "recorded_retained_path": "data/foundation/abs_sa2_2021_gda2020.zip",
+      "bytes": 50678443,
+      "sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+      "kind": "original_data_asset",
+      "original_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA2_2021_AUST_SHP_GDA2020.zip",
+      "archive_filename": "digital-health-equity-track00-source-snapshots-20261215.zip",
+      "archive_member": "workspace/investigation_pr3_5/abs_sa2_2021_gda2020.zip",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/foundation-recovery.json",
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ABS_SEIFA2021_SA2",
+      "source_id_note": null,
+      "filename": "abs_seifa_sa2_2021.xlsx",
+      "recorded_retained_path": "data/foundation/abs_seifa_sa2_2021.xlsx",
+      "bytes": 1316059,
+      "sha256": "372124bbf1044e03216f87188f98b82d39a5a03a5138ed05e8f222abf8faf4f0",
+      "kind": "original_data_asset",
+      "original_url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%202%2C%20Indexes%2C%20SEIFA%202021.xlsx",
+      "archive_filename": "digital-health-equity-track00-source-snapshots-20261215.zip",
+      "archive_member": "workspace/investigation_pr3_5/abs_seifa_sa2_2021.xlsx",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/foundation-recovery.json",
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ABS_GCP2021_TERMS",
+      "source_id_note": "ABS_GEOGRAPHY_TERMS and ABS_GCP2021_TERMS are descriptive handoff references only; preserve the existing owning lock identifiers when integrating.",
+      "filename": "gcp_terms.txt",
+      "recorded_retained_path": "data/foundation/gcp_terms.txt",
+      "bytes": 1988,
+      "sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "kind": "terms_support",
+      "original_url": null,
+      "archive_filename": "digital-health-equity-track00-source-snapshots-20261215.zip",
+      "archive_member": "workspace/investigation_pr3_5/gcp_terms.txt",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/foundation-recovery.json",
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "SRC-G06-AIHW-PPH",
+      "filename": "pph-2017-2024-csv.zip",
+      "recorded_retained_path": "sources/health/pph-2017-2024-csv.zip",
+      "bytes": 6906798,
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "kind": "original_data_asset",
+      "original_url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "archive_filename": "digitalequity-executed-evidence-2026-12-18.zip",
+      "archive_member": "data/health/pph-2017-2024-csv.zip",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/recovery.json",
+      "source_lock": "conductor/protocols/health-recovered-source-lock-20261230.json",
+      "source_lock_sha256": "868c9a47b37ba2dd1287077b2687e4386c35db6c8d627e91949ce0529b40cda1",
+      "rights_as_recorded": {
+        "license": "CC-BY-4.0 with AIHW exclusions",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "SRC-G06-AIHW-PPH_TERMS"
+      },
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "SRC-G06-AIHW-PPH_TERMS",
+      "filename": "copyright-hpf76.html",
+      "recorded_retained_path": "sources/health/copyright-hpf76.html",
+      "bytes": 111559,
+      "sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+      "kind": "terms_support",
+      "original_url": "https://www.aihw.gov.au/copyright",
+      "archive_filename": "digitalequity-executed-evidence-2026-12-18.zip",
+      "archive_member": "data/health/copyright-hpf76.html",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/recovery.json",
+      "source_lock": "conductor/protocols/health-recovered-source-lock-20261230.json",
+      "source_lock_sha256": "868c9a47b37ba2dd1287077b2687e4386c35db6c8d627e91949ce0529b40cda1",
+      "rights_as_recorded": {
+        "license": "Terms reference only; preserve AIHW exclusions",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "SRC-G06-AIHW-PPH_TERMS"
+      },
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "AIHW_MBS_LOCAL",
+      "filename": "aihw-phc-019-csv-file-2324-2425.zip",
+      "recorded_retained_path": "sources/health/aihw-phc-019-csv-file-2324-2425.zip",
+      "bytes": 7089403,
+      "sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "kind": "original_data_asset",
+      "original_url": "https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+      "archive_filename": "digitalequity-executed-evidence-2026-12-18.zip",
+      "archive_member": "data/health/aihw-phc-019-csv-file-2324-2425.zip",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/recovery.json",
+      "source_lock": "conductor/protocols/health-recovered-source-lock-20261230.json",
+      "source_lock_sha256": "868c9a47b37ba2dd1287077b2687e4386c35db6c8d627e91949ce0529b40cda1",
+      "rights_as_recorded": {
+        "license": "CC-BY-4.0 with AIHW exclusions",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "AIHW_MBS_LOCAL_TERMS"
+      },
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "AIHW_MBS_LOCAL_TERMS",
+      "filename": "copyright-phc19.html",
+      "recorded_retained_path": "sources/health/copyright-phc19.html",
+      "bytes": 111569,
+      "sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+      "kind": "terms_support",
+      "original_url": "https://www.aihw.gov.au/copyright",
+      "archive_filename": "digitalequity-executed-evidence-2026-12-18.zip",
+      "archive_member": "data/health/copyright-phc19.html",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/recovery.json",
+      "source_lock": "conductor/protocols/health-recovered-source-lock-20261230.json",
+      "source_lock_sha256": "868c9a47b37ba2dd1287077b2687e4386c35db6c8d627e91949ce0529b40cda1",
+      "rights_as_recorded": {
+        "license": "Terms reference only; preserve AIHW exclusions",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "AIHW_MBS_LOCAL_TERMS"
+      },
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ABS_SEIFA_SA3_2021",
+      "filename": "sa3-population-distribution.xlsx",
+      "recorded_retained_path": "sources/regional/seifa/sa3-population-distribution.xlsx",
+      "bytes": 399498,
+      "sha256": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6",
+      "kind": "original_data_asset",
+      "original_url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%203%2C%20Population%20Distributions%2C%20SEIFA%202021.xlsx",
+      "archive_filename": "digitalequity-executed-evidence-2026-12-18.zip",
+      "archive_member": "data/seifa/sa3-population-distribution.xlsx",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/recovery.json",
+      "source_lock": "conductor/protocols/continuation-20261218-source-lock.json",
+      "source_lock_sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+      "rights_as_recorded": {
+        "license": "CC BY 4.0; product exceptions preserved",
+        "local_research_use": "permitted",
+        "redistribution": "permitted_with_conditions",
+        "terms_source_id": "ABS_TERMS",
+        "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
+      },
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ABS_TERMS",
+      "filename": "copyright.html",
+      "recorded_retained_path": "sources/regional/seifa/copyright.html",
+      "bytes": 98540,
+      "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+      "kind": "terms_support",
+      "original_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "archive_filename": "digitalequity-executed-evidence-2026-12-18.zip",
+      "archive_member": "data/seifa/copyright.html",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/recovery.json",
+      "source_lock": "conductor/protocols/continuation-20261218-source-lock.json",
+      "source_lock_sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+      "rights_as_recorded": {
+        "license": "ABS website reuse terms; restricted marks/logos excluded",
+        "local_research_use": "permitted",
+        "redistribution": "permitted_with_conditions",
+        "terms_source_id": "ABS_TERMS",
+        "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
+      },
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    },
+    {
+      "source_id": "ADII_2025",
+      "filename": "ADII-Report-2025_V6-Remediated.pdf",
+      "recorded_retained_path": "sources/regional/digital-inclusion/ADII-Report-2025_V6-Remediated.pdf",
+      "bytes": 4946520,
+      "sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec",
+      "kind": "original_data_asset",
+      "original_url": "https://digitalinclusionindex.org.au/wp-content/uploads/2025/10/ADII-Report-2025_V6-Remediated.pdf",
+      "archive_filename": "digitalequity-executed-evidence-2026-12-18.zip",
+      "archive_member": "data/digital-inclusion/ADII-Report-2025_V6-Remediated.pdf",
+      "recovery_evidence": "conductor/verification/data-recovery-20261230/recovery.json",
+      "source_lock": "conductor/protocols/continuation-20261218-source-lock.json",
+      "source_lock_sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+      "rights_as_recorded": {
+        "license": "CC BY-NC-SA 4.0; text/data only; logos excluded",
+        "local_research_use": "permitted",
+        "redistribution": "permitted_with_conditions",
+        "terms_source_id": "ADII_2025",
+        "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
+      },
+      "status": "exact_retained_bytes_recovered",
+      "catalogue_revision": null,
+      "newly_admitted": false
+    }
+  ],
+  "datasets": [
+    {
+      "id": "abs_asgs2021",
+      "source_refs": [
+        "ABS_ASGS2021_MB",
+        "ABS_ASGS2021_SA1",
+        "ABS_ASGS2021_SA2",
+        "ABS_GEOGRAPHY_TERMS"
+      ],
+      "name": "ABS ASGS Edition 3 original geography and retained derivatives",
+      "variables": [
+        "native MB, SA1, SA2, SA3 and state codes",
+        "geography names",
+        "parent relationships",
+        "GDA2020 polygon geometry",
+        "special-purpose categories"
+      ],
+      "geography": "Australia; ASGS 2021 native hierarchy; fixed six-SA3 FNQ selection",
+      "temporal_coverage": "ASGS Edition 3, July 2021 to June 2026",
+      "rights_ref": "abs",
+      "release_ref": "abs",
+      "producer_refs": [
+        "tools/national_geography.py"
+      ],
+      "availability": "all_three_original_archives_terms_and_pinned_derivatives_recovered",
+      "quality": "Exact source hashes match the historical geography receipt; 29-file pinned public release readback succeeded. Historical parent-code support is preserved.",
+      "limitations": [
+        "Geometric overlays and cross-vintage allocation need separate qualification.",
+        "FNQ overlaps national; do not sum.",
+        "Special-purpose populations cannot be allocated to polygons."
+      ],
+      "catalogue_revision": null
+    },
+    {
+      "id": "abs_census2021_counts",
+      "source_refs": [
+        "ABS_MB_COUNTS2021",
+        "ABS_GEOGRAPHY_TERMS"
+      ],
+      "name": "ABS Census 2021 Mesh Block persons and dwellings",
+      "variables": [
+        "Census usual residents",
+        "dwellings",
+        "native Mesh Block code",
+        "parent-code aggregates"
+      ],
+      "geography": "Australian Mesh Blocks and native-code parent aggregates to SA3; fixed six-SA3 FNQ selection",
+      "temporal_coverage": "2021 Census",
+      "rights_ref": "abs",
+      "release_ref": "abs",
+      "producer_refs": [
+        "tools/national_geography.py"
+      ],
+      "availability": "original_workbook_terms_and_retained_derivatives_recovered",
+      "quality": "Original workbook matches historical receipt; retained code-based aggregation and reconciliation evidence available.",
+      "limitations": [
+        "Published perturbed Census counts are not current ERP.",
+        "SEIFA and Mesh Block denominators differ; preserve the separate reconciliations.",
+        "NoUsualResidence and OutsideAustralia records require explicit disposition; missing is not zero."
+      ],
+      "catalogue_revision": null
+    },
+    {
+      "id": "abs_gcp2021_qld_sa2",
+      "source_refs": [
+        "ABS_GCP2021_QLD_SA2",
+        "ABS_GCP2021_TERMS"
+      ],
+      "name": "ABS 2021 Queensland SA2 General Community Profile",
+      "variables": [
+        "candidate vehicle availability",
+        "candidate assistance need",
+        "candidate English proficiency",
+        "candidate age 65+",
+        "candidate dwelling structure"
+      ],
+      "geography": "Queensland SA2, ASGS 2021",
+      "temporal_coverage": "2021 Census",
+      "rights_ref": "abs",
+      "release_ref": null,
+      "producer_refs": [],
+      "availability": "original_archive_and_exact_embedded_Creative_Commons_readme_recovered",
+      "quality": "Embedded Readme/CreativeCommons_Licensing_readme.txt exactly matches the recovered support file.",
+      "limitations": [
+        "These are candidate variable families; the existing bounded one-SA2 mapping is not full-batch admission.",
+        "Review native table/cell mapping and independent source-cell checks in Actions before any real Track16 batch."
+      ],
+      "catalogue_revision": null
+    },
+    {
+      "id": "abs_seifa2021_sa2",
+      "source_refs": [
+        "ABS_SEIFA2021_SA2",
+        "ABS_GEOGRAPHY_TERMS"
+      ],
+      "name": "ABS SEIFA 2021 SA2 indices workbook",
+      "variables": [
+        "IRSD",
+        "IRSAD",
+        "IER",
+        "IEO",
+        "publisher rankings/deciles and support fields"
+      ],
+      "geography": "SA2, ASGS 2021",
+      "temporal_coverage": "2021 Census",
+      "rights_ref": "abs",
+      "release_ref": null,
+      "producer_refs": [],
+      "availability": "exact_original_workbook_recovered",
+      "quality": "Checksum matches retained foundation original; previously qualified one-SA2 IRSD reader selects Table2 columns A/D/G/L.",
+      "limitations": [
+        "Do not generalise the one-SA2 IRSD check to all indices or a national SA1 sweep.",
+        "This indices workbook is distinct from the SA3 population-distribution workbook."
+      ],
+      "catalogue_revision": null
+    },
+    {
+      "id": "abs_seifa2021_sa3",
+      "source_refs": [
+        "ABS_SEIFA_SA3_2021",
+        "ABS_TERMS"
+      ],
+      "name": "ABS SEIFA 2021 SA3 population distributions",
+      "variables": [
+        "population distribution of SA1 IRSD, IRSAD, IER and IEO scores",
+        "scored and unscored population",
+        "derived scored-population IRSD-below-900 share"
+      ],
+      "geography": "Native ASGS2021 SA3/state/Australia; six-SA3 FNQ",
+      "temporal_coverage": "2021 Census usual residents",
+      "rights_ref": "abs",
+      "release_ref": "abs",
+      "producer_refs": [
+        "tools/regional_equity.py",
+        "tools/source_readiness.py"
+      ],
+      "availability": "original_workbook_distinct_terms_and_both_historical_output_runs_recovered",
+      "quality": "Exact lock and retained output identities recovered; original source can now be rechecked by the receiving owner.",
+      "limitations": [
+        "Preserve the 52,913 unscored national residual and denominator definition.",
+        "Do not replace SEIFA populations with perturbed Census Mesh Block totals.",
+        "Cross-year or causal interpretation requires separate scientific review."
+      ],
+      "catalogue_revision": null
+    },
+    {
+      "id": "aihw_hpf76",
+      "source_refs": [
+        "SRC-G06-AIHW-PPH",
+        "SRC-G06-AIHW-PPH_TERMS"
+      ],
+      "name": "AIHW HPF76 potentially preventable hospitalisations",
+      "variables": [
+        "separations",
+        "ERP",
+        "crude rates per 100,000",
+        "directly age-standardised rates per 100,000",
+        "publisher category, age, sex and suppression flags"
+      ],
+      "geography": "Publisher ASGS2021 340 spatial SA3 plus distinct aggregate categories; six-SA3 FNQ subset",
+      "temporal_coverage": "Financial years 2017-18 through 2023-24",
+      "rights_ref": "aihw",
+      "release_ref": null,
+      "producer_refs": [
+        "tools/health_descriptive.py"
+      ],
+      "availability": "exact_archive_distinct_terms_and_both_historical_health_output_runs_recovered",
+      "quality": "Archive and terms exact hashes match recovered source lock; historical health receipt and all outputs present.",
+      "limitations": [
+        "Five PPH category groups overlap and cannot be summed.",
+        "Counts are separations, not patients; publisher rates cannot be reconstructed by summing SA3 rates.",
+        "Preserve n.p., not-applicable, nil/rounded-zero and genuine zero distinctions.",
+        "Publisher_SA3_group codes 004-01 through 004-06 are not actual SA3 identities.",
+        "Australia2001 standard population and source residence allocation must remain attached."
+      ],
+      "catalogue_revision": null
+    },
+    {
+      "id": "aihw_phc19",
+      "source_refs": [
+        "AIHW_MBS_LOCAL",
+        "AIHW_MBS_LOCAL_TERMS"
+      ],
+      "name": "AIHW PHC19 Medicare-subsidised primary healthcare",
+      "variables": [
+        "GP attendances",
+        "allied-health attendances",
+        "specialist attendances",
+        "estimated rounded service counts",
+        "ERP",
+        "crude attendances per 100",
+        "publisher age/sex and suppression flags"
+      ],
+      "geography": "Publisher 340 native SA3 via enrolment-postcode allocation, plus native national/aggregate support",
+      "temporal_coverage": "Financial years 2023-24 and 2024-25 only",
+      "rights_ref": "aihw",
+      "release_ref": null,
+      "producer_refs": [
+        "tools/health_descriptive.py"
+      ],
+      "availability": "exact_two_year_archive_distinct_terms_and_historical_health_outputs_recovered",
+      "quality": "Exact archive and terms verified against recovered lock; source period remains restricted to this two-year archive.",
+      "limitations": [
+        "Estimated rounded counts and FY-start ERP must retain publisher definitions.",
+        "Published rates are not to be recomputed from rounded counts.",
+        "Enrolment-postcode allocation does not identify provider location or service capacity.",
+        "No video-versus-phone inference; source GP patient-end telehealth does not supply modality counts.",
+        "These annual aggregates do not replace monthly MBS/PBS item histories."
+      ],
+      "catalogue_revision": null
+    },
+    {
+      "id": "adii_report2025",
+      "source_refs": [
+        "ADII_2025"
+      ],
+      "name": "ADII 2025 report with 2024 collection context",
+      "variables": [
+        "overall digital inclusion",
+        "access",
+        "affordability",
+        "digital ability"
+      ],
+      "geography": "Figure1 p12 native national/state/capital/rest support",
+      "temporal_coverage": "2024 collection, publication 2025",
+      "rights_ref": "adii_report",
+      "release_ref": null,
+      "producer_refs": [
+        "tools/regional_equity.py",
+        "tools/source_readiness.py"
+      ],
+      "availability": "exact_report_PDF_and_historical_geographic_context_outputs_recovered",
+      "quality": "Report matches existing continuation source lock.",
+      "limitations": [
+        "Native contextual support is not an SA3 exposure.",
+        "This PDF cannot replace missing provider-area chart responses or historical dashboard terms.",
+        "Retain RMIT/Swinburne/Telstra attribution, non-commercial/share-alike conditions and logo exclusions."
+      ],
+      "catalogue_revision": null
+    },
+    {
+      "id": "adii_provider2024",
+      "source_refs": [
+        "ADII_2024_TERMS",
+        "ADII_2024_METHODS",
+        "ADII_2024_HELP",
+        "ADII_2024_UI_SCRIPT",
+        "ADII_2024_ACT_DIINDEX",
+        "ADII_2024_ACT_SUBINX_ACC",
+        "ADII_2024_ACT_SUBINX_AFFD",
+        "ADII_2024_ACT_SUBINX_ABIL",
+        "ADII_2024_NSW_DIINDEX",
+        "ADII_2024_NSW_SUBINX_ACC",
+        "ADII_2024_NSW_SUBINX_AFFD",
+        "ADII_2024_NSW_SUBINX_ABIL",
+        "ADII_2024_NT_DIINDEX",
+        "ADII_2024_NT_SUBINX_ACC",
+        "ADII_2024_NT_SUBINX_AFFD",
+        "ADII_2024_NT_SUBINX_ABIL",
+        "ADII_2024_QLD_DIINDEX",
+        "ADII_2024_QLD_SUBINX_ACC",
+        "ADII_2024_QLD_SUBINX_AFFD",
+        "ADII_2024_QLD_SUBINX_ABIL",
+        "ADII_2024_SA_DIINDEX",
+        "ADII_2024_SA_SUBINX_ACC",
+        "ADII_2024_SA_SUBINX_AFFD",
+        "ADII_2024_SA_SUBINX_ABIL",
+        "ADII_2024_TAS_DIINDEX",
+        "ADII_2024_TAS_SUBINX_ACC",
+        "ADII_2024_TAS_SUBINX_AFFD",
+        "ADII_2024_TAS_SUBINX_ABIL",
+        "ADII_2024_VIC_DIINDEX",
+        "ADII_2024_VIC_SUBINX_ACC",
+        "ADII_2024_VIC_SUBINX_AFFD",
+        "ADII_2024_VIC_SUBINX_ABIL",
+        "ADII_2024_WA_DIINDEX",
+        "ADII_2024_WA_SUBINX_ACC",
+        "ADII_2024_WA_SUBINX_AFFD",
+        "ADII_2024_WA_SUBINX_ABIL"
+      ],
+      "name": "ADII 2024 provider-area retained derivatives",
+      "variables": [
+        "overall index",
+        "access",
+        "affordability",
+        "digital ability",
+        "provider area labels/map identifiers",
+        "withholding flags"
+      ],
+      "geography": "14 FNQ provider areas and 545 national provider areas; no verified ABS vintage",
+      "temporal_coverage": "2024 AIUS wave; 2025 publication; original responses captured 18 December 2026",
+      "rights_ref": "adii_provider",
+      "release_ref": "adii",
+      "producer_refs": [
+        "tools/adii_lga.py",
+        "tools/source_readiness.py",
+        "tools/acquire_mbsp_inventory.py",
+        "tools/intervention_history.py"
+      ],
+      "availability": "all_eight_public_release_files_and_four_producers_recovered_36_exact_originals_missing",
+      "quality": "Pinned derivative byte readback succeeds; historical receipts record 56 FNQ values and 2,180 national cells, 2,176 numeric plus four withheld NT14 Unincorporated conflicts.",
+      "limitations": [
+        "Modelled small-area estimates are not a qualified individual survey array.",
+        "Provider areas cannot be assigned to SA3 without independent geography evidence.",
+        "FNQ overlaps national; do not sum.",
+        "All 32 original chart responses and four original terms/support files remain required."
+      ],
+      "catalogue_revision": null
+    }
+  ],
+  "public_releases": [
+    {
+      "kind": "abs",
+      "repository": "edithatogo/digitalequity-public-data",
+      "revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+      "url": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/tree/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+      "new_publication": false,
+      "catalogue_revision": null,
+      "status": "pinned_derivative_bytes_verified_original_closure_separate",
+      "file_inventory_reference": "conductor/verification/data-recovery-20261230/public-file-recovery.json"
+    },
+    {
+      "kind": "adii",
+      "repository": "edithatogo/digitalequity-adii-2024",
+      "revision": "1bae673dcf47a1b40b3aa14f734bbd7b82c468e5",
+      "url": "https://huggingface.co/datasets/edithatogo/digitalequity-adii-2024/tree/1bae673dcf47a1b40b3aa14f734bbd7b82c468e5",
+      "new_publication": false,
+      "catalogue_revision": null,
+      "status": "pinned_derivative_bytes_verified_original_closure_separate",
+      "file_inventory_reference": "conductor/verification/data-recovery-20261230/public-file-recovery.json"
+    }
+  ],
+  "public_release_inventory_sha256": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2",
+  "historical_producers": [
+    {
+      "revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/acquire_mbsp_inventory.py",
+      "bytes": 15761,
+      "sha256": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+      "disposition": "read_as_evidence_only_do_not_execute"
+    },
+    {
+      "revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/adii_lga.py",
+      "bytes": 21397,
+      "sha256": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1",
+      "disposition": "read_as_evidence_only_do_not_execute"
+    },
+    {
+      "revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/health_descriptive.py",
+      "bytes": 34272,
+      "sha256": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+      "disposition": "read_as_evidence_only_do_not_execute"
+    },
+    {
+      "revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/intervention_history.py",
+      "bytes": 29966,
+      "sha256": "a58c01513146edd37ce227000b03976c214dbb2f1bc7b464b61fca4c2104eda4",
+      "disposition": "read_as_evidence_only_do_not_execute"
+    },
+    {
+      "revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/national_geography.py",
+      "bytes": 21445,
+      "sha256": "dd728e4155753e757224d3085380751b16b555e8e7d99f3a60d4e051330df93f",
+      "disposition": "read_as_evidence_only_do_not_execute"
+    },
+    {
+      "revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/regional_equity.py",
+      "bytes": 26490,
+      "sha256": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+      "disposition": "read_as_evidence_only_do_not_execute"
+    },
+    {
+      "revision": "896afcb6140159d91999b5067e5b68a242a05ffa",
+      "git_path": "tools/source_readiness.py",
+      "bytes": 8838,
+      "sha256": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+      "disposition": "read_as_evidence_only_do_not_execute"
+    }
+  ],
+  "historical_runs": [
+    {
+      "id": "health-fnq",
+      "adapter": "health-descriptive/1",
+      "scope": "fnq",
+      "receipt": {
+        "path": "conductor/verification/continuation-20261218/health/fnq-execution.json",
+        "sha256": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288"
+      },
+      "dependencies": [],
+      "retained_output_directory": "health/fnq",
+      "source_lock_kind": "health",
+      "producer_files": {
+        "health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685"
+      },
+      "disposition": "historical_run_bytes_recovered_no_new_execution",
+      "receipt_recovery": {
+        "archive_member": "data/health/fnq-descriptive-v3/receipt.json",
+        "retained_path": "health/fnq/receipt.json",
+        "bytes": 4804,
+        "sha256": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288"
+      },
+      "catalogue_revision": null,
+      "outputs_reference": "conductor/verification/data-recovery-20261230/recovery.json"
+    },
+    {
+      "id": "health-national",
+      "adapter": "health-descriptive/1",
+      "scope": "national",
+      "receipt": {
+        "path": "conductor/verification/continuation-20261218/health/national-execution.json",
+        "sha256": "53dbdf690a49de1aa6582f6caf01c04ce944ba9d80bca077e6c31784d4ed6fe9"
+      },
+      "dependencies": [
+        "health-fnq"
+      ],
+      "retained_output_directory": "health/national",
+      "source_lock_kind": "health",
+      "producer_files": {
+        "health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685"
+      },
+      "disposition": "historical_run_bytes_recovered_no_new_execution",
+      "receipt_recovery": {
+        "archive_member": "data/health/national-descriptive-v3/receipt.json",
+        "retained_path": "health/national/receipt.json",
+        "bytes": 9516,
+        "sha256": "53dbdf690a49de1aa6582f6caf01c04ce944ba9d80bca077e6c31784d4ed6fe9"
+      },
+      "catalogue_revision": null,
+      "outputs_reference": "conductor/verification/data-recovery-20261230/recovery.json"
+    },
+    {
+      "id": "regional-fnq",
+      "adapter": "regional-equity/1.0.0",
+      "scope": "fnq",
+      "receipt": {
+        "path": "conductor/verification/continuation-20261218/description/fnq-execution.json",
+        "sha256": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1"
+      },
+      "dependencies": [
+        "health-fnq"
+      ],
+      "retained_output_directory": "description/fnq",
+      "source_lock_kind": "regional",
+      "producer_files": {
+        "regional_equity.py": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+        "source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+      },
+      "disposition": "historical_run_bytes_recovered_no_new_execution",
+      "receipt_recovery": {
+        "archive_member": "analysis/fnq-equity-v3/receipt.json",
+        "retained_path": "description/fnq/receipt.json",
+        "bytes": 3781,
+        "sha256": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1"
+      },
+      "catalogue_revision": null,
+      "outputs_reference": "conductor/verification/data-recovery-20261230/recovery.json"
+    },
+    {
+      "id": "regional-national",
+      "adapter": "regional-equity/1.0.0",
+      "scope": "national",
+      "receipt": {
+        "path": "conductor/verification/continuation-20261218/description/national-execution.json",
+        "sha256": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70"
+      },
+      "dependencies": [
+        "health-national",
+        "regional-fnq"
+      ],
+      "retained_output_directory": "description/national",
+      "source_lock_kind": "regional",
+      "producer_files": {
+        "regional_equity.py": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+        "source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+      },
+      "disposition": "historical_run_bytes_recovered_no_new_execution",
+      "receipt_recovery": {
+        "archive_member": "analysis/national-equity-v3/receipt.json",
+        "retained_path": "description/national/receipt.json",
+        "bytes": 8270,
+        "sha256": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70"
+      },
+      "catalogue_revision": null,
+      "outputs_reference": "conductor/verification/data-recovery-20261230/recovery.json"
+    }
+  ],
+  "abs_original_requirements": [
+    {
+      "path": "abs_mb_2021_gda2020.zip",
+      "bytes": 228000896,
+      "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+      "source_id": "ABS_ASGS2021_MB",
+      "status": "exact_original_recovered",
+      "intended_relative_path": "sources/abs_mb_2021_gda2020.zip"
+    },
+    {
+      "path": "abs_mb_counts_2021.xlsx",
+      "bytes": 15147466,
+      "sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+      "source_id": "ABS_MB_COUNTS2021",
+      "status": "exact_original_recovered",
+      "intended_relative_path": "sources/abs_mb_counts_2021.xlsx"
+    },
+    {
+      "path": "abs_sa1_2021_gda2020.zip",
+      "bytes": 100630598,
+      "sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+      "source_id": "ABS_ASGS2021_SA1",
+      "status": "exact_original_recovered",
+      "intended_relative_path": "sources/abs_sa1_2021_gda2020.zip"
+    },
+    {
+      "path": "abs_sa2_2021_gda2020.zip",
+      "bytes": 50678443,
+      "sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+      "source_id": "ABS_ASGS2021_SA2",
+      "status": "exact_original_recovered",
+      "intended_relative_path": "sources/abs_sa2_2021_gda2020.zip"
+    },
+    {
+      "path": "abs_copyright.html",
+      "bytes": 98540,
+      "sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "source_id": "ABS_GEOGRAPHY_TERMS",
+      "status": "exact_original_recovered",
+      "intended_relative_path": "sources/abs_copyright.html"
+    }
+  ],
+  "gcp_embedded_terms": {
+    "archive": "data/foundation/abs_gcp_sa2_qld_2021.zip",
+    "member": "Readme/CreativeCommons_Licensing_readme.txt",
+    "bytes": 1988,
+    "sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+    "matches_extracted_support": true
+  },
+  "missing_adii_original_requirements": [
+    {
+      "id": "ADII_2024_TERMS",
+      "path": "adii-2024/QLD/National.aspx.html",
+      "bytes": 54680,
+      "sha256": "04c09da1fbe264f40da843445a08efc95d90b749be85bf4c3920e0886c19ec0d",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_METHODS",
+      "path": "adii-methods.html",
+      "bytes": 134663,
+      "sha256": "9ab82ee4757b2719de0a061caee697ea99f2a54acf55077a41a4954c1b28ddc8",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_HELP",
+      "path": "adii-dashboard-help.html",
+      "bytes": 141078,
+      "sha256": "1d38c765634c56bb40b9d8a36f81aeccfe8c9dde9f7038f95c80f68f07029f1e",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_UI_SCRIPT",
+      "path": "National.js",
+      "bytes": 48053,
+      "sha256": "fc1525808b58c908105ea453bdc1201a9dd7763db628d78e2c83209499d690c8",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_ACT_DIINDEX",
+      "path": "adii-2024/ACT/diindex.response.txt",
+      "bytes": 1086,
+      "sha256": "810bc804a68942fefe2068845e81fc91c3fb7e5971f20a8aed6d769edcfbc550",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_ACT_SUBINX_ACC",
+      "path": "adii-2024/ACT/subinx_acc.response.txt",
+      "bytes": 1089,
+      "sha256": "4363a8f5d1df9523a1b48c51e5ad32b0eb0dd95ee8c1d82ae736dd57c557b85c",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_ACT_SUBINX_AFFD",
+      "path": "adii-2024/ACT/subinx_affd.response.txt",
+      "bytes": 1103,
+      "sha256": "066c805d3cffb93aa1f99f2414dfd6afd049109bc50e924934e196a5a03c95a1",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_ACT_SUBINX_ABIL",
+      "path": "adii-2024/ACT/subinx_abil.response.txt",
+      "bytes": 1109,
+      "sha256": "cba49f643ee513317792eaeccb5b09b0aeb45479ad19697b6e97165db4232794",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_NSW_DIINDEX",
+      "path": "adii-2024/NSW/diindex.response.txt",
+      "bytes": 19272,
+      "sha256": "d6fca6132523fa0c150d673d06aacd3ae40280cc6fc7105cc565b008acda52c8",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_NSW_SUBINX_ACC",
+      "path": "adii-2024/NSW/subinx_acc.response.txt",
+      "bytes": 19467,
+      "sha256": "2cc8afd5bce58d937ba776f365685fc6f5287905a974912ceceeb21258198460",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_NSW_SUBINX_AFFD",
+      "path": "adii-2024/NSW/subinx_affd.response.txt",
+      "bytes": 19475,
+      "sha256": "d40542432111ef3c957d9d560cd069e73f583e14dbc58bbc711faaf680777a48",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_NSW_SUBINX_ABIL",
+      "path": "adii-2024/NSW/subinx_abil.response.txt",
+      "bytes": 19423,
+      "sha256": "f3c21ae46145ae87aad22b62fc05d86ce2711f61a1aa2af0f70eab70d8914d59",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_NT_DIINDEX",
+      "path": "adii-2024/NT/diindex.response.txt",
+      "bytes": 3773,
+      "sha256": "b5bf65273d3bc6d267c1a7de87c63f794f930c3e578050f4c8252c527fef38f1",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_NT_SUBINX_ACC",
+      "path": "adii-2024/NT/subinx_acc.response.txt",
+      "bytes": 3823,
+      "sha256": "e4f984f4a0007780ff6a81d04803005738f2ab494d7ce0cdfe2f9facc08ae637",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_NT_SUBINX_AFFD",
+      "path": "adii-2024/NT/subinx_affd.response.txt",
+      "bytes": 3821,
+      "sha256": "88f86e72762a1c44d7ced3017b5b82c15edc0278e379eb40a1a5b43a9ec985ae",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_NT_SUBINX_ABIL",
+      "path": "adii-2024/NT/subinx_abil.response.txt",
+      "bytes": 3823,
+      "sha256": "40c0341ac9cc818a9f7f493ec9242ec9ddf07fd726773001ae06bf0e1a641afa",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_QLD_DIINDEX",
+      "path": "adii-2024/QLD/diindex.response.txt",
+      "bytes": 11896,
+      "sha256": "0a9e316ba6d5c0b14bf9b4a064bbff4afe3157b8896beb14026fc5266dbbf504",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_QLD_SUBINX_ACC",
+      "path": "adii-2024/QLD/subinx_acc.response.txt",
+      "bytes": 12007,
+      "sha256": "55cd4a74f644d4ede312c9677bf9ac8e86b008251dd71a02ce2ea13a5324bb08",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_QLD_SUBINX_AFFD",
+      "path": "adii-2024/QLD/subinx_affd.response.txt",
+      "bytes": 11993,
+      "sha256": "ff762adf674ed72b76c194f9cd08ada3673d9f7dc00cdd799b784f399569d92e",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_QLD_SUBINX_ABIL",
+      "path": "adii-2024/QLD/subinx_abil.response.txt",
+      "bytes": 12018,
+      "sha256": "920343469f5cad6dd9c2e57d67999edc49e37190fbee9581dab4951596280b2d",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_SA_DIINDEX",
+      "path": "adii-2024/SA/diindex.response.txt",
+      "bytes": 11256,
+      "sha256": "cc04cae99ee81a78ad16cabad39dc1d815b40a54768b8a26f94f8e545d7bdc33",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_SA_SUBINX_ACC",
+      "path": "adii-2024/SA/subinx_acc.response.txt",
+      "bytes": 11338,
+      "sha256": "35ca1518bd707a28094f00aa25f8e067de26c3ba95090fe00119a62a148f9d4c",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_SA_SUBINX_AFFD",
+      "path": "adii-2024/SA/subinx_affd.response.txt",
+      "bytes": 11356,
+      "sha256": "3f255efc54e2181dbd7fac000c2ba1499dd60939c3c7caa105ea2cad7f512284",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_SA_SUBINX_ABIL",
+      "path": "adii-2024/SA/subinx_abil.response.txt",
+      "bytes": 11342,
+      "sha256": "8294b2662b1dc4a799d30ea7041aca70697b98db874e16f594c77aa6ecf0996d",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_TAS_DIINDEX",
+      "path": "adii-2024/TAS/diindex.response.txt",
+      "bytes": 5099,
+      "sha256": "04811ce434f91e3ee88258c266924cdd5899999fa25089a1491d2fa528e6df45",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_TAS_SUBINX_ACC",
+      "path": "adii-2024/TAS/subinx_acc.response.txt",
+      "bytes": 5142,
+      "sha256": "3c60dd146574f2c26bbc4b9d1512d1b53b72ed8380f60c48a73b31f4f8da385a",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_TAS_SUBINX_AFFD",
+      "path": "adii-2024/TAS/subinx_affd.response.txt",
+      "bytes": 5148,
+      "sha256": "f2194a3249b28a9934b2c3ce184f2b2e19f6e92a1822a8ab8102bddd7acf2c2c",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_TAS_SUBINX_ABIL",
+      "path": "adii-2024/TAS/subinx_abil.response.txt",
+      "bytes": 5124,
+      "sha256": "be70220158a66971bd3cca391cdd8f8b84dd640d00fd03573e413b1965d72121",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_VIC_DIINDEX",
+      "path": "adii-2024/VIC/diindex.response.txt",
+      "bytes": 12198,
+      "sha256": "3d1e605d896e1a7af04eb27f1c3187048389df5d65c6124e218fb086d199b737",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_VIC_SUBINX_ACC",
+      "path": "adii-2024/VIC/subinx_acc.response.txt",
+      "bytes": 12341,
+      "sha256": "37a449c12a8f3aa5bb2ca26237a2b12228532433b1364dc04f85151b8ff77218",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_VIC_SUBINX_AFFD",
+      "path": "adii-2024/VIC/subinx_affd.response.txt",
+      "bytes": 12314,
+      "sha256": "0291f52e76520dce668259f3f7cc471628cd6de7baef3effec723b033fdaf778",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_VIC_SUBINX_ABIL",
+      "path": "adii-2024/VIC/subinx_abil.response.txt",
+      "bytes": 12297,
+      "sha256": "8041c6c5632bb7afbac29c7b2b0759fb680c2b12ab25bf93dea9e198e7d24716",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_WA_DIINDEX",
+      "path": "adii-2024/WA/diindex.response.txt",
+      "bytes": 20077,
+      "sha256": "4894cf8234fc396f722333d49b081400745749880697b4d3be85b4d45a5d5d31",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_WA_SUBINX_ACC",
+      "path": "adii-2024/WA/subinx_acc.response.txt",
+      "bytes": 20286,
+      "sha256": "e6803a860dbc8b0644991b95c4792e5616c96fcb6b0d12db94f34263a6379c08",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_WA_SUBINX_AFFD",
+      "path": "adii-2024/WA/subinx_affd.response.txt",
+      "bytes": 20303,
+      "sha256": "40ec6e682a0af4ac32592986db97a7b9214b5491f68aa3792b045a5ce82a872b",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    },
+    {
+      "id": "ADII_2024_WA_SUBINX_ABIL",
+      "path": "adii-2024/WA/subinx_abil.response.txt",
+      "bytes": 20240,
+      "sha256": "37c87ee402d691741e500214e675f987f5a2acddc34dd0894c0a7aa743a82406",
+      "availability": "exact_original_not_recovered",
+      "replacement_with_current_response_allowed": false
+    }
+  ],
+  "commands": {
+    "prepare_health_regional": {
+      "status": "not_executed_by_this_handoff",
+      "environment": "trusted manual main GitHub Actions; approved Python interpreter; reviewed original source bytes and external inventory 1.1.0",
+      "command": "python -I -B tools/prepare_medallion_registration.py \\\n  --base-inventory \"$BASE_INVENTORY\" --base-sha256 \"$BASE_SHA256\" \\\n  --packet-sha256 \"$REVIEWED_PACKET_SHA256\" \\\n  --retained-root \"$RETAINED_ROOT\" \\\n  --health-lock \"$HEALTH_LOCK\" --health-lock-sha256 \"$HEALTH_LOCK_SHA256\" \\\n  --output \"$NEW_INVENTORY\""
+    },
+    "prepare_abs": {
+      "status": "not_executed_by_this_handoff",
+      "environment": "trusted manual main Actions; inventory already verifies four health/regional runs; release29, originals5 and historical producer staged externally",
+      "command": "python -I -B tools/prepare_medallion_registration.py \\\n  --prepare-abs \"$RETAINED_ABS_ROOT\" \\\n  --base-inventory \"$BASE_INVENTORY\" --base-sha256 \"$BASE_SHA256\" \\\n  --output \"$NEW_INVENTORY\""
+    },
+    "prepare_adii": {
+      "status": "blocked_missing_36_exact_originals",
+      "environment": "trusted manual main Actions only after 36 historical originals recovered and approved, eight release files and four historical producers staged externally",
+      "command": "python -I -B tools/prepare_medallion_registration.py \\\n  --prepare-adii \"$RETAINED_ADII_ROOT\" \\\n  --base-inventory \"$BASE_INVENTORY\" --base-sha256 \"$BASE_SHA256\" \\\n  --output \"$NEW_INVENTORY\""
+    },
+    "snapshot": {
+      "status": "not_executed_by_this_handoff",
+      "environment": "Track15 PR6 existing canonical native medallion runtime, fresh immutable output path",
+      "command": "dhe --offline medallion snapshot \\\n  --inventory \"$NEW_INVENTORY\" --expected-sha256 \"$PREPARED_INVENTORY_SHA256\" \\\n  --output \"$NEW_SNAPSHOT\""
+    },
+    "verify": {
+      "status": "not_executed_by_this_handoff",
+      "environment": "independent readback of the resulting sealed native snapshot with exact reviewed hash",
+      "command": "dhe --offline medallion verify \\\n  --input \"$NEW_SNAPSHOT\" --expected-sha256 \"$RETAINED_SNAPSHOT_SHA256\""
+    },
+    "check_public_readback": {
+      "status": "conditional_following_native_support_workflow",
+      "environment": "existing Actions native-support workflow; preserve original release/readback records",
+      "command": "python -I -B tools/prepare_medallion_registration.py \\\n  --check-public-readback \"$EVIDENCE/native-support-readback.json\""
+    },
+    "track16_real_batch": {
+      "status": "blocked_until_reviewed_real_input_mappings_and_batch_qualification",
+      "environment": "existing GitHub Actions real-public-data mode; reviewed batch and pinned Parquet runtime if selected",
+      "command": "python -I -B tools/track16_batch.py --offline \\\n  --source-root \"$RUNNER_TEMP/admitted-inputs\" --batch manifests/batch.json \\\n  --expected-sha256 \"$REVIEWED_BATCH_SHA256\" \\\n  --output \"$RUNNER_TEMP/track16-candidate\" --parquet"
+    }
+  },
+  "tracks": [
+    {
+      "track": "TRACK-07",
+      "packages": [
+        "PR3 national sources"
+      ],
+      "owning_plan": "conductor/tracks/track_07_national_sources_20261218/plan.md",
+      "owning_plan_sha256": "00752c1a36dca716b82d7120b25165532c6d298b1ea01b9cafd7b1bbfd98e256",
+      "dataset_refs": [
+        "abs_asgs2021",
+        "abs_census2021_counts",
+        "abs_seifa2021_sa3",
+        "adii_provider2024"
+      ],
+      "relevant_source_ids_or_families": [
+        "ABS_ASGS2021_MB",
+        "ABS_ASGS2021_SA1",
+        "ABS_ASGS2021_SA2",
+        "ABS_MB_COUNTS2021",
+        "ADII_DASHBOARD",
+        "AUDIT_NONALIGNMENT_CSV",
+        "AUDIT_PLANNED_ROADS",
+        "AUDIT_PUBLIC_VIEWER",
+        "CARRIER_TIER_MAPS",
+        "ACCC_MIR_DATA"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "ABS five-original availability and geography producer availability closed.",
+        "All 37 pinned ABS/ADII public-release paths have exact byte readback; derivative availability no longer blocks review."
+      ],
+      "remaining_gates": [
+        "ADII 36 historical originals remain missing; derivative readback is insufficient for registration.",
+        "Mobile audit still needs the complete observed road frame, row-specific prediction editions, three contradictory feedback definitions, intended-use terms and compatible permitted carrier layers.",
+        "The 7,180 audit source rows do not supply an analytical denominator."
+      ],
+      "commands": [
+        "prepare_health_regional",
+        "prepare_abs",
+        "prepare_adii",
+        "snapshot",
+        "verify"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_07_national_sources_20261218/plan.md",
+        "conductor/verification/continuation-20261218/sources/track07-remaining-source-gates.json",
+        "docs/track-07-geography.md"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-08",
+      "packages": [
+        "PR2 intervention identities/timing",
+        "PR3 outage chronology"
+      ],
+      "owning_plan": "conductor/tracks/track_08_intervention_history_20261218/plan.md",
+      "owning_plan_sha256": "ef42224c1e0b6dbeeb29df765289f0c4d83ba53816dcb6decc7ab4af38dedd3b",
+      "dataset_refs": [
+        "abs_asgs2021",
+        "abs_census2021_counts"
+      ],
+      "relevant_source_ids_or_families": [
+        "FNQROC_MOBILE_2019",
+        "INFRA_MBSP_LAYER",
+        "INFRA_MBSP_R4",
+        "TCICA_CONNECTIVITY",
+        "QLD_LOCALITY_NAMES",
+        "INFRA_FOI_24_436",
+        "INFRA_FOI_24_258",
+        "QLD_CADASTRE_HISTORY",
+        "TPG_OUTAGE_REGISTER",
+        "OPTUS_OUTAGE_REGISTER",
+        "TELSTRA_OUTAGE_REGISTER"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "Baseline ABS geography bytes are available for a future reviewed overlay; no serving-asset or first-service conflict is resolved by this recovery."
+      ],
+      "remaining_gates": [
+        "All 13 identity cases and five commissioning conflicts remain open as specified below.",
+        "KMZ attachment permissions and table-feature-serving-cell crosswalk remain separate.",
+        "Current outage windows do not establish Jasper2023 chronology, observed denominator, asset links or intended-use rights.",
+        "Administrative awards, planning permissions and completion dates do not establish first radio service."
+      ],
+      "commands": [
+        "prepare_abs"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_08_intervention_history_20261218/plan.md",
+        "tools/mbsp_identity_review.py",
+        "docs/track-08-information-requests.md",
+        "conductor/verification/track-08-20261219/README.md"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-09",
+      "packages": [
+        "PR3 health atlas",
+        "mortality support"
+      ],
+      "owning_plan": "conductor/tracks/track_09_health_atlas_20261218/plan.md",
+      "owning_plan_sha256": "ef17080c589db7882a1ccd1d84521cdc72be04e615b73ee027029f925eb594c8",
+      "dataset_refs": [
+        "aihw_hpf76",
+        "aihw_phc19",
+        "abs_asgs2021",
+        "abs_census2021_counts",
+        "abs_seifa2021_sa3"
+      ],
+      "relevant_source_ids_or_families": [
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL",
+        "NHWDS",
+        "NHWDS_LICENSE",
+        "AIHW_MYHOSPITALS",
+        "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
+        "PC_ROGS_GP_2026",
+        "HWD_GP_CALENDAR",
+        "PC_ROGS_PHARMACY",
+        "PBS_APPROVALS_2025",
+        "SA_MBS_ITEM_STATE",
+        "QLD_ED_QUARTERS",
+        "SRC-G06-AIHW-DEATHS",
+        "SRC-G06-PHIDU"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "HPF76 and PHC19 original ZIPs plus their distinct terms recovered.",
+        "Both historical health output sets and receipts recovered; geography and SEIFA original availability restored."
+      ],
+      "remaining_gates": [
+        "Separate facility/workforce/OSR tables and terms, independent cells, operating-premises capability, staffing/FTE and denominators remain required.",
+        "The GP net difference of one remains unresolved.",
+        "Registration is not staffing and licensing is not operating capacity.",
+        "Mortality multi-year overlapping windows cannot become independent annual observations; fractional-count interpretation remains."
+      ],
+      "commands": [
+        "prepare_health_regional",
+        "prepare_abs",
+        "snapshot",
+        "verify"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_09_health_atlas_20261218/plan.md",
+        "docs/health-descriptive.md",
+        "conductor/verification/track-09-source-followup-20261220/source-review.json"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-11",
+      "packages": [
+        "PR2 causal health",
+        "PR3 health economics"
+      ],
+      "owning_plan": "conductor/tracks/track_11_causal_health_economics_20261218/plan.md",
+      "owning_plan_sha256": "ca1ad912c8b75d9149d650429d8a66b44abfd269c94390afdb5b3d616e7f927c",
+      "dataset_refs": [
+        "aihw_hpf76",
+        "aihw_phc19",
+        "abs_seifa2021_sa3",
+        "abs_asgs2021"
+      ],
+      "relevant_source_ids_or_families": [
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL",
+        "INFRA_MBSP_LAYER",
+        "MBSP_ACTIVATION_RECORDS",
+        "AIHW_HWE_108",
+        "INFRA_MNHP"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "Original descriptive health inputs and retained descriptive outputs are available for receiving review."
+      ],
+      "remaining_gates": [
+        "Nine causal and eight economic gates remain; the public review's five passable, five partial/scenario and seven blocked dispositions are unchanged.",
+        "Require service timing, positivity, spillovers/reversals, a reviewed identifying design and identified effects.",
+        "Resource quantities and utility mapping are not created by restoring outcome archives."
+      ],
+      "commands": [
+        "prepare_health_regional",
+        "snapshot",
+        "verify"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_11_causal_health_economics_20261218/plan.md",
+        "conductor/verification/track-11-20261222/public-data-agent-review.json"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-12",
+      "packages": [
+        "PR2 disaster exposure",
+        "PR3 service restoration"
+      ],
+      "owning_plan": "conductor/tracks/track_12_disaster_resilience_20261218/plan.md",
+      "owning_plan_sha256": "e162100f7e92ba338bedd484490cf975729104a435e6f193b27bcb267fbf860a",
+      "dataset_refs": [
+        "abs_asgs2021",
+        "abs_census2021_counts",
+        "aihw_hpf76",
+        "aihw_phc19"
+      ],
+      "relevant_source_ids_or_families": [
+        "DEA_WATER_LANDSAT",
+        "DEA_WATER_SENTINEL_NRT",
+        "CEMS_GFM_3_1",
+        "QLD_HYDRO_ARCHIVE",
+        "QLD_JASPER_RECOVERY",
+        "MTDG_WUJAL_SERIES",
+        "QLD_JASPER_HIGHWAY",
+        "QLD_PALMERSTON_REOPENING",
+        "AER_ERGON_RIN_2024",
+        "TELSTRA_RTIRC_2024",
+        "ABS_ASGS2021",
+        "ABS_COUNTS2021"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "2021 baseline population and geographic originals recovered."
+      ],
+      "remaining_gates": [
+        "Need time-specific Jasper population, matched continuous incident/restoration/provider/site episodes, first versus permanent access, geolocated road disruptions and healthcare capability.",
+        "Annual SAIDI/SAIFI cannot date Jasper disruptions; two satellite observation dates cannot establish continuous service loss.",
+        "Network dependency and power/backhaul links require actual evidence, not proximity."
+      ],
+      "commands": [
+        "prepare_health_regional",
+        "prepare_abs",
+        "snapshot",
+        "verify"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_12_disaster_resilience_20261218/plan.md",
+        "conductor/verification/track-12-20261219/README.md",
+        "conductor/verification/track-12-20261221/README.md"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-13",
+      "packages": [
+        "PR2 reception calibration",
+        "PR3 travel calibration"
+      ],
+      "owning_plan": "conductor/tracks/track_13_empirical_calibration_20261218/plan.md",
+      "owning_plan_sha256": "a01abde341aa4091d673d6f34563b24cf673a1297a603ab892a2001ec255689c",
+      "dataset_refs": [
+        "abs_asgs2021",
+        "abs_census2021_counts",
+        "abs_gcp2021_qld_sa2"
+      ],
+      "relevant_source_ids_or_families": [
+        "OOKLA_MOBILE_TILES",
+        "AUDIT_NONALIGNMENT_CSV",
+        "MLAB_NDT",
+        "ITU2109",
+        "ELVIS",
+        "OSM",
+        "BITRE_HEAVY_SPEEDS",
+        "TMR_CAIRNS_2014",
+        "TMR_CAIRNS_2022",
+        "BCC_CORRIDOR_TIMES",
+        "QLD_TMR_PRIORITY_LINKS",
+        "DESRAIL_DEPOSITS",
+        "QLD_SEGMENT_STUDY",
+        "UNSW_NATURALISTIC_DRIVING",
+        "TRANSLINK_CNS_PRODUCTS",
+        "UMLAUT_MOBILE_AU_2026"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "Baseline geography and Census dwelling context bytes recovered."
+      ],
+      "remaining_gates": [
+        "Need permitted independent paired indoor/outdoor observations with measured RTT, device/network/time, or admissible journeys with independent spatial/temporal holdouts.",
+        "Tile means and modelled speeds do not meet empirical calibration requirements.",
+        "Historical CCI/GoTrack qualifiers do not establish Australian relevance or admission.",
+        "No independent calibration observations were recovered by this batch."
+      ],
+      "commands": [
+        "prepare_abs"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_13_empirical_calibration_20261218/plan.md",
+        "conductor/verification/track-13-20261220/README.md",
+        "conductor/verification/track-13-20261219/holdout/verification.json"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-16",
+      "packages": [
+        "real-data public telemetry/outcomes batches; execution owned by21 PR2"
+      ],
+      "owning_plan": "conductor/tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md",
+      "owning_plan_sha256": "9ce464f111855c2aadaaf6b649a49e5053098a8d76e757bea457e38dd098bb87",
+      "dataset_refs": [
+        "abs_gcp2021_qld_sa2",
+        "abs_seifa2021_sa2",
+        "abs_asgs2021",
+        "abs_census2021_counts",
+        "aihw_hpf76",
+        "aihw_phc19"
+      ],
+      "relevant_source_ids_or_families": [
+        "ABS_GCP2021_QLD_SA2",
+        "ABS_SEIFA2021_SA2",
+        "IODA",
+        "CLOUDFLARE",
+        "VIIRS",
+        "BOM",
+        "ACCC_MBA",
+        "NBN_SIP",
+        "ACMA_UOMO",
+        "MBS",
+        "CTG17"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "GCP original ZIP and exact embedded licence readme recovered.",
+        "SEIFA SA2 original workbook and baseline ABS inputs recovered."
+      ],
+      "remaining_gates": [
+        "Existing synthetic/fixture helper qualification is not real-data execution.",
+        "Review actual native formats, table mappings, 14-family batch membership, independent cells, denominator/suppression rules and immutable retained materialisation.",
+        "Other telemetry/broadband/health/equity source originals and terms remain source-specific gates.",
+        "Preserve CARE/ILOC/IARE governance holds."
+      ],
+      "commands": [
+        "track16_real_batch",
+        "snapshot",
+        "verify"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md",
+        "conductor/verification/track-16-20261222/pr1-jasper-telemetry.json",
+        "conductor/verification/track-16-20261222/pr2-broadband-uomo-barriers.json",
+        "conductor/verification/track-16-20261222/pr3-health-equity-outcomes.json"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-21",
+      "packages": [
+        "PR2 real public-data medallion execution and registration handoff"
+      ],
+      "owning_plan": "conductor/tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
+      "owning_plan_sha256": "87f3c67464287f537cffb541e2f082088cce0a27e5359321da38af626a49b882",
+      "dataset_refs": [
+        "abs_asgs2021",
+        "abs_census2021_counts",
+        "abs_gcp2021_qld_sa2",
+        "abs_seifa2021_sa2",
+        "abs_seifa2021_sa3",
+        "aihw_hpf76",
+        "aihw_phc19",
+        "adii_report2025",
+        "adii_provider2024"
+      ],
+      "relevant_source_ids_or_families": [
+        "ABS_ASGS2021_MB",
+        "ABS_ASGS2021_SA1",
+        "ABS_ASGS2021_SA2",
+        "ABS_MB_COUNTS2021",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025",
+        "ADII_DASHBOARD"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "All five ABS adapter original requirements and historical national_geography producer recovered.",
+        "All 37 pinned public release files and seven distinct historical producer files available.",
+        "All four health/regional retained output sets, original execution receipts and required exact health/regional originals recovered."
+      ],
+      "remaining_gates": [
+        "Track15 PR6 needs the existing external inventory1.1.0, approved interpreter decision, secure runner transfer and reviewed health lock before preparation.",
+        "ADII original-input closure remains blocked by 36 missing files.",
+        "Preparation, native snapshot, verify, independent receiving and catalogue revision are unperformed.",
+        "The public adapter pending flag clears only under the existing joint fixed-release verification contract."
+      ],
+      "commands": [
+        "prepare_health_regional",
+        "prepare_abs",
+        "prepare_adii",
+        "snapshot",
+        "verify",
+        "check_public_readback",
+        "track16_real_batch"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
+        "docs/medallion-registration-handoff.md",
+        "conductor/verification/track-21-20261223/medallion-registration-handoff.json"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-22",
+      "packages": [
+        "expanded Australian datasets"
+      ],
+      "owning_plan": "conductor/tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
+      "owning_plan_sha256": "f0af26205527f78b32cf22381a3ae63c88d4145a1854d7ab01808f326e05e6f7",
+      "dataset_refs": [
+        "abs_gcp2021_qld_sa2",
+        "abs_seifa2021_sa2",
+        "abs_seifa2021_sa3",
+        "abs_asgs2021",
+        "abs_census2021_counts",
+        "adii_report2025",
+        "adii_provider2024",
+        "aihw_hpf76",
+        "aihw_phc19"
+      ],
+      "relevant_source_ids_or_families": [
+        "ABS_SEIFA2021_SA2",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025",
+        "ADII_DASHBOARD",
+        "ACMA_RRL",
+        "ACMA_RADCOMMS",
+        "ACMA_UOMO",
+        "ACCC_MBA",
+        "MBS",
+        "PBS",
+        "AER_ERGON_RIN_2024",
+        "QLD_ED_QUARTERS"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "Exact SEIFA SA2/SA3 original availability restored.",
+        "Exact ADII2025 report restored; public ADII2024 derivatives readable at the fixed revision.",
+        "Original census/geography and two health archives can now support reviewed downstream source qualification."
+      ],
+      "remaining_gates": [
+        "ADII2024 originals remain missing.",
+        "Historical RRL/Radcomms/UOMO, MBA, monthly MBS/PBS, power, disaster and ED source-specific gates are unchanged by this recovery.",
+        "One-SA2 format checks do not establish full empirical batches or historical radio service."
+      ],
+      "commands": [
+        "prepare_health_regional",
+        "prepare_abs",
+        "prepare_adii",
+        "track16_real_batch",
+        "snapshot",
+        "verify"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
+        "conductor/verification/track22-seifa-sa2-20261227/decision.json",
+        "conductor/verification/track22-adii-references-20261226/decision.json"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-23",
+      "packages": [
+        "PR1 native spatial support",
+        "PR2 shutdown/event histories",
+        "PR3 dependency models"
+      ],
+      "owning_plan": "conductor/tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
+      "owning_plan_sha256": "7bef05b68605ef116f9626d052492f431c1bf5660a4b9ccf7e0435f79c4492df",
+      "dataset_refs": [
+        "abs_asgs2021",
+        "abs_census2021_counts",
+        "abs_seifa2021_sa3",
+        "aihw_hpf76",
+        "aihw_phc19",
+        "adii_report2025",
+        "adii_provider2024"
+      ],
+      "relevant_source_ids_or_families": [
+        "ABS_ASGS2021",
+        "ABS_COUNTS2021",
+        "ABS_SEIFA_SA3_2021",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL",
+        "ADII_DASHBOARD",
+        "ACMA_RRL",
+        "MBS",
+        "PBS"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "Native geography, baseline population and health outcome originals available for source admission review."
+      ],
+      "remaining_gates": [
+        "No ADII-provider-to-SA3 inference, suppressed-cell reconstruction or population mixing.",
+        "Historical technology/local3G reliance, service dates, monthly outcomes and an identifying design remain missing.",
+        "Verified network dependency links and temporal service windows remain required; proximity is not topology.",
+        "Scientific-methods implementation and acceptance remain with the existing scientific owner."
+      ],
+      "commands": [
+        "prepare_health_regional",
+        "prepare_abs",
+        "prepare_adii",
+        "snapshot",
+        "verify"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
+        "conductor/verification/track23-spatial-20261228/README.md",
+        "conductor/verification/track23-shutdown-20261228/README.md",
+        "conductor/verification/track23-timing-20261228/README.md"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    },
+    {
+      "track": "TRACK-25",
+      "packages": [
+        "PR2 Study01",
+        "portfolio source handoff"
+      ],
+      "owning_plan": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/plan.md",
+      "owning_plan_sha256": "fd9d58d9da5bf655fd9413c1ba04266650f7ec6bd107e943f88b6861e6d4d2b4",
+      "dataset_refs": [
+        "aihw_hpf76",
+        "aihw_phc19",
+        "abs_seifa2021_sa3",
+        "adii_report2025",
+        "abs_asgs2021",
+        "abs_census2021_counts",
+        "adii_provider2024"
+      ],
+      "relevant_source_ids_or_families": [
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025",
+        "ADII_DASHBOARD"
+      ],
+      "newly_admitted_datasets": [],
+      "new_catalogue_revisions": [],
+      "resolved_availability_blockers": [
+        "Study01's exact HPF76/PHC19 original ZIP and distinct terms availability blockers are closed.",
+        "Exact SA3 SEIFA workbook/terms, ADII2025 report, all four historical output sets and required historical producers recovered."
+      ],
+      "remaining_gates": [
+        "Receiving review, original source-cell checks, denominator/suppression validation, qualified runtime and real Actions registration/replay remain.",
+        "Retain six-SA3 FNQ definition; it is not the Cairns and Hinterland Hospital and Health Service catchment.",
+        "Keep PPH category overlap, source-specific years/age bands, provider allocation and population support distinct.",
+        "ADII native context does not create aligned digital-health SA3 observations; 36 dashboard originals are missing.",
+        "Manuscript and scientific acceptance remain separate and unadvanced by this metadata handoff."
+      ],
+      "commands": [
+        "prepare_health_regional",
+        "prepare_abs",
+        "prepare_adii",
+        "snapshot",
+        "verify"
+      ],
+      "evidence_paths": [
+        "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/plan.md",
+        "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-source-support.json",
+        "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-protocol.md"
+      ],
+      "source_admission_decision": "no_new_admission_existing_decisions_preserved",
+      "catalogue_registration": "pending_Track15_PR6_receiving",
+      "scientific_acceptance": "not_granted_by_this_handoff",
+      "publication": "not_performed_or_authorised_by_this_handoff"
+    }
+  ],
+  "track08": {
+    "identity_cases": [
+      {
+        "label": "Cooktown",
+        "identifiers": [
+          "MBSP2-QLD-036"
+        ],
+        "existing_evidence": "Hutchinson Street Round2 Telstra programme association corroborated",
+        "remaining_requirement": "Survey-to-serving-asset link remains missing.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Eliot Falls",
+        "identifiers": [
+          "MBSP4-QLD-011"
+        ],
+        "existing_evidence": "Round4 Telstra project not built according to Senate record",
+        "remaining_requirement": "Positive survey cannot be assigned to unbuilt project.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Musgrave River",
+        "identifiers": [
+          "MBSP4-QLD-021",
+          "MBSP5-QLD-042",
+          "Telstra369560",
+          "RFNSA4892002",
+          "0822132",
+          "Lot1 SP314593",
+          "plan730465"
+        ],
+        "existing_evidence": "Unbuilt Optus Round4 project and separate Yarraden Telstra Round5 project",
+        "remaining_requirement": "As-built, parcel/index and survey-to-serving-asset attribution remain; do not transfer negative survey.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Between Croydon and Georgetown",
+        "identifiers": [
+          "MBSP-QLD-037"
+        ],
+        "existing_evidence": "Corroborated corridor in Etheridge, outside fixed selection",
+        "remaining_requirement": "Route-to-asset observation link remains; preserve regional boundary.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Long Pocket",
+        "identifiers": [],
+        "existing_evidence": "Current exact-name locality in Hinchinbrook, outside fixed selection",
+        "remaining_requirement": "Historical intended asset remains unverified; untested remains unknown.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Goldsborough",
+        "identifiers": [
+          "MBSP-QLD-034"
+        ],
+        "existing_evidence": "Goldsborough Valley spatial candidate",
+        "remaining_requirement": "Historical alias and service link remain.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Forsyth",
+        "identifiers": [
+          "MBSP-QLD-031"
+        ],
+        "existing_evidence": "Forsayth candidate; original label is parish",
+        "remaining_requirement": "Authoritative spelling/identity correction and observation link remain.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Speerwah",
+        "identifiers": [
+          "MBSP-QLD-059"
+        ],
+        "existing_evidence": "Speewah candidate",
+        "remaining_requirement": "Authoritative correction and observation link remain.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Daintree",
+        "identifiers": [],
+        "existing_evidence": "Priority list combines names; two points within Cape Tribulation",
+        "remaining_requirement": "Specific asset/operator remain; preserve original Round3 classification.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Bloomfield River",
+        "identifiers": [
+          "MBSP4-QLD-002"
+        ],
+        "existing_evidence": "Original Round1 observation and later Round4 school award",
+        "remaining_requirement": "Separate histories; original serving asset unresolved.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Northern Peninsular Airport",
+        "identifiers": [
+          "MBSP4-QLD-023"
+        ],
+        "existing_evidence": "Award/KMZ Telstra, report table Optus",
+        "remaining_requirement": "Authoritative correction and serving-asset link remain.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Pawngilly",
+        "identifiers": [
+          "MBSP2-QLD-054"
+        ],
+        "existing_evidence": "Programme Optus, report Telstra",
+        "remaining_requirement": "Observation operator correction/explanation remains.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Whyanbeel",
+        "identifiers": [
+          "MBSP2-QLD-068",
+          "B1438",
+          "RFNSA4873019"
+        ],
+        "existing_evidence": "Programme Optus, report Telstra",
+        "remaining_requirement": "Application/as-built parcel/index and observed operator remain.",
+        "resolved_by_recovery": false
+      }
+    ],
+    "commissioning_conflicts": [
+      {
+        "label": "Injinoo",
+        "identifiers": [
+          "MBSP2-QLD-037",
+          "RFNSA4876007",
+          "Lot114 SP273363"
+        ],
+        "existing_evidence": "June2019 positive versus Dec2019 foundations and Jan2020 variation",
+        "remaining_requirement": "Coordinate/rounding sensitivity and serving-site link; lookout reception does not identify a site.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Wonga Beach",
+        "identifiers": [
+          "MBSPPL-QLD-37",
+          "4015657.01",
+          "Lot1 RP706308",
+          "RFNSA4873021",
+          "Lot1 RP843534"
+        ],
+        "existing_evidence": "June2019 positive versus Oct2019 administrative completion",
+        "remaining_requirement": "Distinguish programme installation from pre-existing Telstra; establish first service.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Lake Barrine",
+        "identifiers": [
+          "MBSP2-QLD-042",
+          "Danbulla024",
+          "Boondooma078"
+        ],
+        "existing_evidence": "Variation/replacement chain",
+        "remaining_requirement": "Identify which installation served June2019.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Weipa",
+        "identifiers": [
+          "MBSPPL-QLD-34"
+        ],
+        "existing_evidence": "June2019 positive versus Dec2019 completion; source LGA Napranum",
+        "remaining_requirement": "Carrier milestone lacks an asset-to-observation link and cannot settle first service.",
+        "resolved_by_recovery": false
+      },
+      {
+        "label": "Ayton",
+        "identifiers": [],
+        "existing_evidence": "Separate macro tower, supplementary4G small cell and microwave backhaul",
+        "remaining_requirement": "June2019 negative does not distinguish outage, outside footprint or withdrawal.",
+        "resolved_by_recovery": false
+      }
+    ],
+    "authoritative_register": "tools/mbsp_identity_review.py",
+    "missing_evidence_specification": "docs/track-08-information-requests.md",
+    "outreach": "zero_closed_unsent",
+    "discovery_disposition": "No new source admission from this read-only audit. Optus table reconfirms existing programme association only. January2020 NPARC minutes were already reviewed.",
+    "official_reference_urls": [
+      "https://www.optus.com.au/living-network/mobile-black-spot-program",
+      "https://www.nparc.qld.gov.au/files/assets/public/v/1/our-council/documents/council-meetings/2020/npa_regional_council_meeting__minutes_of_concil_orindary_meeting_tuesday_21st_january_2020__injinoo_injinoo.pdf"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "conductor/verification/data-recovery-20261230/foundation-recovery.json",
+      "sha256": "62bfb2f542bae8239d9bfd96b5fb934fe8da3f6a1fed3eb5b3b45cebaf89642c"
+    },
+    {
+      "path": "conductor/verification/data-recovery-20261230/recovery.json",
+      "location": "repository",
+      "sha256": "c489f5b8bf89dab8673c38b3d0edce8711d80c3294f7d6047f23a79b7aa62e00",
+      "bytes": 11705
+    },
+    {
+      "path": "conductor/verification/data-recovery-20261230/public-file-recovery.json",
+      "location": "repository",
+      "sha256": "18a59d3255c93f6c308a9ad9c0b7fb907180bd1cf54c46a59a3d5ead0ed1186f",
+      "bytes": 18188
+    },
+    {
+      "path": "conductor/verification/track-21-20261223/medallion-registration-handoff.json",
+      "location": "repository",
+      "sha256": "874f1be276bbdde1e21f19b93178b95d15b5510975bc8b6b58ecba0003660d2a",
+      "bytes": 26778
+    },
+    {
+      "path": "conductor/protocols/health-recovered-source-lock-20261230.json",
+      "location": "repository",
+      "sha256": "868c9a47b37ba2dd1287077b2687e4386c35db6c8d627e91949ce0529b40cda1",
+      "bytes": 3556
+    },
+    {
+      "path": "conductor/protocols/continuation-20261218-source-lock.json",
+      "location": "repository",
+      "sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+      "bytes": 3181
+    },
+    {
+      "path": "conductor/protocols/track07-adii-2024-lock.json",
+      "location": "repository",
+      "sha256": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+      "bytes": 51630
+    },
+    {
+      "path": "conductor/verification/continuation-20261218/sources/track07-geography-national.json",
+      "location": "repository",
+      "sha256": "1d489b60d8255c5c64aca650d55c80f19979c0d5f8dbcaf55d3a089c75983055",
+      "bytes": 3007
+    },
+    {
+      "path": "downstream-requirements.md",
+      "location": "external_handoff",
+      "sha256": "d68ba1c3766ee289bfe1f5dbfea1f8da189c8d70fa20859b29156849f526d949",
+      "bytes": 12820
+    },
+    {
+      "path": "docs/medallion-registration-handoff.md",
+      "location": "repository",
+      "sha256": "12bb51fa06755e9702b986e304c2827c6fe39bed3256bb0d013ac685fc93cdc9",
+      "bytes": 17063
+    },
+    {
+      "path": "docs/health-descriptive.md",
+      "location": "repository",
+      "sha256": "e57b079104bd51540ef5ee6c7ea4261add509153f04ea16ad1dcb72def8b4e1c",
+      "bytes": 14192
+    },
+    {
+      "path": "docs/track-07-geography.md",
+      "location": "repository",
+      "sha256": "c40b797860398c38150a1b78606b246bb92e42bc435ed1b2724d1d4052e1a3c9",
+      "bytes": 3770
+    },
+    {
+      "path": "conductor/tracks.md",
+      "location": "repository",
+      "sha256": "5f2b52af52fe0093e5801d0d350561b5f0cd4b2a65651df237d7dd748184ee0c",
+      "bytes": 12310
+    },
+    {
+      "path": "conductor/architecture-plan.json",
+      "location": "repository",
+      "sha256": "85ebf2c493c3d65f898aaa17bd11e2f2f82728068cb3bcdfcc76358221130376",
+      "bytes": 145636
+    },
+    {
+      "path": "conductor/protocols/hf-raw-archive-intake-20261223.json",
+      "location": "repository",
+      "sha256": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",
+      "bytes": 13347
+    },
+    {
+      "path": "conductor/protocols/hf-raw-archive-intake-tranche2-20261223.json",
+      "location": "repository",
+      "sha256": "bbc06c6563036a36182ed8de7b503a79b245615e9bc77089cdfc0cb674a7613a",
+      "bytes": 23443
+    },
+    {
+      "path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-source-support.json",
+      "location": "repository",
+      "sha256": "f085c69bf47385e124308eaf6bc5171f95106bc85eccc0a8d8b485874593b798",
+      "bytes": 9423
+    }
+  ],
+  "limitations": [
+    "Recovery means retained byte availability, not new publisher acquisition or a new source-use right.",
+    "Historical output recovery is not a new analytical execution or deterministic reproduction check.",
+    "This draft creates no immutable Bronze/Silver/Gold manifests or catalogue registrations; the existing owner must execute and verify them.",
+    "Counts describe objects/paths, not independent datasets, observations or populations.",
+    "The existing 80-job/69-failure reconciliation is outside this downstream handoff; do not infer it complete.",
+    "SearchRight discovery receipts for any newly discovered or acquired route remain the intake owner's responsibility; this metadata recovery handoff creates none."
+  ],
+  "evidence_resolution_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "source_rights_review": {
+    "path": "conductor/verification/data-recovery-20261230/rights.json",
+    "sha256": "fadecc9c201a479598eab24135acd9961d44b9ade080b3f864d44679a7a4b353",
+    "scope": "nine original data packages and five terms objects; ADII report retains prior decision"
+  },
+  "publisher_handoff": {
+    "path": "conductor/verification/data-recovery-20261230/publisher-handoff.json",
+    "sha256": "2db57c7e8e4f90fa1bbd2bd3d0465e37f4b6899e4840589a5b5d4f6e490d2182"
+  },
+  "missing_adii_lock": {
+    "path": "conductor/protocols/track07-adii-2024-lock.json",
+    "sha256": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+    "request_metadata": "Read the original lock; do not replace historical requests or terms with a current response."
+  },
+  "concurrent_scientific_owner_handoff": {
+    "pull_request": 335,
+    "revision": "d4f03e788a2880fc5a1cd8d1e8d31a8b9f4ba67c",
+    "path": "conductor/verification/scientific-readiness-20261230/empirical-handoffs-v1.json",
+    "sha256": "263d0c865fa7dd53863d5788c957609c281f15e2a0d0b0af400a48311cb88d18",
+    "handoff_id": "scientific-execution-20261230-v1",
+    "disposition": "read_and_preserved; source recovery does not satisfy independent scientific gates",
+    "required_common_input_contract": [
+      "Original source bytes and terms lock, release identity, acquisition/admission receipt and permitted use.",
+      "Native observation key, units, geography type and vintage, observation window and reference date.",
+      "Distinct observed zero, missing, suppressed, not applicable and unknown states; planned, observed and excluded support with reasons.",
+      "Frozen scientific target, eligibility, weights, sensitivity family, runtime/provider identities and independent scientific decision."
+    ],
+    "scientific_packages": [
+      "TRACK-11-PR-2/binary-staggered-adoption",
+      "TRACK-23-PR-2/continuous-dose-and-interference",
+      "TRACK-17-PR-3/partial-identification-and-sensitivity",
+      "TRACK-23-PR-1/spatial-bym2",
+      "TRACK-23-PR-1/equity-indices-and-decomposition",
+      "TRACK-23-PR-1/study04-threshold-discovery",
+      "TRACK-13-PR-2-3/mobile-and-indoor-calibration",
+      "TRACK-13-PR-2-3/travel-calibration",
+      "TRACK-23-PR-3/network-resilience",
+      "TRACK-11-PR-3/health-economics",
+      "TRACK-17-PR-2-and-TRACK-23-PR-3/distributional-cost-effectiveness",
+      "TRACK-17-PR-2/voi-and-perspective",
+      "TRACK-23-PR-3/sequential-and-robust-decisions"
+    ],
+    "no_overlapping_writes": true
+  },
+  "additional_source_evidence": [
+    "conductor/verification/data-recovery-20261230/ed-schema-inspection.json",
+    "conductor/verification/data-recovery-20261230/ed-acquisition.json",
+    "conductor/verification/data-recovery-20261230/discovery.json",
+    "conductor/verification/data-recovery-20261230/mba-acquisition.json",
+    "conductor/verification/data-recovery-20261230/mobile-metadata-readback.json"
+  ],
+  "mba_recovery": {
+    "evidence": "conductor/verification/data-recovery-20261230/mba-acquisition.json",
+    "original_evidence_sha256": "b10ccf94ff5a7fa0c3709755fe08ad9a0acae044c69bd4e3c5f8d4d13c7853e0",
+    "original_dataset_files_acquired": 0,
+    "http403_requests": 7,
+    "unchanged_requests_retried": 0,
+    "terms": "Dataset designation CC BY 2.5 Australia remains distinct from current general ACCC CC BY 4.0; no guide licence inferred.",
+    "mapping": "Track16 accc_mba unit/statistic/denominator mapping remains unresolved."
+  },
+  "mobile_readback": {
+    "evidence": "conductor/verification/data-recovery-20261230/mobile-metadata-readback.json",
+    "sha256": "8e279e2bdcb07a05c0bf0c1b9369ce8ff5fe9072e3f26bb4020747eea3c4611b",
+    "historical_revision": "cf21a09308cbecea74e507d0e95640cb7091b3ab",
+    "current_metadata_revision": "00990459dce7341eaf716e2245a7b7996e1b6147",
+    "raw_observations_recovered": false
+  }
+}

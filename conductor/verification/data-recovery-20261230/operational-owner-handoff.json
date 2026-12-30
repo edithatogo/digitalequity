@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "versioned_operational_owner_handoff",
+  "date": "2026-12-30",
+  "repository": "edithatogo/digitalequity",
+  "baseline": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "source_workstream_branch": "codex/data-recovery-20261230",
+  "receiving_owner": "Workstream 2 / Track15 operational owner and single shared receiving integrator",
+  "request": "Review and adopt the exact changed source bytes in the existing current-source scan inventory. Preserve old inventory/finding evidence and all current gates. Do not create another scanner or relax scan scope.",
+  "shared_path": ".github/opengrep-reviewed-findings.json",
+  "shared_path_sha256_at_baseline": "3d22ab2fc076a9553af89eb850e1a23f820e5a6cc1ef9fb5973d530a7ccec950",
+  "sources": [
+    {
+      "path": "tools/acquire_descriptive_sources.py",
+      "previous_sha256": "7599a0e61be0e45edff5e9ac5836c736bb4825b97999750ca165d9fd9b18de25",
+      "candidate_sha256": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909"
+    },
+    {
+      "path": "tools/ed_activity.py",
+      "previous_sha256": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7",
+      "candidate_sha256": "8a1dfc72517ca24a748eb62630214fbf2daaeb420e83141fec5f731141aa97b1"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/test_source_readiness.py",
+      "sha256": "939e2baef5d1dd80233cfedc14aed7d7a77bc0dfa4591adfb59413840fab6a10",
+      "already_in_explicit_continuation_inventory": true
+    },
+    {
+      "path": "tests/test_ed_activity.py",
+      "sha256": "313e4728a99402f52e45dd964ba2d78b3b64f66b8dd70c338f82aca6b1ce31c7",
+      "already_in_explicit_continuation_inventory": true
+    }
+  ],
+  "workflow_changes_requested": false,
+  "current_cli_changed": false,
+  "ed_historical_library_entrypoint": "tools.ed_activity.historical_rows(raw, dictionary_raw, edition=edition)",
+  "trusted_real_ed_execution_request": "Once the source-specific terms, historical reporting-unit and execution transport are admitted, call the explicit reader on one pinned edition in the existing trusted manual-main execution route. Retain every refusal; perform source-cell, suppression and overlap review before admission. The current CLI remains unchanged.",
+  "canonical_catalogue_handoff": "conductor/verification/data-recovery-20261230/downstream-handoff.json",
+  "publisher_handoff": "conductor/verification/data-recovery-20261230/publisher-handoff.json",
+  "no_implicit_acceptance": [
+    "source_admission",
+    "catalogue_registration",
+    "scientific_acceptance",
+    "publication",
+    "runtime_qualification"
+  ],
+  "protected_receiving": "Requires all 11 current required checks and reconciled three-role independent agent panel; no bypass.",
+  "current_forward_binding_handoff": {
+    "shared_path": "tests/test_continuation_registry.py",
+    "failed_test_names": [
+      "test_infrastructure_extension_binds_current_adapters_and_operational_source",
+      "test_maintenance_repairs_bind_current_source_without_rewriting_evidence"
+    ],
+    "affected_files": [
+      "tests/test_ed_activity.py",
+      "tests/test_source_readiness.py",
+      "tools/ed_activity.py"
+    ],
+    "request": "Add an explicitly reviewed forward binding for the exact new candidate while retaining immutable prior receipts and exact historical source access. Preserve exact current-source checking; do not weaken or remove these tests.",
+    "verification_evidence": "conductor/verification/data-recovery-20261230/verification-attempt-1.json",
+    "failed_assertions": 7
+  }
+}
