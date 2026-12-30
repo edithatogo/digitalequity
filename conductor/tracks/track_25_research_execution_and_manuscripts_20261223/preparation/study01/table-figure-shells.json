@@ -135,7 +135,7 @@
       "columns": ["scope", "sa3s", "providers", "withheld", "collisions", "compatible_digital_health_pairs", "support_failure_reason"],
       "producer": "study01_support.describe",
       "input_path": "describe(...).m4",
-      "preparatory_export": "context.csv",
+      "preparatory_export": "support.csv",
       "notes": "Count a native SA3 once on exact raw-name membership, regardless of state. Preserve distinct provider IDs. A structural absence of eligible pairs is not a null association. Do not report sensitivity, specificity, linkage accuracy or false-positive rate without reference correspondence labels."
     }
   ],

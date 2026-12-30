@@ -26,7 +26,7 @@ conversion is used only to position an already computed share in the SVG.
 
 | Output | Purpose |
 | --- | --- |
-| `manuscript.md` | Byte-for-byte copy of the internal draft; Results stay pending |
+| `manuscript-source.json` | Exact draft SHA256, repository path and immutable commit permalink; follow source/supplement links in that pinned checkout |
 | `coverage.csv` | M1 cells and paired/available denominators, separately by scope/outcome |
 | `contrasts.csv` | Existing M2 summary statistics with source units, period and reference issue |
 | `context.csv` | Existing standalone M3 area summaries |
@@ -43,6 +43,9 @@ must accompany a real execution. The CSVs retain the full five-number and IQR
 summaries; the compact PDF shows selected columns and points to those CSVs.
 The formatter does not validate source provenance, disclosure safety or
 methodological applicability. Its receipt certifies formatting only.
+The source reference requires a Git checkout and a committed manuscript. It
+does not detach the manuscript from its repository-relative references or
+claim that its source revision has received scientific or publication approval.
 
 The in-memory API `write_bundle(output, paired, contexts)` is reserved for
 staging summaries from the separately admitted Actions run. It has no file

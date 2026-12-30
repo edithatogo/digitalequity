@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "local_candidate": "e005f5d16879dd9eed6643de0ba1a83f97725db1",
+  "published_same_tree_commit": "46b827b8615547703befe642e8705c6b00d71cd8",
+  "candidate_tree": "a88a6164ed1ea9825b1c453d05e7e22d9af06c8e",
+  "base": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "recorded_by": "implementing integrator from three distinct read-only agent executions",
+  "reviews": [
+    {
+      "reviewer": "/root/review_methods",
+      "role": "methods and substantive validity",
+      "disposition": "changes_required",
+      "independent_of_authorship": true,
+      "findings": [
+        {
+          "id": "M1",
+          "severity": "required",
+          "finding": "T6 names context.csv instead of support.csv; supplementary output list also omits support.csv.",
+          "resolution": "Correct T6 export and add support.csv to the appendix."
+        }
+      ],
+      "verified": [
+        "12 accepted protocol/portfolio inputs unchanged",
+        "28 protocol/evidence hash bindings",
+        "Five synthetic formatter tests",
+        "Independent PubMed identities and abstract-level manuscript support",
+        "No change to M1–M4 or conditional Studies 02–07"
+      ]
+    },
+    {
+      "reviewer": "/root/governance_audit",
+      "role": "evidence and data governance",
+      "disposition": "pass",
+      "scope": "preparation only",
+      "independent_of_authorship": true,
+      "findings": [],
+      "verified": [
+        "23 Crossref DOI identities; ADII Crossref 404 and matching DataCite identity with no rights grant",
+        "PubMed metadata and abstracts for manuscript and selected portfolio claims",
+        "Source-specific rights, consequential suppression and joint-output review",
+        "Current NHMRC edition, CARE and AIATSIS human decisions remain separate",
+        "Five synthetic formatter tests; no real-data execution or authority"
+      ]
+    },
+    {
+      "reviewer": "/root/review_repro",
+      "role": "reproducibility and integration",
+      "disposition": "changes_required",
+      "independent_of_authorship": true,
+      "findings": [
+        {
+          "id": "R1",
+          "severity": "required",
+          "finding": "Flat manuscript copy breaks 14 source-relative links.",
+          "resolution": "Export a source reference with immutable commit context and draft digest."
+        },
+        {
+          "id": "R2",
+          "severity": "receiving_dependency",
+          "finding": "Additional tools/study01_report.py is absent from controlled current-source inventory.",
+          "resolution": "Retain tools placement and require workstream 2/integrator inventory and continuation-test adoption; no historical rewrite or scan-path exclusion."
+        },
+        {
+          "id": "R3",
+          "severity": "required",
+          "finding": "Two remaining_work actions have the same TRACK-25-PR-3 identifier.",
+          "resolution": "Combine into one open-package entry."
+        },
+        {
+          "id": "R4",
+          "severity": "required",
+          "finding": "Full recheck records two test failures and source/unchanged failure.",
+          "resolution": "Preserve failed attempt; verify corrected frozen source without mutations."
+        },
+        {
+          "id": "R5",
+          "severity": "presentation",
+          "finding": "PDF all-row denominator needs explicit outcome-area unit.",
+          "resolution": "Add clarification next to coverage table."
+        }
+      ],
+      "verified": [
+        "Five focused tests on Python 3.15.1",
+        "72 relative repository links and accepted source bindings",
+        "Unchanged upstream Typst library blob and MIT notice",
+        "Two byte-identical three-page synthetic PDFs; exact fractions and false authority flags"
+      ]
+    }
+  ],
+  "policy_followup": {
+    "reviewer": "/root/review_repro",
+    "disposition": "keep_executable_receiving_held_until_owner_adoption",
+    "evidence": [
+      "docs/repository-maintenance.md: current-source census and prohibition on excluding paths to manufacture scan success",
+      ".github/workflows/standards-automation.yml: OpenGrep source_path is tools",
+      "AGENTS.md: Track 15 owns harness/CI adoption",
+      "docs/verification.md: new continuation suites enter CONTINUATION_TESTS"
+    ],
+    "independent_documentation_receiving_permitted": true
+  },
+  "scientific_admission": false,
+  "publication_authorised": false
+}

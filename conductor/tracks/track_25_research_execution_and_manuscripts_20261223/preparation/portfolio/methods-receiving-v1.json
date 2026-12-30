@@ -1,0 +1,68 @@
+{
+  "schema": "digitalequity.research-methods-receiving.v1",
+  "recorded_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "owner_workstream": 5,
+  "producer_workstream": 4,
+  "producer_pr": "https://github.com/edithatogo/digitalequity/pull/335",
+  "observed_revision": "0b959845c54c037cbdc2e2a1f42203b41acb3cac",
+  "status": "open_pr_reviewed_for_dependency_alignment_not_received_as_qualification",
+  "producer_artifacts": [
+    {
+      "path": "conductor/verification/scientific-readiness-20261230/empirical-handoffs-v1.json",
+      "git_blob": "072d4d0019b91912ef7dfaaa5353541e79798cb5"
+    },
+    {
+      "path": "conductor/verification/scientific-readiness-20261230/negative-findings-v1.json",
+      "git_blob": "4a3d22ce82d4d882e85f1dd8f7b642e24269e15c"
+    }
+  ],
+  "research_actions": [
+    {
+      "studies": [
+        "01",
+        "02"
+      ],
+      "action": "Retain descriptive estimands and qualified support requirements; no causal or calibration method is introduced."
+    },
+    {
+      "studies": [
+        "03"
+      ],
+      "action": "Preserve conditional action-tie hold. Request workstream 3 correction and exact provider comparison for EVPI-COMMON-OFFSET-1 before relying on the affected local EVPI reference; historical bounded receipts remain valid within their original domains."
+    },
+    {
+      "studies": [
+        "04"
+      ],
+      "action": "Reuse accepted threshold-discovery fitting, nested geography/time validation and paired losses. Compatible longitudinal input and empirical admission remain missing; synthetic cluster minima are not sample-size criteria."
+    },
+    {
+      "studies": [
+        "05"
+      ],
+      "action": "Keep observed disruption separate from deterministic network scenarios. Require actual dependency, backup and interruption evidence before model application."
+    },
+    {
+      "studies": [
+        "06"
+      ],
+      "action": "Retain descriptive five-month branch and separate Track 11 causal activation. The producer's bounded operating-characteristic findings do not certify nominal coverage or adequate power for a new empirical design."
+    },
+    {
+      "studies": [
+        "07"
+      ],
+      "action": "Retain the eight economic gates, displacement and normative choices; synthetic DCEA algebra supplies no empirical input route."
+    }
+  ],
+  "receiving_requirements": [
+    "Re-read the producer's actual accepted revision, panel dispositions and protected receiving evidence when available.",
+    "Bind any accepted empirical interface to the study protocol, input support and exact output hashes.",
+    "Do not adopt a different estimator, change a protocol, execute a causal model or remove a source/governance hold through this record."
+  ],
+  "method_implemented_here": false,
+  "producer_acceptance_inferred": false,
+  "scientific_admission": false,
+  "publication_authorised": false
+}

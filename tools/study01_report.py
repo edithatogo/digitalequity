@@ -15,6 +15,7 @@ from html import escape
 import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -133,6 +134,21 @@ def coverage_figure(rows, label):
     return "\n".join(parts).encode()
 
 
+def manuscript_source():
+    """Bind the draft to its Git context rather than export broken relative links."""
+    path = (PREP / "study01/manuscript.md").relative_to(ROOT).as_posix()
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, text=True).strip()
+    committed = subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
+    if committed != (ROOT / path).read_bytes():
+        raise ValueError("commit the manuscript before generating its source reference")
+    return {"repository": "edithatogo/digitalequity", "path": path,
+            "revision": revision, "sha256": sha256(committed).hexdigest(),
+            "url": f"https://github.com/edithatogo/digitalequity/blob/{revision}/{path}",
+            "context": "Read the manuscript and its relative source/supplement links in this pinned checkout. "
+                       "This is an internal preparation draft with pending results."}
+
+
 def write_bundle(output, paired=None, contexts=None, *, synthetic=False):
     """Write an internal review bundle; no real-input loader is provided.
 
@@ -173,7 +189,7 @@ def write_bundle(output, paired=None, contexts=None, *, synthetic=False):
                                     "publication_authorised": False, "scientific_admission": False})
     for name in ("review.typ", "lib.typ", "LICENSE.upstream"):
         files[name] = (PREP / "report" / name).read_bytes()
-    files["manuscript.md"] = (PREP / "study01/manuscript.md").read_bytes()
+    files["manuscript-source.json"] = encoded(manuscript_source())
     receipt = {"schema": "digitalequity.study01-review-format.v1", "mode": "shells" if paired is None else "synthetic" if synthetic else "in_memory_review",
                "qualification": "formatting_only", "scientific_admission": False, "publication_authorised": False,
                "input_summary_sha256": sha256(encoded({"paired": paired, "contexts": contexts})).hexdigest(),
@@ -192,5 +208,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         print(json.dumps(write_bundle(args.output_dir), indent=2, sort_keys=True))
-    except (ValueError, OSError, KeyError, TypeError, ZeroDivisionError) as error:
+    except (ValueError, OSError, KeyError, TypeError, ZeroDivisionError, subprocess.CalledProcessError) as error:
         parser.error(str(error))

@@ -43,6 +43,8 @@ The complete machine-readable tables accompany this review.
     .flatten(),
 )
 #set text(size: 11pt)
+The all rows count outcome–area opportunities, not people. Individual-outcome
+frames count SA3s. FNQ is already included in the national frame.
 
 = Outcome summaries
 Each quantity has its own source period and units. Ratios are dimensionless.
@@ -81,4 +83,5 @@ association. No linked health–digital score or geographic allocation is create
 Count layouts require joint disclosure review of manuscript, supplements,
 maps and earlier releases. The formatter cannot validate source rights,
 geography, uncertainty, ethics, Indigenous governance or the input provenance.
-The accompanying manuscript is a separate draft with pending results.
+The manuscript-source.json reference identifies the separate draft and its
+repository context; its results remain pending.

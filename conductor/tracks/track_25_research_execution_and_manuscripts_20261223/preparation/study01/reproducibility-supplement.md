@@ -146,7 +146,7 @@ does not validate the design or confer ethical approval.
 ## Presentation infrastructure boundary
 
 The preparatory formatter stages synthetic examples or empty shells from
-existing summary shapes. Its `coverage.csv`, `contrasts.csv`, `context.csv`
+existing summary shapes. Its `coverage.csv`, `contrasts.csv`, `context.csv`, `support.csv`
 and `coverage.svg` are demonstrations, not executed Study 01 tables.
 Synthetic values must remain labelled in every export. An optional
 Typst PDF is another representation of the same preparation; it does

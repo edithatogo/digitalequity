@@ -22,6 +22,9 @@ six conditional protocols are unchanged.
   inclusion rationale; not an exhaustive systematic review.
 - [Portfolio readiness](./portfolio/readiness-matrix.md): study-specific analysis and manuscript addenda
   that reuse the accepted protocols and existing method owners.
+- [Methods coordination](./portfolio/methods-receiving-v1.json): records the
+  independent scientific workstream's open PR and limitations without treating
+  a proposed method handoff as accepted qualification.
 - [Disclosure and governance checklist](./release-checklist.md): technical
   checks, outstanding human decisions and source-specific rights.
 - [Versioned cross-workstream handoff](./handoff-v1.json): exact dependencies

@@ -99,6 +99,10 @@ class ReportTests(unittest.TestCase):
                 self.assertTrue(all("SYNTHETIC" in row["preparation_status"] for row in csv.DictReader(stream)))
             self.assertIn("SYNTHETIC", (a / "coverage.svg").read_text())
             self.assertIn("SYNTHETIC", (a / "review.md").read_text())
+            source = json.loads((a / "manuscript-source.json").read_bytes())
+            self.assertEqual(source["sha256"], sha256((ROOT / source["path"]).read_bytes()).hexdigest())
+            self.assertIn(source["revision"], source["url"])
+            self.assertFalse((a / "manuscript.md").exists())
             with self.assertRaises(ValueError):
                 report.write_bundle(a)
             link = Path(work) / "link"
