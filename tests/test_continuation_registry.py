@@ -1441,6 +1441,39 @@ class PublicReceiptTests(unittest.TestCase):
         self.check_current_files(BASE.parent, live["previous_receipt_sha256"])
         self.assertIs(live["scientific_acceptance"], False)
         self.assertIs(live["authorises_release"], False)
+        # Receive the explicit Track 20 delta while keeping the historical live
+        # map and every previous receipt byte-identical.
+        forward_path = BASE / "verification/track20-upstream-receiving-20261230/source-forward-v2.json"
+        self.assertTrue(forward_path.is_file() and not forward_path.is_symlink())
+        forward = json.loads(forward_path.read_bytes())
+        self.assertEqual(forward["schema_version"], 1)
+        self.assertEqual(forward["handoff_id"], "TRACK20-RECEIVING-20261230-V2")
+        self.assertEqual(forward["prior_revision"], "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9")
+        self.assertEqual(set(forward["preserved_receipts_sha256"]), {
+            directory + "track15-current-source.json",
+            "conductor/verification/track20-upstream-receiving-20261230/handoff-v1.json",
+            "conductor/verification/track20-upstream-receiving-20261230/source-bindings-v1.patch",
+        })
+        self.check_current_files(BASE.parent, forward["preserved_receipts_sha256"])
+        expected = {
+            ".github/workflows/track20-dapane-discount-receiving.yml",
+            ".github/opengrep-reviewed-findings.json", "tools/verify.py",
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+            "frontier/populate-exchange.schema.json", "frontier/populate_exchange.py",
+            "frontier/quasi_experimental_frontier.py", "tests/interop/mars-fit.schema.json",
+            "tests/interop/mars-study04.schema.json", "tests/interop/mars.schema.json",
+            "tests/test_track17_quasi_experimental.py", "tests/test_track20_exact_allocation.py",
+            "tests/test_track20_manifests.py", "tests/verify_track20_exact_allocation.py",
+            "tests/verify_track20_mars.py",
+        }
+        self.assertEqual(set(forward["source_sha256"]), expected)
+        for name, binding in forward["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            self.check_current_files(BASE.parent, {name: binding["current"]})
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(forward[name], False)
         return live
 
     def check_squashed_edition(self, receipt, revision):
@@ -1780,6 +1813,8 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/interop/flci.py", "tests/interop/flci.schema.json",
             "tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py", "tests/interop/moderndid.lock",
             "tests/verify_track20_mars.py", "tests/interop/mars.schema.json", "tests/interop/mars_worker.py",
+            "frontier/populate-exchange.schema.json", "frontier/populate_exchange.py",
+            "tests/test_track20_exact_allocation.py", "tests/verify_track20_exact_allocation.py",
             "tests/interop/mars-fit.schema.json",
             "tests/test_track17_quasi_experimental.py", "frontier/quasi_experimental_frontier.py",
             "tools/study01_health.py",
@@ -2898,6 +2933,9 @@ class PublicReceiptTests(unittest.TestCase):
             "a39dbbff9c52421b44a4817ecf0fcba4257f0cd7a9a2f0d14141259dd9090378",
             revision=RECEIVING_BASELINE)
         current_driver = (BASE.parent / "tools/verify.py").read_bytes()
+        exact_allocation = b'        checks.append(test("estimator", "test_track20_exact_allocation.py", ("estimator/python-dependencies",)))\n'
+        self.assertEqual(current_driver.count(exact_allocation), 1)
+        current_driver = current_driver.replace(exact_allocation, b"", 1)
         # Keep the exact additional offline suites and one CLI check. Check the previous driver
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'

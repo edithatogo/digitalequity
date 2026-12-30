@@ -105,6 +105,8 @@ class ManifestTests(unittest.TestCase):
 
     def test_registered_files_are_pinned_and_trigger_the_provider_checks(self):
         pins = json.loads(PINS.read_bytes())["current_source_sha256"]
+        forward = json.loads((ROOT / "conductor/verification/track20-upstream-receiving-20261230/source-forward-v2.json").read_bytes())
+        pins.update({name: binding["current"] for name, binding in forward["source_sha256"].items()})
         expected = {filename(name) for name in CONTRACTS}
         workflow = FLOW.read_text()
         files = {p.relative_to(ROOT).as_posix() for folder in ("frontier", "tests/interop")

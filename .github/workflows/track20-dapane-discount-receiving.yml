@@ -151,7 +151,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -I -B tests/verify_track20_cohort.py --wheel-pins > "$RUNNER_TEMP/exact-wheels.txt"
+          python -I -B tests/verify_track20_innovate_consumer.py --wheel-pins > "$RUNNER_TEMP/exact-wheels.txt"
           python -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/exact-wheels.txt"
       - name: Build the exact merged allocation provider
         working-directory: .provider-populate-exact
@@ -166,7 +166,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -I -B tests/test_track20_exact_allocation.py
+          python -I -B tests/test_track20_exact_allocation.py 2>&1 | tee "$RUNNER_TEMP/track20-exact-allocation-unit.log"
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-exact-allocation.json" stdout \
             python -I -B tests/verify_track20_exact_allocation.py \
             --provider-root .provider-populate-exact \
@@ -178,6 +178,7 @@ jobs:
           path: |
             ${{ runner.temp }}/track20-exact-allocation.json
             ${{ runner.temp }}/track20-exact-allocation.log
+            ${{ runner.temp }}/track20-exact-allocation-unit.log
           if-no-files-found: error
           retention-days: 14
 
