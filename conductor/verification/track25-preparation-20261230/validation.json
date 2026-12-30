@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "scope": "preparation software and template evidence only",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "preserved_attempts": [
+    {
+      "id": "environment-provisioning",
+      "result": "initial_failures_resolved_for_python",
+      "observations": [
+        "Alias-based Python virtualenv lacked its standard-library prefix; invoking the physical CPython 3.15.1 executable produced the working repo-local environment.",
+        "Offline dependency installation lacked cached packages; declared requirements were then provisioned with trusted native TLS.",
+        "Rust toolchain is absent; no local Rust/native qualification is claimed."
+      ]
+    },
+    {
+      "id": "software-first",
+      "command": "make verify",
+      "result": "fail_incomplete_receipt",
+      "observations": [
+        "rustc was unavailable; Rust-dependent checks failed or skipped.",
+        "Temporary filesystem exhaustion interrupted later checks and prevented final manifest/receipt creation.",
+        "Partial logs are preserved outside Git; no completed profile pass is inferred."
+      ],
+      "manifest_present": false
+    },
+    {
+      "id": "software-recheck",
+      "command": "make verify VERIFY_PROFILES=\"estimator continuation automation\"",
+      "result": "fail",
+      "recorded_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "receipt_sha256": "735c42aa8745dcbabca8031b461241f1b99f1aef28771c9ea209eebf84a25430",
+      "manifest_sha256": "300985155a3e71d1ecbf04ed1dc43c401c26f484f06c32fa425c7b44b6d4d02b",
+      "checks": {
+        "pass": 108,
+        "fail": 3
+      },
+      "failures": [
+        "continuation/test_continuation_registry: new formatter missing from current tools census",
+        "continuation/test_frontier_roadmap: duplicate owning metadata package action",
+        "source/unchanged: source committed while verification ran"
+      ],
+      "superseded_as_clean_candidate_evidence": false
+    },
+    {
+      "id": "typesetting-initial",
+      "result": "failed_then_corrected",
+      "observations": [
+        "Initial page counter failed outside Typst context.",
+        "Next rendering had a title-only cover; moving the page footer setup before the template show rule removed it.",
+        "Failed attempt and intermediate PDF/text retained externally. Final source has both corrections."
+      ]
+    },
+    {
+      "id": "corrected-code",
+      "revision": "1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d",
+      "source_unchanged": true,
+      "commands_record_sha256": "3a7ae3662a5bb4fe09eca1f8df8ca1caf0aa5abcd73e56629463da3d4d767530",
+      "focused_tests": {
+        "executed": 5,
+        "result": "pass"
+      },
+      "frontier_tests": {
+        "executed": 3,
+        "result": "pass"
+      },
+      "direct_registry_invocation": {
+        "result": "fail",
+        "reason": "Isolated direct invocation lacked the repository import path; this did not execute its test cases.",
+        "log_sha256": "4cb87e73115bb0f3b8d9e1fe63883f9571e0afa5e3fa71f340f4eebdffe23c57"
+      },
+      "official_runner_registry": {
+        "revision": "1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d",
+        "source_unchanged": true,
+        "returncode": 1,
+        "log_sha256": "c8cd8b8245ef06b28210cd5287a896697529450b69f8918bb281f91721ed6d90",
+        "runner": "tools/verify.py:TEST_RUNNER",
+        "executed": 67,
+        "passed": 66,
+        "failed": 1,
+        "failure": "new formatter remains outside current-source inventory; executable receiving held"
+      }
+    }
+  ],
+  "template_validation": {
+    "source_sha256": "1bcfc4ff3c6e782b601917449d2f5f9eb149620d702f25c33f9430cae0c12a4e",
+    "typst": "0.15.1",
+    "typstyle": "0.15.4",
+    "typstyle_result": "pass",
+    "outputs": {
+      "synthetic": {
+        "pdf_sha256": "e98a72fca6890cac8053d7a7f07a051d83a1848b75e4cd5b1441779bab98d7e7",
+        "bytes": 47336,
+        "repeat_equal": true,
+        "formatting_receipt_sha256": "8eb350c5f161db3763ca05172fcc4be5975d4c73bc121dcb6e98dd60a6969aee"
+      },
+      "shells": {
+        "pdf_sha256": "7b734e2ade09c8458038082310ef6d6bdffd648d417fa784447f7b8e62acc44c",
+        "bytes": 46597,
+        "repeat_equal": true,
+        "formatting_receipt_sha256": "948c3283acac4869b30b1286c640ba88d99034095a0ce516067138ae64e0a4d7"
+      }
+    },
+    "pages_each": 3,
+    "paper": "A4",
+    "tagged": true,
+    "javascript": false,
+    "encryption": false,
+    "visual_check": "First page of corrected synthetic and empty-shell views legible; source-context reference and denominator distinction retained.",
+    "limits": [
+      "No qpdf conformance check performed.",
+      "Not a real-data run or complete manuscript rendering.",
+      "New test is not part of required hosted inventory until operational-owner adoption."
+    ]
+  },
+  "external_evidence_location": "Retained in the task evidence archive outside Git; raw runtime inventories and generated numerical tables are not committed.",
+  "scientific_admission": false,
+  "publication_authorised": false
+}

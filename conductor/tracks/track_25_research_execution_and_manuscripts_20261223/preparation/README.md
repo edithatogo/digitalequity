@@ -31,9 +31,13 @@ six conditional protocols are unchanged.
   and the requested evidence, with no assumed recipient acceptance.
 - [Deterministic report preparation](./report/README.md): empty shells and
   an explicitly synthetic exercise using existing analytical functions.
+  The template is prepared here; executable receiving is held in
+  [draft PR #336](https://github.com/edithatogo/digitalequity/pull/336) for the
+  operational owner's current-source inventory and test adoption.
 
 Existing analysis, publication-readiness, atlas and disclosure controls
 remain authoritative. Generated review files stay outside Git. Only source
-documents, synthetic fixtures and bounded software verification evidence
-belong in this preparation change. There is no release, submission, DOI,
+documents, templates and bounded verification evidence belong in this
+preparation change. The separate executable proposal retains its synthetic
+fixtures. There is no release, submission, DOI,
 outreach or data-upload action in this package.
