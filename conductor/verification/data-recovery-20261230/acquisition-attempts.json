@@ -1,0 +1,1435 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "edithatogo/digitalequity",
+  "baseline": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "date_brisbane": "2026-12-30",
+  "scope": "Read-only reconciliation of existing records; no source requests or analytical workloads",
+  "live_manual_run_count": 78,
+  "live_successful_runs": 11,
+  "live_failed_runs": 65,
+  "live_cancelled_without_jobs": 2,
+  "completed_job_attempts": 80,
+  "passed": 11,
+  "failed": 69,
+  "failure_classes_nonexclusive": {
+    "http_503_availability_observed_cause_unproven": 25,
+    "timeout_or_deadline": 13,
+    "http_403_restriction_observed_cause_unproven": 7,
+    "different_bytes_from_locked_edition": 11,
+    "redirect_policy_blocked_documented_handoff": 2,
+    "format_reference_or_period_assumption": 14,
+    "reference_has_no_matching_historical_link": 2
+  },
+  "unclassified": [],
+  "attempts": [
+    {
+      "run_id": 51918870601,
+      "attempt": 1,
+      "head": "db486a391537f80036fd268249252dd53beae50a",
+      "job_id": 160521140196,
+      "conclusion": "failure",
+      "artifact_id": 17901260574,
+      "archive_bytes": 566,
+      "archive_sha256": "3cdf82f8f804273d946fa89ed5043759683544011cd56a8cc83f11c4729c6374",
+      "receipt_sha256": "20209acd4e55438c58df2d786bfec4161f292feddf1adcfad267b69e026f0faa",
+      "evidence_file": "conductor/verification/public-replay-20261226/actions.json",
+      "evidence_pointer": "/runs/7",
+      "source": "ABS_SEIFA_SA3_2021",
+      "status": "source_retrieval_failed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51918875223,
+      "attempt": 1,
+      "head": "db486a391537f80036fd268249252dd53beae50a",
+      "job_id": 160522150019,
+      "conclusion": "failure",
+      "artifact_id": 17900509899,
+      "archive_bytes": 515,
+      "archive_sha256": "b4f44ecc5818acaa49fd77afd56d740f94e2d276147f6fc467ced3f8bd21f131",
+      "receipt_sha256": "7755b191bf09b5b2fd7db6dd9041c157eea4f724da20ee93033fdcba23260f0b",
+      "evidence_file": "conductor/verification/public-replay-20261226/actions.json",
+      "evidence_pointer": "/runs/8",
+      "source": "AUDIT_NONALIGNMENT_CSV",
+      "status": "source_retrieval_failed",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 51924994433,
+      "attempt": 1,
+      "head": "b4fca502965102368fb2b62b8942844aaa4bf0ee",
+      "job_id": 160540856703,
+      "conclusion": "failure",
+      "artifact_id": 17903551218,
+      "archive_bytes": 695,
+      "archive_sha256": "aa902686766a81e2d9c8fde7fea69d883f2518f4eeb631532e7de9a352e14428",
+      "receipt_sha256": "67a7822c9f7c0a06118de566077c0657401e3bcea2eb3a398bab64abc3be8948",
+      "evidence_file": "conductor/verification/public-replay-20261226/actions.json",
+      "evidence_pointer": "/runs/4",
+      "source": "HPF76 and PHC19 with their two original terms editions",
+      "status": "health_retrieval_failed",
+      "failure_classes": [
+        "http_403_restriction_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51926760666,
+      "attempt": 1,
+      "head": "ccb969e9a34a2fb1312e9fec556ca3a4c350f3d3",
+      "job_id": 160546407471,
+      "conclusion": "failure",
+      "artifact_id": 17903073633,
+      "archive_bytes": 566,
+      "archive_sha256": "84baaca26a98da3ca468ec90a9a2189f261dd1ade0354d42c944ae4531601e33",
+      "receipt_sha256": "e3f026b249262851bcb01cdd8765a6462623301e3b65b637290c0bb42b83d509",
+      "evidence_file": "conductor/verification/public-replay-20261226/actions.json",
+      "evidence_pointer": "/runs/6",
+      "source": "ABS_SEIFA_SA3_2021",
+      "status": "source_retrieval_failed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51926769562,
+      "attempt": 1,
+      "head": "ccb969e9a34a2fb1312e9fec556ca3a4c350f3d3",
+      "job_id": 160546629603,
+      "conclusion": "failure",
+      "artifact_id": 17904400787,
+      "archive_bytes": 514,
+      "archive_sha256": "71147249162126ec9c37146ba2934ef6d2d5390b5f99d2af823439d067f74600",
+      "receipt_sha256": "7925885794d392e37e2007c9147daa05d240cd4d6b94cd35aeba1a45281502a6",
+      "evidence_file": "conductor/verification/public-replay-20261226/actions.json",
+      "evidence_pointer": "/runs/5",
+      "source": "AUDIT_NONALIGNMENT_CSV",
+      "status": "source_retrieval_failed",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 51938301586,
+      "attempt": 1,
+      "head": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+      "job_id": 160582812744,
+      "conclusion": "failure",
+      "artifact_id": 17908042872,
+      "archive_bytes": 928,
+      "archive_sha256": "ea620b8a5c837e01b7728813ceaee56c9b524c773597530cd6c1f51e63045ed2",
+      "receipt_sha256": "c81e8c104639e80c670e183434423bcaa8e908df70e83b4617a926fcd6ab155d",
+      "evidence_file": "conductor/verification/packet-checks-20261226/actions.json",
+      "evidence_pointer": "/runs/0",
+      "source": "abs-geography",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51938449865,
+      "attempt": 1,
+      "head": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+      "job_id": 160583277111,
+      "conclusion": "failure",
+      "artifact_id": 17908367193,
+      "archive_bytes": 1070,
+      "archive_sha256": "f291b097cedb300f4e128247c3cca25cf2d27cb74d301ab4aa0122f979a28f86",
+      "receipt_sha256": "2974278c11c89ff9ed0c00995bfd3f35865163f6f14556116b858263634bdadd",
+      "evidence_file": "conductor/verification/packet-checks-20261226/actions.json",
+      "evidence_pointer": "/runs/1",
+      "source": "mbsp",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_403_restriction_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51938507012,
+      "attempt": 1,
+      "head": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+      "job_id": 160583460198,
+      "conclusion": "failure",
+      "artifact_id": 17908780466,
+      "archive_bytes": 945,
+      "archive_sha256": "653dc5d85ca93768f7addb1373df4fcf67e30d65cf0228c3ea610283f1432355",
+      "receipt_sha256": "1d8ba382563ad7db61b8ace2d7207b1d7bf67846505ba995c9a481b6557a4059",
+      "evidence_file": "conductor/verification/packet-checks-20261226/actions.json",
+      "evidence_pointer": "/runs/2",
+      "source": "phidu",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 51938814022,
+      "attempt": 1,
+      "head": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+      "job_id": 160584424487,
+      "conclusion": "failure",
+      "artifact_id": 17909055149,
+      "archive_bytes": 915,
+      "archive_sha256": "a7d54e09210631b8221413e1007ec23b96faa66b668aa10592218ba5fe01c9ed",
+      "receipt_sha256": "f16b125329a25907a8462bb3714e5585c62458b3f2e47e47ec9db60c08a1416c",
+      "evidence_file": "conductor/verification/packet-checks-20261226/actions.json",
+      "evidence_pointer": "/runs/3",
+      "source": "aihw-deaths",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_403_restriction_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51940392541,
+      "attempt": 1,
+      "head": "a19a6398cb9ba502f307380de63a3c2fe033d915",
+      "job_id": 160589386085,
+      "conclusion": "failure",
+      "artifact_id": 17909705135,
+      "archive_bytes": 929,
+      "archive_sha256": "759892832147c4ae307ad5e4e730c395971ecb0cd7fd8e3153c9ce7ba7559eb0",
+      "receipt_sha256": "8ec66ba6dcbe43b2f245f9b2c13c95b176aa37fd1ac6ab74e93d84fd9d7343bf",
+      "evidence_file": "conductor/verification/packet-checks-20261226/actions.json",
+      "evidence_pointer": "/runs/4",
+      "source": "abs-geography",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51940392541,
+      "attempt": 2,
+      "head": "a19a6398cb9ba502f307380de63a3c2fe033d915",
+      "job_id": 161309790375,
+      "conclusion": "failure",
+      "artifact_id": 17998800740,
+      "archive_bytes": 930,
+      "archive_sha256": "9966f95a9eeaad228dc003927c47caa6379f6d0be13266fb7f91efd24512da57",
+      "receipt_sha256": "a6f3c29c17aeddc0579709fdc2b849b118f62b06e9b93075e6addbab5b0865a4",
+      "evidence_file": "conductor/verification/source-and-table-checks-20261228/checks.json",
+      "source": "abs-geography",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51960130638,
+      "attempt": 1,
+      "head": "d3cdd874d05d1ebb1ec646625fddf02d9d86b509",
+      "job_id": 160651278873,
+      "conclusion": "success",
+      "artifact_id": 17916832535,
+      "archive_bytes": 967,
+      "archive_sha256": "72c86570c67f3a0e3fae478dd7a83a49cc9672cb0e0ccedbf8016d90aaa3379b",
+      "receipt_sha256": "5a2aea0e9d50419d376b42f99ce27d6571fffe7a45fbf10b9ca08378c996d6ef",
+      "evidence_file": "conductor/verification/track22-telecom-20261226/registration.json",
+      "evidence_pointer": "/ookla/runs/0",
+      "status": null,
+      "failure_classes": []
+    },
+    {
+      "run_id": 51960899392,
+      "attempt": 1,
+      "head": "d3cdd874d05d1ebb1ec646625fddf02d9d86b509",
+      "job_id": 160653693927,
+      "conclusion": "success",
+      "artifact_id": 17916529488,
+      "archive_bytes": 967,
+      "archive_sha256": "e72fa21b7b6c4204c9dac2137b4b8c9d2c20d3af648f8b41af161f4478e0bfec",
+      "receipt_sha256": "f0a46a9bf7d187fe80e0cd1b2a488dfc6f787dd0c242a8777341301589c4d885",
+      "evidence_file": "conductor/verification/track22-telecom-20261226/registration.json",
+      "evidence_pointer": "/ookla/runs/1",
+      "status": null,
+      "failure_classes": []
+    },
+    {
+      "run_id": 51961969430,
+      "attempt": 1,
+      "head": "07b8b6c25015e16cc22e4adf88be29c864308441",
+      "job_id": 160657057067,
+      "conclusion": "failure",
+      "artifact_id": 17917326680,
+      "archive_bytes": 605,
+      "archive_sha256": "adfb3d59a16b6c66c9e4fed6ed8cdeaa1a58dc321ea371175d1da483d79066be",
+      "receipt_sha256": "a9e58e96799fe95e5b0efb444a27d79130decc57a156ebea86310ae294a6b833",
+      "evidence_file": "conductor/verification/census-preflight-20261226/attempts.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "abs-gcp-qld",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51962135859,
+      "attempt": 1,
+      "head": "07b8b6c25015e16cc22e4adf88be29c864308441",
+      "job_id": 160657568104,
+      "conclusion": "success",
+      "artifact_id": 17918125381,
+      "archive_bytes": 685,
+      "archive_sha256": "4eba4e0f933b0ae408c2fb1a1c5adff62a29a5cd94f6ea3712f82d087807b780",
+      "receipt_sha256": "86721279970fa3b0b9e4d9620d2e01722cddf4ec0b1b9ef2fe87963a09a4c088",
+      "evidence_file": "conductor/verification/track22-telecom-20261226/registration.json",
+      "evidence_pointer": "/acma/evidence",
+      "status": null,
+      "failure_classes": []
+    },
+    {
+      "run_id": 51969925330,
+      "attempt": 1,
+      "head": "3718ba895ae2e82a3c4452f662e6a56041290d31",
+      "job_id": 160682254986,
+      "conclusion": "failure",
+      "artifact_id": 17920059164,
+      "archive_bytes": 604,
+      "archive_sha256": "20900a7c44b961c57e0c928ca324cec970f81cbf6064e9fad0375829cc0478f3",
+      "receipt_sha256": "589e282c83cb75a3139f76b206f25a6670b27180f570ee4bdd6878b85df51548",
+      "evidence_file": "conductor/verification/census-preflight-20261226/attempts.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "abs-gcp-qld",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51969925330,
+      "attempt": 2,
+      "head": "3718ba895ae2e82a3c4452f662e6a56041290d31",
+      "job_id": 161306390833,
+      "conclusion": "failure",
+      "artifact_id": 17998016268,
+      "archive_bytes": 604,
+      "archive_sha256": "116cc67b6c59089f0678427a3519ca15c6ee8c22e3dc8e5ed9f6d0490ab89d11",
+      "receipt_sha256": "3803cbf7170bc63e44264afc3eedd86580c19a69fd34aefb36ec0f7b51caeaae",
+      "evidence_file": "conductor/verification/source-and-table-checks-20261228/checks.json",
+      "source": "abs-gcp-qld",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51971370154,
+      "attempt": 1,
+      "head": "6470b50e21df60f62f4c91cb22d65d4e889920fd",
+      "job_id": 160686826557,
+      "conclusion": "failure",
+      "artifact_id": 17920129385,
+      "archive_bytes": 739,
+      "archive_sha256": "53612a1ba0979db1035eb6cacf6b510261a3916203e63d778bd14ba6d559ced6",
+      "receipt_sha256": "674eaa90aa918162aadd8e2db07109de7d44fa58a0531794c9ad65ac9c56f1a1",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/0/attempts/0",
+      "source": "aer-ergon-rin",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 51975435641,
+      "attempt": 1,
+      "head": "c9a0f64ee1a0455da209ce82285dfae8d9ab7d48",
+      "job_id": 160699635542,
+      "conclusion": "failure",
+      "artifact_id": 17923175381,
+      "archive_bytes": 736,
+      "archive_sha256": "aa1b59d27db9c11d1d90e2da92e82daf8457aa00275b15a5f99d89e5b7e42972",
+      "receipt_sha256": "123ae9ecfb1f9a1176676dff7f797860148d4a7bfbed193793927c900b9147f7",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/0/attempts/1",
+      "source": "aer-ergon-rin",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 51975435641,
+      "attempt": 2,
+      "head": "c9a0f64ee1a0455da209ce82285dfae8d9ab7d48",
+      "job_id": 161306889732,
+      "conclusion": "failure",
+      "artifact_id": 17998805182,
+      "archive_bytes": 737,
+      "archive_sha256": "77364f44e337732f87c719539c8904fa36ec5ef7f2b383bb304c27067eff694e",
+      "receipt_sha256": "0f30cec7f0d5769357ce25500a58ed2a8ba79a2661e96c337df43e336aed653e",
+      "evidence_file": "conductor/verification/source-and-table-checks-20261228/checks.json",
+      "source": "aer-ergon-rin",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 51979427016,
+      "attempt": 1,
+      "head": "38cf3b07d0b363ad392b74d749402942c43e82e9",
+      "job_id": 160712213613,
+      "conclusion": "failure",
+      "artifact_id": 17924481375,
+      "archive_bytes": 1031,
+      "archive_sha256": "5780b1adc3c254ccd78670f9de6ece14ad34d3fdfd686e2665d751450ddb094c",
+      "receipt_sha256": "c262bec78481efc3c92ded32a0dca26d78b3d8dc3fcc721d9214aa33c8c43769",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/1/attempts/0",
+      "source": "accc-site-years",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51980479103,
+      "attempt": 1,
+      "head": "67e0394d13b242b7c7034e96163af55c31e15762",
+      "job_id": 160715548187,
+      "conclusion": "failure",
+      "artifact_id": 17924917166,
+      "archive_bytes": 1031,
+      "archive_sha256": "bf613ff2cb1f6a81cbca0c0fbaf582e0a536151169894c3ce4de2ac6974b7fd8",
+      "receipt_sha256": "7eb5e2e47beb4090d658c8c14fb8c4df2fac91bf8c95213867724fdfe8f62674",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/1/attempts/1",
+      "source": "accc-site-years",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51980479103,
+      "attempt": 2,
+      "head": "67e0394d13b242b7c7034e96163af55c31e15762",
+      "job_id": 161308336889,
+      "conclusion": "failure",
+      "artifact_id": 17998476330,
+      "archive_bytes": 1031,
+      "archive_sha256": "0705ec40caba94ebaea70744f2601e901150ec03e394f92dee1ac18dcc73b175",
+      "receipt_sha256": "9814f8ed1e7c56d9627040e446c5c90cb17abef529bc027e2e33592e7b400d2e",
+      "evidence_file": "conductor/verification/source-and-table-checks-20261228/checks.json",
+      "source": "accc-site-years",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 51983328626,
+      "attempt": 1,
+      "head": "835f0ad0d3f1938d5a18aa4446c1a9c717691233",
+      "job_id": 160724632819,
+      "conclusion": "failure",
+      "artifact_id": 17925438244,
+      "archive_bytes": 776,
+      "archive_sha256": "b23f189adeb2e8236221079a952d0f3f72a1635b05cddc712d0056aa865cddc4",
+      "receipt_sha256": "8fb0ba68976e9e4603dc0009058a5493ae47af06a34b139d1113fafc4d9c4826",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/2/attempts/0",
+      "source": "qld-ed-quarters",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "redirect_policy_blocked_documented_handoff"
+      ]
+    },
+    {
+      "run_id": 51984235501,
+      "attempt": 1,
+      "head": "96cd6e728db55c9a6eeb0cb68c0416b2fc7e0239",
+      "job_id": 160727512902,
+      "conclusion": "failure",
+      "artifact_id": 17925897905,
+      "archive_bytes": 775,
+      "archive_sha256": "fd9e92aa88d1b253220c76eb9c6c7c8f17075646d99d0f5f6be92889b2d2e7e7",
+      "receipt_sha256": "312873335e325d5b8b82d4106e5d930319077d66363e7237f5aacb36eefa841f",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/2/attempts/1",
+      "source": "qld-ed-quarters",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "redirect_policy_blocked_documented_handoff"
+      ]
+    },
+    {
+      "run_id": 51987162558,
+      "attempt": 1,
+      "head": "cf36746a1aec7c0d5561b7e24ab4b82343a72600",
+      "job_id": 160736769872,
+      "conclusion": "failure",
+      "artifact_id": 17926982422,
+      "archive_bytes": 798,
+      "archive_sha256": "3f8da2d3354b4a566f88771cd3e2f9171b1d00d3f1a9d8de207a88cb7daf806a",
+      "receipt_sha256": "a698f70f83640e85373275df540b1c4bec41fc878c9bd2803528991fe44d72d3",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/3/attempts/0",
+      "source": "qld-ed-quarters",
+      "status": "quarter_references_incomplete",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 51989458249,
+      "attempt": 1,
+      "head": "02942a75803a818b9e6a00cf4faa5d8d23cd00d5",
+      "job_id": 160744068491,
+      "conclusion": "failure",
+      "artifact_id": 17927582798,
+      "archive_bytes": 798,
+      "archive_sha256": "15cce682dd372c4efd7d7025a68c9bb7af31a6336116b7bddd86dbc9b4314560",
+      "receipt_sha256": "db78fe6a9a6fbb148b2fbee518fa1c80622430eca67003cb8a1e34e531c15cd0",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/3/attempts/1",
+      "source": "qld-ed-quarters",
+      "status": "quarter_references_incomplete",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 51991052819,
+      "attempt": 1,
+      "head": "6b70474dc1f9c89bfa7e7a5dd583cd9f2a3b1c7c",
+      "job_id": 160749140310,
+      "conclusion": "failure",
+      "artifact_id": 17928497186,
+      "archive_bytes": 1073,
+      "archive_sha256": "a9f853663e2143801447579089b5563f7c735bc707ef76d7cb7fbf5ff9d69d84",
+      "receipt_sha256": "fc176fb9800dc5f5c5ad0c5b154f599118ebf46daee99da0802791d8b5f3ad7a",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/4/attempts/0",
+      "source": "dea-jasper",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 51992578960,
+      "attempt": 1,
+      "head": "be4a5e70b6d1fa463ade39296ccc4fc06cc4a7c7",
+      "job_id": 160754015663,
+      "conclusion": "failure",
+      "artifact_id": 17929576111,
+      "archive_bytes": 1072,
+      "archive_sha256": "005e47ee8edc9e2e84e2a7ca768e70f5101bc8725843d041ab5a5360572af01e",
+      "receipt_sha256": "21d56287a46a9f5d4d296b60022b6d8c6830a98a7b02eec0c0745de6384f33ed",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/4/attempts/1",
+      "source": "dea-jasper",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 51995752993,
+      "attempt": 1,
+      "head": "049a210779b1cd6d633c6397379bdf4c5996fbe7",
+      "job_id": 160764100276,
+      "conclusion": "failure",
+      "artifact_id": 17930742075,
+      "archive_bytes": 1127,
+      "archive_sha256": "daad7c0be6a2dddaafbc003355f4ba7944cbea8fda5956be6591e8def72b5755",
+      "receipt_sha256": "2034f4bce236a377198a42bddc20f3a58cbb8df349047d127725038bcf66cca1",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/5/attempts/0",
+      "source": "dea-jasper",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 51997240141,
+      "attempt": 1,
+      "head": "666c83ac66ccd22b3b05db8f095eba70a93bdb01",
+      "job_id": 160768881027,
+      "conclusion": "failure",
+      "artifact_id": 17931021653,
+      "archive_bytes": 1125,
+      "archive_sha256": "ece67470799ed760a781a5c08b220781a01894155593c896efa8bea1ce1b49e6",
+      "receipt_sha256": "2d54278b9794c1380bdbb3eb528565fc7d73fd4cb452d5823739aea8bbf76694",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/5/attempts/1",
+      "source": "dea-jasper",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 51997272837,
+      "attempt": 1,
+      "head": "666c83ac66ccd22b3b05db8f095eba70a93bdb01",
+      "job_id": 160769056196,
+      "conclusion": "failure",
+      "artifact_id": 17931586544,
+      "archive_bytes": 945,
+      "archive_sha256": "4f2bd040b4f29925102d7dc0ef0d7e06e1ff5c893495c1c237d7dca7a9369914",
+      "receipt_sha256": "b55e57a1955a22dc99fea9ba87e66468e508b90ba275e792352e27ae70070e93",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/6/attempts/0",
+      "source": "sa-mbs-months",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven",
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 51998688390,
+      "attempt": 1,
+      "head": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+      "job_id": 160773537124,
+      "conclusion": "failure",
+      "artifact_id": 17931578970,
+      "archive_bytes": 946,
+      "archive_sha256": "9d2959ab1cdae33082404699b100629c789e51811d6c627a4c7ee9493f945d9b",
+      "receipt_sha256": "5fe359f99b1f36cd3c5b011b07dda02d55a9c14a58c2aab7f3d5ebd6a3ac232a",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/6/attempts/1",
+      "source": "sa-mbs-months",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven",
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 51998784988,
+      "attempt": 1,
+      "head": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+      "job_id": 160774440786,
+      "conclusion": "failure",
+      "artifact_id": 17932076735,
+      "archive_bytes": 1402,
+      "archive_sha256": "cded062ddf645455ad5a6a2ed9ae2ee21e5ae17c1065dc5871060d4b473d60b5",
+      "receipt_sha256": "83353c259880decdf9baf94fa6966d307b9ab2a57423ee5f1828440901c8e624",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/7/attempts/0",
+      "source": "adii-fnq",
+      "status": "support_or_terms_changed_or_unavailable",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 51999079536,
+      "attempt": 1,
+      "head": "b3b71ab89f882609063b96e205f47f6ab5082f6d",
+      "job_id": 160774800905,
+      "conclusion": "failure",
+      "artifact_id": 17932010855,
+      "archive_bytes": 1402,
+      "archive_sha256": "d96a172bc0e5b3629b1ab4a264b1f9b53939976572d82623b2a51407234dd206",
+      "receipt_sha256": "824fc9101cb3d5581fc12b39c999f65fe9ca78a3ea199a85d45af0b70bf4fe9d",
+      "evidence_file": "conductor/verification/track22-source-rechecks-20261226/preflights.json",
+      "evidence_pointer": "/runs/7/attempts/1",
+      "source": "adii-fnq",
+      "status": "support_or_terms_changed_or_unavailable",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 52006240328,
+      "attempt": 1,
+      "head": "a316a2d58310d702c3127e4ffe5b95daa7db68e0",
+      "job_id": 160797777884,
+      "conclusion": "success",
+      "artifact_id": 17934626517,
+      "archive_bytes": 1315,
+      "archive_sha256": "cf896c0933c94ae6176f1d34d4c720f4fbddcda3be00c98fbda7dcd3fdbc81fe",
+      "receipt_sha256": "631c54a3bcba807d172b5c3689d0fbe26189ada5c003b090d5623b244f250c37",
+      "evidence_file": "conductor/verification/track22-adii-references-20261226/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "adii-references",
+      "status": "reference_edition_screened_only",
+      "failure_classes": []
+    },
+    {
+      "run_id": 52006356581,
+      "attempt": 1,
+      "head": "a316a2d58310d702c3127e4ffe5b95daa7db68e0",
+      "job_id": 160798146685,
+      "conclusion": "success",
+      "artifact_id": 17934329897,
+      "archive_bytes": 1316,
+      "archive_sha256": "0045f891eaa541c598fa33227a41d96fc7dab281d661aa8b4b269d4d768e74ff",
+      "receipt_sha256": "15ba738a752fcb7520392b44ad57458e663241d8a0fbb15d51ff1e7c1067961a",
+      "evidence_file": "conductor/verification/track22-adii-references-20261226/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "adii-references",
+      "status": "reference_edition_screened_only",
+      "failure_classes": []
+    },
+    {
+      "run_id": 52014703123,
+      "attempt": 1,
+      "head": "c88d2509081acb2fbf20f3f0bf40f247c10cb377",
+      "job_id": 160824964463,
+      "conclusion": "failure",
+      "artifact_id": 17938455917,
+      "archive_bytes": 1270,
+      "archive_sha256": "cd1ffa87f5b00f3a1bd405ad10d17ed59de043d8aabd2bf6d0f59487f1ca1f45",
+      "receipt_sha256": "d0c55619d776ed451de2b44f16084c8395c6ecf305fa4aa3382b240ad4f654c5",
+      "evidence_file": "conductor/verification/track22-ed-labels-20261226/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "qld-ed-quarters",
+      "status": "quarter_references_incomplete",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52014791805,
+      "attempt": 1,
+      "head": "c88d2509081acb2fbf20f3f0bf40f247c10cb377",
+      "job_id": 160825256138,
+      "conclusion": "failure",
+      "artifact_id": 17938311539,
+      "archive_bytes": 1271,
+      "archive_sha256": "313c8de5e7f1508047967db1fc66fa886c9eedaa997e7adffbc74fd668b981e7",
+      "receipt_sha256": "54e22a6620d4e14de881e4991fb891a5f62e0d5f1873cf097c4c05924042d9c7",
+      "evidence_file": "conductor/verification/track22-ed-labels-20261226/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "qld-ed-quarters",
+      "status": "quarter_references_incomplete",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52020517832,
+      "attempt": 1,
+      "head": "3cea2bf6b7c99020e51123dedea1d9ce682715fe",
+      "job_id": 160843562869,
+      "conclusion": "failure",
+      "artifact_id": 17940558176,
+      "archive_bytes": 1390,
+      "archive_sha256": "df21af0056fa986163ee665b2e1decb2885fc9364e6a8aaa9cb7a9b5e86d995d",
+      "receipt_sha256": "1fa89b1c19685c35559a153fdda1ab364c036c7ec84cc5e53335a45da34d56ec",
+      "evidence_file": "conductor/verification/track22-ed-files-20261226/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "qld-ed-editions",
+      "status": "file_identity_or_format_incomplete",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52021502162,
+      "attempt": 1,
+      "head": "3cea2bf6b7c99020e51123dedea1d9ce682715fe",
+      "job_id": 160846722104,
+      "conclusion": "failure",
+      "artifact_id": 17940629872,
+      "archive_bytes": 1390,
+      "archive_sha256": "df8a9bfb59dbf9c99759d97207dc70a5b597a68ac288ce86ef5bf252299a7529",
+      "receipt_sha256": "1db85e4573e87c827cfc9bc22f227f1e1b2dfad55042b952953dcc3ac372d17f",
+      "evidence_file": "conductor/verification/track22-ed-files-20261226/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "qld-ed-editions",
+      "status": "file_identity_or_format_incomplete",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52035686395,
+      "attempt": 1,
+      "head": "f6f34448c4eb26924508d08a08ebb6e6bf851aca",
+      "job_id": 160892438583,
+      "conclusion": "failure",
+      "artifact_id": 17945657931,
+      "archive_bytes": 1603,
+      "archive_sha256": "c30db831bc3212857149bcdfb64dd6a1dc2d007382e47f22ed77d51ce4a069b5",
+      "receipt_sha256": "ab41e19e20af8076c301d96d95cf30967399fa064540f649cbae04061362371d",
+      "evidence_file": "conductor/verification/track22-ed-layouts-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "qld-ed-layouts",
+      "status": "layout_or_period_unverified",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52035767860,
+      "attempt": 1,
+      "head": "f6f34448c4eb26924508d08a08ebb6e6bf851aca",
+      "job_id": 160892711054,
+      "conclusion": "failure",
+      "artifact_id": 17946226993,
+      "archive_bytes": 1601,
+      "archive_sha256": "c53f54e5d99e0f9b75e1b8bc60fa8d4cd7be8c875e36ff98b0698d9cfcf48baf",
+      "receipt_sha256": "d305d3ddf25822a2463a9e34814aa22864bf9c45e8c9fb03b299cf5a8309a0ab",
+      "evidence_file": "conductor/verification/track22-ed-layouts-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "qld-ed-layouts",
+      "status": "layout_or_period_unverified",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52036936616,
+      "attempt": 1,
+      "head": "c70bfac9633070a7151fd1abd94bcef35c867f7b",
+      "job_id": 160896486746,
+      "conclusion": "success",
+      "artifact_id": 17945694127,
+      "archive_bytes": 881,
+      "archive_sha256": "c21a4875913e894d6f259bbacabc1cad5534f2a5d0edb24559e1f2bdde8f2737",
+      "receipt_sha256": "521b8a33841f93bff2345e696ab0580d27d7bd0318ddb998a0661858c16321f5",
+      "evidence_file": "conductor/verification/track22-workforce-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "hwd-references",
+      "status": "workforce_references_only",
+      "failure_classes": []
+    },
+    {
+      "run_id": 52037018498,
+      "attempt": 1,
+      "head": "c70bfac9633070a7151fd1abd94bcef35c867f7b",
+      "job_id": 160896742212,
+      "conclusion": "success",
+      "artifact_id": 17947176064,
+      "archive_bytes": 881,
+      "archive_sha256": "8f2295c557c6cf8a8af4662f37cf2fe95e49f7f2be1c36a75691a067d3a274e5",
+      "receipt_sha256": "438e8afa23659cbeb9f147c82b68625c07b63e58d6366ec62b1f91ee099c180b",
+      "evidence_file": "conductor/verification/track22-workforce-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "hwd-references",
+      "status": "workforce_references_only",
+      "failure_classes": []
+    },
+    {
+      "run_id": 52040034122,
+      "attempt": 1,
+      "head": "2a4479256bff395399b719156e4048e901be67c2",
+      "job_id": 160906363867,
+      "conclusion": "failure",
+      "artifact_id": 17948296222,
+      "archive_bytes": 1739,
+      "archive_sha256": "cd914138a4e3a50edf7f61d7a6a15d9dfd024332db6c8efd7f4b44f809e8f151",
+      "receipt_sha256": "bec288f85404e468eb4d9f750e726f529d8a37d68e7f234e8751f49215fa477a",
+      "evidence_file": "conductor/verification/track22-ed-comparison-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "qld-ed-layouts",
+      "status": "layout_or_period_unverified",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52040117449,
+      "attempt": 1,
+      "head": "2a4479256bff395399b719156e4048e901be67c2",
+      "job_id": 160906638921,
+      "conclusion": "failure",
+      "artifact_id": 17948185804,
+      "archive_bytes": 1739,
+      "archive_sha256": "d0b4857e7348c63f498d35aae946e6b7e4bbb86f8e15e65c14b9cff59c4fd146",
+      "receipt_sha256": "0c86b75463f42497054f5f74bb6734fbc053233bb06e3d68c0b0e3cee527132b",
+      "evidence_file": "conductor/verification/track22-ed-comparison-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "qld-ed-layouts",
+      "status": "layout_or_period_unverified",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52043742923,
+      "attempt": 1,
+      "head": "20741300e9d268b6871d9dc2038d7e9b108c54e1",
+      "job_id": 160918311721,
+      "conclusion": "failure",
+      "artifact_id": 17949800775,
+      "archive_bytes": 1020,
+      "archive_sha256": "3a11a124345721d6692e799a8a252c3912347c0ccb82e1514bf9322fe2adc9d9",
+      "receipt_sha256": "c613ba841eadf5625bc6fe17baea13935e2e14f3caa7c6ba43468434d2680cd8",
+      "evidence_file": "conductor/verification/track12-annual-checks-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "jasper-health",
+      "status": "annual_replay_incomplete",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 52043860379,
+      "attempt": 1,
+      "head": "20741300e9d268b6871d9dc2038d7e9b108c54e1",
+      "job_id": 160918697650,
+      "conclusion": "failure",
+      "artifact_id": 17949766524,
+      "archive_bytes": 1020,
+      "archive_sha256": "f85345c74e8ced91a6e549780f7948b05e59655b6c3a9791a36a582985e0d096",
+      "receipt_sha256": "a91dca4743bd3298823ef5b779678cdc0206d3b4f0036ab28ebb47b0866e193a",
+      "evidence_file": "conductor/verification/track12-annual-checks-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "jasper-health",
+      "status": "annual_replay_incomplete",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 52045118511,
+      "attempt": 1,
+      "head": "0284e0e2e11653a7ef07537e48560f0d0acf25a8",
+      "job_id": 160922779487,
+      "conclusion": "failure",
+      "artifact_id": 17950051398,
+      "archive_bytes": 783,
+      "archive_sha256": "dd792eef391be7e9e5b35df1faafa34c70d0db93a58c5f40b2609481fa259eda",
+      "receipt_sha256": "27b9b0b994832b9c52398996766aacce26d4c8bd052034a8b75635cfe6861d4e",
+      "evidence_file": "conductor/verification/track22-radio-editions-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "acma-rrl-editions",
+      "status": "dated_links_unverified",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 52045249154,
+      "attempt": 1,
+      "head": "0284e0e2e11653a7ef07537e48560f0d0acf25a8",
+      "job_id": 160923194134,
+      "conclusion": "failure",
+      "artifact_id": 17949004815,
+      "archive_bytes": 784,
+      "archive_sha256": "a3263d6502cdf68255b74a8a3991ac8da7a0db74432b8673d5d45d97ef5dca53",
+      "receipt_sha256": "caf4381201a7fb05ebf8f9c84762a785ce1f745c521ed9b8dcbf55660be14896",
+      "evidence_file": "conductor/verification/track22-radio-editions-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "acma-rrl-editions",
+      "status": "dated_links_unverified",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 52052077697,
+      "attempt": 1,
+      "head": "edf18a1681021f86074af386a290254be5eae09c",
+      "job_id": 160945257640,
+      "conclusion": "failure",
+      "artifact_id": 17952199403,
+      "archive_bytes": 618,
+      "archive_sha256": "916125c9dcfe7b6446b68052c413b3071bff400c34a8df409a3bb2d8467f6f3a",
+      "receipt_sha256": "9002af1eca27a45aaccb6c6204374b1d75a46a29b2220bca069d49e3bb8c7e7c",
+      "evidence_file": "conductor/verification/track22-seifa-sa2-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "abs-seifa-sa2",
+      "status": "sa2_input_changed_or_unavailable",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52052182457,
+      "attempt": 1,
+      "head": "edf18a1681021f86074af386a290254be5eae09c",
+      "job_id": 160945601778,
+      "conclusion": "failure",
+      "artifact_id": 17952637215,
+      "archive_bytes": 618,
+      "archive_sha256": "8e5b00444f7fb4b6d2d625042634ffc736ace8550a52332f616119f8fafe13ea",
+      "receipt_sha256": "8fdbd9033f7452d35e946ad82392cbb6009e47ac20e13ce7827a8ee824f24f9e",
+      "evidence_file": "conductor/verification/track22-seifa-sa2-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "abs-seifa-sa2",
+      "status": "sa2_input_changed_or_unavailable",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52059870503,
+      "attempt": 1,
+      "head": "2ebfba5466916a925b18c252144ddd7a929a50ca",
+      "job_id": 160970227761,
+      "conclusion": "failure",
+      "artifact_id": 17956445589,
+      "archive_bytes": 776,
+      "archive_sha256": "6e5c8c707577ebdf246b25c44103340f5e06a819e66d433073db55dfd4713225",
+      "receipt_sha256": "99604ae55204fbfd54bd6cd90784e25142cc18467984775bc6c1efb74f42341e",
+      "evidence_file": "conductor/verification/track09-hospital-references-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "aihw-hospital-resources",
+      "status": "hospital_references_incomplete",
+      "failure_classes": [
+        "http_403_restriction_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52059946275,
+      "attempt": 1,
+      "head": "2ebfba5466916a925b18c252144ddd7a929a50ca",
+      "job_id": 160970474268,
+      "conclusion": "failure",
+      "artifact_id": 17955318579,
+      "archive_bytes": 775,
+      "archive_sha256": "4318a0cf8f1456af71cdbe2c9a79a68ccb78fe3423aa6e826d40a5474ab9864c",
+      "receipt_sha256": "b2d6645c0265d1176fe99cd029e77e9423e7ca2142082e7b6c4325048a8e34c1",
+      "evidence_file": "conductor/verification/track09-hospital-references-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "aihw-hospital-resources",
+      "status": "hospital_references_incomplete",
+      "failure_classes": [
+        "http_403_restriction_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52065031113,
+      "attempt": 1,
+      "head": "aaa700be91b843b820c0a8664d098f4dc5e93444",
+      "job_id": 160986579750,
+      "conclusion": "failure",
+      "artifact_id": 17957444466,
+      "archive_bytes": 780,
+      "archive_sha256": "e368713ce74653d9beaf6a05ecf6bbb89cbd67fbc69237b7af94f5ab4f534266",
+      "receipt_sha256": "1ae94de39118603dede92d6caa2a6fabdb47a1ff8c6e4af4f57578d40d43730c",
+      "evidence_file": "conductor/verification/track22-rfds-references-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "rfds-qld-references",
+      "status": "summary_reference_unverified",
+      "failure_classes": [
+        "format_reference_or_period_assumption",
+        "reference_has_no_matching_historical_link"
+      ]
+    },
+    {
+      "run_id": 52065100693,
+      "attempt": 1,
+      "head": "aaa700be91b843b820c0a8664d098f4dc5e93444",
+      "job_id": 160986789256,
+      "conclusion": "failure",
+      "artifact_id": 17957807226,
+      "archive_bytes": 779,
+      "archive_sha256": "6caf3aae44b8da69086190ab1bf1e0da50fea596c7fc5ce4ae2d5ece419d25ad",
+      "receipt_sha256": "6f2eeb04c3ededc2b168b23c86d4d5d1cbcafa408b98eafb428df20c4d7fe75a",
+      "evidence_file": "conductor/verification/track22-rfds-references-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "rfds-qld-references",
+      "status": "summary_reference_unverified",
+      "failure_classes": [
+        "format_reference_or_period_assumption",
+        "reference_has_no_matching_historical_link"
+      ]
+    },
+    {
+      "run_id": 52073119181,
+      "attempt": 1,
+      "head": "c49fc7bc40eb3f9d4e1afd2bc04a2d3553f25bf0",
+      "job_id": 161012279148,
+      "conclusion": "failure",
+      "artifact_id": 17961208453,
+      "archive_bytes": 800,
+      "archive_sha256": "5eb010c80ce8e764485448e8d2c9fbe305b2420f26bfa22c546d9f6bb85466f4",
+      "receipt_sha256": "605cee29f57e84bf9b7e5aa676ec86f0eece1dad98fa8a4d06ee95bab6bd95d0",
+      "evidence_file": "conductor/verification/track22-sentinel-guide-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "dea-sentinel-guide",
+      "status": "product_guide_unverified",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52073202402,
+      "attempt": 1,
+      "head": "c49fc7bc40eb3f9d4e1afd2bc04a2d3553f25bf0",
+      "job_id": 161012543677,
+      "conclusion": "failure",
+      "artifact_id": 17961128785,
+      "archive_bytes": 804,
+      "archive_sha256": "c015788dfe85894cb1bcbd45c7b5ca6dc8780b6062322ef34ace9852cf696695",
+      "receipt_sha256": "472ccdd80402e38b4a0bea2a8d59e4d13d85529850cf8ea1ddcc4db5d2627ef3",
+      "evidence_file": "conductor/verification/track22-sentinel-guide-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "dea-sentinel-guide",
+      "status": "product_guide_unverified",
+      "failure_classes": [
+        "format_reference_or_period_assumption"
+      ]
+    },
+    {
+      "run_id": 52076203533,
+      "attempt": 1,
+      "head": "50a71a58074255adc9f0eb2a864fee1bbc90f862",
+      "job_id": 161022076848,
+      "conclusion": "success",
+      "artifact_id": 17963071069,
+      "archive_bytes": 918,
+      "archive_sha256": "529e7e39e4aece0abe8f8c50b1068ec6c1b6204891aae9020d2bd943188f8345",
+      "receipt_sha256": "58da6e2d6e576b9138f96fa59fac069880907ddc2b0032c2346444ba2eebdb66",
+      "evidence_file": "conductor/verification/track12-asset-reader-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "jasper-asset-review",
+      "status": "asset_comparison_only",
+      "failure_classes": []
+    },
+    {
+      "run_id": 52076921483,
+      "attempt": 1,
+      "head": "50a71a58074255adc9f0eb2a864fee1bbc90f862",
+      "job_id": 161024353942,
+      "conclusion": "success",
+      "artifact_id": 17962094083,
+      "archive_bytes": 918,
+      "archive_sha256": "9bacb0d20b153f9e061a2fb8729e935e124b492a6a27e90da725ba0d0a728389",
+      "receipt_sha256": "4311f6a6b01df61566e64f2b186154d5ce35e2d873e67457ea66adcf755490c0",
+      "evidence_file": "conductor/verification/track12-asset-reader-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "jasper-asset-review",
+      "status": "asset_comparison_only",
+      "failure_classes": []
+    },
+    {
+      "run_id": 52078648943,
+      "attempt": 1,
+      "head": "1e548bbe973d5e468e1d6613573c828b6bf99cff",
+      "job_id": 161029883463,
+      "conclusion": "success",
+      "artifact_id": 17963234606,
+      "archive_bytes": 932,
+      "archive_sha256": "13e8d7a66b34765b3dd596c6668e5cd5c9b725d56838a8a0036abb6844694070",
+      "receipt_sha256": "b74f1bda87b90184726074ae42da1fd539cf99cf0ef3b91ac45f1fd87f9b61d5",
+      "evidence_file": "conductor/verification/track22-sentinel-readback-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "dea-sentinel-readback",
+      "status": "readback_diagnostics_only",
+      "failure_classes": []
+    },
+    {
+      "run_id": 52078889378,
+      "attempt": 1,
+      "head": "1e548bbe973d5e468e1d6613573c828b6bf99cff",
+      "job_id": 161030663497,
+      "conclusion": "success",
+      "artifact_id": 17963417495,
+      "archive_bytes": 932,
+      "archive_sha256": "6000c5ca308ded1ff26cc00a9baf4095c28ba2f985fbc484e49ac7912cb3c851",
+      "receipt_sha256": "875ae1391c1afbac1dddd952ad033504df4ac0b15611c5d0c64ae80f01f0ce46",
+      "evidence_file": "conductor/verification/track22-sentinel-readback-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "dea-sentinel-readback",
+      "status": "readback_diagnostics_only",
+      "failure_classes": []
+    },
+    {
+      "run_id": 52084386765,
+      "attempt": 1,
+      "head": "42a66a6588ce53ac7a1d80bd4a67dc9da718fb3d",
+      "job_id": 161048372499,
+      "conclusion": "failure",
+      "artifact_id": 17966251023,
+      "archive_bytes": 814,
+      "archive_sha256": "fc7b6588ab290a7ddebcabb7396b052ee28b5b6805c1c148c3222eb9aa55e056",
+      "receipt_sha256": "942c70f5a680077d3406ed3daab94073557854c7358566ba8132cbcddc83452f",
+      "evidence_file": "conductor/verification/track12-catalogue-review-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "jasper-catalogue-review",
+      "status": "alternative_not_matched",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 52084603549,
+      "attempt": 1,
+      "head": "42a66a6588ce53ac7a1d80bd4a67dc9da718fb3d",
+      "job_id": 161049076195,
+      "conclusion": "failure",
+      "artifact_id": 17965734062,
+      "archive_bytes": 813,
+      "archive_sha256": "99d1769d467fdf92bfd0b8741833b11a63e4a4bb4b419f1797aa2f0eb44b026d",
+      "receipt_sha256": "f4cc0a7149c03aed341dc51f0d717bb04ba138393de52617e84e1c71b654ef65",
+      "evidence_file": "conductor/verification/track12-catalogue-review-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "jasper-catalogue-review",
+      "status": "alternative_not_matched",
+      "failure_classes": [
+        "different_bytes_from_locked_edition"
+      ]
+    },
+    {
+      "run_id": 52086475427,
+      "attempt": 1,
+      "head": "f97f9cda98cdfbc79669b5b0b228c72ce04e4a6c",
+      "job_id": 161054999104,
+      "conclusion": "failure",
+      "artifact_id": 17967101332,
+      "archive_bytes": 695,
+      "archive_sha256": "e6bc5f575c56eb5c0063bbf0c931e36cc8ce50b4f9b960f1d2e8dbeae4b13ead",
+      "receipt_sha256": "312b504626c6a24b8a76be2b53c0b04c1daa651c74f65065c0ef2f401d4578a7",
+      "evidence_file": "conductor/verification/track25-observation-selection-20261227/intake-repeat.json",
+      "evidence_pointer": "/repeat",
+      "source": "AIHW source availability only",
+      "status": "health_retrieval_failed",
+      "failure_classes": [
+        "http_403_restriction_observed_cause_unproven"
+      ],
+      "additional_evidence": {
+        "kind": "live_original_job_log_read",
+        "job_id": 161054999104
+      }
+    },
+    {
+      "run_id": 52091371182,
+      "attempt": 1,
+      "head": "82d9ad4fe5c550645af4cf935c0e32cbbff5f70e",
+      "job_id": 161070740832,
+      "conclusion": "failure",
+      "artifact_id": 17968377744,
+      "archive_bytes": 675,
+      "archive_sha256": "d26d6966cdf9e0c22a9cd3e1e88f506277706de359b6a8300f61798bdaa44e03",
+      "receipt_sha256": "1415f6c49ecf857be1e33dc8b7c76373f20a56a53b90aeaecaff712b84edfd9f",
+      "evidence_file": "conductor/verification/track21-broadband-reference-20261227/decision.json",
+      "evidence_pointer": "/attempts/0",
+      "source": "accc-mba-reference",
+      "status": "portal_notice_unverified",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52091457391,
+      "attempt": 1,
+      "head": "82d9ad4fe5c550645af4cf935c0e32cbbff5f70e",
+      "job_id": 161071017590,
+      "conclusion": "failure",
+      "artifact_id": 17968499208,
+      "archive_bytes": 674,
+      "archive_sha256": "eac91d65daf914d981c7462da6d3e6c33d64c2ddcc827a0178be0f932c2ae46b",
+      "receipt_sha256": "06ecd50f61dd37c8fc95e174a3d4b3273ddd4bb891140c72c398d6f038c631ee",
+      "evidence_file": "conductor/verification/track21-broadband-reference-20261227/decision.json",
+      "evidence_pointer": "/attempts/1",
+      "source": "accc-mba-reference",
+      "status": "portal_notice_unverified",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52244532399,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161561433981,
+      "conclusion": "failure",
+      "artifact_id": 18030155328,
+      "archive_bytes": 696,
+      "archive_sha256": "4bcd362c5f8196d3d5644a2203cb4afd4ff9c716994a4e3f7b154948dcb3491b",
+      "receipt_sha256": "02dac9346ac8b0baf2ca1322ea6169b4090d95a2453aad14899b5b8f3e82ad90",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "aihw-health",
+      "status": "health_retrieval_failed",
+      "failure_classes": [
+        "http_403_restriction_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52244542044,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161561611649,
+      "conclusion": "failure",
+      "artifact_id": 18028318360,
+      "archive_bytes": 929,
+      "archive_sha256": "778c690cabe351782d5c307ded67de7790f7c304bb3a4fd85780a6376266cd75",
+      "receipt_sha256": "6692dbb738560574ae06781203fb72ff5f98266eff032843780faa6870192c61",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "abs-geography",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52244728688,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161562073395,
+      "conclusion": "failure",
+      "artifact_id": 18029432691,
+      "archive_bytes": 565,
+      "archive_sha256": "0b3a4175bf1671c9c2e2dd6ba5ee1b4a23cbd7ca143a3323e1922e8f7e089aed",
+      "receipt_sha256": "3a590b2195ad09ef84a7d616335a26f254c75cc115a14c854a90c0d4c6a9106c",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "abs-seifa",
+      "status": "source_retrieval_failed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52244814031,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161562332488,
+      "conclusion": "failure",
+      "artifact_id": 18027924929,
+      "archive_bytes": 604,
+      "archive_sha256": "a611459eb2de03d4d44fe37f535fa57b130dab7f3566b6cb4b5b4695635852d3",
+      "receipt_sha256": "91cb152cdc5c789be42aaf1edecba500e53e36bb6af4dd019cfb1bf800f9d097",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "abs-gcp-qld",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52244891766,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161562578491,
+      "conclusion": "failure",
+      "artifact_id": 18029666527,
+      "archive_bytes": 619,
+      "archive_sha256": "4242ac6bd84f7748b18854f8d726a9d569bd0594f323e31856b3d44259ad6f8f",
+      "receipt_sha256": "817d6c0c4d6e282322d4128d7d3e87a73d0678b123cfc798b25ed2c88a14655b",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "abs-seifa-sa2",
+      "status": "sa2_input_changed_or_unavailable",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52244977570,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161562850131,
+      "conclusion": "failure",
+      "artifact_id": 18030565041,
+      "archive_bytes": 674,
+      "archive_sha256": "4c53320cd3e11cd4cc55d339bf256f576c83177843266f263b2fc09a01c8120a",
+      "receipt_sha256": "7ffedaae6a3d840649a94370d1e39ea451d84928a27e01bd056385f9dcb34c0b",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "accc-mba-reference",
+      "status": "portal_notice_unverified",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52245094019,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161563214811,
+      "conclusion": "failure",
+      "artifact_id": 18028799615,
+      "archive_bytes": 784,
+      "archive_sha256": "c4f7b9c647f08daa74ca604698e7316a3fd58257798f37dd93d1a24e9d527ff2",
+      "receipt_sha256": "43c3b68093478f76d7b512d8fb99ce648d3a9299e2029972c0a32a93ab894bae",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "acma-rrl-editions",
+      "status": "dated_links_unverified",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 52245292869,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161563844907,
+      "conclusion": "failure",
+      "artifact_id": 18029591870,
+      "archive_bytes": 946,
+      "archive_sha256": "036844c9e1345146c6f30e3d166c3e84ff8a59583ee542fcb731cbf87057c40e",
+      "receipt_sha256": "5487920ae0fda7762811f62ec0b13163d9e717eee0be8252d4181ae9a178f463",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "sa-mbs-months",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven",
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 52245640119,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161564956356,
+      "conclusion": "failure",
+      "artifact_id": 18029338997,
+      "archive_bytes": 738,
+      "archive_sha256": "b407c43121b735fa7eb998adf5ef3d361a9b63fc645d4cd64fa5a7f7763266cc",
+      "receipt_sha256": "f1c54926320d5d3d03bc37daf0cf59e455944de73ba087494763ae68e779fd8b",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "aer-ergon-rin",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 52246077812,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161566353795,
+      "conclusion": "failure",
+      "artifact_id": 18029499117,
+      "archive_bytes": 1030,
+      "archive_sha256": "ba956b4af700081668e8be165b7fceef45e13bcd82275bca836af9d5cf3b27aa",
+      "receipt_sha256": "95c7cf9eeead66353c11206df97eaa7fd2dab9ae239b1d1b3c1ae218c3231e7c",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "accc-site-years",
+      "status": "packet_incomplete_or_changed",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    },
+    {
+      "run_id": 52246240869,
+      "attempt": 1,
+      "head": "ff3095e3cf847f70cbc22b2853d5033561fbd4a7",
+      "job_id": 161566880399,
+      "conclusion": "failure",
+      "artifact_id": 18031105260,
+      "archive_bytes": 515,
+      "archive_sha256": "826b912e2753a125f6277ecc4be2a683bf574bdd022423e26e2ab9985b615809",
+      "receipt_sha256": "593f42f4fa8ebcf39c04a942cbf76ec05b8dfbbe34026613e4febc2d36defe4f",
+      "evidence_file": "conductor/verification/source-preflights-20261228/preflights.json",
+      "source": "mobile-september",
+      "status": "source_retrieval_failed",
+      "failure_classes": [
+        "timeout_or_deadline"
+      ]
+    },
+    {
+      "run_id": 52282783371,
+      "attempt": 1,
+      "head": "68e2e303bbf39cb179eb545bc86006f44e119c6b",
+      "job_id": 161686900963,
+      "conclusion": "failure",
+      "artifact_id": 18043758708,
+      "archive_bytes": 619,
+      "archive_sha256": "a259778fda71eed538f370a5f86fd5174471dc468ab591a05b2342f39913010e",
+      "receipt_sha256": "2078d427964661a81e1cff5616371ba79a4e8aaee4f7bf218e8c90bff5ea0c35",
+      "evidence_file": "conductor/verification/reconciliation-20261229/record.json",
+      "source": "abs-seifa-sa2",
+      "status": "sa2_input_changed_or_unavailable",
+      "failure_classes": [
+        "http_503_availability_observed_cause_unproven"
+      ]
+    }
+  ],
+  "classification_note": "Categories are nonexclusive per job and count job attempts, not targets or curl retries. HTTP403/503 do not prove publisher root cause. Existing paths and pointers retain the original evidence."
+}

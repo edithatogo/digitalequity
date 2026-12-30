@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-30",
+  "attempts": [
+    {
+      "operation": "local Cargo build preparation",
+      "command": "cargo build --locked --offline",
+      "exit_code": 101,
+      "error": "rustc-LLVM ERROR: IO failure on output stream: No space left on device",
+      "status": "failed",
+      "analysis_executed": false
+    },
+    {
+      "operation": "copy recovered ABS original into existing adapter layout",
+      "exit_code": 1,
+      "error": "OSError: [Errno 28] No space left on device",
+      "partial_unverified_copy": {
+        "path": "abs/sources/abs_mb_2021_gda2020.zip",
+        "bytes": 53870592,
+        "sha256": "490f0c42653d5386f925a5d1a8757ed942a5d042b9a77b861a4c5e2db2650364"
+      },
+      "status": "failed",
+      "original_modified": false
+    },
+    {
+      "operation": "local Cargo build preparation with debug information disabled",
+      "exit_code": 101,
+      "error": "zerocopy compiler terminated by signal 9 (SIGKILL)",
+      "diagnostic_log_sha256": "ee94ed80dbb2abf066742afeb4934f18017b417ce4d8980ab63dc240e4d8b6c5",
+      "status": "failed",
+      "analysis_executed": false,
+      "recovery": "Bound build parallelism to two jobs, matching the existing hosted Silver workflow."
+    },
+    {
+      "operation": "bounded two-job local Cargo build preparation",
+      "exit_code": 101,
+      "error": "jsonschema compiler terminated by signal 9 (SIGKILL)",
+      "diagnostic_log_sha256": "21ef61ea1968077c85d35b88bcf7e93fb3d44ddf9fd315139cd62a2143ae7c43",
+      "status": "failed",
+      "analysis_executed": false,
+      "recovery": "Retain local failure and use hosted required contracts check; complete focused local Python profiles separately. Resource cause not conclusively established."
+    }
+  ],
+  "recovery": "Move task-owned Rust toolchain to separate temporary storage; remove only the recorded incomplete copy; retain original archive and failed attempt record."
+}

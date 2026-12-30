@@ -1,0 +1,517 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "public_metadata_pbs_monthly_source_recovery",
+  "version": 1,
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/digitalequity",
+  "projection_scope": "Public metadata receiving supplement; not a catalogue or execution inventory.",
+  "prior_evidence": {
+    "revision": "5c05363d02f686f97c41477315d8e238980e87ff",
+    "path": "conductor/verification/data-recovery-20261230/downstream-handoff.json",
+    "relationship": "Later source-availability evidence; frozen prior records remain unchanged."
+  },
+  "receiving_context": {
+    "main_revision_reported_by_integrator": "ee383a283f72b312b76b2c2d43a48cd0174c9c69",
+    "pull_request": 340,
+    "supplemented_candidate_revision": null,
+    "fresh_panel_and_hosted_receiving": "pending_existing_integrator"
+  },
+  "decisions": {
+    "new_source_admission": false,
+    "catalogue_registration": false,
+    "catalogue_revision": null,
+    "scientific_acceptance": false,
+    "publication": false,
+    "hub_uploads": 0,
+    "new_real_analytical_executions": 0,
+    "new_permissions_granted_by_projection": false
+  },
+  "projection_boundary": {
+    "raw_source_bytes_included": false,
+    "observation_values_included": false,
+    "local_absolute_paths_included": false,
+    "private_storage_identifiers_included": false,
+    "internal_inventory_included": false,
+    "original_receipts_rewritten": false
+  },
+  "handoff_created_at_utc": "2026-12-30T13:01:17.802600+00:00",
+  "original_acquisition_baseline": {
+    "origin_main_observed": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+    "working_head_observed": "701e345e99f3654af7eb35cb6272da660f82f53b",
+    "requirements_record_sha256": "49b5c2d1677e27e192a76cdcc929febf8ad47e24415ef28c8fe05d6e1b4d5d12",
+    "note": "Later receiving-main change does not change source edition."
+  },
+  "source": {
+    "proposed_source_identifier": "aihw_hwe98_pbs_monthly_atc1_20261027",
+    "canonical_registration_status": "not_registered; proposed key is external handoff identifier only",
+    "owning_track": "TRACK-22-PR-2",
+    "publisher": "Australian Institute of Health and Welfare",
+    "underlying_data_owner_from_methods": "Australian Government Department of Health, Disability and Ageing",
+    "title": "Pharmaceutical Benefits Scheme prescriptions: monthly data — ATC Level1 supplementary tables",
+    "catalogue_number": "HWE 98",
+    "publisher_release_date": "2026-10-27",
+    "report_guid": "0f54bd8d-2459-4d5e-b81e-e9a7af0e589f",
+    "asset_guid": "ce13d423-ed18-4169-8b76-2f671df935de",
+    "content_asset_field_guid": "dfc3d011-8f63-43f6-9ed8-4b444333a1d0",
+    "official_data_page": "https://www.aihw.gov.au/reports/medicines/pbs-monthly-data/data",
+    "original_url": "https://www.aihw.gov.au/getContentAsset/ce13d423-ed18-4169-8b76-2f671df935de/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HWE-098-PBS-ATC1-prescriptions-monthly-data.zip",
+    "resolved_url": "https://www.aihw.gov.au/getcontentasset/ce13d423-ed18-4169-8b76-2f671df935de/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-hwe-098-pbs-atc1-prescriptions-monthly-data.zip",
+    "original_zip_sha256": "c789629c09543f9d53d34010e93f64e3d11e662848209e3e91830c2136a12671",
+    "original_zip_bytes": 42910116,
+    "original_xlsx_sha256": "83fab00952344412abccebb65b6a54f7c689d71c215ef0b3eca5932ebeb5f4ab",
+    "original_xlsx_bytes": 45019320,
+    "native_format": "ZIP with one original XLSX, not CSV",
+    "worksheet_names": [
+      "Contents",
+      "Sheet 1",
+      "Sheet 2",
+      "Sheet 3",
+      "Sheet 4",
+      "Sheet 5",
+      "Sheet 6"
+    ]
+  },
+  "summary": {
+    "newly_acquired_source_releases": 1,
+    "original_dataset_archives": 1,
+    "original_workbook_members_preserved": 1,
+    "unique_datasets_count": 1,
+    "supporting_original_report_pdfs": 1,
+    "explicit_http_acquisitions": 6,
+    "http200_acquisitions": 6,
+    "publisher_301_redirects": 2,
+    "failed_acquisitions": 0,
+    "unchanged_url_retries": 0,
+    "network_response_body_bytes": 44110226,
+    "new_source_admissions": 0,
+    "registered_partitions": 0,
+    "real_data_executions": 0,
+    "scientific_acceptances": 0,
+    "hf_publications": 0
+  },
+  "assets": [
+    {
+      "id": "aihw-copyright",
+      "filename": "copyright.html",
+      "bytes": 112397,
+      "sha256": "04b6d29fe53bdf968aecc08bc407f104e1229a33944ffb0e212ef7ef17915118",
+      "original_receipt_binding": {
+        "record_label": "aihw-copyright/request-receipt.json",
+        "sha256": "bd8d69a7ad50811cb44b7a9c39fc25d6250ab07d90c50df0dfec8a951d885d27",
+        "bytes": 1168,
+        "original_retained_unchanged": true
+      },
+      "url": "https://www.aihw.gov.au/copyright",
+      "final_url": "https://www.aihw.gov.au/copyright",
+      "http_status": 200,
+      "method": "GET",
+      "completed_at_utc": "2026-12-30T12:49:16.884081+00:00",
+      "retry_count": 0,
+      "documented_publisher_redirects": []
+    },
+    {
+      "id": "pbs-monthly-data-page",
+      "filename": "data.html",
+      "bytes": 141216,
+      "sha256": "dba4524f9d03e3257c2e4ed97a5bfcc3ab56c005e4fe5d9f54abf53e7303fd97",
+      "original_receipt_binding": {
+        "record_label": "pbs-monthly-data-page/request-receipt.json",
+        "sha256": "81197801b9532183768000c898b307e0d07b10ebede1e76f08ff3fd49f065f1a",
+        "bytes": 1237,
+        "original_retained_unchanged": true
+      },
+      "url": "https://www.aihw.gov.au/reports/medicines/pbs-monthly-data/data",
+      "final_url": "https://www.aihw.gov.au/reports/medicines/pbs-monthly-data/data",
+      "http_status": 200,
+      "method": "GET",
+      "completed_at_utc": "2026-12-30T12:49:17.707880+00:00",
+      "retry_count": 0,
+      "documented_publisher_redirects": []
+    },
+    {
+      "id": "pbs-monthly-technical-notes",
+      "filename": "technical-notes.html",
+      "bytes": 167973,
+      "sha256": "110d6697b341024fbc34744556e45dc0548e33b7d928ed098c08ee7de5af30f3",
+      "original_receipt_binding": {
+        "record_label": "pbs-monthly-technical-notes/request-receipt.json",
+        "sha256": "31c31575689c5d447ca374a893445dd140b92b16a04d690d06a24869b4d9dc23",
+        "bytes": 1300,
+        "original_retained_unchanged": true
+      },
+      "url": "https://www.aihw.gov.au/reports/medicines/pbs-monthly-data/contents/technical-notes",
+      "final_url": "https://www.aihw.gov.au/reports/medicines/pbs-monthly-data/contents/technical-notes",
+      "http_status": 200,
+      "method": "GET",
+      "completed_at_utc": "2026-12-30T12:49:17.854624+00:00",
+      "retry_count": 0,
+      "documented_publisher_redirects": []
+    },
+    {
+      "id": "atc1-monthly-original",
+      "filename": "AIHW-HWE-098-PBS-ATC1-prescriptions-monthly-data.zip",
+      "bytes": 42910116,
+      "sha256": "c789629c09543f9d53d34010e93f64e3d11e662848209e3e91830c2136a12671",
+      "original_receipt_binding": {
+        "record_label": "atc1-monthly-original/request-receipt.json",
+        "sha256": "db26716fb56a217224dc25f9dc1ae4a1ff6b84487c7328a22413bf61150ee127",
+        "bytes": 2203,
+        "original_retained_unchanged": true
+      },
+      "url": "https://www.aihw.gov.au/getContentAsset/ce13d423-ed18-4169-8b76-2f671df935de/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HWE-098-PBS-ATC1-prescriptions-monthly-data.zip",
+      "final_url": "https://www.aihw.gov.au/getcontentasset/ce13d423-ed18-4169-8b76-2f671df935de/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-hwe-098-pbs-atc1-prescriptions-monthly-data.zip",
+      "http_status": 200,
+      "method": "GET",
+      "completed_at_utc": "2026-12-30T12:53:55.548639+00:00",
+      "retry_count": 0,
+      "documented_publisher_redirects": [
+        {
+          "status": 301,
+          "from_url": "https://www.aihw.gov.au/getContentAsset/ce13d423-ed18-4169-8b76-2f671df935de/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HWE-098-PBS-ATC1-prescriptions-monthly-data.zip",
+          "to_url": "https://www.aihw.gov.au/getcontentasset/ce13d423-ed18-4169-8b76-2f671df935de/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-hwe-098-pbs-atc1-prescriptions-monthly-data.zip"
+        }
+      ]
+    },
+    {
+      "id": "cc-by-4-legalcode",
+      "filename": "legalcode.html",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "original_receipt_binding": {
+        "record_label": "cc-by-4-legalcode/request-receipt.json",
+        "sha256": "e05dca2d7f410aa0b290bae42ba0abecdb8f9607e0679024125de13f508d7275",
+        "bytes": 1285,
+        "original_retained_unchanged": true
+      },
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "final_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "http_status": 200,
+      "method": "GET",
+      "completed_at_utc": "2026-12-30T12:53:46.051865+00:00",
+      "retry_count": 0,
+      "documented_publisher_redirects": []
+    },
+    {
+      "id": "pbs-report-original",
+      "filename": "Pharmaceutical-Benefits-Scheme-prescriptions-monthly-data.pdf",
+      "bytes": 728982,
+      "sha256": "9d1b43a70aa584a5aea024325165088ac5b4640ed2d1323b870ba113ec454d71",
+      "original_receipt_binding": {
+        "record_label": "pbs-report-original/request-receipt.json",
+        "sha256": "cf8d39440ccab6c339fb417b11db91fbc6d29beb99f2de13a9df0fb57732d108",
+        "bytes": 2350,
+        "original_retained_unchanged": true
+      },
+      "url": "https://www.aihw.gov.au/getContentAsset/1d3bbdb9-f3a4-4627-b43a-a85fd34615d5/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/Pharmaceutical-Benefits-Scheme-prescriptions-monthly-data.pdf?language=en-AU&inline=true",
+      "final_url": "https://www.aihw.gov.au/getcontentasset/1d3bbdb9-f3a4-4627-b43a-a85fd34615d5/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/pharmaceutical-benefits-scheme-prescriptions-monthly-data.pdf?language=en-AU&inline=true",
+      "http_status": 200,
+      "method": "GET",
+      "completed_at_utc": "2026-12-30T12:53:53.613531+00:00",
+      "retry_count": 0,
+      "documented_publisher_redirects": [
+        {
+          "status": 301,
+          "from_url": "https://www.aihw.gov.au/getContentAsset/1d3bbdb9-f3a4-4627-b43a-a85fd34615d5/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/Pharmaceutical-Benefits-Scheme-prescriptions-monthly-data.pdf?language=en-AU&inline=true",
+          "to_url": "https://www.aihw.gov.au/getcontentasset/1d3bbdb9-f3a4-4627-b43a-a85fd34615d5/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/pharmaceutical-benefits-scheme-prescriptions-monthly-data.pdf?language=en-AU&inline=true"
+        }
+      ]
+    },
+    {
+      "id": "atc1-original-workbook-member",
+      "filename": "AIHW-HWE-098-PBS-ATC1-prescriptions-monthly-data.xlsx",
+      "bytes": 45019320,
+      "sha256": "83fab00952344412abccebb65b6a54f7c689d71c215ef0b3eca5932ebeb5f4ab",
+      "original_receipt_binding": {
+        "record_label": "atc1-original-workbook-member/member-receipt.json",
+        "sha256": "301cda4d03da6449fb4e787de811cd1df8ee1ba20d387893f919576356023c11",
+        "bytes": 963,
+        "original_retained_unchanged": true
+      },
+      "parent_archive_sha256": "c789629c09543f9d53d34010e93f64e3d11e662848209e3e91830c2136a12671",
+      "member_name": "AIHW-HWE-098-PBS-ATC1-prescriptions-monthly-data.xlsx",
+      "status": "retained_original_member"
+    }
+  ],
+  "original_receipt_bindings": [
+    {
+      "record_label": "PBS/monthly-activity-handoff-v1.json",
+      "bytes": 35317,
+      "sha256": "c35941d2b57d562b3ddf144abbeee87ccae300ee0ed9b03b650d6675ef370c7c",
+      "original_retained_unchanged": true
+    },
+    {
+      "record_label": "PBS/independent-rights-review-v1.json",
+      "bytes": 12731,
+      "sha256": "f821324d49e7132f9d3c10024758f116b8e6ebccd1dc69b13cd67e2419e436f3",
+      "original_retained_unchanged": true
+    },
+    {
+      "record_label": "PBS/discovery-receipt-v1.json",
+      "bytes": 2982,
+      "sha256": "71c828676d705fc0632800124db1c9a61aa9ed8de99435538c41ff022448a2e4",
+      "original_retained_unchanged": true
+    },
+    {
+      "record_label": "PBS/official-ui-discovery-v1.json",
+      "bytes": 3390,
+      "sha256": "20e7cacb8bdcc82f4d4a5185b1b75d425fef9e735f13566911db4cdf3456543b",
+      "original_retained_unchanged": true
+    },
+    {
+      "record_label": "PBS/zip-container-metadata-v1.json",
+      "bytes": 1060,
+      "sha256": "113261b1dd4cc799ceb625f1df591d1ab088d6adc0b77fd6320c607ca92c8379",
+      "original_retained_unchanged": true
+    },
+    {
+      "record_label": "PBS/contents-metadata.json",
+      "bytes": 2226,
+      "sha256": "bf5e1ce6b318fa7407fa28baa0182e57934184b013568bfbd05c61088480d806",
+      "original_retained_unchanged": true
+    }
+  ],
+  "documented_native_support": {
+    "temporal_unit": "month of prescription supply",
+    "publisher_series_start": "2015-01",
+    "end_month": "not_verified_from_original_data_cells",
+    "target_months": [
+      "2023-12",
+      "2024-10"
+    ],
+    "target_month_presence": "Within the publisher-described historical span; exact original row presence not verified",
+    "native_geography": [
+      "Australia",
+      "state/territory",
+      "Local Government Area"
+    ],
+    "age_support_confirmed_in_contents": [
+      "0-18",
+      "19-64",
+      "65+",
+      "all patients"
+    ],
+    "measures_from_contents": [
+      "PBS/RPBS prescriptions dispensed per resident",
+      "Australian Government spending per resident"
+    ],
+    "classification": "ATC Level1 medicine group",
+    "observations_are_independent_people": false,
+    "dataset_values_parsed": false
+  },
+  "permissions_as_recorded": {
+    "acquisition": {
+      "decision": "permitted_public_original_acquisition_completed",
+      "evidence": "Visible official public download control; exact original GET returned200. AIHW default terms independently reviewed and archived before acquisition."
+    },
+    "research_use": {
+      "decision": "conditional_eligibility_under_CC_BY_4_0; no_admission_decision",
+      "evidence": "AIHW downloadable-material licence, subject to exceptions/separate notices. Contents metadata has no separate licence statement; remaining file-specific notices still require review."
+    },
+    "redistribution": {
+      "decision": "not_authorised_by_this_handoff",
+      "evidence": "No publication action. Confirm original-specific notices, any co-owner attribution and repository publication gate before redistributing."
+    },
+    "licence": "CC BY 4.0 default, subject to source-specific exceptions",
+    "terms_url": "https://www.aihw.gov.au/copyright",
+    "terms_sha256": "04b6d29fe53bdf968aecc08bc407f104e1229a33944ffb0e212ef7ef17915118",
+    "legalcode_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "legalcode_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+    "attribution_unmodified": "Source: Australian Institute of Health and Welfare.",
+    "attribution_modified": "Based on Australian Institute of Health and Welfare material.",
+    "restricted_unit_records": "Not acquired or authorised; public summary download does not confer underlying database access.",
+    "terms_snapshot_semantics": "Exact acquired bytes preserved; current web-page snapshot identity is separate from the27Oct2026 dataset release identity."
+  },
+  "methods_metadata": {
+    "geography": {
+      "levels": [
+        "Australia",
+        "state/territory",
+        "ABS LGA"
+      ],
+      "basis": "Patient major enrolment postcode per month, selected by prescription count, then proportionately allocated to LGA; not pharmacy/provider location.",
+      "vintage": "2021 Census population distribution for postcode correspondence; exact release LGA year/code list unresolved. Release LGA boundaries are applied retrospectively.",
+      "coverage": "Nonresidential/PO box or unallocated postcodes can remain in higher-level totals but not LGAs. Northern Territory LGA undercoverage is explicitly cautioned.",
+      "additivity": "LGA totals need not exhaust state/national totals."
+    },
+    "denominator": {
+      "type": "ABS ERP of area",
+      "jan_jun": "30 June of previous year",
+      "jul_dec": "30 June of same year",
+      "fallback": "most current available ERP until relevant estimate is released",
+      "rolling": "Last-month population is retained for rolling statistics; preserve the publisher measure definition.",
+      "mbs_equivalence": "Does not establish MBS eligible-person denominator or geographic comparability."
+    },
+    "time": {
+      "unit": "month of prescription supply",
+      "start": "January 2015",
+      "end": "latest published month; exact endpoint not stated in inspected methods",
+      "targets": [
+        "December 2023",
+        "October 2024"
+      ],
+      "target_interval_support": "Both within described historical span; original cells not reviewed",
+      "preliminary": "latest three months",
+      "revisions": [
+        "late claims",
+        "claim adjustments/cancellations",
+        "revised populations"
+      ],
+      "separate_earlier_tables": "May 2002 to January 2015"
+    },
+    "suppression": {
+      "confidentiality": "Applied for few patients or dominance by a few pharmacies; exact numeric confidentiality thresholds not supplied.",
+      "volatility": "Area-month suppressed when ERP below 100.",
+      "display": "Chart/age-group series omitted at 30 percent or more suppressed months.",
+      "source_table_gate": "Original suppression codes not inspected. Preserve suppressed/missing/not-applicable/zero distinctions; never reconstruct protected cells."
+    },
+    "limits": [
+      "No consultation modality or MBS item dimension",
+      "No prescribing indication, dose or adherence measure",
+      "Not all medicine supply: private/OTC and most public-hospital inpatient medicines excluded",
+      "Scope/policy breaks include July 2023 Opiate Dependence Treatment change and 2023–24 60-day prescription stages",
+      "Working days, public holidays and nominal prices affect time comparisons"
+    ],
+    "monthly_and_rolling": "Preserve raw monthly and separately labelled rolling3/12-month presentations."
+  },
+  "independent_rights_review": {
+    "review_id": "PBS_METADATA_RIGHTS_20261230_V1",
+    "record_sha256": "f821324d49e7132f9d3c10024758f116b8e6ebccd1dc69b13cd67e2419e436f3",
+    "review_date": "2026-12-30",
+    "reviewed_at_utc": "2026-12-30T12:54:01.276202+00:00",
+    "scope": "Independent metadata-only review; not a full agent-panel admission decision. No original dataset contents reviewed.",
+    "disposition": "public_original_acquisition_permitted_candidate; source_specific_and_scientific_holds_retained",
+    "complete_agent_panel": false,
+    "original_data_cells_reviewed": false,
+    "download_controls_exercised_by_rights_reviewer": false,
+    "exclusions": [
+      "AIHW logo",
+      "Commonwealth Coat of Arms",
+      "trademarks",
+      "third-party material",
+      "material carrying a separate copyright licence"
+    ],
+    "unit_records": {
+      "status": "restricted_not_available",
+      "basis": "Official collection metadata permits public summaries, not unit records. AIHW access under a Public Interest Certificate does not transfer to this project.",
+      "url": "https://www.aihw.gov.au/about-our-data/our-data-collections/pharmaceutical-benefits-scheme"
+    },
+    "chronology": "Review retained its original not-yet-reviewed source-file holds. This handoff separately records subsequent verified original-byte preservation and Contents-only metadata; no analytical-cell review occurred."
+  },
+  "acquisition_route_finding": {
+    "dynamic_resource_list": "Rendered official public controls exposed exact URLs absent from earlier static views.",
+    "atc1_acquired": true,
+    "atc2_download_control_observed": true,
+    "atc2_acquired": false,
+    "atc2_asset_id": "e348a99b-6a60-4743-b3de-dececda9d43b",
+    "access_controls_bypassed": false,
+    "external_outreach": false,
+    "searchright_runtime_executed": false,
+    "native_searchright_receipt_emitted": false
+  },
+  "quality_and_limits": {
+    "verified_metadata": [
+      "Official rendered controls expose the exact asset URL, HWE98 identity and release date.",
+      "Original response Content-Length42910116 matches streamed bytes and SHA256.",
+      "ZIP central directory contains one XLSX; original member byte length and CRC verified during byte-preserving copy.",
+      "Original workbook package declares Contents plus six sheets. Contents metadata confirms national,state/territory and LGA age-series tables.",
+      "All six acquired bodies independently rehashed against their immutable request receipts."
+    ],
+    "not_verified": [
+      "Presence/end-month/completeness of actual month rows",
+      "Source-specific licence notices in data sheets",
+      "Exact LGA vintage and correspondence edition",
+      "Original-cell denominator and suppression representation",
+      "Independent numerical/source-cell agreement",
+      "Deterministic medallion transformations or scientific applicability"
+    ],
+    "no_inference": [
+      "PBS prescriptions do not identify MBS consultation items, video/phone modality, mental-health indication, unique patients, adherence or provider/pharmacy location.",
+      "ERP-based PBS rates do not qualify the MBS eligible-person denominator.",
+      "LGA results need not sum to state/national totals; higher-level totals can include unallocated/PO-box records.",
+      "Monthly public summaries do not identify event-day Jasper effects or causal3G-transition impacts.",
+      "The current workbook and historical2024 release overlap source lineage; do not pool them as independent samples."
+    ],
+    "zip_and_workbook_are_one_source_release": true,
+    "historical_2024": {
+      "url": "https://www.aihw.gov.au/reports/medicines/pbs-prescriptions-over-time/contents/technical-notes",
+      "publication_date": "2024-09-26",
+      "period": "January 2013–December 2023",
+      "supports_oct2024": false,
+      "lineage_overlaps_current": true,
+      "original_cells_unreviewed": true
+    }
+  },
+  "resolved_blockers": [
+    "Exact public download route for current ATC1 monthly PBS source recovered from official rendered controls.",
+    "Original ZIP and inner XLSX are now available with immutable byte identities.",
+    "Native file-format assumption resolved to ZIP/XLSX.",
+    "Current publisher copyright, technical methods and report version are archived with checksums."
+  ],
+  "remaining_blockers": [
+    "MBS December2023/October2024 original item datasets remain unresolved; no unchanged failed ServicesAustralia/data.gov.au request repeated.",
+    "MBS modality,item mapping, State attribution, disclosure and eligible-person linkage remain unchanged.",
+    "PBS native observations, table-specific rights, exact LGA/ERP editions, suppression codes and source cells still require qualification in Actions.",
+    "No new source admission,catalogue revision,scientific acceptance or publication was granted."
+  ],
+  "consuming_track_handoff": [
+    {
+      "track": "TRACK-22-PR-2",
+      "available": "Current PBS monthly original workbook and support metadata",
+      "resolved": "One monthly medication-activity source availability blocker",
+      "remaining": "Native data/rights/denominator/suppression and target-month checks; MBS telehealth requirement remains."
+    },
+    {
+      "track": "TRACK-09-PR-3",
+      "available": "Candidate separate prescription-utilisation context with explicit PBS methods",
+      "resolved": "No MBS gate resolved",
+      "remaining": "Existing MBS State allocation,suppression and eligible-person denominator linkage."
+    },
+    {
+      "track": "TRACK-16-PR-3 / TRACK-21-PR-2",
+      "available": "Original source ready for owning-package format/mapping review",
+      "resolved": "Source bytes available; no real batch entry created",
+      "remaining": "No existing PBS-specific adapter or workflow dispatch was verified; do not feed this XLSX into the MBS contract or report synthetic qualification as execution."
+    },
+    {
+      "track": "TRACK-12 / TRACK-25",
+      "available": "Potential monthly medication context for scientific review",
+      "resolved": "No causal or clinical-effect gate resolved",
+      "remaining": "Regional/time support,measurement harmonisation,scientific design and source-cell evidence."
+    },
+    {
+      "track": "TRACK-15-PR-6",
+      "available": "Exact source/version/terms identities for a future receiving handoff",
+      "resolved": "No catalogue gate resolved",
+      "remaining": "Catalogue integration belongs to existing owner after source admission."
+    }
+  ],
+  "independent_metadata_verification": {
+    "six_http_bodies_and_receipts_match": true,
+    "original_xlsx_member_receipt_matches": true,
+    "independent_review_binding_matches": true,
+    "operation": "Byte lengths, SHA-256 and metadata consistency only; no analytical worksheet parsed."
+  },
+  "execution_handoff": {
+    "owners": [
+      "TRACK-22-PR-2",
+      "TRACK-21-PR-2",
+      "TRACK-15-PR-6"
+    ],
+    "environment": "Existing trusted GitHub Actions route after source and mapping review.",
+    "analytical_command": null,
+    "reason": "No qualified PBS-specific native mapping/Actions input was established in this acquisition-only task. Preserve original files and use the existing owning-track workflow after review; do not create a parallel engine.",
+    "next_requirements": [
+      "Review original file notices and exact table definitions in trusted Actions.",
+      "Confirm actual2023-12 and2024-10 native rows and month-of-supply semantics.",
+      "Verify LGA/ERP correspondence,age groups, suppression codes and independent source cells.",
+      "Register only after separate source admission and catalogue receiving decisions."
+    ],
+    "new_orchestration_or_catalogue": false
+  },
+  "retention": {
+    "original_archive_durably_saved_privately": "reported_by_integrator",
+    "private_retention_identifier_included": false,
+    "public_raw_mirror_created": false
+  }
+}
