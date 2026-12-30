@@ -1,0 +1,659 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "targeted non-systematic preparation refresh; no protocol change",
+  "searches": [
+    {
+      "id": "P20261230-01",
+      "database": "PubMed",
+      "query": "(Australia[Title/Abstract] OR Australian[Title/Abstract]) AND (telehealth[Title/Abstract] OR \"digital inclusion\"[Title/Abstract]) AND (geograph*[Title/Abstract] OR disadvantage[Title/Abstract] OR access[Title/Abstract])",
+      "query_translation": "(\"Australia\"[Title/Abstract] OR \"Australian\"[Title/Abstract]) AND (\"telehealth\"[Title/Abstract] OR \"digital inclusion\"[Title/Abstract]) AND (\"geograph*\"[Title/Abstract] OR \"disadvantage\"[Title/Abstract] OR \"access\"[Title/Abstract])",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "sort": "relevance",
+      "publication_date_to": "2026/12/30",
+      "offset": 0,
+      "requested_count": 10,
+      "total_count": 592,
+      "returned_count": 10,
+      "has_more": true,
+      "next_offset": 10,
+      "warnings": [],
+      "screening_depth": "title and returned abstract; not a full-text review",
+      "truncated_fields": [
+        "articles.37859576.keywords",
+        "articles.28893419.mesh_terms",
+        "articles.25705727.mesh_terms",
+        "articles.34843383.authors",
+        "articles.34843383.mesh_terms",
+        "articles.36479376.authors",
+        "articles.36479376.keywords",
+        "articles.34726995.authors",
+        "articles.34726995.mesh_terms",
+        "articles.34726995.keywords",
+        "articles.32363572.authors",
+        "articles.32363572.mesh_terms",
+        "articles.32363572.keywords",
+        "articles.33609927.mesh_terms",
+        "articles.33609927.keywords",
+        "articles.33225540.mesh_terms",
+        "articles.33225540.keywords",
+        "articles.35954757.authors",
+        "articles.35954757.mesh_terms",
+        "articles.35954757.keywords"
+      ],
+      "records": [
+        {
+          "pmid": "37859576",
+          "doi": "10.1111/jocn.16898",
+          "title": "Nurse practitioner led telehealth services: A scoping review.",
+          "publication_date": "2024 Mar",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37859576/",
+          "citation": "Julia Charalambous, Olivia Hollingdrake, Jane Currie. Nurse practitioner led telehealth services: A scoping review. Journal of clinical nursing. 2024 Mar;33(3):839-858. doi:10.1111/jocn.16898. PMID:37859576.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "28893419",
+          "doi": "10.1016/j.kint.2017.06.032",
+          "title": "Telenephrology: current perspectives and future directions.",
+          "publication_date": "2017 Dec",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28893419/",
+          "citation": "Rajeev Rohatgi, Michael J Ross, Sandawana W Majoni. Telenephrology: current perspectives and future directions. Kidney international. 2017 Dec;92(6):1328-1333. doi:10.1016/j.kint.2017.06.032. PMID:28893419.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "25705727",
+          "doi": null,
+          "title": "Telehealth: the general practice perspective.",
+          "publication_date": "2014 Dec",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25705727/",
+          "citation": "Ewen McPhee. Telehealth: the general practice perspective. Australian family physician. 2014 Dec;43(12):826-7. PMID:25705727.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "34843383",
+          "doi": "10.7326/M21-2388",
+          "title": "Comparing Video-Based, Telehealth-Delivered Exercise and Weight Loss Programs With Online Education on Outcomes of Knee Osteoarthritis : A Randomized Trial.",
+          "publication_date": "2022 Feb",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34843383/",
+          "citation": "Kim L Bennell, Belinda J Lawford, Catherine Keating, et al. Comparing Video-Based, Telehealth-Delivered Exercise and Weight Loss Programs With Online Education on Outcomes of Knee Osteoarthritis : A Randomized Trial. Annals of internal medicine. 2022 Feb;175(2):198-209. doi:10.7326/M21-2388. PMID:34843383.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "36479376",
+          "doi": "10.1089/whr.2022.0051",
+          "title": "Unmet Needs in Endometriosis: Lessons from COVID-19.",
+          "publication_date": "2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36479376/",
+          "citation": "Niamh Waters, Louis Taffs, Jennifer L Marino, et al. Unmet Needs in Endometriosis: Lessons from COVID-19. Women's health reports (New Rochelle, N.Y.). 2022;3(1):937-943. doi:10.1089/whr.2022.0051. PMID:36479376.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "34726995",
+          "doi": "10.1177/1357633X211041859",
+          "title": "Optimising specialist geriatric medicine services by telehealth.",
+          "publication_date": "2021 Dec",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34726995/",
+          "citation": "Helen M Haydon, Liam J Caffery, Centaine L Snoswell, et al. Optimising specialist geriatric medicine services by telehealth. Journal of telemedicine and telecare. 2021 Dec;27(10):674-679. doi:10.1177/1357633X211041859. PMID:34726995.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "32363572",
+          "doi": "10.1111/ajd.13301",
+          "title": "Practice guidelines for teledermatology in Australia.",
+          "publication_date": "2020 Aug",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32363572/",
+          "citation": "Lisa M Abbott, Robert Miller, Monika Janda, et al. Practice guidelines for teledermatology in Australia. The Australasian journal of dermatology. 2020 Aug;61(3):e293-e302. doi:10.1111/ajd.13301. PMID:32363572.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "33609927",
+          "doi": "10.1016/j.ijmedinf.2021.104408",
+          "title": "Digital health technology for Indigenous older adults: A scoping review.",
+          "publication_date": "2021 Apr",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33609927/",
+          "citation": "Mohamed-Amine Choukou, Ali Maddahi, Anna Polyvyana, et al. Digital health technology for Indigenous older adults: A scoping review. International journal of medical informatics. 2021 Apr;148:104408. doi:10.1016/j.ijmedinf.2021.104408. PMID:33609927.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "33225540",
+          "doi": "10.1111/jir.12796",
+          "title": "A socio-emotional analysis of technology use by people with intellectual disabilities.",
+          "publication_date": "2021 Feb",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33225540/",
+          "citation": "J Setchell, T Barlott, M Torres. A socio-emotional analysis of technology use by people with intellectual disabilities. Journal of intellectual disability research : JIDR. 2021 Feb;65(2):149-161. doi:10.1111/jir.12796. PMID:33225540.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "35954757",
+          "doi": "10.3390/ijerph19159403",
+          "title": "A Teledentistry Pilot Study on Patient-Initiated Care.",
+          "publication_date": "2022 Jul 31",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35954757/",
+          "citation": "Clare Lin, Nuno Goncalves, Ben Scully, et al. A Teledentistry Pilot Study on Patient-Initiated Care. International journal of environmental research and public health. 2022 Jul 31;19(15):9403. doi:10.3390/ijerph19159403. PMID:35954757.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        }
+      ]
+    },
+    {
+      "id": "P20261230-02",
+      "database": "PubMed",
+      "query": "(\"value of information\"[Title/Abstract]) AND (health[Title/Abstract] OR \"cost effectiveness\"[Title/Abstract]) AND (sampling[Title/Abstract] OR guidance[Title/Abstract])",
+      "query_translation": "\"value of information\"[Title/Abstract] AND (\"health\"[Title/Abstract] OR \"cost effectiveness\"[Title/Abstract]) AND (\"sampling\"[Title/Abstract] OR \"guidance\"[Title/Abstract])",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "sort": "relevance",
+      "publication_date_to": "2026/12/30",
+      "offset": 0,
+      "requested_count": 10,
+      "total_count": 65,
+      "returned_count": 10,
+      "has_more": true,
+      "next_offset": 10,
+      "warnings": [],
+      "screening_depth": "title and returned abstract; not a full-text review",
+      "truncated_fields": [
+        "articles.15209935.mesh_terms",
+        "articles.26633433.mesh_terms",
+        "articles.26633433.keywords",
+        "articles.25204721.mesh_terms",
+        "articles.34137291.mesh_terms",
+        "articles.34137291.keywords",
+        "articles.32845233.mesh_terms",
+        "articles.32845233.keywords",
+        "articles.28933003.authors",
+        "articles.28933003.mesh_terms",
+        "articles.35034542.mesh_terms",
+        "articles.35034542.keywords",
+        "articles.25816821.mesh_terms",
+        "articles.17409362.mesh_terms"
+      ],
+      "records": [
+        {
+          "pmid": "15209935",
+          "doi": "10.1111/j.0272-4332.2004.00464.x",
+          "title": "Value of information analysis in environmental health risk management decisions: past, present, and future.",
+          "publication_date": "2004 Jun",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15209935/",
+          "citation": "Fumie Yokota, Kimberly M Thompson. Value of information analysis in environmental health risk management decisions: past, present, and future. Risk analysis : an official publication of the Society for Risk Analysis. 2004 Jun;24(3):635-50. doi:10.1111/j.0272-4332.2004.00464.x. PMID:15209935.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "26633433",
+          "doi": "10.3390/ijerph121214960",
+          "title": "Indoor Air Contamination from Hazardous Waste Sites: Improving the Evidence Base for Decision-Making.",
+          "publication_date": "2015 Nov 27",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26633433/",
+          "citation": "Jill Johnston, Jacqueline MacDonald Gibson. Indoor Air Contamination from Hazardous Waste Sites: Improving the Evidence Base for Decision-Making. International journal of environmental research and public health. 2015 Nov 27;12(12):15040-57. doi:10.3390/ijerph121214960. PMID:26633433.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "32165869",
+          "doi": "10.1080/01621459.2018.1562932",
+          "title": "Value of Information: Sensitivity Analysis and Research Design in Bayesian Evidence Synthesis.",
+          "publication_date": "2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32165869/",
+          "citation": "Christopher Jackson, Anne Presanis, Stefano Conti, et al. Value of Information: Sensitivity Analysis and Research Design in Bayesian Evidence Synthesis. Journal of the American Statistical Association. 2019;114(528):1436-1449. doi:10.1080/01621459.2018.1562932. PMID:32165869.",
+          "decision": "Include original Bayesian evidence-synthesis and research-design method; Study03."
+        },
+        {
+          "pmid": "25204721",
+          "doi": "10.1002/hec.3103",
+          "title": "Valuing Trial Designs from a Pharmaceutical Perspective Using Value-Based Pricing.",
+          "publication_date": "2015 Nov",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25204721/",
+          "citation": "Penny Breeze, Alan Brennan. Valuing Trial Designs from a Pharmaceutical Perspective Using Value-Based Pricing. Health economics. 2015 Nov;24(11):1468-82. doi:10.1002/hec.3103. PMID:25204721.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "34137291",
+          "doi": "10.1177/23800844211020272",
+          "title": "Prioritizing Research Informing Antibiotic Prophylaxis Guidelines for Knee Arthroplasty Patients.",
+          "publication_date": "2022 Jul",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34137291/",
+          "citation": "K M Kuntz, F Alarid-Escudero, M F Swiontkowski, et al. Prioritizing Research Informing Antibiotic Prophylaxis Guidelines for Knee Arthroplasty Patients. JDR clinical and translational research. 2022 Jul;7(3):298-306. doi:10.1177/23800844211020272. PMID:34137291.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "32845233",
+          "doi": "10.1177/0272989X20944875",
+          "title": "Optimal Allocation of Research Funds under a Budget Constraint.",
+          "publication_date": "2020 Aug",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32845233/",
+          "citation": "Michael Fairley, Lauren E Cipriano, Jeremy D Goldhaber-Fiebert. Optimal Allocation of Research Funds under a Budget Constraint. Medical decision making : an international journal of the Society for Medical Decision Making. 2020 Aug;40(6):797-814. doi:10.1177/0272989X20944875. PMID:32845233.",
+          "decision": "Include research-fund allocation method; a defined budget and design costs are required, Study03."
+        },
+        {
+          "pmid": "28933003",
+          "doi": "10.1007/s40273-017-0572-7",
+          "title": "Research Costs Investigated: A Study Into the Budgets of Dutch Publicly Funded Drug-Related Research.",
+          "publication_date": "2018 Jan",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28933003/",
+          "citation": "Thea van Asselt, Bram Ramaekers, Isaac Corro Ramos, et al. Research Costs Investigated: A Study Into the Budgets of Dutch Publicly Funded Drug-Related Research. PharmacoEconomics. 2018 Jan;36(1):105-113. doi:10.1007/s40273-017-0572-7. PMID:28933003.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "35034542",
+          "doi": "10.1177/0272989X211073098",
+          "title": "Calculating Expected Value of Sample Information Adjusting for Imperfect Implementation.",
+          "publication_date": "2022 Jul",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35034542/",
+          "citation": "Anna Heath. Calculating Expected Value of Sample Information Adjusting for Imperfect Implementation. Medical decision making : an international journal of the Society for Medical Decision Making. 2022 Jul;42(5):626-636. doi:10.1177/0272989X211073098. PMID:35034542.",
+          "decision": "Include EVSI method with implementation constraints; Study03."
+        },
+        {
+          "pmid": "25816821",
+          "doi": "10.1017/S0266462314000701",
+          "title": "Use of value of information in UK health technology assessments.",
+          "publication_date": "2014 Dec",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25816821/",
+          "citation": "Syed Mohiuddin, Elisabeth Fenwick, Katherine Payne. Use of value of information in UK health technology assessments. International journal of technology assessment in health care. 2014 Dec;30(6):553-70. doi:10.1017/S0266462314000701. PMID:25816821.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "17409362",
+          "doi": "10.1177/0272989X06297393",
+          "title": "Value of information on preference heterogeneity and individualized care.",
+          "publication_date": "2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17409362/",
+          "citation": "Anirban Basu, David Meltzer. Value of information on preference heterogeneity and individualized care. Medical decision making : an international journal of the Society for Medical Decision Making. 2007;27(2):112-27. doi:10.1177/0272989X06297393. PMID:17409362.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        }
+      ]
+    },
+    {
+      "id": "P20261230-03",
+      "database": "PubMed",
+      "query": "(Australia[Title/Abstract] OR Queensland[Title/Abstract]) AND (cyclone[Title/Abstract] OR \"3G\"[Title/Abstract]) AND (telehealth[Title/Abstract] OR access[Title/Abstract] OR communication*[Title/Abstract])",
+      "query_translation": "(\"Australia\"[Title/Abstract] OR \"Queensland\"[Title/Abstract]) AND (\"cyclone\"[Title/Abstract] OR \"3G\"[Title/Abstract]) AND (\"telehealth\"[Title/Abstract] OR \"access\"[Title/Abstract] OR \"communication*\"[Title/Abstract])",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "sort": "relevance",
+      "publication_date_to": "2026/12/30",
+      "offset": 0,
+      "requested_count": 10,
+      "total_count": 4,
+      "returned_count": 4,
+      "has_more": false,
+      "next_offset": null,
+      "warnings": [],
+      "screening_depth": "title and returned abstract; not a full-text review",
+      "truncated_fields": [
+        "articles.26381104.authors",
+        "articles.26381104.keywords",
+        "articles.25544290.authors",
+        "articles.25544290.mesh_terms",
+        "articles.36691688.authors",
+        "articles.36691688.mesh_terms",
+        "articles.40188421.authors",
+        "articles.40188421.mesh_terms",
+        "articles.40188421.keywords"
+      ],
+      "records": [
+        {
+          "pmid": "26381104",
+          "doi": "10.2196/mhealth.4666",
+          "title": "Home Telehealth Video Conferencing: Perceptions and Performance.",
+          "publication_date": "2015 Sep 17",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26381104/",
+          "citation": "Alan Taylor, Greg Morris, Joanne Pech, et al. Home Telehealth Video Conferencing: Perceptions and Performance. JMIR mHealth and uHealth. 2015 Sep 17;3(3):e90. doi:10.2196/mhealth.4666. PMID:26381104.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "25544290",
+          "doi": "10.1017/S1049023X1400137X",
+          "title": "Analyzing the impact of severe tropical cyclone Yasi on public health infrastructure and the management of noncommunicable diseases.",
+          "publication_date": "2015 Feb",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25544290/",
+          "citation": "Benjamin J Ryan, Richard C Franklin, Frederick M Burkle, et al. Analyzing the impact of severe tropical cyclone Yasi on public health infrastructure and the management of noncommunicable diseases. Prehospital and disaster medicine. 2015 Feb;30(1):28-37. doi:10.1017/S1049023X1400137X. PMID:25544290.",
+          "decision": "Include Australian cyclone health-infrastructure case; Study05 rationale only, no Jasper parameter transfer."
+        },
+        {
+          "pmid": "36691688",
+          "doi": "10.1017/S1049023X23000092",
+          "title": "Opportunistic Mental Health Screening: Is there a Role Following a Disaster? Lessons from the 2010-2011 Queensland (Australia) Floods and Cyclones.",
+          "publication_date": "2023 Apr",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36691688/",
+          "citation": "David Crompton, Peter Kohleis, Jane Shakespeare-Finch, et al. Opportunistic Mental Health Screening: Is there a Role Following a Disaster? Lessons from the 2010-2011 Queensland (Australia) Floods and Cyclones. Prehospital and disaster medicine. 2023 Apr;38(2):223-231. doi:10.1017/S1049023X23000092. PMID:36691688.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "40188421",
+          "doi": "10.5694/mja2.52616",
+          "title": "The 2024 report of the MJA-Lancet Countdown on health and climate change: Australia emerging as a hotspot for litigation.",
+          "publication_date": "2025 Apr 07",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40188421/",
+          "citation": "Paul J Beggs, Alistair J Woodward, Stefan Trueck, et al. The 2024 report of the MJA-Lancet Countdown on health and climate change: Australia emerging as a hotspot for litigation. The Medical journal of Australia. 2025 Apr 07;222(6):272-296. doi:10.5694/mja2.52616. PMID:40188421.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        }
+      ]
+    },
+    {
+      "id": "P20261230-04",
+      "database": "PubMed",
+      "query": "(\"distributional cost effectiveness\"[Title/Abstract] OR \"distributional cost-effectiveness\"[Title/Abstract])",
+      "query_translation": "\"distributional cost-effectiveness\"[Title/Abstract]\"",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "sort": "relevance",
+      "publication_date_to": "2026/12/30",
+      "offset": 0,
+      "requested_count": 10,
+      "total_count": 108,
+      "returned_count": 10,
+      "has_more": true,
+      "next_offset": 10,
+      "warnings": [],
+      "screening_depth": "title and returned abstract; not a full-text review",
+      "truncated_fields": [
+        "articles.25908564.mesh_terms",
+        "articles.25908564.keywords",
+        "articles.35941004.authors",
+        "articles.31104729.authors",
+        "articles.31104729.mesh_terms",
+        "articles.31104729.keywords",
+        "articles.33431145.authors",
+        "articles.33431145.mesh_terms",
+        "articles.36612824.mesh_terms",
+        "articles.32608317.authors",
+        "articles.32608317.mesh_terms",
+        "articles.34189877.keywords",
+        "articles.29309581.authors",
+        "articles.29309581.mesh_terms",
+        "articles.32361730.mesh_terms",
+        "articles.32361730.keywords"
+      ],
+      "records": [
+        {
+          "pmid": "25908564",
+          "doi": "10.1177/0272989X15583266",
+          "title": "Distributional Cost-Effectiveness Analysis: A Tutorial.",
+          "publication_date": "2016 Jan",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25908564/",
+          "citation": "Miqdad Asaria, Susan Griffin, Richard Cookson. Distributional Cost-Effectiveness Analysis: A Tutorial. Medical decision making : an international journal of the Society for Medical Decision Making. 2016 Jan;36(1):8-19. doi:10.1177/0272989X15583266. PMID:25908564.",
+          "decision": "Include original DCEA tutorial; Study07."
+        },
+        {
+          "pmid": "35941004",
+          "doi": "10.1016/j.jval.2022.06.011",
+          "title": "Distributional Cost-Effectiveness Analysis of Health Technologies: Data Requirements and Challenges.",
+          "publication_date": "2023 Jan",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35941004/",
+          "citation": "Aurelie Meunier, Louise Longworth, Stacey Kowal, et al. Distributional Cost-Effectiveness Analysis of Health Technologies: Data Requirements and Challenges. Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research. 2023 Jan;26(1):60-63. doi:10.1016/j.jval.2022.06.011. PMID:35941004.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "31104729",
+          "doi": "10.1016/j.jval.2019.03.006",
+          "title": "Aggregate Distributional Cost-Effectiveness Analysis of Health Technologies.",
+          "publication_date": "2019 May",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31104729/",
+          "citation": "James Love-Koh, Richard Cookson, Nils Gutacker, et al. Aggregate Distributional Cost-Effectiveness Analysis of Health Technologies. Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research. 2019 May;22(5):518-526. doi:10.1016/j.jval.2019.03.006. PMID:31104729.",
+          "decision": "Include aggregate DCEA method with explicit distributional inputs; Study07."
+        },
+        {
+          "pmid": "33431145",
+          "doi": "10.1016/j.jval.2020.10.001",
+          "title": "Distributional Cost-Effectiveness Analysis Comes of Age.",
+          "publication_date": "2021 Jan",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33431145/",
+          "citation": "Richard Cookson, Susan Griffin, Ole F Norheim, et al. Distributional Cost-Effectiveness Analysis Comes of Age. Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research. 2021 Jan;24(1):118-120. doi:10.1016/j.jval.2020.10.001. PMID:33431145.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "36612824",
+          "doi": "10.3390/ijerph20010505",
+          "title": "Challenges and Limitations in Distributional Cost-Effectiveness Analysis: A Systematic Literature Review.",
+          "publication_date": "2022 Dec 28",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36612824/",
+          "citation": "Dirk Steijger, Chandrima Chatterjee, Wim Groot, et al. Challenges and Limitations in Distributional Cost-Effectiveness Analysis: A Systematic Literature Review. International journal of environmental research and public health. 2022 Dec 28;20(1):505. doi:10.3390/ijerph20010505. PMID:36612824.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "32608317",
+          "doi": "10.1177/0272989X20935883",
+          "title": "Impact of Socioeconomic Differences on Distributional Cost-effectiveness Analysis.",
+          "publication_date": "2020 Jul",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32608317/",
+          "citation": "Fan Yang, Colin Angus, Ana Duarte, et al. Impact of Socioeconomic Differences on Distributional Cost-effectiveness Analysis. Medical decision making : an international journal of the Society for Medical Decision Making. 2020 Jul;40(5):606-618. doi:10.1177/0272989X20935883. PMID:32608317.",
+          "decision": "Include primary DCEA scenario comparison; Study07."
+        },
+        {
+          "pmid": "37247418",
+          "doi": "10.7326/M23-1145",
+          "title": "Distributional Cost-Effectiveness: Putting Money Where Your Mouth Is on Health Equity.",
+          "publication_date": "2023 Jun",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37247418/",
+          "citation": "Richard Cookson. Distributional Cost-Effectiveness: Putting Money Where Your Mouth Is on Health Equity. Annals of internal medicine. 2023 Jun;176(6):866-867. doi:10.7326/M23-1145. PMID:37247418.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "34189877",
+          "doi": "10.1108/JHOM-07-2020-0275",
+          "title": "Equity-informative methods of health services research.",
+          "publication_date": "2021 Jul 02",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34189877/",
+          "citation": "Richard Cookson, Matthew Robson, Ieva Skarda, et al. Equity-informative methods of health services research. Journal of health organization and management. 2021 Jul 02;ahead-of-print(ahead-of-print):10.1108/JHOM-07-2020-0275. doi:10.1108/JHOM-07-2020-0275. PMID:34189877.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "29309581",
+          "doi": "10.1093/heapol/czx175",
+          "title": "Distributional cost-effectiveness analysis in low- and middle-income countries: illustrative example of rotavirus vaccination in Ethiopia.",
+          "publication_date": "2018 Apr 01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29309581/",
+          "citation": "Bryony R Dawkins, Andrew J Mirelman, Miqdad Asaria, et al. Distributional cost-effectiveness analysis in low- and middle-income countries: illustrative example of rotavirus vaccination in Ethiopia. Health policy and planning. 2018 Apr 01;33(3):456-463. doi:10.1093/heapol/czx175. PMID:29309581.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "32361730",
+          "doi": "10.1093/heapol/czaa015",
+          "title": "Distributional impact of the Malawian Essential Health Package.",
+          "publication_date": "2020 Jul 01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32361730/",
+          "citation": "Matthias Arnold, Dominic Nkhoma, Susan Griffin. Distributional impact of the Malawian Essential Health Package. Health policy and planning. 2020 Jul 01;35(6):646-656. doi:10.1093/heapol/czaa015. PMID:32361730.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        }
+      ]
+    },
+    {
+      "id": "P20261230-05",
+      "database": "PubMed",
+      "query": "(Australia[Title/Abstract] OR Australian[Title/Abstract]) AND telehealth[Title/Abstract] AND (spatial[Title/Abstract] OR SA3[Title/Abstract] OR socioeconomic[Title/Abstract])",
+      "query_translation": "(\"Australia\"[Title/Abstract] OR \"Australian\"[Title/Abstract]) AND \"telehealth\"[Title/Abstract] AND (\"spatial\"[Title/Abstract] OR \"SA3\"[Title/Abstract] OR \"socioeconomic\"[Title/Abstract])",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "sort": "publication_date",
+      "publication_date_to": "2026/12/30",
+      "offset": 0,
+      "requested_count": 10,
+      "total_count": 40,
+      "returned_count": 10,
+      "has_more": true,
+      "next_offset": 10,
+      "warnings": [],
+      "screening_depth": "title and returned abstract; not a full-text review",
+      "truncated_fields": [
+        "articles.42856658.authors",
+        "articles.40738688.authors"
+      ],
+      "records": [
+        {
+          "pmid": "43198991",
+          "doi": "10.1071/AH26017",
+          "title": "Sustaining integrated primary healthcare at scale: service adaptation in a large proximity-based health precinct.",
+          "publication_date": "2027 Feb 04",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43198991/",
+          "citation": "Shauna Fjaagesund, Evan Jones, Amr Kehila, et al. Sustaining integrated primary healthcare at scale: service adaptation in a large proximity-based health precinct. Australian health review : a publication of the Australian Hospital Association. 2027 Feb 04;51(1):AH26017. doi:10.1071/AH26017. PMID:43198991.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "43010739",
+          "doi": "10.1002/pri.70379",
+          "title": "Physiotherapy and Exercise-Based Rehabilitation for Mental Health: A Two-Decade Bibliometric Analysis of Global Trends, Thematic Evolution, and the Socioeconomic Vulnerability Gap (2006-2025).",
+          "publication_date": "2027 Jan",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43010739/",
+          "citation": "Kong Deyu, Huang Minghao. Physiotherapy and Exercise-Based Rehabilitation for Mental Health: A Two-Decade Bibliometric Analysis of Global Trends, Thematic Evolution, and the Socioeconomic Vulnerability Gap (2006-2025). Physiotherapy research international : the journal for researchers and clinicians in physical therapy. 2027 Jan;32(1):e70379. doi:10.1002/pri.70379. PMID:43010739.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "42830714",
+          "doi": "10.1111/ajr.70248",
+          "title": "The Impact of Telepsychiatry on Spatial Equity of Medicare-Reimbursed Private Psychiatric Service Utilisation Across States and Territories in Australia (2005-2023): A Time Series Analysis.",
+          "publication_date": "2026 Oct",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42830714/",
+          "citation": "Luke Sy-Cherng Woon, Tarun Bastiampillai, David Smith, et al. The Impact of Telepsychiatry on Spatial Equity of Medicare-Reimbursed Private Psychiatric Service Utilisation Across States and Territories in Australia (2005-2023): A Time Series Analysis. The Australian journal of rural health. 2026 Oct;34(5):e70248. doi:10.1111/ajr.70248. PMID:42830714.",
+          "decision": "Include additional Australian spatial telepsychiatry comparator; state-level support only, Studies01/06."
+        },
+        {
+          "pmid": "42856658",
+          "doi": "10.1016/j.lanwpc.2026.101987",
+          "title": "Optimising a digital parent-based intervention to improve adolescent health risk behaviours in families living in socio-economically disadvantaged communities: findings from the Health4Life Parents & Teens factorial randomised trial.",
+          "publication_date": "2026 Sep",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42856658/",
+          "citation": "Katrina E Champion, Lily Davidson, Matthew Sunderland, et al. Optimising a digital parent-based intervention to improve adolescent health risk behaviours in families living in socio-economically disadvantaged communities: findings from the Health4Life Parents & Teens factorial randomised trial. The Lancet regional health. Western Pacific. 2026 Sep;74:101987. doi:10.1016/j.lanwpc.2026.101987. PMID:42856658.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "42492057",
+          "doi": "10.2196/89927",
+          "title": "Multidisciplinary Telehealth for Pediatric Developmental and Mental Health Care in Rural and Remote Australia: Interview Study Among Caregivers and Service Providers.",
+          "publication_date": "2026 Jul 23",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42492057/",
+          "citation": "Leda Sivak, Marcel Zimmet, Blake Dear, et al. Multidisciplinary Telehealth for Pediatric Developmental and Mental Health Care in Rural and Remote Australia: Interview Study Among Caregivers and Service Providers. JMIR pediatrics and parenting. 2026 Jul 23;9:e89927. doi:10.2196/89927. PMID:42492057.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "42129716",
+          "doi": "10.1186/s12889-026-27579-8",
+          "title": "The impact of telehealth services on healthcare access in rural areas.",
+          "publication_date": "2026 May 13",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42129716/",
+          "citation": "Mohamud Mohamed Farah. The impact of telehealth services on healthcare access in rural areas. BMC public health. 2026 May 13;26(1):2177. doi:10.1186/s12889-026-27579-8. PMID:42129716.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "41872774",
+          "doi": "10.1186/s12873-026-01548-1",
+          "title": "New and emerging drivers of ambulance demand.",
+          "publication_date": "2026 Mar 23",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41872774/",
+          "citation": "Liam Hemingway, Andrew Forbes, Tegwyn McManamny, et al. New and emerging drivers of ambulance demand. BMC emergency medicine. 2026 Mar 23;26(1):129. doi:10.1186/s12873-026-01548-1. PMID:41872774.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "42948877",
+          "doi": "10.1177/17455057261502030",
+          "title": "Travel time modelling of access to surgical abortion services in Australia: A nationwide spatial analysis of distance, geographic, and socio-economic inequities.",
+          "publication_date": "2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42948877/",
+          "citation": "Sarah M Wood, Anna Noonan, Neil T Coffee, et al. Travel time modelling of access to surgical abortion services in Australia: A nationwide spatial analysis of distance, geographic, and socio-economic inequities. Women's health (London, England). 2026;22:17455057261502030. doi:10.1177/17455057261502030. PMID:42948877.",
+          "decision": "Include already-screened travel-time comparator; Study02, abstract only."
+        },
+        {
+          "pmid": "40738688",
+          "doi": "10.3399/BJGPO.2025.0011",
+          "title": "Uptake of video telehealth in general practice: an Australian whole-of-population analysis.",
+          "publication_date": "2025 Dec",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40738688/",
+          "citation": "Danielle C Butler, Hsei Di Law, Christine Phillips, et al. Uptake of video telehealth in general practice: an Australian whole-of-population analysis. BJGP open. 2025 Dec;9(4):BJGPO.2025.0011. doi:10.3399/BJGPO.2025.0011. PMID:40738688.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        },
+        {
+          "pmid": "41329946",
+          "doi": "10.2196/67460",
+          "title": "Digital Health for Australia: Bridging the Rural, Regional, and Remote Health Gap.",
+          "publication_date": "2025 Dec 02",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41329946/",
+          "citation": "Shakeel Mahmood, M Mamun Huda, Kedir Yimam Ahmed, et al. Digital Health for Australia: Bridging the Rural, Regional, and Remote Health Gap. Interactive journal of medical research. 2025 Dec 02;14:e67460. doi:10.2196/67460. PMID:41329946.",
+          "decision": "Exclude from this addendum: adjacent setting, intervention, review or perspective; no additional evidence on selected geographical support or method question."
+        }
+      ]
+    },
+    {
+      "id": "P20261230-06",
+      "database": "PubMed",
+      "query": "\"Cyclone Yasi\"[Title/Abstract] AND (interview*[Title/Abstract] OR survey[Title/Abstract])",
+      "query_translation": "\"Cyclone Yasi\"[Title/Abstract] AND (\"interview*\"[Title/Abstract] OR \"survey\"[Title/Abstract])",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "sort": "relevance",
+      "publication_date_to": "2026/12/30",
+      "offset": 0,
+      "requested_count": 10,
+      "total_count": 5,
+      "returned_count": 5,
+      "has_more": false,
+      "next_offset": null,
+      "warnings": [],
+      "screening_depth": "title and returned abstract; not a full-text review",
+      "truncated_fields": [
+        "articles.23534527.mesh_terms",
+        "articles.26463532.mesh_terms",
+        "articles.24434053.mesh_terms"
+      ],
+      "records": [
+        {
+          "pmid": "23534527",
+          "doi": "10.1017/S1049023X13000204",
+          "title": "Preparedness for and impact of tropical cyclone Yasi in North Queensland, Australia.",
+          "publication_date": "2013 Jun",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23534527/",
+          "citation": "Kim Usher, Petra Buettner, Caryn West, et al. Preparedness for and impact of tropical cyclone Yasi in North Queensland, Australia. Prehospital and disaster medicine. 2013 Jun;28(3):272-8. doi:10.1017/S1049023X13000204. PMID:23534527.",
+          "decision": "Exclude from this preparation: psychosocial/ecological mechanism outside the specified service-network contrast."
+        },
+        {
+          "pmid": "25963265",
+          "doi": "10.1007/s12038-015-9516-6",
+          "title": "Declines of seagrasses in a tropical harbour, North Queensland, Australia, are not the result of a single event.",
+          "publication_date": "2015 Jun",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25963265/",
+          "citation": "Skye McKENNA, Jessie Jarvis, Tonia Sankey, et al. Declines of seagrasses in a tropical harbour, North Queensland, Australia, are not the result of a single event. Journal of biosciences. 2015 Jun;40(2):389-98. doi:10.1007/s12038-015-9516-6. PMID:25963265.",
+          "decision": "Exclude from this preparation: psychosocial/ecological mechanism outside the specified service-network contrast."
+        },
+        {
+          "pmid": "25859689",
+          "doi": "10.1017/dmp.2014.118",
+          "title": "Perceptions of the utility and acceptability of an emergency child minding service for health staff.",
+          "publication_date": "2014 Dec",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25859689/",
+          "citation": "Jenine Lawlor, Richard C Franklin, Peter Aitken, et al. Perceptions of the utility and acceptability of an emergency child minding service for health staff. Disaster medicine and public health preparedness. 2014 Dec;8(6):485-8. doi:10.1017/dmp.2014.118. PMID:25859689.",
+          "decision": "Include primary health-service continuity study after Yasi; contextual feasibility only, no Jasper network or outcome estimate."
+        },
+        {
+          "pmid": "26463532",
+          "doi": "10.1016/j.ssresearch.2015.06.017",
+          "title": "Assessing the effect of the Queensland \"Summer of Disasters\" on perceptions of collective efficacy.",
+          "publication_date": "2015 Nov",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26463532/",
+          "citation": "Suzanna Fay-Ramirez, Emma Antrobus, Alex R Piquero. Assessing the effect of the Queensland \"Summer of Disasters\" on perceptions of collective efficacy. Social science research. 2015 Nov;54:21-35. doi:10.1016/j.ssresearch.2015.06.017. PMID:26463532.",
+          "decision": "Exclude from this preparation: psychosocial/ecological mechanism outside the specified service-network contrast."
+        },
+        {
+          "pmid": "24434053",
+          "doi": "10.3402/qhw.v9.19821",
+          "title": "\"Out of our control\": living through Cyclone Yasi.",
+          "publication_date": "2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24434053/",
+          "citation": "Cindy Woods, Caryn West, Petra Buettner, et al. \"Out of our control\": living through Cyclone Yasi. International journal of qualitative studies on health and well-being. 2014;9:19821. doi:10.3402/qhw.v9.19821. PMID:24434053.",
+          "decision": "Exclude from this preparation: psychosocial/ecological mechanism outside the specified service-network contrast."
+        }
+      ]
+    }
+  ],
+  "direct_identifier_retrieval": {
+    "date": "2026-12-30",
+    "tool": "PubMed get_articles",
+    "pmids": [
+      "36935672",
+      "39825772",
+      "39688101",
+      "31518858",
+      "42107453",
+      "27283160"
+    ],
+    "max_abstract_chars": 8000,
+    "max_nested_results": 15,
+    "purpose": "Re-read accepted comparators and ITS method abstract; citation metadata in selected-pubmed-citations-20261230.json",
+    "full_text_retrieved": false
+  }
+}

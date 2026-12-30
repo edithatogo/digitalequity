@@ -102,6 +102,22 @@ keeps the internal feasibility work and synthetic atlas separate from
 this planned package. The full snapshot, scientific review, disclosure
 checks and publication decision are still outstanding.
 
+### Independent preparation — 30 December 2026
+
+The owner authorised manuscript and research preparation without waiting for
+the missing inputs, automation qualification or provider cutover. This is a
+preparatory subtask of this slice, not completion of the empirical release
+package. The accepted Study 01 protocol and conditional portfolio stay frozen.
+Workstream 5 owns the new [preparation package](./preparation/README.md);
+shared Conductor registers remain with the single receiving integrator.
+
+- [~] Prepare source-bound manuscript sections, table/figure shells,
+  reproducibility and disclosure materials; update the targeted literature
+  screen and study-specific execution handoffs without changing estimands.
+- [ ] Exercise deterministic report preparation on explicitly synthetic
+  inputs, obtain the three-role agent-panel review and receive justified work
+  through the protected PR. Keep empirical execution and publication held.
+
 - [ ] Produce tables, figures, draft manuscript, reproducibility appendix,
   source/rights and CARE checklist; independent scientific and disclosure
   review, no submission or publication.

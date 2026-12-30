@@ -1,0 +1,972 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "bounded bibliographic discovery; fuzzy counts are not eligible-study counts",
+  "searches": [
+    {
+      "id": "C20261230-01",
+      "database": "Crossref REST API",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "query_parameter": "query.bibliographic",
+      "query": "Australia digital inclusion health geography",
+      "sort": "API default relevance",
+      "date_filter": "none; manual publication-date screen through 2026-12-30",
+      "rows": 10,
+      "offset": 0,
+      "select": "DOI,title,published,author,container-title,type",
+      "url": "https://api.crossref.org/works?query.bibliographic=Australia+digital+inclusion+health+geography&rows=10&select=DOI%2Ctitle%2Cpublished%2Cauthor%2Ccontainer-title%2Ctype",
+      "http_outcome": "successful JSON response, status ok",
+      "raw_response_sha256": "467e49fe98a7fdc6dc1d2b38ff7d7b2f9588f30d8c2b4c74f5cd2e5fadb82701",
+      "total_results_fuzzy_matching": 6057963,
+      "returned_count": 10,
+      "complete_retrieval": false,
+      "records": [
+        {
+          "rank": 1,
+          "doi": "10.5040/9798216507734.ch-006",
+          "title": [
+            "Models of Digital Inclusion"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2014
+              ]
+            ]
+          },
+          "container_title": [
+            "Digital Literacy and Digital Inclusion"
+          ],
+          "type": "other",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 2,
+          "doi": "10.5040/9781978742321.ch-002",
+          "title": [
+            "Not So Ubiquitous"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2018
+              ]
+            ]
+          },
+          "container_title": [
+            "Digital Inclusion"
+          ],
+          "type": "other",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 3,
+          "doi": "10.4324/9781003479789-6",
+          "title": [
+            "Refugee and Migrant Social Inclusion and Belonging in Australia"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                28
+              ]
+            ]
+          },
+          "container_title": [
+            "Networks of Belonging"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 4,
+          "doi": "10.4324/9781003479789-3",
+          "title": [
+            "Refugee and Migrant Inclusion from ‘White Australia’ to Post-Pandemic"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                28
+              ]
+            ]
+          },
+          "container_title": [
+            "Networks of Belonging"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 5,
+          "doi": "10.1016/j.diggeo.2024.100092",
+          "title": [
+            "Evaluating a women's digital inclusion and storytelling initiative through the lens of empowerment"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2024,
+                12
+              ]
+            ]
+          },
+          "container_title": [
+            "Digital Geography and Society"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 6,
+          "doi": "10.1177/1329878x231202274",
+          "title": [
+            "A new rural digital divide? Taking stock of geographical digital inclusion in Australia"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2023,
+                9,
+                18
+              ]
+            ]
+          },
+          "container_title": [
+            "Media International Australia"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Retain title-level comparator already in the accepted screen; no new substantive claim."
+        },
+        {
+          "rank": 7,
+          "doi": "10.4324/9781003479789",
+          "title": [
+            "Networks of Belonging"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                28
+              ]
+            ]
+          },
+          "container_title": null,
+          "type": "monograph",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 8,
+          "doi": "10.1007/978-3-031-30808-6_10",
+          "title": [
+            "Connectivity Literacy for Digital Inclusion in Rural Australia"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                1
+              ]
+            ]
+          },
+          "container_title": [
+            "Digital Literacy and Inclusion"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 9,
+          "doi": "10.1016/j.diggeo.2026.100190",
+          "title": [
+            "Data friction in digital climate advisory services for carbon farming in Australia"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2026,
+                12
+              ]
+            ]
+          },
+          "container_title": [
+            "Digital Geography and Society"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 10,
+          "doi": "10.1377/forefront.20240501.772983",
+          "title": [
+            "Health Policy Brief: Digital Inclusion And Health Equity"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2024,
+                5,
+                2
+              ]
+            ]
+          },
+          "container_title": [
+            "Forefront Group"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        }
+      ]
+    },
+    {
+      "id": "C20261230-02",
+      "database": "Crossref REST API",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "query_parameter": "query.bibliographic",
+      "query": "Digital inequalities in rural Australia double jeopardy remoteness social exclusion",
+      "sort": "API default relevance",
+      "date_filter": "none; manual publication-date screen through 2026-12-30",
+      "rows": 10,
+      "offset": 0,
+      "select": "DOI,title,published,author,container-title,type",
+      "url": "https://api.crossref.org/works?query.bibliographic=Digital+inequalities+in+rural+Australia+double+jeopardy+remoteness+social+exclusion&rows=10&select=DOI%2Ctitle%2Cpublished%2Cauthor%2Ccontainer-title%2Ctype",
+      "http_outcome": "successful JSON response, status ok",
+      "raw_response_sha256": "319c94e78cc0949da8f251369f760218cf99e04f6d031af4c2f2e4b64527318a",
+      "total_results_fuzzy_matching": 6053257,
+      "returned_count": 10,
+      "complete_retrieval": false,
+      "records": [
+        {
+          "rank": 1,
+          "doi": "10.1016/j.jrurstud.2015.12.018",
+          "title": [
+            "Digital inequalities in rural Australia: A double jeopardy of remoteness and social exclusion"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2017,
+                8
+              ]
+            ]
+          },
+          "container_title": [
+            "Journal of Rural Studies"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Retain existing digital exclusion/remoteness comparator; title and metadata only in this refresh."
+        },
+        {
+          "rank": 2,
+          "doi": "10.22605/rrh7726",
+          "title": [
+            "Regional health inequalities in Australia and social determinants of health: analysis of trends and distribution by remoteness"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2024,
+                2,
+                27
+              ]
+            ]
+          },
+          "container_title": [
+            "Rural and Remote Health"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 3,
+          "doi": "10.46692/9781447352204.017",
+          "title": [
+            "Tackling Digital Exclusion: Counter Social Inequalities Through Digital Inclusion"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2018,
+                8,
+                15
+              ]
+            ]
+          },
+          "container_title": [
+            "Global Agenda for Social Justice"
+          ],
+          "type": "other",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 4,
+          "doi": "10.2307/j.ctv47wfk2.23",
+          "title": [
+            "Tackling Digital Exclusion:"
+          ],
+          "publication_date": null,
+          "container_title": [
+            "Global Agenda for Social Justice"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 5,
+          "doi": "10.1111/comt.12110",
+          "title": [
+            "The Social Relativity of Digital Exclusion: Applying Relative Deprivation Theory to Digital Inequalities"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2016,
+                11,
+                23
+              ]
+            ]
+          },
+          "container_title": [
+            "Communication Theory"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 6,
+          "doi": "10.1057/978-1-137-59332-0_3",
+          "title": [
+            "The State of Digital Inequalities: Interplay Between Social and Digital Exclusion"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2017
+              ]
+            ]
+          },
+          "container_title": [
+            "Digital Capital"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 7,
+          "doi": "10.56687/9781447352204-021",
+          "title": [
+            "sixteen Tackling Digital Exclusion: Counter Social Inequalities Through Digital Inclusion"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2018,
+                12,
+                31
+              ]
+            ]
+          },
+          "container_title": [
+            "Global Agenda for Social Justice"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 8,
+          "doi": "10.1111/ajr.12585",
+          "title": [
+            "Adding to the list of rural inequalities—Digital technology exclusion"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2019,
+                10
+              ]
+            ]
+          },
+          "container_title": [
+            "Australian Journal of Rural Health"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 9,
+          "doi": "10.1080/10438599.2019.1664708",
+          "title": [
+            "Do social exclusion and remoteness explain the digital divide in Australia? Evidence from a panel data estimation approach"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2019,
+                9,
+                20
+              ]
+            ]
+          },
+          "container_title": [
+            "Economics of Innovation and New Technology"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Retain additional Australian panel-method comparator for full-text reading; no effect claim from metadata."
+        },
+        {
+          "rank": 10,
+          "doi": "10.1177/1329878x9407400110",
+          "title": [
+            "Pay TV &amp; Rural Australia"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                1994,
+                11
+              ]
+            ]
+          },
+          "container_title": [
+            "Media Information Australia"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        }
+      ]
+    },
+    {
+      "id": "C20261230-03",
+      "database": "Crossref REST API",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "query_parameter": "query.bibliographic",
+      "query": "Australia telehealth spatial socioeconomic Medicare",
+      "sort": "API default relevance",
+      "date_filter": "none; manual publication-date screen through 2026-12-30",
+      "rows": 10,
+      "offset": 0,
+      "select": "DOI,title,published,author,container-title,type",
+      "url": "https://api.crossref.org/works?query.bibliographic=Australia+telehealth+spatial+socioeconomic+Medicare&rows=10&select=DOI%2Ctitle%2Cpublished%2Cauthor%2Ccontainer-title%2Ctype",
+      "http_outcome": "successful JSON response, status ok",
+      "raw_response_sha256": "74020b08c326c98a2fcf3e06b46abf06adcbd5f8b43d695b03deeb9e88e823e7",
+      "total_results_fuzzy_matching": 1078946,
+      "returned_count": 10,
+      "complete_retrieval": false,
+      "records": [
+        {
+          "rank": 1,
+          "doi": "10.5694/mja2.51529",
+          "title": [
+            "Reading the fine print: Medicare telehealth changes to disadvantage rural and remote populations"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2022,
+                5,
+                9
+              ]
+            ]
+          },
+          "container_title": [
+            "Medical Journal of Australia"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 2,
+          "doi": "10.1071/ah14090",
+          "title": [
+            "Uptake of telehealth services funded by Medicare in Australia"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2014,
+                9,
+                15
+              ]
+            ]
+          },
+          "container_title": [
+            "Australian Health Review"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Retain bibliographic context: earlier Australian Medicare telehealth uptake; no new claim or extracted effect."
+        },
+        {
+          "rank": 3,
+          "doi": "10.26419/ppi.00080.001",
+          "title": [
+            "Telehealth and Medicare: What Is Covered"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2019,
+                8,
+                27
+              ]
+            ]
+          },
+          "container_title": null,
+          "type": "report",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 4,
+          "doi": "10.1037/e502492020-001",
+          "title": [
+            "Temporary changes to federal Medicare telehealth policies"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2020
+              ]
+            ]
+          },
+          "container_title": [
+            "PsycEXTRA Dataset"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 5,
+          "doi": "10.1377/forefront.20210505.751442",
+          "title": [
+            "Congress: Act Now To Ensure Telehealth Access For Medicare Beneficiaries"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2021,
+                5,
+                10
+              ]
+            ]
+          },
+          "container_title": [
+            "Forefront Group"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 6,
+          "doi": "10.1044/2022-0315-medicare-telehealth-extension",
+          "title": [
+            "Medicare Telehealth Provisions Extended Through September 2022"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2022,
+                3,
+                15
+              ]
+            ]
+          },
+          "container_title": [
+            "Blog post Digital Object Group"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 7,
+          "doi": "10.1037/e503682020-001",
+          "title": [
+            "Phone only telehealth services for Medicare during COVID-19"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2020
+              ]
+            ]
+          },
+          "container_title": [
+            "PsycEXTRA Dataset"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 8,
+          "doi": "10.1037/e520122012-005",
+          "title": [
+            "Medicare coverage now applies to some telehealth psychotherapy services"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2001
+              ]
+            ]
+          },
+          "container_title": [
+            "PsycEXTRA Dataset"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 9,
+          "doi": "10.1377/forefront.20200715.454789",
+          "title": [
+            "Early Impact Of CMS Expansion Of Medicare Telehealth During COVID-19"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2020,
+                7,
+                15
+              ]
+            ]
+          },
+          "container_title": [
+            "Forefront Group"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 10,
+          "doi": "10.1044/leader.bml.25112020.38",
+          "title": [
+            "Billing for Medicare Telehealth Services During COVID-19"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2020,
+                11,
+                9
+              ]
+            ]
+          },
+          "container_title": [
+            "Leader Mag Digital Object Group"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        }
+      ]
+    },
+    {
+      "id": "C20261230-04",
+      "database": "Crossref REST API",
+      "search_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "query_parameter": "query.bibliographic",
+      "query": "Australia 3G shutdown telehealth health access",
+      "sort": "API default relevance",
+      "date_filter": "none; manual publication-date screen through 2026-12-30",
+      "rows": 10,
+      "offset": 0,
+      "select": "DOI,title,published,author,container-title,type",
+      "url": "https://api.crossref.org/works?query.bibliographic=Australia+3G+shutdown+telehealth+health+access&rows=10&select=DOI%2Ctitle%2Cpublished%2Cauthor%2Ccontainer-title%2Ctype",
+      "http_outcome": "successful JSON response, status ok",
+      "raw_response_sha256": "4ed93a3e80e6e83e6b87c5fcf62e0fce6cd72147fcf79f1028b5607ae119e65f",
+      "total_results_fuzzy_matching": 4940273,
+      "returned_count": 10,
+      "complete_retrieval": false,
+      "records": [
+        {
+          "rank": 1,
+          "doi": "10.5694/mja13.10039",
+          "title": [
+            "Telehealth and equitable access to health care"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2013,
+                6
+              ]
+            ]
+          },
+          "container_title": [
+            "Medical Journal of Australia"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 2,
+          "doi": "10.5694/mja2.51258",
+          "title": [
+            "Increasing access to women’s sexual and reproductive health services: telehealth is only the start"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                12
+              ]
+            ]
+          },
+          "container_title": [
+            "Medical Journal of Australia"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 3,
+          "doi": "10.3233/shti190791",
+          "title": [
+            "Barriers to Telehealth Uptake in Rural, Regional, Remote Australia: What Can Be Done to Expand Telehealth Access in Remote Areas?"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2019
+              ]
+            ]
+          },
+          "container_title": [
+            "Studies in Health Technology and Informatics",
+            "Digital Health: Changing the Way Healthcare is Conceptualised and Delivered"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 4,
+          "doi": "10.1201/b19147-21",
+          "title": [
+            "Public Health Informatics in Australia and around the World"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2015,
+                11,
+                18
+              ]
+            ]
+          },
+          "container_title": [
+            "Telehealth and Mobile Health"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 5,
+          "doi": "10.1016/b978-0-323-90557-2.00016-9",
+          "title": [
+            "Democratizing access to and understanding of health information in the era of telehealth"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2022
+              ]
+            ]
+          },
+          "container_title": [
+            "Diabetes Digital Health and Telehealth"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 6,
+          "doi": "10.1071/ah21162",
+          "title": [
+            "Better Access: substantial shift to telehealth for allied mental health services during COVID-19 in Australia"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2021,
+                11,
+                8
+              ]
+            ]
+          },
+          "container_title": [
+            "Australian Health Review"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 7,
+          "doi": "10.3233/978-1-60750-476-4-239",
+          "title": [
+            "Telehealth and Remote Access"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2010
+              ]
+            ]
+          },
+          "container_title": [
+            "Studies in Health Technology and Informatics",
+            "Health Informatics"
+          ],
+          "type": "book-chapter",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 8,
+          "doi": "10.1377/forefront.20161215.057859",
+          "title": [
+            "Telehealth Alone Will Not Increase Health Care Access For The Underserved"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2016,
+                12,
+                15
+              ]
+            ]
+          },
+          "container_title": [
+            "Forefront Group"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 9,
+          "doi": "10.1377/hlthaff.2022.00323",
+          "title": [
+            "Medicare And Telehealth: Delivering On Innovation’s Promise For Equity, Quality, Access, And Sustainability"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2022,
+                5,
+                1
+              ]
+            ]
+          },
+          "container_title": [
+            "Health Affairs"
+          ],
+          "type": "journal-article",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        },
+        {
+          "rank": 10,
+          "doi": "10.1037/e504392025-001",
+          "title": [
+            "Urging policymakers to preserve access to mental health treatment via telehealth"
+          ],
+          "publication_date": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "container_title": [
+            "PsycEXTRA Dataset"
+          ],
+          "type": "dataset",
+          "screening_depth": "title and metadata only",
+          "decision": "Exclude from the new claim set: adjacent sector, book/chapter, international billing commentary or no additional support for the accepted question."
+        }
+      ]
+    }
+  ],
+  "retained_retrieval_failures": [
+    {
+      "retrieval_method": "web open",
+      "url": "https://api.crossref.org/works?query.bibliographic=Australia%20digital%20inclusion%20health%20geography&rows=10",
+      "outcome": "tool reported URL inaccessible; no inference of publication absence",
+      "date": "2026-12-30"
+    },
+    {
+      "retrieval_method": "web open",
+      "url": "https://api.crossref.org/works/10.3389/fpubh.2023.1014302",
+      "outcome": "tool reported URL inaccessible; no inference of publication absence",
+      "date": "2026-12-30"
+    },
+    {
+      "retrieval_method": "web open",
+      "url": "https://api.crossref.org/works/10.1177/00207640241311846",
+      "outcome": "tool reported URL inaccessible; no inference of publication absence",
+      "date": "2026-12-30"
+    },
+    {
+      "retrieval_method": "web open",
+      "url": "https://api.crossref.org/works/10.5694/mja2.52562",
+      "outcome": "tool reported URL inaccessible; no inference of publication absence",
+      "date": "2026-12-30"
+    },
+    {
+      "retrieval_method": "web open",
+      "url": "https://api.crossref.org/works/10.1016/j.ijmedinf.2019.103960",
+      "outcome": "tool reported URL inaccessible; no inference of publication absence",
+      "date": "2026-12-30"
+    },
+    {
+      "retrieval_method": "web open",
+      "url": "https://api.crossref.org/works?query=digital%20inclusion%20Australia&rows=5&select=DOI,title,published,container-title,type",
+      "outcome": "tool reported URL inaccessible; no inference of publication absence",
+      "date": "2026-12-30"
+    }
+  ]
+}
