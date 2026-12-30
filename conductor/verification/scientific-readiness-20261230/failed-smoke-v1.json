@@ -1,0 +1,422 @@
+{
+  "cases": [
+    {
+      "case": "parallel_20_clusters",
+      "expected_selected_contrast": 1.0,
+      "interpretation": "synthetic generator effect",
+      "max_analytical_variance_oracle_error": 1.1102230246251565e-16,
+      "max_point_oracle_error": 1.3877787807814457e-16,
+      "modes": {
+        "analytical": {
+          "bias": -0.5390967223798384,
+          "bias_monte_carlo_se": 0.28301250229579866,
+          "empirical_variance": 0.16019215291145888,
+          "failed_fits": 0,
+          "mean_reported_variance": 0.520559441009727,
+          "mean_selected_interval_width": 2.8239839423711404,
+          "selected_cell_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          },
+          "successful_fits": 2,
+          "target_post_effect_in_generator": 1,
+          "whole_group_time_family_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          }
+        },
+        "multiplier_bootstrap": {
+          "bias": -0.5390967223798384,
+          "bias_monte_carlo_se": 0.28301250229579866,
+          "empirical_variance": 0.16019215291145888,
+          "failed_fits": 0,
+          "mean_reported_variance": 0.5494722721280536,
+          "mean_selected_interval_width": 3.36559794470036,
+          "selected_cell_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          },
+          "successful_fits": 2,
+          "target_post_effect_in_generator": 1,
+          "whole_group_time_family_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          }
+        }
+      },
+      "total_clusters": 20,
+      "warnings": {
+        "The units fall in only 20 clusters. Cluster-robust inference rests on very few clusters and can give confidence intervals and bands that are too narrow.": 4
+      }
+    },
+    {
+      "case": "parallel_60_clusters",
+      "expected_selected_contrast": 1.0,
+      "interpretation": "synthetic generator effect",
+      "max_analytical_variance_oracle_error": 5.551115123125783e-17,
+      "max_point_oracle_error": 2.220446049250313e-16,
+      "modes": {
+        "analytical": {
+          "bias": 0.31996863954576305,
+          "bias_monte_carlo_se": 0.1313827690365026,
+          "empirical_variance": 0.03452286399939797,
+          "failed_fits": 0,
+          "mean_reported_variance": 0.11412495493230429,
+          "mean_selected_interval_width": 1.3237227551097175,
+          "selected_cell_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          },
+          "successful_fits": 2,
+          "target_post_effect_in_generator": 1,
+          "whole_group_time_family_coverage": {
+            "fraction": 0.5,
+            "monte_carlo_se": 0.3535533905932738,
+            "planned_replications": 2,
+            "successes": 1,
+            "wilson_95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          }
+        },
+        "multiplier_bootstrap": {
+          "bias": 0.31996863954576305,
+          "bias_monte_carlo_se": 0.1313827690365026,
+          "empirical_variance": 0.03452286399939797,
+          "failed_fits": 0,
+          "mean_reported_variance": 0.11675859449597684,
+          "mean_selected_interval_width": 1.6314692754179392,
+          "selected_cell_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          },
+          "successful_fits": 2,
+          "target_post_effect_in_generator": 1,
+          "whole_group_time_family_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          }
+        }
+      },
+      "total_clusters": 60,
+      "warnings": {}
+    },
+    {
+      "case": "differential_trend_60_clusters",
+      "expected_selected_contrast": 1.5,
+      "interpretation": "synthetic generator effect",
+      "max_analytical_variance_oracle_error": 8.326672684688674e-17,
+      "max_point_oracle_error": 8.881784197001252e-16,
+      "modes": {
+        "analytical": {
+          "bias": 0.5594614048450215,
+          "bias_monte_carlo_se": 0.25271513442572435,
+          "empirical_variance": 0.12772987833562385,
+          "failed_fits": 0,
+          "mean_reported_variance": 0.10109081265922981,
+          "mean_selected_interval_width": 1.2449208207342135,
+          "selected_cell_coverage": {
+            "fraction": 0.5,
+            "monte_carlo_se": 0.3535533905932738,
+            "planned_replications": 2,
+            "successes": 1,
+            "wilson_95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "successful_fits": 2,
+          "target_post_effect_in_generator": 1,
+          "whole_group_time_family_coverage": {
+            "fraction": 0.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 0,
+            "wilson_95": [
+              0.0,
+              0.6576197724933468
+            ]
+          }
+        },
+        "multiplier_bootstrap": {
+          "bias": 0.5594614048450215,
+          "bias_monte_carlo_se": 0.25271513442572435,
+          "empirical_variance": 0.12772987833562385,
+          "failed_fits": 0,
+          "mean_reported_variance": 0.10172253509702037,
+          "mean_selected_interval_width": 1.5526840853945574,
+          "selected_cell_coverage": {
+            "fraction": 0.5,
+            "monte_carlo_se": 0.3535533905932738,
+            "planned_replications": 2,
+            "successes": 1,
+            "wilson_95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "successful_fits": 2,
+          "target_post_effect_in_generator": 1,
+          "whole_group_time_family_coverage": {
+            "fraction": 0.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 0,
+            "wilson_95": [
+              0.0,
+              0.6576197724933468
+            ]
+          }
+        }
+      },
+      "total_clusters": 60,
+      "warnings": {}
+    },
+    {
+      "case": "misclassified_treatment_60_clusters",
+      "expected_selected_contrast": 0.6,
+      "interpretation": "coverage against original generator treatment effect; misclassified groups change the contrast target",
+      "max_analytical_variance_oracle_error": 5.551115123125783e-17,
+      "max_point_oracle_error": 2.7755575615628914e-16,
+      "modes": {
+        "analytical": {
+          "bias": -0.3740456190163902,
+          "bias_monte_carlo_se": 0.14191149422868288,
+          "empirical_variance": 0.04027774438843499,
+          "failed_fits": 0,
+          "mean_reported_variance": 0.14489812793634838,
+          "mean_selected_interval_width": 1.4919149883646674,
+          "selected_cell_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          },
+          "successful_fits": 2,
+          "target_post_effect_in_generator": 1,
+          "whole_group_time_family_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          }
+        },
+        "multiplier_bootstrap": {
+          "bias": -0.3740456190163902,
+          "bias_monte_carlo_se": 0.14191149422868288,
+          "empirical_variance": 0.04027774438843499,
+          "failed_fits": 0,
+          "mean_reported_variance": 0.1480548741015517,
+          "mean_selected_interval_width": 1.840852341003424,
+          "selected_cell_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          },
+          "successful_fits": 2,
+          "target_post_effect_in_generator": 1,
+          "whole_group_time_family_coverage": {
+            "fraction": 1.0,
+            "monte_carlo_se": 0.0,
+            "planned_replications": 2,
+            "successes": 2,
+            "wilson_95": [
+              0.3423802275066532,
+              1.0
+            ]
+          }
+        }
+      },
+      "total_clusters": 60,
+      "warnings": {}
+    }
+  ],
+  "empirical_estimates": false,
+  "exact_analytical_law": [
+    {
+      "absolute_difference": 1.1102230246251565e-15,
+      "clusters_per_arm": 10,
+      "expected_analytical_variance": 0.36,
+      "independent_chi_square_integration": 0.9206017593572793,
+      "integration_error_bound": 1.675513482503268e-13,
+      "pointwise_analytical_coverage": 0.9206017593572782,
+      "total_clusters": 20,
+      "true_contrast_variance": 0.4
+    },
+    {
+      "absolute_difference": 1.5543122344752192e-15,
+      "clusters_per_arm": 20,
+      "expected_analytical_variance": 0.19,
+      "independent_chi_square_integration": 0.9363420845208321,
+      "integration_error_bound": 3.9946921340397115e-13,
+      "pointwise_analytical_coverage": 0.9363420845208306,
+      "total_clusters": 40,
+      "true_contrast_variance": 0.2
+    },
+    {
+      "absolute_difference": 1.3988810110276972e-14,
+      "clusters_per_arm": 30,
+      "expected_analytical_variance": 0.1288888888888889,
+      "independent_chi_square_integration": 0.9411196339795804,
+      "integration_error_bound": 1.691255404277597e-13,
+      "pointwise_analytical_coverage": 0.9411196339795664,
+      "total_clusters": 60,
+      "true_contrast_variance": 0.13333333333333333
+    },
+    {
+      "absolute_difference": 9.2148511043888e-15,
+      "clusters_per_arm": 50,
+      "expected_analytical_variance": 0.0784,
+      "independent_chi_square_integration": 0.9447783783608589,
+      "integration_error_bound": 2.465270359960387e-13,
+      "pointwise_analytical_coverage": 0.9447783783608497,
+      "total_clusters": 100,
+      "true_contrast_variance": 0.08
+    },
+    {
+      "absolute_difference": 0.9474287718429889,
+      "clusters_per_arm": 100,
+      "expected_analytical_variance": 0.0396,
+      "independent_chi_square_integration": 2.8730776884024686e-14,
+      "integration_error_bound": 5.595524044110789e-14,
+      "pointwise_analytical_coverage": 0.9474287718430177,
+      "total_clusters": 200,
+      "true_contrast_variance": 0.04
+    }
+  ],
+  "kind": "synthetic_operating_characteristics",
+  "nominal_coverage_certified": false,
+  "schema_version": "1.0.0",
+  "source_files": {
+    "requirements-outcomes.txt": "609ab2e34a9f7ed4cb68d398b8b6a879c55052ec83525c23e35c5f844107565c",
+    "tests/qualify_outcomes_estimator.py": "367d9b1f90652c3cd7465b1bc68c76efe400423e1a25bc56de51b27c10a84323",
+    "tests/qualify_outcomes_operating_characteristics.py": "bfd04de1b128089ad63f408830244c94fa9b971a56953ece09eda125488bb1f5",
+    "tools/outcomes_estimator.py": "d72adb951ea22a676ab1afcee3ec682524f16c626f7738e68471dd86a3fa6963",
+    "uv.lock": "c05e9ad80aad3c3a2434558aebc28730f8c21ebbf09a6685dce420ded836429c"
+  },
+  "source_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "specification": {
+    "alpha": 0.05,
+    "base_period": 2,
+    "bootstrap_iterations": 9999,
+    "bootstrap_seed": 20261220,
+    "cases": [
+      [
+        "parallel_20_clusters",
+        10,
+        0.0,
+        false
+      ],
+      [
+        "parallel_60_clusters",
+        30,
+        0.0,
+        false
+      ],
+      [
+        "differential_trend_60_clusters",
+        30,
+        0.5,
+        false
+      ],
+      [
+        "misclassified_treatment_60_clusters",
+        30,
+        0.0,
+        true
+      ]
+    ],
+    "coverage_pass_threshold": null,
+    "empirical_estimates": false,
+    "external_validity": "not assessed",
+    "failures": "retain every input and failed fit; failures count as uncovered in the planned denominator",
+    "independent_errors": "cluster-period standard Gaussian",
+    "inference_modes": [
+      "analytical",
+      "multiplier_bootstrap"
+    ],
+    "kind": "synthetic_operating_characteristics",
+    "members_per_cluster": 2,
+    "misclassification": "exchange first one fifth of actual treated/control clusters between reported arms",
+    "nominal_coverage_certified": false,
+    "numerical_absolute_tolerance": 1e-09,
+    "onset": 3,
+    "periods": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "primary_coverage_family": "all four nonreference group-time cells; dynamic duplicates are not separate evidence",
+    "replications_per_case_and_mode": 2,
+    "schema_version": "1.0.0",
+    "seed_rule": "20261230 + case_index * 100000 + replication_index; indices start at zero",
+    "selected_cell": {
+      "cohort": 3,
+      "time": 3
+    },
+    "treatment_effect": 1,
+    "trend_case_differential_per_period": 0.5
+  },
+  "status": "failed",
+  "violations": [
+    "independent coverage integration mismatch"
+  ]
+}

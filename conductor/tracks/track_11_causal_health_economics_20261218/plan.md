@@ -100,19 +100,31 @@ are established. No empirical ICER or QALY result is produced.
 Evidence:
 [current receipts](../../verification/continuation-20261218/readiness/).
 
-## Compatibility and rollback
+## Independent scientific qualification — 30 December 2026
 
-### Independent scientific qualification — 30 December 2026
-
-- [~] Qualify the existing estimator's finite-sample operating characteristics
+- [x] Qualify the existing estimator's finite-sample operating characteristics
   in a prespecified synthetic domain, including a known analytical coverage
   law and the separately labelled simultaneous multiplier bootstrap. Keep the
   nine causal and eight economic requirements and all empirical holds intact.
-- [~] Prepare versioned evidence requirements and method limitations for the
+- [x] Prepare versioned evidence requirements and method limitations for the
   source and manuscript owners. Shared Conductor registers remain with the
   receiving integrator; no provider replacement or source acquisition is owned
   by this continuation. See the
   [ownership record](../../verification/scientific-readiness-20261230/ownership-v1.json).
+- [~] Complete the three-role independent panel and protected receiving for
+  the frozen candidate. The
+  [evidence index](../../verification/scientific-readiness-20261230/README.md)
+  keeps those decisions separate from executed local checks.
+
+The unchanged bridge completed 4,096 fits. Independent point and analytical
+variance comparisons passed; bounded simultaneous coverage at the 20-cluster
+floor was 464/512 (90.63%, Monte Carlo Wilson interval 87.79–92.86%). This is a
+retained limitation, not an estimator replacement or a new empirical result.
+The [scientific handoff](../../../docs/scientific-readiness.md) preserves the
+conditional SAP, all nine causal and eight economic requirements, and null
+effects, QALYs and ICERs.
+
+## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools
 are explicit supplements, not an alternative orchestration stack. Roll back by
