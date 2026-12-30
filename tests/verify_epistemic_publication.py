@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import copy
+from email.parser import BytesParser
 import hashlib
+import importlib.metadata
 import importlib.util
 import itertools
 import json
@@ -36,6 +38,7 @@ from frontier import provider_ipc as ipc  # noqa: E402
 from jsonschema import Draft202012Validator  # noqa: E402
 import pyarrow as pa  # noqa: E402
 
+DISTRIBUTION_LICENSE = None
 if INSTALLED_WHEEL is not None:
     installed = Path(provider.__file__).resolve().parent
     assert Path(sys.prefix).resolve() in installed.parents, "package must be installed under interpreter prefix"
@@ -45,6 +48,30 @@ if INSTALLED_WHEEL is not None:
             if path.is_file():
                 assert (installed / path.name).read_bytes() == path.read_bytes()
                 assert wheel.read("epistemic_publication/" + path.name) == path.read_bytes()
+        metadata_members = [name for name in wheel.namelist() if name.endswith(".dist-info/METADATA")]
+        assert len(metadata_members) == 1, "wheel must have exactly one distribution metadata file"
+        metadata_member = metadata_members[0]
+        metadata_bytes = wheel.read(metadata_member)
+        metadata = BytesParser().parsebytes(metadata_bytes)
+        assert metadata["Name"] == "epistemic-publication" and metadata["Version"] == provider.__version__
+        assert metadata["License-Expression"] == "Apache-2.0", "wrong wheel license expression"
+        assert metadata.get_all("License-File") == ["LICENSE"], "wheel must declare its LICENSE file"
+        license_member = metadata_member.removesuffix("METADATA") + "licenses/LICENSE"
+        license_bytes = (PACKAGE / "LICENSE").read_bytes()
+        assert wheel.read(license_member) == license_bytes, "wheel LICENSE differs from reviewed source"
+        distribution = importlib.metadata.distribution("epistemic-publication")
+        for member, expected in ((metadata_member, metadata_bytes), (license_member, license_bytes)):
+            path = Path(distribution.locate_file(member)).resolve()
+            assert Path(sys.prefix).resolve() in path.parents, "distribution file is outside interpreter prefix"
+            assert path.read_bytes() == expected, "installed distribution differs from wheel"
+        DISTRIBUTION_LICENSE = {
+            "license_expression": metadata["License-Expression"],
+            "license_files": metadata.get_all("License-File"),
+            "license_member": license_member,
+            "license_sha256": hashlib.sha256(license_bytes).hexdigest(),
+            "metadata_sha256": hashlib.sha256(metadata_bytes).hexdigest(),
+            "source_wheel_installed_bytes_match": True,
+        }
 
 CONTEXT = {"protected": True, "public_promotion_hold": True, "publication_authorised": False,
            "epistemic_class": "modelled_scenario",
@@ -481,6 +508,7 @@ def run(output):
             "package_origin": str(Path(provider.__file__).resolve()),
             "wheel_sha256": hashlib.sha256(INSTALLED_WHEEL.read_bytes()).hexdigest() if INSTALLED_WHEEL else None,
             "installed_wheel_qualified": INSTALLED_WHEEL is not None,
+            "distribution_license": DISTRIBUTION_LICENSE,
             "synthetic_only": True, "upstream_received": False, "stage_a_complete": False,
             "production_implementations_retired": [], "publication_authorised": False}
 

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "filename": "digitalequity-scientific-qualification-20261230.zip",
+  "bytes": 13361969,
+  "sha256": "0e83ae874db95750d6a70f3f3fd31be48f08853e4b1345205957e632a35c8ad9",
+  "file_count": 39,
+  "manifest_verified_files": 38,
+  "storage": "owner ChatGPT Library",
+  "save_status": "succeeded",
+  "library_version": 0,
+  "contents": "Exact synthetic inputs and fits, specifications, environment identity, manifests, logs, failed and corrected smoke attempts. Review and corrected handoff versions remain in Git.",
+  "real_source_data": false,
+  "source_code_duplicated": false
+}
