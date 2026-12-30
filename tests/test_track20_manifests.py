@@ -34,12 +34,13 @@ CONTRACTS = {
     "mars-study04": (2, 1),
     "occupancy": (4, 1),
     "paignia-exchange": (6, "dhe.paignia.exchange.v1"),
+    "populate-exchange": (4, "dhe.populate.exact-allocation.v1"),
     "risk-clocks": (1, "dhe.kairos.clock.v1"),
     "schedules": (2, "dhe.kairos.schedule.v1"),
     "sequential-exchange": (4, "dhe.voiage.sequential.v1"),
     "voiage-exchange": (8, "dhe.voiage.exchange.v1"),
 }
-SILVER = {"cohort", "diary", "draws", "households"}
+SILVER = {"cohort", "diary", "draws", "households", "populate-exchange"}
 UNHELD = {"diary", "draws", "occupancy"}
 
 
@@ -88,7 +89,7 @@ def version_key(row):
     return "version" if "version" in row else "schema_version"
 
 
-INDEX = "2a030525ff1e6da58de7496a66ed3286c7a1d43da1dc3baa5658b956fffc399e"
+INDEX = "e9ee722d8e6be5fdc13a69741e5d8ca47edb489fb558dd9823c3738db90493af"
 
 
 class ManifestTests(unittest.TestCase):
@@ -133,8 +134,8 @@ class ManifestTests(unittest.TestCase):
                 index.append((name, version, row.get("role", row.get("direction", "")),
                               row.get("method", ""), row.get("provider", ""),
                               row.get("output_schema", ""), row.get("seed", 0), row.get("rows", 0),
-                              row["public_promotion_hold"], row["medallion_layer"]))
-        self.assertEqual((len(index), len(set(index)), pairs), (75, 75, 1425))
+                              row["public_promotion_hold"], row["medallion_layer"], row.get("protected", False)))
+        self.assertEqual((len(index), len(set(index)), pairs), (79, 79, 1580))
         raw = json.dumps(index, separators=(",", ":")).encode()
         self.assertEqual(sha256(raw).hexdigest(), INDEX)
 
@@ -148,7 +149,7 @@ class ManifestTests(unittest.TestCase):
                     del copy[key]
                     self.assertFalse(check(copy), (name, key))
                     removed += 1
-        self.assertEqual(removed, 1000)
+        self.assertEqual(removed, 1088)
 
     def test_governance_and_ipc_identity_cannot_be_changed_by_relabelling(self):
         layers = Counter()
@@ -175,7 +176,7 @@ class ManifestTests(unittest.TestCase):
                                  (version_key(row), -1), (ipc, "invalid")):
                     self.assertFalse(check(row | {key: bad}), (name, key))
                     refused += 1
-        self.assertEqual((layers, held, refused), ({"silver": 20, "gold": 55}, 68, 523))
+        self.assertEqual((layers, held, refused), ({"silver": 24, "gold": 55}, 72, 551))
 
 
 def bindings():
@@ -205,8 +206,8 @@ def report():
                         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                     consumer_python="3.15.1", index_sha256=INDEX, tests=result.testsRun,
                     schemas=len(CONTRACTS), shapes=sum(len(rows) for rows in ManifestTests.rows.values()),
-                    silver=20, gold=55, held=68, cross_schema_denials=1425,
-                    missing_field_denials=1000, changed_field_denials=523, synthetic=True,
+                    silver=24, gold=55, held=72, cross_schema_denials=1580,
+                    missing_field_denials=1088, changed_field_denials=551, synthetic=True,
                     native_payloads_checked=False, empirical_admission=False, public_promotion_hold=True,
                     publication_authorised=False, care_approval=False, mirror_retired=False,
                     track_11_causal_status="not_estimable", track_11_economic_status="not_estimable")
