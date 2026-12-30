@@ -282,3 +282,21 @@ passing interop parity receipt verified).
 - [ ] **Stage B (gated on Stage A):** Consume the upstream crate and slim
   `frontier/epistemic_figures.py` and `frontier/australian_atlas.py` to
   AU-specific data bindings.
+
+### Receiving successor V3 — 30 December 2026
+
+The owner designated this Track 20 chat as the sole receiving integrator for
+versioned workstream handoffs. [Native receiving V3](../../verification/track20-upstream-receiving-20261230/native-receiving-v3.json) records the exact
+reviewed tree and independent allocation/MARS comparisons. All eight jobs in
+run 52755733229 passed. The separate estimator job failed because its isolated
+environment lacked `jsonschema`; that failure and the changes-required
+reproducibility review remain retained. [Source forward V3](../../verification/track20-upstream-receiving-20261230/source-forward-v3.json)
+adds the existing hash-locked schema dependencies and preserves V2 bytes.
+Current-successor hosted checks and receiving review remain required.
+
+[Manski privacy handoff V1](../../verification/track20-upstream-receiving-20261230/manski-privacy-handoff-v1.json)
+and [EVPI privacy handoff V1](../../verification/track20-upstream-receiving-20261230/evpi-privacy-handoff-v1.json)
+route exact nonsecret/synthetic finding evidence to the operational automation
+and Repository Standards owner. Trusted scanner admission remains their
+implementation responsibility. No privacy gate, scientific hold or production
+implementation is retired by this receiving correction.

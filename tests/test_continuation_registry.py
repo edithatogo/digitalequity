@@ -1470,10 +1470,35 @@ class PublicReceiptTests(unittest.TestCase):
         for name, binding in forward["source_sha256"].items():
             self.assertEqual(set(binding), {"prior", "current"})
             self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
-            self.check_current_files(BASE.parent, {name: binding["current"]})
             live["current_source_sha256"][name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(forward[name], False)
+        # A versioned successor preserves V2 exactly, checks each predecessor
+        # binding, then validates the complete effective map against live bytes.
+        # It does not require an unmerged PR head to survive a squash as an ancestor.
+        successor_path = BASE / "verification/track20-upstream-receiving-20261230/source-forward-v3.json"
+        self.assertTrue(successor_path.is_file() and not successor_path.is_symlink())
+        successor = json.loads(successor_path.read_bytes())
+        self.assertEqual(successor["schema_version"], 1)
+        self.assertEqual(successor["handoff_id"], "TRACK20-RECEIVING-20261230-V3")
+        self.assertEqual(successor["prior_revision"], "93011b0b32ea8e96f94d61f741e69be37cd3cde2")
+        self.assertEqual(successor["preserved_receipts_sha256"], {
+            "conductor/verification/track20-upstream-receiving-20261230/source-forward-v2.json":
+            "6472d6436c33c707540bfcd456d596a84b2ca793da343e2f8908e09235fb2614",
+        })
+        self.check_current_files(BASE.parent, successor["preserved_receipts_sha256"])
+        self.assertEqual(set(successor["source_sha256"]), {
+            ".github/workflows/outcomes-estimator.yml", "tests/test_workflow_contracts.py",
+            "tests/test_continuation_registry.py",
+        })
+        for name, binding in successor["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(successor[name], False)
+        self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
+                                             for name in expected | set(successor["source_sha256"])})
         return live
 
     def check_squashed_edition(self, receipt, revision):
@@ -1837,6 +1862,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/temporal_lookup.py", "tests/verify_track26_lookup.py",
             "tools/temporal_routes.py", "tools/temporal_routes.sql",
             ".github/workflows/study01-support-replay.yml",
+            ".github/workflows/outcomes-estimator.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
         self.assertFalse(evppi["independent_review_completed"])
@@ -2727,10 +2753,16 @@ class PublicReceiptTests(unittest.TestCase):
             ".github/workflows/outcomes-estimator.yml": {"id": 455072326, "git_blob": "faeeda0a531d6e7b30c79cde29941d00dcaf3ca6"},
         }
         self.assertEqual(producer["workflow_identities"], expected_workflows)
+        observed_source_sha256 = {
+            ".github/workflows/contracts.yml": "3026609fa716887793435ef96d1ef50ddcb3b2c404370522f2d32634faf590d9",
+            ".github/workflows/outcomes-estimator.yml": "347c6ffd413af7e47635e76102ca55ecedca05510d3c1da3da983f139799df46",
+        }
         for name, item in expected_workflows.items():
-            raw, _ = read_regular(BASE.parent, name)
+            # Preserve the workflow bytes observed by this historical receipt.
+            # Current estimator source is checked by the explicit V3 binding.
+            raw = read_historical_source(BASE.parent, name, observed_source_sha256[name], STAGE_B_MAIN)
             self.assertEqual(subprocess.check_output(
-                ["git", "hash-object", "--stdin"], input=raw.encode(), cwd=BASE.parent,
+                ["git", "hash-object", "--stdin"], input=raw, cwd=BASE.parent,
                 timeout=15).decode().strip(), item["git_blob"])
         old_catalogue = json.loads(read_historical_source(
             BASE.parent, "conductor/sources.json", history["catalogue_sha256"], anchor))["sources"]

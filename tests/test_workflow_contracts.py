@@ -3509,6 +3509,19 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.subTest(workflow=path.name):
                 self.assertIn("jobs", yaml.load(path.read_text(), Loader=WorkflowLoader))
 
+    def test_estimator_provisions_locked_transport_schema_dependencies(self):
+        path = verify.ROOT / ".github/workflows/outcomes-estimator.yml"
+        steps = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["estimator"]["steps"]
+        install, = [i for i, step in enumerate(steps) if "estimator-ipc-wheels.txt" in step.get("run", "")]
+        execute, = [i for i, step in enumerate(steps) if "--profile estimator" in step.get("run", "")]
+        self.assertLess(install, execute)
+        command = steps[install]["run"]
+        self.assertIn("set -euo pipefail", command)
+        self.assertIn("tests/verify_track20_innovate_consumer.py --wheel-pins", command)
+        self.assertIn('--require-hashes --only-binary=:all: -r requirements-outcomes.txt -r "$RUNNER_TEMP/estimator-ipc-wheels.txt"', command)
+        self.assertIn("python -m pip check", command)
+        self.assertNotIn("continue-on-error", steps[install])
+
     def test_direct_python_jobs_verify_the_selected_patch_before_use(self):
         required = {
             "contracts": {"contracts"},
