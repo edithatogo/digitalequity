@@ -156,6 +156,23 @@ class EstimatorQualification(unittest.TestCase):
         actual = cell(self.result, 4, 4)["standard_error"]
         self.assertAlmostEqual(actual, math.sqrt(expected_variance), places=10)
 
+    def test_minimum_cluster_operating_characteristic_oracle(self):
+        # This known-answer check does not assert nominal small-sample coverage.
+        sys.path.insert(0, str(ROOT / "tests"))
+        import qualify_outcomes_operating_characteristics as audit
+
+        panel = audit.panel(10, 20261230)
+        expected = audit.direct_oracle(panel)
+        result = bridge.estimate(panel)
+        for row in result["group_time"]:
+            if row["estimate_status"] != "normalized_reference":
+                self.assertAlmostEqual(row["estimate"], expected[row["time"]]["estimate"], places=9)
+                self.assertAlmostEqual(row["standard_error"] ** 2, expected[row["time"]]["variance"], places=9)
+        law = audit.exact_coverage(10)
+        self.assertAlmostEqual(law["pointwise_analytical_coverage"], 0.9206017593572782, places=11)
+        for n in (10, 20, 30, 50, 100):
+            self.assertLess(audit.exact_coverage(n)["absolute_difference"], 1e-10)
+
     def test_units_are_not_independent_assignment_clusters(self):
         panel = copy.deepcopy(self.panel)
         for row in panel["rows"]:
