@@ -1090,7 +1090,8 @@ class MaintenanceProfileTests(unittest.TestCase):
             "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence",
                                                   "track20-paignia-evidence", "track20-kairos-evidence",
                                                   "track20-cohort-evidence", "track20-mars-evidence",
-                                                  "track20-bounds-evidence", "track20-exact-allocation", "track20-publication"},
+                                                  "track20-bounds-evidence", "track20-exact-allocation", "track20-publication",
+                                                  "track20-manski"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
             "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
@@ -3627,12 +3628,78 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("python -m pip check", command)
         self.assertNotIn("continue-on-error", steps[install])
 
+    def test_manski_uses_separate_locked_runtimes_and_scoped_evidence(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        flow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        job = flow["jobs"]["manski-parity"]
+        self.assertEqual(job["env"]["VOIAGE_SOURCE_REVISION"], "5c85795843f36910cd7a085a8e252ad96174afa2")
+        self.assertEqual(job["env"]["VOIAGE_SOURCE_TREE_GIT_OID"], "2106adb7e408d008068310e39469facbeaf18fc0")
+        self.assertEqual(job["env"]["RUSTUP_TOOLCHAIN"], "1.99.1")
+        self.assertEqual(flow["permissions"], {"contents": "read"})
+        for name in ("tests/test_track20_manski.py", "tests/verify_track20_manski.py"):
+            self.assertIn(name, flow["on"]["pull_request"]["paths"])
+        steps = job["steps"]
+        provider, = [s for s in steps if s.get("with", {}).get("repository") == "edithatogo/voiage"]
+        self.assertEqual(provider["with"]["ref"], job["env"]["VOIAGE_SOURCE_REVISION"])
+        self.assertEqual(provider["with"]["persist-credentials"], "false")
+        build, = [s for s in steps if "uv sync" in s.get("run", "")]
+        self.assertEqual(build["working-directory"], ".provider-manski")
+        self.assertIn("uv sync --python 3.15.2 --frozen --no-editable --no-default-groups --group focused-tests", build["run"])
+        self.assertIn("uv pip check --python .venv/bin/python", build["run"])
+        replay, = [s for s in steps if "bash tests/interop/record_parity.sh" in s.get("run", "")]
+        self.assertIn('"$MANSKI_PROVIDER_ROOT/.venv/bin/python"', replay["run"])
+        self.assertIn("python -I -B tests/verify_track20_manski.py", replay["run"])
+        for step in steps:
+            self.assertNotIn("continue-on-error", step)
+            if "run" in step:
+                result = subprocess.run(["bash", "-n"], input=step["run"], text=True, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(steps[-2]["if"], "always()")
+        self.assertEqual(steps[-1]["if"], "always()")
+        self.assertEqual(steps[-1]["with"]["path"],
+                         "${{ runner.temp }}/track20-manski-${{ github.run_id }}-${{ github.run_attempt }}/")
+
+    def test_manski_index_retains_partial_evidence_and_refuses_hidden_or_linked_files(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        job = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["manski-parity"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            payload = root / "partial.packet"
+            payload.write_bytes(b"synthetic incomplete packet")
+            (root / "nested").mkdir()
+            (root / "nested/artifact-index.json").write_bytes(b"{}")
+            environment = {"PATH": os.defpath, "MANSKI_EVIDENCE": str(root), "MANSKI_JOB_STATUS": "failure",
+                           "MANSKI_CONSUMER_REVISION": "1"*40, "VOIAGE_SOURCE_REVISION": "2"*40,
+                           "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "2"}
+            command = ["bash", "-c", job["steps"][-2]["run"]]
+            result = subprocess.run(command, env=environment, capture_output=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            index_path = root / "artifact-index.json"
+            original = index_path.read_bytes()
+            index = json.loads(original)
+            self.assertEqual(set(index["files"]), {"partial.packet", "nested/artifact-index.json"})
+            self.assertEqual(index["files"]["partial.packet"]["sha256"], hashlib.sha256(payload.read_bytes()).hexdigest())
+            self.assertEqual(index["job_status_before_archive"], "failure")
+            self.assertIs(index["stage_a_complete"], False)
+            self.assertIs(index["publication_authorised"], False)
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True, check=False).returncode, 0)
+            self.assertEqual(index_path.read_bytes(), original)
+            index_path.unlink()
+            hidden = root / ".unexpected"
+            hidden.write_bytes(b"hidden partial evidence")
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True, check=False).returncode, 0)
+            self.assertFalse(index_path.exists())
+            hidden.unlink()
+            (root / "linked.packet").symlink_to(payload)
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True, check=False).returncode, 0)
+            self.assertFalse(index_path.exists())
+
     def test_direct_python_jobs_verify_the_selected_patch_before_use(self):
         required = {
             "contracts": {"contracts"},
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
                                                   "kairos-parity", "cohort-parity", "mars-parity", "bounds-parity",
-                                                  "exact-allocation-parity", "publication-package-parity"},
+                                                  "exact-allocation-parity", "publication-package-parity", "manski-parity"},
             "outcomes-estimator": {"estimator"},
             "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},

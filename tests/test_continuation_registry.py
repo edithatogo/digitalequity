@@ -1620,11 +1620,35 @@ class PublicReceiptTests(unittest.TestCase):
             live["current_source_sha256"][name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(nested[name], False)
+        manski_path = BASE / "verification/track20-manski-receiving-20261230/source-forward-v1.json"
+        self.assertTrue(manski_path.is_file() and not manski_path.is_symlink())
+        manski = json.loads(manski_path.read_bytes())
+        self.assertEqual(manski["schema_version"], 1)
+        self.assertEqual(manski["handoff_id"], "TRACK20-MANSKI-RECEIVING-20261230-V1")
+        self.assertEqual(manski["prior_revision"], "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29")
+        self.assertEqual(manski["preserved_receipts_sha256"], {
+            "conductor/verification/track20-publication-receiving-20261230/source-forward-v8.json":
+            "d06ceefe5fab90f77dfddd3c8f46cc577870fea2284635177d31bb3ab92dcc85",
+        })
+        self.check_current_files(BASE.parent, manski["preserved_receipts_sha256"])
+        self.assertEqual(set(manski["source_sha256"]), {
+            ".github/opengrep-reviewed-findings.json",
+            ".github/workflows/track20-dapane-discount-receiving.yml", "tools/verify.py",
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+            "tests/test_track20_manski.py", "tests/verify_track20_manski.py",
+        })
+        for name, binding in manski["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(manski[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"])
                                              | set(publication["source_sha256"])
                                              | set(runtime["source_sha256"]) | set(archive["source_sha256"])
-                                             | set(census["source_sha256"]) | set(nested["source_sha256"])})
+                                             | set(census["source_sha256"]) | set(nested["source_sha256"])
+                                             | set(manski["source_sha256"])})
         return live
 
     def check_squashed_edition(self, receipt, revision):
@@ -2004,6 +2028,8 @@ class PublicReceiptTests(unittest.TestCase):
             'packages/epistemic-publication/tests/frozen_epistemic_figures.py',
             'tests/test_epistemic_publication.py',
             'tests/verify_epistemic_publication.py',
+            'tests/test_track20_manski.py',
+            'tests/verify_track20_manski.py',
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
         self.assertFalse(evppi["independent_review_completed"])
@@ -3112,6 +3138,9 @@ class PublicReceiptTests(unittest.TestCase):
         publication = b'        checks.append(test("estimator", "test_epistemic_publication.py", ("estimator/python-dependencies",)))\n'
         self.assertEqual(current_driver.count(publication), 1)
         current_driver = current_driver.replace(publication, b"", 1)
+        manski = b'        checks.append(test("estimator", "test_track20_manski.py", ("estimator/python-dependencies",)))\n'
+        self.assertEqual(current_driver.count(manski), 1)
+        current_driver = current_driver.replace(manski, b"", 1)
         # Keep the exact additional offline suites and one CLI check. Check the previous driver
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'

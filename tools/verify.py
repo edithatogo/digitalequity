@@ -286,6 +286,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
                          (("OMP_NUM_THREADS", "1"), ("OPENBLAS_NUM_THREADS", "1"), ("PYTHONDONTWRITEBYTECODE", "1")))]
         checks.append(test("estimator", "test_track20_exact_allocation.py", ("estimator/python-dependencies",)))
         checks.append(test("estimator", "test_epistemic_publication.py", ("estimator/python-dependencies",)))
+        checks.append(test("estimator", "test_track20_manski.py", ("estimator/python-dependencies",)))
         checks.append(Check(
             "estimator/spatial-reference",
             (*python, str(root / "tests/verify_track23_spatial_reference.py")),

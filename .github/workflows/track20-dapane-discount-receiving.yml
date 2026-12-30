@@ -6,6 +6,8 @@ on:
       - '.github/workflows/track20-dapane-discount-receiving.yml'
       - 'packages/epistemic-publication/**'
       - 'tests/test_epistemic_publication.py'
+      - 'tests/test_track20_manski.py'
+      - 'tests/verify_track20_manski.py'
       - 'tests/verify_epistemic_publication.py'
       - 'docs/epistemic-publication.md'
       - 'tests/interop/record_parity.sh'
@@ -131,6 +133,166 @@ permissions:
   contents: read
 
 jobs:
+  manski-parity:
+    if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MANSKI_PROVIDER_ROOT: ${{ github.workspace }}/.provider-manski
+      MANSKI_CONSUMER_REVISION: ${{ github.event.pull_request.head.sha }}
+      VOIAGE_SOURCE_REVISION: 5c85795843f36910cd7a085a8e252ad96174afa2
+      VOIAGE_SOURCE_TREE_GIT_OID: 2106adb7e408d008068310e39469facbeaf18fc0
+      VOIAGE_SOURCE_CLEAN: 'true'
+      RUSTUP_TOOLCHAIN: 1.99.1
+    steps:
+      - name: Start fresh scoped Manski evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          manski_evidence="$RUNNER_TEMP/track20-manski-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$manski_evidence"
+          printf 'MANSKI_EVIDENCE=%s\n' "$manski_evidence" >> "$GITHUB_ENV"
+          printf 'qualification not yet complete\n' > "$manski_evidence/started.txt"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/voiage
+          ref: 5c85795843f36910cd7a085a8e252ad96174afa2
+          path: .provider-manski
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the selected Python patch
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+        with:
+          version: '0.13.6'
+          enable-cache: false
+      - name: Bind the exact provider and consumer sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$MANSKI_CONSUMER_REVISION"
+          test "$(git -C "$MANSKI_PROVIDER_ROOT" rev-parse HEAD)" = "$VOIAGE_SOURCE_REVISION"
+          test "$(git -C "$MANSKI_PROVIDER_ROOT" rev-parse 'HEAD^{tree}')" = "$VOIAGE_SOURCE_TREE_GIT_OID"
+          test -z "$(git -C "$MANSKI_PROVIDER_ROOT" status --porcelain=v1 --untracked-files=no)"
+          printf 'SOURCE_DATE_EPOCH=%s\n' "$(git -C "$MANSKI_PROVIDER_ROOT" show -s --format=%ct HEAD)" >> "$GITHUB_ENV"
+          python -I -B - <<'PY' > "$MANSKI_EVIDENCE/source-identity.json"
+          import hashlib, json, os, pathlib, shutil, subprocess, sys
+          consumer = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          provider = pathlib.Path(os.environ["MANSKI_PROVIDER_ROOT"])
+          def git(root, *args):
+              return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+          names = ("tests/verify_track20_manski.py", "tests/test_track20_manski.py",
+                   "frontier/provider_ipc.py", "frontier/quasi_experimental_frontier.py",
+                   "tests/interop/record_parity.sh", "tests/verify_track20_innovate_consumer.py",
+                   ".github/workflows/track20-dapane-discount-receiving.yml")
+          print(json.dumps({"schema_version": "track20.manski.hosted-source.v1",
+              "consumer_revision": git(consumer, "rev-parse", "HEAD"),
+              "consumer_tree": git(consumer, "rev-parse", "HEAD^{tree}"),
+              "provider_revision": git(provider, "rev-parse", "HEAD"),
+              "provider_tree": git(provider, "rev-parse", "HEAD^{tree}"),
+              "consumer_sources": {p: hashlib.sha256((consumer/p).read_bytes()).hexdigest() for p in names},
+              "consumer_python": sys.version, "free_disk_bytes": shutil.disk_usage(os.environ["RUNNER_TEMP"]).free,
+              "upstream_received": False, "stage_a_complete": False, "publication_authorised": False}, indent=2))
+          PY
+      - name: Install the existing locked consumer IPC and schema wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_innovate_consumer.py --wheel-pins > "$MANSKI_EVIDENCE/consumer-wheels.txt"
+          python -m pip install --require-hashes --only-binary=:all: -r "$MANSKI_EVIDENCE/consumer-wheels.txt" \
+            2>&1 | tee "$MANSKI_EVIDENCE/consumer-install.log"
+          python -m pip check 2>&1 | tee "$MANSKI_EVIDENCE/consumer-pip-check.log"
+      - name: Build and install the exact upstream provider in its own locked environment
+        working-directory: .provider-manski
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv --version | tee "$MANSKI_EVIDENCE/uv-version.txt"
+          test "$(uv --version | cut -d ' ' -f 2)" = '0.13.6'
+          echo 'a33e4573226a0808932fe2d2408571ae2409e0f73584bb2a0555d5197e40d8a6  uv.lock' | sha256sum -c -
+          echo 'fe5e16ea30d4f59d1b9c37a5914238825309b3c12e196c5c5a53a0ec9e1be7ab  rust/Cargo.lock' | sha256sum -c -
+          rustup toolchain install 1.99.1 --profile minimal 2>&1 | tee "$MANSKI_EVIDENCE/rust-install.log"
+          rustc --version --verbose > "$MANSKI_EVIDENCE/rust-version.txt"
+          uv sync --python 3.15.2 --frozen --no-editable --no-default-groups --group focused-tests \
+            2>&1 | tee "$MANSKI_EVIDENCE/provider-install.log"
+          .venv/bin/python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 2))'
+          uv pip check --python .venv/bin/python 2>&1 | tee "$MANSKI_EVIDENCE/provider-pip-check.log"
+      - name: Compare exact bounds through the installed Arrow and Polars APIs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B tests/test_track20_manski.py 2>&1 | tee "$MANSKI_EVIDENCE/oracle-tests.log"
+          bash tests/interop/record_parity.sh "$MANSKI_EVIDENCE/driver.json" stdout \
+            python -I -B tests/verify_track20_manski.py \
+            --provider-root "$MANSKI_PROVIDER_ROOT" \
+            --provider-python "$MANSKI_PROVIDER_ROOT/.venv/bin/python" \
+            --output-dir "$MANSKI_EVIDENCE/qualification"
+      - name: Verify completed candidate qualification and retained holds
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY' 2>&1 | tee "$MANSKI_EVIDENCE/receipt-check.log"
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["MANSKI_EVIDENCE"])
+          receipt = json.loads((root/"qualification/receipt.json").read_bytes())
+          assert receipt["schema_version"] == "track20.manski.consumer-qualification.v2"
+          assert receipt["status"] == "passed" and receipt["consumer"]["revision"] == os.environ["MANSKI_CONSUMER_REVISION"]
+          assert receipt["provider_revision"] == os.environ["VOIAGE_SOURCE_REVISION"]
+          assert receipt["provider_tree"] == os.environ["VOIAGE_SOURCE_TREE_GIT_OID"]
+          assert receipt["api_calls"] == receipt["native_calls"] == 188
+          assert receipt["numerical_cases"] == 83 and receipt["refused_cases"] == 11
+          assert receipt["independent_boundary_decodes"] == 9 and receipt["independent_parameter_decodes"] == 94
+          assert receipt["prior_controls_sha256"] == "0903c8a8753a07e3bbdb1f26471d6091f58929356d4f04fb904f8c0024f66570"
+          assert receipt["controls_sha256"] == "25a3c90d4e7200568297c29fc7f6400890eab836609a2ccada5cbbb6114e1e11"
+          assert receipt["synthetic_only"] is True and receipt["public_promotion_hold"] is True
+          for key in ("scientific_acceptance", "publication_authorised", "upstream_received",
+                      "stage_a_complete", "production_route_changed"):
+              assert receipt[key] is False
+          assert receipt["production_implementations_retired"] == []
+          print("Passed 188 installed native calls, 83 numerical cases, 11 refusals and independent IPC decoding")
+          print("Upstream receiving and Stage B remain held")
+          PY
+      - name: Index completed and partial Manski evidence
+        if: always()
+        shell: bash
+        env:
+          MANSKI_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["MANSKI_EVIDENCE"])
+          paths = sorted(root.rglob("*"))
+          assert not (root/"artifact-index.json").exists()
+          assert not any(p.is_symlink() or any(s.startswith(".") for s in p.relative_to(root).parts) for p in paths)
+          files = {p.relative_to(root).as_posix(): {"bytes": p.stat().st_size,
+              "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths if p.is_file()}
+          index = {"schema_version": "track20.manski.hosted-artifacts.v1", "files": files,
+              "job_status_before_archive": os.environ["MANSKI_JOB_STATUS"],
+              "consumer_revision": os.environ["MANSKI_CONSUMER_REVISION"],
+              "provider_revision": os.environ["VOIAGE_SOURCE_REVISION"],
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "publication_authorised": False, "stage_a_complete": False}
+          (root/"artifact-index.json").write_text(json.dumps(index, indent=2)+"\n")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: track20-manski-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/track20-manski-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 14
+
   exact-allocation-parity:
     if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-26.04
