@@ -1,0 +1,804 @@
+{
+  "schema_version": "1.0.0",
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "/root/manski_repro_review",
+  "role": "Independent numerical reproducibility and installed/native evidence reviewer",
+  "authored_candidate": false,
+  "repository": "edithatogo/voiage",
+  "pull_request": 1500,
+  "candidate_revision": "1d30e5381ed7a812910cc4d9172525e5be8fa791",
+  "candidate_tree": "aca578e03d41cbdddef8ec5f72e90297dfa72ba5",
+  "parent_revision": "cba43c9690eb8a9a7abc4ce89fd6e63a281b21b6",
+  "actual_pr_merge": "7acdd867d4435cc47ab25276d3391e167bd857b7",
+  "disposition": "PASS_BOUNDED_SOURCE_AND_EXACT_NATIVE_REPRODUCIBILITY_WITH_PRIVACY_AND_PROTECTED_RECEIVING_HELD",
+  "scope": "V7 test-display correction following V6 typed positive-limit callback; exact source continuity, independent CLI reproduction, actual operational/installed/full-tox evidence and retained numerical policies. No new empirical dataset or provider implementation.",
+  "source_equivalence": {
+    "proof": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-source-preflight-1d30e53-v1.json",
+      "bytes": 20701,
+      "sha256": "9f32d633adf3bb65217fe36d0f55b6f50c8fbbdc25c776fa6e21573d358b6181"
+    },
+    "whole_tree_v6_v7_changed_paths": [
+      {
+        "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230.md",
+        "v6": {
+          "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0e31483251c4add290a4e984e3c569a0e455934d",
+          "size": 15829,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/0e31483251c4add290a4e984e3c569a0e455934d"
+        },
+        "v7": {
+          "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "96cd93abded25a0a5f7a58bb4c1bc33d716af916",
+          "size": 17656,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/96cd93abded25a0a5f7a58bb4c1bc33d716af916"
+        }
+      },
+      {
+        "path": "tests/test_standardized_ingestion_cli_limits.py",
+        "v6": {
+          "path": "tests/test_standardized_ingestion_cli_limits.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c37a63a5b79d8ac6da3b283ec172ad86aca870cb",
+          "size": 4536,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/c37a63a5b79d8ac6da3b283ec172ad86aca870cb"
+        },
+        "v7": {
+          "path": "tests/test_standardized_ingestion_cli_limits.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "72cc3ad4e9ece127d5ca230dd92b19d18f948eb9",
+          "size": 5488,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/72cc3ad4e9ece127d5ca230dd92b19d18f948eb9"
+        }
+      },
+      {
+        "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230-v7.json",
+        "v6": null,
+        "v7": {
+          "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230-v7.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5abd4d95a64eac4e5a282a159f1cd75a4f797248",
+          "size": 6694,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/5abd4d95a64eac4e5a282a159f1cd75a4f797248"
+        }
+      }
+    ],
+    "verified_bindings": [
+      {
+        "path": "rust/crates/voiage-numerics/src/evpi.rs",
+        "v5": {
+          "path": "rust/crates/voiage-numerics/src/evpi.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "15b38fac08f519d3b5902898218d90cc4db3225d",
+          "size": 12819,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/15b38fac08f519d3b5902898218d90cc4db3225d"
+        },
+        "v6": {
+          "path": "rust/crates/voiage-numerics/src/evpi.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "15b38fac08f519d3b5902898218d90cc4db3225d",
+          "size": 12819,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/15b38fac08f519d3b5902898218d90cc4db3225d"
+        },
+        "v7": {
+          "path": "rust/crates/voiage-numerics/src/evpi.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "15b38fac08f519d3b5902898218d90cc4db3225d",
+          "size": 12819,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/15b38fac08f519d3b5902898218d90cc4db3225d"
+        }
+      },
+      {
+        "path": "rust/crates/voiage-numerics/src/evpi_resume.rs",
+        "v5": {
+          "path": "rust/crates/voiage-numerics/src/evpi_resume.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9f6a3a380c7322bd22133d2560242bb3de370e26",
+          "size": 9514,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/9f6a3a380c7322bd22133d2560242bb3de370e26"
+        },
+        "v6": {
+          "path": "rust/crates/voiage-numerics/src/evpi_resume.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9f6a3a380c7322bd22133d2560242bb3de370e26",
+          "size": 9514,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/9f6a3a380c7322bd22133d2560242bb3de370e26"
+        },
+        "v7": {
+          "path": "rust/crates/voiage-numerics/src/evpi_resume.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9f6a3a380c7322bd22133d2560242bb3de370e26",
+          "size": 9514,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/9f6a3a380c7322bd22133d2560242bb3de370e26"
+        }
+      },
+      {
+        "path": "voiage/methods/blocker_bounty.py",
+        "v5": {
+          "path": "voiage/methods/blocker_bounty.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f65c7b09ad91c46e4292f48583e3ba0569c3c89f",
+          "size": 17949,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/f65c7b09ad91c46e4292f48583e3ba0569c3c89f"
+        },
+        "v6": {
+          "path": "voiage/methods/blocker_bounty.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f65c7b09ad91c46e4292f48583e3ba0569c3c89f",
+          "size": 17949,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/f65c7b09ad91c46e4292f48583e3ba0569c3c89f"
+        },
+        "v7": {
+          "path": "voiage/methods/blocker_bounty.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f65c7b09ad91c46e4292f48583e3ba0569c3c89f",
+          "size": 17949,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/f65c7b09ad91c46e4292f48583e3ba0569c3c89f"
+        }
+      },
+      {
+        "path": "voiage/main_backends.py",
+        "v5": {
+          "path": "voiage/main_backends.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "beadb1cd8abaef1f871b3203102104077bf4ab0f",
+          "size": 51632,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/beadb1cd8abaef1f871b3203102104077bf4ab0f"
+        },
+        "v6": {
+          "path": "voiage/main_backends.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "beadb1cd8abaef1f871b3203102104077bf4ab0f",
+          "size": 51632,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/beadb1cd8abaef1f871b3203102104077bf4ab0f"
+        },
+        "v7": {
+          "path": "voiage/main_backends.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "beadb1cd8abaef1f871b3203102104077bf4ab0f",
+          "size": 51632,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/beadb1cd8abaef1f871b3203102104077bf4ab0f"
+        }
+      },
+      {
+        "path": "voiage/contracts/kernel.py",
+        "v5": {
+          "path": "voiage/contracts/kernel.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ea044caf7f8be5057505be4ac7c4ce357b883fc",
+          "size": 9284,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/5ea044caf7f8be5057505be4ac7c4ce357b883fc"
+        },
+        "v6": {
+          "path": "voiage/contracts/kernel.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ea044caf7f8be5057505be4ac7c4ce357b883fc",
+          "size": 9284,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/5ea044caf7f8be5057505be4ac7c4ce357b883fc"
+        },
+        "v7": {
+          "path": "voiage/contracts/kernel.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ea044caf7f8be5057505be4ac7c4ce357b883fc",
+          "size": 9284,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/5ea044caf7f8be5057505be4ac7c4ce357b883fc"
+        }
+      },
+      {
+        "path": "r-package/voiageR/src/rust/src/lib.rs",
+        "v5": {
+          "path": "r-package/voiageR/src/rust/src/lib.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b2605c4e11bd5d1fd939105dd7fc1173138e8258",
+          "size": 4932,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/b2605c4e11bd5d1fd939105dd7fc1173138e8258"
+        },
+        "v6": {
+          "path": "r-package/voiageR/src/rust/src/lib.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b2605c4e11bd5d1fd939105dd7fc1173138e8258",
+          "size": 4932,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/b2605c4e11bd5d1fd939105dd7fc1173138e8258"
+        },
+        "v7": {
+          "path": "r-package/voiageR/src/rust/src/lib.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b2605c4e11bd5d1fd939105dd7fc1173138e8258",
+          "size": 4932,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/b2605c4e11bd5d1fd939105dd7fc1173138e8258"
+        }
+      },
+      {
+        "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+        "v5": {
+          "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+          "size": 99710,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/107dee57acc9396c81e350d37c9c75ee1cdee015"
+        },
+        "v6": {
+          "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+          "size": 99710,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/107dee57acc9396c81e350d37c9c75ee1cdee015"
+        },
+        "v7": {
+          "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+          "size": 99710,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/107dee57acc9396c81e350d37c9c75ee1cdee015"
+        }
+      },
+      {
+        "path": "tests/test_evpi_common_offset.py",
+        "v5": {
+          "path": "tests/test_evpi_common_offset.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "aca99a669f0634b5c18e148bdaa9a822a197af33",
+          "size": 11837,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/aca99a669f0634b5c18e148bdaa9a822a197af33"
+        },
+        "v6": {
+          "path": "tests/test_evpi_common_offset.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "aca99a669f0634b5c18e148bdaa9a822a197af33",
+          "size": 11837,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/aca99a669f0634b5c18e148bdaa9a822a197af33"
+        },
+        "v7": {
+          "path": "tests/test_evpi_common_offset.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "aca99a669f0634b5c18e148bdaa9a822a197af33",
+          "size": 11837,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/aca99a669f0634b5c18e148bdaa9a822a197af33"
+        }
+      },
+      {
+        "path": "pyproject.toml",
+        "v5": {
+          "path": "pyproject.toml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8e123811c6357d89d68f27d195820a13f791b2a",
+          "size": 10882,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/f8e123811c6357d89d68f27d195820a13f791b2a"
+        },
+        "v6": {
+          "path": "pyproject.toml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8e123811c6357d89d68f27d195820a13f791b2a",
+          "size": 10882,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/f8e123811c6357d89d68f27d195820a13f791b2a"
+        },
+        "v7": {
+          "path": "pyproject.toml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8e123811c6357d89d68f27d195820a13f791b2a",
+          "size": 10882,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/f8e123811c6357d89d68f27d195820a13f791b2a"
+        }
+      },
+      {
+        "path": "uv.lock",
+        "v5": {
+          "path": "uv.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d7d67dfe18f1c99c488a15daaa6aca583aaa9c6c",
+          "size": 408839,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/d7d67dfe18f1c99c488a15daaa6aca583aaa9c6c"
+        },
+        "v6": {
+          "path": "uv.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d7d67dfe18f1c99c488a15daaa6aca583aaa9c6c",
+          "size": 408839,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/d7d67dfe18f1c99c488a15daaa6aca583aaa9c6c"
+        },
+        "v7": {
+          "path": "uv.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d7d67dfe18f1c99c488a15daaa6aca583aaa9c6c",
+          "size": 408839,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/d7d67dfe18f1c99c488a15daaa6aca583aaa9c6c"
+        }
+      },
+      {
+        "path": "rust/Cargo.lock",
+        "v5": {
+          "path": "rust/Cargo.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17a47beda66b5f1a3d9d7456526dfbc31228989c",
+          "size": 39492,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/17a47beda66b5f1a3d9d7456526dfbc31228989c"
+        },
+        "v6": {
+          "path": "rust/Cargo.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17a47beda66b5f1a3d9d7456526dfbc31228989c",
+          "size": 39492,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/17a47beda66b5f1a3d9d7456526dfbc31228989c"
+        },
+        "v7": {
+          "path": "rust/Cargo.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17a47beda66b5f1a3d9d7456526dfbc31228989c",
+          "size": 39492,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/17a47beda66b5f1a3d9d7456526dfbc31228989c"
+        }
+      },
+      {
+        "path": "tox.ini",
+        "v5": {
+          "path": "tox.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fbd28d5e51dfd13df6eb2ef9e2811a4915d69e87",
+          "size": 7431,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/fbd28d5e51dfd13df6eb2ef9e2811a4915d69e87"
+        },
+        "v6": {
+          "path": "tox.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fbd28d5e51dfd13df6eb2ef9e2811a4915d69e87",
+          "size": 7431,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/fbd28d5e51dfd13df6eb2ef9e2811a4915d69e87"
+        },
+        "v7": {
+          "path": "tox.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fbd28d5e51dfd13df6eb2ef9e2811a4915d69e87",
+          "size": 7431,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/fbd28d5e51dfd13df6eb2ef9e2811a4915d69e87"
+        }
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "v5": {
+          "path": ".github/workflows/ci.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "89cf53205891e4cb433dfd5542b7e20579f2a0a6",
+          "size": 29761,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/89cf53205891e4cb433dfd5542b7e20579f2a0a6"
+        },
+        "v6": {
+          "path": ".github/workflows/ci.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "89cf53205891e4cb433dfd5542b7e20579f2a0a6",
+          "size": 29761,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/89cf53205891e4cb433dfd5542b7e20579f2a0a6"
+        },
+        "v7": {
+          "path": ".github/workflows/ci.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "89cf53205891e4cb433dfd5542b7e20579f2a0a6",
+          "size": 29761,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/89cf53205891e4cb433dfd5542b7e20579f2a0a6"
+        }
+      },
+      {
+        "path": "voiage/ingestion/cli.py",
+        "v5": {
+          "path": "voiage/ingestion/cli.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "514c95e102a9ef2d36a59122f7f0d6220cc2c5fc",
+          "size": 24140,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/514c95e102a9ef2d36a59122f7f0d6220cc2c5fc"
+        },
+        "v6": {
+          "path": "voiage/ingestion/cli.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f1e6c11eac3f50bb7febf8b3069b8484ae4de6d7",
+          "size": 24555,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/f1e6c11eac3f50bb7febf8b3069b8484ae4de6d7"
+        },
+        "v7": {
+          "path": "voiage/ingestion/cli.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f1e6c11eac3f50bb7febf8b3069b8484ae4de6d7",
+          "size": 24555,
+          "url": "https://api.github.com/repos/edithatogo/voiage/git/blobs/f1e6c11eac3f50bb7febf8b3069b8484ae4de6d7"
+        }
+      }
+    ],
+    "all_14_named_bindings_match_v6": true,
+    "all_13_non_cli_bindings_match_reviewed_v5": true,
+    "actual_merge_tree_equals_candidate": true,
+    "callback_diff": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-cli-callback-v5-v7.diff",
+      "bytes": 2199,
+      "sha256": "66d7292b5ab12914c14032f0a9b03f8a559a9c6fc76e812a704a3255f5005a64"
+    },
+    "callback_assessment": "Six integer options replace deprecated Typer min metadata with a typed callback that rejects values below one before ingestion. Defaults and integer parsing remain intact. This is a semantic source change from V5, not an unchanged-CLI claim.",
+    "v7_test_assessment": "Only two message comparisons apply Click unstyle. The forced-style path verifies actual ANSI output before normalization and keeps exit codes, no ingestion calls and no output side effects asserted. Monkeypatch restores the renderer environment; no mock renderer or global styling disable is introduced.",
+    "runtime_kernel_wire_lock_workflow_threshold_changes_since_v6": false,
+    "historical_scope_limit": "The original 933 revision and later R/regret/resumable/shared-route corrections are not silently treated as one identical source. This addendum forwards the precisely bound V5/V6 files and their separate prior reviews."
+  },
+  "independent_focused_execution": {
+    "receipt": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-cli-v7-1d30e53/reproduction.json",
+      "bytes": 9327,
+      "sha256": "fc94a901bf7aac5d17919dbb65692de32a4586cbcf5f8ed716149a6ed43ac86c"
+    },
+    "script": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-cli-v7-1d30e53.py",
+      "bytes": 6574,
+      "sha256": "66ea8295c10970750bfde36ebc58418c83bf85cceb748a8e23bcd9ec8bc9c279"
+    },
+    "positive_sessions": [
+      {
+        "typer": "0.30.1",
+        "passed": 157,
+        "forced_style_cases": 45,
+        "exit_code": 0
+      },
+      {
+        "typer": "0.33.0",
+        "passed": 157,
+        "forced_style_cases": 45,
+        "exit_code": 0
+      }
+    ],
+    "negative_control": {
+      "typer": "0.30.1",
+      "mutation": "Remove only the two Click unstyle transformations in an external test copy",
+      "expected_failed": 45,
+      "passed": 84,
+      "exit_code": 1,
+      "sha256": "faf569c01ebadde191240b15a6d0323a5772ed36f0dfb4fb3be79aac55d5e419"
+    },
+    "source_only_profile": "CPython3.15.2, NumPy2.5.5, borrowed PyArrow27/Polars2.2, explicit Typer0.30.1 and0.33.0; existing local runtime used read-only.",
+    "profile_limits": [
+      "Source CLI diagnostic under actual CPython3.15.2; not an installed/native or full-tox gate",
+      "Readonly existing runtime and alternate Typer0.30.1 directory; shared DE dependencies include PyArrow27",
+      "Pytest auto-loaded third-party plugins, root conftest and configured addopts omitted only in this explicit bounded source diagnostic",
+      "Exact production pytest, coverage and full-tox gates remain unchanged and required",
+      "The fixed1257 numerical oracle was not repeated"
+    ],
+    "acceptance_gate_substitute": false
+  },
+  "native_artifact_review": {
+    "proof": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-v7-native-artifact-proof.json",
+      "bytes": 38249,
+      "sha256": "dd18ee0b8bcda3b47ea176c59ffcf78ccbc61187c9d646d04c2bc47dbe7755d7"
+    },
+    "script": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-v7-native-artifact-proof.py",
+      "bytes": 11416,
+      "sha256": "28359c49eb9bfefe1927ab047098d78b7ef6c6174c08ae0f0358638a3b68b54a"
+    },
+    "full_tox": {
+      "run_id": 52788926007,
+      "job_id": 163396791779,
+      "artifact_id": 18259065341,
+      "artifact": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-v7-full-tox-52788926007.zip",
+        "bytes": 120951,
+        "sha256": "ca2c221142772fd9f4e6e8c4aa51f40031f14e901ebf64774037b3b4767af8f4"
+      },
+      "result": "success",
+      "configured_environments": [
+        "lint",
+        "pandas-free",
+        "producer-compatibility",
+        "vale",
+        "joss",
+        "harness",
+        "typecheck",
+        "docs",
+        "ingestion-conformance",
+        "frontier-contract",
+        "version-sync",
+        "py315",
+        "min_versions",
+        "max_versions",
+        "coverage_report"
+      ],
+      "all_15_passed": true,
+      "clean_tracked_source": true,
+      "python": "3.15.2",
+      "tox": "4.67.2",
+      "typecheck": "Pass with Typer0.33.0; the six prior min deprecations are absent.",
+      "installed_numerical_suites": {
+        "py315": 287,
+        "min_versions": 287,
+        "max_versions": 287
+      },
+      "installed_coverage_counts": {
+        "passed": 6727,
+        "skipped": 35,
+        "xfailed": 1,
+        "warnings": 46,
+        "subtests_passed": 2
+      },
+      "installed_coverage_source": [
+        "/home/runner/work/voiage/voiage/.tox/coverage_report/lib/python3.15/site-packages/voiage"
+      ],
+      "cli_callback_coverage": "Lines32,34,35,36 hit; both outcomes of branch34 hit.",
+      "runtime_profiles": {
+        "normal_max_and_coverage": {
+          "numpy": "2.6.0",
+          "typer": "0.33.0",
+          "pyarrow": "26.0.1",
+          "polars": "2.2.0"
+        },
+        "min_versions": {
+          "numpy": "2.5.4",
+          "typer": "0.33.0",
+          "pyarrow": "26.0.0",
+          "polars": "2.1.0"
+        }
+      },
+      "wheel_digest_from_tox_receipt": "c19705433fbec184e20cc6b702c76644ca7e404e65d5c8daaf37b63a207fd7f9",
+      "wheel_bytes_independently_rehashed": false,
+      "capacity_limits": "The resource guard completed with returncode0. Its receipt explicitly does not establish physical-capacity qualification; sampled space and unknown cache state remain limitations."
+    },
+    "operational": {
+      "run_id": 52788321421,
+      "job_id": 163394717883,
+      "result": "success",
+      "artifact": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-v7-operational-1d30e53.zip",
+        "bytes": 187703,
+        "sha256": "323c276bd736e3c9b8f881a23b1082a4b7ac04a7df48471fa252660f23bcacd2"
+      },
+      "python": "3.15.2",
+      "numpy": "2.5.5",
+      "typer": "0.30.1",
+      "source_checkout_tests": 6727,
+      "skipped": 35,
+      "xfailed": 1,
+      "subtests_passed": 2,
+      "changed_lines": "25/25",
+      "changed_branches": "6/6",
+      "aggregate_coverage_percent": 95.4712325469427,
+      "source_profile_distinct_from_installed": true
+    },
+    "bridge": {
+      "run_id": 52788321172,
+      "deeply_inspected_jobs": [
+        163394717742,
+        163394717888
+      ],
+      "actual_checkout": "7acdd867d4435cc47ab25276d3391e167bd857b7",
+      "authenticated_tree_equal_to_candidate": "aca578e03d41cbdddef8ec5f72e90297dfa72ba5",
+      "cp315_installed_tests": 30,
+      "build_backend_tests": 22,
+      "windows_installed_tests": 30,
+      "runtime": {
+        "python": "3.15.2",
+        "rust": "1.85.1",
+        "installed_numpy": "2.6.0",
+        "installed_typer": "0.33.0",
+        "build_numpy": "2.5.5",
+        "build_typer": "0.30.1"
+      },
+      "sdist_without_git_identity_assertions_observed": true,
+      "downloadable_bridge_binary_artifact_available": false
+    },
+    "bindings": {
+      "run_id": 52788321239,
+      "all_16_jobs_successful": true,
+      "differential_conformance_job": 163410443349,
+      "inspection_scope": "Authenticated terminal job results; no claim to have reexecuted these jobs or inspected every platform log."
+    },
+    "final_gate_cutoff": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-v7-final-gates-1d30e53-v1.json",
+      "bytes": 78675,
+      "sha256": "5479074a48f9588b9dd71621b44407a7f23c41233d680e7a1e14afd0eb4452c8"
+    },
+    "main_ci_jobs": {
+      "success": 22,
+      "intentional_skips": 2,
+      "pending": 0
+    },
+    "rust_coverage": "Exact job163394716249 success; terminal status inspected, no separate Rust coverage archive downloaded in this review.",
+    "wheel_contract_jobs": "All four success; dedicated CPython3.15.2 and Windows logs deeply inspected. No claim to have replayed all operating systems locally."
+  },
+  "retained_numerical_evidence": {
+    "frozen_native_outputs": 1257,
+    "output_sha256": "70fd336269e937624c517e412e61394ebca83a6b244cecd79785e8fb8bb3c593",
+    "outputs_unchanged": true,
+    "native_1257_matrix_reexecuted_by_reviewer": false,
+    "exact_matches": 1241,
+    "one_ulp_differences_retained": 16,
+    "difference_case_indices": [
+      771,
+      772,
+      791,
+      815,
+      817,
+      827,
+      905,
+      922,
+      927,
+      948,
+      959,
+      985,
+      1018,
+      1065,
+      1171,
+      1235
+    ],
+    "tolerance_widened": false,
+    "universal_correct_rounding_claimed": false,
+    "reviewer_recomputed_output_file_hashes": true,
+    "v7_native_1257_matrix_rerun": false,
+    "v5_public_extreme_gap_controls_unchanged": true,
+    "precision_policy_changed": false,
+    "numpy_bitwise_universality_claimed": false
+  },
+  "historical_failures_preserved": [
+    {
+      "revision": "80689a1a4c14a815c6a02d373dbe957ad1eb10fd",
+      "run_id": 52776590285,
+      "result": "failure",
+      "reason": "Six Typer min deprecation diagnostics; other14 environments succeeded.",
+      "receipt": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/full-tox-failure-80689a1-v1.json",
+        "bytes": 4427,
+        "sha256": "562882a4ce943bf60ec5eede0afbe7f53b1aa6ad0a5ec49eefb7dc0ade57b181"
+      },
+      "archive": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/evpi-full-tox-52776590285-failed.zip",
+        "bytes": 121343,
+        "sha256": "21457a5f7612e096f2c44266f37efb07d0ecae5a4d78ad386a8f35de287cb9f2"
+      }
+    },
+    {
+      "revision": "cba43c9690eb8a9a7abc4ce89fd6e63a281b21b6",
+      "run_id": 52783628248,
+      "job_id": 163378617842,
+      "result": "failure",
+      "counts": {
+        "failed": 45,
+        "passed": 6637,
+        "skipped": 35,
+        "xfailed": 1
+      },
+      "reason": "Actual ANSI-rich messages defeated plain substring assertions.",
+      "log": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/governance-cba43c9-operational-job-163378617842.log",
+        "bytes": 258069,
+        "sha256": "034d84affa681abac1be721558349d576f6a5d9919570d7f59cee468ccccf6b9"
+      }
+    },
+    {
+      "revision": "cba43c9690eb8a9a7abc4ce89fd6e63a281b21b6",
+      "run_id": 52784251868,
+      "result": "cancelled",
+      "receipt": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/full-tox-cancelled-cba43c9-v1.json",
+        "bytes": 1103,
+        "sha256": "2e63404fda9498d3ca1ca1005ce8209342c70ce2add4caf3111e2eb39ed1e6e2"
+      }
+    },
+    {
+      "kind": "V7 author and reviewer diagnostic attempts",
+      "reason": "Initial non-forced environment did not reproduce ANSI; initial forced fixture and formatting attempts failed; the independent unstyle-removal negative control still fails as expected.",
+      "author_receipt": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/cli-v7/qualification-v7.json",
+        "bytes": 7958,
+        "sha256": "9176515824ea97982e1f05d781fd0b69b6d13c3d7a0c28bd19600dcac2b89265"
+      },
+      "reviewer_receipt": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-cli-v7-1d30e53/reproduction.json",
+        "bytes": 9327,
+        "sha256": "fc94a901bf7aac5d17919dbb65692de32a4586cbcf5f8ed716149a6ed43ac86c"
+      }
+    }
+  ],
+  "privacy": {
+    "run_id": 52788321180,
+    "job_id": 163394715591,
+    "conclusion": "failure",
+    "presidio_files_selected": 29,
+    "presidio_files_scanned": 29,
+    "blocking_findings": 16,
+    "reviewed_nonidentifiers": 0,
+    "advisory_findings": 1,
+    "fixture_bytes_unchanged": true,
+    "native_capture_is_diagnostic_not_admission": true,
+    "owner": "Existing workstream2 RS805 writer",
+    "registry_modified": false,
+    "log": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/governance-1d30e53-privacy-job-163394715591.log",
+      "bytes": 48516,
+      "sha256": "a6d12ac12e6fb9667a3627df974987c8fb07394728d6caa85861d4f84fa868fe"
+    }
+  },
+  "material_new_numerical_findings": [],
+  "remaining_evidence": [
+    "Protected RS805 producer/consumer receiving and passing exact consumer privacy check; the current16 blockers remain blocking.",
+    "Final complete exact-revision panel receiving and protected upstream merge.",
+    "Separate downstream provider/reference integration, application replay, acceptance and rollback evidence before replacing any Digital Equity production implementation."
+  ],
+  "limits": [
+    "This review verifies bounded synthetic/software behavior, not empirical scientific validity or publication authorization.",
+    "The1257-output/16-one-ULP evidence remains historical and source-forwarded; it is not a newly executed final native universal-parity claim.",
+    "Full-tox wheel identity is recorded by the retained producer receipt; this artifact contains no wheel bytes for an independent binary rehash.",
+    "No normal checks, exclusions, precision tolerances or policy thresholds were changed by this reviewer."
+  ],
+  "evidence": {
+    "source_preflight": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-source-preflight-1d30e53-v1.json",
+      "bytes": 20701,
+      "sha256": "9f32d633adf3bb65217fe36d0f55b6f50c8fbbdc25c776fa6e21573d358b6181"
+    },
+    "native_proof": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-v7-native-artifact-proof.json",
+      "bytes": 38249,
+      "sha256": "dd18ee0b8bcda3b47ea176c59ffcf78ccbc61187c9d646d04c2bc47dbe7755d7"
+    },
+    "prior_review": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/repro-review-80689a1-addendum.json",
+      "bytes": 19887,
+      "sha256": "8cbfc2cfe317671d024cf001480161ca2d808abc8e5e78a36866dbaec0beba80"
+    },
+    "governance_addendum": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/governance-review-1d30e53-addendum.json",
+      "bytes": 11988,
+      "sha256": "fffd9fa949ff6aaedbc74fd4a772c71d21e9c56c0720c6afaa48739982f5a9e7"
+    }
+  },
+  "repository_source_modified": false,
+  "shared_registers_modified": false,
+  "remote_mutations": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "public_promotion_hold": true,
+  "stage_a_complete": false,
+  "stage_b_authorised": false
+}

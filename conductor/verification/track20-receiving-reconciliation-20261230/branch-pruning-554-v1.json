@@ -1,0 +1,17 @@
+{
+  "schema_version": "track20.kairos.completed-branch-pruning.v1",
+  "observed_at_utc": "2026-12-30T17:06:55.229361+00:00",
+  "repository": "edithatogo/kairos",
+  "pull_request": 554,
+  "received_revision": "86c2fe680c32aa85fa53e6a5de344519d3258ddc",
+  "head_branch": "subagent/track20/kairos-stateful-20261230",
+  "last_reviewed_head": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+  "branch_pruned": true,
+  "actor": "Repository automatic cleanup or another authorized receiver; this integrator observed the completed outcome and performed no delete.",
+  "observations": [
+    "Authenticated merged PR page displays Restore branch.",
+    "GitHub git/ref/heads/subagent/track20/kairos-stateful-20261230 returns404 while repository/main remain accessible.",
+    "PR555 is already retargeted to main; its branch and both reviewed histories remain intact."
+  ],
+  "destructive_history_rewrite": false
+}

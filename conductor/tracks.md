@@ -132,9 +132,10 @@ fourth Rust tier in `src/medallion.rs` yet).
 - [~] **TRACK-20 — Upstream ecosystem cutover and non-destructive mirror retirement**
   —
   [index](./tracks/track_20_upstream_ecosystem_cutover_20261223/index.md).
-  Two-stage cutover of reusable logic from `frontier/*.py` into owning sibling
-  repos (`dapane`, `voiage`, `innovate`, `paignia`, `UOGTO`, `kairos`,
-  `populate`, `mars`, `moderndid`, and a shared epistemic publication crate).
+  Two-stage cutover of reusable logic from `frontier/*.py` into verified owning
+  repositories (`dapane`, `voiage`, `innovate`, `paignia`, `UOGTO`, `kairos`,
+  `populate`, `mars`, external `jordandeklerk/moderndid`, and the generic
+  `packages/epistemic-publication` package within Digital Equity).
   Current capabilities are removed only after upstream merge, pinned SHA, and
   passing parity receipt (Stage A). The
   [historical allocation comparison](./verification/reconciliation-20261229/README.md#track-20-provider-comparison)

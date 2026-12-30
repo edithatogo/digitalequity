@@ -1,0 +1,18 @@
+{
+  "schema_version": "track20.kairos.received-base-equivalence.v1",
+  "prerequisite_reviewed": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+  "prerequisite_received": "86c2fe680c32aa85fa53e6a5de344519d3258ddc",
+  "reviewed_parent_tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+  "received_parent_tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+  "whole_tree_equal": true,
+  "file_mode_blob_differences": [],
+  "child_head": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+  "child_tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+  "reviewed_base_is_ancestor_of_child": true,
+  "merge_tree_exit_code": 1,
+  "merge_tree_log_sha256": "f6c54b7bcaa6641906b66c3a514ee1cae8d82fad978eb106b4485830f4e8d61c",
+  "source_forward_tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+  "resolution": "The received prerequisite and the child original prerequisite are identical entire Git trees. Retain the complete child tree when recording both actual histories; no upstream file, mode or source change can be discarded by this exact-tree proof.",
+  "workflow_or_policy_change": false,
+  "source_change": false
+}

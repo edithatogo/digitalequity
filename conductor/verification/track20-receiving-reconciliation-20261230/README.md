@@ -59,23 +59,87 @@ before this consumer. Exact-rational bounds, incompatible assumptions,
 true zero and binary64 reporting underflow remain distinct. No units,
 missingness, protected status or publication authority are inferred.
 
-## EVPI regression correction and failed full qualification
+## Qualified EVPI correction and preserved failures
 
 Voiage PR1500 at `80689a1a4c14a815c6a02d373dbe957ad1eb10fd` passed
 Operational Assurance with 6,598 tests and full changed-line/branch coverage.
 The separate [full-tox failure receipt](./evpi-full-tox-failure-80689a1-v1.json)
 preserves run 52776590285: fourteen of fifteen default environments pass;
 `typecheck` fails on six pre-existing `typer.Option(min=1)` deprecation
-diagnostics after resolving Typer 0.33.0. A scoped compatibility correction
-is in progress. That failure is not a numerical comparison failure, and
-full qualification remains incomplete. The 1,257 independent finite-input
-controls retain 1,241 exact and sixteen one-ULP results.
+diagnostics after resolving Typer 0.33.0. The scoped callback correction
+removed those arguments; the V6 Operational run then exposed 45 ANSI display
+assertion failures. That failure and the cancelled V6 full-tox run remain
+preserved separately.
+
+Current V7 `1d30e5381ed7a812910cc4d9172525e5be8fa791` passes its
+[three-role panel](./receiving-panel-1d30e53-v1.json) and exact installed native
+qualification. Full-tox run 52788926007 passes all fifteen configured
+environments. Its coverage suite reports 6,727 passing tests, 35 skips and
+one expected failure under Python 3.15.2, NumPy 2.6.0 and Typer 0.33.0.
+Operational uses its distinct NumPy 2.5.5/Typer 0.30.1 profile and passes all
+25 changed lines and six changed branches. All four bridge jobs and sixteen
+binding/conformance jobs pass. Independent source-profile tests exercise 45
+actual ANSI cases; removing normalization reproduces their 45 failures.
+
+The 1,257 independent finite-input controls retain 1,241 exact and sixteen
+one-ULP results. They were not rerun on V7; reviewed numerical source continuity
+and current installed-reference suites provide separate evidence. No universal
+correct-rounding claim is made. Required privacy and protected upstream
+receiving remain open.
+
+## Kairos authoritative identities and receiving sequence
+
+The [three-role panel](./receiving-panel-690ecd6-v1.json) passes the bounded
+identity and copied Arrow contract at PR555 `690ecd65f0785adb0681c030d94871a3bdb50ec8`.
+The exact Rust 1.99.1/Python 3.15.2/PyArrow 26 artifact passed thirteen binding
+tests. Independent replay verifies five events, two IPC streams and fourteen
+columns; C11 and ctypes layouts agree. Opaque handles and authoritative EventIds
+remain distinct, and each reset starts a new identity namespace. Native
+LargeUtf8 and copied DTO Utf8 retain separate physical profiles. Consumers
+continue to own payload copies, units, missingness, protection and holds.
+
+PR554's test-only prerequisite was [received under the existing protection](./protected-receiving-86c2fe6-v1.json)
+at `86c2fe680c32aa85fa53e6a5de344519d3258ddc`, with all five enforced contexts
+and the exact reviewed tree. Its independent source-receiving addendum applies
+the repository's owned-surface rule; four failed ancillary documentation,
+package and native-beta jobs remain failures and block their release scopes.
+PR555's earlier coverage failure occurs before comparison because the unreceived
+base had no trusted main artifact. Fresh trusted coverage at the actual received
+base, source synchronization and current enforced checks remain required.
+Application payload/occupancy replay, rollback and Stage B remain separate.
+
+## MARS raw fitting comparison and bounded correction
+
+[MARS PR271](https://github.com/edithatogo/mars/pull/271), candidate
+`bfe9c388d8d73067e19bcba899926385c56f49c0`, preserves complete training feature
+width and refuses invalid individual weights. Its [panel](./receiving-panel-bfe9c38-v1.json)
+passes three independent reviews and authenticates Rust 1.101.0/Python 3.14.11
+hosted execution: 43 tests without skips, sixteen fit calls (eleven successful,
+five refused), 829 predictions including 434 held-out points, and 44 matched
+payload digests. The maximum known-answer error is `1.7763568394002505e-15`.
+All 37 applicable checks pass; deployment is intentionally skipped.
+
+The raw fitter and Digital Equity's quantile hinge-pair/ridge/CV policy give
+different answers on the retained analytic surfaces, with discrepancies in
+both directions. They remain distinct methods. The compiled `Earth.fit`
+parity flag is still false, with zero compiled `Earth.fit` calls. The local
+fitter and CV helpers remain in production.
+
+Upstream receipt is still open: the public main readback reports protection
+disabled and no required contexts; the ruleset list is empty. The
+[operational receiving handoff](https://github.com/edithatogo/digitalequity/issues/90#issuecomment-8227836103)
+records this limitation and the pending owner disposition. An ordinary
+unprotected merge is not silently counted as the requested protected receipt.
 
 ## Exact privacy handoffs to the existing central writer
 
-The existing writer of
-[Repository Standards PR #805](https://github.com/edithatogo/repository-standards/pull/805)
-owns all scanner and registry changes. These additive records supply native
+The existing central writer now receives its bounded parent package through
+[Repository Standards PR #836](https://github.com/edithatogo/repository-standards/pull/836),
+which consolidates the successors of historical PR805 and PR831. The
+[versioned Track20 carry-forward](https://github.com/edithatogo/repository-standards/pull/836#issuecomment-8227557684)
+supplies the complete handoffs without expanding that package's existing
+admission scope. Scanner and registry changes remain with the central writer.
+These additive records supply native
 finding identities and substantive source proofs. They do not alter admission,
 disable detectors, change consumer pins or mark any failed privacy gate passed.
 
@@ -108,6 +172,13 @@ and provide a versioned adoption handoff. Fresh consumer privacy and aggregate
 checks must then pass. Technical classification is not research disclosure
 approval.
 
+PR345's copied native receipts also expose two public scanner-source checksums
+as four commit-bound findings. Their [exact identity handoff](https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8226545189)
+and [independent native/source review](https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8227241151)
+preserve exit 1 and zero reviewed findings. Later source-identical merge copies
+still require the existing complete-file, mode and ancestry controls; no
+arbitrary future-commit admission is inferred.
+
 ## Rollback and limits
 
 Any rollback of received PR341 must use a new protected commit restoring the
@@ -121,9 +192,19 @@ empirical scientific findings or permission to release research.
 
 ## Capability and provider revision matrix
 
-The [versioned matrix](./provider-revisions-v1.json) separates received bounded
+The [current versioned matrix](./provider-revisions-v2.json) separates received bounded
 capabilities from unreceived candidates and remaining production migrations.
-Its status does not expand any historical qualification domain.
+Its status does not expand any historical qualification domain. The
+[V1 matrix](./provider-revisions-v1.json) remains an unchanged historical
+observation. V2 distinguishes the MARS exchange totals from its grouped
+subset: 88 total native calls across three exchanges; 80 grouped specifications,
+16,080 grouped predictions and the grouped maximum error.
+
+The [Conductor status run](./conductor-status-working-v2.json) resolves all
+twenty directly registered plan targets, including three archived continuation
+plans. Track20 records 47 complete, eight in progress, two pending and one
+blocked task. These plan markers do not substitute for the linked execution
+and receiving evidence; the other nineteen registered plans are unchanged.
 
 ## Receiving metadata correction
 
@@ -132,6 +213,10 @@ preserves the first hosted PR345 failure: 96 checks passed and the frontier
 roadmap check rejected an extra preservation rule in the per-slice action
 inventory. The unchanged rule now belongs to the track acceptance criteria;
 the two open slices each retain exactly one action. The complete existing
-continuation profile passes all 97 checks locally under Python 3.15.1. Tests,
-verification inventories and production code are unchanged. Fresh hosted
-checks and independent receiving review remain required.
+continuation profile passes all 97 checks locally under Python 3.15.1. The
+[original hosted artifact](./hosted-continuation-e756d88-v1.json) also passes
+all 97 checks at clean merge `c20cdfc1c64382a6e2fb360d6d30375763f75ef7`,
+tree `1894d40b1bdd15e61927a132a832a200f96e9bc3`; all 96 indexed files verify.
+That exact result is not relabelled as a later successor run. Tests,
+verification inventories and production code are unchanged. Each later
+receiving revision still requires its current checks and independent review.

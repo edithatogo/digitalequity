@@ -44,7 +44,7 @@
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "TRACK-20-PR-3 Exact Populate allocation and bounded MARS prediction/serialization are received in PR341. Complete exact Manski upstream/consumer receiving, the EVPI regression correction, Kairos stateful/payload binding, remaining fitting/provisioning and separately reviewed Stage B application replays.",
+    "TRACK-20-PR-3 Exact Populate allocation and bounded MARS prediction/serialization are received in PR341. Receive the qualified Manski, EVPI, Kairos identity and bounded raw-MARS corrections at their exact reviewed revisions; preserve distinct fitting policies and complete separately reviewed application provisioning, replay and Stage B gates.",
     "TRACK-20-PR-4 Native package qualification and three-role review passed for PR339; central privacy admission and protected receiving remain open. Application provisioning and Australian consumer migration follow accepted Stage A."
   ]
 }

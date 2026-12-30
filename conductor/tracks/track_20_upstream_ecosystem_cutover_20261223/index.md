@@ -39,9 +39,12 @@ reviews; its required privacy check still prevents protected receiving.
 [Current receiving evidence](../../verification/track20-receiving-reconciliation-20261230/README.md)
 records the exact identities, complete archive and central privacy handoffs.
 Both Australian production modules remain in place. Shared Manski consumer
-native qualification passed in PR344, but upstream receiving and the remaining
-panel are separate. The demonstrated EVPI regression and additional Kairos
-stateful/payload requirements remain open in the plan.
+native qualification and its three-role panel passed in PR344; upstream and
+downstream protected receiving remain separate. The EVPI correction and additional
+Kairos identity binding pass their bounded native reviews; their receiving and
+application requirements remain open. The raw MARS fit comparison preserves
+the distinct local fitting policy. The [provider matrix](../../verification/track20-receiving-reconciliation-20261230/provider-revisions-v2.json)
+separates every accepted revision from its qualified, unreceived successor.
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)

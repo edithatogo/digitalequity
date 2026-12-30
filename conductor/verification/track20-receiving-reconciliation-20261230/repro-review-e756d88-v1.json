@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "review_id": "track20-de345-independent-reproducibility-e756d88-v1",
+  "reviewer": "/root/manski_repro_review",
+  "role": "Independent reproducibility/integration and documentation acceptance-boundary review",
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "candidate_authored_by_reviewer": false,
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 345,
+  "candidate_revision": "e756d88bce4d59f0cc4c7b32a56eaaf894150bfb",
+  "candidate_tree": "1894d40b1bdd15e61927a132a832a200f96e9bc3",
+  "local_frozen_equivalent": "97240da24b76bdc90af9440264e8765504ef3137",
+  "actual_pr_merge": "c20cdfc1c64382a6e2fb360d6d30375763f75ef7",
+  "base_received_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "disposition": "CHANGES_REQUIRED_NARROW_DOCUMENTATION_CORRECTION_WITH_PROTECTED_RECEIVING_HELD",
+  "substantive_inventory_and_evidence_review": "PASS",
+  "findings": [
+    {
+      "id": "DE345-REPRO-DOC-001",
+      "status": "changes_requested",
+      "severity": "minor",
+      "path": "conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/index.md",
+      "description": "The current summary says remaining Manski panel, although the owning plan, README and exact panel record all three reviews passed.",
+      "requested_change": "Replace remaining panel wording with the remaining upstream/downstream protected receiving requirement; preserve all historical panel flags in copied receipts."
+    },
+    {
+      "id": "DE345-REPRO-DOC-002",
+      "severity": "minor",
+      "status": "requested_cleanup",
+      "path": "conductor/architecture-plan.json",
+      "description": "The semantic changes belong only to Track20 PR3/PR4, but JSON serialization re-escapes Unicode in other owners historical entries. Those raw bytes are not unchanged.",
+      "requested_change": "Restore baseline UTF-8 serialization in the single frozen successor. Baseline ensure_ascii=False/indent2 roundtrip is byte-exact; preserve all unrelated semantic values and entry bytes."
+    }
+  ],
+  "ownership_verification": {
+    "total_slices": 98,
+    "semantically_changed_slice_ids": [
+      "TRACK-20-PR-3",
+      "TRACK-20-PR-4"
+    ],
+    "all_other_track_and_slice_values_unchanged": true,
+    "all_other_json_root_fields_unchanged": true,
+    "non_track20_raw_bytes_unchanged": false,
+    "raw_difference": "Unrelated non-ASCII characters reserialized as Unicode escapes in architecture-plan.json",
+    "baseline_utf8_roundtrip_byte_exact": true,
+    "shared_markdown_hunks": {
+      "conductor/index.md": {
+        "hunks": [
+          "@@ -54 +54 @@ Each row highlights the next evidence or decision needed."
+        ],
+        "diff_sha256": "41a19d073b840115ad2649fe1c13b8a4735ecfe1b0c8f17f45480b1badc9d975",
+        "raw_bytes_outside_track20_entry_identical": true
+      },
+      "conductor/stacked-prs.md": {
+        "hunks": [
+          "@@ -238 +238 @@ parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`."
+        ],
+        "diff_sha256": "fb5eb8f59094e0d35f327a5356e42b146ad3e8487f957344796a1b87856e9744",
+        "raw_bytes_outside_track20_entry_identical": true
+      },
+      "conductor/tracks.md": {
+        "hunks": [
+          "@@ -140,2 +140,5 @@ fourth Rust tier in `src/medallion.rs` yet).",
+          "@@ -147,2 +150,5 @@ fourth Rust tier in `src/medallion.rs` yet)."
+        ],
+        "diff_sha256": "e48834db173a6fce36b3b8abdfc9f1d071c46e98eb1c3c91c42f1d5eb2af291f",
+        "raw_bytes_outside_track20_entry_identical": true
+      }
+    }
+  },
+  "candidate_scope": {
+    "changed_files": 27,
+    "json_files_parsed": 20,
+    "all_paths": "Conductor Markdown or JSON only",
+    "runtime_tests_workflows_locks_provider_pins_changed": false,
+    "other_owning_track_plans_changed": false,
+    "source_read_mode": "Authenticated immutable Git objects at local97240da/tree1894d40b"
+  },
+  "metadata_correction": {
+    "unchanged_rule_moved": "Preserve separate unbounded rational IPF, TRS, conservative/conditional intervals, numerical refusal domains, historical failures and all scientific/publication holds.",
+    "remaining_work_count": 2,
+    "same_per_slice_action_inventory": true
+  },
+  "paths_and_digests": {
+    "markdown_local_paths_verified": 391,
+    "matrix_local_paths_verified": 31,
+    "frozen_receipt_copies_verified": 13,
+    "manski_independent_review_digests_verified": 3,
+    "publication_independent_review_digests_verified": 3,
+    "full_proof": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/de345/repro-doc-proof-e756d88-v3.json",
+      "sha256": "e669397b467b1ff0f3547f321a7eba1bff0a588a0aad84feff41059702ae1579"
+    }
+  },
+  "capability_matrix": {
+    "version": "track20.provider-revision-matrix.v1",
+    "rows": 17,
+    "counts": {
+      "Qualified and received": 11,
+      "Qualified but not received": 2,
+      "Implemented but not qualified": 2,
+      "Blocked": 2
+    },
+    "acceptance_scope": "Per-capability bounded historical evidence. V1 EVPI and privacy captures retain their stated revision/cutoff; later native or review results require a new versioned receiving record.",
+    "newly_received_bounded_capabilities": [
+      "Populate exact-rational allocation exchange",
+      "MARS model-spec prediction and null-score serialization"
+    ],
+    "qualified_unreceived": [
+      "Shared exact Manski and installed typed consumer",
+      "Generic publication/governance package"
+    ],
+    "implemented_unqualified_at_v1_cutoff": [
+      "EVPI common-offset correction",
+      "Kairos stateful identity and copied event-log binding"
+    ],
+    "blocked": [
+      "General MARS fitting replacement",
+      "Remaining production mirror retirement"
+    ],
+    "historical_accepted_providers": "Dapane, Voiage, Innovate, Paignia, UOGTO and other bounded previously received routes retain original scope; no new provider execution was performed."
+  },
+  "numerical_and_semantic_acceptance": {
+    "populate": "Exact near tie[0,1] and binary64[1,0] remain distinct contracts;267 controls/534calls/1068decodes/6refusals are bounded receipt counts, not a replay by this reviewer.",
+    "mars": "88native prediction calls/80model specs/16080predictions, max absolute difference2.689046148265808e-13. Five Python fits are separate; zero compiled fits are claimed by this receipt.",
+    "manski": "188calls,83numerical cases with78feasible/5incompatible,11refusals,94parameter/9boundary decodes match the exact independent panel. Positive rational underflow versus true zero and incompatible null/exception policies remain distinct.",
+    "publication": "3032comparisons/52refusals/10IPCstreams and28indexed files remain the frozen separately reviewed package receipt, with disclosure and publication holds intact.",
+    "evpi": "The1257control/1241exact/16oneULP results remain retained historical numerical evidence. V5full-tox failure and later correction requirements are not relabelled as success; no final-native1257rerun is asserted.",
+    "modern_did": "Actual external owner jordandeklerk/moderndid and Python3.14.10 qualification are retained; conditional/disconnected sets are not equated to local conservative intervals.",
+    "kairos": "Original603schedules/3840clocks and new native identity/LargeUtf8 contracts stay separately scoped. Neither broader application routing nor zero-copy equivalence is claimed."
+  },
+  "received341_verification": {
+    "remote_merge_verified": true,
+    "tree_equal": true,
+    "required_contexts_verified": 11,
+    "all_remote_checks_terminal_success_or_intentional_skip": true,
+    "all_remote_check_count": 41,
+    "branch_pruning_scope": "Retained historical observation; no new branch deletion or current absence claim"
+  },
+  "continuation_verification": {
+    "failed_archive_sha256": "2c873e49cfb76e3ed8de5ca67addad98a6fcaf954d3a5789f097273359218a00",
+    "failed_receipt_pass": 96,
+    "failed_receipt_fail": 1,
+    "failed_artifact_hashes_verified": 96,
+    "corrected_local_receipt_sha256": "49070644c4e7b4eff03f8a6dd1ae1ce70f87d8c2a99fa14372dfa3dbde6a18b0",
+    "corrected_local_pass": 97,
+    "corrected_local_artifact_hashes_verified": 96,
+    "corrected_source_identity": {
+      "dirty": true,
+      "head_tree": "695c87aa86201c7c2b6499b1a557d86406b59d49",
+      "index_sha256": "5911b9a80dd2506d131e5fd082e91134a10e2a6468c65680e4cad540c660a62c",
+      "inventoried_paths": 1747,
+      "revision": "6cc85bb12b84accdaad241239ce44836a3bfb2ff",
+      "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+      "status_sha256": "bd62356cef06aca93cb419e1a1a6ece64ae20511405ac839b44d88727b991e3b",
+      "untracked_paths": 0,
+      "working_files_sha256": "d9f3fa28cc20bc64c7a3003a7ecc180860fd08d307335987b5b1012ab689a894"
+    },
+    "exact_current_hosted_pass_claimed": false
+  },
+  "current_hosted_gate_observation": {
+    "schema_version": 1,
+    "candidate": "e756d88bce4d59f0cc4c7b32a56eaaf894150bfb",
+    "reviewer": "/root/manski_repro_review",
+    "jobs": [
+      {
+        "run_id": 52788228209,
+        "jobs": [
+          {
+            "id": 163394389583,
+            "name": "contracts",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "run_id": 52788228518,
+        "jobs": [
+          {
+            "id": 163394390519,
+            "name": "continuation-contracts",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 163394390895,
+            "name": "source-contract",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 163394390912,
+            "name": "rust-advisory / advisory-audit",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 163394393505,
+            "name": "ci-observation",
+            "status": "completed",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      {
+        "run_id": 52788228635,
+        "jobs": [
+          {
+            "id": 163394393072,
+            "name": "privacy",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 163394393529,
+            "name": "dependency-review",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 163394393610,
+            "name": "policy",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 163394393638,
+            "name": "mutation",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 163394393704,
+            "name": "lock-inventory",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 163394393746,
+            "name": "coverage",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 163394395266,
+            "name": "opengrep",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163394395502,
+            "name": "dependency-policy",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163394395689,
+            "name": "scorecard",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163394396084,
+            "name": "zizmor",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163394396183,
+            "name": "alint",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163394396196,
+            "name": "community",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163394396273,
+            "name": "universal-health",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163394396387,
+            "name": "conflicts",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163394451345,
+            "name": "conductor",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163394462833,
+            "name": "intake",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 163405337512,
+            "name": "evidence",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 163405339128,
+            "name": "codecov",
+            "status": "completed",
+            "conclusion": "skipped"
+          }
+        ]
+      }
+    ],
+    "scope": "Read-only exact-head CI observation; no privacy interpretation or admission changes"
+  },
+  "protected_receiving_holds": [
+    {
+      "gate": "privacy",
+      "run_id": 52788228635,
+      "job_id": 163394393072,
+      "observed": "failure",
+      "scope": "Existing governance reviewer and central Repository Standards writer own classification/admission; this reviewer does not modify detectors, pins or registry."
+    },
+    {
+      "gate": "evidence",
+      "run_id": 52788228635,
+      "job_id": 163405337512,
+      "observed": "failure",
+      "scope": "Retain actual failed aggregate; no protected merge acceptance."
+    },
+    {
+      "gate": "Independent panel and corrected frozen successor",
+      "observed": "pending",
+      "scope": "This review requests the two narrow documentation corrections; author remains excluded from independent panel roles."
+    }
+  ],
+  "historical_receipt_handling": {
+    "copied_native_summary_old_panel_flag": "Preserved false at its original cutoff; later exact panel receipt records completion separately.",
+    "initial_focused_validation": "67test receipt predates additive matrix/plan changes and explicitly states that limit.",
+    "failed_full_continuation": "96pass/1fail retained with actual failed archive SHA and failing roadmap log.",
+    "corrected_local_continuation": "97pass receipt hash verified, all96artifact hashes verified, CPython3.15.1. Its dirty695c87aa worktree source identity remains explicit.",
+    "exact_e756_hosted_continuation": "Fresh GitHub job163394390519 reports success; the local97checks are not relabelled as this hosted execution.",
+    "reviewer_attempts": [
+      {
+        "file": "repro-doc-proof-e756d88-attempt1-failure.json",
+        "sha256": "fb72c1599e98d566f5fe362e3ba45ecb6e86209c8ae703a21de34e2e1784cab7"
+      },
+      {
+        "file": "repro-doc-proof-e756d88-attempt2-failure.json",
+        "sha256": "9fa53bdbc7991a7be3e6bc8ab3b8f28248957428df03156af7ffc597d8d1ff9c"
+      }
+    ],
+    "reviewer_probe_corrections": "The first guard stopped when the authorized writer began successor edits. Immutable Git-object reads then fixed candidate isolation. A second overstrict one-hunk assumption was replaced with exact outside-Track20 byte comparison. No candidate test or acceptance rule changed."
+  },
+  "source_or_shared_registers_modified_by_reviewer": false,
+  "remote_mutations": false,
+  "new_provider_execution": false,
+  "new_empirical_datasets_acquired": false,
+  "new_production_implementations_retired": [],
+  "full_track20_stage_a_complete": false,
+  "stage_b_authorised": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "limits": [
+    "The owner may continue preparing a successor; this receipt accepts evidence only from the frozen e756/1894 tree and the explicitly dated records.",
+    "Documentation acceptance does not extend numerical support domains, qualify missing native gates, or authorize upstream/downstream protected receiving.",
+    "Provider revisions and raw controls were not reexecuted. Their retained evidence and source identities were inspected.",
+    "The separate governance reviewer owns privacy findings; no additional scanner or admission implementation was created."
+  ],
+  "evidence": {
+    "repro-doc-proof-e756d88-v3.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/de345/repro-doc-proof-e756d88-v3.json",
+      "sha256": "e669397b467b1ff0f3547f321a7eba1bff0a588a0aad84feff41059702ae1579"
+    },
+    "repro-doc-proof-e756d88-v3.py": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/de345/repro-doc-proof-e756d88-v3.py",
+      "sha256": "91a2e8770b8994f7a6ce7279d46152a8c8dcadd178d7dbbb4a1df4c61d5d805f"
+    },
+    "repro-remote-e756d88-v1.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/de345/repro-remote-e756d88-v1.json",
+      "sha256": "e8e55a4bea48e06c1a4db8503f68d9f61790027cd9d2fc63d82d52e41ba27686"
+    },
+    "repro-final-gates-e756d88-v1.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/de345/repro-final-gates-e756d88-v1.json",
+      "sha256": "51d3fc45a4bc9573c7e19e51596fc83ce308d9428de0b0e80aabb5c19f4c7553"
+    }
+  }
+}

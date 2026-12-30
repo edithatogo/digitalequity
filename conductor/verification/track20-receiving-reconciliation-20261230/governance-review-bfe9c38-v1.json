@@ -1,0 +1,242 @@
+{
+  "schema_version": "track20.mars.governance-review.v1",
+  "review_id": "MARS271-GOV-bfe9c38-v1",
+  "recorded_at_utc": "2026-12-30T16:41:26.321283+00:00",
+  "reviewer": {
+    "agent": "/root/provider_evidence_review",
+    "role": "independent governance, contract and evidence reviewer",
+    "candidate_author": "/root/publication_provider",
+    "source_and_remote_mutations": false,
+    "scope_ownership": "Only own evidence and read-only probes. Root retains integration, shared registers, upstream receiving and any privacy-registry handoffs."
+  },
+  "repository": {
+    "full_name": "edithatogo/mars",
+    "id": 1015679105,
+    "owner": "edithatogo",
+    "pull_request": 271
+  },
+  "candidate": {
+    "head": "bfe9c388d8d73067e19bcba899926385c56f49c0",
+    "tree": "432188fa3ccfda65651631a42fb1467294a0d46b",
+    "base": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+    "base_tree": "391f9fe7aac74f97d208bff7081baebe651f2702",
+    "implementation_revision": "f30e7f23dc264888b08e7d261a9f5724f169732b",
+    "worktree": "/workspace/scratch/743d1e6bd057/mars-fitting",
+    "local_remote_head_tree_match": true,
+    "worktree_clean": true
+  },
+  "disposition": "PASS_BOUNDED_GOVERNANCE_AND_HOSTED_ARTIFACT_REVIEW_RECEIVING_PENDING",
+  "candidate_source_findings": [],
+  "capability_status": {
+    "bounded_raw_fit_boundary": "Qualified but not received: complete training feature-width export and finite/nonnegative individual sample-weight admission, only within the declared controls and native profile.",
+    "general_training_parity": "Not qualified; observed differences from Digital Equity remain distinct method contracts.",
+    "compiled_Earth_fit": "Unsupported, support flag remains false and compiled Earth.fit calls remain zero.",
+    "full_stage_a_complete": false,
+    "stage_b_authorised": false,
+    "upstream_received": false,
+    "downstream_received": false,
+    "production_implementations_retired": []
+  },
+  "source_integrity": {
+    "proof": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/governance-source-proof-bfe9c38-v1.json",
+      "bytes": 8239,
+      "sha256": "d497565eb5eb144870e79bdff05e359b17b56da12bfbfa08328385ea4f48ee82"
+    },
+    "owned_paths": [
+      ".github/workflows/bindings-ci.yml",
+      "SESSION_LOGS.md",
+      "conductor/tracks/rust_training_core_migration_after_bindings_20260428/native-fit-contract-20261230.json",
+      "conductor/tracks/rust_training_core_migration_after_bindings_20260428/plan.md",
+      "rust-runtime/src/training.rs",
+      "rust-runtime/tests/training_contract_tests.rs",
+      "tests/fixtures/training_native_contract_v1.json",
+      "tests/test_native_training_contract.py"
+    ],
+    "source_bindings_checked": 14,
+    "native_build_inputs_checked": 10,
+    "linked_handoff_receipts_checked": 16,
+    "contract_receipt_digest_links_checked": 9,
+    "compiled_flag_and_python_estimator_sources_unchanged": true,
+    "all_existing_controls_locks_and_versions_unchanged": true,
+    "implementation_to_frozen_head": "Only the owning plan changed after the implementation commit; all runtime and native build inputs are identical."
+  },
+  "contract_assessment": [
+    {
+      "area": "Feature schema and typed model compatibility",
+      "assessment": "fit_model retains the full original training-row width after basis selection and then invokes the existing ModelSpec validator. Constant fits and unused trailing columns keep their named or unnamed input shape. Feature-name length conflicts are refused. The JSON spec_version remains 1.0 and feature order, coefficients, terms and existing request/response interfaces are preserved."
+    },
+    {
+      "area": "Weights, missingness and zero",
+      "assessment": "Individual sample weights must be finite and nonnegative before either ordinary least-squares or intercept-only numerical work. Individual zero weights remain permitted while all-zero weight vectors retain their refusal. Length mismatch and JSON-null covariates are refused without a returned model or coercion to zero. Existing absent term scores remain null, separate from legitimate constant-term zero scores."
+    },
+    {
+      "area": "Units and precision",
+      "assessment": "Controls explicitly declare dimensionless features and synthetic outcome units. Computation and output remain binary64; independent exact-rational controls are comparison oracles, not an exact-arithmetic provider contract. The fixed 1e-10 absolute/1e-12 relative tolerance qualifies bounded floating solves and does not reconcile the known substantive fitting-policy discrepancies."
+    },
+    {
+      "area": "Exact method and provider identity",
+      "assessment": "Frozen head/tree, all source bindings, build-input digests, exact CLI artifacts and per-call output digests are preserved in separate evidence. The raw ModelSpec remains its existing numerical interface; this review does not assert it carries a full scientific/governance envelope or add a wrapper. Hosted and local native binaries have distinct explicit identities and are not claimed byte-identical."
+    },
+    {
+      "area": "Meaningful tests and explicit inventories",
+      "assessment": "Four Rust regressions cover named/unnamed constant fits, unused trailing features, inconsistent feature names and negative/nonfinite weights. Eleven analytic/rational public-CLI controls and five genuine native refusals are added to existing CI inventories. Existing fixture, foreign and binding/model-spec checks remain present. The existing Python job provides the actual native binary; missing MARS_RUNTIME_BIN is not counted as qualification."
+    },
+    {
+      "area": "Failure retention",
+      "assessment": "The new artifact upload executes with always() and errors when no files are found. Native fit output is written before assertions, so failure evidence remains reviewable. Historical four-failure/15-fit controls, build-link failure, loader failure and incorrect-profile application diagnostic remain retained with exact hashes. Quiet empty diff-check output is not used as a qualification receipt."
+    }
+  ],
+  "hosted_native_qualification": {
+    "artifact_review": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/governance-hosted-bfe9c38-v1/artifact-review.json",
+      "bytes": 39978,
+      "sha256": "87cb3b56403582d6ca81e3592250f11b85c39f7623892fea28424c82c16d26cf"
+    },
+    "workflow_run": 52787784444,
+    "actual_tested_merge": "dac572ccab3d774d2aa4d385834149dc068f4b9c",
+    "actual_tested_merge_tree": "432188fa3ccfda65651631a42fb1467294a0d46b",
+    "actual_tree_equals_reviewed_candidate": true,
+    "build_job": 163392852166,
+    "python_binding_job": 163403139678,
+    "python_driver": "CPython 3.14.11",
+    "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+    "existing_installed_wheel_smoke": "Passed in the same Python binding job; it remains distinct from compiled Earth.fit training parity.",
+    "tests_passed": 43,
+    "tests_skipped": 0,
+    "actual_native_operations": {
+      "fit": 16,
+      "validate": 11,
+      "predict": 11
+    },
+    "successful_fits": 11,
+    "refused_fits": 5,
+    "predictions": 829,
+    "held_out_predictions": 434,
+    "maximum_absolute_error": 1.7763568394002505e-15,
+    "training_zip": {
+      "id": 18256204719,
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/governance-hosted-bfe9c38-v1/mars-271-native-training-contract.zip",
+      "bytes": 66437,
+      "sha256": "b5b6572bbd1df26b36517da7b73fab2e5221c7c9792c731c2f767bdaa380fcd3"
+    },
+    "cli_zip": {
+      "id": 18257436842,
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/governance-hosted-bfe9c38-v1/mars-271-runtime-cli.zip",
+      "bytes": 4450601,
+      "sha256": "5053763fc0708e3754eefbd4aef0ec4500cc95a3c6f63b427b97181b28ca71bb"
+    },
+    "cli_binary": {
+      "member": "mars-runtime-cli",
+      "bytes": 18017968,
+      "sha256": "d550f2630f1c91b91c486c32b9632cb1b365c94eaa20db7ecacddb6b984499c2",
+      "executed_by_this_reviewer": false
+    },
+    "independent_oracle_payload_hashes_verified": 44,
+    "aliases": "Two pytest current convenience directories are byte-identical copies of canonical test directories. They are retained and explicitly not counted as additional executions.",
+    "archive_members_hashed": 161,
+    "numeric_calls_rerun_by_this_reviewer": false,
+    "oracle_link": "All 44 request, row, model and prediction stream digests match the independent reproducibility oracle receipt. No author/provider oracle helper was executed in this governance review.",
+    "validation_stdout_limit": "Validation stdout is represented by its captured empty-output digest; retained fit/predict stdout and all operation stderr streams were independently hashed."
+  },
+  "independent_panel_evidence": {
+    "methods_review": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/methods-review-root-bfe9c38-v1.json",
+      "bytes": 5771,
+      "sha256": "9e96207c99a27eacd93a25a3bead9acce79a9a7ce0ce755187ca0b36b878dd15"
+    },
+    "reproducibility_review": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-bfe9c38-v1.json",
+      "bytes": 10964,
+      "sha256": "174ddfcbb6d3b28170d7256bbd0116a8897f166f093c219e3a200655e75aaa08"
+    },
+    "this_role": "Third independent governance/evidence review on the same exact head/tree; no author self-approval substituted.",
+    "earlier_native_execution_not_repeated": "The independent 16-fit and 34-Rust-test run remains preserved; this role verified completed hosted artifacts without repeating broad tests."
+  },
+  "governance_and_scientific_limits": {
+    "evidence_classes": [
+      "synthetic_known_answer",
+      "independent_method_comparison"
+    ],
+    "protected_data": false,
+    "research_publication_authorized": false,
+    "empirical_scientific_claim": false,
+    "broad_anonymity_or_disclosure_claim": false,
+    "scientific_or_methodological_equivalence_claim": false,
+    "Arrow_Parquet_qualification_added": false,
+    "runtime_limits": [
+      "Finite complete numeric raw-CLI controls only; missing-data and categorical training, the full finite input range, general selection/stopping/pruning and statistical equivalence are not qualified.",
+      "minspan and threshold remain serialized but unused by the raw selection/stopping implementation.",
+      "allow_linear=false still disables continuous hinge generation in the raw core and is not equated to the Python estimator policy.",
+      "Python3.15.1 local subprocess driving is distinct from the observed hosted CPython3.14.11 job and does not establish Python3.15 estimator qualification.",
+      "Application units, protected status, scientific limitations and publication/governance holds remain with the existing Digital Equity envelope; no production binding is added by this candidate."
+    ],
+    "preserved_nonparity": [
+      {
+        "case": "linear-plus-hinge off the DE grid",
+        "raw_error": 1.3459383504384452,
+        "contract_equivalence": false
+      },
+      {
+        "case": "linear-plus-hinge at the DE grid",
+        "raw_error": 1.25,
+        "DE_error_description": "near exact in the frozen control",
+        "contract_equivalence": false
+      },
+      {
+        "case": "pure hinge off the DE grid",
+        "raw_error_description": "near exact in the frozen control",
+        "DE_error": 0.756247429050461,
+        "contract_equivalence": false
+      }
+    ],
+    "production_decision": "Retain Digital Equity quantile hinge-pair ridge fitting, CV, exact-rational grouped-hinge controls and their currently used helpers. No fitting mirror is safely retired by this raw-CLI qualification.",
+    "rollback": "Retain received revision53c8a6aa0655a2a5410e9e343a621964efd5737a and historical controls. Any upstream revert or downstream pin change must be explicit and reviewed; no silent fallback or fit-method substitution."
+  },
+  "receiving_assessment": {
+    "final_checks": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/governance-hosted-bfe9c38-v1/final-checks.json",
+      "bytes": 12910,
+      "sha256": "5a972bf0db798dfaa6a20488b71a72028e3881013f53ff5fde39126edeb4361f"
+    },
+    "observed_check_counts": {
+      "success": 37,
+      "skipped": 1
+    },
+    "skipped_check": "deploy",
+    "privacy_and_secrets_check": "success on the frozen head; not research publication authority",
+    "current_pr": {
+      "number": 271,
+      "url": "https://github.com/edithatogo/mars/pull/271",
+      "head": "bfe9c388d8d73067e19bcba899926385c56f49c0",
+      "base": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable_state": "clean"
+    },
+    "protection_observation": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/governance-hosted-bfe9c38-v1/receiving-observation.json",
+      "bytes": 1526,
+      "sha256": "f5dc4481a7e746978e863bfcd5be6f2ec566bf2b6f611d26db5ba300855e5b77"
+    },
+    "receiving_observations": [
+      {
+        "id": "MARS-GOV-RECEIVING-001",
+        "severity": "receiving condition",
+        "candidate_source_change_required": false,
+        "finding": "The public main branch endpoint reports protected:false, protection.enabled:false and empty required status contexts. The rulesets list is empty. Detailed classic protection is inaccessible to this integration with403.",
+        "implication": "All checks passing and a signed transient test merge do not themselves prove a protected upstream receive.",
+        "required_evidence": "The responsible receiving integrator must document how owner-requested protected receiving is enforced and bind the actual received main revision/tree. This reviewer neither changes policy nor treats the permission error as an enabled protection."
+      }
+    ],
+    "remaining": [
+      "Responsible integrator resolves/records protected receiving policy and completes upstream receipt at the reviewed tree without bypassing applicable rules.",
+      "Record exact received main revision, acceptance and rollback evidence before any downstream revision change.",
+      "Separate production provisioning, Python compatibility and application-boundary evidence are still required before any prediction-only Stage B change; general fitting replacement remains unqualified."
+    ],
+    "completed_branch_pruning": "Not performed; branch is unmerged at review cutoff.",
+    "new_source_or_gate_changes_requested": false
+  },
+  "limitations": "This is a scoped native contract and governance review, not empirical scientific acceptance. It preserves failed and superseded evidence, legitimate method differences and all production/publication holds. Only the responsible integrator may update shared plans or receiving records."
+}

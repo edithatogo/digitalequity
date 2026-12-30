@@ -1,0 +1,123 @@
+{
+  "schema_version": "track20.mars.raw-fit.panel.v1",
+  "recorded_at_utc": "2026-12-30T16:44:31.156141+00:00",
+  "client_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/mars",
+  "pull_request": 271,
+  "candidate_revision": "bfe9c388d8d73067e19bcba899926385c56f49c0",
+  "candidate_tree": "432188fa3ccfda65651631a42fb1467294a0d46b",
+  "base_revision": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+  "reviews": [
+    {
+      "reviewer": "/root",
+      "role": "methods",
+      "file": "methods-review-root-bfe9c38-v1.json",
+      "sha256": "9e96207c99a27eacd93a25a3bead9acce79a9a7ce0ce755187ca0b36b878dd15",
+      "disposition": "PASS_FOR_BOUNDED_RAW_FIT_BOUNDARY",
+      "candidate_authored_by_reviewer": false
+    },
+    {
+      "reviewer": "/root/populate_parity",
+      "role": "native_reproducibility",
+      "file": "repro-review-bfe9c38-v1.json",
+      "sha256": "174ddfcbb6d3b28170d7256bbd0116a8897f166f093c219e3a200655e75aaa08",
+      "disposition": "PASS_BOUNDED_REPRODUCTION_NO_SOURCE_CHANGES_REQUESTED",
+      "candidate_authored_by_reviewer": false
+    },
+    {
+      "reviewer": "/root/provider_evidence_review",
+      "role": "governance_and_hosted_artifact",
+      "file": "governance-review-bfe9c38-v1.json",
+      "sha256": "fb07c34788eac69086cc0d69ccce1fac0fb94ad0607e250f590b96dea2515778",
+      "disposition": "PASS_BOUNDED_GOVERNANCE_AND_HOSTED_ARTIFACT_REVIEW_RECEIVING_PENDING",
+      "candidate_authored_by_reviewer": false
+    }
+  ],
+  "independent_reviewers": 3,
+  "independent_panel_complete": true,
+  "disposition": "PASS_FOR_BOUNDED_RAW_FIT_INPUT_AND_MODEL_SHAPE_CONTRACT__PROTECTED_RECEIVING_PENDING",
+  "native": {
+    "artifact_review": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/governance-hosted-bfe9c38-v1/artifact-review.json",
+      "bytes": 39978,
+      "sha256": "87cb3b56403582d6ca81e3592250f11b85c39f7623892fea28424c82c16d26cf"
+    },
+    "workflow_run": 52787784444,
+    "actual_tested_merge": "dac572ccab3d774d2aa4d385834149dc068f4b9c",
+    "actual_tested_merge_tree": "432188fa3ccfda65651631a42fb1467294a0d46b",
+    "actual_tree_equals_reviewed_candidate": true,
+    "build_job": 163392852166,
+    "python_binding_job": 163403139678,
+    "python_driver": "CPython 3.14.11",
+    "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+    "existing_installed_wheel_smoke": "Passed in the same Python binding job; it remains distinct from compiled Earth.fit training parity.",
+    "tests_passed": 43,
+    "tests_skipped": 0,
+    "actual_native_operations": {
+      "fit": 16,
+      "validate": 11,
+      "predict": 11
+    },
+    "successful_fits": 11,
+    "refused_fits": 5,
+    "predictions": 829,
+    "held_out_predictions": 434,
+    "maximum_absolute_error": 1.7763568394002505e-15,
+    "training_zip": {
+      "id": 18256204719,
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/governance-hosted-bfe9c38-v1/mars-271-native-training-contract.zip",
+      "bytes": 66437,
+      "sha256": "b5b6572bbd1df26b36517da7b73fab2e5221c7c9792c731c2f767bdaa380fcd3"
+    },
+    "cli_zip": {
+      "id": 18257436842,
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/governance-hosted-bfe9c38-v1/mars-271-runtime-cli.zip",
+      "bytes": 4450601,
+      "sha256": "5053763fc0708e3754eefbd4aef0ec4500cc95a3c6f63b427b97181b28ca71bb"
+    },
+    "cli_binary": {
+      "member": "mars-runtime-cli",
+      "bytes": 18017968,
+      "sha256": "d550f2630f1c91b91c486c32b9632cb1b365c94eaa20db7ecacddb6b984499c2",
+      "executed_by_this_reviewer": false
+    },
+    "independent_oracle_payload_hashes_verified": 44,
+    "aliases": "Two pytest current convenience directories are byte-identical copies of canonical test directories. They are retained and explicitly not counted as additional executions.",
+    "archive_members_hashed": 161,
+    "numeric_calls_rerun_by_this_reviewer": false,
+    "oracle_link": "All 44 request, row, model and prediction stream digests match the independent reproducibility oracle receipt. No author/provider oracle helper was executed in this governance review.",
+    "validation_stdout_limit": "Validation stdout is represented by its captured empty-output digest; retained fit/predict stdout and all operation stderr streams were independently hashed."
+  },
+  "known_answer_comparison": {
+    "fits": 16,
+    "successful": 11,
+    "refused": 5,
+    "predictions": 829,
+    "held_out": 434,
+    "exact": 631,
+    "nonexact": 198,
+    "max_absolute_difference": 1.7763568394002505e-15,
+    "output_bits_digest": "65342cdc3ae590628aae42019530afae11a86be5ffd1117302969bd9a52a4d62"
+  },
+  "scope": [
+    "Complete training feature width survives constant/unused-trailing-feature fits and model/prediction round trips.",
+    "Every individual sample weight must be finite and nonnegative.",
+    "Candidate selection, pruning, GCV and coefficients are unchanged.",
+    "Raw fitting and the retained Digital Equity quantile hinge-pair/ridge/CV policy are distinct.",
+    "The compiled Earth.fit parity support flag remains false; zero compiled Earth.fit calls."
+  ],
+  "current_checks": {
+    "success": 37,
+    "skipped": 1,
+    "skipped_name": "deploy"
+  },
+  "receiving_limit": "The public main branch endpoint reports protected=false, protection.enabled=false and no required contexts; rulesets is empty. Detailed classic protection read returned403. The owner requested protected receiving; an ordinary unprotected merge is not represented as satisfying that requirement. No protection setting or bypass has been changed.",
+  "upstream_received": false,
+  "downstream_received": false,
+  "stage_a_complete": false,
+  "stage_b_complete": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}
