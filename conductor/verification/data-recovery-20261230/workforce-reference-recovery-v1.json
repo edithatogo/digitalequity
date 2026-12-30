@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "public_metadata_workforce_reference_recovery",
+  "version": 1,
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/digitalequity",
+  "projection_scope": "Public metadata receiving supplement; not a catalogue or execution inventory.",
+  "prior_evidence": {
+    "revision": "5c05363d02f686f97c41477315d8e238980e87ff",
+    "path": "conductor/verification/data-recovery-20261230/downstream-handoff.json",
+    "relationship": "Later source-availability evidence; frozen prior records remain unchanged."
+  },
+  "receiving_context": {
+    "main_revision_reported_by_integrator": "ee383a283f72b312b76b2c2d43a48cd0174c9c69",
+    "pull_request": 340,
+    "supplemented_candidate_revision": null,
+    "fresh_panel_and_hosted_receiving": "pending_existing_integrator"
+  },
+  "decisions": {
+    "new_source_admission": false,
+    "catalogue_registration": false,
+    "catalogue_revision": null,
+    "scientific_acceptance": false,
+    "publication": false,
+    "hub_uploads": 0,
+    "new_real_analytical_executions": 0,
+    "new_permissions_granted_by_projection": false
+  },
+  "projection_boundary": {
+    "raw_source_bytes_included": false,
+    "observation_values_included": false,
+    "local_absolute_paths_included": false,
+    "private_storage_identifiers_included": false,
+    "internal_inventory_included": false,
+    "original_receipts_rewritten": false
+  },
+  "observed_at": "2026-12-30T22:59:42.955668+10:00",
+  "objects": [
+    {
+      "id": "HWD_RIGHTS",
+      "filename": "hwd-copyright.html",
+      "url": "https://hwd.health.gov.au/using-our-website/copyright.html",
+      "bytes": 22182,
+      "sha256": "e19072a9a64e6ea6fe9b7dc220f3a6587e714f08911c551f9e7c62cf46a5231d",
+      "method": "GET",
+      "http_status": 200,
+      "attempts": 1,
+      "redirects_followed": 0,
+      "exact_historical_match": true
+    },
+    {
+      "id": "NHWDS_METHODS",
+      "filename": "methods-gp-headcount-and-workload.pdf",
+      "url": "https://hwd.health.gov.au/resources/information/methods-gp-headcount-and-workload.pdf",
+      "bytes": 1274605,
+      "sha256": "965bc3e836f5937e434cad7bf0213053c13b2f2ad0d90041de0e288556c3cc6d",
+      "method": "GET",
+      "http_status": 200,
+      "attempts": 1,
+      "redirects_followed": 0,
+      "exact_historical_match": true
+    },
+    {
+      "id": "HWD_MEDICAL_SUMMARY",
+      "filename": "summary-mdcl.html",
+      "url": "https://hwd.health.gov.au/resources/data/summary-mdcl.html",
+      "bytes": 29131,
+      "sha256": "e74fe21b2c97b14b1885380c2bb0dbd342ac11a1ba73ff9faff155646175aef1",
+      "method": "GET",
+      "http_status": 200,
+      "attempts": 1,
+      "redirects_followed": 0,
+      "exact_historical_match": true
+    },
+    {
+      "id": "HWD_ALLPROFESSION_STATE",
+      "filename": "summary-state.html",
+      "url": "https://hwd.health.gov.au/resources/data/summary-state.html",
+      "bytes": 37086,
+      "sha256": "d910d19757f450b818350047e4c5c92f9888f644d2404db1078e5387956018d8",
+      "method": "GET",
+      "http_status": 200,
+      "attempts": 1,
+      "redirects_followed": 0,
+      "exact_historical_match": true
+    }
+  ],
+  "original_receipt_bindings": [
+    {
+      "record_label": "HWD/acquisition-v1.json",
+      "bytes": 3427,
+      "sha256": "671c2caacd0ab3a10823d945748a8e5d7e4e150697ebb638a9019f7e770edb6c",
+      "original_retained_unchanged": true
+    },
+    {
+      "record_label": "HWD/handoff-v1.json",
+      "bytes": 3117,
+      "sha256": "5c1b77c3b0de77c10451f6adeda732498a375b83059d59148222a1e3cc29c1c6",
+      "original_retained_unchanged": true
+    },
+    {
+      "record_label": "HWD/discovery-v1.json",
+      "bytes": 2240,
+      "sha256": "ad723beb041629fd5d9a3cf525e2eb912f31ae8e1fd7bacd8da4654941effde1",
+      "original_retained_unchanged": true
+    }
+  ],
+  "historical_reference_bindings": [
+    {
+      "repository_path": "conductor/verification/track-09-source-followup-20261220/workforce-research.json",
+      "revision": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "sha256": "3a64b06a05b1f086185c00b896b4ccef2feebd47ae631c8c9286cae917e28310"
+    },
+    {
+      "repository_path": "conductor/verification/track22-workforce-20261227/decision.json",
+      "revision": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "sha256": "bbfd46e6ffe6a1e59c6052e4fe0281508048c454c27597831335fe5c3bf9504a"
+    }
+  ],
+  "acquisition_strategy": "Recover originally lost bytes through routes successfully verified on 27 December; require exact rights before support downloads. No previously failed NPHED workbook request repeated.",
+  "permissions_as_recorded": {
+    "acquisition": "permitted; four exact reference originals retained",
+    "research_use": "limited to permitted unaltered internal non-commercial reference; no new analytical execution",
+    "redistribution": "held",
+    "rights_basis": "Unaltered personal/internal non-commercial reference with notices only under original HWD notice; public raw or reformatted release not authorised. Restored references do not supply freely reusable facility inventory, common annual observation support, population rates, or clinical capacity.",
+    "rights_url": "https://hwd.health.gov.au/using-our-website/copyright.html",
+    "rights_sha256": "e19072a9a64e6ea6fe9b7dc220f3a6587e714f08911c551f9e7c62cf46a5231d",
+    "new_rights_decision": false
+  },
+  "native_support_and_limits": {
+    "role": "Private reference sources only.",
+    "editions": "Separate2025 medical and2024 all-profession state summaries; no common annual window established.",
+    "no_cells_extracted": true,
+    "no_fte_population_rates_qualified": true,
+    "no_facility_capacity_qualified": true,
+    "hospital_workbook": "Existing AIHW/NPHED URL rediscovered; no new workbook or unchanged failed request."
+  },
+  "resolved": [
+    "Restore four historical original reference objects previously lost after executor reset",
+    "Individually verify original byte identities and exact historical rights before retaining support files"
+  ],
+  "remaining": [
+    "Freely reusable workforce dataset admission",
+    "Native FNQ and facility-linked workforce support",
+    "Population-rate denominator and common observation window",
+    "Observed operating premises/service capability/appointment capacity",
+    "AIHW NPHED workbook remains unavailable; same historical HTTP403 URL not retried",
+    "Whole programme scientific, catalogue and publication acceptance"
+  ],
+  "consuming_track_handoff": [
+    {
+      "track": "TRACK-09-PR-3",
+      "resolved": "Four previously lost reference originals restored.",
+      "remaining": "Open reusable workforce input, native geography/annual support/denominators, clinical capacity, source-cell checks and admission."
+    },
+    {
+      "track": "TRACK-22-PR-2",
+      "resolved": "Four previously lost reference originals restored.",
+      "remaining": "Open reusable workforce input, native geography/annual support/denominators, clinical capacity, source-cell checks and admission."
+    }
+  ],
+  "independent_metadata_verification": {
+    "four_objects_match_historical_receiving": true,
+    "operation": "Length and SHA-256 only; no table cells parsed."
+  },
+  "execution_handoff": {
+    "owner": "Existing Track09/Track22 source owners and Track15 receiving integrator.",
+    "analytical_command_added": null,
+    "boundary": "No new table extraction, reformatting, public redistribution or analytical workload."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "retained_foundation_source_recovery",
+  "date": "2026-12-30",
+  "baseline_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "archive": {
+    "filename": "digital-health-equity-track00-source-snapshots-20261215.zip",
+    "bytes": 408609283,
+    "sha256": "19bd2c4b232687a7bd950c3c5c6b744d2974a06582d8ebcf3aef1ab0d7bc2120"
+  },
+  "historical_admission": {
+    "path": "conductor/verification/track-00-source-availability.json",
+    "sha256": "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d"
+  },
+  "files": [
+    {
+      "path": "data/foundation/abs_copyright.html",
+      "bytes": 98540,
+      "sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "archive_member": "workspace/investigation_pr3_5/abs_copyright.html",
+      "role": "historical_terms_support",
+      "exact_retained_bytes_verified": true
+    },
+    {
+      "path": "data/foundation/abs_gcp_sa2_qld_2021.zip",
+      "bytes": 12635378,
+      "sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "archive_member": "workspace/investigation_pr3_5/abs_gcp_sa2_qld_2021.zip",
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "source_url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA2_for_QLD_short-header.zip",
+      "reference_period": "2021",
+      "native_support": "SA2:ASGS2021",
+      "historical_research_use": "permitted",
+      "historical_redistribution": "conditional",
+      "exact_retained_bytes_verified": true
+    },
+    {
+      "path": "data/foundation/abs_mb_2021_gda2020.zip",
+      "bytes": 228000896,
+      "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+      "archive_member": "workspace/investigation_pr3_5/abs_mb_2021_gda2020.zip",
+      "source_id": "ABS_ASGS2021_MB",
+      "source_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/MB_2021_AUST_SHP_GDA2020.zip",
+      "reference_period": "2021",
+      "native_support": "MB:ASGS2021",
+      "historical_research_use": "permitted",
+      "historical_redistribution": "conditional",
+      "exact_retained_bytes_verified": true
+    },
+    {
+      "path": "data/foundation/abs_mb_counts_2021.xlsx",
+      "bytes": 15147466,
+      "sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+      "archive_member": "workspace/investigation_pr3_5/abs_mb_counts_2021.xlsx",
+      "source_id": "ABS_MB_COUNTS2021",
+      "source_url": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021/Mesh%20Block%20Counts%2C%202021.xlsx",
+      "reference_period": "2021",
+      "native_support": "MB:ASGS2021",
+      "historical_research_use": "permitted",
+      "historical_redistribution": "conditional",
+      "exact_retained_bytes_verified": true
+    },
+    {
+      "path": "data/foundation/abs_sa1_2021_gda2020.zip",
+      "bytes": 100630598,
+      "sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+      "archive_member": "workspace/investigation_pr3_5/abs_sa1_2021_gda2020.zip",
+      "source_id": "ABS_ASGS2021_SA1",
+      "source_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA1_2021_AUST_SHP_GDA2020.zip",
+      "reference_period": "2021",
+      "native_support": "SA1:ASGS2021",
+      "historical_research_use": "permitted",
+      "historical_redistribution": "conditional",
+      "exact_retained_bytes_verified": true
+    },
+    {
+      "path": "data/foundation/abs_sa2_2021_gda2020.zip",
+      "bytes": 50678443,
+      "sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+      "archive_member": "workspace/investigation_pr3_5/abs_sa2_2021_gda2020.zip",
+      "source_id": "ABS_ASGS2021_SA2",
+      "source_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA2_2021_AUST_SHP_GDA2020.zip",
+      "reference_period": "2021",
+      "native_support": "SA2:ASGS2021",
+      "historical_research_use": "permitted",
+      "historical_redistribution": "conditional",
+      "exact_retained_bytes_verified": true
+    },
+    {
+      "path": "data/foundation/abs_seifa_sa2_2021.xlsx",
+      "bytes": 1316059,
+      "sha256": "372124bbf1044e03216f87188f98b82d39a5a03a5138ed05e8f222abf8faf4f0",
+      "archive_member": "workspace/investigation_pr3_5/abs_seifa_sa2_2021.xlsx",
+      "source_id": "ABS_SEIFA2021_SA2",
+      "source_url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%202%2C%20Indexes%2C%20SEIFA%202021.xlsx",
+      "reference_period": "2021",
+      "native_support": "SA2:ASGS2021",
+      "historical_research_use": "permitted",
+      "historical_redistribution": "conditional",
+      "exact_retained_bytes_verified": true
+    },
+    {
+      "path": "data/foundation/gcp_terms.txt",
+      "bytes": 1988,
+      "sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "archive_member": "workspace/investigation_pr3_5/gcp_terms.txt",
+      "role": "historical_terms_support",
+      "exact_retained_bytes_verified": true
+    }
+  ],
+  "existing_adapter_layout": [
+    {
+      "path": "abs/sources/abs_mb_2021_gda2020.zip",
+      "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+      "bytes": 228000896
+    },
+    {
+      "path": "abs/sources/abs_mb_counts_2021.xlsx",
+      "sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+      "bytes": 15147466
+    },
+    {
+      "path": "abs/sources/abs_sa1_2021_gda2020.zip",
+      "sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+      "bytes": 100630598
+    },
+    {
+      "path": "abs/sources/abs_sa2_2021_gda2020.zip",
+      "sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+      "bytes": 50678443
+    },
+    {
+      "path": "abs/sources/abs_copyright.html",
+      "sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "bytes": 98540
+    },
+    {
+      "path": "adii/producers/adii_lga.py",
+      "sha256": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1",
+      "bytes": 21397
+    },
+    {
+      "path": "adii/producers/source_readiness.py",
+      "sha256": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+      "bytes": 8838
+    },
+    {
+      "path": "adii/producers/acquire_mbsp_inventory.py",
+      "sha256": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+      "bytes": 15761
+    },
+    {
+      "path": "adii/producers/intervention_history.py",
+      "sha256": "a58c01513146edd37ce227000b03976c214dbb2f1bc7b464b61fca4c2104eda4",
+      "bytes": 29966
+    },
+    {
+      "path": "abs/producers/national_geography.py",
+      "sha256": "dd728e4155753e757224d3085380751b16b555e8e7d99f3a60d4e051330df93f",
+      "bytes": 21445
+    }
+  ],
+  "counts": {
+    "foundation_original_data_assets": 6,
+    "foundation_original_terms_support": 2,
+    "abs_original_files_for_adapter": 5,
+    "historical_producer_files_restored": 5
+  },
+  "decisions": {
+    "acquisition_route": "authorised_retained_library_copy",
+    "new_publisher_request": false,
+    "original_abs_input_availability_closed": true,
+    "adii_original_input_availability_closed": false,
+    "catalogue_registration": false,
+    "analysis_executed": false,
+    "scientific_acceptance": false,
+    "publication_authorised": false
+  },
+  "remaining": [
+    "Approved existing inventory 1.1.0 and interpreter decision from Track 15 PR-6 integrator",
+    "Existing trusted Actions materialisation and canonical snapshot/verify",
+    "Source-specific redistribution assessment and admitted publisher",
+    "ADII 2024: all 36 original inputs remain missing"
+  ]
+}

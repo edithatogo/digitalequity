@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "bounded_source_adapter_software_evidence",
+  "date": "2026-12-30",
+  "python_version": "3.15.1",
+  "scope": "Synthetic software tests and dictionary-schema metadata only; no recovered attendance values parsed locally.",
+  "files": [
+    {
+      "path": "tools/acquire_descriptive_sources.py",
+      "sha256": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909"
+    },
+    {
+      "path": "tools/ed_activity.py",
+      "sha256": "8a1dfc72517ca24a748eb62630214fbf2daaeb420e83141fec5f731141aa97b1"
+    },
+    {
+      "path": "tests/test_source_readiness.py",
+      "sha256": "939e2baef5d1dd80233cfedc14aed7d7a77bc0dfa4591adfb59413840fab6a10"
+    },
+    {
+      "path": "tests/test_ed_activity.py",
+      "sha256": "313e4728a99402f52e45dd964ba2d78b3b64f66b8dd70c338f82aca6b1ce31c7"
+    }
+  ],
+  "module_results": [
+    {
+      "module": "tests.test_source_readiness",
+      "passed": 36,
+      "new_tests": 7
+    },
+    {
+      "module": "tests.test_ed_activity",
+      "passed": 33,
+      "new_tests": 8
+    }
+  ],
+  "retained_logs": [
+    {
+      "filename": "exact-cache-before.log",
+      "purpose": "initial_failing_cache_contract",
+      "sha256": "f409b25320787eceab3d3951830c9d8846e8eede10f7b4c1cc30ef991c739524"
+    },
+    {
+      "filename": "exact-cache-suite.log",
+      "purpose": "passing_source_readiness_module",
+      "sha256": "a5468097188b0226eab6aff2f36bfbe9b7315029e4736ca5ce27a216daac71e3"
+    },
+    {
+      "filename": "ed-historical-before.log",
+      "purpose": "initial_failing_ed_contract",
+      "sha256": "46721404d04ce270fa7bdf4e764f281aa5ba67d775534147afe2c1ceee700e1a"
+    },
+    {
+      "filename": "ed-historical-suite.log",
+      "purpose": "passing_ed_module",
+      "sha256": "efb66d0da9993b00d5c9a4ecccdc0a10ace50ae3690d5335732b103fc037e166"
+    }
+  ],
+  "ed_entrypoint": {
+    "module": "tools.ed_activity",
+    "function": "historical_rows",
+    "arguments": [
+      "raw: bytes",
+      "dictionary_raw: bytes",
+      "edition: str (keyword-only)"
+    ],
+    "editions": [
+      "2022Q4",
+      "2023Q3",
+      "2023Q4",
+      "2024Q1"
+    ],
+    "current_cli_changed": false,
+    "real_data_execution": "Not executed; requires trusted GitHub Actions and source-specific terms/admission."
+  },
+  "new_real_analytical_executions": 0,
+  "review_panel_complete": false,
+  "hosted_checks_complete": false,
+  "source_adapter_candidate_revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+  "source_adapter_pull_request": 338,
+  "source_adapter_implementation_received_on_main": false,
+  "actual_retained_recovery": {
+    "receipt_path": "conductor/verification/data-recovery-20261230/health-retained-recovery.json",
+    "receipt_sha256": "115addd693f026a62851860ce2f510632d3b13f848520870463b66505d4b4f62",
+    "producer_path": "tools/acquire_descriptive_sources.py",
+    "producer_sha256": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909",
+    "producer_git_revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+    "scope": "Exact-copy/hash verification only; no analytical execution."
+  }
+}

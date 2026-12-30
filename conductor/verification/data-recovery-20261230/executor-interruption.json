@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "execution_environment_interruption",
+  "date": "2026-12-30",
+  "scope": "Software verification and local preparation; no source analytical run.",
+  "observed_events": [
+    "Unified execution transport disconnected and the running verification session could not be resumed.",
+    "After restart, the temporary filesystem was empty and the former home-directory Python 3.15.1 installation was absent.",
+    "The repository worktrees, original source files and reviewer evidence under the workspace survived."
+  ],
+  "interrupted_attempt": {
+    "purpose": "Evidence-only automation+continuation verification",
+    "command": "make verify PYTHON=.venv/bin/python VERIFY_PROFILES=\"automation continuation\"",
+    "final_receipt_available": false,
+    "result": "interrupted_completion_unknown",
+    "counted_as_pass": false
+  },
+  "completed_candidate_attempt": {
+    "retained_projection": "conductor/verification/data-recovery-20261230/verification-attempt-1.json",
+    "completed_before_interruption": true,
+    "known_result": "103 pass, one failed registry module with seven assertions",
+    "original_temporary_bundle_available_after_restart": false,
+    "independent_prior_verification": "The reproducibility panel verified the original receipt and manifest against the retained projection before the restart; its review/integrity records and focused-test log survived in the workspace.",
+    "reconstructed_original_receipt": false
+  },
+  "preparation_logs": {
+    "temporary_rust_build_log_bytes_available_after_restart": false,
+    "retained_failure_summary": "conductor/verification/data-recovery-20261230/local-preparation-failures.json",
+    "failures_not_reclassified": true
+  },
+  "recovery": {
+    "python_version": "3.15.1",
+    "base_runtime_restored_to_persistent_workspace": true,
+    "existing_locked_site_packages_retained": true,
+    "next_verification_output": "Persistent external workspace directory, followed by Library retention.",
+    "source_bytes_or_failed_receipts_rewritten": false
+  }
+}
