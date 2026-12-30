@@ -1,0 +1,100 @@
+{
+  "schema_version": "track20.manski.consumer-qualification.v2",
+  "status": "passed",
+  "consumer": {
+    "revision": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+    "source_sha256": {
+      "frontier/provider_ipc.py": "eac44f3a71623d13f6d64f746c39b03686560bcd62b46160cdd0dd2b1199285b",
+      "frontier/quasi_experimental_frontier.py": "d60f6ef4f9afba0f5f2b5d29d06ebd6d5471c21780e33f3460556a61f911355d",
+      "tests/test_track20_manski.py": "aa71724827df9508935135cbfeb5c65779696f1b3c50f628b27a733e16856adb",
+      "tests/verify_track20_manski.py": "bfc29a38097cf04498a2cbf9d84b5ccfa55ebf47990524fdc1d018e392f13741"
+    },
+    "tree": "7a1db6f118179781445d08f8fa540aadfe2eec59"
+  },
+  "consumer_python": "3.15.1",
+  "consumer_pyarrow": "27.0.0",
+  "consumer_polars": "2.2.0",
+  "provider_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+  "provider_tree": "2106adb7e408d008068310e39469facbeaf18fc0",
+  "controls_version": "dhe.manski.controls.v2",
+  "controls_sha256": "25a3c90d4e7200568297c29fc7f6400890eab836609a2ccada5cbbb6114e1e11",
+  "prior_controls_sha256": "0903c8a8753a07e3bbdb1f26471d6091f58929356d4f04fb904f8c0024f66570",
+  "numerical_cases": 83,
+  "refused_cases": 11,
+  "api_calls": 188,
+  "native_calls": 188,
+  "independent_parameter_decodes": 94,
+  "independent_boundary_decodes": 9,
+  "outputs_sha256": "05bc49cf91cd429bb45d11f977679b4c5f4b5047ac9b95b8eb7169ac3e0ab20f",
+  "synthetic_only": true,
+  "upstream_received": false,
+  "stage_a_complete": false,
+  "production_route_changed": false,
+  "production_implementations_retired": [],
+  "public_promotion_hold": true,
+  "publication_authorised": false,
+  "scientific_acceptance": false,
+  "limitations": [
+    "Synthetic engineering controls do not establish empirical scientific acceptance.",
+    "The caller retains source rights, protected status and publication decisions.",
+    "Qualification targets an unmerged upstream candidate; protected receiving remains required."
+  ],
+  "provider_runtime": {
+    "python": "3.15.2",
+    "pyarrow": "26.0.1",
+    "polars": "2.2.0",
+    "jsonschema": "4.26.0",
+    "native_library_sha256": "0005287857fe15643c683e3ac3f0a166efc1be7fbf7ed69c85799434c41926a8",
+    "runtime": {
+      "abi_version": 1,
+      "bridge": "pyo3",
+      "build_id": "11aed8140009c986cf66bd0575cedf36c6b9b6fe603e595f57f689faef7f8492",
+      "build_id_algorithm": "length-prefixed-sha256-v2",
+      "build_profile": "release",
+      "cargo_lock_sha256": "fe5e16ea30d4f59d1b9c37a5914238825309b3c12e196c5c5a53a0ec9e1be7ab",
+      "core_version": "3.1.0",
+      "digest_algorithm": "rfc8785-sha256-v1",
+      "engine": "rust",
+      "operations": {
+        "serialize_ceaf_result": {
+          "calls": 0,
+          "digest_algorithm": "rfc8785-sha256-v1",
+          "failures": 0,
+          "last_payload_sha256": null,
+          "native_entries": 0,
+          "successes": 0
+        },
+        "serialize_dominance_result": {
+          "calls": 0,
+          "digest_algorithm": "rfc8785-sha256-v1",
+          "failures": 0,
+          "last_payload_sha256": null,
+          "native_entries": 0,
+          "successes": 0
+        }
+      },
+      "profile": "release",
+      "runtime_info_schema": 3,
+      "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "source_date_epoch": 1798635022,
+      "source_dirty": false,
+      "source_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+      "source_state_algorithm": "git-diff-and-untracked-sha256-v1",
+      "source_state_sha256": "92ed0053cd4e70e7974e514cca23733e445b5e04069776a6a73595abdf2910de",
+      "source_tree_git_oid": "2106adb7e408d008068310e39469facbeaf18fc0",
+      "target": "x86_64-unknown-linux-gnu",
+      "target_triple": "x86_64-unknown-linux-gnu"
+    }
+  },
+  "original_receipt_sha256": "c4cfb9f6584b1eeab01c7c32c21c1be1bc883c959e87c405d91135496a1d0941",
+  "hosted": {
+    "run_id": 52775007343,
+    "job_id": 163349178526,
+    "artifact_id": 18252725504,
+    "archive_sha256": "c75342d684448e049bd413ad83942b859f00f7ccfa45242b96f9623e44ee2425",
+    "indexed_files": 24,
+    "archive_members": 25,
+    "all_indexed_files_verified": true,
+    "independent_receiving_panel_complete": false
+  }
+}

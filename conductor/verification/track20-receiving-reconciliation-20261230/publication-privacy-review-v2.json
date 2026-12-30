@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "review_id": "TRACK20-PUBLICATION-NATIVE-PRIVACY-IDENTITIES-V2-INDEPENDENT-REVIEW-V1",
+  "reviewer": "/root/manski_repro_review",
+  "review_date_client": "2026-12-30",
+  "review_role": "Independent reproducibility and substantive source-provenance review",
+  "author_of_reviewed_capture_or_provider": false,
+  "disposition": "PASS_CAPTURE_AND_SUBSTANTIVE_PUBLIC_SOURCE_PROOF_ONLY",
+  "repository": "edithatogo/digitalequity",
+  "candidate_revision": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+  "candidate_tree": "54b0d2c357e81e248f2c03df2f55c8061a0bfb4a",
+  "base_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "actual_original_merge": "cedf048e5e0539b4bfcc6ef74dd71856efdb886e",
+  "actual_original_merge_parents": [
+    "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+    "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29"
+  ],
+  "producer_repository": "edithatogo/repository-standards",
+  "producer_revision": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+  "producer_tree": "8a5b8145f935399f983c2bf887352da151c38d35",
+  "reviewed_parent_receipt_sha256": "623b3bc76bd3bc693447a298a1eba27b32715711fafcf645b1d962e5ce70e4ad",
+  "scope": [
+    "Authenticate the five pinned Gitleaks installer/helper/configuration/registry files against the exact remote Repository Standards tree.",
+    "Authenticate the actual hosted merge, original source and introducing commit against GitHub Git API metadata; compare local object content with authenticated blob identities.",
+    "Run the unchanged native commit-range scanner twice: unhooked, then with only the exact capture function extracted from the reviewed wrapper.",
+    "Independently recompute all 41 selected source elements using AST byte positions, verify each matches the frozen control, and substantiate the actual matched public checksum.",
+    "Verify full manifest blob, bytes and mode equality across both findings, introducing-commit ancestry, exact finding identities and current registry nonmembership.",
+    "Read the actual hosted privacy job and independently retrieve its log; preserve native failure and separate Presidio coverage/advisories."
+  ],
+  "native_replay": {
+    "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+    "gitleaks_version": "8.30.1",
+    "binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+    "scan_mode": "commit_range",
+    "unhooked_exit_code": 1,
+    "observed_exit_code": 1,
+    "unhooked_and_observed_summary_equal": true,
+    "blocking_finding_count": 2,
+    "detected_finding_count": 2,
+    "reviewed_nonsecret_count": 0,
+    "all_fields_equal_to_original_capture_and_hosted_gitleaks_summary": true,
+    "summary_comparison": "All semantic fields identical; only finding-list order canonicalized.",
+    "elapsed_seconds": 1.687745,
+    "identities": [
+      {
+        "commit": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+        "path": "packages/epistemic-publication/tests/frozen-controls.json",
+        "rule_id": "generic-api-key",
+        "line": 53,
+        "value_sha256": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27"
+      },
+      {
+        "commit": "cedf048e5e0539b4bfcc6ef74dd71856efdb886e",
+        "path": "packages/epistemic-publication/tests/frozen-controls.json",
+        "rule_id": "generic-api-key",
+        "line": 53,
+        "value_sha256": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27"
+      }
+    ],
+    "hook_position": "The unchanged scanner first applies its existing reviewed-finding and merge-copy admission. Its summarise hook observes the remaining blocking tuples, then returns the original summarise result without modification.",
+    "parent_script_top_level_executed": false,
+    "current_registry_nonmembership_verified": true
+  },
+  "substantive_provenance": {
+    "source_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "authenticated_source_files": [
+      {
+        "source_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+        "source_path": "frontier/epistemic_figures.py",
+        "source_sha256": "11a131c4e5513584521c3515375cfcde9034cd916f52bc56a489997f19488da5",
+        "source_git_blob": "5e378fa6419f5b77dc43803d2e01c38460b49ae1",
+        "frozen_path": "packages/epistemic-publication/tests/frozen_epistemic_figures.py",
+        "frozen_sha256": "63c5c13accbba6f8100bea01ea6d884b06ed6c83e731fd973132ac5f45b686c7",
+        "frozen_git_blob": "1c1881a075927e1d2d08a7c758a1706e804c245c"
+      },
+      {
+        "source_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+        "source_path": "frontier/australian_atlas.py",
+        "source_sha256": "1a8fc216b951dcab38f9aea29adc84393e5064f3796f0041337a726ca2080922",
+        "source_git_blob": "11a8102c94ffd26bfb734dccf5d3801edb851a4b",
+        "frozen_path": "packages/epistemic-publication/tests/frozen_australian_atlas.py",
+        "frozen_sha256": "e27cefd96e6d0a879d22b573f99b16e0beeef967323500326f18b2042908777a",
+        "frozen_git_blob": "1498f1aeb80b4b2bc2172a98cfb19a2b918bd9b3"
+      }
+    ],
+    "recomputed_source_element_count": 41,
+    "all_41_identical_in_frozen_controls": true,
+    "matched_element": {
+      "source_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "source_path": "frontier/australian_atlas.py",
+      "element": "_contains_synthetic_token",
+      "bytes": 118,
+      "sha256": "8e3c65a684a5c68a0137d948c2576d2eadb8a9679983560a8d41df78bf442bdc",
+      "meaning": "Pure public helper checking whether a string contains the literal synthetic, case insensitive."
+    },
+    "matched_checksum_value_hash": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27",
+    "manifest_path": "packages/epistemic-publication/tests/frozen-controls.json",
+    "manifest_line": 53,
+    "manifest_bytes": 4902,
+    "manifest_mode": "100644",
+    "manifest_git_blob": "b8a0d2ccabf97cfc4c46dfb1500fdd9c021babbd",
+    "manifest_sha256": "277b0a8567ecaf81489ad28ba12fd1caed2935e047cee61315e34dad064c9175",
+    "full_file_and_mode_identical": true,
+    "introduced_revision_is_ancestor_of_actual_merge": true,
+    "assessment": "Both detected values are the SHA-256 checksum of the same 118-byte public pure helper, reproduced from the authenticated historical source. Its exact bytes also appear in the frozen control. This is substantive source provenance, not a classification based solely on checksum-shaped text."
+  },
+  "hosted_evidence": {
+    "run_id": 52772329918,
+    "job_id": 163345455526,
+    "head_sha": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+    "conclusion": "failure",
+    "log_sha256": "ad884ff4534333e2900a3e547b61db4e2908e9ee9aa1c8708dc77c73b5878d5e",
+    "presidio_summary": {
+      "advisory_findings": 3,
+      "blocking_findings": 0,
+      "coverage_complete": true,
+      "engine": "presidio",
+      "files_scanned": 30,
+      "files_selected": 30,
+      "findings": [
+        {
+          "count": 2,
+          "entity": "PHONE_NUMBER",
+          "line": 194,
+          "path": "packages/epistemic-publication/src/epistemic_publication/core.py",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 779,
+          "path": "tests/test_continuation_registry.py",
+          "severity": "advisory"
+        }
+      ],
+      "findings_omitted": 0,
+      "limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ],
+      "profile": "repository",
+      "reviewed_nonidentifier_count": 0,
+      "schema_version": 1,
+      "scope": "changed",
+      "skipped": [],
+      "skipped_count": 0,
+      "skipped_counts_by_reason": {},
+      "skipped_omitted": 0,
+      "status": "advisory_findings"
+    }
+  },
+  "release_asset_evidence": {
+    "asset": {
+      "id": 378332058,
+      "name": "gitleaks_8.30.1_linux_x64.tar.gz",
+      "size": 8230402,
+      "digest": "sha256:551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    },
+    "prior_remote_evidence_sha256": "274efa5cc63455ecda76db4f6ab2b3925401f50d80acafda133492148969ca46",
+    "prior_independent_review_sha256": "fcefe6d9084e11ceb64ccda7fe3ea90145b65066d8ccff17057384159f242221",
+    "archive_redownloaded": false
+  },
+  "findings": [],
+  "preservation": {
+    "parent_receipt_preserved": true,
+    "capture_script_preserved": true,
+    "repository_status_unchanged": true,
+    "tooling_config_registries_and_binary_unchanged": true,
+    "original_hosted_privacy_failure_preserved": true,
+    "original_aggregate_evidence_failure_preserved": true,
+    "presidio_three_advisories_preserved": true
+  },
+  "limits": [
+    "This is an independent diagnostic/provenance review. It does not change or approve admission in the central reviewed-findings or reviewed-merge-copies registries.",
+    "The local replay executes only native Gitleaks over the original actual base-to-merge commit range. It does not claim a fresh full-history or full-repository scan.",
+    "Presidio was not rerun locally for this review. Its independently retrieved hosted result is complete for 30 selected changed text files, with zero blockers and three advisories; the baseline limitations in the saved summary remain applicable.",
+    "The installed Gitleaks binary and authenticated installer match prior independently verified release evidence. The release archive was not downloaded again.",
+    "The required privacy job remains failed with two Gitleaks blockers and zero reviewed findings. The overall workflow and its aggregate evidence job also remain failed.",
+    "No scientific, empirical, publication-authorisation, protected-merge or production-retirement conclusion follows from this review."
+  ],
+  "receiving_dependency": {
+    "owner": "Existing Repository Standards RS805 writer",
+    "required_next_evidence": "Central owner review of these exact two native identities and authenticated source/merge-copy proofs, followed by permitted upstream protected receiving and a passing actual downstream privacy gate on the revision to be received.",
+    "registry_edit_by_this_reviewer": false,
+    "required_privacy_gate_pass": false,
+    "stage_b_allowed": false
+  },
+  "capture_admission_changed": false,
+  "privacy_pass": false,
+  "artifacts": {
+    "privacy-native-identities-v2.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/publication/privacy-native-identities-v2.json",
+      "sha256": "623b3bc76bd3bc693447a298a1eba27b32715711fafcf645b1d962e5ce70e4ad",
+      "bytes": 13552
+    },
+    "privacy-capture-independent-check-v1.py": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/publication/privacy-capture-independent-check-v1.py",
+      "sha256": "b54995fc117910ce0f41d872faee45204a0d9fe1f76ddc48cb803bc49875b3ab",
+      "bytes": 15558
+    },
+    "privacy-capture-independent-check-v1.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/publication/privacy-capture-independent-check-v1.json",
+      "sha256": "0d19fec0f7c626338982b89ecfaaeef6491bba4903bb600a9a5c7adb93bd70a4",
+      "bytes": 18163
+    },
+    "privacy-capture-remote-review-v1.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/publication/privacy-capture-remote-review-v1.json",
+      "sha256": "6745a894d0399e4f841548337a9627e582453e1ea0bc974d3d6ff8c573684733",
+      "bytes": 5228
+    },
+    "privacy-capture-independent-hosted-v1.log": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/publication/privacy-capture-independent-hosted-v1.log",
+      "sha256": "ad884ff4534333e2900a3e547b61db4e2908e9ee9aa1c8708dc77c73b5878d5e",
+      "bytes": 46948
+    },
+    "privacy-f9c84ce-hosted.log": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/publication/privacy-f9c84ce-hosted.log",
+      "sha256": "ad884ff4534333e2900a3e547b61db4e2908e9ee9aa1c8708dc77c73b5878d5e",
+      "bytes": 46948
+    }
+  }
+}

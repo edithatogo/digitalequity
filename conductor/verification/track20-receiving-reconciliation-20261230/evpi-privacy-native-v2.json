@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-EVPI-NATIVE-PRIVACY-IDENTITIES-V2",
+  "repository": "edithatogo/voiage",
+  "producer_revision": "dd3a6d89a89a59fd1fcb231382a0dddbb868d363",
+  "authoritative_file_revision": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8",
+  "original_current_workflow_run": 52764027691,
+  "original_current_job_id": 163311734075,
+  "fixture_path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+  "fixture_blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+  "fixture_bytes": 99710,
+  "fixture_sha256": "a12ed055a6f191c8c0c49e5279998b06a4509cd07bdfc25e5d16ce5f62f6f933",
+  "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "installer_uv_version": "0.13.15",
+  "recognizer_versions": {
+    "presidio-analyzer": "2.2.366+python315.2",
+    "presidio-anonymizer": "2.2.366+python315.2",
+    "phonenumbers": "9.0.43",
+    "regex": "2026.11.9",
+    "tldextract": "5.4.0",
+    "spacy": "3.8.18",
+    "numpy": "2.5.4"
+  },
+  "tooling_sha256": {
+    "scripts/privacy_scan.py": "4657c80319e5c58fa50b2cfd7e3fc74d9e4e056a41eece4c545fe3ab8df532df",
+    "privacy/reviewed-privacy-findings.json": "0b9fad23e15dd327f3c57f30c8b14941f03e44a630100795c113dd02bce04146",
+    "privacy/requirements.lock": "7c40a1210834013a3cfabf36ddf355671313f6a5a3da59afc8d6755947a0d3f4",
+    "privacy/build-requirements.lock": "ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef",
+    "scripts/build_privacy_wheels.py": "150e7a72bbcd00215a0b26e5a5fa5020f467e72e98b0819fa836b4401426987c",
+    "privacy/licenses/presidio-MIT.txt": "f3e86ee59a49bcfb0d9a9547484d55224ea7b2d04f95b1947b4d18d17f6de535"
+  },
+  "native_fixture_findings": [
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 3477,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 3479,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 3501,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 3503,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 3525,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 3527,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 3549,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 3551,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 4437,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 4439,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 4461,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 4463,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 4485,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 4487,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 4509,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "line": 4511,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    }
+  ],
+  "native_finding_identities": [
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 3477,
+      "start": 75056,
+      "end": 75063,
+      "value_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 3479,
+      "start": 75103,
+      "end": 75110,
+      "value_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 3501,
+      "start": 75570,
+      "end": 75577,
+      "value_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 3503,
+      "start": 75617,
+      "end": 75624,
+      "value_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 3525,
+      "start": 76085,
+      "end": 76092,
+      "value_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 3527,
+      "start": 76132,
+      "end": 76139,
+      "value_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 3549,
+      "start": 76600,
+      "end": 76607,
+      "value_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 3551,
+      "start": 76647,
+      "end": 76654,
+      "value_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 4437,
+      "start": 95829,
+      "end": 95836,
+      "value_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 4439,
+      "start": 95876,
+      "end": 95883,
+      "value_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 4461,
+      "start": 96344,
+      "end": 96351,
+      "value_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 4463,
+      "start": 96391,
+      "end": 96398,
+      "value_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 4485,
+      "start": 96860,
+      "end": 96867,
+      "value_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 4487,
+      "start": 96907,
+      "end": 96914,
+      "value_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 4509,
+      "start": 97376,
+      "end": 97383,
+      "value_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a",
+      "profile": "repository"
+    },
+    {
+      "blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+      "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+      "entity": "PHONE_NUMBER",
+      "line": 4511,
+      "start": 97423,
+      "end": 97430,
+      "value_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a",
+      "profile": "repository"
+    }
+  ],
+  "native_blocking_count": 16,
+  "native_gate_equivalent_exit_code": 1,
+  "baseline_and_hooked_findings_equal": true,
+  "source_numeric_proofs": [
+    {
+      "line": 3477,
+      "json_numeric_key": "evpi",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596"
+    },
+    {
+      "line": 3479,
+      "json_numeric_key": "joint",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596"
+    },
+    {
+      "line": 3501,
+      "json_numeric_key": "evpi",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596"
+    },
+    {
+      "line": 3503,
+      "json_numeric_key": "joint",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596"
+    },
+    {
+      "line": 3525,
+      "json_numeric_key": "evpi",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596"
+    },
+    {
+      "line": 3527,
+      "json_numeric_key": "joint",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596"
+    },
+    {
+      "line": 3549,
+      "json_numeric_key": "evpi",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596"
+    },
+    {
+      "line": 3551,
+      "json_numeric_key": "joint",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "e94a2a0ce1fef0640193b9f57eadd8d2f2e6f476cca88a3bbddca60616068596"
+    },
+    {
+      "line": 4437,
+      "json_numeric_key": "evpi",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a"
+    },
+    {
+      "line": 4439,
+      "json_numeric_key": "joint",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a"
+    },
+    {
+      "line": 4461,
+      "json_numeric_key": "evpi",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a"
+    },
+    {
+      "line": 4463,
+      "json_numeric_key": "joint",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a"
+    },
+    {
+      "line": 4485,
+      "json_numeric_key": "evpi",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a"
+    },
+    {
+      "line": 4487,
+      "json_numeric_key": "joint",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a"
+    },
+    {
+      "line": 4509,
+      "json_numeric_key": "evpi",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a"
+    },
+    {
+      "line": 4511,
+      "json_numeric_key": "joint",
+      "native_span_within_verified_synthetic_numeric_literal": true,
+      "source_literal_sha256": "541c7d5976a23a4ba30a9a000f46013374be3a3b59de17917d53cb197e580e4a"
+    }
+  ],
+  "repository_scan_replayed": false,
+  "fixture_scan_executed": true,
+  "admission_changed": false,
+  "privacy_pass": false,
+  "stage_b_allowed": false,
+  "limitations": [
+    "This executes all pinned native recognizers and the unchanged admission code on one authenticated synthetic fixture; it is not a full repository or Gitleaks replay.",
+    "The local installer used uv 0.13.15; the original hosted action uses uv 0.13.8. Exact interpreter and recognizer package versions are recorded independently.",
+    "The trusted registry owner must independently qualify narrowly scoped admission and positive controls before consumer receiving."
+  ]
+}

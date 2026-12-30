@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "candidate": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+  "tree": "54b0d2c357e81e248f2c03df2f55c8061a0bfb4a",
+  "reviewers": [
+    "/root/manski_repro_review",
+    "/root/provider_evidence_review",
+    "/root/manski_provider"
+  ],
+  "reviews": {
+    "independent-methods-f9c84ce-addendum.json": "dc25cfaf06fe5f22fef3c0b4dd2c952cb9c645741700946f199acb4796705b66",
+    "governance-integration-review-f9c84ce-addendum.json": "f2cd75ad3bd22487ebca215259d768234a5f240d0779974c089f010895d43bd9",
+    "repro-integration-review-f9c84ce.json": "3866836fded68192dcd6ab48eeca3bd4679fbccc95ac8041f7f70d4af7a95637"
+  },
+  "native_run": 52772329323,
+  "native_job": 163340001557,
+  "artifact_id": 18250756193,
+  "artifact_sha256": "c766020a04530deff2e96f7545fd6c46cc35fd0ab5e67a82a60e2f3ccd40340b",
+  "artifact_indexed_files": 28,
+  "artifact_members": 29,
+  "missing_indexed_files": 0,
+  "qualification_receipt_sha256": "53243cf59ed37c91bd755ac0eb81ec6478c3fc5e1766ac93a1c384f06a2fa472",
+  "numerical_comparisons": 3032,
+  "refusals": 52,
+  "independent_ipc_decodes": 10,
+  "required_checks_complete": false,
+  "protected_received": false,
+  "stage_b_received": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "production_implementations_retired": []
+}
