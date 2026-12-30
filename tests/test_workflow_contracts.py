@@ -427,7 +427,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn(unit, incoming)
         schemas = {p.relative_to(verify.ROOT).as_posix() for directory in ("tests/interop", "frontier")
                    for p in (verify.ROOT / directory).glob("*.schema.json")}
-        self.assertEqual(len(schemas), 20)
+        self.assertEqual(len(schemas), 21)
         self.assertFalse(schemas - incoming)
         steps = spec["jobs"]["bounds-parity"]["steps"]
         comparison, = [s for s in steps if unit in s.get("run", "")]
@@ -436,6 +436,22 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn('record_parity.sh "$RUNNER_TEMP/track20-manifests.json" stdout', lines)
         self.assertIn(f"python -I -B {unit} --receipt", lines)
         self.assertLess(lines.index("verify_track20_conditional.py"), lines.index(unit))
+
+    def test_exact_allocation_receives_merged_provider_and_independent_decoder(self):
+        spec = yaml.load((verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml").read_text(), Loader=WorkflowLoader)
+        steps = spec["jobs"]["exact-allocation-parity"]["steps"]
+        provider, = [step["with"] for step in steps if step.get("with", {}).get("repository") == "edithatogo/populate"]
+        self.assertEqual(provider["ref"], "e79a947f7574182fce52cc702e6162c0dcd5cd16")
+        self.assertEqual(provider["persist-credentials"], "false")
+        wheels, = [step["run"] for step in steps if "exact-wheels.txt" in step.get("run", "")]
+        self.assertIn("verify_track20_innovate_consumer.py --wheel-pins", wheels)
+        self.assertIn("--only-binary=:all: --require-hashes", wheels)
+        compare, = [step["run"] for step in steps if "tests/verify_track20_exact_allocation.py" in step.get("run", "")]
+        self.assertIn("set -euo pipefail", compare)
+        self.assertIn('tee "$RUNNER_TEMP/track20-exact-allocation-unit.log"', compare)
+        upload, = [step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(upload["if"], "always()")
+        self.assertIn("track20-exact-allocation-unit.log", upload["with"]["path"])
 
     def test_conditional_sensitivity_uses_the_existing_offline_provider(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
@@ -500,7 +516,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertNotIn("secrets.", str(job))
         steps = job["steps"]
         provider, = [s["with"] for s in steps if s.get("with", {}).get("repository") == "edithatogo/mars"]
-        self.assertEqual(provider["ref"], "dfc8a8c0139c00a55296e2994e97d1b1a029b202")
+        self.assertEqual(provider["ref"], "53c8a6aa0655a2a5410e9e343a621964efd5737a")
         self.assertEqual(provider["persist-credentials"], "false")
         paths = spec["on"]["pull_request"]["paths"]
         for rel in ("tests/verify_track20_mars.py", "tests/interop/mars.schema.json",
@@ -1074,7 +1090,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence",
                                                   "track20-paignia-evidence", "track20-kairos-evidence",
                                                   "track20-cohort-evidence", "track20-mars-evidence",
-                                                  "track20-bounds-evidence"},
+                                                  "track20-bounds-evidence", "track20-exact-allocation", "track20-publication"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
             "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
@@ -3493,11 +3509,49 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.subTest(workflow=path.name):
                 self.assertIn("jobs", yaml.load(path.read_text(), Loader=WorkflowLoader))
 
+    def test_publication_package_uses_frozen_installation_and_retains_failures(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        flow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertIn("packages/epistemic-publication/**", flow["on"]["pull_request"]["paths"])
+        job = flow["jobs"]["publication-package-parity"]
+        self.assertEqual(job["timeout-minutes"], "20")
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", job["if"])
+        provider, = [step["with"] for step in job["steps"]
+                     if step.get("with", {}).get("path") == ".provider-epistemic-publication"]
+        self.assertEqual(provider["ref"], "692f74b2c9e004e9c4febe53accd8135bf9908b2")
+        self.assertEqual(provider["persist-credentials"], "false")
+        commands = "\n".join(step.get("run", "") for step in job["steps"])
+        for required in ("build --offline --no-python-downloads", "pip install --offline --no-deps",
+                         "--installed-wheel", "--dependency-site", "record_parity.sh",
+                         "cfc2342c19f5838d0e8ed3d6d659022cd108ceb9",
+                         "ffc575b649fea756217d0e184f2dd00eafc489e8732a1a9cfa2845b7c6751e79",
+                         'receipt["publication_authorised"] is False',
+                         'receipt["stage_a_complete"] is False', "artifact-index.json"):
+            self.assertIn(required, commands)
+        self.assertFalse(any("continue-on-error" in step for step in job["steps"]))
+        self.assertEqual(job["steps"][-2]["if"], "always()")
+        self.assertEqual(job["steps"][-1]["if"], "always()")
+        self.assertEqual(job["steps"][-1]["with"]["path"], "${{ env.PUB_EVIDENCE }}/")
+
+    def test_estimator_provisions_locked_transport_schema_dependencies(self):
+        path = verify.ROOT / ".github/workflows/outcomes-estimator.yml"
+        steps = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["estimator"]["steps"]
+        install, = [i for i, step in enumerate(steps) if "estimator-ipc-wheels.txt" in step.get("run", "")]
+        execute, = [i for i, step in enumerate(steps) if "--profile estimator" in step.get("run", "")]
+        self.assertLess(install, execute)
+        command = steps[install]["run"]
+        self.assertIn("set -euo pipefail", command)
+        self.assertIn("tests/verify_track20_innovate_consumer.py --wheel-pins", command)
+        self.assertIn('--require-hashes --only-binary=:all: -r requirements-outcomes.txt -r "$RUNNER_TEMP/estimator-ipc-wheels.txt"', command)
+        self.assertIn("python -m pip check", command)
+        self.assertNotIn("continue-on-error", steps[install])
+
     def test_direct_python_jobs_verify_the_selected_patch_before_use(self):
         required = {
             "contracts": {"contracts"},
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
-                                                  "kairos-parity", "cohort-parity", "mars-parity", "bounds-parity"},
+                                                  "kairos-parity", "cohort-parity", "mars-parity", "bounds-parity",
+                                                  "exact-allocation-parity", "publication-package-parity"},
             "outcomes-estimator": {"estimator"},
             "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},

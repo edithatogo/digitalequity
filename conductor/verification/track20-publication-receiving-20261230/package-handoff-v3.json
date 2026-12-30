@@ -1,0 +1,756 @@
+{
+  "schema_version": "track20.publication.handoff.v3",
+  "date": "2026-12-30",
+  "workstream": 3,
+  "owning_track": "TRACK-20-PR-4",
+  "repository": "edithatogo/digitalequity",
+  "repository_id": 1497110892,
+  "package": "epistemic-publication",
+  "package_version": "0.1.0",
+  "contract_version": "epistemic.publication.v1",
+  "ownership_basis": {
+    "user_steering": "Presumably digital equity- check with the other chats.",
+    "receiving_integrator_check": "Parent reports PersonalContext and WS2/WS4/WS5 handoffs checked; no separate publication engine owner assigned; WS5 defers engine to WS3.",
+    "parent_authorisation": "Implement standalone package and publish frozen draft; source bindings and shared registers remain with receiving integrator."
+  },
+  "status": "implemented_but_not_qualified",
+  "bounded_execution_status": "prior_numerical_and_typed_pass_reused_with_exact_source_identity_corrected_installed_distribution_passed",
+  "status_reason": "Bounded numerical/Arrow evidence retained and corrected installed distribution verified; independent successor reviews, operational adoption and protected receiving remain outstanding.",
+  "pull_request": "https://github.com/edithatogo/digitalequity/pull/339",
+  "draft": true,
+  "base_revision": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+  "remote_revision": "692f74b2c9e004e9c4febe53accd8135bf9908b2",
+  "local_executed_revision": "084b3d8f802d036773bc3234dada1d429bbef564",
+  "tree": "cfc2342c19f5838d0e8ed3d6d659022cd108ceb9",
+  "identity_note": "Connector successor fast-forwards original PR branch and receives current main as second parent. Local focused packaging candidate has identical entire tree; original numerical receipt retains its actual earlier local commit/tree.",
+  "checked_open_prs": [
+    {
+      "number": 335,
+      "head": "f67aed33a2447c6b4efc97f195511d6452772197",
+      "overlapping_paths": []
+    },
+    {
+      "number": 336,
+      "head": "97f78ae4ca06e79323206c7a08e576592b30c348",
+      "overlapping_paths": []
+    }
+  ],
+  "source_files": [
+    {
+      "path": "docs/epistemic-publication.md",
+      "sha256": "40de2f0d609d99179eec198408aab96bb0fd56ce3ae44b352c6211e88a75a25d",
+      "git_blob": "2808c0ddc9bbbf418bb69b35cb4f6f4ac4063280"
+    },
+    {
+      "path": "packages/epistemic-publication/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "packages/epistemic-publication/README.md",
+      "sha256": "fe2e2b7852f84abde4033611cb744770b31a46cd5021f33d4dd55b62363ed19b",
+      "git_blob": "944691e73f417d9a9e24b074997352540dbe5251"
+    },
+    {
+      "path": "packages/epistemic-publication/pyproject.toml",
+      "sha256": "b07e3a71e9a1be308a0602778b49dfafea89311aa1dc8c4923ee5b106ff8e148",
+      "git_blob": "94ecb3afa8944f82d7639e28bbfb5b649bf5cf5c"
+    },
+    {
+      "path": "packages/epistemic-publication/src/epistemic_publication/__init__.py",
+      "sha256": "fcfb9c5156fc9511619ca99dd59c5dcdc9719aeef5c857c63753a252cce4ec8d",
+      "git_blob": "bcad5ff92b9a6eeff62bf4004eeeab6cf738a13f"
+    },
+    {
+      "path": "packages/epistemic-publication/src/epistemic_publication/core.py",
+      "sha256": "e71009522cf6a9a9328c00744281b7bc7824133222488a5d4fc39320cc855942",
+      "git_blob": "e1a1b67f124fa105958fd135363b31a7c6ff50e5"
+    },
+    {
+      "path": "packages/epistemic-publication/src/epistemic_publication/exchange.schema.json",
+      "sha256": "66d6372b2ab3913e2ab445f6624fa8b2b2fe1522721374e965fa47563bda777d",
+      "git_blob": "bcfdf4adfa57917b0e46229acbefa363d6879143"
+    },
+    {
+      "path": "packages/epistemic-publication/src/epistemic_publication/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "packages/epistemic-publication/src/epistemic_publication/request.schema.json",
+      "sha256": "847b1c044884f555da22d9c15d427f795d7eb8bf110a96a7be1184460807b06d",
+      "git_blob": "9d4dd188204e2695d67104c7205300e5f5b43d33"
+    },
+    {
+      "path": "packages/epistemic-publication/src/epistemic_publication/response.schema.json",
+      "sha256": "c9307cda3f08552c086dbceefb60f09dd7c5ff45010f45cc0c0b8bc0c1826dda",
+      "git_blob": "5345ee633be2d1b842281844e5cb7ae432f82504"
+    },
+    {
+      "path": "packages/epistemic-publication/tests/frozen-controls.json",
+      "sha256": "277b0a8567ecaf81489ad28ba12fd1caed2935e047cee61315e34dad064c9175",
+      "git_blob": "b8a0d2ccabf97cfc4c46dfb1500fdd9c021babbd"
+    },
+    {
+      "path": "packages/epistemic-publication/tests/frozen_australian_atlas.py",
+      "sha256": "e27cefd96e6d0a879d22b573f99b16e0beeef967323500326f18b2042908777a",
+      "git_blob": "1498f1aeb80b4b2bc2172a98cfb19a2b918bd9b3"
+    },
+    {
+      "path": "packages/epistemic-publication/tests/frozen_epistemic_figures.py",
+      "sha256": "63c5c13accbba6f8100bea01ea6d884b06ed6c83e731fd973132ac5f45b686c7",
+      "git_blob": "1c1881a075927e1d2d08a7c758a1706e804c245c"
+    },
+    {
+      "path": "tests/test_epistemic_publication.py",
+      "sha256": "405316b552f482d1dcae0acd4e2b8583fe285e1629f70c5d08ee042e03acc6eb",
+      "git_blob": "d8af19d04068e537defc9f732e53f7de17449e3d"
+    },
+    {
+      "path": "tests/verify_epistemic_publication.py",
+      "sha256": "e3dde3106d5244220d0099a8bba8bad439637c45cd7b744e2fdf0a77a94c9646",
+      "git_blob": "12e8c29da9c459c8646f03e64c883837a68fcb1b"
+    }
+  ],
+  "shared_files_changed": [],
+  "runtime_receipt": {
+    "schema_version": "epistemic.publication.qualification.v1",
+    "status": "pass",
+    "identity": {
+      "provider_revision": "3edc834eec13668f4f631fd1b6fe7e4883182818",
+      "provider_tree": "614ce04de9e09b7e2c7d06f10a49c53cef4ddc94",
+      "provider_source_sha256": "549cc89776abf3a1e932f2925e9097f69e51a00836fc7d50622ddd60665007b5",
+      "python_version": "3.15.1"
+    },
+    "methods": {
+      "vsup": {
+        "cases": 2456,
+        "request_sha256": "c8afb945323280f1d74f665ff3cd99f009784ce41d335f24f6af44ca689f061e",
+        "response_sha256": "9ed7482f051dbdb9aa7f08716ac35baf286160632682b73c99c63bb9b1bce6b5",
+        "output_sha256": "b1868686537a3154a7e665563f5041e6d09f68ae97311da20281aaaf0388dc40",
+        "independent_arrow_directions": 2
+      },
+      "render": {
+        "cases": 27,
+        "request_sha256": "edb1ffee3b5daf23390f9f6ba8cf1fa5bba229fed5e29dd2634aac1f2b7e88be",
+        "response_sha256": "da8532abf9437a359b7d25461a8735082637632b3ae7a33b226cf5ecb1ca7a8e",
+        "output_sha256": "24d1c5ac5ad896c44896b6d056e0dd6a382f4548692712d9e970fad356910853",
+        "independent_arrow_directions": 2
+      },
+      "suppression": {
+        "cases": 128,
+        "request_sha256": "2c44cace0cc1bd63bb6f17c8e6ac0b16b038807ffae7f6b54f3acdfd2dc07b74",
+        "response_sha256": "6d698a8fc81a326724eb455efdc119f943436fb9c525985874a50d4e066c2b2d",
+        "output_sha256": "79e9162b3651186a9e7471ca8654d44847ae91b844aa150df413a48d953c7511",
+        "independent_arrow_directions": 2
+      },
+      "pmtiles": {
+        "cases": 301,
+        "request_sha256": "a8725e67ecfb1cb22d65bafc8eb0cb9396e248af9778c576597f027c6a829b15",
+        "response_sha256": "ddbccab3dc90578c740a69d250d11db493556a0f1bdf0f094456d828c09dd771",
+        "output_sha256": "82ce58fc9e095b75c1c9e772faf94ac8948ff80dbdc66525c516e13780214b78",
+        "independent_arrow_directions": 2
+      },
+      "publication": {
+        "cases": 120,
+        "request_sha256": "94acc8f3829b5b70d2ce54513e028faa10e809d2a76dcc634d7e5090e0bb5498",
+        "response_sha256": "867c3d7dbd89de1f3999c54a2216a6adc30d642ce85d7c626d6e7c573ddf07bf",
+        "output_sha256": "4c546357a02c41287aeb8077cc6da486f393bee88e45f7c23b44ab78e73e39eb",
+        "independent_arrow_directions": 2
+      }
+    },
+    "refusals": {
+      "cases": 52,
+      "observations_sha256": "05b817fbf7fa00262563eb133435bc097a8e48f433168b824f32df6fa8bb8cc5",
+      "stricter_pmtiles_profile_differences": [
+        "pmtiles_root_end_16385",
+        "pmtiles_empty_metadata",
+        "pmtiles_empty_tiles",
+        "pmtiles_overlap",
+        "pmtiles_section_overflow",
+        "pmtiles_outside_envelope_hidden_by_old_display_rounding",
+        "pmtiles_archive_truncated"
+      ]
+    },
+    "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+    "pyarrow": "27.0.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "checkout_status": "",
+    "frozen_source": true,
+    "package_origin": "/workspace/scratch/743d1e6bd057/epistemic-handoff/installed-env/lib/python3.15/site-packages/epistemic_publication/__init__.py",
+    "wheel_sha256": "876332f8dd990a535747c9a11833b1bf282ce06400c9a73f1788889df820c112",
+    "installed_wheel_qualified": true,
+    "synthetic_only": true,
+    "upstream_received": false,
+    "stage_a_complete": false,
+    "production_implementations_retired": [],
+    "publication_authorised": false
+  },
+  "runtime_receipt_path": "/workspace/scratch/743d1e6bd057/epistemic-handoff/qualification-frozen1/receipt.json",
+  "runtime_receipt_sha256": "6bec50683ce44aeb81c7e21fa48cc88adf3aac34b5fb28b2315308769fe3edb6",
+  "refusal_inventory": [
+    {
+      "case": "vsup_boolean",
+      "outcome": "refused",
+      "error": "x must be a real number",
+      "historical_accepts": null
+    },
+    {
+      "case": "vsup_nan",
+      "outcome": "refused",
+      "error": "x must be finite",
+      "historical_accepts": null
+    },
+    {
+      "case": "vsup_infinity",
+      "outcome": "refused",
+      "error": "x must be finite",
+      "historical_accepts": null
+    },
+    {
+      "case": "vsup_negative",
+      "outcome": "refused",
+      "error": "scores must lie in [0, 1]",
+      "historical_accepts": null
+    },
+    {
+      "case": "vsup_above_one",
+      "outcome": "refused",
+      "error": "scores must lie in [0, 1]",
+      "historical_accepts": null
+    },
+    {
+      "case": "vsup_overflow",
+      "outcome": "refused",
+      "error": "x must be finite",
+      "historical_accepts": null
+    },
+    {
+      "case": "vsup_nonstring_status",
+      "outcome": "refused",
+      "error": "invalid cell status",
+      "historical_accepts": null
+    },
+    {
+      "case": "vsup_numeric_suppressed",
+      "outcome": "refused",
+      "error": "suppressed/unknown scores must remain null",
+      "historical_accepts": null
+    },
+    {
+      "case": "vsup_numeric_unknown",
+      "outcome": "refused",
+      "error": "suppressed/unknown scores must remain null",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_causal",
+      "outcome": "refused",
+      "error": "unsupported evidence class; causal_estimate remains refused",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_status_type",
+      "outcome": "refused",
+      "error": "invalid value status",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_protected_type",
+      "outcome": "refused",
+      "error": "explicit protected status required",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_licence_unknown",
+      "outcome": "refused",
+      "error": "unadmitted licence",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_bool_value",
+      "outcome": "refused",
+      "error": "value must be a real number",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_missing_value",
+      "outcome": "refused",
+      "error": "value must be a real number",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_units",
+      "outcome": "refused",
+      "error": "unsupported units or precision",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_precision",
+      "outcome": "refused",
+      "error": "unsupported units or precision",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_missing_hold",
+      "outcome": "refused",
+      "error": "explicit public promotion hold required",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_missing_limitations",
+      "outcome": "refused",
+      "error": "scientific limitations required",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_empty_declared_licence",
+      "outcome": "refused",
+      "error": "nonempty declared bundle licence required",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_nonstring_declared_licence",
+      "outcome": "refused",
+      "error": "nonempty declared bundle licence required",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_licence_map_type",
+      "outcome": "refused",
+      "error": "named licence partitions required",
+      "historical_accepts": null
+    },
+    {
+      "case": "publication_duplicate_identity",
+      "outcome": "refused",
+      "error": "missing or duplicate record identity",
+      "historical_accepts": null
+    },
+    {
+      "case": "suppression_stratum_[]",
+      "outcome": "refused",
+      "error": "stratum must contain nonempty strings",
+      "historical_accepts": null
+    },
+    {
+      "case": "suppression_stratum_['']",
+      "outcome": "refused",
+      "error": "stratum must contain nonempty strings",
+      "historical_accepts": null
+    },
+    {
+      "case": "suppression_stratum_[[]]",
+      "outcome": "refused",
+      "error": "stratum must contain nonempty strings",
+      "historical_accepts": null
+    },
+    {
+      "case": "suppression_stratum_None",
+      "outcome": "refused",
+      "error": "stratum must contain nonempty strings",
+      "historical_accepts": null
+    },
+    {
+      "case": "suppression_duplicate_cell",
+      "outcome": "refused",
+      "error": "missing or duplicate cell identity",
+      "historical_accepts": null
+    },
+    {
+      "case": "suppression_missing_cell_identity",
+      "outcome": "refused",
+      "error": "missing or duplicate cell identity",
+      "historical_accepts": null
+    },
+    {
+      "case": "pmtiles_root_end_16385",
+      "outcome": "refused",
+      "error": "root directory must fit inside first 16 KiB",
+      "historical_accepts": true
+    },
+    {
+      "case": "pmtiles_empty_metadata",
+      "outcome": "refused",
+      "error": "invalid metadata section bounds",
+      "historical_accepts": true
+    },
+    {
+      "case": "pmtiles_empty_tiles",
+      "outcome": "refused",
+      "error": "invalid tiles section bounds",
+      "historical_accepts": true
+    },
+    {
+      "case": "pmtiles_overlap",
+      "outcome": "refused",
+      "error": "PMTiles sections overlap",
+      "historical_accepts": true
+    },
+    {
+      "case": "pmtiles_section_overflow",
+      "outcome": "refused",
+      "error": "invalid tiles section bounds",
+      "historical_accepts": true
+    },
+    {
+      "case": "pmtiles_outside_envelope_hidden_by_old_display_rounding",
+      "outcome": "refused",
+      "error": "bounds outside envelope",
+      "historical_accepts": true
+    },
+    {
+      "case": "pmtiles_archive_truncated",
+      "outcome": "refused",
+      "error": "tiles extends beyond archive",
+      "historical_accepts": true
+    },
+    {
+      "case": "pmtiles_invalid_header_149091ee",
+      "outcome": "refused",
+      "error": "PMTiles header requires 127 bytes",
+      "historical_accepts": null
+    },
+    {
+      "case": "pmtiles_invalid_header_6ee55ef9",
+      "outcome": "refused",
+      "error": "unsupported PMTiles header",
+      "historical_accepts": null
+    },
+    {
+      "case": "pmtiles_invalid_header_993659b1",
+      "outcome": "refused",
+      "error": "unsupported PMTiles header",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_provider_revision",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_provider_tree",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_provider_source_sha256",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_method",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_rows",
+      "outcome": "refused",
+      "error": "wrong IPC row or byte count",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_units",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_ipc_sha256",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_request_sha256",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_protected",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_public_promotion_hold",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "manifest_publication_authorised",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "arrow_trailing_bytes",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    },
+    {
+      "case": "arrow_truncated",
+      "outcome": "refused",
+      "error": "wrong IPC manifest",
+      "historical_accepts": null
+    }
+  ],
+  "refusal_inventory_path": "/workspace/scratch/743d1e6bd057/epistemic-handoff/qualification-frozen1/refusals.json",
+  "refusal_file_sha256": "6dede50550ce5d3f1a7a1d89b831290f0d54d21408e00e818b508ef1f007bc25",
+  "evidence_directory": "/workspace/scratch/743d1e6bd057/epistemic-handoff/qualification-frozen1",
+  "wheel_path": "/workspace/scratch/743d1e6bd057/epistemic-handoff/wheel-licensed-v2/epistemic_publication-0.1.0-py3-none-any.whl",
+  "native_ci_handoff": {
+    "receiving_owner": "WS2 operational/source-binding writer through single receiving integrator",
+    "commands": [
+      {
+        "purpose": "known-answer tests",
+        "argv": [
+          "<provisioned-python-3.15.1>",
+          "-I",
+          "-B",
+          "tests/test_epistemic_publication.py"
+        ]
+      },
+      {
+        "purpose": "offline wheel build",
+        "argv": [
+          "uv",
+          "build",
+          "--offline",
+          "--no-python-downloads",
+          "--python",
+          "<provisioned-python-3.15.1>",
+          "--wheel",
+          "--out-dir",
+          "<fresh-external-wheel-directory>",
+          "packages/epistemic-publication"
+        ]
+      },
+      {
+        "purpose": "isolated environment",
+        "argv": [
+          "uv",
+          "venv",
+          "--no-python-downloads",
+          "--python",
+          "<provisioned-python-3.15.1>",
+          "<fresh-external-environment>"
+        ]
+      },
+      {
+        "purpose": "offline wheel install",
+        "argv": [
+          "uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-deps",
+          "--python",
+          "<fresh-external-environment>/bin/python",
+          "<fresh-external-wheel-directory>/epistemic_publication-0.1.0-py3-none-any.whl"
+        ]
+      },
+      {
+        "purpose": "installed native and typed qualification",
+        "argv": [
+          "<fresh-external-environment>/bin/python",
+          "-I",
+          "-B",
+          "tests/verify_epistemic_publication.py",
+          "--installed-wheel",
+          "<fresh-external-wheel-directory>/epistemic_publication-0.1.0-py3-none-any.whl",
+          "--dependency-site",
+          "<provisioned-python-3.15.1-site-packages>",
+          "--output-dir",
+          "<fresh-external-receipt-directory>"
+        ]
+      }
+    ],
+    "required_provisioning": [
+      "CPython 3.15.1",
+      "uv 0.13.15 (bundled uv_build==0.13.15)",
+      "Existing qualified PyArrow27.0.0/jsonschema dependency environment, read-only"
+    ],
+    "requested_adoption": [
+      "Adopt new package and tests in controlled source/scan inventory; do not infer admission from unscanned paths.",
+      "Add explicit known-answer and installed-wheel qualification invocation.",
+      "Retain exact candidate/tree, runtime, manifests, request/response Arrow bytes, logs, refusal inventory and receipt for success or failure.",
+      "Run existing required profiles and hosted checks before protected receiving."
+    ],
+    "controlled_files_touched_by_this_workstream": [],
+    "additional_distribution_gate": "The existing installed-wheel driver now requires License-Expression Apache-2.0, License-File LICENSE, exact wheel/source/installed LICENSE and METADATA bytes, and no frozen controls in wheel. Use v3 source inventory hashes."
+  },
+  "preserved_failures": [
+    {
+      "artifact": "unit-initial-failure.log",
+      "sha256": "29618ff75aa88f4b8204c6c8e9dd90f0ce8e5ceaa04a1753036ab506cc4e995c",
+      "exit_code": 1,
+      "reason": "Module did not exist before implementation."
+    },
+    {
+      "artifact": "wheel-attempt1.log",
+      "sha256": "dad398d0161e1be898c56244af1fdd62a00de27dd90b25b8ab948ef7464437b0",
+      "exit_code": 1,
+      "reason": "setuptools absent from offline cache; existing pinned bundled uv backend used."
+    },
+    {
+      "kind": "tool_transport_failure_after_successful_qualification",
+      "reason": "Supplemental unit log command failed to start during environment reconnect; no additional test pass claimed."
+    },
+    {
+      "kind": "runtime_loss_after_environment_reconnect",
+      "reason": "Subsequent artifact-writing attempt using the former repo-local Python failed before execution because its base standard library was unavailable. Previous executed receipts remain intact; replay requires runtime reprovisioning."
+    },
+    {
+      "artifact": "/workspace/scratch/743d1e6bd057/evidence/publication/governance-review-6069c9a.json",
+      "sha256": "aae9ba4b3824b3f14df43913756dbde7b328400f14c1603e3e403c6fbc23dcec",
+      "finding": "PUB-GOV-001",
+      "original_wheel_sha256": "876332f8dd990a535747c9a11833b1bf282ce06400c9a73f1788889df820c112",
+      "reason": "Original standalone wheel omitted LICENSE and corresponding License-File metadata; numerical pass did not establish distribution conformance."
+    }
+  ],
+  "prior_ownership_record": "/workspace/scratch/743d1e6bd057/epistemic-handoff/track20-pr4-ownership-20261230-v1.json",
+  "historical_rust_kit": {
+    "available": false,
+    "reopened": false,
+    "requalified": false,
+    "local_revision": "b58a56400b3b13399be846b9cf91a958381a4af2",
+    "zip_sha256": "fa725dad38d3eebce0d390bf2fda2d1444b9ef6724aadc98c229679c27ad1321"
+  },
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "production_implementations_retired": [],
+  "outstanding_evidence": [
+    "Independent panel including PUB-GOV-001 successor confirmation on exact 692f74b2/cfc2342 tree.",
+    "WS2 controlled source/scan and explicit test inventory adoption using v3 hashes.",
+    "Hosted native and required checks on exact receiving candidate.",
+    "Protected merge and exact received-revision acceptance/rollback receipt.",
+    "Separate subsequent Stage B consumer redirection and application replay."
+  ],
+  "rollback": "Before receiving, remove only additive package/tests/docs; all existing production capabilities remain.",
+  "synthetic_only": true,
+  "scientific_acceptance": false,
+  "governance_approval": false,
+  "publication_authorised": false,
+  "supersedes": {
+    "path": "/workspace/scratch/743d1e6bd057/epistemic-handoff/track20-pr4-package-20261230-v2.json",
+    "sha256": "fcec211e3ff0d1b673da1095c9d83ac28df15cabcbdc64dfb6428cefb9c55e61"
+  },
+  "remote_parents": [
+    "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+    "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9"
+  ],
+  "runtime_receipt_is_prior_numerical_evidence": true,
+  "packaging_receipt": {
+    "schema_version": "track20.publication.packaging-qualification.v1",
+    "status": "pass",
+    "finding_addressed": "PUB-GOV-001",
+    "identity": {
+      "provider_revision": "084b3d8f802d036773bc3234dada1d429bbef564",
+      "provider_tree": "cfc2342c19f5838d0e8ed3d6d659022cd108ceb9",
+      "provider_source_sha256": "549cc89776abf3a1e932f2925e9097f69e51a00836fc7d50622ddd60665007b5",
+      "python_version": "3.15.1"
+    },
+    "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+    "package_origin": "/workspace/scratch/743d1e6bd057/epistemic-handoff/installed-env-licensed/lib/python3.15/site-packages/epistemic_publication/__init__.py",
+    "wheel_sha256": "ffc575b649fea756217d0e184f2dd00eafc489e8732a1a9cfa2845b7c6751e79",
+    "distribution_license": {
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_member": "epistemic_publication-0.1.0.dist-info/licenses/LICENSE",
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "metadata_sha256": "1a4b8d152db079ad57f72de76a2eeab43e31a2e71a9cd9e73d36eb38c1da5c6f",
+      "source_wheel_installed_bytes_match": true
+    },
+    "wheel_members": [
+      "epistemic_publication/",
+      "epistemic_publication/__init__.py",
+      "epistemic_publication/core.py",
+      "epistemic_publication/exchange.schema.json",
+      "epistemic_publication/py.typed",
+      "epistemic_publication/request.schema.json",
+      "epistemic_publication/response.schema.json",
+      "epistemic_publication-0.1.0.dist-info/licenses/",
+      "epistemic_publication-0.1.0.dist-info/licenses/LICENSE",
+      "epistemic_publication-0.1.0.dist-info/",
+      "epistemic_publication-0.1.0.dist-info/WHEEL",
+      "epistemic_publication-0.1.0.dist-info/METADATA",
+      "epistemic_publication-0.1.0.dist-info/RECORD"
+    ],
+    "historical_controls_excluded": true,
+    "runtime_core_contract_transport_controls_unchanged": true,
+    "prior_numerical_receipt": "/workspace/scratch/743d1e6bd057/epistemic-handoff/qualification-frozen1/receipt.json",
+    "prior_numerical_receipt_sha256": "6bec50683ce44aeb81c7e21fa48cc88adf3aac34b5fb28b2315308769fe3edb6",
+    "prior_numerical_output_digests": {
+      "vsup": "b1868686537a3154a7e665563f5041e6d09f68ae97311da20281aaaf0388dc40",
+      "render": "24d1c5ac5ad896c44896b6d056e0dd6a382f4548692712d9e970fad356910853",
+      "suppression": "79e9162b3651186a9e7471ca8654d44847ae91b844aa150df413a48d953c7511",
+      "pmtiles": "82ce58fc9e095b75c1c9e772faf94ac8948ff80dbdc66525c516e13780214b78",
+      "publication": "4c546357a02c41287aeb8077cc6da486f393bee88e45f7c23b44ab78e73e39eb"
+    },
+    "prior_numerical_cases": 3032,
+    "prior_refusals": 52,
+    "numerical_tests_reexecuted": false,
+    "scope": "Installed distribution metadata and source/wheel/installed license bytes; prior numerical/Arrow qualification retained on byte-identical runtime core/contracts/transport/controls.",
+    "source_clean": true,
+    "stage_a_complete": false,
+    "stage_b_authorised": false,
+    "publication_authorised": false
+  },
+  "packaging_receipt_path": "/workspace/scratch/743d1e6bd057/epistemic-handoff/packaging-license-qualification-v2.json",
+  "packaging_receipt_sha256": "1c74488e28a7eedd139f0bd13efb67b2f42e1373a4f73336df2004a1d61f16e9",
+  "packaging_regression_receipt": {
+    "schema_version": "track20.publication.packaging-regression.v1",
+    "finding": "PUB-GOV-001",
+    "original_candidate": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+    "original_wheel_sha256": "876332f8dd990a535747c9a11833b1bf282ce06400c9a73f1788889df820c112",
+    "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+    "original_packaging_conformance": "failed",
+    "numerical_tests_reexecuted": false,
+    "publication_authorised": false,
+    "regression_check": "pass_rejects_original_unlicensed_wheel",
+    "observed_error": "wheel must declare its LICENSE file",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"<frozen runpy>\", line 292, in run_path\n  File \"<frozen runpy>\", line 97, in _run_module_code\n  File \"<frozen runpy>\", line 87, in _run_code\n  File \"/workspace/scratch/743d1e6bd057/digitalequity-publication/tests/verify_epistemic_publication.py\", line 58, in <module>\n    assert metadata.get_all(\"License-File\") == [\"LICENSE\"], \"wheel must declare its LICENSE file\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: wheel must declare its LICENSE file\n"
+  },
+  "packaging_regression_receipt_path": "/workspace/scratch/743d1e6bd057/epistemic-handoff/packaging-license-regression-v1.json",
+  "packaging_regression_receipt_sha256": "d0b7fa3f80ba36c8609cfdb51f9de58c29dc1c470f363915ea7cd61d96679de7",
+  "wheel_sha256": "ffc575b649fea756217d0e184f2dd00eafc489e8732a1a9cfa2845b7c6751e79",
+  "installed_prefix": "/workspace/scratch/743d1e6bd057/epistemic-handoff/installed-env-licensed",
+  "authored_revision_delta": [
+    "packages/epistemic-publication/pyproject.toml",
+    "tests/verify_epistemic_publication.py"
+  ],
+  "received_main": {
+    "revision": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+    "tree": "5b0e2b09a2c763342261520b9107ec9cded8f0e0",
+    "source_pr": 335,
+    "verified_received_blobs": 19,
+    "overlapping_authored_paths": []
+  },
+  "governance_finding": {
+    "id": "PUB-GOV-001",
+    "original_review_path": "/workspace/scratch/743d1e6bd057/evidence/publication/governance-review-6069c9a.json",
+    "original_review_sha256": "aae9ba4b3824b3f14df43913756dbde7b328400f14c1603e3e403c6fbc23dcec",
+    "original_disposition": "request_changes",
+    "correction": "Explicit project license-files declaration plus exact source/wheel/installed LICENSE and distribution METADATA checks.",
+    "review_resolution": "pending_independent_successor_review"
+  },
+  "qualification_delta": {
+    "new_numerical_comparisons_executed": 0,
+    "prior_numerical_comparisons_retained": 3032,
+    "prior_refusals_retained": 52,
+    "original_unlicensed_wheel_rejected": true,
+    "corrected_installed_distribution_accepted": true,
+    "reason_for_bounded_reuse": "All importable runtime and contract files, existing IPC transport, frozen controls and known-answer tests are byte-identical; only packaging declaration and artifact-verification gate changed."
+  }
+}

@@ -71,5 +71,6 @@
   "production_estimator_changed": false,
   "new_dependencies": [],
   "empirical_estimates": false,
-  "receiving_status": "independent panel passed corrected candidate d4f03e7; hosted checks and protected receiving pending in PR #335"
+  "receiving_status": "PR #335 protected-squash merged as 0a22a74d963ad92607f5dad7b99dfe8ca6e907f9 on 2026-12-30T12:29:09Z; all eleven required contexts passed and completed remote branch pruned",
+  "receiving_receipt": "receiving.json"
 }

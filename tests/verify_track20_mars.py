@@ -26,7 +26,7 @@ FEATURES = ("drive_time", "irsd", "adii", "coverage_bandwidth")
 PREDICTIVE = ("spec_version", "model_type", "params", "feature_schema", "basis_terms",
               "coefficients", "metrics", "categorical_imputer")
 CASES = ["fitted", "split", "interaction"]
-REVISION = "dfc8a8c0139c00a55296e2994e97d1b1a029b202"
+REVISION = "53c8a6aa0655a2a5410e9e343a621964efd5737a"
 LOCKS = {"uv.lock": "4c6d1845107564c13414cf78b509cd499e414ba3acd42982c23ff4cbb9beeedc",
          "rust-runtime/Cargo.lock": "e51df0ffc5f3432c653ccfcb1954d08bbb37a9e3ffa258f76f5497e1859fc4dc"}
 HOLDS = dict(track_11_causal_status="not_estimable", track_11_economic_status="not_estimable",
@@ -361,15 +361,13 @@ def study_export(fit, points):
 
 
 def check_study_export(source, returned):
-    # Pinned BasisTermSpec.from_dict maps unavailable per-term scores to 0.0.
-    # Check that exact transformation on a copy. Never attach those zeros
-    # to the original model or interpret them as measured errors.
+    # The merged importer preserves unavailable scores through every round trip.
+    # A returned zero is now a contract violation, not an allowed substitution.
     terms = source["basis_terms"]
     require(set(source) == set(PREDICTIVE) and 4 <= len(terms) <= 6
             and all(t["gcv_score"] is t["rss_score"] is None for t in terms),
             "expected fixed-design terms without search scores")
-    expected = dict(source, basis_terms=[dict(t, rss_score=0., gcv_score=0.) for t in terms])
-    check_export(expected, returned)
+    check_export(source, returned)
 
 
 def study_check(fit, points, rows, source, returned, values):

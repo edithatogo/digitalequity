@@ -4,11 +4,19 @@ on:
   pull_request:
     paths:
       - '.github/workflows/track20-dapane-discount-receiving.yml'
+      - 'packages/epistemic-publication/**'
+      - 'tests/test_epistemic_publication.py'
+      - 'tests/verify_epistemic_publication.py'
+      - 'docs/epistemic-publication.md'
       - 'tests/interop/record_parity.sh'
       - 'tests/verify_track20_dapane_discount_interop.py'
       - 'frontier/dapane_adapter.py'
       - 'frontier/dapane-exchange.schema.json'
       - 'frontier/provider_ipc.py'
+      - 'frontier/populate_exchange.py'
+      - 'frontier/populate-exchange.schema.json'
+      - 'tests/test_track20_exact_allocation.py'
+      - 'tests/verify_track20_exact_allocation.py'
       - 'frontier/dapane_exchange.py'
       - 'conductor/verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json'
       - 'frontier/track11_pr2a_audit.py'
@@ -123,6 +131,61 @@ permissions:
   contents: read
 
 jobs:
+  exact-allocation-parity:
+    if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/populate
+          ref: e79a947f7574182fce52cc702e6162c0dcd5cd16
+          path: .provider-populate-exact
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the selected Python patch
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Install the existing locked consumer IPC wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_innovate_consumer.py --wheel-pins > "$RUNNER_TEMP/exact-wheels.txt"
+          python -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/exact-wheels.txt"
+      - name: Build the exact merged allocation provider
+        working-directory: .provider-populate-exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = e79a947f7574182fce52cc702e6162c0dcd5cd16
+          echo '7e948b84dfca6aecf88c45931e911300fe08f965e54eac437dcda3881b2b749d  Cargo.lock' | sha256sum -c -
+          rustup toolchain install 1.101.0 --profile minimal
+          PYO3_PYTHON="$(command -v python)" cargo +1.101.0 build --locked -p populate-python
+      - name: Compare exact allocation and independently decode both IPC directions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B tests/test_track20_exact_allocation.py 2>&1 | tee "$RUNNER_TEMP/track20-exact-allocation-unit.log"
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-exact-allocation.json" stdout \
+            python -I -B tests/verify_track20_exact_allocation.py \
+            --provider-root .provider-populate-exact \
+            --library .provider-populate-exact/target/debug/lib_populate_native.so
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: track20-exact-allocation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/track20-exact-allocation.json
+            ${{ runner.temp }}/track20-exact-allocation.log
+            ${{ runner.temp }}/track20-exact-allocation-unit.log
+          if-no-files-found: error
+          retention-days: 14
+
   discount-parity:
     if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-26.04
@@ -691,7 +754,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: edithatogo/mars
-          ref: dfc8a8c0139c00a55296e2994e97d1b1a029b202
+          ref: 53c8a6aa0655a2a5410e9e343a621964efd5737a
           path: .provider-mars
           sparse-checkout: |
             pymars
@@ -712,7 +775,7 @@ jobs:
           awk '/^pyarrow==/ { copy=1 } copy { print; if (!/\\$/) exit }' requirements-outcomes.txt > "$RUNNER_TEMP/arrow.txt"
           test -s "$RUNNER_TEMP/arrow.txt"
           cd .provider-mars
-          test "$(git rev-parse HEAD)" = dfc8a8c0139c00a55296e2994e97d1b1a029b202
+          test "$(git rev-parse HEAD)" = 53c8a6aa0655a2a5410e9e343a621964efd5737a
           echo "4c6d1845107564c13414cf78b509cd499e414ba3acd42982c23ff4cbb9beeedc  uv.lock" | sha256sum -c -
           echo "e51df0ffc5f3432c653ccfcb1954d08bbb37a9e3ffa258f76f5497e1859fc4dc  rust-runtime/Cargo.lock" | sha256sum -c -
           rustup toolchain install 1.100.1 --profile minimal
@@ -875,5 +938,228 @@ jobs:
             ${{ runner.temp }}/track20-kairos-schedules.log
             ${{ runner.temp }}/track20-clocks.json
             ${{ runner.temp }}/track20-clocks.log
+          if-no-files-found: error
+          retention-days: 14
+
+  publication-package-parity:
+    if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      PUB_EVIDENCE: ${{ runner.temp }}/track20-publication-${{ github.run_id }}-${{ github.run_attempt }}
+      PUB_PROVIDER_ROOT: ${{ github.workspace }}/.provider-epistemic-publication
+      PUB_ENVIRONMENT: ${{ runner.temp }}/track20-publication-installed-${{ github.run_id }}-${{ github.run_attempt }}
+      PUB_BUILD_CACHE: ${{ runner.temp }}/track20-publication-build-cache-${{ github.run_id }}-${{ github.run_attempt }}
+      PUB_CONSUMER_REVISION: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Start a fresh external evidence directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$PUB_EVIDENCE"
+          printf 'qualification not yet complete\n' > "$PUB_EVIDENCE/started.txt"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/digitalequity
+          ref: 692f74b2c9e004e9c4febe53accd8135bf9908b2
+          path: .provider-epistemic-publication
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify selected Python patch
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Verify exact runtime and reviewed provider source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY' 2>&1 | tee "$PUB_EVIDENCE/source-check.log"
+          import hashlib, json, os, pathlib, subprocess, sys, tomllib
+          from pathlib import Path
+          assert sys.version_info[:3] == (3, 15, 1), "requires Python 3.15.1"
+          provider = Path(os.environ["PUB_PROVIDER_ROOT"])
+          consumer = Path(os.environ["GITHUB_WORKSPACE"])
+          evidence = Path(os.environ["PUB_EVIDENCE"])
+          def git(root, *args):
+              return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          expected = {
+              "docs/epistemic-publication.md": "40de2f0d609d99179eec198408aab96bb0fd56ce3ae44b352c6211e88a75a25d",
+              "packages/epistemic-publication/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+              "packages/epistemic-publication/README.md": "fe2e2b7852f84abde4033611cb744770b31a46cd5021f33d4dd55b62363ed19b",
+              "packages/epistemic-publication/pyproject.toml": "b07e3a71e9a1be308a0602778b49dfafea89311aa1dc8c4923ee5b106ff8e148",
+              "packages/epistemic-publication/src/epistemic_publication/__init__.py": "fcfb9c5156fc9511619ca99dd59c5dcdc9719aeef5c857c63753a252cce4ec8d",
+              "packages/epistemic-publication/src/epistemic_publication/core.py": "e71009522cf6a9a9328c00744281b7bc7824133222488a5d4fc39320cc855942",
+              "packages/epistemic-publication/src/epistemic_publication/exchange.schema.json": "66d6372b2ab3913e2ab445f6624fa8b2b2fe1522721374e965fa47563bda777d",
+              "packages/epistemic-publication/src/epistemic_publication/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "packages/epistemic-publication/src/epistemic_publication/request.schema.json": "847b1c044884f555da22d9c15d427f795d7eb8bf110a96a7be1184460807b06d",
+              "packages/epistemic-publication/src/epistemic_publication/response.schema.json": "c9307cda3f08552c086dbceefb60f09dd7c5ff45010f45cc0c0b8bc0c1826dda",
+              "packages/epistemic-publication/tests/frozen-controls.json": "277b0a8567ecaf81489ad28ba12fd1caed2935e047cee61315e34dad064c9175",
+              "packages/epistemic-publication/tests/frozen_australian_atlas.py": "e27cefd96e6d0a879d22b573f99b16e0beeef967323500326f18b2042908777a",
+              "packages/epistemic-publication/tests/frozen_epistemic_figures.py": "63c5c13accbba6f8100bea01ea6d884b06ed6c83e731fd973132ac5f45b686c7",
+              "tests/test_epistemic_publication.py": "405316b552f482d1dcae0acd4e2b8583fe285e1629f70c5d08ee042e03acc6eb",
+              "tests/verify_epistemic_publication.py": "e3dde3106d5244220d0099a8bba8bad439637c45cd7b744e2fdf0a77a94c9646",
+              "frontier/provider_ipc.py": "eac44f3a71623d13f6d64f746c39b03686560bcd62b46160cdd0dd2b1199285b"
+          }
+          actual = {name: sha(provider / name) for name in expected}
+          metadata = tomllib.loads((provider / "packages/epistemic-publication/pyproject.toml").read_text())
+          uv = subprocess.check_output(["uv", "--version"], text=True).strip()
+          identity = {
+              "schema_version": "track20.publication.hosted-source.v1",
+              "provider_revision": git(provider, "rev-parse", "HEAD"),
+              "provider_tree": git(provider, "rev-parse", "HEAD^{tree}"),
+              "consumer_revision": git(consumer, "rev-parse", "HEAD"),
+              "consumer_tree": git(consumer, "rev-parse", "HEAD^{tree}"),
+              "provider_checkout_status": git(provider, "status", "--porcelain", "--untracked-files=all"),
+              "source_files": actual, "expected_source_files": expected,
+              "consumer_inputs": {name: sha(consumer / name) for name in (
+                  "uv.lock", "tools/verify_python_wheels.py", "tests/verify_track20_cohort.py",
+                  "tests/interop/record_parity.sh", ".github/workflows/track20-dapane-discount-receiving.yml")},
+              "python": sys.version, "uv": uv, "publication_authorised": False,
+          }
+          (evidence / "source-identity.json").write_text(json.dumps(identity, indent=2) + "\n")
+          assert identity["provider_revision"] == "692f74b2c9e004e9c4febe53accd8135bf9908b2"
+          assert identity["provider_tree"] == "cfc2342c19f5838d0e8ed3d6d659022cd108ceb9"
+          assert identity["consumer_revision"] == os.environ["PUB_CONSUMER_REVISION"]
+          assert identity["provider_checkout_status"] == "", "provider source must be clean"
+          assert actual == expected, "source differs from reviewed v3 inventory"
+          assert uv.split()[1] == "0.13.15", "bundled backend must match uv_build==0.13.15"
+          assert metadata["build-system"] == {"requires": ["uv_build==0.13.15"], "build-backend": "uv_build"}
+          assert metadata["project"]["dependencies"] == []
+          assert metadata["project"]["license-files"] == ["LICENSE"]
+          print("Verified exact provider source, consumer revision, runtime and bundled backend pin")
+          PY
+      - name: Install the existing hash-locked consumer IPC wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            python -I -B tests/verify_track20_cohort.py --wheel-pins > "$PUB_EVIDENCE/consumer-wheels.txt"
+            test -s "$PUB_EVIDENCE/consumer-wheels.txt"
+            python -m pip install --only-binary=:all: --require-hashes -r "$PUB_EVIDENCE/consumer-wheels.txt"
+            python -m pip check
+          } 2>&1 | tee "$PUB_EVIDENCE/consumer-install.log"
+      - name: Build and install the reviewed wheel offline with an empty uv cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            mkdir "$PUB_BUILD_CACHE"
+            export UV_CACHE_DIR="$PUB_BUILD_CACHE"
+            uv --no-config build --offline --no-python-downloads --python "$(command -v python)" \
+              --wheel --out-dir "$PUB_EVIDENCE/wheel" "$PUB_PROVIDER_ROOT/packages/epistemic-publication"
+            wheel="$PUB_EVIDENCE/wheel/epistemic_publication-0.1.0-py3-none-any.whl"
+            printf 'ffc575b649fea756217d0e184f2dd00eafc489e8732a1a9cfa2845b7c6751e79  %s\n' "$wheel" | sha256sum -c -
+            uv --no-config venv --offline --no-python-downloads --python "$(command -v python)" "$PUB_ENVIRONMENT"
+            uv --no-config pip install --offline --no-deps --python "$PUB_ENVIRONMENT/bin/python" "$wheel"
+            "$PUB_ENVIRONMENT/bin/python" -I -B -c 'import sys, pathlib, epistemic_publication as p; assert sys.version_info[:3] == (3, 15, 1); assert pathlib.Path(sys.prefix).resolve() in pathlib.Path(p.__file__).resolve().parents; assert p.__version__ == "0.1.0"; print("Standalone installed import passed")'
+          } 2>&1 | tee "$PUB_EVIDENCE/build-install.log"
+      - name: Run the explicit known-answer tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B "$PUB_PROVIDER_ROOT/tests/test_epistemic_publication.py" \
+            2>&1 | tee "$PUB_EVIDENCE/known-answer.log"
+      - name: Qualify the installed wheel and independently decode both IPC directions
+        working-directory: .provider-epistemic-publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          dependency_site="$(python -I -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+          bash "$GITHUB_WORKSPACE/tests/interop/record_parity.sh" "$PUB_EVIDENCE/driver.json" stdout \
+            "$PUB_ENVIRONMENT/bin/python" -I -B tests/verify_epistemic_publication.py \
+            --installed-wheel "$PUB_EVIDENCE/wheel/epistemic_publication-0.1.0-py3-none-any.whl" \
+            --dependency-site "$dependency_site" --output-dir "$PUB_EVIDENCE/qualification"
+      - name: Check exact identities, outputs and retained holds in the receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY' 2>&1 | tee "$PUB_EVIDENCE/receipt-check.log"
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["PUB_EVIDENCE"])
+          path = root / "qualification/receipt.json"
+          receipt = json.loads(path.read_bytes())
+          assert receipt == json.loads((root / "driver.json").read_bytes())
+          assert receipt["status"] == "pass" and receipt["installed_wheel_qualified"] is True
+          assert receipt["frozen_source"] is True and receipt["checkout_status"] == ""
+          assert receipt["identity"] == {
+              "provider_revision": "692f74b2c9e004e9c4febe53accd8135bf9908b2",
+              "provider_tree": "cfc2342c19f5838d0e8ed3d6d659022cd108ceb9",
+              "provider_source_sha256": "549cc89776abf3a1e932f2925e9097f69e51a00836fc7d50622ddd60665007b5",
+              "python_version": "3.15.1",
+          }
+          assert receipt["wheel_sha256"] == "ffc575b649fea756217d0e184f2dd00eafc489e8732a1a9cfa2845b7c6751e79"
+          assert receipt["pyarrow"] == "27.0.0"
+          licence = receipt["distribution_license"]
+          assert licence["license_expression"] == "Apache-2.0" and licence["license_files"] == ["LICENSE"]
+          assert licence["license_sha256"] == "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          assert licence["metadata_sha256"] == "1a4b8d152db079ad57f72de76a2eeab43e31a2e71a9cd9e73d36eb38c1da5c6f"
+          assert licence["source_wheel_installed_bytes_match"] is True
+          expected = {
+              "vsup": (2456, "b1868686537a3154a7e665563f5041e6d09f68ae97311da20281aaaf0388dc40"),
+              "render": (27, "24d1c5ac5ad896c44896b6d056e0dd6a382f4548692712d9e970fad356910853"),
+              "suppression": (128, "79e9162b3651186a9e7471ca8654d44847ae91b844aa150df413a48d953c7511"),
+              "pmtiles": (301, "82ce58fc9e095b75c1c9e772faf94ac8948ff80dbdc66525c516e13780214b78"),
+              "publication": (120, "4c546357a02c41287aeb8077cc6da486f393bee88e45f7c23b44ab78e73e39eb"),
+          }
+          assert set(receipt["methods"]) == set(expected)
+          for method, (count, digest) in expected.items():
+              actual = receipt["methods"][method]
+              assert actual["cases"] == count and actual["output_sha256"] == digest
+              assert actual["independent_arrow_directions"] == 2
+              for direction in ("request", "response"):
+                  data = (root / "qualification" / (method + "." + direction + ".arrow")).read_bytes()
+                  assert hashlib.sha256(data).hexdigest() == actual[direction + "_sha256"]
+          assert receipt["refusals"]["cases"] == 52
+          assert hashlib.sha256((root / "qualification/refusals.json").read_bytes()).hexdigest() == "6dede50550ce5d3f1a7a1d89b831290f0d54d21408e00e818b508ef1f007bc25"
+          assert receipt["synthetic_only"] is True
+          assert receipt["publication_authorised"] is False and receipt["stage_a_complete"] is False
+          assert receipt["upstream_received"] is False and receipt["production_implementations_retired"] == []
+          print("Passed 3032 comparisons, 52 refusals, 10 independently decoded IPC directions and licence checks")
+          print("Hosted receipt SHA256:", hashlib.sha256(path.read_bytes()).hexdigest())
+          PY
+      - name: Index all completed and partial evidence
+        if: always()
+        shell: bash
+        env:
+          PUB_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["PUB_EVIDENCE"])
+          root.mkdir(parents=True, exist_ok=True)
+          index = {
+              "schema_version": "track20.publication.hosted-artifacts.v1",
+              "job_status_before_archive": os.environ["PUB_JOB_STATUS"],
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "consumer_revision": os.environ["PUB_CONSUMER_REVISION"],
+              "provider_revision": "692f74b2c9e004e9c4febe53accd8135bf9908b2",
+              "publication_authorised": False, "stage_a_complete": False,
+              "files": {p.relative_to(root).as_posix(): {"bytes": p.stat().st_size,
+                        "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                        for p in sorted(root.rglob("*")) if p.is_file() and p.name != "artifact-index.json"},
+          }
+          (root / "artifact-index.json").write_text(json.dumps(index, indent=2) + "\n")
+          print("Artifact index SHA256:", hashlib.sha256((root / "artifact-index.json").read_bytes()).hexdigest())
+          PY
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: track20-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PUB_EVIDENCE }}/
           if-no-files-found: error
           retention-days: 14

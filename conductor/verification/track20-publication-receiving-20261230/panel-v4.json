@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-PUBLICATION-PANEL-20261230-V4",
+  "reviewed_revision": "692f74b2c9e004e9c4febe53accd8135bf9908b2",
+  "reviewed_tree": "cfc2342c19f5838d0e8ed3d6d659022cd108ceb9",
+  "reviews": {
+    "methods": {
+      "sha256": "0eea4c3f3a25d38bd6f946fc086902f047f018145e1bce6566c499214870d4fa",
+      "disposition": "pass for bounded standalone package; operational integration separately reviewed"
+    },
+    "governance": {
+      "sha256": "e044d28ecdc6cf88389b3ef475c1184aaf9b6bf9390d31f69f5770169eec2187",
+      "disposition": "pass for bounded standalone package; operational integration separately reviewed"
+    },
+    "reproducibility": {
+      "sha256": "31cca5869052a62d2d3cb09347510599e73ca67f6ad974c9d03b47b141c29d96",
+      "disposition": "pass for bounded standalone package; operational integration separately reviewed"
+    }
+  },
+  "integration_review_pending": true,
+  "upstream_received": false,
+  "publication_authorised": false,
+  "scientific_acceptance": false,
+  "production_implementations_retired": []
+}

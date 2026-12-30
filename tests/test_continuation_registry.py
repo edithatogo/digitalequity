@@ -1441,6 +1441,104 @@ class PublicReceiptTests(unittest.TestCase):
         self.check_current_files(BASE.parent, live["previous_receipt_sha256"])
         self.assertIs(live["scientific_acceptance"], False)
         self.assertIs(live["authorises_release"], False)
+        # Receive the explicit Track 20 delta while keeping the historical live
+        # map and every previous receipt byte-identical.
+        forward_path = BASE / "verification/track20-upstream-receiving-20261230/source-forward-v2.json"
+        self.assertTrue(forward_path.is_file() and not forward_path.is_symlink())
+        forward = json.loads(forward_path.read_bytes())
+        self.assertEqual(forward["schema_version"], 1)
+        self.assertEqual(forward["handoff_id"], "TRACK20-RECEIVING-20261230-V2")
+        self.assertEqual(forward["prior_revision"], "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9")
+        self.assertEqual(set(forward["preserved_receipts_sha256"]), {
+            directory + "track15-current-source.json",
+            "conductor/verification/track20-upstream-receiving-20261230/handoff-v1.json",
+            "conductor/verification/track20-upstream-receiving-20261230/source-bindings-v1.patch",
+        })
+        self.check_current_files(BASE.parent, forward["preserved_receipts_sha256"])
+        expected = {
+            ".github/workflows/track20-dapane-discount-receiving.yml",
+            ".github/opengrep-reviewed-findings.json", "tools/verify.py",
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+            "frontier/populate-exchange.schema.json", "frontier/populate_exchange.py",
+            "frontier/quasi_experimental_frontier.py", "tests/interop/mars-fit.schema.json",
+            "tests/interop/mars-study04.schema.json", "tests/interop/mars.schema.json",
+            "tests/test_track17_quasi_experimental.py", "tests/test_track20_exact_allocation.py",
+            "tests/test_track20_manifests.py", "tests/verify_track20_exact_allocation.py",
+            "tests/verify_track20_mars.py",
+        }
+        self.assertEqual(set(forward["source_sha256"]), expected)
+        for name, binding in forward["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(forward[name], False)
+        # A versioned successor preserves V2 exactly, checks each predecessor
+        # binding, then validates the complete effective map against live bytes.
+        # It does not require an unmerged PR head to survive a squash as an ancestor.
+        successor_path = BASE / "verification/track20-upstream-receiving-20261230/source-forward-v3.json"
+        self.assertTrue(successor_path.is_file() and not successor_path.is_symlink())
+        successor = json.loads(successor_path.read_bytes())
+        self.assertEqual(successor["schema_version"], 1)
+        self.assertEqual(successor["handoff_id"], "TRACK20-RECEIVING-20261230-V3")
+        self.assertEqual(successor["prior_revision"], "93011b0b32ea8e96f94d61f741e69be37cd3cde2")
+        self.assertEqual(successor["preserved_receipts_sha256"], {
+            "conductor/verification/track20-upstream-receiving-20261230/source-forward-v2.json":
+            "6472d6436c33c707540bfcd456d596a84b2ca793da343e2f8908e09235fb2614",
+        })
+        self.check_current_files(BASE.parent, successor["preserved_receipts_sha256"])
+        self.assertEqual(set(successor["source_sha256"]), {
+            ".github/workflows/outcomes-estimator.yml", "tests/test_workflow_contracts.py",
+            "tests/test_continuation_registry.py",
+        })
+        for name, binding in successor["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(successor[name], False)
+        publication_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v4.json"
+        self.assertTrue(publication_path.is_file() and not publication_path.is_symlink())
+        publication = json.loads(publication_path.read_bytes())
+        self.assertEqual(publication["schema_version"], 1)
+        self.assertEqual(publication["handoff_id"], "TRACK20-PUBLICATION-RECEIVING-20261230-V4")
+        self.assertEqual(publication["prior_revision"], "f1317b027541e74905695ac78505a04cd59611d4")
+        self.assertEqual(publication["preserved_receipts_sha256"], {
+            "conductor/verification/track20-upstream-receiving-20261230/source-forward-v3.json":
+            "bbd322829107e4d7bb994361b57fecac92aa2e104fa9ba5b713c0bc7ca02d476",
+        })
+        self.check_current_files(BASE.parent, publication["preserved_receipts_sha256"])
+        self.assertEqual(set(publication["source_sha256"]), {
+            '.github/opengrep-reviewed-findings.json',
+            '.github/workflows/track20-dapane-discount-receiving.yml',
+            'docs/epistemic-publication.md',
+            'packages/epistemic-publication/LICENSE',
+            'packages/epistemic-publication/README.md',
+            'packages/epistemic-publication/pyproject.toml',
+            'packages/epistemic-publication/src/epistemic_publication/__init__.py',
+            'packages/epistemic-publication/src/epistemic_publication/core.py',
+            'packages/epistemic-publication/src/epistemic_publication/exchange.schema.json',
+            'packages/epistemic-publication/src/epistemic_publication/py.typed',
+            'packages/epistemic-publication/src/epistemic_publication/request.schema.json',
+            'packages/epistemic-publication/src/epistemic_publication/response.schema.json',
+            'packages/epistemic-publication/tests/frozen-controls.json',
+            'packages/epistemic-publication/tests/frozen_australian_atlas.py',
+            'packages/epistemic-publication/tests/frozen_epistemic_figures.py',
+            'tests/test_continuation_registry.py',
+            'tests/test_epistemic_publication.py',
+            'tests/test_workflow_contracts.py',
+            'tests/verify_epistemic_publication.py',
+            'tools/verify.py',
+        })
+        for name, binding in publication["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(publication[name], False)
+        self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
+                                             for name in expected | set(successor["source_sha256"])
+                                             | set(publication["source_sha256"])})
         return live
 
     def check_squashed_edition(self, receipt, revision):
@@ -1780,6 +1878,8 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/interop/flci.py", "tests/interop/flci.schema.json",
             "tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py", "tests/interop/moderndid.lock",
             "tests/verify_track20_mars.py", "tests/interop/mars.schema.json", "tests/interop/mars_worker.py",
+            "frontier/populate-exchange.schema.json", "frontier/populate_exchange.py",
+            "tests/test_track20_exact_allocation.py", "tests/verify_track20_exact_allocation.py",
             "tests/interop/mars-fit.schema.json",
             "tests/test_track17_quasi_experimental.py", "frontier/quasi_experimental_frontier.py",
             "tools/study01_health.py",
@@ -1802,6 +1902,22 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/temporal_lookup.py", "tests/verify_track26_lookup.py",
             "tools/temporal_routes.py", "tools/temporal_routes.sql",
             ".github/workflows/study01-support-replay.yml",
+            ".github/workflows/outcomes-estimator.yml",
+            'docs/epistemic-publication.md',
+            'packages/epistemic-publication/LICENSE',
+            'packages/epistemic-publication/README.md',
+            'packages/epistemic-publication/pyproject.toml',
+            'packages/epistemic-publication/src/epistemic_publication/__init__.py',
+            'packages/epistemic-publication/src/epistemic_publication/core.py',
+            'packages/epistemic-publication/src/epistemic_publication/exchange.schema.json',
+            'packages/epistemic-publication/src/epistemic_publication/py.typed',
+            'packages/epistemic-publication/src/epistemic_publication/request.schema.json',
+            'packages/epistemic-publication/src/epistemic_publication/response.schema.json',
+            'packages/epistemic-publication/tests/frozen-controls.json',
+            'packages/epistemic-publication/tests/frozen_australian_atlas.py',
+            'packages/epistemic-publication/tests/frozen_epistemic_figures.py',
+            'tests/test_epistemic_publication.py',
+            'tests/verify_epistemic_publication.py',
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
         self.assertFalse(evppi["independent_review_completed"])
@@ -2692,10 +2808,16 @@ class PublicReceiptTests(unittest.TestCase):
             ".github/workflows/outcomes-estimator.yml": {"id": 455072326, "git_blob": "faeeda0a531d6e7b30c79cde29941d00dcaf3ca6"},
         }
         self.assertEqual(producer["workflow_identities"], expected_workflows)
+        observed_source_sha256 = {
+            ".github/workflows/contracts.yml": "3026609fa716887793435ef96d1ef50ddcb3b2c404370522f2d32634faf590d9",
+            ".github/workflows/outcomes-estimator.yml": "347c6ffd413af7e47635e76102ca55ecedca05510d3c1da3da983f139799df46",
+        }
         for name, item in expected_workflows.items():
-            raw, _ = read_regular(BASE.parent, name)
+            # Preserve the workflow bytes observed by this historical receipt.
+            # Current estimator source is checked by the explicit V3 binding.
+            raw = read_historical_source(BASE.parent, name, observed_source_sha256[name], STAGE_B_MAIN)
             self.assertEqual(subprocess.check_output(
-                ["git", "hash-object", "--stdin"], input=raw.encode(), cwd=BASE.parent,
+                ["git", "hash-object", "--stdin"], input=raw, cwd=BASE.parent,
                 timeout=15).decode().strip(), item["git_blob"])
         old_catalogue = json.loads(read_historical_source(
             BASE.parent, "conductor/sources.json", history["catalogue_sha256"], anchor))["sources"]
@@ -2898,6 +3020,12 @@ class PublicReceiptTests(unittest.TestCase):
             "a39dbbff9c52421b44a4817ecf0fcba4257f0cd7a9a2f0d14141259dd9090378",
             revision=RECEIVING_BASELINE)
         current_driver = (BASE.parent / "tools/verify.py").read_bytes()
+        exact_allocation = b'        checks.append(test("estimator", "test_track20_exact_allocation.py", ("estimator/python-dependencies",)))\n'
+        self.assertEqual(current_driver.count(exact_allocation), 1)
+        current_driver = current_driver.replace(exact_allocation, b"", 1)
+        publication = b'        checks.append(test("estimator", "test_epistemic_publication.py", ("estimator/python-dependencies",)))\n'
+        self.assertEqual(current_driver.count(publication), 1)
+        current_driver = current_driver.replace(publication, b"", 1)
         # Keep the exact additional offline suites and one CLI check. Check the previous driver
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'

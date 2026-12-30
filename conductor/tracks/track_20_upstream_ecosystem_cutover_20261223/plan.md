@@ -181,6 +181,18 @@ passing interop parity receipt verified).
     separate two-cell control showed that binary64 rounding can change
     the order of exact remainders. The exact-rational proposal is
     separate. Retain the current consumer pin and reference.
+  - [x] Receive Populate's separate exact-rational allocation contract upstream
+    in [PR #24](https://github.com/edithatogo/populate/pull/24), merged at
+    `e79a947f7574182fce52cc702e6162c0dcd5cd16`. All 15 hosted checks and the
+    three-role panel passed. Preserve the 240-cell digest, the distinct
+    exact `[0, 1]` and binary64 `[1, 0]` near-tie results, and the prior
+    offline-cache failure. The native binding passed 1,034 comparisons
+    and 14 refusals; an independent integer oracle reproduced its digest.
+  - [~] Receive the [exact allocation exchange](../../../docs/exact-populate-allocation.md)
+    through linked Arrow manifests and independent Polars decoding. Require
+    the merged provider, actual native result, current source bindings and
+    protected consumer receiving before changing the production allocator.
+    Preserve the separate cohort/TRS pin and exact local fitting policy.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md)
     and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
@@ -211,6 +223,15 @@ passing interop parity receipt verified).
     metadata and unlabelled predictors. Keep the original absent scores.
     The [receipt](../../verification/track23-study04-20261228/README.md) records
     the bounded comparison. The Stage A gate remains open.
+  - [x] Receive MARS [PR #270](https://github.com/edithatogo/mars/pull/270)
+    at `53c8a6aa0655a2a5410e9e343a621964efd5737a`, preserving explicit null
+    per-term scores through model import/export. The three-role panel,
+    native Python matrix and all 16 binding jobs passed. Keep the recorded
+    skips, expected failures and unrelated welcome-workflow startup failure.
+  - [~] Qualify that merged MARS revision through the existing three consumer
+    exchanges. Require null-score identity instead of the historical
+    null-to-zero accommodation. Preserve the original grouped-fit control,
+    historical receipts, empirical holds and distinct fitting policies.
   Compare the
   [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with
   exact enumerations
@@ -261,3 +282,38 @@ passing interop parity receipt verified).
 - [ ] **Stage B (gated on Stage A):** Consume the upstream crate and slim
   `frontier/epistemic_figures.py` and `frontier/australian_atlas.py` to
   AU-specific data bindings.
+
+### Receiving successor V3 — 30 December 2026
+
+The owner designated this Track 20 chat as the sole receiving integrator for
+versioned workstream handoffs. [Native receiving V3](../../verification/track20-upstream-receiving-20261230/native-receiving-v3.json) records the exact
+reviewed tree and independent allocation/MARS comparisons. All eight jobs in
+run 52755733229 passed. The separate estimator job failed because its isolated
+environment lacked `jsonschema`; that failure and the changes-required
+reproducibility review remain retained. [Source forward V3](../../verification/track20-upstream-receiving-20261230/source-forward-v3.json)
+adds the existing hash-locked schema dependencies and preserves V2 bytes.
+Current-successor hosted checks and receiving review remain required.
+
+[Manski privacy handoff V1](../../verification/track20-upstream-receiving-20261230/manski-privacy-handoff-v1.json)
+and [EVPI privacy handoff V1](../../verification/track20-upstream-receiving-20261230/evpi-privacy-handoff-v1.json)
+route exact nonsecret/synthetic finding evidence to the operational automation
+and Repository Standards owner. Trusted scanner admission remains their
+implementation responsibility. No privacy gate, scientific hold or production
+implementation is retired by this receiving correction.
+
+### Shared publication receiving V4 — 30 December 2026
+
+Following the user's guidance and the cross-workstream ownership check,
+Digital Equity remains the current canonical owner. The independently versioned package lives
+in `packages/epistemic-publication`. [Package handoff V3](../../verification/track20-publication-receiving-20261230/package-handoff-v3.json)
+and [panel V4](../../verification/track20-publication-receiving-20261230/panel-v4.json)
+record the reviewed provider revision, deterministic installed wheel, retained
+licence correction and bounded independent comparisons.
+
+[Source forward V4](../../verification/track20-publication-receiving-20261230/source-forward-v4.json)
+receives the explicit hosted job and verification inventories while preserving
+the preceding source records. The job installs the exact wheel offline in a
+separate environment and retains all completed and partial qualification
+evidence. Current hosted execution, integration review and protected receipt
+remain outstanding; Stage B remains gated. The live browser implementation
+is a separate consumer boundary and is not retired by this Python package.
