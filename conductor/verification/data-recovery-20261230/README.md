@@ -1,6 +1,6 @@
 # Retained source recovery and qualification — 30 December 2026
 
-Status: **source recovery and publication-candidate preparation completed;
+Status: **bounded source recovery and publication-candidate preparation recorded;
 adapter receiving, canonical registration and real analytical execution remain pending**.
 
 Baseline: `0c3127c9e2ddecdb085865cce50257f5ceda0393` (#334), verified from
@@ -206,6 +206,37 @@ of the existing automation and continuation profiles passed **all 104 checks**
 for this evidence-only worktree. That pass does not admit the excluded code.
 The exact receiving tree still requires panel reconciliation and hosted checks.
 
+The [second panel](panel-v2.json) subsequently passed evidence-only revision
+`5c05363d02f686f97c41477315d8e238980e87ff` on accepted main `0a22a74d`.
+Its [original hosted checkpoint](hosted-evidence-checkpoint-v1.json) preserves
+29 passing contract checks and 97 passing continuation checks. GitHub tested
+merge revision `969e95119d7aa9c10854ace1919c29ca3f52bb4b`, whose tree exactly
+equals that reviewed candidate. Both original artifact ZIPs were downloaded
+and hash-verified. These are software checks, not analytical source execution.
+All eleven required contexts subsequently passed on that original head;
+their exact job identities are preserved in the same checkpoint.
+
+Receiving main advanced through scientific PR #342 before this evidence
+head could be merged. The later source
+supplement is a separate acquisition increment; final receiving requires a
+new frozen candidate, reconciled independent panel and all eleven current
+required checks. Earlier passing and failed records remain unchanged.
+
+## Later source-availability supplement
+
+The [later supplement](recovery-supplement-v1.md) and its three machine-readable
+records preserve the original recovery checkpoint while adding one exact ADII
+support original, four exact HWD internal-reference originals and one newly
+acquired AIHW monthly PBS source release. The PBS ZIP and its byte-preserved
+XLSX member count as one dataset. No observation values were parsed.
+
+The current ADII missing set is 35 originals. HWD permissions do not permit a
+public or reformatted workforce release. PBS requires its own native mapping,
+target-month, denominator, suppression, geographic-vintage and file-specific
+rights review. It does not satisfy MBS telehealth-modality requirements.
+No source admission, scientific acceptance, catalogue registration or Hub
+publication follows from these new original-file recoveries.
+
 ## Receiving requirements and downstream handoffs
 
 The [human-readable handoff](downstream-handoff.md) and
@@ -223,8 +254,11 @@ read-only preflight and contains no admitted writer. This increment supplies
 a concrete source/member/destination packet and does not add another publisher,
 catalogue or orchestration engine. No protected receiving gate is bypassed.
 
-The 36 exact ADII 2024 originals remain missing after the relevant Library,
-local and Hub inventories were inspected. Current dashboard pages differ
+At the initial recovery checkpoint, 36 exact ADII 2024 originals remained
+missing after the relevant Library, local and Hub inventories were inspected.
+The [later recovery supplement](recovery-supplement-v1.md) records the
+subsequent exact UI-script recovery and the current 35-file missing set.
+Current dashboard pages differ
 from the historical lock. Original availability, producer closure and
 derivative readback have separate meanings. All 13 Track 08 identity cases
 and five commissioning conflicts remain unresolved where the available

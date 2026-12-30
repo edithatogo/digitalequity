@@ -166,3 +166,22 @@ Actual public-source execution occurs entirely within GitHub Actions.
   and tests file launch in network-disabled Chromium. [Hosted disk execution](../../verification/atlas-execution-20261226/README.md)
   passed all ten combinations and both refusals. The 13 kit files matched
   the hosted build hashes. Publication remains separate.
+
+## Later original-availability recovery — 30 December 2026
+
+The [later recovery supplement](../../verification/data-recovery-20261230/recovery-supplement-v1.md)
+preserves the earlier 36-missing ADII checkpoint and records recovery of the
+exact historical UI script. The current missing set is 35 originals:
+32 chart responses and three historical terms/methods/help objects. The
+provider-area registration task remains active and blocked on original-input
+closure; neither current pages nor retained derivatives replace those files.
+
+The same supplement records an original AIHW HWE 98 monthly PBS ATC Level 1
+ZIP and its byte-preserved workbook member as one source release. This
+supplies an acquisition handoff for the existing Track 16/21 route, not a
+prepared Silver partition. Target-month rows, native units, ERP denominators,
+geography vintage, suppression and file-specific permissions still require
+qualification in trusted Actions. MBS item/modality requirements remain
+separate. No new analytical execution, catalogue registration or Hub revision
+is claimed. The approved external inventory, interpreter decision and
+admitted input transfer remain the canonical Track 15 receiving dependencies.

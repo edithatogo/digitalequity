@@ -210,3 +210,31 @@ Status: **in_progress** (public-data-first, Australia-only).
   - [!] Keep both failures. Verify reporting-unit identity, period
     coverage and definitions independently before any use. Do not
     edit any table or promote a comparison into a mapping.
+
+## Later recovery supplement — 30 December 2026
+
+The [versioned source supplement](../../verification/data-recovery-20261230/recovery-supplement-v1.md)
+records three later availability changes without replacing earlier receipts:
+
+- One exact ADII UI-support original is restored. The historical checkpoint
+  had 36 missing originals; 35 remain. Chart responses and historical
+  terms/methods/help closure are still required.
+- Four exact HWD references, including the original rights notice, are
+  restored after their earlier temporary copies were lost. Their permission
+  is limited to unaltered personal/internal non-commercial reference with
+  notices. No freely reusable workforce dataset or clinical-capacity
+  admission follows, and the 2025 medical and 2024 all-profession summaries
+  remain separate. The known NPHED workbook failure was not retried.
+- One original AIHW HWE 98 monthly PBS ATC Level 1 release is acquired through
+  its rendered official download control. The format is ZIP containing XLSX;
+  the archive and its original member are one dataset. Original data cells
+  were not parsed. Prescription supply month, enrolment-postcode geography,
+  age support and per-resident measures require their own qualification;
+  they do not supply MBS items or telehealth modalities.
+
+The monthly-data ingestion item remains active. Source admission, typed
+mapping, geographic and temporal compatibility, denominator/suppression
+checks, trusted Actions execution, canonical registration and publication
+retain separate gates. Raw source files and runtime inventories remain
+outside Git. The source intake workstream made no shared registry,
+publisher, workflow or scientific-method changes.
