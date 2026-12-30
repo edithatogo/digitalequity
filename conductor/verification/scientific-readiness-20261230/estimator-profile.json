@@ -1,0 +1,99 @@
+{
+  "artifacts": [
+    {
+      "path": "00-estimator-python-dependencies.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01-estimator-numerical-qualification.log",
+      "sha256": "7d07c8a3174cd30c3e31ce364c32611117fcd9327aec046f24941ccb0b7d5391"
+    },
+    {
+      "path": "qualified-outcomes-estimator.json",
+      "sha256": "0c35eb6c2da332bfc16211f1e9ef0996b0f55ed12ee26d5866de166fab878605"
+    },
+    {
+      "path": "02-estimator-spatial-reference.log",
+      "sha256": "30556bae0b181a77b93d16a21e8833e135331a5e1ca79f9e9f422abed8923b2e"
+    },
+    {
+      "path": "03-estimator-spatial-posterior.log",
+      "sha256": "e72ef001eb0dd3c0a2b71d428730583acd4853629a2e06be576c9b1ba26c8d50"
+    },
+    {
+      "path": "04-estimator-study04-fits.log",
+      "sha256": "38ca3b4a08d5c4996b518cb1a14d2b9f7d82301a8197ee032a6d0af369bba861"
+    },
+    {
+      "path": "05-estimator-study04-holdouts.log",
+      "sha256": "ea00826b1d53af7ffba15264fc1b61a25cbd444240737bd44d8a08a70a602db2"
+    },
+    {
+      "path": "06-estimator-shutdown-dose.log",
+      "sha256": "03d34b450d471fd3bd14a6160829e7e48856f4bd209c65aaf6edadfc29686886"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "9d36ac72e8b57a9364afe4805b00519e4d5130e0191ab67e5bf88c5eaf79ee2f"
+    }
+  ],
+  "checks": [
+    {
+      "evidence": "manifest.json",
+      "name": "source/identity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.26233693300036975,
+      "evidence": "00-estimator-python-dependencies.log",
+      "name": "estimator/python-dependencies",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 65.8340514320007,
+      "evidence": "01-estimator-numerical-qualification.log",
+      "name": "estimator/numerical-qualification",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 4.07467850500052,
+      "evidence": "02-estimator-spatial-reference.log",
+      "name": "estimator/spatial-reference",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 14.28864907499974,
+      "evidence": "03-estimator-spatial-posterior.log",
+      "name": "estimator/spatial-posterior",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 15.306513164000535,
+      "evidence": "04-estimator-study04-fits.log",
+      "name": "estimator/study04-fits",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 37.093722389000504,
+      "evidence": "05-estimator-study04-holdouts.log",
+      "name": "estimator/study04-holdouts",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 4.094578568000543,
+      "evidence": "06-estimator-shutdown-dose.log",
+      "name": "estimator/shutdown-dose",
+      "result": "pass"
+    },
+    {
+      "name": "source/unchanged",
+      "reason": "source identity is unchanged",
+      "result": "pass"
+    }
+  ],
+  "generated_at": "2026-12-30T11:35:08.830001+00:00",
+  "repository": "edithatogo/digitalequity",
+  "result": "pass",
+  "revision": "d283b8c7864ae16571bc254c27f721bd677f2b06",
+  "schema_version": 1
+}

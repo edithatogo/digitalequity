@@ -100,6 +100,36 @@ are established. No empirical ICER or QALY result is produced.
 Evidence:
 [current receipts](../../verification/continuation-20261218/readiness/).
 
+## Independent scientific qualification — 30 December 2026
+
+- [x] Qualify the existing estimator's finite-sample operating characteristics
+  in a prespecified synthetic domain, including a known analytical coverage
+  law and the separately labelled simultaneous multiplier bootstrap. Keep the
+  nine causal and eight economic requirements and all empirical holds intact.
+- [x] Prepare versioned evidence requirements and method limitations for the
+  source and manuscript owners. Shared Conductor registers remain with the
+  receiving integrator; no provider replacement or source acquisition is owned
+  by this continuation. See the
+  [ownership record](../../verification/scientific-readiness-20261230/ownership-v1.json).
+- [x] Complete the three-role independent panel for the corrected frozen
+  candidate. The [reconciled review](../../verification/scientific-readiness-20261230/reviews-v2.json)
+  records three passes and preserves the initial required corrections.
+- [x] Complete protected receiving through
+  [PR #335](https://github.com/edithatogo/digitalequity/pull/335).
+  All eleven required contexts passed on reviewed head `f67aed33`; protected
+  squash receiving completed as `0a22a74d963ad92607f5dad7b99dfe8ca6e907f9`
+  at 22:29 Brisbane on 30 December. The completed remote branch was pruned.
+  The [receiving receipt](../../verification/scientific-readiness-20261230/receiving.json)
+  binds the actual merge, identical reviewed tree, checks and preserved holds.
+
+The unchanged bridge completed 4,096 fits. Independent point and analytical
+variance comparisons passed; bounded simultaneous coverage at the 20-cluster
+floor was 464/512 (90.63%, Monte Carlo Wilson interval 87.79–92.86%). This is a
+retained limitation, not an estimator replacement or a new empirical result.
+The [scientific handoff](../../../docs/scientific-readiness.md) preserves the
+conditional SAP, all nine causal and eight economic requirements, and null
+effects, QALYs and ICERs.
+
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools

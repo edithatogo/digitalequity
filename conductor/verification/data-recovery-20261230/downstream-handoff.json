@@ -559,7 +559,7 @@
       "availability": "original_workbook_distinct_terms_and_both_historical_output_runs_recovered",
       "quality": "Exact lock and retained output identities recovered; original source can now be rechecked by the receiving owner.",
       "limitations": [
-        "Preserve the 52,913 unscored national residual and denominator definition.",
+        "Preserve the 52,913 difference between national and summed-SA3 unscored/excluded totals and its denominator definition. Its cause remains unresolved; no adjustment or allocation to areas is permitted by this handoff.",
         "Do not replace SEIFA populations with perturbed Census Mesh Block totals.",
         "Cross-year or causal interpretation requires separate scientific review."
       ],
@@ -2099,8 +2099,8 @@
     {
       "path": "conductor/verification/data-recovery-20261230/recovery.json",
       "location": "repository",
-      "sha256": "c489f5b8bf89dab8673c38b3d0edce8711d80c3294f7d6047f23a79b7aa62e00",
-      "bytes": 11705
+      "sha256": "3bdba00a77e756b83da20732b05c771fa064da460a5b72ab56d0986594f51e3d",
+      "bytes": 12086
     },
     {
       "path": "conductor/verification/data-recovery-20261230/public-file-recovery.json",
@@ -2271,5 +2271,11 @@
     "historical_revision": "cf21a09308cbecea74e507d0e95640cb7091b3ab",
     "current_metadata_revision": "00990459dce7341eaf716e2245a7b7996e1b6147",
     "raw_observations_recovered": false
+  },
+  "source_adapter_candidate": {
+    "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+    "pull_request": 338,
+    "implementation_received_on_main": false,
+    "separate_receiving_gate": "Exact current-source bindings and inventory adoption remain with workstream2. This evidence-only increment does not contain the adapter changes."
   }
 }

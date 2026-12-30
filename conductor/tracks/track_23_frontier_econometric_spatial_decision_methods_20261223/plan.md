@@ -8,6 +8,24 @@ by the presence of a working example. The
 links the synthetic sensitivity controls to the continuing source and
 inference requirements.
 
+## Independent scientific readiness — 30 December 2026
+
+- [x] Review the accepted mathematical, numerical and software evidence
+  separately from statistical operating characteristics, empirical
+  identification and external validity. Preserve the completed spatial,
+  threshold, shutdown, network and decision comparisons. No broad replacement
+  validation or new estimator is justified by the current data-independent
+  gaps.
+- [x] Prepare the [13 execution handoffs](../../verification/scientific-readiness-20261230/empirical-handoffs-v1.json)
+  under existing packages. Distinguish leaf-level binomial smoothing from a
+  fitted multiscale likelihood; fixed synthetic drivers from empirical
+  executors; descriptive hinges from causal thresholds; exact finite decisions
+  from validated empirical likelihoods and payoffs.
+- [!] Admitted sources, empirical adapters where specified, scientific and
+  governance decisions remain necessary. The three original empirical tasks
+  below stay open. The [Track 11 operating-characteristic evidence](../../../docs/scientific-readiness.md)
+  adds bounded inference limitations without qualifying a real Track 23 study.
+
 ## Slice 1 — `TRACK-23-PR-1`: `BYM2` Spatial Smoothing & Equity Decomposition
 
 - [x] Retain the initial synthetic smoothing and decomposition examples

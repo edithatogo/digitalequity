@@ -1,7 +1,7 @@
 # Retained source recovery and qualification — 30 December 2026
 
-Status: **source recovery and publication-candidate preparation completed;
-canonical receiving and real analytical execution remain pending**.
+Status: **bounded source recovery and publication-candidate preparation recorded;
+adapter receiving, canonical registration and real analytical execution remain pending**.
 
 Baseline: `0c3127c9e2ddecdb085865cce50257f5ceda0393` (#334), verified from
 current main before work. This increment belongs to source intake, Track 21
@@ -124,10 +124,12 @@ The complete mixed-rights Library evidence ZIP must not be republished.
 Source admission, research use, redistribution, catalogue registration,
 scientific acceptance and publication are recorded separately.
 
-## Implemented recovery behavior
+## Validated adapter candidate — PR #338
 
-The existing `tools/acquire_descriptive_sources.py` now has optional exact-lock
-caching, an offline cache-only mode and an offline retained-original mode.
+PR [#338](https://github.com/edithatogo/digitalequity/pull/338), candidate
+`701e345e99f3654af7eb35cb6272da660f82f53b`, adds optional exact-lock
+caching to the existing `tools/acquire_descriptive_sources.py`. It provides
+an offline cache-only mode and an offline retained-original mode.
 The existing online ABS/ADII host list and ten-megabyte limit are unchanged.
 Each cache is bound to the original lock bytes. Verified objects survive a
 later failed request; each failed attempt gets its own receipt. Changed
@@ -140,10 +142,10 @@ lock](../../protocols/health-recovered-source-lock-20261230.json). The
 [execution receipt](health-retained-recovery.json) binds lock SHA-256
 `868c9a47b37ba2dd1287077b2687e4386c35db6c8d627e91949ce0529b40cda1`.
 It explicitly records no analysis, catalogue registration or publication.
-The [regional guide](../../../docs/regional-equity.md#retain-verified-progress-and-recover-existing-originals)
+The [candidate regional guide](https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/docs/regional-equity.md#retain-verified-progress-and-recover-existing-originals)
 documents the same existing helper and operational limits.
 
-The existing ED module now exposes the explicit library function
+The same candidate extends the existing ED module with the explicit library function
 `historical_rows(raw, dictionary_raw, edition=...)` for `2022Q4`, `2023Q3`,
 `2023Q4` and `2024Q1`. It checks the exact original and dictionary identities,
 preserves every decoded native field and row locator, and normalises only
@@ -162,8 +164,9 @@ or aggregation is claimed.
 The [operational-owner handoff](operational-owner-handoff.json) binds both
 modified tools and their existing explicit test suites. The sole Track 15
 operational writer must review and adopt those exact source bytes in the
-current-source inventory. This increment leaves that shared inventory,
-the verification harness and workflows unchanged.
+current-source inventory. This evidence-only increment contains neither adapter implementation nor its
+modified tests/guide. Those five paths remain in PR #338, held for operational
+adoption. The shared inventory, verification harness and workflows remain unchanged.
 
 The [first complete focused verification](verification-attempt-1.json) ran
 the existing automation and continuation profiles on unchanged source:
@@ -179,6 +182,60 @@ build and a staging copy exhausted shared disk space. Subsequent compiler
 processes were killed by SIGKILL; the exact resource cause was not established.
 Original research files were preserved. Required hosted checks and focused
 local software tests are separate evidence from those preparation attempts.
+
+The [executor interruption](executor-interruption.json) records the later
+loss of temporary verification/build logs and the interrupted first
+evidence-only run. The completed full-candidate failure is preserved in its
+projection and independently verified review records; its original temporary
+bundle is no longer available. No interrupted run is counted as successful.
+Python 3.15.1 was restored in the persistent workspace before a fresh run.
+
+## Independent review and evidence-only receiving
+
+The [initial three-role panel](panel-v1.json) reviewed full candidate
+`701e345e99f3654af7eb35cb6272da660f82f53b`. Methods and governance passed.
+Reproducibility required two metadata corrections: refresh the recovery-receipt
+size/hash and scope the unchanged-CLI flag to ED. Both are corrected here;
+the acquisition CLI's optional extension is stated separately. The SEIFA
+handoff also makes the unresolved 52,913 residual explicit. No source or
+executable bytes changed in response to these findings.
+
+All three roles permit an independently reviewed evidence-only split, with
+the implementation remaining in PR #338. A [fresh unchanged-source run](evidence-only-verification.json)
+of the existing automation and continuation profiles passed **all 104 checks**
+for this evidence-only worktree. That pass does not admit the excluded code.
+The exact receiving tree still requires panel reconciliation and hosted checks.
+
+The [second panel](panel-v2.json) subsequently passed evidence-only revision
+`5c05363d02f686f97c41477315d8e238980e87ff` on accepted main `0a22a74d`.
+Its [original hosted checkpoint](hosted-evidence-checkpoint-v1.json) preserves
+29 passing contract checks and 97 passing continuation checks. GitHub tested
+merge revision `969e95119d7aa9c10854ace1919c29ca3f52bb4b`, whose tree exactly
+equals that reviewed candidate. Both original artifact ZIPs were downloaded
+and hash-verified. These are software checks, not analytical source execution.
+All eleven required contexts subsequently passed on that original head;
+their exact job identities are preserved in the same checkpoint.
+
+Receiving main advanced through scientific PR #342 before this evidence
+head could be merged. The later source
+supplement is a separate acquisition increment; final receiving requires a
+new frozen candidate, reconciled independent panel and all eleven current
+required checks. Earlier passing and failed records remain unchanged.
+
+## Later source-availability supplement
+
+The [later supplement](recovery-supplement-v1.md) and its three machine-readable
+records preserve the original recovery checkpoint while adding one exact ADII
+support original, four exact HWD internal-reference originals and one newly
+acquired AIHW monthly PBS source release. The PBS ZIP and its byte-preserved
+XLSX member count as one dataset. No observation values were parsed.
+
+The current ADII missing set is 35 originals. HWD permissions do not permit a
+public or reformatted workforce release. PBS requires its own native mapping,
+target-month, denominator, suppression, geographic-vintage and file-specific
+rights review. It does not satisfy MBS telehealth-modality requirements.
+No source admission, scientific acceptance, catalogue registration or Hub
+publication follows from these new original-file recoveries.
 
 ## Receiving requirements and downstream handoffs
 
@@ -197,8 +254,11 @@ read-only preflight and contains no admitted writer. This increment supplies
 a concrete source/member/destination packet and does not add another publisher,
 catalogue or orchestration engine. No protected receiving gate is bypassed.
 
-The 36 exact ADII 2024 originals remain missing after the relevant Library,
-local and Hub inventories were inspected. Current dashboard pages differ
+At the initial recovery checkpoint, 36 exact ADII 2024 originals remained
+missing after the relevant Library, local and Hub inventories were inspected.
+The [later recovery supplement](recovery-supplement-v1.md) records the
+subsequent exact UI-script recovery and the current 35-file missing set.
+Current dashboard pages differ
 from the historical lock. Original availability, producer closure and
 derivative readback have separate meanings. All 13 Track 08 identity cases
 and five commissioning conflicts remain unresolved where the available
@@ -230,3 +290,20 @@ integration remains an explicit upstream handoff, not a fabricated success.
 At this receipt's creation there are **zero new catalogue partitions, zero
 new real analytical executions and zero new Hub uploads**. Later receiving
 and execution evidence must record their own exact revisions and outcomes.
+
+## Source-metadata privacy correction and replacement receiving
+
+The later candidate `400f74bad353d9a8c7cf6ca77698bb602f1c6712`
+failed its required privacy check on a descriptive PBS source identifier.
+Two independent reviewers confirmed that the value is not a credential.
+The [correction record](privacy-source-label-correction-v1.json) preserves
+the failed job, original log identity, public projection identities and
+remaining full-history operational dependency. The source-owned property
+now says `proposed_source_identifier`; its public value is unchanged.
+
+The replacement receiving branch starts from accepted main and contains the
+complete corrected evidence increment. The original PR #340, branch, commit
+and failed checks remain preserved. No branch was force-pushed, scanner
+exception added, shared privacy inventory changed or full-history clearance
+claimed. Fresh exact-candidate panel review and all current protected checks
+remain required. Original source bytes and acquisition receipts are unchanged.

@@ -75,5 +75,16 @@
   },
   "new_real_analytical_executions": 0,
   "review_panel_complete": false,
-  "hosted_checks_complete": false
+  "hosted_checks_complete": false,
+  "source_adapter_candidate_revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+  "source_adapter_pull_request": 338,
+  "source_adapter_implementation_received_on_main": false,
+  "actual_retained_recovery": {
+    "receipt_path": "conductor/verification/data-recovery-20261230/health-retained-recovery.json",
+    "receipt_sha256": "115addd693f026a62851860ce2f510632d3b13f848520870463b66505d4b4f62",
+    "producer_path": "tools/acquire_descriptive_sources.py",
+    "producer_sha256": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909",
+    "producer_git_revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+    "scope": "Exact-copy/hash verification only; no analytical execution."
+  }
 }

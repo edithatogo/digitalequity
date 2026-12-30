@@ -34,7 +34,12 @@
     }
   ],
   "workflow_changes_requested": false,
-  "current_cli_changed": false,
+  "ed_current_cli_changed": false,
+  "acquisition_cli_extension": {
+    "new_optional_flags": ["--cache", "--cache-only", "--retained-root"],
+    "existing_invocations_preserved": true,
+    "publisher_allowlist_and_online_size_limit_changed": false
+  },
   "ed_historical_library_entrypoint": "tools.ed_activity.historical_rows(raw, dictionary_raw, edition=edition)",
   "trusted_real_ed_execution_request": "Once the source-specific terms, historical reporting-unit and execution transport are admitted, call the explicit reader on one pinned edition in the existing trusted manual-main execution route. Retain every refusal; perform source-cell, suppression and overlap review before admission. The current CLI remains unchanged.",
   "canonical_catalogue_handoff": "conductor/verification/data-recovery-20261230/downstream-handoff.json",
@@ -61,5 +66,8 @@
     "request": "Add an explicitly reviewed forward binding for the exact new candidate while retaining immutable prior receipts and exact historical source access. Preserve exact current-source checking; do not weaken or remove these tests.",
     "verification_evidence": "conductor/verification/data-recovery-20261230/verification-attempt-1.json",
     "failed_assertions": 7
-  }
+  },
+  "source_adapter_candidate_revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+  "source_adapter_pull_request": 338,
+  "source_adapter_implementation_received_on_main": false
 }

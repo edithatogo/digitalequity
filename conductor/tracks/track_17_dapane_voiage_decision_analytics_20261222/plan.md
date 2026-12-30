@@ -2,6 +2,22 @@
 
 Status: **completed** (`TRACK-17-PR-1`, `TRACK-17-PR-2`, and `TRACK-17-PR-3`).
 
+## Scientific scope review — 30 December 2026
+
+The completed bounded scope above is unchanged. The
+[scientific handoff](../../../docs/scientific-readiness.md) separates accepted
+arithmetic from empirical identification, distributional assumptions and
+external validity. It specifies economic, DCEA and VOI input requirements
+without duplicating provider integration or manuscript work.
+
+- [x] Retain an exact-rational
+  [large-offset EVPI counterexample](../../verification/scientific-readiness-20261230/negative-findings-v1.json)
+  for the active local reference checker. Workstream 3 owns its correction and
+  installed-provider comparison. The provider was not run on these inputs;
+  historical bounded receipts are preserved.
+- [x] Keep formal empirical EVSI/ENBS, identified benefits, utilities, costs
+  and policy rankings unavailable without their separate evidence contracts.
+
 ## Slice 1 — `TRACK-17-PR-1`: `dapane` Adapter & `TRACK-11-PR-2a` (Wave 1)
 
 - [x] Pin and integrate `dapane` (including absorbed NWAU pricing; no
