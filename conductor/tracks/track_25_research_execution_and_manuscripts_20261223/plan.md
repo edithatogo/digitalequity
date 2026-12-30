@@ -111,12 +111,22 @@ package. The accepted Study 01 protocol and conditional portfolio stay frozen.
 Workstream 5 owns the new [preparation package](./preparation/README.md);
 shared Conductor registers remain with the single receiving integrator.
 
-- [~] Prepare source-bound manuscript sections, table/figure shells,
+- [x] Prepare source-bound manuscript sections, table/figure shells,
   reproducibility and disclosure materials; update the targeted literature
   screen and study-specific execution handoffs without changing estimands.
-- [ ] Exercise deterministic report preparation on explicitly synthetic
-  inputs, obtain the three-role agent-panel review and receive justified work
-  through the protected PR. Keep empirical execution and publication held.
+- [x] Exercise the existing summary shapes with empty-shell and explicitly
+  synthetic report preparation; retain deterministic Typst template evidence.
+  This is formatting evidence, not a real-data execution or full manuscript.
+- [x] Obtain the final three-role agent-panel review of the documentation
+  and template package; see the [bounded acceptance](../../verification/track25-preparation-20261230/panel-final.json).
+  Protected receiving is recorded separately in
+  [PR #337](https://github.com/edithatogo/digitalequity/pull/337); inspect its
+  actual head, checks and merge state. Keep empirical execution held.
+- [!] Receive the companion formatter/test in
+  [draft PR #336](https://github.com/edithatogo/digitalequity/pull/336) only after
+  the operational owner adopts the current-source inventory and explicit test
+  through the [versioned handoff](./preparation/report/implementation-handoff-v1.json).
+  Preserve the failed inventory check; do not remove the formatter from scanning.
 
 - [ ] Produce tables, figures, draft manuscript, reproducibility appendix,
   source/rights and CARE checklist; independent scientific and disclosure

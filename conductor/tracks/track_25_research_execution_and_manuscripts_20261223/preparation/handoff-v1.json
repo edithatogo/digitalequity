@@ -23,7 +23,9 @@
     {
       "request_id": "WS5-SOURCE-01",
       "to_workstream": 1,
-      "study_ids": ["DE-STUDY-01"],
+      "study_ids": [
+        "DE-STUDY-01"
+      ],
       "current_status": "blocked_on_exact_source_and_review_evidence",
       "required_evidence": [
         "HPF76 archive and its distinct original terms bytes matching study-01-source-support.json",
@@ -43,7 +45,15 @@
     {
       "request_id": "WS5-METHODS-01",
       "to_workstream": 4,
-      "study_ids": ["DE-STUDY-01", "DE-STUDY-02", "DE-STUDY-03", "DE-STUDY-04", "DE-STUDY-05", "DE-STUDY-06", "DE-STUDY-07"],
+      "study_ids": [
+        "DE-STUDY-01",
+        "DE-STUDY-02",
+        "DE-STUDY-03",
+        "DE-STUDY-04",
+        "DE-STUDY-05",
+        "DE-STUDY-06",
+        "DE-STUDY-07"
+      ],
       "current_status": "request_prepared_recipient_acceptance_not_recorded",
       "required_evidence": [
         "Independent source-cell and denominator acceptance for Study 01 M1-M4 on the new snapshot; preserve the accepted estimands",
@@ -63,44 +73,75 @@
     {
       "request_id": "WS5-AUTOMATION-01",
       "to_workstream": 2,
-      "study_ids": ["DE-STUDY-01"],
-      "current_status": "requested_follow_on_not_a_preparation_prerequisite",
+      "study_ids": [
+        "DE-STUDY-01"
+      ],
+      "current_status": "required_for_companion_formatter_receiving_not_documentation_preparation",
       "required_evidence": [
-        "One writer for tools/verify.py and existing workflow files",
-        "Consider adding test_study01_report.py to the existing explicit continuation test inventory after this candidate is received",
-        "If real report staging is later added, run it only inside the separately admitted Actions execution and retain actual research values outside routine public CI artifacts"
+        "One writer for .github/opengrep-reviewed-findings.json, tools/verify.py and its forward-adoption evidence",
+        "Adopt the exact current formatter identity and explicit continuation test before receiving draft PR #336; keep historical findings and failed receipts",
+        "If real report staging is later added, use only the separately admitted Actions execution and keep actual research values outside routine public CI artifacts"
       ],
       "expected_output": "Receiving integrator records the test-inventory adoption and any later qualified execution binding through the existing harness.",
       "acceptance_boundary": "No workflow, permission, controller, source-intake or publication automation change is implemented by workstream 5. A formatting receipt certifies formatting only.",
-      "evidence_references": ["tests/test_study01_report.py", "tools/study01_report.py", "docs/verification.md"]
+      "evidence_references": [
+        "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json",
+        "docs/verification.md"
+      ]
     },
     {
       "request_id": "WS5-UPSTREAM-01",
       "to_workstream": 3,
-      "study_ids": ["DE-STUDY-01", "DE-STUDY-03", "DE-STUDY-07"],
+      "study_ids": [
+        "DE-STUDY-01",
+        "DE-STUDY-03",
+        "DE-STUDY-07"
+      ],
       "current_status": "no_cutover_dependency_for_preparation",
       "required_evidence": [
         "Preserve accepted publication/atlas controls and their parity records during provider cutover",
-        "Notify the research receiver of a changed output contract or qualified provider version through a successor handoff"
+        "Notify the research receiver of a changed output contract or qualified provider version through a successor handoff",
+        "Resolve the local EVPI-COMMON-OFFSET-1 reference limitation and independently compare the active provider before relying on that reference; observe the workstream 4 finding through portfolio/methods-receiving-v1.json"
       ],
-      "expected_output": "Versioned compatibility notice if a consumed method/report contract changes; otherwise no action is required for this preparation package.",
+      "expected_output": "Versioned compatibility notice and exact accepted evidence for affected method references; no provider correction is implemented here.",
       "acceptance_boundary": "No upstream provider, mirror retirement, numerical parity or publication-engine implementation belongs in this change.",
-      "evidence_references": ["conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md"]
+      "evidence_references": [
+        "conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md"
+      ]
     },
     {
       "request_id": "WS5-INTEGRATOR-01",
       "to_workstream": "single_receiving_integrator",
-      "study_ids": ["DE-STUDY-01", "DE-STUDY-02", "DE-STUDY-03", "DE-STUDY-04", "DE-STUDY-05", "DE-STUDY-06", "DE-STUDY-07"],
+      "study_ids": [
+        "DE-STUDY-01",
+        "DE-STUDY-02",
+        "DE-STUDY-03",
+        "DE-STUDY-04",
+        "DE-STUDY-05",
+        "DE-STUDY-06",
+        "DE-STUDY-07"
+      ],
       "current_status": "shared_register_update_deferred_to_integrator",
-      "required_evidence": ["Actual received PR head, required checks, three-role panel decision and receiving commit"],
+      "required_evidence": [
+        "Actual received PR head, required checks, three-role panel decision and receiving commit"
+      ],
       "expected_output": "Add the received preparation reference to the shared register as a subtask of TRACK-25-PR-3. Leave TRACK-25-PR-2 active/source-blocked and TRACK-25-PR-3 empirical release-package incomplete. Do not create another track or change portfolio acceptance.",
       "acceptance_boundary": "Only the receiving integrator updates conductor/index.md, tracks.md, stacked-prs.md and architecture-plan.json. This branch changes owning Track 25 files only.",
-      "evidence_references": ["conductor/tracks/track_25_research_execution_and_manuscripts_20261223/plan.md"]
+      "evidence_references": [
+        "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/plan.md"
+      ]
     }
   ],
   "next_real_execution": {
-    "prerequisites": ["WS5-SOURCE-01 accepted", "Study 01 scientific source/denominator review", "existing Actions execution admission"],
-    "order": ["FNQ six-SA3 frame", "national 340-SA3 frame with identical regional rows and direct references"],
+    "prerequisites": [
+      "WS5-SOURCE-01 accepted",
+      "Study 01 scientific source/denominator review",
+      "existing Actions execution admission"
+    ],
+    "order": [
+      "FNQ six-SA3 frame",
+      "national 340-SA3 frame with identical regional rows and direct references"
+    ],
     "expected_outputs": [
       "M1 four-way coverage counts, inclusive missingness margins and distinct denominators by outcome and scope",
       "M2 latest-period area values, differences and ratios to direct national references, exact type-7 summaries and null reasons",
@@ -110,5 +151,17 @@
       "Internal tables/figures, completed Results draft and revised disclosure inventory for independent review"
     ],
     "after_execution": "Resolve scientific, rights, disclosure, ethics, Indigenous governance and authorship decisions before seeking separate publication authority. No submission or release is part of this handoff."
-  }
+  },
+  "later_observed_open_prs": [
+    {
+      "number": 335,
+      "head": "0b959845c54c037cbdc2e2a1f42203b41acb3cac",
+      "use": "proposed methods handoff only; no acceptance inferred"
+    },
+    {
+      "number": 336,
+      "head": "1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d",
+      "use": "companion executable held for operational-owner adoption"
+    }
+  ]
 }

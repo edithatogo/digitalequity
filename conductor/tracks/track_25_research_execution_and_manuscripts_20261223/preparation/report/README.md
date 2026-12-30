@@ -1,6 +1,13 @@
 # Deterministic Study 01 review documents
 
-This is a presentation layer for the existing Study 01 summary functions.
+This preparation slice contains the reviewed templates and instructions. The
+executable formatter and its test are prepared in [draft PR #336](https://github.com/edithatogo/digitalequity/pull/336),
+at frozen revision `1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d`. They are **not
+received on main**. The [implementation handoff](./implementation-handoff-v1.json)
+requires the operational owner's current-source inventory and test adoption.
+Use that exact companion checkout for the commands below until receiving.
+
+The formatter is a presentation layer for the existing Study 01 summary functions.
 It adds no estimator, source reader, workflow, publishing service or authority
 flag that can enable release. The command produces empty shells. The separate
 test driver exercises the same formatter on invented observations using the
@@ -96,13 +103,15 @@ fresh-output rules, synthetic labelling and deterministic bytes. The existing
 test fixture and analytical modules supply the data; no second arithmetic
 implementation is introduced.
 
-The [versioned handoff](../handoff-v1.json) asks workstream 2's sole writer to
-adopt the new test in the existing explicit continuation inventory. This
-branch does not edit the shared verification driver or workflows. Until that
-receiving step, run the focused command separately and do not claim the
-required hosted checks exercised the new formatter. A real-input binding is
-likewise deferred to the qualified source/execution workstream.
+The [versioned handoff](./implementation-handoff-v1.json) asks workstream 2's
+sole writer to adopt the current-source inventory and explicit continuation
+test. The integration reviewer rejected moving the executable outside the
+configured scan to evade the inventory failure. It remains at `tools/` in
+the companion draft PR. This document/template branch changes no shared
+verification driver, scan declaration or workflow. Its hosted checks cannot
+qualify the deferred executable. A real-input binding is likewise deferred
+to the qualified source/execution workstream.
 
-Rollback removes this formatter, its focused test and this preparation
-template together. It does not change the accepted protocol, source manifests,
+After executable adoption, rollback removes the formatter, its focused test
+and template integration together. It does not change the accepted protocol, source manifests,
 historical receipts, analytical modules, publication controls or source locks.

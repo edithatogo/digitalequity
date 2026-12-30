@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "candidate": "4bd714b6a6c59efbc7720fe622e2f43f89969d3e",
+  "candidate_tree": "208f39c55981f010b3af11994123d41b96f7019f",
+  "base": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "pr": "https://github.com/edithatogo/digitalequity/pull/337",
+  "scope": "owning Track 25 documentation, protocol/manuscript preparation, literature, governance materials, Typst templates and bounded evidence only",
+  "disposition": "accepted_preparation_only",
+  "reviews": [
+    {
+      "reviewer": "/root/review_methods",
+      "role": "methods and substantive validity",
+      "independent_execution": true,
+      "authored_patch": false,
+      "disposition": "pass",
+      "material_findings": [],
+      "verified": [
+        "M1 export correction and appendix",
+        "28 protocol/evidence bindings; all accepted estimands retained",
+        "Exact producer PR335 blob identities and provisional status",
+        "Companion hashes and separate operational hold",
+        "No Python/analytical/shared-register change in documentation scope"
+      ]
+    },
+    {
+      "reviewer": "/root/governance_audit",
+      "role": "evidence and data governance",
+      "independent_execution": true,
+      "authored_patch": false,
+      "disposition": "pass",
+      "material_findings": [],
+      "verified": [
+        "Source and citation identity/support from initial review remains unchanged",
+        "Exact clean documentation candidate and template tree",
+        "Companion draft PR336/head identity and receiving hold",
+        "Producer PR335 remains unaccepted; earlier observed revision retained correctly",
+        "No false source, ethics, community, scientific or publication admission"
+      ]
+    },
+    {
+      "reviewer": "/root/review_repro",
+      "role": "reproducibility and integration",
+      "independent_execution": true,
+      "authored_patch": false,
+      "disposition": "pass",
+      "material_findings": [],
+      "verified": [
+        "14 changed JSON files and 111 repository-relative Markdown links",
+        "Accepted protocol/portfolio bindings and companion file identities",
+        "104-check frozen continuation/automation receipt with source/unchanged pass",
+        "Independent repeated synthetic Typst builds match recorded PDF hash",
+        "No scan-path exclusion; executable integration remains held"
+      ],
+      "review_invocation_failure_preserved": "An ad hoc PR4 binding check first used a wrong path base; corrected repository-root resolution verified all eight bindings. This is not a repository test failure."
+    }
+  ],
+  "initial_reviews_preserved": "panel-initial.json",
+  "frozen_verification": {
+    "profiles": [
+      "continuation",
+      "automation"
+    ],
+    "result": "pass",
+    "passed": 104,
+    "failed": 0,
+    "source_identity": "pass",
+    "source_unchanged": "pass",
+    "receipt_sha256": "37810b638ddff22bc874bc024ed89ea4144d70a3bac0a2afbced7117a5e0b8dd",
+    "manifest_sha256": "f4999fbd9c0db8337d89cf73a5014098045d80dc7a759b8f3ef545411bfcae48"
+  },
+  "receiving_boundary": "This record does not assert a merge. Reconcile any evidence-only successor against this frozen source and inspect the actual PR head, required checks and review state before protected receiving. Final receiving evidence belongs to the PR record and single receiving integrator.",
+  "formatter_pr336_received": false,
+  "scientific_admission": false,
+  "publication_authorised": false
+}
