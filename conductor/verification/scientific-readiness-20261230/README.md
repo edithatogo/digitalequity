@@ -54,7 +54,13 @@ The [first independent panel](reviews-v1.json) reviewed frozen candidate
 required two handoff corrections: binary treatment rather than binary outcome
 for Manski bounds, and the exact accepted Study 04 Access/context/year inputs.
 The reproducibility lane passed. Both corrections and an episode-schema
-clarification are now applied; reconciliation against the new exact candidate
-and protected receiving remain pending. No numerical implementation or
-executed result changed. Historical qualifications and failed attempts are
-not overwritten.
+clarification were independently [reconciled by all three agents](reviews-v2.json)
+against `d4f03e788a2880fc5a1cd8d1e8d31a8b9f4ba67c`: all three passed.
+No numerical implementation or executed result changed, so no broad rerun
+was needed. Historical qualifications and failed attempts are not overwritten.
+
+Hosted checks and protected receiving continue through
+[PR #335](https://github.com/edithatogo/digitalequity/pull/335). This final
+review-record update changes only review/receiving metadata and the owning
+Track 11 plan; the reviewed method, contracts and numerical evidence retain
+their exact hashes. The PR records reconciliation of this receiving update.

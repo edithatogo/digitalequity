@@ -71,5 +71,5 @@
   "production_estimator_changed": false,
   "new_dependencies": [],
   "empirical_estimates": false,
-  "receiving_status": "pending independent panel and protected receiving"
+  "receiving_status": "independent panel passed corrected candidate d4f03e7; hosted checks and protected receiving pending in PR #335"
 }

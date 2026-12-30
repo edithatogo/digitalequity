@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "panel_id": "scientific-readiness-20261230-v2",
+  "candidate_revision": "d4f03e788a2880fc5a1cd8d1e8d31a8b9f4ba67c",
+  "candidate_tree": "5aeeee0cd6b4caad24fc3a3ebe53f8f81258ff8a",
+  "previous_panel": "reviews-v1.json",
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "reviews": [
+    {
+      "agent_execution": "/root/causal_methods_review",
+      "role": "methods_and_statistical_validity",
+      "disposition": "pass",
+      "resolved_findings": [
+        "METH-01"
+      ],
+      "new_material_findings": [],
+      "independence": "Separate read-only reviewer execution; no repository edits.",
+      "reconciliation": "Reviewed exact five-path documentation/evidence diff; executable, numerical-result, provider, dependency, workflow and scientific-hold bytes unchanged. Initial review findings remain preserved."
+    },
+    {
+      "agent_execution": "/root/spatial_calibration_review",
+      "role": "evidence_and_data_governance",
+      "disposition": "pass",
+      "resolved_findings": [
+        "EVID-01",
+        "EVID-02"
+      ],
+      "new_material_findings": [],
+      "independence": "Separate read-only reviewer execution; no repository edits.",
+      "reconciliation": "Reviewed exact five-path documentation/evidence diff; executable, numerical-result, provider, dependency, workflow and scientific-hold bytes unchanged. Initial review findings remain preserved."
+    },
+    {
+      "agent_execution": "/root/decision_reproducibility_review",
+      "role": "reproducibility_and_integration",
+      "disposition": "pass",
+      "resolved_findings": [],
+      "new_material_findings": [],
+      "independence": "Separate read-only reviewer execution; no repository edits.",
+      "reconciliation": "Reviewed exact five-path documentation/evidence diff; executable, numerical-result, provider, dependency, workflow and scientific-hold bytes unchanged. Initial review findings remain preserved."
+    }
+  ],
+  "consolidated_disposition": "pass",
+  "unresolved_material_findings": [],
+  "numerical_reexecution_required": false,
+  "verified_archive": {
+    "filename": "digitalequity-scientific-qualification-20261230.zip",
+    "sha256": "0e83ae874db95750d6a70f3f3fd31be48f08853e4b1345205957e632a35c8ad9",
+    "bytes": 13361969,
+    "unique_files": 39,
+    "manifest_payloads_verified_independently": 38
+  },
+  "reviewed_hashes": {
+    "docs/scientific-readiness.md": "09a96682e485e08e84dd67b02ff1b65ae8b1952bb7defb67dd615f247fcad231",
+    "conductor/verification/scientific-readiness-20261230/empirical-handoffs-v1.json": "263d0c865fa7dd53863d5788c957609c281f15e2a0d0b0af400a48311cb88d18",
+    "conductor/verification/scientific-readiness-20261230/reviews-v1.json": "0c09ce49b2042e1a1f3ab8b8121dd80692ab1ff47eec5203089fc78121461b5a",
+    "conductor/verification/scientific-readiness-20261230/delivery.json": "2b3016ef2e8af3a3d32b1d8e01f205b9a3cd6600d39ddea8153b2a7a397197ff",
+    "tests/qualify_outcomes_operating_characteristics.py": "8686283234c752041ba8a66c5bb4b73d309879f2ffddabd83e17fd715341861e",
+    "tests/qualify_outcomes_estimator.py": "f1011c3f0cf8c37567d5875a798aca38f07dff9ea20e3c7523bc58456e747db2",
+    "tools/outcomes_estimator.py": "d72adb951ea22a676ab1afcee3ec682524f16c626f7738e68471dd86a3fa6963",
+    "conductor/verification/scientific-readiness-20261230/holds.json": "eca4bf51308f98790a06123a382e96ada747308224d35078af83c829304c706b",
+    "conductor/verification/scientific-readiness-20261230/operating-characteristics.json": "cd4adabe1b6bde142cc4ecd47d7230de74fb058338c4e259bdb3c33daef48adb"
+  },
+  "acceptance_boundary": "Bounded scientific contribution only. No certification of general coverage, empirical admission, external validity or publication. Hosted checks and protected receiving remain separate.",
+  "receiving_pull_request": "https://github.com/edithatogo/digitalequity/pull/335"
+}
