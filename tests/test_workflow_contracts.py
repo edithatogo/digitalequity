@@ -3573,6 +3573,20 @@ class MaintenanceProfileTests(unittest.TestCase):
             (root / ".unexpected").write_bytes(b"synthetic hidden artifact")
             self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True,
                                                check=False).returncode, 0)
+            (root / ".unexpected").unlink()
+            (root / "nested").mkdir()
+            nested = root / "nested/artifact-index.json"
+            nested.write_bytes(b'{"synthetic_evidence":true}')
+            result = subprocess.run(command, env=environment, capture_output=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            index = json.loads((root / "artifact-index.json").read_bytes())
+            self.assertEqual(set(index["files"]), {"wheel/synthetic.bin", "nested/artifact-index.json"})
+            self.assertEqual(index["files"]["nested/artifact-index.json"]["sha256"],
+                             hashlib.sha256(nested.read_bytes()).hexdigest())
+            (root / ".unexpected").mkdir()
+            (root / ".unexpected/artifact-index.json").write_bytes(b'{"synthetic_hidden_evidence":true}')
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True,
+                                               check=False).returncode, 0)
 
     def test_publication_archive_remains_scoped_when_initialization_fails(self):
         path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"

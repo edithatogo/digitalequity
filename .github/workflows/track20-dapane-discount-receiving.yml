@@ -1153,7 +1153,7 @@ jobs:
                   "reason": "Verified uv output-directory marker; not qualification evidence.",
               }
           retained = [p for p in sorted(root.rglob("*"))
-                      if p.is_file() and p.name != "artifact-index.json"
+                      if p.is_file() and p != root / "artifact-index.json"
                       and p.relative_to(root).as_posix() not in excluded]
           assert not any(part.startswith(".") for p in retained for part in p.relative_to(root).parts)
           index = {

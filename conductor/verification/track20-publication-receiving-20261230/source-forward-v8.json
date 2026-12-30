@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-PUBLICATION-RECEIVING-20261230-V8",
+  "as_of": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "9f3d11c1d72ac534ad599b29a8f229d83f20e71e",
+  "provider_revision": "692f74b2c9e004e9c4febe53accd8135bf9908b2",
+  "received_prerequisite": {
+    "pull_request": 341,
+    "merge_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+    "reviewed_head": "8a77657c667d40eb3ccef9c112d421fa281c5a86",
+    "tree": "0fee628ee33ed456703e9681e847a330b3ca4b64"
+  },
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-publication-receiving-20261230/source-forward-v7.json": "bc764934831891ea53d4465f07f28c236922900c86cea180e6877f74fe6e15d5"
+  },
+  "source_sha256": {
+    ".github/workflows/track20-dapane-discount-receiving.yml": {
+      "prior": "e7173ce27d46befb1c6a14e1884ebbffcba3c39bfe303f7924965a9f3636dc52",
+      "current": "0d5b90233efd551a8fa303c5873857bf0d73f4d4d7a2aea1fa028a2b65ca3903"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior": "9a4129648208f4fe7179bc9b9848a36a3445ebac6263233694989f5803443918",
+      "current": "66d305ad732437010f60f43613def256e58d4764a78d5932a95300cd0e69a664"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "02a8bbf1d32e874f6d8b4609c1d6fa5f0062a23f7ee84ab5f18fc94904a26815",
+      "current": "522829303e71392e38739faf976fee514179a252a4d868acb8d7060e2361b59e"
+    }
+  },
+  "independent_review_finding": {
+    "id": "PUB-INTEG-GOV-002",
+    "candidate": "9f3d11c1d72ac534ad599b29a8f229d83f20e71e",
+    "execution_receipt_sha256": "6f58da9c9c512005b67b5325fad1925afc37dce765d0d8df2bbd4adf8726e8c5",
+    "observed": "The V7 index exempted every basename artifact-index.json, omitting ordinary nested evidence and failing to reject a hidden nested evidence file."
+  },
+  "correction": "Exempt only the exact root artifact-index.json. Preserve ordinary nested files with that basename and refuse hidden nested files. Tests execute the real index step for both cases. Provider, wheel, numerical controls, IPC exchanges and upload policy are unchanged.",
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false
+}
