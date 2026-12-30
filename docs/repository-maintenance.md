@@ -1,7 +1,24 @@
 # Repository maintenance adoption
 
+## Current installation on 30 December 2026
+
+The [adoption manifest](../.github/repository-standards.json) installs producer
+`28404ad0200f1b4e63cb715347c0c9a5f5d3068e`, received through
+[Repository Standards #722](https://github.com/edithatogo/repository-standards/pull/722).
+Its generator reproduces both managed callers exactly. The
+[current operational readback](../conductor/verification/automation-acceptance-20261230/README.md)
+separates the successful manual standards run, original weekly evidence,
+controlled maintenance publication and the disabled controller.
+
+The [native catalogue and profile acceptance](../conductor/verification/native-reception-20261226/README.md)
+is complete within its recorded synthetic Linux scope. Track 15 PR-5 remains
+open for its operating requirements. The next original weekly acceptance
+window is 4 January 2027; a manual dispatch cannot establish recurrence.
+
+## Preserved adoption history
+
 Track 15 adopts the applicable deterministic harness and automation from
-edithatogo/repository-standards. The current receiving candidate pins
+edithatogo/repository-standards. The 22 December receiving candidate pinned
 [44a0142a952b3829d3a6fd3a3cad492c93413879](https://github.com/edithatogo/repository-standards/tree/44a0142a952b3829d3a6fd3a3cad492c93413879).
 [Producer PR #647](https://github.com/edithatogo/repository-standards/pull/647)
 qualified the
@@ -125,7 +142,8 @@ software workflows also accept manual dispatch and merge-group checks.
 ## Shared source, local compatibility
 
 The producer's Rust starter uses a generic `make verify`; its reusable Rust CI
-uses different toolchain/build defaults. This consumer keeps Rust 1.100.1,
+uses different toolchain/build defaults. This consumer keeps its
+[declared Rust toolchain](../rust-toolchain.toml),
 locked/offline Cargo operations, the explicit Python contract suites, three
 Rust parity drivers and the qualified numerical environment. Its small local
 harness adapts those commands to the central receipt contract. The unchanged
@@ -306,8 +324,10 @@ and their effective inheritance separately.
 No CODEOWNERS approval requirement or second dependency bot is added.
 Required-check enforcement is an administrative observation, separate from
 workflow installation. Main had no protecting ruleset at the initial audit;
-the [exact proposal](required-checks.md) records nine provider-bound contexts
-and remains unapplied. Ruleset 30015852 enforces eleven required checks without bypass actors; scheduled acceptance and controller commissioning remain open.
+the [initial proposal](required-checks.md) preserves that nine-context observation.
+The later [operational configuration](operational-acceptance.md#required-check-configuration)
+and authenticated readback record its activation.
+Ruleset 30015852 enforces eleven required checks without bypass actors; scheduled acceptance and controller commissioning remain open.
 
 ## Manual full-run findings on 20 December 2026
 

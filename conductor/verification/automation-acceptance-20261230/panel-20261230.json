@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-30",
+  "review_timezone": "Australia/Brisbane",
+  "candidate_commit": "7aca69de0277646fba1f1e5f0c172fa396918e8e",
+  "candidate_tree": "2fedc3cfaa5625e26bdf5782a621cf6065d94af5",
+  "base_commit": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "source_sha256": {
+    "conductor/tracks/track_15_repository_standards_20261218/plan.md": "fdfdbbac1e3bac8218e8cc444d9d395cb27900224a81dfb6f4332ba5e0ca7d87",
+    "conductor/verification/automation-acceptance-20261230/README.md": "fbfc6d2471a9af3073ab8076c24ec6cd870504276d3c99474e520b5883d244cf",
+    "conductor/verification/automation-acceptance-20261230/artifact-verification.json": "7bd37853f795fc2c03372a555b45c7f96b0e3dc2549c76846966bd3bd24e8156",
+    "conductor/verification/automation-acceptance-20261230/consumer-plan-regression-green.json": "857886a345415d4887a0c21a230e63dd2fda94bd118c69acb6c51939d0c1c656",
+    "conductor/verification/automation-acceptance-20261230/consumer-workflow-contracts-green.json": "95fcee8f56e812f0e86e71189121d9530180e01ec199d0475a9c2df76c0027ce",
+    "conductor/verification/automation-acceptance-20261230/controlled-publication.json": "b675b80d93d9c2dd7379b0c4611fb5e9048ba0b691c4371db0a0730e7955fb00",
+    "conductor/verification/automation-acceptance-20261230/controller-plan-current.json": "2584e1bad0ac9239bc82c9ae56ce187593d266225ab66a23099b12916a3554ff",
+    "conductor/verification/automation-acceptance-20261230/controller-settings-readback.json": "0e095e6a79f910f6c7a19a4984197ba3929ca24cf33a940747420779beee13c7",
+    "conductor/verification/automation-acceptance-20261230/failed-preview.json": "5b35446c48cc6a046a04228babbb93e502823061ad9b9f227a6bafde361cd93b",
+    "conductor/verification/automation-acceptance-20261230/handoff.json": "d5b26859992b1acb05bd93a77981be62841275b91e6aa430b48d5c0c8f057f28",
+    "conductor/verification/automation-acceptance-20261230/installed-generator-check.json": "7ffbc06ee3c24541099564a985ab11fa72b0d86e93567b23335d0f3debd1076d",
+    "conductor/verification/automation-acceptance-20261230/operational-readback.json": "a8552a8eeb89e43e1d3e726796e14bc175a2a99508a3fc8185707b642a9566b3",
+    "conductor/verification/automation-acceptance-20261230/profiles-before-doc-binding-fix.json": "d1741e43557e9116819d0795e6d2d348830aa1f30e366811b422721fe8ac41cb",
+    "conductor/verification/automation-acceptance-20261230/software-checks.json": "50f0e3b800f04f0226ce6858b4e58b5a5da0b7d425e0fbb5ce82de8a168c6610",
+    "conductor/verification/automation-acceptance-20261230/source-forward.json": "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213",
+    "conductor/verification/automation-acceptance-20261230/upstream-concurrency-checks.json": "fd7e2956ace5fc2a96a502685375a9bd4b86ea3f5c2ef13a4841342074c7f031",
+    "conductor/verification/automation-acceptance-20261230/upstream-functional-checks.json": "ea54aefd00f18414228991c49408d6ce8b686106a870ecde3759b3aba2e7dec7",
+    "conductor/verification/automation-acceptance-20261230/validated-preview.json": "db2a8183685d115a912598c1fb3e4e03a108bc53ead4b72126863d1c7e6fed35",
+    "docs/operational-acceptance.md": "fa9fd9730dbae5d940f21767f57a4ccad2582d3f33ed3737dee0cc67f6fe1c81",
+    "docs/repository-maintenance.md": "7c35ad8917d8e07ea65652244ce9fd63317a51d2d5076a41d3c2a9b5fded0cb6",
+    "tests/test_continuation_registry.py": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+    "tests/test_workflow_contracts.py": "a2374f3ba98101be28ac68bad3758e7c983d03d72e1b0d87ad41b55d2fdd359b"
+  },
+  "panel_decision": "pass",
+  "reviewer_count": 3,
+  "material_findings": [],
+  "independent_agent_reviews": [
+    {
+      "original_filename": "validity-de-v1.json",
+      "original_sha256": "ab1f39a24e640ce16da749bac8b09ddac2311b6615c7572ca779d10153d2d75e",
+      "review": {
+        "schema_version": 1,
+        "reviewer_task_id": "/root/review_validity",
+        "review_execution": "Digital Equity independent panel v1",
+        "role": "Methods and substantive validity: documentation consistency and acceptance boundaries",
+        "review_date": "2026-12-30",
+        "review_timezone": "Australia/Brisbane",
+        "repository": "https://github.com/edithatogo/digitalequity",
+        "candidate_commit": "7aca69de0277646fba1f1e5f0c172fa396918e8e",
+        "candidate_tree": "2fedc3cfaa5625e26bdf5782a621cf6065d94af5",
+        "base_commit": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+        "disposition": "pass",
+        "disposition_scope": "Approval of this exact automation integration source and its bounded claims. Required hosted checks and protected receiving are separate gates; Track 15 PR-5 and Track 21 PR-1 remain open.",
+        "findings": [],
+        "reviewed_instructions": [
+          "AGENTS.md",
+          "conductor/index.md",
+          "conductor/workflow.md",
+          "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+          "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+          "conductor/tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md"
+        ],
+        "source_binding": {
+          "manifest_path": "/workspace/scratch/6fdfc58fecbe/qualification/de-review-manifest-v1.json",
+          "manifest_sha256": "8e82a0d655ea8864cb395e8fcbbd00f7141d7fc1c0bc1df4ef5d615ba7e0a955",
+          "path_count": 22,
+          "source_sha256": {
+            "conductor/tracks/track_15_repository_standards_20261218/plan.md": "fdfdbbac1e3bac8218e8cc444d9d395cb27900224a81dfb6f4332ba5e0ca7d87",
+            "conductor/verification/automation-acceptance-20261230/README.md": "fbfc6d2471a9af3073ab8076c24ec6cd870504276d3c99474e520b5883d244cf",
+            "conductor/verification/automation-acceptance-20261230/artifact-verification.json": "7bd37853f795fc2c03372a555b45c7f96b0e3dc2549c76846966bd3bd24e8156",
+            "conductor/verification/automation-acceptance-20261230/consumer-plan-regression-green.json": "857886a345415d4887a0c21a230e63dd2fda94bd118c69acb6c51939d0c1c656",
+            "conductor/verification/automation-acceptance-20261230/consumer-workflow-contracts-green.json": "95fcee8f56e812f0e86e71189121d9530180e01ec199d0475a9c2df76c0027ce",
+            "conductor/verification/automation-acceptance-20261230/controlled-publication.json": "b675b80d93d9c2dd7379b0c4611fb5e9048ba0b691c4371db0a0730e7955fb00",
+            "conductor/verification/automation-acceptance-20261230/controller-plan-current.json": "2584e1bad0ac9239bc82c9ae56ce187593d266225ab66a23099b12916a3554ff",
+            "conductor/verification/automation-acceptance-20261230/controller-settings-readback.json": "0e095e6a79f910f6c7a19a4984197ba3929ca24cf33a940747420779beee13c7",
+            "conductor/verification/automation-acceptance-20261230/failed-preview.json": "5b35446c48cc6a046a04228babbb93e502823061ad9b9f227a6bafde361cd93b",
+            "conductor/verification/automation-acceptance-20261230/handoff.json": "d5b26859992b1acb05bd93a77981be62841275b91e6aa430b48d5c0c8f057f28",
+            "conductor/verification/automation-acceptance-20261230/installed-generator-check.json": "7ffbc06ee3c24541099564a985ab11fa72b0d86e93567b23335d0f3debd1076d",
+            "conductor/verification/automation-acceptance-20261230/operational-readback.json": "a8552a8eeb89e43e1d3e726796e14bc175a2a99508a3fc8185707b642a9566b3",
+            "conductor/verification/automation-acceptance-20261230/profiles-before-doc-binding-fix.json": "d1741e43557e9116819d0795e6d2d348830aa1f30e366811b422721fe8ac41cb",
+            "conductor/verification/automation-acceptance-20261230/software-checks.json": "50f0e3b800f04f0226ce6858b4e58b5a5da0b7d425e0fbb5ce82de8a168c6610",
+            "conductor/verification/automation-acceptance-20261230/source-forward.json": "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213",
+            "conductor/verification/automation-acceptance-20261230/upstream-concurrency-checks.json": "fd7e2956ace5fc2a96a502685375a9bd4b86ea3f5c2ef13a4841342074c7f031",
+            "conductor/verification/automation-acceptance-20261230/upstream-functional-checks.json": "ea54aefd00f18414228991c49408d6ce8b686106a870ecde3759b3aba2e7dec7",
+            "conductor/verification/automation-acceptance-20261230/validated-preview.json": "db2a8183685d115a912598c1fb3e4e03a108bc53ead4b72126863d1c7e6fed35",
+            "docs/operational-acceptance.md": "fa9fd9730dbae5d940f21767f57a4ccad2582d3f33ed3737dee0cc67f6fe1c81",
+            "docs/repository-maintenance.md": "7c35ad8917d8e07ea65652244ce9fd63317a51d2d5076a41d3c2a9b5fded0cb6",
+            "tests/test_continuation_registry.py": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+            "tests/test_workflow_contracts.py": "a2374f3ba98101be28ac68bad3758e7c983d03d72e1b0d87ad41b55d2fdd359b"
+          },
+          "working_tree_matches_frozen_commit": true,
+          "all_manifest_hashes_match": true,
+          "diff_exactly_matches_manifest": true,
+          "candidate_unchanged_during_review": true
+        },
+        "substantive_checks": [
+          {
+            "name": "historical_plan_preservation",
+            "result": "pass",
+            "detail": "All 108 task markers and first-line task texts are retained. Every pre-existing Phase section body is unchanged. The three dated reception sections move after the original phases with unique Phase 12-14 headings; no verified marker is newly granted."
+          },
+          {
+            "name": "controller_selection_and_hold",
+            "result": "pass",
+            "detail": "The configured first unfinished phase remains Phase 4. It retains 12 tasks with two unfinished entries. The focused regression passed independently on the frozen source. Controller configuration, package register and dependency graph are unchanged, and enabled remains false."
+          },
+          {
+            "name": "historical_source_transition",
+            "result": "pass",
+            "detail": "The five evolved paths are explicitly enumerated. Both their base-commit hashes and current hashes match source-forward.json. The tests retain exact prior-revision Git blob checks, check current bytes, and require scientific, release, controller and scheduled acceptance flags to remain false. The two historical implementation/source receipts are unchanged."
+          },
+          {
+            "name": "publication_vs_integrator_provenance",
+            "result": "pass",
+            "detail": "Published commit 5ad631ee4233b1bd5cbe980cb6f536b59fab504a is a genuine ancestor of the reviewed candidate, has the declared 0c3127c9e2ddecdb085865cce50257f5ceda0393 parent, and changes only one sentence in docs/repository-maintenance.md. Its tree and documentation hash match the preview receipt. Additional guide reconciliation, source-binding tests and controller readiness changes are explicitly identified as integrator additions."
+          },
+          {
+            "name": "qualified_scope_of_publication",
+            "result": "pass",
+            "detail": "The receipt claims actual controlled branch publication only. It records dry_run=false, branch write authorization, PR write disabled, and the PR job skipped. It does not claim protected receiving, unattended PR generation, merge authority, scheduled acceptance or controller commissioning."
+          },
+          {
+            "name": "scheduled_acceptance",
+            "result": "pass",
+            "detail": "Manual standards and preview/publication runs remain workflow_dispatch evidence. The earlier natural maintenance success and failed standards run remain tied to their older edition. The next nominal windows on 4 January 2027 are correctly converted to 05:23, 05:47 and 07:17 Brisbane. Expected windows are explicitly not receipts; current-edition acceptance remains held."
+          },
+          {
+            "name": "native_and_scientific_boundaries",
+            "result": "pass",
+            "detail": "The native catalogue acceptance statement matches the existing PR-6 decision limited to the catalogue, three Python receipt formats and seven synthetic Linux producer families. The new profile receipt explicitly sets native_runtime_qualified=false and scientific_acceptance=false. No real data admission, causal result, rights decision or manuscript approval is added."
+          },
+          {
+            "name": "controller_runtime_and_historical_attempt",
+            "result": "pass",
+            "detail": "The new text separates the current local-only Ollama requirement from the preserved historical runtime failure. It retains the charged attempt, lost-checkpoint hold, disabled hosted switch and need for a bounded reviewed unit plus qualified persistent isolated runtime. The successful maintenance model run is not described as a Conductor cycle."
+          },
+          {
+            "name": "ownership_and_policy",
+            "result": "pass",
+            "detail": "The versioned handoff routes shared-register reconciliation to a single receiving integrator. Shared registers, Track 21 plan, source inventory, adoption pin, protections configuration and all installed maintenance workflows are unchanged. The existing medallion interface remains the only receiving route for separately qualified catalogue handoffs."
+          },
+          {
+            "name": "honest_verification_history",
+            "result": "pass",
+            "detail": "The full-profile attempt remains failed with 124 passes, three failures and eleven dependent skips. The later 103-pass/one-failure attempt is preserved, including the documentation binding failure. The current committed automation/continuation result is a separate 104-check pass and is not presented as a full Rust or native qualification."
+          }
+        ],
+        "verification": {
+          "independent_focused_check": {
+            "command": "PYTHONPATH=. .venv/bin/python -B -m unittest tests.test_workflow_contracts.MaintenanceProfileTests.test_cycle_plan_tasks_belong_to_phases_and_preserve_selected_order -v",
+            "tests_run": 1,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "exit_code": 0,
+            "elapsed_seconds": 0.003
+          },
+          "committed_profile": {
+            "command": "make verify VERIFY_PROFILES=\"automation continuation\"",
+            "receipt_path": "/tmp/digitalequity-6fdfc58fecbe-committed-profiles/verification-receipt.json",
+            "receipt_sha256": "c7b5614eb9a735012b2ebbc6d67d400067bb4d634f92a7ff5b42dcb0e1660c3c",
+            "manifest_sha256": "f891b4567a140e26c6e69726a8ba53d9c24c0ba8f7f54e997afc478819a2113a",
+            "revision": "7aca69de0277646fba1f1e5f0c172fa396918e8e",
+            "result": "pass",
+            "checks": 104,
+            "pass": 104,
+            "fail": 0,
+            "skip": 0,
+            "artifact_count": 104,
+            "all_artifact_hashes_verified": true,
+            "clean_source_before_and_after": true,
+            "runtime": {
+              "implementation": "CPython",
+              "machine": "x86_64",
+              "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+              "system": "Linux"
+            },
+            "native_runtime_qualified": false,
+            "scientific_acceptance": false
+          },
+          "plan_and_source_comparison_receipt": "/workspace/scratch/6fdfc58fecbe/reviews/validity-de-v1-source-check.json",
+          "profile_artifact_comparison_receipt": "/workspace/scratch/6fdfc58fecbe/reviews/validity-de-v1-profile-check.json",
+          "broad_tests_rerun_by_reviewer": false
+        },
+        "acceptance_states": {
+          "software_automation_and_continuation": "pass_on_exact_committed_source",
+          "full_local_rust_profile": "not_passed; prior failed attempt retained",
+          "actual_hosted_workflow_qualification": "historical source-bound results and bounded publication inspected; current candidate required checks still belong to protected receiving",
+          "original_current_edition_scheduled_runs": "held",
+          "controlled_maintenance_publication": "branch publication supported by original receipts and verified local Git ancestry/tree; workflow PR creation not exercised",
+          "controller_commissioning": "held; disabled with charged-attempt and runtime prerequisites outstanding",
+          "native_PR6": "prior bounded synthetic Linux acceptance preserved; no renewal inferred",
+          "scientific_data_and_publication_acceptance": "not_granted",
+          "TRACK-15-PR-5": "remains_open",
+          "TRACK-21-PR-1": "remains_open_for_deferred_controller_workflow"
+        },
+        "remaining_gates": [
+          "Receive the same exact candidate through the remaining independent panel roles, current-head required hosted checks and protected merge policy.",
+          "Retain complete original first scheduled attempts on both installed workflow editions; manual runs and reruns cannot substitute.",
+          "Reconcile the charged failed controller attempt and missing durable checkpoint without resetting the budget.",
+          "Have the receiving integrator reconcile historical writer ownership and select a bounded technical unit that cannot close external or scientific gates.",
+          "Qualify the current local model, isolated persistent runner and private state, then retain actual bounded implementation and fresh review before a separate commissioning decision."
+        ],
+        "review_limits": [
+          "No source edits, PR operations, remote writes, model execution, scheduling changes or hold changes were performed by this reviewer.",
+          "Git object ancestry, committed file hashes and local profile artifacts were independently verified. This review inspected the original hosted receipts and does not substitute for a new live current-head hosted-check readback.",
+          "The passing disposition applies only to the frozen commit/tree and enumerated source manifest; source changes require affected review reconciliation."
+        ]
+      }
+    },
+    {
+      "original_filename": "governance-de-v1.json",
+      "original_sha256": "c99d4aaf7c20a182efcc7bd987baa099a1eab82f4e953b91fec3f73e33347943",
+      "review": {
+        "schema_version": 1,
+        "review_id": "digitalequity-automation-governance-20261230-v1",
+        "reviewer_agent": "/root/review_governance_de",
+        "review_role": "evidence_and_data_governance",
+        "reviewed_at": "2026-12-30T22:15:52.153384+10:00",
+        "disposition": "pass",
+        "scope": "Frozen TRACK-15-PR-5 automation integration and TRACK-21-PR-1 controller prerequisite; no operational, scheduled, native or scientific completion granted.",
+        "independence": {
+          "authored_candidate": false,
+          "review_read_only": true,
+          "repository_mutations": false,
+          "remote_mutations": false,
+          "review_record_only": true
+        },
+        "repository": "edithatogo/digitalequity",
+        "candidate_commit": "7aca69de0277646fba1f1e5f0c172fa396918e8e",
+        "candidate_tree": "2fedc3cfaa5625e26bdf5782a621cf6065d94af5",
+        "base_commit": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+        "published_maintenance_ancestor": "5ad631ee4233b1bd5cbe980cb6f536b59fab504a",
+        "manifest_path": "/workspace/scratch/6fdfc58fecbe/qualification/de-review-manifest-v1.json",
+        "manifest_sha256": "8e82a0d655ea8864cb395e8fcbbd00f7141d7fc1c0bc1df4ef5d615ba7e0a955",
+        "source_sha256": {
+          "conductor/tracks/track_15_repository_standards_20261218/plan.md": "fdfdbbac1e3bac8218e8cc444d9d395cb27900224a81dfb6f4332ba5e0ca7d87",
+          "conductor/verification/automation-acceptance-20261230/README.md": "fbfc6d2471a9af3073ab8076c24ec6cd870504276d3c99474e520b5883d244cf",
+          "conductor/verification/automation-acceptance-20261230/artifact-verification.json": "7bd37853f795fc2c03372a555b45c7f96b0e3dc2549c76846966bd3bd24e8156",
+          "conductor/verification/automation-acceptance-20261230/consumer-plan-regression-green.json": "857886a345415d4887a0c21a230e63dd2fda94bd118c69acb6c51939d0c1c656",
+          "conductor/verification/automation-acceptance-20261230/consumer-workflow-contracts-green.json": "95fcee8f56e812f0e86e71189121d9530180e01ec199d0475a9c2df76c0027ce",
+          "conductor/verification/automation-acceptance-20261230/controlled-publication.json": "b675b80d93d9c2dd7379b0c4611fb5e9048ba0b691c4371db0a0730e7955fb00",
+          "conductor/verification/automation-acceptance-20261230/controller-plan-current.json": "2584e1bad0ac9239bc82c9ae56ce187593d266225ab66a23099b12916a3554ff",
+          "conductor/verification/automation-acceptance-20261230/controller-settings-readback.json": "0e095e6a79f910f6c7a19a4984197ba3929ca24cf33a940747420779beee13c7",
+          "conductor/verification/automation-acceptance-20261230/failed-preview.json": "5b35446c48cc6a046a04228babbb93e502823061ad9b9f227a6bafde361cd93b",
+          "conductor/verification/automation-acceptance-20261230/handoff.json": "d5b26859992b1acb05bd93a77981be62841275b91e6aa430b48d5c0c8f057f28",
+          "conductor/verification/automation-acceptance-20261230/installed-generator-check.json": "7ffbc06ee3c24541099564a985ab11fa72b0d86e93567b23335d0f3debd1076d",
+          "conductor/verification/automation-acceptance-20261230/operational-readback.json": "a8552a8eeb89e43e1d3e726796e14bc175a2a99508a3fc8185707b642a9566b3",
+          "conductor/verification/automation-acceptance-20261230/profiles-before-doc-binding-fix.json": "d1741e43557e9116819d0795e6d2d348830aa1f30e366811b422721fe8ac41cb",
+          "conductor/verification/automation-acceptance-20261230/software-checks.json": "50f0e3b800f04f0226ce6858b4e58b5a5da0b7d425e0fbb5ce82de8a168c6610",
+          "conductor/verification/automation-acceptance-20261230/source-forward.json": "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213",
+          "conductor/verification/automation-acceptance-20261230/upstream-concurrency-checks.json": "fd7e2956ace5fc2a96a502685375a9bd4b86ea3f5c2ef13a4841342074c7f031",
+          "conductor/verification/automation-acceptance-20261230/upstream-functional-checks.json": "ea54aefd00f18414228991c49408d6ce8b686106a870ecde3759b3aba2e7dec7",
+          "conductor/verification/automation-acceptance-20261230/validated-preview.json": "db2a8183685d115a912598c1fb3e4e03a108bc53ead4b72126863d1c7e6fed35",
+          "docs/operational-acceptance.md": "fa9fd9730dbae5d940f21767f57a4ccad2582d3f33ed3737dee0cc67f6fe1c81",
+          "docs/repository-maintenance.md": "7c35ad8917d8e07ea65652244ce9fd63317a51d2d5076a41d3c2a9b5fded0cb6",
+          "tests/test_continuation_registry.py": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+          "tests/test_workflow_contracts.py": "a2374f3ba98101be28ac68bad3758e7c983d03d72e1b0d87ad41b55d2fdd359b"
+        },
+        "checks": [
+          {
+            "name": "exact_candidate_binding",
+            "result": "pass",
+            "evidence": "All 22 manifest paths match both committed Git blobs and the working tree; changed-path set against the receiving base is exact."
+          },
+          {
+            "name": "historical_receipt_preservation",
+            "result": "pass",
+            "evidence": "Both source-forward preserved receipts are byte-identical to base and match their declared hashes. All five original/current source pairs match the fixed historical revision and candidate."
+          },
+          {
+            "name": "plan_status_preservation",
+            "result": "pass",
+            "evidence": "All 108 Track 15 task lines and status markers have the same multiset before and after the structural phase repair. Phase 4 remains selected; package remains held and configuration disabled."
+          },
+          {
+            "name": "ownership_and_authority",
+            "result": "pass",
+            "evidence": "Shared work packages, dependency graph, architecture plan, cycle configuration, producer adoption, required checks, operational acceptance configuration, verification driver, historical source helper and catalogue handoff are byte-identical to the base. No source intake, numerical-provider or scientific path is changed."
+          },
+          {
+            "name": "scheduled_evidence_distinction",
+            "result": "pass",
+            "evidence": "Original provider responses for runs 52285254276, 52310806671, 52185110994, 52186676091 match retained response digests and recorded event/attempt/outcome. Both original scheduled workflow file hashes differ from the installed editions; the current-edition schedule hold is correct. Installed crons correspond to 4 January 2027 at 05:23/05:47 Brisbane and observer 07:17."
+          },
+          {
+            "name": "protection_evidence",
+            "result": "pass",
+            "evidence": "Retained authenticated ruleset 30015852 response matches its declared digest and records active strict checks, eleven GitHub Actions contexts and empty bypass actors. Incomplete effective-rule collection is explicitly retained rather than inferred successful."
+          },
+          {
+            "name": "actual_controlled_publication",
+            "result": "pass",
+            "evidence": "Original run 52743832121 is successful attempt 1 workflow_dispatch on base 0c3127c9. Publisher job 163247937152 succeeded; original log records new branch push and Contents write/Metadata read only. Route inputs are dry_run=false, allow_write_branch=true, allow_write_pr=false. PR job was skipped."
+          },
+          {
+            "name": "published_artifact_binding",
+            "result": "pass",
+            "evidence": "Both original publication ZIP digests and candidate patch digest independently match. Preview and published patches are byte-identical. Local original commit parent/tree match provider readbacks and publication receipt, and 5ad631ee is an ancestor of the reviewed integration."
+          },
+          {
+            "name": "model_vs_integrator_changes",
+            "result": "pass",
+            "evidence": "Original published docs file equals base plus the exact single requested sentence replacement. Reviewed integration has additional guide changes; README explicitly identifies these as integrator changes, not model output."
+          },
+          {
+            "name": "failed_evidence_preservation",
+            "result": "pass",
+            "evidence": "Original failed preview ZIP digest matches, and original provider run remains failed. Retained full profile receipt digest matches its 124 pass / 3 fail / 11 skip outcome; earlier disk failure and later source-binding failures remain recorded."
+          },
+          {
+            "name": "clean_selected_profiles",
+            "result": "pass",
+            "evidence": "Original committed automation+continuation receipt has 104 passes and no failures or skips, matches provided digest, binds unchanged clean candidate before/after, and all 104 artifact digests match. This does not qualify missing local Rust contracts."
+          }
+        ],
+        "profile_evidence": {
+          "path": "/tmp/digitalequity-6fdfc58fecbe-committed-profiles/verification-receipt.json",
+          "sha256": "c7b5614eb9a735012b2ebbc6d67d400067bb4d634f92a7ff5b42dcb0e1660c3c",
+          "checks": 104,
+          "failures": 0,
+          "skips": 0,
+          "source_clean_and_unchanged": true
+        },
+        "publication_evidence": {
+          "path": "conductor/verification/automation-acceptance-20261230/controlled-publication.json",
+          "sha256": "b675b80d93d9c2dd7379b0c4611fb5e9048ba0b691c4371db0a0730e7955fb00",
+          "run_id": 52743832121,
+          "commit": "5ad631ee4233b1bd5cbe980cb6f536b59fab504a",
+          "tree": "6912a6ce43c550868a4fb0a0a1a06ee9c4ff77df",
+          "scope": "bounded_documentation_branch_publication_only"
+        },
+        "findings": [],
+        "remaining_conditions": [
+          "Complete the other independent panel roles and reconcile any material findings against the exact receiving candidate.",
+          "Obtain all applicable hosted checks and verify the exact PR head, current base, resolved review state and protected receiving result; no merge bypass is granted.",
+          "Retain the explicit original current-edition weekly schedule hold until actual qualifying first-attempt schedule receipts and observer evidence exist; manual runs cannot substitute.",
+          "Reconcile the charged failed controller attempt, missing durable checkpoint, historical writer branch and reviewed narrow technical scope through the single receiving integrator before any new cycle.",
+          "Qualify the required local model and persistent isolated runner/state and retain actual bounded implementation plus fresh review. Keep hosted commissioning and controller-enable decision separate.",
+          "Keep native PR-6, data qualification, catalogue admission, scientific identification and manuscript/publication acceptance with their existing owners."
+        ],
+        "acceptance_grants": {
+          "source_review_only": true,
+          "protected_receiving": false,
+          "scheduled_acceptance": false,
+          "controller_commissioning": false,
+          "native_qualification": false,
+          "data_promotion": false,
+          "scientific_acceptance": false,
+          "research_publication": false
+        },
+        "notes": "No broad test suite was rerun. This review independently inspected original evidence, replayed hash and Git identity assertions, and verified the existing clean profile artifacts. Existing external test/run files were read only."
+      }
+    },
+    {
+      "original_filename": "reproducibility-de-v1.json",
+      "original_sha256": "2270022aa62b8f42174b5c73d7e91e0dc159e34abc4e2ce07b58b0c80cb2973c",
+      "review": {
+        "schema_version": 1,
+        "reviewer_task_id": "/root/review_reproducibility",
+        "review_role": "Independent panel: reproducibility and integration",
+        "review_date": "2026-12-30",
+        "review_timezone": "Australia/Brisbane",
+        "repository": "https://github.com/edithatogo/digitalequity",
+        "candidate_revision": "7aca69de0277646fba1f1e5f0c172fa396918e8e",
+        "candidate_tree": "2fedc3cfaa5625e26bdf5782a621cf6065d94af5",
+        "base_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+        "published_maintenance_ancestor": "5ad631ee4233b1bd5cbe980cb6f536b59fab504a",
+        "disposition": "pass",
+        "findings": [],
+        "source_scope": {
+          "reviewed_paths": {
+            "conductor/tracks/track_15_repository_standards_20261218/plan.md": "fdfdbbac1e3bac8218e8cc444d9d395cb27900224a81dfb6f4332ba5e0ca7d87",
+            "conductor/verification/automation-acceptance-20261230/README.md": "fbfc6d2471a9af3073ab8076c24ec6cd870504276d3c99474e520b5883d244cf",
+            "conductor/verification/automation-acceptance-20261230/artifact-verification.json": "7bd37853f795fc2c03372a555b45c7f96b0e3dc2549c76846966bd3bd24e8156",
+            "conductor/verification/automation-acceptance-20261230/consumer-plan-regression-green.json": "857886a345415d4887a0c21a230e63dd2fda94bd118c69acb6c51939d0c1c656",
+            "conductor/verification/automation-acceptance-20261230/consumer-workflow-contracts-green.json": "95fcee8f56e812f0e86e71189121d9530180e01ec199d0475a9c2df76c0027ce",
+            "conductor/verification/automation-acceptance-20261230/controlled-publication.json": "b675b80d93d9c2dd7379b0c4611fb5e9048ba0b691c4371db0a0730e7955fb00",
+            "conductor/verification/automation-acceptance-20261230/controller-plan-current.json": "2584e1bad0ac9239bc82c9ae56ce187593d266225ab66a23099b12916a3554ff",
+            "conductor/verification/automation-acceptance-20261230/controller-settings-readback.json": "0e095e6a79f910f6c7a19a4984197ba3929ca24cf33a940747420779beee13c7",
+            "conductor/verification/automation-acceptance-20261230/failed-preview.json": "5b35446c48cc6a046a04228babbb93e502823061ad9b9f227a6bafde361cd93b",
+            "conductor/verification/automation-acceptance-20261230/handoff.json": "d5b26859992b1acb05bd93a77981be62841275b91e6aa430b48d5c0c8f057f28",
+            "conductor/verification/automation-acceptance-20261230/installed-generator-check.json": "7ffbc06ee3c24541099564a985ab11fa72b0d86e93567b23335d0f3debd1076d",
+            "conductor/verification/automation-acceptance-20261230/operational-readback.json": "a8552a8eeb89e43e1d3e726796e14bc175a2a99508a3fc8185707b642a9566b3",
+            "conductor/verification/automation-acceptance-20261230/profiles-before-doc-binding-fix.json": "d1741e43557e9116819d0795e6d2d348830aa1f30e366811b422721fe8ac41cb",
+            "conductor/verification/automation-acceptance-20261230/software-checks.json": "50f0e3b800f04f0226ce6858b4e58b5a5da0b7d425e0fbb5ce82de8a168c6610",
+            "conductor/verification/automation-acceptance-20261230/source-forward.json": "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213",
+            "conductor/verification/automation-acceptance-20261230/upstream-concurrency-checks.json": "fd7e2956ace5fc2a96a502685375a9bd4b86ea3f5c2ef13a4841342074c7f031",
+            "conductor/verification/automation-acceptance-20261230/upstream-functional-checks.json": "ea54aefd00f18414228991c49408d6ce8b686106a870ecde3759b3aba2e7dec7",
+            "conductor/verification/automation-acceptance-20261230/validated-preview.json": "db2a8183685d115a912598c1fb3e4e03a108bc53ead4b72126863d1c7e6fed35",
+            "docs/operational-acceptance.md": "fa9fd9730dbae5d940f21767f57a4ccad2582d3f33ed3737dee0cc67f6fe1c81",
+            "docs/repository-maintenance.md": "7c35ad8917d8e07ea65652244ce9fd63317a51d2d5076a41d3c2a9b5fded0cb6",
+            "tests/test_continuation_registry.py": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+            "tests/test_workflow_contracts.py": "a2374f3ba98101be28ac68bad3758e7c983d03d72e1b0d87ad41b55d2fdd359b"
+          },
+          "path_count": 22,
+          "manifest_path": "/workspace/scratch/6fdfc58fecbe/qualification/de-review-manifest-v1.json",
+          "manifest_sha256": "8e82a0d655ea8864cb395e8fcbbd00f7141d7fc1c0bc1df4ef5d615ba7e0a955",
+          "matches_commit_and_worktree": true,
+          "diff_against_base_exactly_matches_manifest": true,
+          "source_unchanged_during_review": true,
+          "worktree_clean_at_completion": true
+        },
+        "checked_instructions": [
+          "AGENTS.md",
+          "conductor/index.md",
+          "conductor/product.md",
+          "conductor/product-guidelines.md",
+          "conductor/tech-stack.md",
+          "conductor/code_styleguides/general.md",
+          "conductor/workflow.md",
+          "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+          "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+          "skills/conductor/skills/conductor-review/SKILL.md",
+          "docs/verification.md"
+        ],
+        "checks": [
+          {
+            "name": "fixed_revision_source_forward",
+            "result": "pass",
+            "detail": "Independently compared all five allowed paths with Git blobs at the fixed original main revision and current candidate bytes. Both preserved historical receipts are byte-identical to their original base. The test fixes the exact path allowlist and revision, verifies prior and current digests, retains false acceptance flags, and updates only its in-memory three-input map."
+          },
+          {
+            "name": "source_forward_refusal_controls",
+            "result": "pass",
+            "cases": [
+              {
+                "case": "wrong_prior_revision",
+                "expected_refusal_observed": true,
+                "source_files_modified": false
+              },
+              {
+                "case": "unexpected_allowed_path",
+                "expected_refusal_observed": true,
+                "source_files_modified": false
+              },
+              {
+                "case": "wrong_prior_source_bytes",
+                "expected_refusal_observed": true,
+                "source_files_modified": false
+              },
+              {
+                "case": "wrong_current_source_bytes",
+                "expected_refusal_observed": true,
+                "source_files_modified": false
+              },
+              {
+                "case": "altered_historical_receipt_digest",
+                "expected_refusal_observed": true,
+                "source_files_modified": false
+              },
+              {
+                "case": "controller_acceptance_promotion",
+                "expected_refusal_observed": true,
+                "source_files_modified": false
+              }
+            ],
+            "detail": "Six in-memory malformed receipt cases were refused by the actual helper; no source file or historical receipt was edited."
+          },
+          {
+            "name": "actual_upstream_controller_parser",
+            "result": "pass",
+            "producer_revision": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+            "original_plan_refusal": "phase_headings_required_for_all_tasks",
+            "current_parse": {
+              "selected_phase": "Phase 4 \u2014 TRACK-15-PR-5 \u2014 Cumulative maintenance adoption",
+              "selected_tasks": 12,
+              "pending_tasks": 2,
+              "controller_enabled": false
+            },
+            "detail": "The installed upstream parser independently reproduces the original phase-heading refusal and parses the final plan with the same selected Phase 4, twelve tasks and two pending tasks. All original task lines and markers are preserved. No controller invocation occurred."
+          },
+          {
+            "name": "minimal_independent_tests",
+            "result": "pass",
+            "tests_run": 3,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+            "elapsed_seconds": 0.975,
+            "tests": [
+              "tests.test_workflow_contracts.MaintenanceProfileTests.test_cycle_plan_tasks_belong_to_phases_and_preserve_selected_order",
+              "tests.test_workflow_contracts.MaintenanceProfileTests.test_work_package_evidence_and_shared_paths_are_unambiguous",
+              "tests.test_continuation_registry.PublicReceiptTests.test_maintenance_repairs_bind_current_source_without_rewriting_evidence"
+            ],
+            "log_sha256": "51db8874bd6114cecfe68ccfd694e11603cebc47e958db39d2e019fc01b2eae8"
+          },
+          {
+            "name": "current_committed_profile_receipt",
+            "result": "pass",
+            "receipt_path": "/tmp/digitalequity-6fdfc58fecbe-committed-profiles/verification-receipt.json",
+            "receipt_sha256": "c7b5614eb9a735012b2ebbc6d67d400067bb4d634f92a7ff5b42dcb0e1660c3c",
+            "revision": "7aca69de0277646fba1f1e5f0c172fa396918e8e",
+            "profiles": [
+              "continuation",
+              "automation"
+            ],
+            "check_results": {
+              "pass": 104
+            },
+            "checks_by_prefix": {
+              "source": 2,
+              "continuation": 95,
+              "automation": 7
+            },
+            "artifact_count": 104,
+            "all_artifact_digests_match": true,
+            "source_before_after_equal": true,
+            "source_clean": true,
+            "native_runtime_qualified": false,
+            "scientific_acceptance": false,
+            "detail": "Read the integrator-run original receipt and verified all 104 artifact digests. Both source snapshots identify the exact frozen candidate and tree with no dirty or untracked files. This is the automation and continuation subset only."
+          },
+          {
+            "name": "published_tree_and_original_artifacts",
+            "result": "pass",
+            "publication_run_id": 52743832121,
+            "publication_commit": "5ad631ee4233b1bd5cbe980cb6f536b59fab504a",
+            "publication_parent": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+            "independently_reconstructed_tree": "6912a6ce43c550868a4fb0a0a1a06ee9c4ff77df",
+            "published_tree": "6912a6ce43c550868a4fb0a0a1a06ee9c4ff77df",
+            "preview_publication_patches_identical": true,
+            "zip_artifact_count": 5,
+            "detail": "Read original candidate ZIPs, validated CRCs and digests, compared metadata/base/diff receipts and reconstructed the preview in an isolated Git index. That tree equals the actual published commit tree, which changes only the requested documentation path and is an ancestor of the integration candidate. Five preview/publication diagnostic or candidate archives match their recorded digests. Retained provider run/ref/commit identities agree. The additional integrator edits are explicitly distinguished from model output."
+          },
+          {
+            "name": "failed_evidence_preservation",
+            "result": "pass",
+            "original_failed_profiles": [
+              {
+                "kind": "profiles_before_doc_binding_fix",
+                "path": "/tmp/digitalequity-6fdfc58fecbe-final-profiles/verification-receipt.json",
+                "sha256": "b2405420a618e32b31f9c60c41da4892d5381656295fa45520507e9406e6d5b8",
+                "result": "fail",
+                "check_counts": {
+                  "pass": 103,
+                  "fail": 1
+                }
+              },
+              {
+                "kind": "original_full_attempt",
+                "path": "/tmp/digitalequity-6fdfc58fecbe-verification-retry/verification-receipt.json",
+                "sha256": "d08f8bb5c6bbc4e1cfcef4d4afb4a9f1d028d41884ee3aa6bc3de00ac4bbaf7c",
+                "result": "fail",
+                "check_counts": {
+                  "pass": 124,
+                  "fail": 3,
+                  "skip": 11
+                }
+              }
+            ],
+            "detail": "Original full-profile failure (124 pass, 3 fail, 11 skip), intermediate documentation-binding failure (103 pass, 1 fail) and exhausted preview remain retained with matching original receipts and diagnostic digests. The failed preview has neither a candidate patch nor post-validation artifact. Current passes do not rewrite those outcomes."
+          },
+          {
+            "name": "ownership_and_acceptance_boundaries",
+            "result": "pass",
+            "detail": "Shared Conductor registers, controller configuration, producer pin, source safeguards and workflow permissions are unchanged. The versioned handoff assigns shared receiving reconciliation to one integrator. Track 15 operational acceptance and Track 21 controller dependency stay open; no data, numerical, scientific or publication acceptance is granted."
+          }
+        ],
+        "evidence_files": [
+          {
+            "path": "/workspace/scratch/6fdfc58fecbe/reviews/reproducibility-de-v1-source-checks.json",
+            "sha256": "14f59e7e84a9da7e6503d7d88ce734873462ba19d63a8f8e3e090725f21741ec"
+          },
+          {
+            "path": "/workspace/scratch/6fdfc58fecbe/reviews/reproducibility-de-v1-focused-checks.json",
+            "sha256": "7728726ebf85aeeee6550482327b182eb1d71913629ebf57e6cc9ca2c2d0be7c"
+          },
+          {
+            "path": "/workspace/scratch/6fdfc58fecbe/reviews/reproducibility-de-v1-focused.log",
+            "sha256": "51db8874bd6114cecfe68ccfd694e11603cebc47e958db39d2e019fc01b2eae8"
+          },
+          {
+            "path": "/workspace/scratch/6fdfc58fecbe/reviews/reproducibility-de-v1-profile-checks.json",
+            "sha256": "ef6e75517c1df0c54ef1b01d39c45c1680fa273dfb67ea5d57e66b50426a3ab5"
+          },
+          {
+            "path": "/workspace/scratch/6fdfc58fecbe/reviews/reproducibility-de-v1-evidence-checks.json",
+            "sha256": "7c7ae341b7468122ae4806c3cb4905e97fc3c84a08636a86e182765fa6ee356e"
+          }
+        ],
+        "required_receiving_gates": [
+          "Complete the other independent panel roles and consolidate their decisions against this exact commit/artifact manifest.",
+          "Obtain all required hosted checks, including contracts with the actual Rust toolchain; the current profile subset does not supply missing Rust qualification.",
+          "Recheck live main, candidate SHA, open PR path ownership and required review/check state immediately before protected receiving without bypass.",
+          "Verify the receiving main tree and pass the versioned shared-register reconciliation to the single receiving integrator."
+        ],
+        "remaining_operational_acceptance": [
+          "Original successful first scheduled runs on the adopted maintenance and standards workflow editions, with complete original job/artifact evidence; nominal next window is 4 January 2027 Brisbane.",
+          "Retain the original observer hold until its required effective-rules and operational evidence is observable and compliant; later authenticated snapshots do not rewrite an earlier receipt.",
+          "Reconcile charged controller attempt and missing durable state, historical branch and bounded scope; qualify the local runtime and persistent isolated runner, then obtain actual bounded implementation and fresh review evidence before the separate commissioning decision.",
+          "Keep TRACK-15-PR-5 and the deferred TRACK-21-PR-1 cycle requirements open until their own operational evidence is satisfied."
+        ],
+        "verification_limits": [
+          "This reviewer made no source edits, remote writes, controller execution or broad profile rerun.",
+          "Original hosted publication evidence was independently replayed from retained original connector responses, archives and Git objects; this review does not claim a new live GitHub-state observation.",
+          "Controlled branch publication is verified; the workflow did not create a PR or perform protected receiving.",
+          "Current automation/continuation checks are software qualification only. Full local Rust/native, scheduled and controller acceptance remain distinct.",
+          "The reviewed integration tree includes additional receiving changes; the model publication tree is retained as its separate exact ancestor.",
+          "Operational holds do not prevent protected receiving of this narrowly scoped preparatory source change after its own software and review gates pass."
+        ]
+      }
+    }
+  ],
+  "integrator_reconciliation": "All three independent source reviews pass on the same frozen22-path candidate. This added panel record and compact profile receipt document those completed results. The README status is reconciled only to these exact observations. Implementation and previously verified source bindings are unchanged.",
+  "receiving_complete": false,
+  "scheduled_acceptance": false,
+  "controller_commissioned": false,
+  "scientific_acceptance": false
+}

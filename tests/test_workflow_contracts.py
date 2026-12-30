@@ -3612,6 +3612,23 @@ class MaintenanceProfileTests(unittest.TestCase):
             for prerequisite in milestones[milestone]["requires"]:
                 self.assertEqual(milestones[prerequisite]["status"], "complete")
 
+    def test_cycle_plan_tasks_belong_to_phases_and_preserve_selected_order(self):
+        config = json.loads((verify.ROOT / "conductor/cycle.json").read_text())
+        plan = verify.ROOT / "conductor/tracks" / config["track_id"] / "plan.md"
+        headings, pending = [], []
+        for section in re.split(r"(?m)^##\s+", plan.read_text()):
+            tasks = re.findall(r"(?m)^\s*(?:[-*+]|\d+[.)])\s+\[([ xX~!\-])\]\s+", section)
+            if not tasks:
+                continue
+            heading = section.splitlines()[0].strip()
+            self.assertRegex(heading, r"^Phase\b", "Controller tasks require a Phase heading")
+            self.assertNotIn(heading, headings, "Controller phase headings must be unambiguous")
+            headings.append(heading)
+            if any(marker.lower() not in {"x", "-"} for marker in tasks):
+                pending.append(heading)
+        self.assertTrue(pending, "Keep operational acceptance tasks outstanding")
+        self.assertEqual(config["phase"], pending[0], "Do not select past an unfinished phase")
+
     def test_work_package_evidence_and_shared_paths_are_unambiguous(self):
         import hashlib
         manifest = json.loads((verify.ROOT / "conductor/work-packages.json").read_bytes())

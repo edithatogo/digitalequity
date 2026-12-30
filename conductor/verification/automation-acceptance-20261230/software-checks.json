@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "scope": "software_only_no_native_or_scientific_admission",
+  "runtime": "CPython 3.15.1",
+  "all_profiles_attempt": {
+    "command": "make verify",
+    "revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "generated_at": "2026-12-30T11:46:52.189384+00:00",
+    "result": "fail",
+    "profile_counts": {
+      "pass": 124,
+      "fail": 3,
+      "skip": 11
+    },
+    "checks_without_pass": [
+      {
+        "duration_seconds": 0.05244588200002909,
+        "evidence": "00-contracts-rust-toolchain.log",
+        "name": "contracts/rust-toolchain",
+        "result": "fail"
+      },
+      {
+        "name": "contracts/rust-format",
+        "reason": "required checks did not pass: contracts/rust-toolchain",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/rust-tests",
+        "reason": "required checks did not pass: contracts/rust-toolchain",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/rust-publication",
+        "reason": "required checks did not pass: contracts/rust-toolchain",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/rust-logging",
+        "reason": "required checks did not pass: contracts/rust-toolchain",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/rust-clippy",
+        "reason": "required checks did not pass: contracts/rust-toolchain",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/rust-build",
+        "reason": "required checks did not pass: contracts/rust-toolchain",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/rust-parity",
+        "reason": "required checks did not pass: contracts/rust-build",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/indoor-parity",
+        "reason": "required checks did not pass: contracts/rust-build",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/outcomes-parity",
+        "reason": "required checks did not pass: contracts/rust-build",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/medallion-cli",
+        "reason": "required checks did not pass: contracts/rust-build",
+        "result": "skip"
+      },
+      {
+        "name": "contracts/python-medallion-cli",
+        "reason": "required checks did not pass: contracts/rust-build",
+        "result": "skip"
+      },
+      {
+        "duration_seconds": 6.650990567000008,
+        "evidence": "102-continuation-test_continuation_registry.log",
+        "name": "continuation/test_continuation_registry",
+        "result": "fail"
+      },
+      {
+        "duration_seconds": 20.270083669000087,
+        "evidence": "106-continuation-test_study01_support.log",
+        "name": "continuation/test_study01_support",
+        "result": "fail"
+      }
+    ],
+    "receipt_sha256": "d08f8bb5c6bbc4e1cfcef4d4afb4a9f1d028d41884ee3aa6bc3de00ac4bbaf7c",
+    "manifest_sha256": "6e8e56dd2d6fe7453d3b9ea68ce2d924d3a14ca8e2e3cee9c416c4cf7bc0ee2f",
+    "source_before": {
+      "dirty": true,
+      "head_tree": "6f93b011dc8992c574fc807e13a5b28041c6200a",
+      "index_sha256": "61aeec7661723496fda2124add9afdd4443285a1b4f323164b93c2282654c62b",
+      "inventoried_paths": 1678,
+      "revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+      "status_sha256": "fdfb8aeae8bbdef67c3d9ed3601ac8ff8aa0d92ce2519e4ad0b8220be22c3378",
+      "untracked_paths": 10,
+      "working_files_sha256": "65503dba50ff64d3a0e7c09ed17876d63a8a008dc8b94a541aacb1f6b74307a5"
+    },
+    "source_after": {
+      "dirty": true,
+      "head_tree": "6f93b011dc8992c574fc807e13a5b28041c6200a",
+      "index_sha256": "61aeec7661723496fda2124add9afdd4443285a1b4f323164b93c2282654c62b",
+      "inventoried_paths": 1678,
+      "revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+      "status_sha256": "fdfb8aeae8bbdef67c3d9ed3601ac8ff8aa0d92ce2519e4ad0b8220be22c3378",
+      "untracked_paths": 10,
+      "working_files_sha256": "65503dba50ff64d3a0e7c09ed17876d63a8a008dc8b94a541aacb1f6b74307a5"
+    }
+  },
+  "earlier_workspace_failure": {
+    "schema_version": 1,
+    "source_commit": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "command": "make verify VERIFY_OUTPUT=/workspace/scratch/6fdfc58fecbe/qualification/de-all-20261230",
+    "exit_code": 2,
+    "status": "failed",
+    "failure": "Shared workspace exhausted; harness final receipt could not be written (OSError 28). Partial logs retained unchanged.",
+    "log_sha256": "abd65f2160a0fd59532cbdb88940e4618b8ffb432bddc1cf483c87202bd529ea",
+    "dependency_environment_relocated_to": "/tmp/digitalequity-6fdfc58fecbe-venv",
+    "retry_output": "/tmp/digitalequity-6fdfc58fecbe-verification-retry"
+  },
+  "source_binding_followup": {
+    "tests": 67,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "log_sha256": "287056d5de91cd989fe0fee7f7f219592df2221503e991890767459b826c78e1",
+    "initial_integration_error_log_sha256": "39500c81619e55dba22c7bd1c878ac0d19513a4533602a639b4b7850a60625b3",
+    "test_source_sha256": "a610a5cb5ff4a0eb7b556266d5dd92405c76d15fad24953716d3c95e35b80edb"
+  },
+  "killed_study_case_followup": {
+    "command": [
+      "/workspace/scratch/6fdfc58fecbe/digitalequity/.venv/bin/python",
+      "-I",
+      "-B",
+      "-c",
+      "import sys,unittest;sys.path[:0]=[\".\",\"tests\"];r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(\"test_study01_support.SourceArchives.test_archive_to_paired_frames\"));raise SystemExit(0 if r.wasSuccessful() and not r.skipped else 1)"
+    ],
+    "exit_code": 0,
+    "seconds": 13.671,
+    "max_rss_kib": 520384,
+    "log_sha256": "c2ee071ad8a78677e39ea20dbdfe37b00567f8d134681594c0a4a028b9a26ec8"
+  },
+  "remaining_local_limit": "Rust toolchain provisioning was unsuccessful; hosted contracts remain necessary. The failed full profile is not superseded by a full local pass.",
+  "scientific_acceptance": false,
+  "native_qualification_inferred": false,
+  "published_document_binding_followup": {
+    "tests": 67,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "log_sha256": "57fd0ef62e119230437be4217277b6b5cfec43aae7097b24e93c7019dce61e0f",
+    "test_source_sha256": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+    "preserved_failed_profile": "profiles-before-doc-binding-fix.json"
+  }
+}

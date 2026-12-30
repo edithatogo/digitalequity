@@ -110,6 +110,33 @@ operational acceptance.
 
 ## Controlled controller commissioning
 
+### Current preparation on 30 December 2026
+
+The installed producer is the revision in
+[the adoption manifest](../.github/repository-standards.json). Its controller
+requires Codex to use a qualified local Ollama model through a local-only
+loopback service. It has no fallback to the account provider. The historical
+attempt below retains its original runtime identity and failure; it does not
+qualify this current runtime requirement.
+
+The Track 15 plan's dated reception sections now have explicit phase headings
+after the original phases. This preserves the configured Phase 4 and repairs
+the upstream parser's `phase_headings_required_for_all_tasks` refusal. The
+workflow-contract suite checks that future dated tasks cannot silently break
+that structure or move unfinished work ahead of the selected phase.
+
+Structural readiness does not authorise execution. Phase 4 still includes
+external schedule acceptance, the package is held, and its writer branch and
+scope describe the historical commissioning attempt. A subsequent controlled
+attempt needs a reviewed bounded technical unit, reconciled ownership and the
+original charged-attempt accounting. Resolve the lost private checkpoint
+before another invocation; do not fabricate replacement state or reset its
+budget. The single receiving integrator must reconcile changes to shared
+Conductor registers. Keep `enabled: false` and the hosted switch unset until
+the separate commissioning requirements are satisfied.
+
+### Preserved attempt and execution requirements
+
 The existing [cycle configuration](../conductor/cycle.json) and pinned upstream
 [controller protocol](https://github.com/edithatogo/repository-standards/blob/3723466f0686592669a08f1d5f0df8f0b5e0cfa0/docs/conductor-cycle.md)
 remain the execution mechanism. The installed local Codex CLI reports

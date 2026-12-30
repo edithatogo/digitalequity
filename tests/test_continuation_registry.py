@@ -1441,6 +1441,39 @@ class PublicReceiptTests(unittest.TestCase):
         self.check_current_files(BASE.parent, live["previous_receipt_sha256"])
         self.assertIs(live["scientific_acceptance"], False)
         self.assertIs(live["authorises_release"], False)
+        # This scoped operational increment preserves the original live map
+        # and receipts. Verify both editions before extending its three inputs.
+        path = BASE / "verification/automation-acceptance-20261230/source-forward.json"
+        self.assertTrue(path.is_file() and not path.is_symlink())
+        forward = json.loads(path.read_bytes())
+        self.assertEqual(forward["schema_version"], 1)
+        self.assertEqual(forward["work_package"], "TRACK-15-PR-5")
+        revision = "0c3127c9e2ddecdb085865cce50257f5ceda0393"
+        self.assertEqual(forward["prior_revision"], revision)
+        self.check_current_files(BASE.parent, forward["preserved_receipts_sha256"])
+        self.assertEqual(set(forward["preserved_receipts_sha256"]), {
+            directory + "implementation.json", directory + "track15-current-source.json",
+        })
+        evolved = {
+            "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+        }
+        paths = evolved | {"docs/operational-acceptance.md", "docs/repository-maintenance.md"}
+        self.assertEqual(set(forward["source_sha256"]), paths)
+        for name, binding in forward["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            original = subprocess.check_output(
+                ["git", "cat-file", "blob", revision + ":" + name], cwd=BASE.parent,
+                env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1"},
+                stderr=subprocess.PIPE, timeout=15)
+            self.assertEqual(hashlib.sha256(original).hexdigest(), binding["prior"])
+            self.check_current_files(BASE.parent, {name: binding["current"]})
+            if name in evolved:
+                self.assertEqual(live["current_source_sha256"][name], binding["prior"])
+                live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "authorises_release", "controller_enabled",
+                     "scheduled_acceptance"):
+            self.assertIs(forward[name], False)
         return live
 
     def check_squashed_edition(self, receipt, revision):
@@ -2846,6 +2879,11 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/check_maintenance_contract.py", "tests/test_maintenance_contract.py",
         }
         inventory = ".github/health-immutable-markdown.json"
+        operational = {"docs/operational-acceptance.md", "docs/repository-maintenance.md"}
+        transition = json.loads((BASE / "verification/automation-acceptance-20261230/source-forward.json").read_bytes())
+        for name in operational:
+            self.assertEqual(record["current_source_sha256"][name],
+                             transition["source_sha256"][name]["prior"])
         snapshot = "conductor/verification/markdown-reception-20261228/immutable-markdown-before.json"
         _, digest = read_regular(BASE.parent, snapshot)
         self.assertEqual(digest, record["current_source_sha256"][inventory])
@@ -2855,7 +2893,7 @@ class PublicReceiptTests(unittest.TestCase):
                                revision="eb65c0545250531d605f8c61a9c79dbbcc5980c5")
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
-            if name != registry and name not in evolved
+            if name != registry and name not in evolved | operational
         })
         read_historical_source(BASE.parent, registry, record["current_source_sha256"][registry],
                                revision="611676922812b9f5286e46ff45c8b6fcb4eeda9c")

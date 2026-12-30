@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "command": "make verify VERIFY_PROFILES=\"automation continuation\"",
+  "runtime": "CPython3.15.1",
+  "result": "pass",
+  "checks": {
+    "pass": 104
+  },
+  "receipt_sha256": "c7b5614eb9a735012b2ebbc6d67d400067bb4d634f92a7ff5b42dcb0e1660c3c",
+  "manifest_sha256": "f891b4567a140e26c6e69726a8ba53d9c24c0ba8f7f54e997afc478819a2113a",
+  "source_before": {
+    "dirty": false,
+    "head_tree": "2fedc3cfaa5625e26bdf5782a621cf6065d94af5",
+    "index_sha256": "b4591bef4bb128a9ae481a893c8651f804594ce2a542618932eecb648e05bb3d",
+    "inventoried_paths": 1685,
+    "revision": "7aca69de0277646fba1f1e5f0c172fa396918e8e",
+    "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+    "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "untracked_paths": 0,
+    "working_files_sha256": "064d64dd4c0b751c3ee7b466fcc1bbb866c1a9cb8a04c26ac71ce60770234934"
+  },
+  "source_after": {
+    "dirty": false,
+    "head_tree": "2fedc3cfaa5625e26bdf5782a621cf6065d94af5",
+    "index_sha256": "b4591bef4bb128a9ae481a893c8651f804594ce2a542618932eecb648e05bb3d",
+    "inventoried_paths": 1685,
+    "revision": "7aca69de0277646fba1f1e5f0c172fa396918e8e",
+    "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+    "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "untracked_paths": 0,
+    "working_files_sha256": "064d64dd4c0b751c3ee7b466fcc1bbb866c1a9cb8a04c26ac71ce60770234934"
+  },
+  "artifact_count": 104,
+  "full_profiles_qualified": false,
+  "native_runtime_qualified": false,
+  "scientific_acceptance": false
+}

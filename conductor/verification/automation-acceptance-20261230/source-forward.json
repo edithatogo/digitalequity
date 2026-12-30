@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "prior_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "preserved_receipts_sha256": {
+    "conductor/verification/maintenance-repair-20261220/implementation.json": "640032124e1c40e3f7a463c6d861591d7d0f3736b57e2bd4f460f7b1851aa077",
+    "conductor/verification/maintenance-repair-20261220/track15-current-source.json": "9486f6f002e3134fea5ae165abd39ed899a5d1da970d5887550beca4b9c6c089"
+  },
+  "source_sha256": {
+    "conductor/tracks/track_15_repository_standards_20261218/plan.md": {
+      "prior": "9735d220a2c5395077be68f594c2cd69993e87d62470abb5a63a96b1592c9c99",
+      "current": "fdfdbbac1e3bac8218e8cc444d9d395cb27900224a81dfb6f4332ba5e0ca7d87"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior": "fe2e24558051d327bf98f66dc716859ea2d7ac4d882e5b1db75c3523fb4ee4cd",
+      "current": "a2374f3ba98101be28ac68bad3758e7c983d03d72e1b0d87ad41b55d2fdd359b"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "30a3340ae288576b55413ad23cdbefbaf057bf9915f58f9905f0a703f72c56df",
+      "current": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02"
+    },
+    "docs/operational-acceptance.md": {
+      "prior": "cf9923a1e442129f2a9b3c2cc7b5878e42abb0463c5e6c39685f4cd6be49fa22",
+      "current": "fa9fd9730dbae5d940f21767f57a4ccad2582d3f33ed3737dee0cc67f6fe1c81"
+    },
+    "docs/repository-maintenance.md": {
+      "prior": "0c55cfd70fcd08137da5d5d34633c83cfbb6a215c103aa780be63a832ee07cc9",
+      "current": "7c35ad8917d8e07ea65652244ce9fd63317a51d2d5076a41d3c2a9b5fded0cb6"
+    }
+  },
+  "scientific_acceptance": false,
+  "authorises_release": false,
+  "controller_enabled": false,
+  "scheduled_acceptance": false
+}

@@ -1,0 +1,82 @@
+{
+  "scope": "Read-only verification of original GitHub artifact bytes; not repository software or native qualification",
+  "inspection_python": "3.12.16",
+  "archives": [
+    {
+      "artifact_id": 18046960953,
+      "filename": "artifact-18046960953.zip",
+      "sha256": "3886149487adf89dd22d4255a7fb9bf687e41dd527b1a779905b29c367e8fdee",
+      "size": 932,
+      "members": [
+        {
+          "path": "artifact-18046960953/profile.json",
+          "sha256": "546e6ac8e0215f5e6b31e086b5dc9bdcdd950f67d6eb24597834731b9ebf41aa",
+          "size": 1694
+        }
+      ]
+    },
+    {
+      "artifact_id": 18055158761,
+      "filename": "artifact-18055158761.zip",
+      "sha256": "2236fa64323236da3d78757163e34e27a57caedf90deab75c849a3112525b377",
+      "size": 1361,
+      "members": [
+        {
+          "path": "artifact-18055158761/agent-receipt.json",
+          "sha256": "814b89b912e09594f408b8393b0014b4eb2cc5c6f98e23d0f92431b206798468",
+          "size": 251
+        },
+        {
+          "path": "artifact-18055158761/candidate.patch",
+          "sha256": "72f4a376a296303349b9f0de503363ff559cb1a98501544575c47cceb87ef90d",
+          "size": 457
+        },
+        {
+          "path": "artifact-18055158761/diff-check.json",
+          "sha256": "16e0875ecbb351f54d49977dedc9b8d9fb06a48bfb3500dcf7617440560f2f1d",
+          "size": 235
+        },
+        {
+          "path": "artifact-18055158761/metadata.json",
+          "sha256": "16023fa727f504511566ba4272ecb54c757de5bcd46d89e50edabf84ba4c8fa6",
+          "size": 306
+        }
+      ]
+    },
+    {
+      "artifact_id": 18011317632,
+      "filename": "artifact-18011317632.zip",
+      "sha256": "5fc6ea0319b3e193a6a0676988e2cd24452d5808ff409c4369804447676a5a44",
+      "size": 26597,
+      "members": [
+        {
+          "path": "artifact-18011317632/operational-acceptance.json",
+          "sha256": "508d9bf3a13d400e2660e63d1730331ec57e3b17f58b0d36284ce9d1f28c6ecb",
+          "size": 214646
+        }
+      ]
+    },
+    {
+      "artifact_id": 18006109268,
+      "filename": "artifact-18006109268.zip",
+      "sha256": "aa6f5a98730ca5318b09c47e3575c8b4fe5a4351bc08212c7bea1200e20415be",
+      "size": 933,
+      "members": [
+        {
+          "path": "artifact-18006109268/profile.json",
+          "sha256": "c18f1018dad208f864a830c7514d85640fac6988d12f19e622c6747563e09af0",
+          "size": 1686
+        }
+      ]
+    }
+  ],
+  "candidate_validation": {
+    "patch_sha256": "72f4a376a296303349b9f0de503363ff559cb1a98501544575c47cceb87ef90d",
+    "metadata_and_diff_check_match": true,
+    "git_apply_check_on_observed_main": 0,
+    "main": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "stderr": ""
+  },
+  "manual_receipt_current_managed_workflows_match": true,
+  "failed_schedule_preserved": true
+}

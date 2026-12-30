@@ -1,0 +1,23 @@
+{
+  "names": [
+    "test_conductor_cycle.CycleTests.test_plan_is_read_only_and_selects_first_phase",
+    "test_conductor_cycle.CycleTests.test_disabled_or_unrequested_execution_never_invokes_agent",
+    "test_conductor_cycle.CycleTests.test_success_binds_review_to_committed_candidate_and_preserves_next_phase",
+    "test_conductor_cycle.CycleTests.test_failed_check_is_repaired_before_independent_review",
+    "test_conductor_cycle.CycleTests.test_rejected_review_with_exhausted_repairs_keeps_phase_incomplete",
+    "test_conductor_cycle.CycleTests.test_blocked_review_keeps_phase_incomplete",
+    "test_conductor_cycle.CycleTests.test_reconciling_interrupted_review_restores_incomplete_phase",
+    "test_conductor_cycle.CycleTests.test_repair_budget_survives_repeated_run",
+    "test_conductor_cycle.CycleTests.test_blocked_dependency_cannot_be_started",
+    "test_conductor_cycle.CycleTests.test_next_invocation_advances_one_phase_only",
+    "test_work_packages.WorkPackageTests.test_reconciliation_reports_hash_and_declared_source_without_acceptance",
+    "test_work_packages.WorkPackageTests.test_received_status_requires_distinct_source_bound_receipts"
+  ],
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "runtime": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+  "synthetic_controller_tests_only": true,
+  "model_executed": false
+}

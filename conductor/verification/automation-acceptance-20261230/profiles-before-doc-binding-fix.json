@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-30T12:05:47.200094+00:00",
+  "repository": "edithatogo/digitalequity",
+  "result": "fail",
+  "revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "schema_version": 1,
+  "profile_counts": {
+    "pass": 103,
+    "fail": 1
+  },
+  "checks_without_pass": [
+    {
+      "duration_seconds": 6.304100761999507,
+      "evidence": "68-continuation-test_continuation_registry.log",
+      "name": "continuation/test_continuation_registry",
+      "result": "fail"
+    }
+  ],
+  "receipt_sha256": "b2405420a618e32b31f9c60c41da4892d5381656295fa45520507e9406e6d5b8",
+  "manifest_sha256": "7e0760809428bd4634280f6df27bb2676b3afe10d23ef187d8a918a5dfdf83f6",
+  "failure": "After receiving the actual published documentation change, the original maintenance implementation receipt correctly rejected the changed current documentation bytes. The exact old and new bytes are now checked through the same fixed-revision source transition; original receipt unchanged."
+}

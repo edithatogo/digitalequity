@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-30T11:59:00.227827+00:00",
+  "method": "read-only signed-in GitHub settings browser observation",
+  "repository": "edithatogo/digitalequity",
+  "runner_page": "https://github.com/edithatogo/digitalequity/settings/actions/runners",
+  "runner_observation": "There are no runners configured",
+  "variables_page": "https://github.com/edithatogo/digitalequity/settings/variables/actions",
+  "repository_variables_observation": "This repository has no variables.",
+  "environment_variables_observation": "This environment has no variables.",
+  "conductor_cycle_enabled_variable": "absent",
+  "config_enabled": false,
+  "config_sha256": "62081721ed6f850e76bc34d6f5f6daca40d014407bae6c19c5bcc64e7d68b302",
+  "settings_changed": false,
+  "controller_executed": false
+}

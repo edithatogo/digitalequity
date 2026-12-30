@@ -4,65 +4,10 @@ Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice
 owns one concrete contract and retains independent evidence. Mark only executed
 and verified work complete.
 
-## Registry reconciliation on 29 December 2026 UTC
-
-- [x] Reconcile the native milestone, work package evidence, outstanding
-  decisions and maintenance runs through #333. Keep the operational,
-  source and publication gates separate.
-  The [decision and evidence](../../verification/reconciliation-20261229/README.md)
-  align all six milestones with the architecture plan. PR-6 is received.
-  PR-5 stays held. Only the manual standards run and candidate preview
-  passed on the adopted editions.
-- [ ] Review the next original weekly maintenance and standards runs
-  on 4 January 2027 Brisbane time. Verify their exact workflow editions,
-  profiles and effective checks before reconsidering the operational hold.
-  Keep community decisions and controlled execution separate.
-  Preserve the charged attempt and leave the cycle disabled.
-
-## Registry review on 28 December 2026
-
-- [x] Reconcile the current [register](../../stacked-prs.md) and
-  [roadmap](../../roadmap.md) with each package's own status. Check
-  archived records and active work against the same inventory.
-  Verify each dependency list and each status or archived plan link.
-  Preserve prior reviews and the separate operational requirements.
-  See the [receiving evidence](../../verification/operational-readback-20261228/README.md).
-
-## Reception on 26 and 27 December 2026
-
-This [readback](../../verification/operational-readback-20261226/README.md)
-records the earlier status for Phases 8 to 10 below. Keep each dated
-assessment for the source and configuration it inspected.
-
-- [x] Verify the two historical first attempts, the 22 December manual
-  repair and the active rule configuration using the installed observer.
-- [x] Cross-check the
-  [five installed files](../../verification/operational-readback-20261226/binding-20261227.json)
-  and all 28 producer pins at the
-  two December repair revisions and both readbacks. Check the histories
-  of #102 and #103 separately from the manual and natural runs.
-- [x] Reconcile the current pull-request bypass entry with the owner.
-  The approved policy requires an empty list (`bypass_actors: []` applied
-  and read back on ruleset `30015852` at `2026-12-28T09:19:51Z`).
-- [x] Repair the ten [shell diagnostics](https://github.com/edithatogo/digitalequity/actions/runs/52186676091/job/161376563615)
-  in the source receipt and Dapane steps. Verify the exact jq
-  arguments without publisher calls and stop on a failed binary
-  checksum. Preserve the original job and separate schedule,
-  dependency, privacy and controller decisions.
-  See the [fix and remaining checks](../../verification/operational-readback-20261228/README.md#shell-diagnostics).
-- [x] Check the original weekly maintenance and standards schedules on
-  the new workflow editions. The 20 December success and failure and
-  the successful manual standards dispatch stand separately.
-  See the [two original runs](../../verification/operational-readback-20261228/README.md#original-schedules).
-  Require passing natural runs, compliant rules and the separate
-  controller decision for operational acceptance.
-- [x] Preserve the failed #173 privacy and evidence jobs. The later
-  producer reviewed four checksum identities. That decision neither
-  accepts a wider set of entries nor commissions the controller.
-
-The phases below preserve the work and outstanding gates at each
-earlier review. The 29 December reconciliation records subsequent
-receipts. Each acceptance applies only to its stated revision.
+The [30 December automation review](../../verification/automation-acceptance-20261230/README.md)
+continues PR-5 and records the remaining Track 21 automation dependency.
+The dated reception sections appear after the original phases so the existing
+controller can parse every task while retaining its configured Phase 4.
 
 ## Phase 1 — TRACK-15-PR-1 — Standards integration
 
@@ -666,3 +611,63 @@ preserves that result. This phase continues the existing held package.
   host temporary directory because it contained a Git marker. With a new
   external temporary directory both baseline and candidate passed, without
   changing the rule. Hosted preview and branch publication remain separate.
+
+## Phase 12 — Registry reconciliation on 29 December 2026 UTC
+
+- [x] Reconcile the native milestone, work package evidence, outstanding
+  decisions and maintenance runs through #333. Keep the operational,
+  source and publication gates separate.
+  The [decision and evidence](../../verification/reconciliation-20261229/README.md)
+  align all six milestones with the architecture plan. PR-6 is received.
+  PR-5 stays held. Only the manual standards run and candidate preview
+  passed on the adopted editions.
+- [ ] Review the next original weekly maintenance and standards runs
+  on 4 January 2027 Brisbane time. Verify their exact workflow editions,
+  profiles and effective checks before reconsidering the operational hold.
+  Keep community decisions and controlled execution separate.
+  Preserve the charged attempt and leave the cycle disabled.
+
+## Phase 13 — Registry review on 28 December 2026
+
+- [x] Reconcile the current [register](../../stacked-prs.md) and
+  [roadmap](../../roadmap.md) with each package's own status. Check
+  archived records and active work against the same inventory.
+  Verify each dependency list and each status or archived plan link.
+  Preserve prior reviews and the separate operational requirements.
+  See the [receiving evidence](../../verification/operational-readback-20261228/README.md).
+
+## Phase 14 — Reception on 26 and 27 December 2026
+
+This [readback](../../verification/operational-readback-20261226/README.md)
+records the earlier status for Phases 8 to 10 below. Keep each dated
+assessment for the source and configuration it inspected.
+
+- [x] Verify the two historical first attempts, the 22 December manual
+  repair and the active rule configuration using the installed observer.
+- [x] Cross-check the
+  [five installed files](../../verification/operational-readback-20261226/binding-20261227.json)
+  and all 28 producer pins at the
+  two December repair revisions and both readbacks. Check the histories
+  of #102 and #103 separately from the manual and natural runs.
+- [x] Reconcile the current pull-request bypass entry with the owner.
+  The approved policy requires an empty list (`bypass_actors: []` applied
+  and read back on ruleset `30015852` at `2026-12-28T09:19:51Z`).
+- [x] Repair the ten [shell diagnostics](https://github.com/edithatogo/digitalequity/actions/runs/52186676091/job/161376563615)
+  in the source receipt and Dapane steps. Verify the exact jq
+  arguments without publisher calls and stop on a failed binary
+  checksum. Preserve the original job and separate schedule,
+  dependency, privacy and controller decisions.
+  See the [fix and remaining checks](../../verification/operational-readback-20261228/README.md#shell-diagnostics).
+- [x] Check the original weekly maintenance and standards schedules on
+  the new workflow editions. The 20 December success and failure and
+  the successful manual standards dispatch stand separately.
+  See the [two original runs](../../verification/operational-readback-20261228/README.md#original-schedules).
+  Require passing natural runs, compliant rules and the separate
+  controller decision for operational acceptance.
+- [x] Preserve the failed #173 privacy and evidence jobs. The later
+  producer reviewed four checksum identities. That decision neither
+  accepts a wider set of entries nor commissions the controller.
+
+The preceding phases preserve the work and outstanding gates at each
+earlier review. The 29 December reconciliation records subsequent
+receipts. Each acceptance applies only to its stated revision.

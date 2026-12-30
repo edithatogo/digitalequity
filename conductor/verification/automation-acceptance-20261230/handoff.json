@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "handoff_id": "track15-operational-acceptance-20261230-v1",
+  "from_workstream": "operational_automation_and_repository_standards",
+  "to_owner": "single_receiving_integrator",
+  "consumer_base": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "packages": [
+    "TRACK-15-PR-5",
+    "TRACK-21-PR-1"
+  ],
+  "shared_registers_modified": false,
+  "requested_reconciliation": [
+    {
+      "path": "conductor/work-packages.json",
+      "package": "TRACK-15-PR-5",
+      "action": "Record received automation evidence without closing operational acceptance; reconcile the historical writer branch and restrict any future controller scope to its reviewed technical unit."
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "package": "TRACK-15-PR-5",
+      "action": "Retain in_progress until original current-edition scheduled evidence and separate commissioning acceptance are complete."
+    },
+    {
+      "path": "conductor/tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
+      "package": "TRACK-21-PR-1",
+      "action": "Retain deferred conductor-cycle workflow. Packaging and accepted software are complete; actual Track 15 controller commissioning remains the automation prerequisite."
+    }
+  ],
+  "catalogue_interface": "docs/medallion-registration-handoff.md",
+  "catalogue_acceptance": "receive_only_qualified_source_owner_handoffs_through_existing_track15_interface",
+  "source_intake_implemented_here": false,
+  "numerical_provider_implemented_here": false,
+  "scientific_acceptance_granted": false,
+  "data_promotion_granted": false,
+  "controller_enabled": false,
+  "charged_attempt_reset": false,
+  "automatic_merge_authority": false,
+  "next_original_schedule_window_brisbane": "2027-01-04",
+  "remaining_requirements": [
+    "Original successful first schedule attempts on both installed workflow editions with complete artifacts.",
+    "Independent panel review of the combined integration, current-head protected checks and protected receiving readback.",
+    "Reconciled failed charged attempt and missing durable checkpoint before another controller invocation.",
+    "Reviewed narrow controller unit, current local runtime qualification and dedicated persistent checkout/state.",
+    "Actual bounded implementation and fresh review, with separate hosted commissioning decision."
+  ],
+  "owned_implementation_paths": [
+    "tests/test_workflow_contracts.py",
+    "tests/test_continuation_registry.py",
+    "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+    "docs/operational-acceptance.md",
+    "docs/repository-maintenance.md",
+    "conductor/verification/automation-acceptance-20261230/"
+  ],
+  "shared_source_inventory_modified": false,
+  "source_transition_record": "conductor/verification/automation-acceptance-20261230/source-forward.json",
+  "controlled_branch_publication": {
+    "run_id": 52743832121,
+    "attempt": 1,
+    "branch": "agent/maintenance-docs-52743832121",
+    "commit": "5ad631ee4233b1bd5cbe980cb6f536b59fab504a",
+    "tree": "6912a6ce43c550868a4fb0a0a1a06ee9c4ff77df",
+    "parent": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "preview_tree_match": true,
+    "pr_created_by_workflow": false,
+    "qualified_scope": "bounded_documentation_branch_publication_only",
+    "receipt": "controlled-publication.json"
+  }
+}
