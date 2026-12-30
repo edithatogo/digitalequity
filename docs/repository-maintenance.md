@@ -307,7 +307,7 @@ No CODEOWNERS approval requirement or second dependency bot is added.
 Required-check enforcement is an administrative observation, separate from
 workflow installation. Main had no protecting ruleset at the initial audit;
 the [exact proposal](required-checks.md) records nine provider-bound contexts
-and remains unapplied. This work does not change repository protections.
+and remains unapplied. Ruleset 30015852 enforces eleven required checks without bypass actors; scheduled acceptance and controller commissioning remain open.
 
 ## Manual full-run findings on 20 December 2026
 
