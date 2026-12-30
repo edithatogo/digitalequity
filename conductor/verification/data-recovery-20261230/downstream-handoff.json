@@ -2081,7 +2081,15 @@
     "official_reference_urls": [
       "https://www.optus.com.au/living-network/mobile-black-spot-program",
       "https://www.nparc.qld.gov.au/files/assets/public/v/1/our-council/documents/council-meetings/2020/npa_regional_council_meeting__minutes_of_concil_orindary_meeting_tuesday_21st_january_2020__injinoo_injinoo.pdf"
-    ]
+    ],
+    "bounded_followup": {
+      "path": "conductor/verification/data-recovery-20261230/track08-handoff.json",
+      "sha256": "b6235a46a85554c2bfeaf59f089a9bbf881d39f48ea2db2e8c86c5ca1f827f90",
+      "new_documentary_subfact": "Official DA/4673 decision identifies approved application parcel Lot1 SP314593; approval 25 June 2024, notice 3 July 2024. Building and commencement conditions remain.",
+      "identity_cases_resolved": 0,
+      "commissioning_conflicts_resolved": 0,
+      "rights": "Source-view-only planning original and terms retained; no whole-file redistribution or analytical admission."
+    }
   },
   "evidence": [
     {
@@ -2243,7 +2251,10 @@
     "conductor/verification/data-recovery-20261230/ed-acquisition.json",
     "conductor/verification/data-recovery-20261230/discovery.json",
     "conductor/verification/data-recovery-20261230/mba-acquisition.json",
-    "conductor/verification/data-recovery-20261230/mobile-metadata-readback.json"
+    "conductor/verification/data-recovery-20261230/mobile-metadata-readback.json",
+    "conductor/verification/data-recovery-20261230/track08-handoff.json",
+    "conductor/verification/data-recovery-20261230/track08-acquisition.json",
+    "conductor/verification/data-recovery-20261230/track08-discovery.json"
   ],
   "mba_recovery": {
     "evidence": "conductor/verification/data-recovery-20261230/mba-acquisition.json",

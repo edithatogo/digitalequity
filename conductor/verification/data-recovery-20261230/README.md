@@ -204,6 +204,16 @@ derivative readback have separate meanings. All 13 Track 08 identity cases
 and five commissioning conflicts remain unresolved where the available
 public evidence cannot establish historical serving assets or service dates.
 
+A final [bounded Track 08 pass](track08-handoff.json) checked all eighteen
+cases against their native register before searching. The official Cook Shire
+DA/4673 decision establishes the approved application parcel **Lot 1 SP314593**,
+approval on 25 June 2024 and notice on 3 July 2024. This is a documentary
+subfact for the Musgrave case, subject to the incumbent owner's review. It
+does not establish an as-built parcel, a 2019 serving transmitter or first
+service. The original and council terms were retained for source viewing;
+embedded third-party plans have no inferred open redistribution permission.
+All thirteen serving-asset cases and five timing conflicts remain open.
+
 The concurrently prepared scientific handoff in PR #335 was read at
 `d4f03e788a2880fc5a1cd8d1e8d31a8b9f4ba67c`. Its thirteen empirical contracts
 and independent scientific gates are referenced without editing the

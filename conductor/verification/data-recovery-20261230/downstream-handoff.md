@@ -86,6 +86,7 @@ Owning plan: `conductor/tracks/track_08_intervention_history_20261218/plan.md` a
 **Resolved availability requirements**
 
 - Baseline ABS geography bytes are available for a future reviewed overlay; no serving-asset or first-service conflict is resolved by this recovery.
+- The [bounded official-record follow-up](track08-handoff.json) identifies the Musgrave approved-application parcel as Lot 1 SP314593 in DA/4673 (approval 25 June 2024; notice 3 July 2024). The original and terms were retained for viewing. This closes a planning-document subquestion subject to the incumbent review; as-built identity and first service remain unresolved.
 
 **Remaining requirements**
 
