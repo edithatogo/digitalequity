@@ -31,7 +31,8 @@
     "Every slice enforces a strict two-stage gate: Stage A (upstream PR merged, commit/tag SHA pinned, interop parity receipt passing) must pass before Stage B (mirror retirement) begins.",
     "No existing capability in frontier/*.py is removed or disabled before its Stage A upstream confirmation receipt is recorded.",
     "Standalone mchs remains deprecated; all costing and NWAU cutovers target dapane exclusively.",
-    "All Stage B thin AU bindings preserve modelled_scenario / epistemic tags, TRACK-11 empirical holds, and CARE ILOC/IARE promotion holds."
+    "All Stage B thin AU bindings preserve modelled_scenario / epistemic tags, TRACK-11 empirical holds, and CARE ILOC/IARE promotion holds.",
+    "Preserve separate unbounded rational IPF, TRS, conservative/conditional intervals, numerical refusal domains, historical failures and all scientific/publication holds."
   ],
   "active_slices": [
     "TRACK-20-PR-3",
@@ -44,7 +45,6 @@
   "blocked_slices": [],
   "remaining_work": [
     "TRACK-20-PR-3 Exact Populate allocation and bounded MARS prediction/serialization are received in PR341. Complete exact Manski upstream/consumer receiving, the EVPI regression correction, Kairos stateful/payload binding, remaining fitting/provisioning and separately reviewed Stage B application replays.",
-    "TRACK-20-PR-4 Native package qualification and three-role review passed for PR339; central privacy admission and protected receiving remain open. Application provisioning and Australian consumer migration follow accepted Stage A.",
-    "Preserve separate unbounded rational IPF, TRS, conservative/conditional intervals, numerical refusal domains, historical failures and all scientific/publication holds."
+    "TRACK-20-PR-4 Native package qualification and three-role review passed for PR339; central privacy admission and protected receiving remain open. Application provisioning and Australian consumer migration follow accepted Stage A."
   ]
 }

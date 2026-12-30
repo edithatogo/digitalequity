@@ -124,3 +124,14 @@ empirical scientific findings or permission to release research.
 The [versioned matrix](./provider-revisions-v1.json) separates received bounded
 capabilities from unreceived candidates and remaining production migrations.
 Its status does not expand any historical qualification domain.
+
+## Receiving metadata correction
+
+The [continuation correction receipt](./continuation-correction-v1.json)
+preserves the first hosted PR345 failure: 96 checks passed and the frontier
+roadmap check rejected an extra preservation rule in the per-slice action
+inventory. The unchanged rule now belongs to the track acceptance criteria;
+the two open slices each retain exactly one action. The complete existing
+continuation profile passes all 97 checks locally under Python 3.15.1. Tests,
+verification inventories and production code are unchanged. Fresh hosted
+checks and independent receiving review remain required.
