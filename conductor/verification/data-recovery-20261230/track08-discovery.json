@@ -1,0 +1,149 @@
+{
+  "format": "track08_bounded_public_discovery_log_v1",
+  "date": "2026-12-30",
+  "tool": "mcp__codex_apps__search_service_web_run",
+  "searchright_canonical_receipt": false,
+  "query_count": 28,
+  "queries": [
+    {
+      "engine": "system2",
+      "query": "site.telstra.com.au \"Wonga Beach\" \"2019\" mobile"
+    },
+    {
+      "engine": "system2",
+      "query": "\"Injinoo\" \"Telstra\" \"2019\" tower"
+    },
+    {
+      "engine": "system2",
+      "query": "\"Lake Barrine\" \"switched on\" Telstra"
+    },
+    {
+      "engine": "system2",
+      "query": "\"Weipa\" \"mobile black spot\" \"2019\" switched"
+    },
+    {
+      "engine": "system1",
+      "query": "\"Injinoo\" Telstra switched on mobile tower site:gov.au"
+    },
+    {
+      "engine": "system1",
+      "query": "\"Lake Barrine\" Telstra \"on air\""
+    },
+    {
+      "engine": "system1",
+      "query": "\"Wonga Beach\" Telstra commissioned"
+    },
+    {
+      "engine": "system1",
+      "query": "\"Weipa\" \"MBSPPL-QLD-34\""
+    },
+    {
+      "engine": "system1",
+      "query": "\"Speerwah\" \"Speewah\" mobile"
+    },
+    {
+      "engine": "system1",
+      "query": "\"Forsyth\" \"Forsayth\" mobile Telstra"
+    },
+    {
+      "engine": "system1",
+      "query": "\"Cooktown\" \"Hutchinson Street\" mobile Telstra"
+    },
+    {
+      "engine": "system1",
+      "query": "\"Goldsborough\" Telstra \"switched on\""
+    },
+    {
+      "engine": "system1",
+      "query": "site.fnqroc.qld.gov.au \"Speerwah\" OR \"Northern Peninsular\" OR \"Pawngilly\""
+    },
+    {
+      "engine": "system1",
+      "query": "site.infrastructure.gov.au \"Eliot Falls\" \"Musgrave River\" mobile"
+    },
+    {
+      "engine": "system1",
+      "query": "site.telstra.com.au \"Bloomfield\" \"Ayton\" mobile"
+    },
+    {
+      "engine": "system1",
+      "query": "site.douglas.qld.gov.au \"Whyanbeel\" \"B1438\""
+    },
+    {
+      "engine": "system2",
+      "query": "\"Whyanbeel\" \"4873019\""
+    },
+    {
+      "engine": "system2",
+      "query": "\"Musgrave\" \"369560\""
+    },
+    {
+      "engine": "system2",
+      "query": "\"Pawngilly\" Optus Telstra site:gov.au"
+    },
+    {
+      "engine": "system2",
+      "query": "\"Northern Peninsula Airport\" Telstra \"2019\""
+    },
+    {
+      "engine": "system1",
+      "query": "site.gov.au \"Long Pocket\" \"mobile\" Telstra"
+    },
+    {
+      "engine": "system1",
+      "query": "site.gov.au \"Between Croydon and Georgetown\" Telstra"
+    },
+    {
+      "engine": "system1",
+      "query": "site.gov.au \"Daintree\" \"Priority Locations\" Telstra"
+    },
+    {
+      "engine": "system1",
+      "query": "site.statements.qld.gov.au \"Ayton\" \"mobile\""
+    },
+    {
+      "engine": "system2",
+      "query": "site.cook.qld.gov.au copyright disclaimer"
+    },
+    {
+      "engine": "system2",
+      "query": "site.douglas.qld.gov.au \"B1438\" OR \"MCUI 2016\" \"Whyanbeel\""
+    },
+    {
+      "engine": "system2",
+      "query": "\"Lake Barrine\" \"Telstra\" \"2020\" mobile site:gov.au"
+    },
+    {
+      "engine": "system2",
+      "query": "\"Northern Peninsula\" \"Telstra\" \"small cell\" site:gov.au"
+    }
+  ],
+  "official_sources_used_only": true,
+  "nonofficial_hits": "Excluded, including news, property sites, derived coverage aggregators, and Wikipedia.",
+  "new_directly_read_sources": [
+    {
+      "url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/07/DA4673-Decision-Notice-Approved.pdf",
+      "ref": "turn131327745view0"
+    },
+    {
+      "url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/08/Privacy-Statement-Terms-and-Conditions.pdf",
+      "ref": "turn515375328view0"
+    },
+    {
+      "url": "https://douglas.qld.gov.au/development-applications/",
+      "ref": "turn321780528view0"
+    }
+  ],
+  "search_results_reference_groups": [
+    "turn796065782",
+    "turn582488307",
+    "turn138143726",
+    "turn289447464",
+    "turn269984655",
+    "turn690272860",
+    "turn277860566"
+  ],
+  "bounded_stop_reason": "All 13 identities and five timing cases screened. Newly obtained planning facts do not supply the missing historical serving-cell/first-service crosswalk. No unchanged failure requests repeated.",
+  "retained_original_evidence_sha256": "ed1cfbf77a0b40b80a602fcd88ed54ca30273476436cd3111d2ea74c9de337ed",
+  "retained_file_namespace": "retained-track08-evidence paths identify external source-view-only evidence, not files in Git."
+}

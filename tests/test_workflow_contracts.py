@@ -3539,7 +3539,34 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertFalse(any("continue-on-error" in step for step in job["steps"]))
         self.assertEqual(job["steps"][-2]["if"], "always()")
         self.assertEqual(job["steps"][-1]["if"], "always()")
-        self.assertEqual(job["steps"][-1]["with"]["path"], "${{ env.PUB_EVIDENCE }}/")
+        self.assertEqual(job["steps"][-1]["with"]["path"],
+                         "${{ runner.temp }}/track20-publication-${{ github.run_id }}-${{ github.run_attempt }}/")
+
+    def test_publication_archive_remains_scoped_when_initialization_fails(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        job = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["publication-package-parity"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            blocked = root / "not-a-directory"
+            blocked.write_text("synthetic initialization failure")
+            environment_file = root / "github-env"
+            environment_file.touch()
+            result = subprocess.run(
+                ["bash", "-c", job["steps"][0]["run"]], cwd=root,
+                env={"PATH": os.defpath, "RUNNER_TEMP": str(blocked),
+                     "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "2",
+                     "GITHUB_ENV": str(environment_file)},
+                capture_output=True, text=True, check=False,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(environment_file.read_bytes(), b"")
+            archive = job["steps"][-1]["with"]["path"]
+            for expression, value in (("${{ runner.temp }}", str(blocked)),
+                                      ("${{ github.run_id }}", "123"),
+                                      ("${{ github.run_attempt }}", "2")):
+                archive = archive.replace(expression, value)
+            self.assertEqual(Path(archive), blocked / "track20-publication-123-2")
+            self.assertNotIn("env.", archive)
 
     def test_estimator_provisions_locked_transport_schema_dependencies(self):
         path = verify.ROOT / ".github/workflows/outcomes-estimator.yml"
