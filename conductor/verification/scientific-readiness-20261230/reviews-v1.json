@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "panel_id": "scientific-readiness-20261230-v1",
+  "reviews": [
+    {
+      "review_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "candidate_revision": "0b959845c54c037cbdc2e2a1f42203b41acb3cac",
+      "candidate_tree": "a97f2e99e926f49d69e2366d1e4bc71ef7129a56",
+      "independence": "Separate read-only reviewer-agent execution; no implementation or repository edits.",
+      "agent_execution": "/root/causal_methods_review",
+      "role": "methods_and_statistical_validity",
+      "disposition": "changes_required",
+      "scope": [
+        "operating-characteristic design and exact coverage law",
+        "independent oracle and coverage families",
+        "causal and sensitivity contracts",
+        "scientific integrity"
+      ],
+      "findings": [
+        {
+          "id": "METH-01",
+          "severity": "material",
+          "path": "empirical-handoffs-v1.json",
+          "package": "TRACK-17-PR-3/partial-identification-and-sensitivity",
+          "finding": "The initial contract incorrectly requires a binary outcome; the implemented Manski method requires binary treatment and a defensibly bounded outcome.",
+          "required_correction": "Specify binary treatment/assignment, defensibly bounded outcome and complete arm-mass accounting."
+        }
+      ],
+      "verified": [
+        "Exact analytical Student-t law and independent chi-square integrand.",
+        "Eight first/last panel point and analytical-variance comparisons.",
+        "All 4096 fits and eight coverage summaries; Wilson intervals independently matched statsmodels.",
+        "All five original artifact sizes/hashes and execution-to-candidate code identities.",
+        "Eight core source/protocol files unchanged; all empirical holds and negative coverage findings retained."
+      ],
+      "reexecution_required_for_document_correction": false
+    },
+    {
+      "review_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "candidate_revision": "0b959845c54c037cbdc2e2a1f42203b41acb3cac",
+      "candidate_tree": "a97f2e99e926f49d69e2366d1e4bc71ef7129a56",
+      "independence": "Separate read-only reviewer-agent execution; no implementation or repository edits.",
+      "agent_execution": "/root/spatial_calibration_review",
+      "role": "evidence_and_data_governance",
+      "disposition": "changes_required",
+      "scope": [
+        "spatial, equity, thresholds, calibration and network contracts",
+        "holds, provenance and source binding",
+        "historical evidence and ownership boundaries"
+      ],
+      "findings": [
+        {
+          "id": "EVID-01",
+          "severity": "material",
+          "path": "empirical-handoffs-v1.json",
+          "package": "TRACK-23-PR-1/study04-threshold-discovery",
+          "finding": "Travel/coverage covariates are absent from the accepted Access/context/year model, and exact Area context counts are omitted.",
+          "required_correction": "Request longitudinal SA3 Access, compatible all-person directly age-standardised HPF76, IRSD<900 resident count, scored residents, unscored population and signed reconciliation residual plus native identity/support."
+        },
+        {
+          "id": "EVID-02",
+          "severity": "clarification",
+          "finding": "Calibration support accounting must not add unknown fields to strict accepted episode rows.",
+          "required_correction": "Keep planned/failed/cancelled/censored/unreachable attempts in supplementary support/denominator evidence."
+        }
+      ],
+      "verified": [
+        "Both Track 11 hold outputs independently replay exactly; all nine/eight gates and null estimates preserved.",
+        "Five simulation artifacts match recorded sizes/hashes; committed summary is byte-identical.",
+        "Shared Conductor registers, sources register and production bridge unchanged.",
+        "Existing historical qualification, method limitations and owning-track blocked/completed-bounded distinctions preserved."
+      ],
+      "reexecution_required_for_document_correction": false
+    },
+    {
+      "review_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "candidate_revision": "0b959845c54c037cbdc2e2a1f42203b41acb3cac",
+      "candidate_tree": "a97f2e99e926f49d69e2366d1e4bc71ef7129a56",
+      "independence": "Separate read-only reviewer-agent execution; no implementation or repository edits.",
+      "agent_execution": "/root/decision_reproducibility_review",
+      "role": "reproducibility_and_integration",
+      "disposition": "pass",
+      "scope": [
+        "exact-source/runtime/manifest reconciliation",
+        "complete archived input and fit audit",
+        "EVPI counterexample",
+        "decision/economic contracts and ownership"
+      ],
+      "findings": [],
+      "verified": [
+        "Executed local and published commits share tree c297618520506d7ecd3cd4a941b9b2d98f5879f0; no executable/provider/dependency/workflow delta in reviewed candidate.",
+        "2048 inputs and 4096 fits streamed; all bias, variance, interval-width and coverage summaries independently reproduced.",
+        "All operating/smoke artifacts and estimator receipt artifacts verified; first failed quadrature receipt preserved.",
+        "Exact Fraction reconstruction and one analytical fit replay matched archived result.",
+        "All four EVPI offset failures reproduced, without inferring a provider result.",
+        "Both scientific hold protocols independently replayed; no new dependency, production/provider/workflow or shared-register change."
+      ],
+      "reexecution_required_for_document_correction": false
+    }
+  ],
+  "consolidated_disposition": "changes_required",
+  "majority_vote_used": false,
+  "correction_status": "METH-01, EVID-01 and EVID-02 applied after this frozen review; exact-candidate reconciliation pending.",
+  "reviewed_hashes": {
+    "tests/qualify_outcomes_operating_characteristics.py": "8686283234c752041ba8a66c5bb4b73d309879f2ffddabd83e17fd715341861e",
+    "tests/qualify_outcomes_estimator.py": "f1011c3f0cf8c37567d5875a798aca38f07dff9ea20e3c7523bc58456e747db2",
+    "docs/scientific-readiness.md": "4a3e08f2b00ff696804a5280235471540cd1d9676a150040134a71199d8da311",
+    "empirical-handoffs-v1.json": "9ed84613d09bf27bd65f0574b0cd5342c23df2458d769f900a87b3a92eb5a0ca",
+    "holds.json": "eca4bf51308f98790a06123a382e96ada747308224d35078af83c829304c706b"
+  },
+  "independent_manifest_hashes": {
+    "operating-v1": "ec96662f556425fd19c235dbb3bc75f98e80c4f2e71153579bb0facd07a1ccd5",
+    "smoke-v1": "02ba0c18a5b559ef44fd0f622af22d4612c11a3832d0216a60da141311f1a9ce",
+    "smoke-v2": "f4110b37522a6a750dcae74e06211d4a075eeb315521b4a546c9913a190af699"
+  },
+  "hosted_checks_and_protected_receiving": "separate pending gates"
+}

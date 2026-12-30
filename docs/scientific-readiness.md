@@ -132,7 +132,7 @@ and every planned replication remain in the evidence.
 | --- | --- | --- |
 | Binary staggered DiD | Independent numerical/inference checks; new bounded operating characteristics | Existing native workflow and bridge; complete treatment/control producer, compatible source support and nine causal gates still required |
 | Continuous dose and interference | Known fixed dose, cohort, quantile, graph and spillover calculations | Fixed synthetic examples; empirical adapter and stronger cross-dose/interference identification remain unqualified |
-| Sensitivity and partial identification | Exact scalar/binary bounds and provider comparisons | Require target, support, restrictions and compatible full covariance; plug-in sets are not confidence regions |
+| Sensitivity and partial identification | Exact scalar/binary-treatment bounds and provider comparisons | Require target, support, restrictions and compatible full covariance; plug-in sets are not confidence regions |
 | Conditional spatial BYM2 | 448 parameter sets and 3,072 independent rate comparisons | Synthetic-only binomial model; choose a valid empirical likelihood and prior before any adapter |
 | Spatial posterior integration | Independent small-graph integration and covariance checks | At most 12 available leaves, three per component and 20 trials/leaf; moments only, no national fit or interval-coverage qualification |
 | Equity indices/decompositions | Exact rational/rank/conservation and independent SVD checks | Point algebra available on admitted compatible support; sampling uncertainty and causal interpretation are not supplied |

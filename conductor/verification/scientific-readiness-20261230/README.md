@@ -24,11 +24,14 @@ remain with the single receiving integrator. See [ownership](ownership-v1.json).
 - [Independent numerical limitation](negative-findings-v1.json): exact EVPI
   offset counterexample, assigned to workstream 3. No provider result is
   inferred.
+- [Preserved scientific holds](holds.json): both existing protocols reproduce
+  their nine causal/eight economic requirements and null empirical outputs.
 
 Exact compressed synthetic inputs and every fit/failure, complete runtime
 identity, logs and manifests are retained externally. Only compact synthetic
-summaries and acceptance records enter Git. The evidence archive is linked by
-its delivery receipt after saving; no real source data are included.
+summaries and acceptance records enter Git. The [delivery receipt](delivery.json)
+binds the 39-file archive saved in the owner's Library by filename and digest;
+no real source data are included.
 
 ## Handoffs and scientific holds
 
@@ -46,6 +49,12 @@ to this record; no shared track-status change is requested.
 
 ## Review and receiving
 
-Independent three-role panel review and protected receiving are pending for
-this candidate. Executed checks above do not substitute for either gate.
-Historical qualifications and failed attempts are not overwritten.
+The [first independent panel](reviews-v1.json) reviewed frozen candidate
+`0b959845c54c037cbdc2e2a1f42203b41acb3cac`. Methods and evidence reviewers
+required two handoff corrections: binary treatment rather than binary outcome
+for Manski bounds, and the exact accepted Study 04 Access/context/year inputs.
+The reproducibility lane passed. Both corrections and an episode-schema
+clarification are now applied; reconciliation against the new exact candidate
+and protected receiving remain pending. No numerical implementation or
+executed result changed. Historical qualifications and failed attempts are
+not overwritten.
