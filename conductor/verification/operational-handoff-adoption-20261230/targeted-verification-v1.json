@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "kind": "targeted_operational_adoption_verification",
+  "python": "3.15.1",
+  "candidate_parent_revision": "54e0ef7b76ce74dc4757ed3fac5eae78904a727e",
+  "source_sha256": {
+    ".github/opengrep-reviewed-findings.json": "addbee63fea7bbbd10ddb34f85e8443c363b4f39e6610c21456d40aabe91cb6e",
+    "tests/test_continuation_registry.py": "f555343ba60e064526a0e61a7b7087491dae0ed05afe90f9f0d22c82351a38c6",
+    "tests/test_ed_activity.py": "313e4728a99402f52e45dd964ba2d78b3b64f66b8dd70c338f82aca6b1ce31c7",
+    "tests/test_source_readiness.py": "939e2baef5d1dd80233cfedc14aed7d7a77bc0dfa4591adfb59413840fab6a10",
+    "tests/test_study01_report.py": "ebe557c6cb2ee24dfe66e18dea3ac79cdfe03ab30e0f1a3b9e5a5d1af64e2d71",
+    "tools/acquire_descriptive_sources.py": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909",
+    "tools/ed_activity.py": "8a1dfc72517ca24a748eb62630214fbf2daaeb420e83141fec5f731141aa97b1",
+    "tools/study01_report.py": "37b106b243372a14bb45e97af78ad5b8ec1edd8295a4f17f4b64dfbf3adface1",
+    "tools/verify.py": "2c77ae0f83a45cfcc0299a3eff8ac3cd7c5e48c5dd2b32c51662359d173f9a4b"
+  },
+  "source_unchanged": true,
+  "results": [
+    {
+      "suite": "test_continuation_registry.py",
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/repository-standards/.venv/bin/python",
+        "-I",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_continuation_registry.py"
+      ],
+      "exit_code": 0,
+      "tests": 67,
+      "elapsed_seconds": 7.107,
+      "log": "test_continuation_registry-green.log.gz",
+      "log_sha256": "0021bbfab4647a3dd0a979f54f7eca8ad62254ef1ede2f266b8226b825f64ec3",
+      "log_compression": "gzip",
+      "log_archive_sha256": "919a2054420877a8bcb7a0c6a25996fd9cf6c6f980c1ef12f09890f9a1df90fd"
+    },
+    {
+      "suite": "test_workflow_contracts.py",
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/repository-standards/.venv/bin/python",
+        "-I",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_workflow_contracts.py"
+      ],
+      "exit_code": 0,
+      "tests": 104,
+      "elapsed_seconds": 5.352,
+      "log": "test_workflow_contracts-green.log.gz",
+      "log_sha256": "93a12d373d284de91b54f2ba7beb7af44dd940fb62c2479975e5787e2dcf11bb",
+      "log_compression": "gzip",
+      "log_archive_sha256": "ab3b9eb9a8345e2f8d153921d96c7af2bd3694496d425b0914c1b56a71b706d7"
+    },
+    {
+      "suite": "test_verification_harness.py",
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/repository-standards/.venv/bin/python",
+        "-I",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_verification_harness.py"
+      ],
+      "exit_code": 1,
+      "tests": 26,
+      "elapsed_seconds": 1.014,
+      "log": "test_verification_harness-dependency-failure.log.gz",
+      "log_sha256": "80d7d354bb80076d93b8d0b580ad4f9600de0435777c1ec34ec8f99dc6b38477",
+      "log_compression": "gzip",
+      "log_archive_sha256": "ef69c688ef31f40f1dbd3e5b69f686da794cdd2e848f2f9c845c5bcee9e65f94"
+    },
+    {
+      "suite": "test_study01_report.py",
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/repository-standards/.venv/bin/python",
+        "-I",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_study01_report.py"
+      ],
+      "exit_code": 0,
+      "tests": 5,
+      "elapsed_seconds": 0.322,
+      "log": "test_study01_report-green.log.gz",
+      "log_sha256": "adda74068af0e723e4c7a7922635f4435faa51660ba4ba6ffab85307d06fe4e3",
+      "log_compression": "gzip",
+      "log_archive_sha256": "2403a216dbf5085163689deae25330426ed45be7d093a5be3b9365807fa17109"
+    },
+    {
+      "suite": "test_source_readiness.py",
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/repository-standards/.venv/bin/python",
+        "-I",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_source_readiness.py"
+      ],
+      "exit_code": 0,
+      "tests": 36,
+      "elapsed_seconds": 0.385,
+      "log": "test_source_readiness-green.log.gz",
+      "log_sha256": "b882230b14a28e0fb3e6bbf9fd18775c3f8516fd145b43af1e4106ef09aa55cb",
+      "log_compression": "gzip",
+      "log_archive_sha256": "917cb5d6b7fab7b2f56c64fd139e5fa5efb95a33c90dd6c6e7e6a85b9430d8a6"
+    },
+    {
+      "suite": "test_ed_activity.py",
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/repository-standards/.venv/bin/python",
+        "-I",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_ed_activity.py"
+      ],
+      "exit_code": 1,
+      "tests": 33,
+      "elapsed_seconds": 0.53,
+      "log": "test_ed_activity-dependency-failure.log.gz",
+      "log_sha256": "e597c42f81da6541c4f15537e82ca2088bb84ff955568572d23ad55e41d7f9f9",
+      "log_compression": "gzip",
+      "log_archive_sha256": "54a3377d168b7b05957f6796a85c82f081a38ac85a8786fcd47a656c73296ed1"
+    }
+  ],
+  "declared_profiles_executed": false,
+  "pinned_scanner_executed": false,
+  "hosted_checks_qualified": false,
+  "independent_review_completed": false,
+  "scientific_acceptance": false,
+  "authorises_release": false,
+  "status": "partial_targeted_pass_with_preserved_environment_failures",
+  "environment_holds": [
+    "jsonschema absent from the designated Python 3.15.1 environment",
+    "openpyxl absent from the designated Python 3.15.1 environment"
+  ]
+}

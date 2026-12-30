@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "scoped-operational-adoption-panel",
+  "source_commit": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+  "source_tree": "90aba0a73ac80253669a1643c2493eb4a1f8406a",
+  "reviewed_roles": [
+    "validity",
+    "reproducibility",
+    "governance"
+  ],
+  "scoped_panel_result": "pass",
+  "reviews": [
+    {
+      "path": "incoming-adoption-validity-v1.json",
+      "sha256": "b6a2ba0927448ad67daa2f93fc594e0cb5d630737c2ec82e07e08c92b3ae6f02"
+    },
+    {
+      "path": "incoming-adoption-reproducibility-v1.json",
+      "sha256": "9777612b06527b8dc9a0ef7e5c2b7710ff69c3e4d7d5ba950f70be4ba2b3f0cc"
+    },
+    {
+      "path": "incoming-adoption-reproducibility-replay-v1.json",
+      "sha256": "24c18d70462cddbcb4b61b9905efbc946d1ad485b2217922cc66a901d705a52a"
+    },
+    {
+      "path": "incoming-adoption-governance-v1.json",
+      "sha256": "c0939af3d65bbf8056d16c07a3fb0706e3eb11ee9a1804ee279c3f37ec924b27"
+    },
+    {
+      "path": "incoming-adoption-governance-merge-binding-v1.json",
+      "sha256": "3d314166c90a12df77c9a1d4d53af88326d48a810588b2af6326911a5deaa38c"
+    }
+  ],
+  "subsequent_evidence_merge": "b4a4c8b3a5ed7a114d6e30b7b5096efb93dcc739",
+  "full_profiles_receipt": "full-profiles-verification-receipt.json",
+  "full_profiles_manifest": "full-profiles-manifest.json",
+  "full_profiles_result": "pass",
+  "full_profiles_check_count": 105,
+  "full_profiles_raw_evidence": "Retained in the Library evidence archive under qualification/incoming-full-profiles-v1; all artifact digests verified.",
+  "incoming_source_and_formatter_panels": "Not replaced by this scoped operational panel.",
+  "protected_receiving": "hold",
+  "hosted_qualification": "not yet observed on this assembled candidate",
+  "pinned_standards_scan": "hold",
+  "source_admission": "hold",
+  "catalogue_admission": "hold",
+  "research_publication": "hold",
+  "scheduled_acceptance": "hold",
+  "controller_commissioning": "disabled"
+}

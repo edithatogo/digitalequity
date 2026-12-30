@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "targeted_locked_runtime_retry",
+  "python": "3.15.1",
+  "source_sha256": {
+    ".github/opengrep-reviewed-findings.json": "addbee63fea7bbbd10ddb34f85e8443c363b4f39e6610c21456d40aabe91cb6e",
+    "tests/test_continuation_registry.py": "f555343ba60e064526a0e61a7b7087491dae0ed05afe90f9f0d22c82351a38c6",
+    "tests/test_ed_activity.py": "313e4728a99402f52e45dd964ba2d78b3b64f66b8dd70c338f82aca6b1ce31c7",
+    "tests/test_source_readiness.py": "939e2baef5d1dd80233cfedc14aed7d7a77bc0dfa4591adfb59413840fab6a10",
+    "tests/test_study01_report.py": "ebe557c6cb2ee24dfe66e18dea3ac79cdfe03ab30e0f1a3b9e5a5d1af64e2d71",
+    "tools/acquire_descriptive_sources.py": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909",
+    "tools/ed_activity.py": "8a1dfc72517ca24a748eb62630214fbf2daaeb420e83141fec5f731141aa97b1",
+    "tools/study01_report.py": "37b106b243372a14bb45e97af78ad5b8ec1edd8295a4f17f4b64dfbf3adface1",
+    "tools/verify.py": "2c77ae0f83a45cfcc0299a3eff8ac3cd7c5e48c5dd2b32c51662359d173f9a4b"
+  },
+  "source_unchanged": true,
+  "results": [
+    {
+      "suite": "test_verification_harness.py",
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_verification_harness.py"
+      ],
+      "exit_code": 0,
+      "tests": 26,
+      "elapsed_seconds": 0.872,
+      "log": "test_verification_harness-locked-runtime.log.gz",
+      "log_sha256": "bcfc0c4cb9e072ca966f2e94cbc35b12c492731e7c504793789f3c620e98dc49",
+      "log_compression": "gzip",
+      "log_archive_sha256": "63191f33a191f5276b7a558aa3abf7cb273fb439b9d8ac0bc7329da1b21558e4"
+    },
+    {
+      "suite": "test_ed_activity.py",
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_ed_activity.py"
+      ],
+      "exit_code": 0,
+      "tests": 33,
+      "elapsed_seconds": 0.978,
+      "log": "test_ed_activity-locked-runtime.log.gz",
+      "log_sha256": "c66d4ea3a28b8bd1a9464f92ffc5329c5b8f75700a31a4ec79f2bbee238a13a5",
+      "log_compression": "gzip",
+      "log_archive_sha256": "068ab737bde69a9fedc0b31737736636fd99449d72cb5c057558b3a10b8cf60c"
+    }
+  ],
+  "prior_attempt": "targeted-verification-v1.json",
+  "prior_attempt_sha256": "25e11f7b60ad4494275dce79b133d7c1f01f269b75e7cb2aa120eba121099655",
+  "runtime_preparation": "Integrator-provisioned repository-local .venv from unchanged uv.lock contracts and description groups, exported offline and locked and installed from hash-verified wheels.",
+  "uv_lock_sha256": "c05e9ad80aad3c3a2434558aebc28730f8c21ebbf09a6685dce420ded836429c",
+  "declared_profiles_executed": false,
+  "pinned_scanner_executed": false,
+  "hosted_checks_qualified": false,
+  "independent_review_completed": false,
+  "scientific_acceptance": false,
+  "authorises_release": false
+}

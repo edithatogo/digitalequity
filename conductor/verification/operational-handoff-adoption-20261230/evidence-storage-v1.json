@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "evidence_storage_verification",
+  "initial_staged_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 2,
+    "log": "staged-whitespace-attempt.log.gz",
+    "log_sha256": "cfeaf3592dccd1670edc643bd07ecc1edad7a5aaa45f9df912f3bba9f8c04bd6",
+    "log_compression": "gzip",
+    "log_archive_sha256": "dde09b9f2c9e4b4f922a5304bb29652a4ad11f2cdf48541561436b143a3e1825"
+  },
+  "resolution": "Store all verbatim test output as deterministic gzip to preserve emitted whitespace and every original byte without introducing whitespace errors into text source. Original stdout SHA-256 remains recorded separately from the archive SHA-256.",
+  "all_original_stdout_bytes_preserved": true
+}

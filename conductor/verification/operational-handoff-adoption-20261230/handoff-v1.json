@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "kind": "operational_handoff_adoption_candidate",
+  "date": "2026-12-30",
+  "work_package": "TRACK-15-PR-5",
+  "status": "held_local_composition_not_received",
+  "branch": "codex/track15-incoming-adoption-20261230",
+  "composition_parent": {
+    "revision": "54e0ef7b76ce74dc4757ed3fac5eae78904a727e",
+    "tree": "52a10d8c6b04bc5ecf9db8368b4e660b969a7f27"
+  },
+  "producer_identities": {
+    "accepted_science_main": {
+      "revision": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+      "tree": "5b0e2b09a2c763342261520b9107ec9cded8f0e0"
+    },
+    "automation_candidate": {
+      "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+      "tree": "1df10938c0e8381eb5e988ace039a994932e62ef"
+    },
+    "automation_science_reconciliation": {
+      "revision": "2a8687399fbeb7a7e140020b05871a2928fb999a",
+      "tree": "b1ef8df68148a94e0b580cd46283b88dddac80f3"
+    },
+    "preparation_pr337": {
+      "revision": "c42cfc8580d4231413ab0f0c144cb0c1e7514533",
+      "tree": "f3ef217799f5355f77e3f89f28e16c02d5bb68fb"
+    },
+    "source_pr338": {
+      "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+      "tree": "fc57f783099bde9861f821dc7a538511ecbab769"
+    },
+    "formatter_pr336": {
+      "revision": "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1",
+      "tree": "7e3d9afe786a7cd321b207d7554fca770b450939"
+    },
+    "formatter_code_freeze": {
+      "revision": "1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d",
+      "tree": "5f979ad4885e0814f8d41ebbadc80e62defd0b53"
+    }
+  },
+  "patch_paths": [
+    ".github/opengrep-reviewed-findings.json",
+    "tests/test_continuation_registry.py",
+    "tools/verify.py",
+    "conductor/verification/operational-handoff-adoption-20261230/"
+  ],
+  "source_forward": "source-forward.json",
+  "source_forward_sha256": "e84b573486579b448a0c35ae23350513b8f056b6f37f1fb3b99af39d56b58868",
+  "scope": [
+    "Update the two explicitly delegated adapter scan identities and the changed verification harness identity.",
+    "Declare the formatter in the complete existing tools census and its exact test suite in the existing continuation inventory.",
+    "Bind exactly nine current source paths through a successor preserving both owner handoffs and the original automation receipt.",
+    "Reconstruct the exact prior registry edition from received main in memory; do not require any unmerged producer commit in a future squash-only clone."
+  ],
+  "preservation": {
+    "original_automation_forward_sha256": "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213",
+    "ten_reviewed_findings_unchanged": true,
+    "findings_json_tail_sha256": "298d27f0a742a69695081659d65aa417b97a10bb7bbc4fc3d31ce05aaebb63b5",
+    "historical_receipts_unchanged": true,
+    "incoming_six_source_and_test_files_unchanged": true,
+    "workflows_and_shared_registers_unchanged": true,
+    "declared_tool_count_before": 134,
+    "declared_tool_count_after": 135
+  },
+  "verification": {
+    "initial_red": "registry-red.json",
+    "targeted_attempt": "targeted-verification-v1.json",
+    "squash_only_receipt_check": "squash-only-verification-v1.json",
+    "git_diff_check": "pass",
+    "final_runtime_retry": "targeted-runtime-retry-v1.json",
+    "targeted_unique_tests_passing": 271,
+    "targeted_suite_count": 6,
+    "full_declared_profiles_completed": false,
+    "pinned_scanner_completed": false,
+    "required_hosted_checks_completed": false
+  },
+  "receiving_gates": [
+    "Receive documentation/template PR337 through its own protected policy before executable formatter adoption.",
+    "Reconcile the incoming source and formatter to actual main and refresh exact-candidate evidence if bytes or receiving base change.",
+    "Complete the independent three-role review on the final source, formatter and operational integration; the preparation review is not that panel.",
+    "Run the declared automation and continuation profiles on the frozen candidate with source/unchanged and all suites executed.",
+    "Run the installed pinned standards scanner with privacy safeguards and all 135 tools; historical finding dispositions cannot absorb any new finding.",
+    "Satisfy every current required hosted check and use protected receiving without bypass.",
+    "Retain the original scheduled-run, controlled-publication and controller-commissioning holds under their existing policies."
+  ],
+  "authority": {
+    "protected_receiving": false,
+    "incoming_workstreams_accepted": false,
+    "source_admission": false,
+    "catalogue_registration": false,
+    "real_data_execution": false,
+    "scientific_acceptance": false,
+    "disclosure_release": false,
+    "publication": false,
+    "native_runtime_qualification": false,
+    "scheduled_acceptance": false,
+    "controlled_maintenance_publication": false,
+    "controller_commissioning": false
+  }
+}

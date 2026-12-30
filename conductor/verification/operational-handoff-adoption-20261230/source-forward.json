@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "status": "candidate_only_receiving_held",
+  "prior_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "preserved_receipts_sha256": {
+    "conductor/verification/automation-acceptance-20261230/source-forward.json": "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213",
+    "conductor/verification/data-recovery-20261230/operational-owner-handoff.json": "7d9ce7587d1740a75322f0f95c7f5c7096ea9bb04bc8b2bd3c8ebba250ea1445",
+    "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json": "ef5753602159a067e002612ed11c979e7b2756aa61c4ed041290925c589b5c53"
+  },
+  "prior_registry_edition": {
+    "base_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "base_sha256": "30a3340ae288576b55413ad23cdbefbaf057bf9915f58f9905f0a703f72c56df",
+    "edits": [
+      [
+        1443,
+        1443,
+        "        # This scoped operational increment preserves the original live map\n        # and receipts. Verify both editions before extending its three inputs.\n        path = BASE / \"verification/automation-acceptance-20261230/source-forward.json\"\n        self.assertTrue(path.is_file() and not path.is_symlink())\n        forward = json.loads(path.read_bytes())\n        self.assertEqual(forward[\"schema_version\"], 1)\n        self.assertEqual(forward[\"work_package\"], \"TRACK-15-PR-5\")\n        revision = \"0c3127c9e2ddecdb085865cce50257f5ceda0393\"\n        self.assertEqual(forward[\"prior_revision\"], revision)\n        self.check_current_files(BASE.parent, forward[\"preserved_receipts_sha256\"])\n        self.assertEqual(set(forward[\"preserved_receipts_sha256\"]), {\n            directory + \"implementation.json\", directory + \"track15-current-source.json\",\n        })\n        evolved = {\n            \"conductor/tracks/track_15_repository_standards_20261218/plan.md\",\n            \"tests/test_workflow_contracts.py\", \"tests/test_continuation_registry.py\",\n        }\n        paths = evolved | {\"docs/operational-acceptance.md\", \"docs/repository-maintenance.md\"}\n        self.assertEqual(set(forward[\"source_sha256\"]), paths)\n        for name, binding in forward[\"source_sha256\"].items():\n            self.assertEqual(set(binding), {\"prior\", \"current\"})\n            original = subprocess.check_output(\n                [\"git\", \"cat-file\", \"blob\", revision + \":\" + name], cwd=BASE.parent,\n                env={**os.environ, \"GIT_NO_LAZY_FETCH\": \"1\", \"GIT_NO_REPLACE_OBJECTS\": \"1\"},\n                stderr=subprocess.PIPE, timeout=15)\n            self.assertEqual(hashlib.sha256(original).hexdigest(), binding[\"prior\"])\n            self.check_current_files(BASE.parent, {name: binding[\"current\"]})\n            if name in evolved:\n                self.assertEqual(live[\"current_source_sha256\"][name], binding[\"prior\"])\n                live[\"current_source_sha256\"][name] = binding[\"current\"]\n        for name in (\"scientific_acceptance\", \"authorises_release\", \"controller_enabled\",\n                     \"scheduled_acceptance\"):\n            self.assertIs(forward[name], False)\n"
+      ],
+      [
+        2848,
+        2848,
+        "        operational = {\"docs/operational-acceptance.md\", \"docs/repository-maintenance.md\"}\n        transition = json.loads((BASE / \"verification/automation-acceptance-20261230/source-forward.json\").read_bytes())\n        for name in operational:\n            self.assertEqual(record[\"current_source_sha256\"][name],\n                             transition[\"source_sha256\"][name][\"prior\"])\n"
+      ],
+      [
+        2857,
+        2858,
+        "            if name != registry and name not in evolved | operational\n"
+      ]
+    ]
+  },
+  "source_sha256": {
+    ".github/opengrep-reviewed-findings.json": {
+      "prior": "3d22ab2fc076a9553af89eb850e1a23f820e5a6cc1ef9fb5973d530a7ccec950",
+      "current": "addbee63fea7bbbd10ddb34f85e8443c363b4f39e6610c21456d40aabe91cb6e"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+      "current": "f555343ba60e064526a0e61a7b7087491dae0ed05afe90f9f0d22c82351a38c6"
+    },
+    "tests/test_ed_activity.py": {
+      "prior": "f2efae72dea60049b8174f45f7b4adee855ee0c0fe295d3d338b5bf11c6eb195",
+      "current": "313e4728a99402f52e45dd964ba2d78b3b64f66b8dd70c338f82aca6b1ce31c7"
+    },
+    "tests/test_source_readiness.py": {
+      "prior": "44a7e6bd080ad67c7f7bf53464e023d5b04c22f7c60da14bce06f70e24091be6",
+      "current": "939e2baef5d1dd80233cfedc14aed7d7a77bc0dfa4591adfb59413840fab6a10"
+    },
+    "tests/test_study01_report.py": {
+      "prior": null,
+      "current": "ebe557c6cb2ee24dfe66e18dea3ac79cdfe03ab30e0f1a3b9e5a5d1af64e2d71"
+    },
+    "tools/acquire_descriptive_sources.py": {
+      "prior": "7599a0e61be0e45edff5e9ac5836c736bb4825b97999750ca165d9fd9b18de25",
+      "current": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909"
+    },
+    "tools/ed_activity.py": {
+      "prior": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7",
+      "current": "8a1dfc72517ca24a748eb62630214fbf2daaeb420e83141fec5f731141aa97b1"
+    },
+    "tools/study01_report.py": {
+      "prior": null,
+      "current": "37b106b243372a14bb45e97af78ad5b8ec1edd8295a4f17f4b64dfbf3adface1"
+    },
+    "tools/verify.py": {
+      "prior": "89ffabd065e25e584e7e30eb96d4416ef494cfd0c1250168699df80fcd19d92c",
+      "current": "2c77ae0f83a45cfcc0299a3eff8ac3cd7c5e48c5dd2b32c51662359d173f9a4b"
+    }
+  },
+  "declared_tool_count": 135,
+  "independent_review_completed": false,
+  "hosted_qualification": false,
+  "source_admission": false,
+  "scientific_acceptance": false,
+  "authorises_release": false,
+  "controller_enabled": false,
+  "scheduled_acceptance": false
+}

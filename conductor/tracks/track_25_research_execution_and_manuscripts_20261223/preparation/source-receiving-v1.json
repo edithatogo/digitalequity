@@ -1,0 +1,70 @@
+{
+  "schema": "digitalequity.research-source-receiving-observation.v1",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "owner_workstream": 5,
+  "producer_workstream": 1,
+  "status": "producer_candidate_metadata_observed_not_received",
+  "observed_producer_pr": "https://github.com/edithatogo/digitalequity/pull/338",
+  "observed_producer_revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+  "producer_artifacts": [
+    {
+      "path": "conductor/verification/data-recovery-20261230/downstream-handoff.json",
+      "git_blob": "342374c8a9e6cd5e9903bc75ea3aea4f510977bf"
+    },
+    {
+      "path": "conductor/verification/data-recovery-20261230/health-retained-recovery.json",
+      "git_blob": "03d36a3f5d5a39e50d74a3a3831a4e6c81d10968"
+    },
+    {
+      "path": "conductor/protocols/health-recovered-source-lock-20261230.json",
+      "git_blob": "44febd6c7a72d12d0d40f84f1e8ba52f7ca6ff4e"
+    }
+  ],
+  "accepted_support_manifest": {
+    "revision": "5475c0b72e49455b9db6bbeaf8736104b9cb5e78",
+    "path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-source-support.json",
+    "git_blob": "9fe885d4e2b76e82d396a5a2a6bdd0448e95d262"
+  },
+  "independent_metadata_comparisons": [
+    {
+      "source": "HPF76",
+      "archive_sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "terms_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+      "archive_bytes": 6906798,
+      "archive_hash_matches_accepted_manifest": true,
+      "terms_hash_matches_accepted_manifest": true,
+      "archive_size_matches_accepted_manifest": true
+    },
+    {
+      "source": "PHC19",
+      "archive_sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "terms_sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+      "archive_bytes": 7089403,
+      "archive_hash_matches_accepted_manifest": true,
+      "terms_hash_matches_accepted_manifest": true,
+      "archive_size_matches_accepted_manifest": true
+    }
+  ],
+  "what_changed": [
+    "The source owner reports the exact HPF76 and PHC19 archive and distinct terms copies recovered; their declared identities match the unchanged accepted Study 01 source manifest.",
+    "The producer also reports recovered SA3 SEIFA originals/terms, ADII 2025 report, historical outputs/producers and exact derivative readback. These are recovery/provenance observations, not new analyses."
+  ],
+  "what_was_not_done_here": [
+    "No original archive was fetched or analysed by workstream 5.",
+    "No source admission, independent raw-byte validation, catalogue registration or scientific acceptance is inferred from metadata comparisons.",
+    "The original protocol and archived failures remain unchanged."
+  ],
+  "remaining_requirements": [
+    "Re-read the source producer's final accepted revision, source/right decisions, independent review and protected receiving; PR338 was draft at observation.",
+    "The operational owner must adopt the source adapters' current-source bindings, and separately the formatter inventory/test handoff in PR336. Use one writer and a coherent receiving candidate; do not relax inventory checks.",
+    "Supply the approved external inventory 1.1.0, approved interpreter and admitted transport into trusted manual-main Actions, then perform canonical registration/readback as required by the existing workflow.",
+    "Review actual source cells, denominators, suppression and native supports; run the accepted Study01 analysis FNQ before national.",
+    "Keep all 36 original ADII dashboard assets missing. Accepted derivative context is not original-source closure, a qualified SA3 digital exposure, or permission to release.",
+    "Obtain study-specific scientific, combined-output disclosure, source-rights, institutional/community and publication decisions separately."
+  ],
+  "next_agent_instruction": "Use the recovered packet after its actual receiving/admission gates pass; do not repeat public-source acquisition merely because the earlier frozen preparation records cite missing originals.",
+  "full_study01_snapshot_executed": false,
+  "scientific_admission": false,
+  "publication_authorised": false
+}

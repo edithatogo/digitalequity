@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "author_agent": "/root/study01_manuscript",
+  "scope": "Author checks of manuscript preparation; not independent panel review",
+  "protocol_sha256_observed": "d3ca02b57361d2eeb7a8cb4bdfe40f8138d10693c1ae49c0fb6ea4e4e969a100",
+  "source_support_sha256_observed": "f085c69bf47385e124308eaf6bc5171f95106bc85eccc0a8d8b485874593b798",
+  "historical_protocol_files_edited": false,
+  "literature": [
+    {
+      "reference": "R1",
+      "pmid": "36935672",
+      "doi": "10.3389/fpubh.2023.1014302",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36935672/",
+      "access": "metadata_and_complete_abstract",
+      "claim_used": "Prior Australian SA3 psychiatry analysis by modality and disadvantage",
+      "limits": "No numerical results imported; no causal or accuracy-comparison claim"
+    },
+    {
+      "reference": "R2",
+      "pmid": "39825772",
+      "doi": "10.1177/00207640241311846",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39825772/",
+      "access": "metadata_and_complete_abstract",
+      "claim_used": "Prior national psychiatry analysis through 2022 using SA3 and deprivation",
+      "limits": "Different periods and definitions; numerical findings not reused"
+    },
+    {
+      "reference": "R3",
+      "pmid": "39688101",
+      "doi": "10.5694/mja2.52562",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39688101/",
+      "access": "metadata_and_complete_abstract",
+      "claim_used": "Prior SA3 GP bulk-billing and out-of-pocket-cost study",
+      "limits": "PLIDA analysis differs from public PHC19 totals"
+    },
+    {
+      "reference": "R4",
+      "pmid": "31518858",
+      "doi": "10.1016/j.ijmedinf.2019.103960",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31518858/",
+      "access": "metadata_and_complete_abstract",
+      "claim_used": "Regional household eHealth access associated with household, broadband and literacy characteristics",
+      "limits": "Association is not an effect; household support differs from area use",
+      "correction_before_freeze": "Journal volume verified as 131, not 132"
+    },
+    {
+      "reference": "R5",
+      "pmid": "17941714",
+      "doi": "10.1371/journal.pmed.0040296",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17941714/",
+      "pmcid": "PMC2020495",
+      "access": "metadata_abstract_and_complete_rights_eligible_pmc_body",
+      "body_characters": 12784,
+      "claim_used": "Reporting guidance rather than quality scoring; ecological adaptation needs explicit scope",
+      "query": "\"STROBE statement\"[Title] AND \"2007\"[Date - Publication]",
+      "hits": 8,
+      "records_read": 8,
+      "selection": "Original open-access PLoS Medicine statement; exclude duplicate journal publications and commentary"
+    },
+    {
+      "reference": "R6",
+      "pmid": "26440803",
+      "doi": "10.1371/journal.pmed.1001885",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26440803/",
+      "pmcid": "PMC4595218",
+      "access": "metadata_abstract_and_complete_rights_eligible_pmc_body",
+      "body_characters": 59525,
+      "body_offsets_read": [0, 40000],
+      "claim_used": "Transparent source definitions, selection, cleaning, linkage level and supporting-material access",
+      "query": "\"REporting of studies Conducted using Observational Routinely-collected health Data\"[Title]",
+      "hits": 4,
+      "records_read": 4,
+      "selection": "Original RECORD statement; exclude translation, development paper and pharmacoepidemiology extension"
+    }
+  ],
+  "registry_crosscheck": "../literature/crossref-doi-verification-20261230.json",
+  "journal_verification": "journal-options.md",
+  "academic_writing": {
+    "guidance": "Authentext academic module and core professional-precision rules",
+    "tool": "academic_writing_toolkit.review_paragraph_logic",
+    "scope": "Three introduction paragraphs: prior work, construct differences and contribution",
+    "reported_issue_count": 0,
+    "limits": "Deterministic writing assistance; no scientific acceptance or independent review"
+  },
+  "local_checks": {
+    "python_version": "3.15.1",
+    "shell_json_parse": "passed",
+    "expected_table_ids": ["T1", "T2", "T3", "T4", "T5", "T6"],
+    "figure_count": 3,
+    "null_default_cell": "passed",
+    "false_admission_and_publication_flags": "passed",
+    "protocol_digest_match": "passed",
+    "link_check": "Passed after sibling Crossref receipt was written: all relative Markdown targets exist. Root integrator must repeat for the final candidate."
+  },
+  "real_analysis_executed": false,
+  "real_data_loaded": false,
+  "external_outreach": false,
+  "journal_submission": false,
+  "publication_authorised": false
+}

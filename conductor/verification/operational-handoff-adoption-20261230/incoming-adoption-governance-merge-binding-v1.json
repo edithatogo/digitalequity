@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "kind": "scoped_governance_review_merge_binding",
+  "review_id": "incoming-adoption-governance-merge-binding-v1",
+  "reviewer_agent": "/root/review_governance",
+  "date": "2026-12-30",
+  "client_timezone": "Australia/Brisbane",
+  "disposition": "PASS",
+  "receiving_disposition": "HOLD",
+  "scope": "Byte-identity continuation of the completed frozen operational governance review across the named normal merge only. No review or acceptance of the other parent implementations or additional evidence content.",
+  "original_review": {
+    "path": "reviews/incoming-adoption-governance-v1.json",
+    "sha256": "c0939af3d65bbf8056d16c07a3fb0706e3eb11ee9a1804ee279c3f37ec924b27",
+    "commit": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+    "tree": "90aba0a73ac80253669a1643c2493eb4a1f8406a"
+  },
+  "merge": {
+    "commit": "b4a4c8b3a5ed7a114d6e30b7b5096efb93dcc739",
+    "tree": "054c26575ecd2573051aa7c1c6d301d2d7994387",
+    "parents": [
+      "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "a65d8fc59b6e31dfdc30c3e3cd0fd634936bc019"
+    ],
+    "other_parent_tree": "e9bb0fa3bde7af42c76c623445278cd96febab70",
+    "changed_paths_from_reviewed_parent": [
+      "M\tconductor/tracks/track_11_causal_health_economics_20261218/plan.md",
+      "M\tconductor/verification/automation-acceptance-20261230/README.md",
+      "A\tconductor/verification/automation-acceptance-20261230/conductor-status-receiving.json",
+      "A\tconductor/verification/automation-acceptance-20261230/hosted-manual-v1.json",
+      "A\tconductor/verification/automation-acceptance-20261230/incoming-operational-adoption-v1.json",
+      "A\tconductor/verification/automation-acceptance-20261230/privacy-epistemic-handoff-v1.json",
+      "A\tconductor/verification/automation-acceptance-20261230/privacy-epistemic-independent-review-v2.json",
+      "A\tconductor/verification/automation-acceptance-20261230/privacy-epistemic-native-v1.json",
+      "A\tconductor/verification/automation-acceptance-20261230/publication-invariants.json",
+      "A\tconductor/verification/automation-acceptance-20261230/receiving-base-regression.json",
+      "A\tconductor/verification/automation-acceptance-20261230/standards-original-failed-receipt.json",
+      "A\tconductor/verification/automation-acceptance-20261230/upstream-receiving-policy.json",
+      "A\tconductor/verification/automation-acceptance-20261230/workspace-recovery.json",
+      "M\tconductor/verification/scientific-readiness-20261230/README.md",
+      "M\tconductor/verification/scientific-readiness-20261230/execution.json",
+      "A\tconductor/verification/scientific-readiness-20261230/receiving.json"
+    ]
+  },
+  "identity_verification": {
+    "three_operational_paths_unchanged": true,
+    "original_evidence_directory_complete_and_unchanged": true,
+    "original_evidence_files": 18,
+    "matching_paths": [
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "sha256": "addbee63fea7bbbd10ddb34f85e8443c363b4f39e6610c21456d40aabe91cb6e",
+        "bytes": 25178,
+        "git_mode_type_blob": "100644 blob f0e8feddc9d19aac3da5a1791e88605697543d05"
+      },
+      {
+        "path": "tests/test_continuation_registry.py",
+        "sha256": "f555343ba60e064526a0e61a7b7087491dae0ed05afe90f9f0d22c82351a38c6",
+        "bytes": 232193,
+        "git_mode_type_blob": "100644 blob 0d7643eec1243ba43f185ccb16b842de3ab14ec9"
+      },
+      {
+        "path": "tools/verify.py",
+        "sha256": "2c77ae0f83a45cfcc0299a3eff8ac3cd7c5e48c5dd2b32c51662359d173f9a4b",
+        "bytes": 26803,
+        "git_mode_type_blob": "100644 blob 046c3a4cd14bc1ee531f706ac533754989f9f98d"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/evidence-storage-v1.json",
+        "sha256": "ca4ca9f79d2acf9ea52719a0b47122ddd09c34639b89cdc584af6e2f366032a7",
+        "bytes": 777,
+        "git_mode_type_blob": "100644 blob e5ef3bcf7f8dbc8e8cf646fc419cf5045130dac1"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/handoff-v1.json",
+        "sha256": "4c7e500542eeb05fa675005b61df35fb4ba27e6e8c923ef5ceccbfa811fd7ac7",
+        "bytes": 4816,
+        "git_mode_type_blob": "100644 blob 36cf8850c3c9324e0ffd48f30d431fb31d1081cd"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/registry-red.json",
+        "sha256": "74a3198c55680028a946f5739d3d24f81d40fe5d0219822ef455489d4319d03c",
+        "bytes": 1441,
+        "git_mode_type_blob": "100644 blob b45051705a3a867735843587652ee6ad4f4497c9"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/registry-red.log.gz",
+        "sha256": "9724c77fa57cf5326e4074a42b721a1c6db67456d98c09295d223291200d7876",
+        "bytes": 1236,
+        "git_mode_type_blob": "100644 blob ae8a1685321bb215185e659c452ddd97a0724934"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/source-forward.json",
+        "sha256": "e84b573486579b448a0c35ae23350513b8f056b6f37f1fb3b99af39d56b58868",
+        "bytes": 5888,
+        "git_mode_type_blob": "100644 blob c9b20c6446d494188607981b78ed75307f2ed866"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/squash-only-registry.log.gz",
+        "sha256": "640ed38b5c0367f4ee8f5c759d5b5259e44ae27a631212bed203ba4659029202",
+        "bytes": 2268,
+        "git_mode_type_blob": "100644 blob 8d13e68bd95981600de0c64e23969b07367d8982"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/squash-only-verification-v1.json",
+        "sha256": "df3e796d841873e67cc60da2c3f80b6ba13c1cbd778e85dc273eb68b1f17e55b",
+        "bytes": 2250,
+        "git_mode_type_blob": "100644 blob 6c71019bf7c7aee389fbcaa390be9eb27c2d8f6e"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/staged-whitespace-attempt.log.gz",
+        "sha256": "dde09b9f2c9e4b4f922a5304bb29652a4ad11f2cdf48541561436b143a3e1825",
+        "bytes": 379,
+        "git_mode_type_blob": "100644 blob 9d8f01c6cc6953120347751ec1e76e9e47fb6c92"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/targeted-runtime-retry-v1.json",
+        "sha256": "5d5aeadec6e572993da7f22f4610289cd14618447a0746e28cab3e64cea4bf4e",
+        "bytes": 4768,
+        "git_mode_type_blob": "100644 blob fb42010ef1e428934782ea56c61ff5b36db951a3"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/targeted-verification-v1.json",
+        "sha256": "25e11f7b60ad4494275dce79b133d7c1f01f269b75e7cb2aa120eba121099655",
+        "bytes": 10628,
+        "git_mode_type_blob": "100644 blob 2833cacca6482960c8e8c771a750738181ee0e41"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_continuation_registry-green.log.gz",
+        "sha256": "919a2054420877a8bcb7a0c6a25996fd9cf6c6f980c1ef12f09890f9a1df90fd",
+        "bytes": 2267,
+        "git_mode_type_blob": "100644 blob 348d1b796c7b1d744e3d300fe2602a796327888e"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-dependency-failure.log.gz",
+        "sha256": "54a3377d168b7b05957f6796a85c82f081a38ac85a8786fcd47a656c73296ed1",
+        "bytes": 3067,
+        "git_mode_type_blob": "100644 blob 14d0e4953eaac95f679b7d5501cfe6c51f941c6d"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-locked-runtime.log.gz",
+        "sha256": "068ab737bde69a9fedc0b31737736636fd99449d72cb5c057558b3a10b8cf60c",
+        "bytes": 1225,
+        "git_mode_type_blob": "100644 blob 640882de5405421e9c8e1e626dd4a2598cd05765"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_source_readiness-green.log.gz",
+        "sha256": "917cb5d6b7fab7b2f56c64fd139e5fa5efb95a33c90dd6c6e7e6a85b9430d8a6",
+        "bytes": 1145,
+        "git_mode_type_blob": "100644 blob 3bf71c5d8abd522b6459da73a88e875c14248a14"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_study01_report-green.log.gz",
+        "sha256": "2403a216dbf5085163689deae25330426ed45be7d093a5be3b9365807fa17109",
+        "bytes": 275,
+        "git_mode_type_blob": "100644 blob ac919beddb00d1072bfec67e9e3e2d37fbc48a3f"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_verification_harness-dependency-failure.log.gz",
+        "sha256": "ef69c688ef31f40f1dbd3e5b69f686da794cdd2e848f2f9c845c5bcee9e65f94",
+        "bytes": 1042,
+        "git_mode_type_blob": "100644 blob df601b06c23876e599ba4d97f7a5fb921fea88f4"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_verification_harness-locked-runtime.log.gz",
+        "sha256": "63191f33a191f5276b7a558aa3abf7cb273fb439b9d8ac0bc7329da1b21558e4",
+        "bytes": 835,
+        "git_mode_type_blob": "100644 blob 6d29e14852181adb951abd35d255e21bb7c6fe8c"
+      },
+      {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_workflow_contracts-green.log.gz",
+        "sha256": "ab3b9eb9a8345e2f8d153921d96c7af2bd3694496d425b0914c1b56a71b706d7",
+        "bytes": 3249,
+        "git_mode_type_blob": "100644 blob 4056d63cbee8f59fc292a7c6d3b07bc765fdfc5d"
+      }
+    ],
+    "all_nine_successor_source_bindings_match": true,
+    "successor_source_bindings": [
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "sha256": "addbee63fea7bbbd10ddb34f85e8443c363b4f39e6610c21456d40aabe91cb6e"
+      },
+      {
+        "path": "tests/test_continuation_registry.py",
+        "sha256": "f555343ba60e064526a0e61a7b7087491dae0ed05afe90f9f0d22c82351a38c6"
+      },
+      {
+        "path": "tests/test_ed_activity.py",
+        "sha256": "313e4728a99402f52e45dd964ba2d78b3b64f66b8dd70c338f82aca6b1ce31c7"
+      },
+      {
+        "path": "tests/test_source_readiness.py",
+        "sha256": "939e2baef5d1dd80233cfedc14aed7d7a77bc0dfa4591adfb59413840fab6a10"
+      },
+      {
+        "path": "tests/test_study01_report.py",
+        "sha256": "ebe557c6cb2ee24dfe66e18dea3ac79cdfe03ab30e0f1a3b9e5a5d1af64e2d71"
+      },
+      {
+        "path": "tools/acquire_descriptive_sources.py",
+        "sha256": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909"
+      },
+      {
+        "path": "tools/ed_activity.py",
+        "sha256": "8a1dfc72517ca24a748eb62630214fbf2daaeb420e83141fec5f731141aa97b1"
+      },
+      {
+        "path": "tools/study01_report.py",
+        "sha256": "37b106b243372a14bb45e97af78ad5b8ec1edd8295a4f17f4b64dfbf3adface1"
+      },
+      {
+        "path": "tools/verify.py",
+        "sha256": "2c77ae0f83a45cfcc0299a3eff8ac3cd7c5e48c5dd2b32c51662359d173f9a4b"
+      }
+    ],
+    "controller_enabled": false,
+    "all_original_authority_flags_false": {
+      "protected_receiving": false,
+      "incoming_workstreams_accepted": false,
+      "source_admission": false,
+      "catalogue_registration": false,
+      "real_data_execution": false,
+      "scientific_acceptance": false,
+      "disclosure_release": false,
+      "publication": false,
+      "native_runtime_qualification": false,
+      "scheduled_acceptance": false,
+      "controlled_maintenance_publication": false,
+      "controller_commissioning": false
+    }
+  },
+  "conclusion": "The scoped source-governance PASS for 67051127 remains applicable to the unchanged three operational paths and original 18 evidence files at b4a4c8b3. The complete merged candidate retains separate implementation, full-profile/scanner, panel reconciliation, hosted checks, prerequisite receiving and protected merge requirements.",
+  "limits": [
+    "This binding proves content/mode identities; it does not establish acceptance or correctness of preparation, source-intake, formatter or other-parent changes.",
+    "The frozen receipt gates remain false and are preserved as historical evidence; later operational outcomes require their own exact receipts.",
+    "No current GitHub protection/check/merge state was queried or changed by this binding."
+  ],
+  "actions": {
+    "source_edits": false,
+    "github_writes": false,
+    "tests_executed": false,
+    "scanner_executed": false,
+    "broader_workstream_acceptance": false
+  }
+}

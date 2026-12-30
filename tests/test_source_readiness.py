@@ -201,6 +201,165 @@ class SourceReadinessTests(unittest.TestCase):
                 self.assertIn("--source-lock", result.stdout)
 
 
+class ExactAcquisitionCacheTests(unittest.TestCase):
+    """Interrupted acquisition and retained recovery preserve the exact lock."""
+
+    def setUp(self):
+        self.work = tempfile.TemporaryDirectory()
+        self.addCleanup(self.work.cleanup)
+        self.root = Path(self.work.name)
+        self.cache = self.root / "cache"
+        self.output = self.root / "output"
+        self.bodies = {"source": b"known source\n", "terms": b"synthetic terms\n"}
+        self.lock = {"schema_version": "1.0.0", "sources": [
+            {"id": name, "path": name + ".txt", "bytes": len(raw),
+             "sha256": hashlib.sha256(raw).hexdigest(),
+             "url": "https://www.abs.gov.au/" + name,
+             "attribution": "Synthetic fixture", "reference_period": "2024",
+             "native_support": "invented support",
+             "rights": {"license": "synthetic", "local_research_use": "permitted",
+                        "redistribution": "not_assessed", "terms_source_id": "terms"}}
+            for name, raw in self.bodies.items()]}
+        self.lock_path = self.root / "lock.json"
+        self.lock_path.write_text(json.dumps(self.lock))
+
+    def response(self, name):
+        class Response(io.BytesIO):
+            status = 200
+
+            def geturl(self):
+                return "https://www.abs.gov.au/" + name
+
+        return Response(self.bodies[name])
+
+    def fill(self):
+        with patch("urllib.request.urlopen", side_effect=[self.response("source"),
+                                                           self.response("terms")]):
+            return acquire(self.lock_path, self.output, cache=self.cache)
+
+    def test_interrupted_packet_resumes_exact_bytes_and_preserves_failure(self):
+        from urllib.error import URLError
+
+        with patch("urllib.request.urlopen", side_effect=[self.response("source"),
+                                                           URLError("fixture interruption")]):
+            with self.assertRaises(URLError):
+                acquire(self.lock_path, self.output, cache=self.cache)
+        self.assertFalse(self.output.exists())
+        failed, = self.cache.glob("attempts/*/receipt.json")
+        failed_bytes = failed.read_bytes()
+        failure = json.loads(failed_bytes)
+        self.assertEqual(failure["status"], "failed")
+        self.assertEqual(failure["failed_source_id"], "terms")
+        self.assertFalse(failure["analysis_performed"])
+        self.assertFalse(failure["publication_authorised"])
+        with patch("urllib.request.urlopen", return_value=self.response("terms")) as fetch:
+            result = acquire(self.lock_path, self.output, cache=self.cache)
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(fetch.call_args.args[0].full_url, "https://www.abs.gov.au/terms")
+        self.assertEqual(failed.read_bytes(), failed_bytes)
+        self.assertEqual([r["retrieval"] for r in result["sources"]], ["cache", "publisher"])
+        self.assertEqual(len(list(self.cache.glob("attempts/*/receipt.json"))), 2)
+        self.assertEqual([r["redistribution"] for r in verify_sources(self.lock, self.output)],
+                         ["not_assessed", "not_assessed"])
+
+    def test_cache_only_has_no_network_and_preserves_original_objects(self):
+        self.fill()
+        before = {p.name: p.read_bytes() for p in (self.cache / "objects").iterdir()}
+        with patch("urllib.request.urlopen") as fetch:
+            result = acquire(self.lock_path, self.root / "offline", cache=self.cache, cache_only=True)
+        fetch.assert_not_called()
+        self.assertEqual(result["status"], "acquired_exact_bytes")
+        self.assertEqual([r["retrieval"] for r in result["sources"]], ["cache", "cache"])
+        for key in ("catalogue_registration", "scientific_admission_granted", "publication_authorised"):
+            self.assertFalse(result[key])
+        (self.output / "source.txt").write_bytes(b"consumer changed its own copy")
+        self.assertEqual(before, {p.name: p.read_bytes() for p in (self.cache / "objects").iterdir()})
+
+    def test_corrupt_cache_and_changed_lock_refuse_network(self):
+        self.fill()
+        original = self.cache / "objects" / self.lock["sources"][0]["sha256"]
+        original.write_bytes(b"changed")
+        with patch("urllib.request.urlopen") as fetch, self.assertRaisesRegex(ValueError, "cache"):
+            acquire(self.lock_path, self.root / "retry", cache=self.cache)
+        fetch.assert_not_called()
+        self.assertEqual(original.read_bytes(), b"changed")
+        self.assertFalse((self.root / "retry").exists())
+        self.lock_path.write_text(self.lock_path.read_text() + "\n")
+        with patch("urllib.request.urlopen") as fetch, self.assertRaisesRegex(ValueError, "lock"):
+            acquire(self.lock_path, self.root / "changed-lock", cache=self.cache)
+        fetch.assert_not_called()
+
+    def test_missing_cache_objects_terms_and_existing_output_fail_closed(self):
+        with patch("urllib.request.urlopen") as fetch, self.assertRaisesRegex(ValueError, "cache"):
+            acquire(self.lock_path, self.output, cache=self.cache, cache_only=True)
+        fetch.assert_not_called()
+        self.assertFalse(self.output.exists())
+        self.fill()
+        with patch("urllib.request.urlopen") as fetch, self.assertRaises(ValueError):
+            acquire(self.lock_path, self.output, cache=self.cache)
+        fetch.assert_not_called()
+        self.lock["sources"].pop()
+        self.lock_path.write_text(json.dumps(self.lock))
+        with patch("urllib.request.urlopen") as fetch, self.assertRaisesRegex(ValueError, "terms"):
+            acquire(self.lock_path, self.root / "no-terms", cache=self.root / "new-cache")
+        fetch.assert_not_called()
+        with self.assertRaisesRegex(ValueError, "cache"):
+            acquire(self.lock_path, self.root / "no-cache", cache_only=True)
+
+    def test_cache_symlinks_and_overlapping_paths_refused(self):
+        self.fill()
+        alias = self.root / "alias"
+        alias.symlink_to(self.cache, target_is_directory=True)
+        obj = self.cache / "objects" / self.lock["sources"][0]["sha256"]
+        saved = self.root / "saved"
+        obj.rename(saved)
+        obj.symlink_to(saved)
+        for cache in (alias, self.cache):
+            with patch("urllib.request.urlopen") as fetch, self.assertRaisesRegex(ValueError, "symlink"):
+                acquire(self.lock_path, self.root / "linked", cache=cache)
+            fetch.assert_not_called()
+        with self.assertRaises(ValueError):
+            acquire(self.lock_path, self.root / "overlap", cache=self.root / "overlap")
+
+    def retained(self):
+        retained = self.root / "retained"
+        retained.mkdir()
+        for source in self.lock["sources"]:
+            source["url"] = "https://www.aihw.gov.au/" + source["id"]
+            (retained / source["path"]).write_bytes(self.bodies[source["id"]])
+        self.lock_path.write_text(json.dumps(self.lock))
+        return retained
+
+    def test_retained_root_copies_exact_sources_without_network_or_promotion(self):
+        retained = self.retained()
+        before = {p.name: p.read_bytes() for p in retained.iterdir()}
+        with patch("urllib.request.urlopen") as fetch:
+            result = acquire(self.lock_path, self.output, retained_root=retained)
+        fetch.assert_not_called()
+        self.assertEqual(result["status"], "recovered_exact_bytes")
+        self.assertTrue(all(r["retrieval"] == "retained" for r in result["sources"]))
+        for key in ("analysis_performed", "catalogue_registration", "scientific_admission_granted",
+                    "publication_authorised"):
+            self.assertFalse(result[key])
+        self.assertEqual(before, {p.name: p.read_bytes() for p in retained.iterdir()})
+        self.assertEqual(verify_sources(self.lock, retained), verify_sources(self.lock, self.output))
+
+    def test_retained_root_missing_changed_or_symlinked_source_refused(self):
+        retained = self.retained()
+        source = retained / "source.txt"
+        for mode in ("missing", "changed", "symlink"):
+            if source.exists() or source.is_symlink():
+                source.unlink()
+            if mode == "changed":
+                source.write_bytes(b"changed")
+            elif mode == "symlink":
+                source.symlink_to(retained / "terms.txt")
+            with patch("urllib.request.urlopen") as fetch, self.assertRaises(ValueError):
+                acquire(self.lock_path, self.output, retained_root=retained)
+            fetch.assert_not_called()
+            self.assertFalse(self.output.exists())
+
+
 class ArchiveCoverageTests(unittest.TestCase):
     """Keep the dated archive inventory separate from analytical admission."""
 

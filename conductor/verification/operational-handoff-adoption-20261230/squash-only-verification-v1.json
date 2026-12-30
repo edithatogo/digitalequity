@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "squash_only_registry_verification",
+  "source_tree": "721381305dd95d7ed77d0be79a6e5a2340eea0ab",
+  "accepted_parent": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+  "synthetic_receiving_revision": "85d89463ef2355083e6f804acd32cabf9c1d99d1",
+  "received_tree_matches": true,
+  "unmerged_producer_commits_absent": {
+    "ab1e292e87ac8a53e2decec037144984f2a445c5": true,
+    "c42cfc8580d4231413ab0f0c144cb0c1e7514533": true,
+    "701e345e99f3654af7eb35cb6272da660f82f53b": true,
+    "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1": true
+  },
+  "method": "Fetch only accepted main ancestry into an empty temporary repository; archive the composed candidate tree and create a single local child commit. Run the unchanged explicit suite with all unmerged producer commits absent.",
+  "command": [
+    "/workspace/scratch/6fdfc58fecbe/repository-standards/.venv/bin/python",
+    "-I",
+    "-c",
+    "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+    "/tmp/de-operational-squash-check-i7bgqfif/checkout",
+    "test_continuation_registry.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 6.041,
+  "log": "squash-only-registry.log.gz",
+  "log_sha256": "28be5766c5d942c0c221cbabd6fea71d160184e512621e01c49cb143c92e6256",
+  "protected_receiving": false,
+  "scientific_acceptance": false,
+  "authorises_release": false,
+  "log_compression": "gzip",
+  "log_archive_sha256": "640ed38b5c0367f4ee8f5c759d5b5259e44ae27a631212bed203ba4659029202"
+}

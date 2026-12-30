@@ -1443,8 +1443,11 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertIs(live["authorises_release"], False)
         # This scoped operational increment preserves the original live map
         # and receipts. Verify both editions before extending its three inputs.
-        path = BASE / "verification/automation-acceptance-20261230/source-forward.json"
-        self.assertTrue(path.is_file() and not path.is_symlink())
+        predecessor = "conductor/verification/automation-acceptance-20261230/source-forward.json"
+        self.check_current_files(BASE.parent, {
+            predecessor: "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213",
+        })
+        path = BASE.parent / predecessor
         forward = json.loads(path.read_bytes())
         self.assertEqual(forward["schema_version"], 1)
         self.assertEqual(forward["work_package"], "TRACK-15-PR-5")
@@ -1460,6 +1463,21 @@ class PublicReceiptTests(unittest.TestCase):
         }
         paths = evolved | {"docs/operational-acceptance.md", "docs/repository-maintenance.md"}
         self.assertEqual(set(forward["source_sha256"]), paths)
+        path = BASE / "verification/operational-handoff-adoption-20261230/source-forward.json"
+        self.assertTrue(path.is_file() and not path.is_symlink())
+        successor = json.loads(path.read_bytes())
+        self.assertEqual(successor["schema_version"], 1)
+        self.assertEqual(successor["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(successor["prior_revision"], revision)
+        self.assertEqual(successor["preserved_receipts_sha256"], {
+            predecessor: "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213",
+            "conductor/verification/data-recovery-20261230/operational-owner-handoff.json":
+                "7d9ce7587d1740a75322f0f95c7f5c7096ea9bb04bc8b2bd3c8ebba250ea1445",
+            "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json":
+                "ef5753602159a067e002612ed11c979e7b2756aa61c4ed041290925c589b5c53",
+        })
+        self.check_current_files(BASE.parent, successor["preserved_receipts_sha256"])
+        registry = "tests/test_continuation_registry.py"
         for name, binding in forward["source_sha256"].items():
             self.assertEqual(set(binding), {"prior", "current"})
             original = subprocess.check_output(
@@ -1467,13 +1485,62 @@ class PublicReceiptTests(unittest.TestCase):
                 env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1"},
                 stderr=subprocess.PIPE, timeout=15)
             self.assertEqual(hashlib.sha256(original).hexdigest(), binding["prior"])
-            self.check_current_files(BASE.parent, {name: binding["current"]})
+            if name == registry:
+                # Reconstruct this immutable intermediate edition from received main.
+                # A future squash-only clone need not retain the unmerged producer commit.
+                edition = successor["prior_registry_edition"]
+                self.assertEqual(edition["base_revision"], revision)
+                self.assertEqual(edition["base_sha256"], binding["prior"])
+                lines = original.splitlines(keepends=True)
+                end = len(lines)
+                for start, stop, replacement in reversed(edition["edits"]):
+                    self.assertTrue(0 <= start <= stop <= end)
+                    lines[start:stop] = [replacement.encode("utf-8")]
+                    end = start
+                self.assertEqual(hashlib.sha256(b"".join(lines)).hexdigest(), binding["current"])
+            else:
+                self.check_current_files(BASE.parent, {name: binding["current"]})
             if name in evolved:
                 self.assertEqual(live["current_source_sha256"][name], binding["prior"])
                 live["current_source_sha256"][name] = binding["current"]
         for name in ("scientific_acceptance", "authorises_release", "controller_enabled",
                      "scheduled_acceptance"):
             self.assertIs(forward[name], False)
+        source = json.loads((BASE / "verification/data-recovery-20261230/operational-owner-handoff.json").read_bytes())
+        formatter = json.loads((BASE / "tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json").read_bytes())
+        incoming = {row["path"]: row["candidate_sha256"] for row in source["sources"]}
+        incoming.update({row["path"]: row["sha256"] for row in source["tests"] + formatter["files"]})
+        self.assertEqual(set(incoming), {
+            "tools/acquire_descriptive_sources.py", "tools/ed_activity.py",
+            "tests/test_source_readiness.py", "tests/test_ed_activity.py",
+            "tools/study01_report.py", "tests/test_study01_report.py",
+        })
+        self.assertEqual(set(successor["source_sha256"]), set(incoming) | {
+            registry, "tools/verify.py", ".github/opengrep-reviewed-findings.json",
+        })
+        for name, binding in successor["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            if name in incoming:
+                self.assertEqual(binding["current"], incoming[name])
+            if name in {row["path"] for row in formatter["files"]}:
+                self.assertIsNone(binding["prior"])
+                self.assertEqual(subprocess.check_output(
+                    ["git", "ls-tree", "-z", revision, "--", name], cwd=BASE.parent,
+                    env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1"},
+                    stderr=subprocess.PIPE, timeout=15), b"")
+            elif name != registry:
+                read_historical_source(BASE.parent, name, binding["prior"], revision)
+            if name in live["current_source_sha256"]:
+                self.assertEqual(binding["prior"], live["current_source_sha256"][name])
+            self.check_current_files(BASE.parent, {name: binding["current"]})
+            live["current_source_sha256"][name] = binding["current"]
+        self.assertEqual(live["declared_tool_count"], 134)
+        self.assertEqual(successor["declared_tool_count"], 135)
+        live["declared_tool_count"] = successor["declared_tool_count"]
+        for name in ("independent_review_completed", "hosted_qualification", "source_admission",
+                     "scientific_acceptance", "authorises_release", "controller_enabled",
+                     "scheduled_acceptance"):
+            self.assertIs(successor[name], False)
         return live
 
     def check_squashed_edition(self, receipt, revision):
@@ -1740,6 +1807,7 @@ class PublicReceiptTests(unittest.TestCase):
             "conductor/verification/public-replay-20261226/actions.json",
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
+            "tests/test_study01_report.py", "tools/study01_report.py",
             "tests/test_study02_joint_barriers.py", "tools/study02_joint_barriers.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
@@ -1758,7 +1826,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/verify_ed_editions.py",
             "tools/verify_ed_layouts.py",
             "tests/test_ed_activity.py", "tests/test_verification_harness.py",
-            "tools/ed_activity.py",
+            "tools/ed_activity.py", "tools/acquire_descriptive_sources.py",
             "conductor/verification/track22-ed-files-20261226/decision.json",
             "conductor/verification/track22-ed-layouts-20261227/decision.json",
             "tools/verify_radio_editions.py",
@@ -2940,6 +3008,7 @@ class PublicReceiptTests(unittest.TestCase):
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
                      b'    "test_study01_support.py",\n'
+                     b'    "test_study01_report.py",\n'
                      b'    "test_study02_joint_barriers.py",\n'
                      b'    "test_study03_thresholds.py",\n'
                      b'    "test_python_wheels.py",\n'

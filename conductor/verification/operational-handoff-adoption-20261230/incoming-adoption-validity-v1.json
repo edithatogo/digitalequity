@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "independent_operational_adoption_validity_review",
+  "reviewer_task_id": "/root/review_validity",
+  "review_role": "methods_and_substantive_validity_acceptance_boundaries",
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "reviewed_at_utc": "2026-12-30T13:08:50Z",
+  "independent_of_implementation": true,
+  "disposition": "PASS",
+  "receiving_disposition": "HOLD",
+  "candidate": {
+    "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+    "tree": "90aba0a73ac80253669a1643c2493eb4a1f8406a",
+    "parent": "54e0ef7b76ce74dc4757ed3fac5eae78904a727e",
+    "repository": "edithatogo/digitalequity",
+    "workspace": "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+    "working_tree_clean_before_and_after": true
+  },
+  "scope": "Only the operational integration delta from 67051127^ to 67051127: three existing shared files and the new operational-handoff-adoption-20261230 evidence directory. Incoming producer implementations remain unchanged, and their admission and complete receiving review are outside this disposition.",
+  "reviewed_paths": [
+    {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "sha256": "addbee63fea7bbbd10ddb34f85e8443c363b4f39e6610c21456d40aabe91cb6e",
+      "git_blob": "f0e8feddc9d19aac3da5a1791e88605697543d05",
+      "bytes": 25178
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/evidence-storage-v1.json",
+      "sha256": "ca4ca9f79d2acf9ea52719a0b47122ddd09c34639b89cdc584af6e2f366032a7",
+      "git_blob": "e5ef3bcf7f8dbc8e8cf646fc419cf5045130dac1",
+      "bytes": 777
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/handoff-v1.json",
+      "sha256": "4c7e500542eeb05fa675005b61df35fb4ba27e6e8c923ef5ceccbfa811fd7ac7",
+      "git_blob": "36cf8850c3c9324e0ffd48f30d431fb31d1081cd",
+      "bytes": 4816
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/registry-red.json",
+      "sha256": "74a3198c55680028a946f5739d3d24f81d40fe5d0219822ef455489d4319d03c",
+      "git_blob": "b45051705a3a867735843587652ee6ad4f4497c9",
+      "bytes": 1441
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/registry-red.log.gz",
+      "sha256": "9724c77fa57cf5326e4074a42b721a1c6db67456d98c09295d223291200d7876",
+      "git_blob": "ae8a1685321bb215185e659c452ddd97a0724934",
+      "bytes": 1236
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/source-forward.json",
+      "sha256": "e84b573486579b448a0c35ae23350513b8f056b6f37f1fb3b99af39d56b58868",
+      "git_blob": "c9b20c6446d494188607981b78ed75307f2ed866",
+      "bytes": 5888
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/squash-only-registry.log.gz",
+      "sha256": "640ed38b5c0367f4ee8f5c759d5b5259e44ae27a631212bed203ba4659029202",
+      "git_blob": "8d13e68bd95981600de0c64e23969b07367d8982",
+      "bytes": 2268
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/squash-only-verification-v1.json",
+      "sha256": "df3e796d841873e67cc60da2c3f80b6ba13c1cbd778e85dc273eb68b1f17e55b",
+      "git_blob": "6c71019bf7c7aee389fbcaa390be9eb27c2d8f6e",
+      "bytes": 2250
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/staged-whitespace-attempt.log.gz",
+      "sha256": "dde09b9f2c9e4b4f922a5304bb29652a4ad11f2cdf48541561436b143a3e1825",
+      "git_blob": "9d8f01c6cc6953120347751ec1e76e9e47fb6c92",
+      "bytes": 379
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/targeted-runtime-retry-v1.json",
+      "sha256": "5d5aeadec6e572993da7f22f4610289cd14618447a0746e28cab3e64cea4bf4e",
+      "git_blob": "fb42010ef1e428934782ea56c61ff5b36db951a3",
+      "bytes": 4768
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/targeted-verification-v1.json",
+      "sha256": "25e11f7b60ad4494275dce79b133d7c1f01f269b75e7cb2aa120eba121099655",
+      "git_blob": "2833cacca6482960c8e8c771a750738181ee0e41",
+      "bytes": 10628
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_continuation_registry-green.log.gz",
+      "sha256": "919a2054420877a8bcb7a0c6a25996fd9cf6c6f980c1ef12f09890f9a1df90fd",
+      "git_blob": "348d1b796c7b1d744e3d300fe2602a796327888e",
+      "bytes": 2267
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-dependency-failure.log.gz",
+      "sha256": "54a3377d168b7b05957f6796a85c82f081a38ac85a8786fcd47a656c73296ed1",
+      "git_blob": "14d0e4953eaac95f679b7d5501cfe6c51f941c6d",
+      "bytes": 3067
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-locked-runtime.log.gz",
+      "sha256": "068ab737bde69a9fedc0b31737736636fd99449d72cb5c057558b3a10b8cf60c",
+      "git_blob": "640882de5405421e9c8e1e626dd4a2598cd05765",
+      "bytes": 1225
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_source_readiness-green.log.gz",
+      "sha256": "917cb5d6b7fab7b2f56c64fd139e5fa5efb95a33c90dd6c6e7e6a85b9430d8a6",
+      "git_blob": "3bf71c5d8abd522b6459da73a88e875c14248a14",
+      "bytes": 1145
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_study01_report-green.log.gz",
+      "sha256": "2403a216dbf5085163689deae25330426ed45be7d093a5be3b9365807fa17109",
+      "git_blob": "ac919beddb00d1072bfec67e9e3e2d37fbc48a3f",
+      "bytes": 275
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_verification_harness-dependency-failure.log.gz",
+      "sha256": "ef69c688ef31f40f1dbd3e5b69f686da794cdd2e848f2f9c845c5bcee9e65f94",
+      "git_blob": "df601b06c23876e599ba4d97f7a5fb921fea88f4",
+      "bytes": 1042
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_verification_harness-locked-runtime.log.gz",
+      "sha256": "63191f33a191f5276b7a558aa3abf7cb273fb439b9d8ac0bc7329da1b21558e4",
+      "git_blob": "6d29e14852181adb951abd35d255e21bb7c6fe8c",
+      "bytes": 835
+    },
+    {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_workflow_contracts-green.log.gz",
+      "sha256": "ab3b9eb9a8345e2f8d153921d96c7af2bd3694496d425b0914c1b56a71b706d7",
+      "git_blob": "4056d63cbee8f59fc292a7c6d3b07bc765fdfc5d",
+      "bytes": 3249
+    },
+    {
+      "path": "tests/test_continuation_registry.py",
+      "sha256": "f555343ba60e064526a0e61a7b7087491dae0ed05afe90f9f0d22c82351a38c6",
+      "git_blob": "0d7643eec1243ba43f185ccb16b842de3ab14ec9",
+      "bytes": 232193
+    },
+    {
+      "path": "tools/verify.py",
+      "sha256": "2c77ae0f83a45cfcc0299a3eff8ac3cd7c5e48c5dd2b32c51662359d173f9a4b",
+      "git_blob": "046c3a4cd14bc1ee531f706ac533754989f9f98d",
+      "bytes": 26803
+    }
+  ],
+  "material_findings": [],
+  "changes_required": [],
+  "conclusion": "The frozen patch correctly prepares exact source inventory, explicit formatter-suite adoption and bounded source-history forwarding. No material validity or acceptance-boundary defect was found in this scoped delta. PASS is not approval to receive the assembled producer workstreams or to skip outstanding profiles, scanner, hosted checks or admission decisions.",
+  "verified_properties": [
+    {
+      "id": "V1",
+      "property": "Exact scope and ownership",
+      "result": "PASS",
+      "evidence": "The parent diff has exactly 21 paths: .github/opengrep-reviewed-findings.json, tools/verify.py, tests/test_continuation_registry.py, and 18 new evidence files. There are no edits to incoming source adapters, formatter implementation, workflows, permissions, shared Conductor registers, scientific code, protocols, or prior evidence files."
+    },
+    {
+      "id": "V2",
+      "property": "Complete current source inventory",
+      "result": "PASS",
+      "evidence": "All 135 tracked regular Python files under tools have exactly one sorted current SHA-256 declaration. The two adapter identities and resulting tools/verify.py identity are updated; the formatter is added. The source_path, engine version, schema and ten native-finding dispositions are unchanged."
+    },
+    {
+      "id": "V3",
+      "property": "Finding preservation",
+      "result": "PASS",
+      "evidence": "The complete findings JSON tail is byte-identical to the parent, SHA-256 298d27f0a742a69695081659d65aa417b97a10bb7bbc4fc3d31ce05aaebb63b5. This does not establish that a new pinned scan will return only these ten findings."
+    },
+    {
+      "id": "V4",
+      "property": "Exact delegated identities",
+      "result": "PASS",
+      "evidence": "The successor binds exactly nine paths: the six incoming source/test files and the registry, inventory and harness. Both owner handoffs are pinned to their already reviewed exact bytes. Incoming current hashes must equal those handoffs; current checkout bytes must equal every current binding. Unknown additional paths fail the exact set assertions."
+    },
+    {
+      "id": "V5",
+      "property": "Preserved predecessor and bounded historical access",
+      "result": "PASS",
+      "evidence": "The first automation source-forward receipt remains byte-identical and is now explicitly pinned to b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213. Three ordered, non-overlapping line intervals reconstruct only its prior registry from accepted main 0c3127. The reconstructed bytes exactly equal the actual ab1e registry, SHA-256 f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02. Reconstructed code is hashed in memory, not executed. Current source checks never use this reconstruction as a fallback."
+    },
+    {
+      "id": "V6",
+      "property": "Prior identities and newly added paths",
+      "result": "PASS",
+      "evidence": "Every non-registry pre-existing path is checked at the fixed accepted base with its prior digest. The registry prior is chained to the preserved predecessor. Each new formatter path has prior=null and must be absent from the accepted base tree. Git history reads disable replacement objects and lazy fetching and have bounded timeouts."
+    },
+    {
+      "id": "V7",
+      "property": "Explicit suite adoption",
+      "result": "PASS",
+      "evidence": "tools/verify.py differs from its parent by exactly one line adding test_study01_report.py to CONTINUATION_TESTS. The resulting 95-name continuation enumeration has no duplicate. The corresponding exact harness-extension assertion and current harness hash are updated without broad discovery or new execution routes."
+    },
+    {
+      "id": "V8",
+      "property": "Unqualified authority remains refused",
+      "result": "PASS",
+      "evidence": "The successor requires independent_review_completed, hosted_qualification, source_admission, scientific_acceptance, authorises_release, controller_enabled and scheduled_acceptance to remain false. The handoff labels the composition as held and does not claim incoming-workstream, data, native, publication or commissioning acceptance."
+    },
+    {
+      "id": "V9",
+      "property": "Failed evidence remains failed",
+      "result": "PASS",
+      "evidence": "The pre-adoption registry log retains two tests with seven failed assertions. The first targeted run retains missing jsonschema and openpyxl failures. The retry references the original failed attempt digest and uses the same nine source hashes. The whitespace-check failure is also preserved; deterministic gzip retains every original output byte."
+    }
+  ],
+  "functional_evidence_review": {
+    "method": "Read the retained actual logs, verify compressed and uncompressed hashes, check terminal results and counts, compare repeated source bindings and the locked dependency file identity. No suite was rerun by this reviewer.",
+    "unique_targeted_tests_passing": 271,
+    "targeted_suite_count": 6,
+    "latest_suite_results": [
+      {
+        "suite": "test_continuation_registry.py",
+        "tests": 67,
+        "exit_code": 0,
+        "log": "test_continuation_registry-green.log.gz",
+        "stdout_sha256": "0021bbfab4647a3dd0a979f54f7eca8ad62254ef1ede2f266b8226b825f64ec3"
+      },
+      {
+        "suite": "test_workflow_contracts.py",
+        "tests": 104,
+        "exit_code": 0,
+        "log": "test_workflow_contracts-green.log.gz",
+        "stdout_sha256": "93a12d373d284de91b54f2ba7beb7af44dd940fb62c2479975e5787e2dcf11bb"
+      },
+      {
+        "suite": "test_verification_harness.py",
+        "tests": 26,
+        "exit_code": 0,
+        "log": "test_verification_harness-locked-runtime.log.gz",
+        "stdout_sha256": "bcfc0c4cb9e072ca966f2e94cbc35b12c492731e7c504793789f3c620e98dc49"
+      },
+      {
+        "suite": "test_study01_report.py",
+        "tests": 5,
+        "exit_code": 0,
+        "log": "test_study01_report-green.log.gz",
+        "stdout_sha256": "adda74068af0e723e4c7a7922635f4435faa51660ba4ba6ffab85307d06fe4e3"
+      },
+      {
+        "suite": "test_source_readiness.py",
+        "tests": 36,
+        "exit_code": 0,
+        "log": "test_source_readiness-green.log.gz",
+        "stdout_sha256": "b882230b14a28e0fb3e6bbf9fd18775c3f8516fd145b43af1e4106ef09aa55cb"
+      },
+      {
+        "suite": "test_ed_activity.py",
+        "tests": 33,
+        "exit_code": 0,
+        "log": "test_ed_activity-locked-runtime.log.gz",
+        "stdout_sha256": "c66d4ea3a28b8bd1a9464f92ffc5329c5b8f75700a31a4ec79f2bbee238a13a5"
+      }
+    ],
+    "first_attempt": {
+      "record": "targeted-verification-v1.json",
+      "sha256": "25e11f7b60ad4494275dce79b133d7c1f01f269b75e7cb2aa120eba121099655",
+      "status": "partial_targeted_pass_with_preserved_environment_failures",
+      "preserved_failures": [
+        "test_verification_harness.py: missing jsonschema; 26 tests, one error",
+        "test_ed_activity.py: missing openpyxl; 33 tests, 39 subtest errors"
+      ]
+    },
+    "retry": {
+      "record": "targeted-runtime-retry-v1.json",
+      "sha256": "5d5aeadec6e572993da7f22f4610289cd14618447a0746e28cab3e64cea4bf4e",
+      "same_source_hashes": true,
+      "prior_attempt_hash_verified": true,
+      "uv_lock_hash_verified": true,
+      "runtime_provisioning_claim_limit": "The unchanged lock identity and retained command/output evidence were checked. This review does not independently qualify the environment or native runtime."
+    },
+    "squash_only": {
+      "record": "squash-only-verification-v1.json",
+      "sha256": "df3e796d841873e67cc60da2c3f80b6ba13c1cbd778e85dc273eb68b1f17e55b",
+      "tests": 67,
+      "result": "PASS in retained log",
+      "tested_tree": "721381305dd95d7ed77d0be79a6e5a2340eea0ab",
+      "final_review_tree": "90aba0a73ac80253669a1643c2493eb4a1f8406a",
+      "relationship": "Direct tree comparison shows only additions/metadata changes and plaintext-to-gzip conversion inside operational-handoff-adoption-20261230. All executable, test, inventory and source-forward bytes match the final reviewed candidate. The receipt records absent unmerged producer commits; its temporary repository was not independently replayed by this reviewer."
+    },
+    "logs": [
+      {
+        "log": "registry-red.log.gz",
+        "archive_sha256": "9724c77fa57cf5326e4074a42b721a1c6db67456d98c09295d223291200d7876",
+        "stdout_sha256": "4e016595b7b614dc378e01df5e0eaf1d6c9ffe6307205fa6d428a5f3b356e5b7",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 1,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 2 tests in 1.844s",
+          "",
+          "FAILED (failures=7)"
+        ]
+      },
+      {
+        "log": "test_continuation_registry-green.log.gz",
+        "archive_sha256": "919a2054420877a8bcb7a0c6a25996fd9cf6c6f980c1ef12f09890f9a1df90fd",
+        "stdout_sha256": "0021bbfab4647a3dd0a979f54f7eca8ad62254ef1ede2f266b8226b825f64ec3",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 0,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 67 tests in 6.901s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "log": "test_workflow_contracts-green.log.gz",
+        "archive_sha256": "ab3b9eb9a8345e2f8d153921d96c7af2bd3694496d425b0914c1b56a71b706d7",
+        "stdout_sha256": "93a12d373d284de91b54f2ba7beb7af44dd940fb62c2479975e5787e2dcf11bb",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 0,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 104 tests in 5.175s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "log": "test_verification_harness-dependency-failure.log.gz",
+        "archive_sha256": "ef69c688ef31f40f1dbd3e5b69f686da794cdd2e848f2f9c845c5bcee9e65f94",
+        "stdout_sha256": "80d7d354bb80076d93b8d0b580ad4f9600de0435777c1ec34ec8f99dc6b38477",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 1,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 26 tests in 0.899s",
+          "",
+          "FAILED (errors=1)"
+        ]
+      },
+      {
+        "log": "test_study01_report-green.log.gz",
+        "archive_sha256": "2403a216dbf5085163689deae25330426ed45be7d093a5be3b9365807fa17109",
+        "stdout_sha256": "adda74068af0e723e4c7a7922635f4435faa51660ba4ba6ffab85307d06fe4e3",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 0,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 5 tests in 0.186s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "log": "test_source_readiness-green.log.gz",
+        "archive_sha256": "917cb5d6b7fab7b2f56c64fd139e5fa5efb95a33c90dd6c6e7e6a85b9430d8a6",
+        "stdout_sha256": "b882230b14a28e0fb3e6bbf9fd18775c3f8516fd145b43af1e4106ef09aa55cb",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 0,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 36 tests in 0.263s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "log": "test_ed_activity-dependency-failure.log.gz",
+        "archive_sha256": "54a3377d168b7b05957f6796a85c82f081a38ac85a8786fcd47a656c73296ed1",
+        "stdout_sha256": "e597c42f81da6541c4f15537e82ca2088bb84ff955568572d23ad55e41d7f9f9",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 1,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 33 tests in 0.413s",
+          "",
+          "FAILED (errors=39)"
+        ]
+      },
+      {
+        "log": "test_verification_harness-locked-runtime.log.gz",
+        "archive_sha256": "63191f33a191f5276b7a558aa3abf7cb273fb439b9d8ac0bc7329da1b21558e4",
+        "stdout_sha256": "bcfc0c4cb9e072ca966f2e94cbc35b12c492731e7c504793789f3c620e98dc49",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 0,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 26 tests in 0.750s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "log": "test_ed_activity-locked-runtime.log.gz",
+        "archive_sha256": "068ab737bde69a9fedc0b31737736636fd99449d72cb5c057558b3a10b8cf60c",
+        "stdout_sha256": "c66d4ea3a28b8bd1a9464f92ffc5329c5b8f75700a31a4ec79f2bbee238a13a5",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 0,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 33 tests in 0.864s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "log": "squash-only-registry.log.gz",
+        "archive_sha256": "640ed38b5c0367f4ee8f5c759d5b5259e44ae27a631212bed203ba4659029202",
+        "stdout_sha256": "28be5766c5d942c0c221cbabd6fea71d160184e512621e01c49cb143c92e6256",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 0,
+        "terminal_lines": [
+          "----------------------------------------------------------------------",
+          "Ran 67 tests in 5.869s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "log": "staged-whitespace-attempt.log.gz",
+        "archive_sha256": "dde09b9f2c9e4b4f922a5304bb29652a4ad11f2cdf48541561436b143a3e1825",
+        "stdout_sha256": "cfeaf3592dccd1670edc643bd07ecc1edad7a5aaa45f9df912f3bba9f8c04bd6",
+        "archive_and_stdout_hashes_verified": true,
+        "declared_exit_code": 2,
+        "terminal_lines": [
+          "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-dependency-failure.log:26: trailing whitespace.",
+          "+test_csv_header_period_width_and_suppression_fail_without_fallback (test_ed_activity.HistoricalNativeRowsTests.test_csv_header_period_width_and_suppression_fail_without_fallback) ... ",
+          "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-dependency-failure.log:53: trailing whitespace.",
+          "+test_dictionary_ordinals_names_and_original_definitions_all_matter (test_ed_activity.HistoricalNativeRowsTests.test_dictionary_ordinals_names_and_original_definitions_all_matter) ... "
+        ]
+      }
+    ],
+    "full_declared_profiles_completed": false,
+    "pinned_scanner_completed": false,
+    "required_hosted_checks_completed": false
+  },
+  "reviewer_checks": {
+    "source_check_record": "/workspace/scratch/6fdfc58fecbe/reviews/incoming-adoption-validity-source-checks-v1.json",
+    "source_check_record_sha256": "b2b9ef2f295c1d0e1e0c0d6387018f15810a2870bab1c73c63ec06880d2296f2",
+    "independent_static_checks_passed": [
+      "All 21 changed path hashes and Git blobs recorded.",
+      "All nine successor current bindings and all three preserved receipts match.",
+      "All 135 tools census entries match frozen Git bytes.",
+      "All ten dispositions preserved byte-for-byte.",
+      "Three historical edit intervals are ordered and bounded; reconstructed registry matches actual ab1e bytes.",
+      "The explicit harness delta is exactly one new suite and contains no duplicate.",
+      "All 11 gzip logs match both recorded archive and original-output digests.",
+      "All seven original plaintext logs available in the squash test tree round-trip byte-for-byte to final gzip logs.",
+      "Retry source map, prior-attempt digest and uv.lock digest match.",
+      "git diff --check 67051127^ 67051127 succeeds.",
+      "Frozen HEAD/tree and all reviewed working-tree file hashes remain unchanged; working tree remains clean."
+    ],
+    "software_suite_reruns": 0,
+    "data_acquisitions": 0,
+    "scientific_executions": 0,
+    "source_edits": 0,
+    "github_writes": 0,
+    "refusal_assessment": "Static control-flow review confirms exact set/digest and false-authority assertions. No vulnerability reproduction, exploit testing or source mutation was performed."
+  },
+  "holds_preserved": [
+    "Receive documentation/template PR337 through its own protected process before executable formatter receiving; reconcile to actual main.",
+    "Complete the required independent three-role review of the final assembled producer source, formatter and operational integration. This scoped review is one role for the operational delta only.",
+    "Run full declared automation and continuation profiles on the final frozen candidate, including source/unchanged and every required suite.",
+    "Run the installed pinned standards scan under existing privacy controls and the complete 135-file census; adjudicate any new or changed finding independently.",
+    "Inspect and satisfy all actual current hosted required checks and receive through repository protections.",
+    "Source admission, catalogue registration, real-data execution, native qualification, scientific acceptance, disclosure and publication remain separate owner/governance decisions.",
+    "This patch grants no original scheduled-run acceptance, controlled-publication acceptance or controller commissioning."
+  ],
+  "accepted_scope": "Operational patch qualification only; suitable to continue candidate integration and remaining gated verification.",
+  "protected_receiving_authorised_by_this_review": false
+}

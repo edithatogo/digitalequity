@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "kind": "independent_scoped_reproducibility_review",
+  "reviewer": "/root/incoming_reproducibility",
+  "reviewed_at_utc": "2026-12-30T13:12:47Z",
+  "local_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+  "candidate_tree": "90aba0a73ac80253669a1643c2493eb4a1f8406a",
+  "comparison_parent": "54e0ef7b76ce74dc4757ed3fac5eae78904a727e",
+  "disposition": "pass_for_scoped_operational_patch_receiving_hold",
+  "scope": {
+    "comparison": "67051127a4d8fda2913c05e25abb37e7a7e42abd^..67051127a4d8fda2913c05e25abb37e7a7e42abd",
+    "implementation_paths": [
+      ".github/opengrep-reviewed-findings.json",
+      "tools/verify.py",
+      "tests/test_continuation_registry.py"
+    ],
+    "new_evidence_directory": "conductor/verification/operational-handoff-adoption-20261230/",
+    "changed_paths": 21,
+    "new_evidence_paths": 18,
+    "incoming_source_and_formatter_authorship_reviewed": false,
+    "full_assembled_workstream_acceptance": false
+  },
+  "policy_read": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/index.md",
+    "conductor/tracks/track_15_repository_standards_20261218/index.md",
+    "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+    "docs/verification.md"
+  ],
+  "observations": [
+    {
+      "id": "inventory",
+      "status": "pass",
+      "detail": "All 135 unique declared Python tools match their frozen Git bytes and exactly exhaust the tracked tools/*.py census. Existing ten findings are unchanged as JSON objects and as the complete serialized findings tail. This is identity checking, not a pinned scanner run.",
+      "findings_tail_sha256": "298d27f0a742a69695081659d65aa417b97a10bb7bbc4fc3d31ce05aaebb63b5"
+    },
+    {
+      "id": "explicit_suite",
+      "status": "pass",
+      "detail": "The complete harness delta is one test_study01_report.py entry in CONTINUATION_TESTS. The tuple remains unique, with exactly one occurrence of this suite and no change to runner semantics."
+    },
+    {
+      "id": "history_and_successor",
+      "status": "pass",
+      "detail": "All nine exact current source bindings and all three preserved handoff hashes match. The original automation forward receipt remains unchanged. Three ordered nonoverlapping bounded line-edit intervals reconstruct the prior registry bytes from received baseline 0c3127c9e2ddecdb085865cce50257f5ceda0393; the reconstruction equals the original ab1e blob and SHA-256 f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02. The reconstruction is hashed, not executed. Current sources are checked separately."
+    },
+    {
+      "id": "logs",
+      "status": "pass",
+      "detail": "All eleven gzip archives match recorded archive hashes and decompress to the exact recorded stdout hashes. Six final passing suite logs contain 271 distinct test identities and 271 ok outcomes, with matching unittest totals. The earlier two-test seven-assertion failure, missing-jsonschema error, missing-openpyxl errors and staged whitespace failure remain retained."
+    },
+    {
+      "id": "squash_reproducibility",
+      "status": "pass_with_observation_limit",
+      "detail": "The retained squash-only receipt and hash-verified log record 67 tests passing without the four unmerged producer commits. I independently compared its source tree 721381305dd95d7ed77d0be79a6e5a2340eea0ab to the reviewed tree; every difference lies within the new evidence directory. I did not rerun that separate temporary repository."
+    },
+    {
+      "id": "independent_replay",
+      "status": "pass",
+      "detail": "I independently ran the explicit continuation-registry and verification-harness suites with repository-local CPython 3.15.1: 93 tests, zero failures, errors, skips or expected failures. Checkout status was clean and unchanged before and after. These repeat a subset of the 271, not 93 additional unique cases."
+    },
+    {
+      "id": "scope_and_whitespace",
+      "status": "pass",
+      "detail": "Exactly the three delegated implementation files and 18 new evidence files differ from the frozen parent. No incoming implementation, workflow, shared Conductor register or prior receipt changed. git diff --check passed."
+    }
+  ],
+  "final_targeted_suite_counts": {
+    "test_continuation_registry.py": 67,
+    "test_workflow_contracts.py": 104,
+    "test_verification_harness.py": 26,
+    "test_study01_report.py": 5,
+    "test_source_readiness.py": 36,
+    "test_ed_activity.py": 33
+  },
+  "original_targeted_unique_cases": 271,
+  "independent_replay": {
+    "receipt": "incoming-adoption-reproducibility-replay-v1.json",
+    "sha256": "24c18d70462cddbcb4b61b9905efbc946d1ad485b2217922cc66a901d705a52a",
+    "tests": 93,
+    "log": "incoming-adoption-reproducibility-replay-v1.log",
+    "log_sha256": "02cbf7f49e3b923834e2e38fdea3fb1d5513f255fcba32226f377e0779dc3002"
+  },
+  "reviewer_check_attempts": [
+    {
+      "check": "unique-log-case inventory",
+      "initial_exit_code": 1,
+      "initial_message": "AssertionError: ('test_source_readiness.py', 35, 36)",
+      "cause": "The reviewer regex initially required identity and result on one line. unittest emitted one test docstring on a separate line. Original log inspection confirmed its identity and passing result.",
+      "correction": "Count distinct anchored test identities and ok outcomes separately, and require both to equal each suite summary.",
+      "corrected_exit_code": 0,
+      "original_repository_test_failure": false
+    }
+  ],
+  "reviewed_records_sha256": {
+    "handoff-v1.json": "4c7e500542eeb05fa675005b61df35fb4ba27e6e8c923ef5ceccbfa811fd7ac7",
+    "source-forward.json": "e84b573486579b448a0c35ae23350513b8f056b6f37f1fb3b99af39d56b58868",
+    "targeted-verification-v1.json": "25e11f7b60ad4494275dce79b133d7c1f01f269b75e7cb2aa120eba121099655",
+    "targeted-runtime-retry-v1.json": "5d5aeadec6e572993da7f22f4610289cd14618447a0746e28cab3e64cea4bf4e",
+    "squash-only-verification-v1.json": "df3e796d841873e67cc60da2c3f80b6ba13c1cbd778e85dc273eb68b1f17e55b",
+    "registry-red.json": "74a3198c55680028a946f5739d3d24f81d40fe5d0219822ef455489d4319d03c",
+    "evidence-storage-v1.json": "ca4ca9f79d2acf9ea52719a0b47122ddd09c34639b89cdc584af6e2f366032a7"
+  },
+  "material_findings": [],
+  "required_changes": [],
+  "holds": [
+    "Documentation PR337 must receive through its own policy before executable formatter adoption; the receiving integrator must reconcile all incoming heads with actual main.",
+    "The separate source and formatter implementations require their own final frozen-candidate three-role panel; this review covers only the scoped operational adoption patch.",
+    "Full declared automation and continuation profiles, pinned standards scanning of all 135 tools and every applicable hosted check remain unqualified for this assembled candidate.",
+    "No source admission, catalogue registration, real-data execution, native runtime, scientific identification, disclosure or publication acceptance is granted.",
+    "Original scheduled acceptance, protected receiving and controller commissioning remain separate and uncompleted by this review."
+  ],
+  "actions": {
+    "repository_modified": false,
+    "dependencies_installed": false,
+    "github_reads_or_writes": false,
+    "real_data_acquisition_or_analysis": false,
+    "review_artifacts_written": true
+  }
+}

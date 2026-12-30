@@ -1,0 +1,839 @@
+{
+  "schema_version": 1,
+  "kind": "independent_agent_panel_review",
+  "review_id": "incoming-adoption-governance-v1",
+  "reviewer_agent": "/root/review_governance",
+  "role": "evidence_and_data_governance",
+  "date": "2026-12-30",
+  "client_timezone": "Australia/Brisbane",
+  "subject": {
+    "repository": "edithatogo/digitalequity",
+    "checkout": "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+    "commit": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+    "tree": "90aba0a73ac80253669a1643c2493eb4a1f8406a",
+    "parent": "54e0ef7b76ce74dc4757ed3fac5eae78904a727e",
+    "parent_tree": "52a10d8c6b04bc5ecf9db8368b4e660b969a7f27",
+    "reviewed_diff": "54e0ef7b76ce74dc4757ed3fac5eae78904a727e..67051127a4d8fda2913c05e25abb37e7a7e42abd",
+    "diff_sha256": "28ac3dcf9b680e276e2209874919b2d044746609bf85271f66263e858537b5b1",
+    "diff_representation": "git diff --no-color --no-ext-diff --no-textconv --binary --full-index --no-renames --src-prefix=a/ --dst-prefix=b/ --unified=3 PARENT COMMIT",
+    "path_manifest_sha256": "a3eb03d172552d47ca8ce2e092cb3f2ef5ec07f84503f7d46502e2c15bd196c8",
+    "path_manifest_representation": "UTF-8 JSON of path_manifest with sorted object keys and compact separators"
+  },
+  "disposition": "PASS",
+  "receiving_disposition": "HOLD",
+  "summary": "No governance defect found in the bounded operational adoption delta. Its three delegated paths bind incoming source identities and the explicit formatter suite while preserving earlier evidence and all external gates. This scoped review does not approve incoming implementations or protected receiving.",
+  "scope": {
+    "modified_shared_paths": [
+      ".github/opengrep-reviewed-findings.json",
+      "tests/test_continuation_registry.py",
+      "tools/verify.py"
+    ],
+    "added_evidence_files": 18,
+    "source_implementation_reviewed": false,
+    "formatter_implementation_reviewed": false,
+    "preparation_implementation_reviewed": false,
+    "other_workstreams_accepted": false,
+    "limited_to_frozen_diff": true
+  },
+  "path_manifest": [
+    {
+      "change": "M",
+      "path": ".github/opengrep-reviewed-findings.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "f0e8feddc9d19aac3da5a1791e88605697543d05",
+      "bytes": 25178,
+      "sha256": "addbee63fea7bbbd10ddb34f85e8443c363b4f39e6610c21456d40aabe91cb6e"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/evidence-storage-v1.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "e5ef3bcf7f8dbc8e8cf646fc419cf5045130dac1",
+      "bytes": 777,
+      "sha256": "ca4ca9f79d2acf9ea52719a0b47122ddd09c34639b89cdc584af6e2f366032a7"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/handoff-v1.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "36cf8850c3c9324e0ffd48f30d431fb31d1081cd",
+      "bytes": 4816,
+      "sha256": "4c7e500542eeb05fa675005b61df35fb4ba27e6e8c923ef5ceccbfa811fd7ac7"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/registry-red.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "b45051705a3a867735843587652ee6ad4f4497c9",
+      "bytes": 1441,
+      "sha256": "74a3198c55680028a946f5739d3d24f81d40fe5d0219822ef455489d4319d03c"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/registry-red.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "ae8a1685321bb215185e659c452ddd97a0724934",
+      "bytes": 1236,
+      "sha256": "9724c77fa57cf5326e4074a42b721a1c6db67456d98c09295d223291200d7876"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/source-forward.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "c9b20c6446d494188607981b78ed75307f2ed866",
+      "bytes": 5888,
+      "sha256": "e84b573486579b448a0c35ae23350513b8f056b6f37f1fb3b99af39d56b58868"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/squash-only-registry.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "8d13e68bd95981600de0c64e23969b07367d8982",
+      "bytes": 2268,
+      "sha256": "640ed38b5c0367f4ee8f5c759d5b5259e44ae27a631212bed203ba4659029202"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/squash-only-verification-v1.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "6c71019bf7c7aee389fbcaa390be9eb27c2d8f6e",
+      "bytes": 2250,
+      "sha256": "df3e796d841873e67cc60da2c3f80b6ba13c1cbd778e85dc273eb68b1f17e55b"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/staged-whitespace-attempt.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "9d8f01c6cc6953120347751ec1e76e9e47fb6c92",
+      "bytes": 379,
+      "sha256": "dde09b9f2c9e4b4f922a5304bb29652a4ad11f2cdf48541561436b143a3e1825"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/targeted-runtime-retry-v1.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "fb42010ef1e428934782ea56c61ff5b36db951a3",
+      "bytes": 4768,
+      "sha256": "5d5aeadec6e572993da7f22f4610289cd14618447a0746e28cab3e64cea4bf4e"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/targeted-verification-v1.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "2833cacca6482960c8e8c771a750738181ee0e41",
+      "bytes": 10628,
+      "sha256": "25e11f7b60ad4494275dce79b133d7c1f01f269b75e7cb2aa120eba121099655"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_continuation_registry-green.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "348d1b796c7b1d744e3d300fe2602a796327888e",
+      "bytes": 2267,
+      "sha256": "919a2054420877a8bcb7a0c6a25996fd9cf6c6f980c1ef12f09890f9a1df90fd"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-dependency-failure.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "14d0e4953eaac95f679b7d5501cfe6c51f941c6d",
+      "bytes": 3067,
+      "sha256": "54a3377d168b7b05957f6796a85c82f081a38ac85a8786fcd47a656c73296ed1"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-locked-runtime.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "640882de5405421e9c8e1e626dd4a2598cd05765",
+      "bytes": 1225,
+      "sha256": "068ab737bde69a9fedc0b31737736636fd99449d72cb5c057558b3a10b8cf60c"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_source_readiness-green.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "3bf71c5d8abd522b6459da73a88e875c14248a14",
+      "bytes": 1145,
+      "sha256": "917cb5d6b7fab7b2f56c64fd139e5fa5efb95a33c90dd6c6e7e6a85b9430d8a6"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_study01_report-green.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "ac919beddb00d1072bfec67e9e3e2d37fbc48a3f",
+      "bytes": 275,
+      "sha256": "2403a216dbf5085163689deae25330426ed45be7d093a5be3b9365807fa17109"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_verification_harness-dependency-failure.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "df601b06c23876e599ba4d97f7a5fb921fea88f4",
+      "bytes": 1042,
+      "sha256": "ef69c688ef31f40f1dbd3e5b69f686da794cdd2e848f2f9c845c5bcee9e65f94"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_verification_harness-locked-runtime.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "6d29e14852181adb951abd35d255e21bb7c6fe8c",
+      "bytes": 835,
+      "sha256": "63191f33a191f5276b7a558aa3abf7cb273fb439b9d8ac0bc7329da1b21558e4"
+    },
+    {
+      "change": "A",
+      "path": "conductor/verification/operational-handoff-adoption-20261230/test_workflow_contracts-green.log.gz",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "4056d63cbee8f59fc292a7c6d3b07bc765fdfc5d",
+      "bytes": 3249,
+      "sha256": "ab3b9eb9a8345e2f8d153921d96c7af2bd3694496d425b0914c1b56a71b706d7"
+    },
+    {
+      "change": "M",
+      "path": "tests/test_continuation_registry.py",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "0d7643eec1243ba43f185ccb16b842de3ab14ec9",
+      "bytes": 232193,
+      "sha256": "f555343ba60e064526a0e61a7b7087491dae0ed05afe90f9f0d22c82351a38c6"
+    },
+    {
+      "change": "M",
+      "path": "tools/verify.py",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "046c3a4cd14bc1ee531f706ac533754989f9f98d",
+      "bytes": 26803,
+      "sha256": "2c77ae0f83a45cfcc0299a3eff8ac3cd7c5e48c5dd2b32c51662359d173f9a4b"
+    }
+  ],
+  "ownership_assessment": {
+    "outcome": "PASS",
+    "source_delegation": {
+      "path": "conductor/verification/data-recovery-20261230/operational-owner-handoff.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "9439904ec6d6a572044a9a4886968d849b22c407",
+      "bytes": 3544,
+      "sha256": "7d9ce7587d1740a75322f0f95c7f5c7096ea9bb04bc8b2bd3c8ebba250ea1445"
+    },
+    "source_schema": "1.0.0",
+    "source_receiving_owner": "Workstream 2 / Track15 operational owner and single shared receiving integrator",
+    "formatter_delegation": {
+      "path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "34419b4cca362401343275db96322d52634de590",
+      "bytes": 2642,
+      "sha256": "ef5753602159a067e002612ed11c979e7b2756aa61c4ed041290925c589b5c53"
+    },
+    "formatter_schema": "digitalequity.study01-formatter-receiving.v1",
+    "formatter_receiving_owner": "workstream 2 / single receiving integrator",
+    "conclusion": "Source and formatter owners explicitly delegate their inventory, suite and forward-binding integration to Workstream 2 / the single operational integrator. Only the three delegated operational paths and its new evidence directory change. Six incoming source/test files and shared Conductor registers remain unchanged.",
+    "one_writer_boundary_preserved": true,
+    "new_scanner_or_engine": false,
+    "producer_commit_tree_identities_verified": {
+      "accepted_science_main": {
+        "revision": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+        "tree": "5b0e2b09a2c763342261520b9107ec9cded8f0e0"
+      },
+      "automation_candidate": {
+        "revision": "ab1e292e87ac8a53e2decec037144984f2a445c5",
+        "tree": "1df10938c0e8381eb5e988ace039a994932e62ef"
+      },
+      "automation_science_reconciliation": {
+        "revision": "2a8687399fbeb7a7e140020b05871a2928fb999a",
+        "tree": "b1ef8df68148a94e0b580cd46283b88dddac80f3"
+      },
+      "preparation_pr337": {
+        "revision": "c42cfc8580d4231413ab0f0c144cb0c1e7514533",
+        "tree": "f3ef217799f5355f77e3f89f28e16c02d5bb68fb"
+      },
+      "source_pr338": {
+        "revision": "701e345e99f3654af7eb35cb6272da660f82f53b",
+        "tree": "fc57f783099bde9861f821dc7a538511ecbab769"
+      },
+      "formatter_pr336": {
+        "revision": "80e18100b23c0b1aa88bc6c67ae56bfff0e9bda1",
+        "tree": "7e3d9afe786a7cd321b207d7554fca770b450939"
+      },
+      "formatter_code_freeze": {
+        "revision": "1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d",
+        "tree": "5f979ad4885e0814f8d41ebbadc80e62defd0b53"
+      }
+    }
+  },
+  "inventory_assessment": {
+    "outcome": "PASS",
+    "before": {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "revision": "54e0ef7b76ce74dc4757ed3fac5eae78904a727e",
+      "git_blob": "2d39ae03a9a1f389d10503a5469c8c192873ebac",
+      "bytes": 25041,
+      "sha256": "3d22ab2fc076a9553af89eb850e1a23f820e5a6cc1ef9fb5973d530a7ccec950"
+    },
+    "after": {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "f0e8feddc9d19aac3da5a1791e88605697543d05",
+      "bytes": 25178,
+      "sha256": "addbee63fea7bbbd10ddb34f85e8443c363b4f39e6610c21456d40aabe91cb6e"
+    },
+    "tools_before": 134,
+    "tools_after": 135,
+    "complete_tracked_python_census": true,
+    "all_135_source_hashes_match": true,
+    "added_paths": [
+      "tools/study01_report.py"
+    ],
+    "removed_paths": [],
+    "changed_existing_paths": [
+      "tools/acquire_descriptive_sources.py",
+      "tools/ed_activity.py",
+      "tools/verify.py"
+    ],
+    "unchanged_fields": [
+      "schema_version",
+      "engine_version",
+      "source_path",
+      "findings"
+    ],
+    "reviewed_findings_preserved": 10,
+    "findings_tail_byte_identical": true,
+    "findings_tail_sha256": "298d27f0a742a69695081659d65aa417b97a10bb7bbc4fc3d31ce05aaebb63b5",
+    "pinned_scanner_executed_by_this_review": false,
+    "current_scan_pass_inferred": false
+  },
+  "harness_assessment": {
+    "outcome": "PASS",
+    "only_driver_change": "Add test_study01_report.py once to the explicit CONTINUATION_TESTS tuple.",
+    "continuation_suites_before": 94,
+    "continuation_suites_after": 95,
+    "prior_suites_preserved_in_order": true,
+    "unrestricted_discovery_introduced": false,
+    "full_declared_profile_success_inferred": false
+  },
+  "successor_assessment": {
+    "outcome": "PASS",
+    "receipt": {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/source-forward.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "c9b20c6446d494188607981b78ed75307f2ed866",
+      "bytes": 5888,
+      "sha256": "e84b573486579b448a0c35ae23350513b8f056b6f37f1fb3b99af39d56b58868"
+    },
+    "exact_source_path_count": 9,
+    "current_bindings": {
+      ".github/opengrep-reviewed-findings.json": {
+        "prior": "3d22ab2fc076a9553af89eb850e1a23f820e5a6cc1ef9fb5973d530a7ccec950",
+        "current": "addbee63fea7bbbd10ddb34f85e8443c363b4f39e6610c21456d40aabe91cb6e"
+      },
+      "tests/test_continuation_registry.py": {
+        "prior": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+        "current": "f555343ba60e064526a0e61a7b7087491dae0ed05afe90f9f0d22c82351a38c6"
+      },
+      "tests/test_ed_activity.py": {
+        "prior": "f2efae72dea60049b8174f45f7b4adee855ee0c0fe295d3d338b5bf11c6eb195",
+        "current": "313e4728a99402f52e45dd964ba2d78b3b64f66b8dd70c338f82aca6b1ce31c7"
+      },
+      "tests/test_source_readiness.py": {
+        "prior": "44a7e6bd080ad67c7f7bf53464e023d5b04c22f7c60da14bce06f70e24091be6",
+        "current": "939e2baef5d1dd80233cfedc14aed7d7a77bc0dfa4591adfb59413840fab6a10"
+      },
+      "tests/test_study01_report.py": {
+        "prior": null,
+        "current": "ebe557c6cb2ee24dfe66e18dea3ac79cdfe03ab30e0f1a3b9e5a5d1af64e2d71"
+      },
+      "tools/acquire_descriptive_sources.py": {
+        "prior": "7599a0e61be0e45edff5e9ac5836c736bb4825b97999750ca165d9fd9b18de25",
+        "current": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909"
+      },
+      "tools/ed_activity.py": {
+        "prior": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7",
+        "current": "8a1dfc72517ca24a748eb62630214fbf2daaeb420e83141fec5f731141aa97b1"
+      },
+      "tools/study01_report.py": {
+        "prior": null,
+        "current": "37b106b243372a14bb45e97af78ad5b8ec1edd8295a4f17f4b64dfbf3adface1"
+      },
+      "tools/verify.py": {
+        "prior": "89ffabd065e25e584e7e30eb96d4416ef494cfd0c1250168699df80fcd19d92c",
+        "current": "2c77ae0f83a45cfcc0299a3eff8ac3cd7c5e48c5dd2b32c51662359d173f9a4b"
+      }
+    },
+    "all_current_hashes_match_frozen_source": true,
+    "incoming_six_hashes_match_owner_handoffs_and_parent": true,
+    "prior_hashes_and_formatter_absence_verified_at_received_baseline": true,
+    "preserved_receipts": [
+      {
+        "path": "conductor/verification/automation-acceptance-20261230/source-forward.json",
+        "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+        "git_blob": "9f7dde67465a5be7b0f6634d2afaa6b89efb61f6",
+        "bytes": 1726,
+        "sha256": "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213"
+      },
+      {
+        "path": "conductor/verification/data-recovery-20261230/operational-owner-handoff.json",
+        "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+        "git_blob": "9439904ec6d6a572044a9a4886968d849b22c407",
+        "bytes": 3544,
+        "sha256": "7d9ce7587d1740a75322f0f95c7f5c7096ea9bb04bc8b2bd3c8ebba250ea1445"
+      },
+      {
+        "path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json",
+        "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+        "git_blob": "34419b4cca362401343275db96322d52634de590",
+        "bytes": 2642,
+        "sha256": "ef5753602159a067e002612ed11c979e7b2756aa61c4ed041290925c589b5c53"
+      }
+    ],
+    "all_preserved_receipt_bytes_equal_parent": true,
+    "prior_registry_reconstruction": {
+      "base_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "base_sha256": "30a3340ae288576b55413ad23cdbefbaf057bf9915f58f9905f0a703f72c56df",
+      "edit_count": 3,
+      "restored_sha256": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+      "matches_parent_and_predecessor_edition": true,
+      "requires_unmerged_producer_object": false
+    },
+    "historical_checks_removed": false
+  },
+  "verification_evidence_assessment": {
+    "outcome": "PASS for evidence integrity and stated limits",
+    "method": "Read immutable Git blobs, compute hashes, decompress bounded committed logs in memory, compare original log objects, inspect receipts and changed code. No repository test or scanner was executed by this reviewer.",
+    "inspection_python": "3.15.1",
+    "original_red": {
+      "tests": 2,
+      "failed_assertions": 7,
+      "exit_code": 1,
+      "retained": true
+    },
+    "original_environment_failures": [
+      {
+        "suite": "test_verification_harness.py",
+        "tests": 26,
+        "errors": 1,
+        "cause": "jsonschema absent",
+        "retained": true
+      },
+      {
+        "suite": "test_ed_activity.py",
+        "tests": 33,
+        "errors": 39,
+        "cause": "openpyxl absent",
+        "retained": true
+      }
+    ],
+    "original_staged_whitespace_failure": {
+      "exit_code": 2,
+      "retained": true
+    },
+    "final_targeted_results": [
+      {
+        "suite": "test_continuation_registry.py",
+        "tests": 67,
+        "exit_code": 0,
+        "log": "test_continuation_registry-green.log.gz"
+      },
+      {
+        "suite": "test_workflow_contracts.py",
+        "tests": 104,
+        "exit_code": 0,
+        "log": "test_workflow_contracts-green.log.gz"
+      },
+      {
+        "suite": "test_verification_harness.py",
+        "tests": 26,
+        "exit_code": 0,
+        "log": "test_verification_harness-locked-runtime.log.gz"
+      },
+      {
+        "suite": "test_study01_report.py",
+        "tests": 5,
+        "exit_code": 0,
+        "log": "test_study01_report-green.log.gz"
+      },
+      {
+        "suite": "test_source_readiness.py",
+        "tests": 36,
+        "exit_code": 0,
+        "log": "test_source_readiness-green.log.gz"
+      },
+      {
+        "suite": "test_ed_activity.py",
+        "tests": 33,
+        "exit_code": 0,
+        "log": "test_ed_activity-locked-runtime.log.gz"
+      }
+    ],
+    "targeted_unique_tests": 271,
+    "targeted_suites": 6,
+    "targeted_source_hashes_match_final_nine_files": true,
+    "runtime_retry_binds_prior_attempt_and_unchanged_uv_lock": true,
+    "log_checks": [
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/registry-red.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/registry-red.log.gz",
+        "archive_sha256": "9724c77fa57cf5326e4074a42b721a1c6db67456d98c09295d223291200d7876",
+        "original_sha256": "4e016595b7b614dc378e01df5e0eaf1d6c9ffe6307205fa6d428a5f3b356e5b7",
+        "archive_bytes": 1236,
+        "original_bytes": 9760,
+        "exit_code": 1,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/targeted-verification-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_continuation_registry-green.log.gz",
+        "archive_sha256": "919a2054420877a8bcb7a0c6a25996fd9cf6c6f980c1ef12f09890f9a1df90fd",
+        "original_sha256": "0021bbfab4647a3dd0a979f54f7eca8ad62254ef1ede2f266b8226b825f64ec3",
+        "archive_bytes": 2267,
+        "original_bytes": 12363,
+        "exit_code": 0,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/targeted-verification-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_workflow_contracts-green.log.gz",
+        "archive_sha256": "ab3b9eb9a8345e2f8d153921d96c7af2bd3694496d425b0914c1b56a71b706d7",
+        "original_sha256": "93a12d373d284de91b54f2ba7beb7af44dd940fb62c2479975e5787e2dcf11bb",
+        "archive_bytes": 3249,
+        "original_bytes": 18968,
+        "exit_code": 0,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/targeted-verification-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_verification_harness-dependency-failure.log.gz",
+        "archive_sha256": "ef69c688ef31f40f1dbd3e5b69f686da794cdd2e848f2f9c845c5bcee9e65f94",
+        "original_sha256": "80d7d354bb80076d93b8d0b580ad4f9600de0435777c1ec34ec8f99dc6b38477",
+        "archive_bytes": 1042,
+        "original_bytes": 5026,
+        "exit_code": 1,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/targeted-verification-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_study01_report-green.log.gz",
+        "archive_sha256": "2403a216dbf5085163689deae25330426ed45be7d093a5be3b9365807fa17109",
+        "original_sha256": "adda74068af0e723e4c7a7922635f4435faa51660ba4ba6ffab85307d06fe4e3",
+        "archive_bytes": 275,
+        "original_bytes": 831,
+        "exit_code": 0,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/targeted-verification-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_source_readiness-green.log.gz",
+        "archive_sha256": "917cb5d6b7fab7b2f56c64fd139e5fa5efb95a33c90dd6c6e7e6a85b9430d8a6",
+        "original_sha256": "b882230b14a28e0fb3e6bbf9fd18775c3f8516fd145b43af1e4106ef09aa55cb",
+        "archive_bytes": 1145,
+        "original_bytes": 5835,
+        "exit_code": 0,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/targeted-verification-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-dependency-failure.log.gz",
+        "archive_sha256": "54a3377d168b7b05957f6796a85c82f081a38ac85a8786fcd47a656c73296ed1",
+        "original_sha256": "e597c42f81da6541c4f15537e82ca2088bb84ff955568572d23ad55e41d7f9f9",
+        "archive_bytes": 3067,
+        "original_bytes": 55747,
+        "exit_code": 1,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/targeted-runtime-retry-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_verification_harness-locked-runtime.log.gz",
+        "archive_sha256": "63191f33a191f5276b7a558aa3abf7cb273fb439b9d8ac0bc7329da1b21558e4",
+        "original_sha256": "bcfc0c4cb9e072ca966f2e94cbc35b12c492731e7c504793789f3c620e98dc49",
+        "archive_bytes": 835,
+        "original_bytes": 4357,
+        "exit_code": 0,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/targeted-runtime-retry-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/test_ed_activity-locked-runtime.log.gz",
+        "archive_sha256": "068ab737bde69a9fedc0b31737736636fd99449d72cb5c057558b3a10b8cf60c",
+        "original_sha256": "c66d4ea3a28b8bd1a9464f92ffc5329c5b8f75700a31a4ec79f2bbee238a13a5",
+        "archive_bytes": 1225,
+        "original_bytes": 5461,
+        "exit_code": 0,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/squash-only-verification-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/squash-only-registry.log.gz",
+        "archive_sha256": "640ed38b5c0367f4ee8f5c759d5b5259e44ae27a631212bed203ba4659029202",
+        "original_sha256": "28be5766c5d942c0c221cbabd6fea71d160184e512621e01c49cb143c92e6256",
+        "archive_bytes": 2268,
+        "original_bytes": 12363,
+        "exit_code": 0,
+        "digest_match": true
+      },
+      {
+        "receipt": "conductor/verification/operational-handoff-adoption-20261230/evidence-storage-v1.json",
+        "path": "conductor/verification/operational-handoff-adoption-20261230/staged-whitespace-attempt.log.gz",
+        "archive_sha256": "dde09b9f2c9e4b4f922a5304bb29652a4ad11f2cdf48541561436b143a3e1825",
+        "original_sha256": "cfeaf3592dccd1670edc643bd07ecc1edad7a5aaa45f9df912f3bba9f8c04bd6",
+        "archive_bytes": 379,
+        "original_bytes": 1242,
+        "exit_code": 2,
+        "digest_match": true
+      }
+    ],
+    "seven_precompression_log_objects_preserved_byte_for_byte": true,
+    "deterministic_gzip_timestamp": 0,
+    "squash_only_receipt": {
+      "record": {
+        "path": "conductor/verification/operational-handoff-adoption-20261230/squash-only-verification-v1.json",
+        "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+        "git_blob": "6c71019bf7c7aee389fbcaa390be9eb27c2d8f6e",
+        "bytes": 2250,
+        "sha256": "df3e796d841873e67cc60da2c3f80b6ba13c1cbd778e85dc273eb68b1f17e55b"
+      },
+      "checked_source_tree": "721381305dd95d7ed77d0be79a6e5a2340eea0ab",
+      "frozen_final_tree": "90aba0a73ac80253669a1643c2493eb4a1f8406a",
+      "all_nine_source_hashes_identical": true,
+      "tree_differences_confined_to_evidence_storage_and_receipts": true,
+      "reported_registry_tests": 67,
+      "reported_exit_code": 0,
+      "protected_receiving": false,
+      "limitation": "The test ran the intermediate source tree, not the final evidence-augmented commit. All nine reviewed source files match. Independent reproducibility and final receiving remain separate."
+    },
+    "full_profiles_scanner_and_hosted_qualification_claimed": false
+  },
+  "gate_assessment": {
+    "outcome": "PASS",
+    "operational_handoff": {
+      "path": "conductor/verification/operational-handoff-adoption-20261230/handoff-v1.json",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "36cf8850c3c9324e0ffd48f30d431fb31d1081cd",
+      "bytes": 4816,
+      "sha256": "4c7e500542eeb05fa675005b61df35fb4ba27e6e8c923ef5ceccbfa811fd7ac7"
+    },
+    "status": "held_local_composition_not_received",
+    "authority_fields": {
+      "protected_receiving": false,
+      "incoming_workstreams_accepted": false,
+      "source_admission": false,
+      "catalogue_registration": false,
+      "real_data_execution": false,
+      "scientific_acceptance": false,
+      "disclosure_release": false,
+      "publication": false,
+      "native_runtime_qualification": false,
+      "scheduled_acceptance": false,
+      "controlled_maintenance_publication": false,
+      "controller_commissioning": false
+    },
+    "all_authority_fields_false": true,
+    "successor_flags": {
+      "independent_review_completed": false,
+      "hosted_qualification": false,
+      "source_admission": false,
+      "scientific_acceptance": false,
+      "authorises_release": false,
+      "controller_enabled": false,
+      "scheduled_acceptance": false
+    },
+    "unchanged_control_records": [
+      {
+        "path": "conductor/cycle.json",
+        "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+        "git_blob": "07b66b984e31cd8d5ef5fd437084e74e067b5357",
+        "bytes": 755,
+        "sha256": "62081721ed6f850e76bc34d6f5f6daca40d014407bae6c19c5bcc64e7d68b302"
+      },
+      {
+        "path": "conductor/work-packages.json",
+        "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+        "git_blob": "bd188e51a12a561ff7f60a6f6cbcc3ceb6821b5c",
+        "bytes": 16746,
+        "sha256": "9c3d103ad9758e70f68bca4b89b8ffcea05975ba3e4c94e7ea21c524dc168d48"
+      },
+      {
+        "path": "conductor/dependencies.json",
+        "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+        "git_blob": "4409cfeecf84f02aca908b3d0816ebacc2452e82",
+        "bytes": 729,
+        "sha256": "0b6858f1efd832800022c795ef726f5dd9ac31de3ecb204e600682fb69ad01a5"
+      },
+      {
+        "path": ".github/repository-standards.json",
+        "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+        "git_blob": "c38476f5beb0beb757289c91dcc8c6402cff961f",
+        "bytes": 1838,
+        "sha256": "561de8bb76a1c3ad8257aab57d50ff8b057e53775b08dd166ee7e613bc7148df"
+      },
+      {
+        "path": ".github/operational-acceptance.json",
+        "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+        "git_blob": "51efc0efc40dd2053ce25b25bf47f31cbd6eac23",
+        "bytes": 3246,
+        "sha256": "b4ea9a57e45b0c2671406e8f95e656b28ab8be5d6bb504d967ff04bb00ee74ad"
+      }
+    ],
+    "controller_enabled": false,
+    "workflow_or_permissions_changes": false,
+    "new_source_data_science_publication_or_commissioning_authority": false,
+    "incoming_workstreams_remain_unreceived": true
+  },
+  "findings": [],
+  "remaining_receiving_prerequisites": [
+    "Receive preparation PR #337 through its own protected policy before executable formatter adoption. This review does not approve that workstream.",
+    "Reconcile source PR #338, formatter PR #336 and this operational increment to actual received main and final source bytes. Each incoming implementation retains its own qualification and independent panel.",
+    "The integrator reconciles this role with validity and reproducibility on the same frozen delta; this single role is not a complete panel.",
+    "Run declared automation and continuation profiles on the final candidate with every required suite executed and unchanged source identities.",
+    "Run the installed pinned standards scanner over all 135 tools with unchanged privacy/rule safeguards. No new finding may be absorbed into the ten historical dispositions.",
+    "Observe all current required hosted checks and protected receiving at the actual final head/base. Owner handoffs identify eleven required contexts; this review did not refresh live GitHub enforcement.",
+    "Keep original schedule, controlled maintenance publication, controller commissioning, source/terms/catalogue admission, empirical/scientific and publication gates open until their own evidence or governance decisions exist."
+  ],
+  "policy_citations": [
+    {
+      "path": "AGENTS.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "18791a9533e999f46f22fa1af67ea8f994524768",
+      "bytes": 2324,
+      "sha256": "2519d1b987d5a3e1431df156fad73e6f7191f170167be1df5e36f0956da88b77",
+      "lines": [
+        1,
+        21
+      ],
+      "meaning": "One integrator/writer, read-only review, explicit inventory, failure retention and exact receiving state."
+    },
+    {
+      "path": "AGENTS.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "18791a9533e999f46f22fa1af67ea8f994524768",
+      "bytes": 2324,
+      "sha256": "2519d1b987d5a3e1431df156fad73e6f7191f170167be1df5e36f0956da88b77",
+      "lines": [
+        23,
+        38
+      ],
+      "meaning": "Track15 harness ownership; privacy, source, scientific and publication boundaries."
+    },
+    {
+      "path": "conductor/workflow.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "54a4290c186299c27a154163417ea48332d150b6",
+      "bytes": 10790,
+      "sha256": "59f291d94776029e24ce0cee71aa811da1e0bafebd0e9921f48457ca6436d449",
+      "lines": [
+        58,
+        79
+      ],
+      "meaning": "Receive prerequisites before dependent scope; exact head/checks/review and no bypass."
+    },
+    {
+      "path": "conductor/workflow.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "54a4290c186299c27a154163417ea48332d150b6",
+      "bytes": 10790,
+      "sha256": "59f291d94776029e24ce0cee71aa811da1e0bafebd0e9921f48457ca6436d449",
+      "lines": [
+        81,
+        126
+      ],
+      "meaning": "Three independent roles review one frozen candidate; panel cannot override failed evidence or expand authority."
+    },
+    {
+      "path": "conductor/workflow.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "54a4290c186299c27a154163417ea48332d150b6",
+      "bytes": 10790,
+      "sha256": "59f291d94776029e24ce0cee71aa811da1e0bafebd0e9921f48457ca6436d449",
+      "lines": [
+        150,
+        196
+      ],
+      "meaning": "Source terms, disclosure and empirical qualification remain separate; preserve actual outcomes."
+    },
+    {
+      "path": "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "65470d2c0783f1611651e7d0068efb08f8816b12",
+      "bytes": 5994,
+      "sha256": "e058e3cde6d7f3ad8dea3b24837284c4650dc479efc0f5514e0695dc92ac28e9",
+      "lines": [
+        36,
+        59
+      ],
+      "meaning": "Explicit continuation inventory, read-only observation, single writer and separate scheduled/controller qualification."
+    },
+    {
+      "path": "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "65470d2c0783f1611651e7d0068efb08f8816b12",
+      "bytes": 5994,
+      "sha256": "e058e3cde6d7f3ad8dea3b24837284c4650dc479efc0f5514e0695dc92ac28e9",
+      "lines": [
+        100,
+        129
+      ],
+      "meaning": "Operational follow-through does not confer source, scientific, runtime or publication acceptance."
+    },
+    {
+      "path": "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "6621df7b17a359e00b68f72697aa2c1cf95c084b",
+      "bytes": 40322,
+      "sha256": "fdfdbbac1e3bac8218e8cc444d9d395cb27900224a81dfb6f4332ba5e0ca7d87",
+      "lines": [
+        103,
+        139
+      ],
+      "meaning": "PR5 remains active with separate cumulative acceptance gates."
+    },
+    {
+      "path": "docs/verification.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "f05c0043fe3dd70525bb9fad31250627fd57f233",
+      "bytes": 21175,
+      "sha256": "ddeedb796ffe6201fe1173610ad485c4cbe28d261d63f0dec408e70c2a141071",
+      "lines": [
+        44,
+        73
+      ],
+      "meaning": "Absent dependencies fail; profiles are explicit and evidence fresh/external."
+    },
+    {
+      "path": "docs/operational-acceptance.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "937e0748fb917a3dbf98f8b54de32a2bff81c940",
+      "bytes": 11564,
+      "sha256": "fa9fd9730dbae5d940f21767f57a4ccad2582d3f33ed3737dee0cc67f6fe1c81",
+      "lines": [
+        47,
+        95
+      ],
+      "meaning": "Only qualifying original scheduled runs supply schedule acceptance."
+    },
+    {
+      "path": "docs/operational-acceptance.md",
+      "revision": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+      "git_blob": "937e0748fb917a3dbf98f8b54de32a2bff81c940",
+      "bytes": 11564,
+      "sha256": "fa9fd9730dbae5d940f21767f57a4ccad2582d3f33ed3737dee0cc67f6fe1c81",
+      "lines": [
+        111,
+        136
+      ],
+      "meaning": "Controller readiness grants no activation; preserve disabled state, charged attempts and ownership."
+    }
+  ],
+  "checkout_observation": {
+    "head_at_review_start": "67051127a4d8fda2913c05e25abb37e7a7e42abd",
+    "head_at_report_write": "b4a4c8b3a5ed7a114d6e30b7b5096efb93dcc739",
+    "later_merge_reviewed_by_this_receipt": false,
+    "note": "The integrator advanced the checkout during review. Every reviewed byte above was read from immutable 67051127; a separate merge binding is required."
+  },
+  "actions": {
+    "repository_source_changed": false,
+    "github_writes": false,
+    "broad_execution": false,
+    "tests_executed": false,
+    "scanner_executed": false,
+    "read_only_diff_check_exit": 0,
+    "review_artifact_only": true,
+    "new_scientific_or_data_authority": false,
+    "check_waiver": false
+  }
+}

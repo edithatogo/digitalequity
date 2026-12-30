@@ -21,6 +21,216 @@ def read(rows, selection=None):
     return ed.selected(rows, "Mar-26", selection or {"123": "Example"})
 
 
+class HistoricalNativeRowsTests(unittest.TestCase):
+    # Independent literal oracle from the published dictionary, not adapter aliases.
+    headings = (
+        "Facility/HHS Code", "Facility/HHS Desc", "Last Month in QTR", "Triage Category",
+        "Number of Attendances", "Variation in the number of attendances (%)",
+        "Patients Seen within clinically recommended times (%)", "Median Waiting time to treatment (minutes)",
+        "Patients who did not wait for treatment (%)", "Patients admitted from the Emergency Department (%)",
+        "Admissions to hospital within 4 hours (%)", "Patients whose ED stay was within 4 hours (%)",
+        "Number of patients who left after treatment commenced",
+        "Percentage of patients who left after treatment commenced (%)",
+        "Number of patients who did not wait for treatment", "Median Wait Traffic Light",
+    )
+
+    @staticmethod
+    def workbook(rows):
+        from io import BytesIO
+        from openpyxl import Workbook
+
+        book = Workbook()
+        book.active.title = "Sheet1"
+        for row in rows:
+            book.active.append(row)
+        out = BytesIO()
+        book.save(out)
+        book.close()
+        return out.getvalue()
+
+    def definitions(self):
+        return [("_id", "column", "headings", "description")] + [
+            (i, i, name, "Fictional definition " + str(i)) for i, name in enumerate(self.headings, 1)]
+
+    @staticmethod
+    def csv_bytes(rows):
+        from io import StringIO
+        import csv
+
+        out = StringIO(newline="")
+        csv.writer(out).writerows(rows)
+        return out.getvalue().encode()
+
+    def checked(self, raw, edition="2023Q3", definitions=None):
+        import json
+        from unittest.mock import patch
+
+        definitions = self.definitions() if definitions is None else definitions
+        dictionary = self.workbook(definitions)
+        entry = {**ed.HISTORICAL_EDITIONS[edition], "bytes": len(raw), "sha256": ed.digest(raw)}
+        with (patch.dict(ed.HISTORICAL_EDITIONS, {edition: entry}),
+              patch.object(ed, "HISTORICAL_DICTIONARY", (len(dictionary), ed.digest(dictionary))),
+              patch.object(ed, "DEFINITIONS", ed.digest(json.dumps(self.definitions()[:6], separators=(",", ":")).encode())),
+              patch.object(ed, "verify_reference", side_effect=AssertionError("No current appendix for history"))):
+            return ed.historical_rows(raw, dictionary, edition=edition)
+
+    def shared_workbook(self, rows):
+        """Synthetic OOXML with literal shared strings in column C, like the declared edition."""
+        from io import BytesIO
+        from xml.etree import ElementTree as ET
+        from zipfile import ZipFile
+
+        ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+        result, strings = BytesIO(), ET.Element(ns + "sst")
+        with ZipFile(BytesIO(self.workbook(rows))) as source, ZipFile(result, "w") as dest:
+            for member in source.namelist():
+                raw = source.read(member)
+                if member == "[Content_Types].xml":
+                    raw = raw.replace(b"</Types>", b'<Override PartName="/xl/sharedStrings.xml" '
+                                      b'ContentType="application/vnd.openxmlformats-officedocument.'
+                                      b'spreadsheetml.sharedStrings+xml"/></Types>')
+                if member == "xl/worksheets/sheet1.xml":
+                    root = ET.fromstring(raw)
+                    for cell in root.iter(ns + "c"):
+                        address = cell.get("r")
+                        if address.startswith("C") and cell.get("t") == "inlineStr":
+                            value = cell.find(ns + "is/" + ns + "t").text
+                            cell.clear()
+                            cell.attrib.update(r=address, t="s")
+                            ET.SubElement(cell, ns + "v").text = str(len(strings))
+                            ET.SubElement(ET.SubElement(strings, ns + "si"), ns + "t").text = value
+                    raw = ET.tostring(root)
+                dest.writestr(member, raw)
+            dest.writestr("xl/sharedStrings.xml", ET.tostring(strings))
+        return result.getvalue()
+
+    def test_explicit_csv_editions_preserve_extra_column_and_native_identity(self):
+        for edition, period, start, end in (
+            ("2023Q3", "Sep-23", "2023-07-01", "2023-10-01"),
+            ("2023Q4", "Dec-23", "2023-10-01", "2024-01-01"),
+            ("2024Q1", "Mar-24", "2024-01-01", "2024-04-01"),
+        ):
+            row = ["00220", "Fictional historical unit", period, "ALL", "76", *([""] * 10), "Green"]
+            raw = self.csv_bytes([self.headings, row])
+            result = self.checked(raw, edition)
+            self.assertEqual(result["rows"], [{
+                "source_row": 2, "source_row_end": 2, "native_values": row,
+                "reporting_unit_code": "00220", "reporting_unit_name": row[1],
+                "period": edition, "triage_category": "ALL", "attendance_events": 76,
+            }])
+            self.assertEqual(result["source_sha256"], ed.digest(raw))
+            self.assertEqual(result["native_header"], list(self.headings))
+            self.assertEqual(result["period"], dict(literal=period, quarter=edition,
+                                                   start=start, end_exclusive=end))
+            for flag in ("source_admitted", "catalogue_registered", "scientific_accepted",
+                         "redistribution_authorised", "publication_authorised", "historical_identity_qualified"):
+                self.assertIs(result[flag], False)
+            self.assertIsNone(result["regional_aggregate"])
+            self.assertIsNone(result["resident_rate"])
+
+    def test_fixed_source_identities_match_the_unchanged_historical_failure_receipts(self):
+        from tools import verify_ed_layouts as layouts
+
+        old = {item["id"]: item for item in layouts.prior()}
+        for edition, spec in ed.HISTORICAL_EDITIONS.items():
+            self.assertEqual((spec["bytes"], spec["sha256"]),
+                             (old[edition]["observed_bytes"], old[edition]["observed_sha256"]))
+        self.assertEqual(ed.HISTORICAL_DICTIONARY,
+                         (old["dictionary"]["observed_bytes"], old["dictionary"]["observed_sha256"]))
+        self.assertEqual(ed.digest(",".join(self.headings).encode()),
+                         "d92241fee0daefce0e0295ed9f9de466d1f716f3fab1eeee80a2a0ba9977446f")
+
+    def test_unknown_edition_and_changed_source_or_dictionary_refused_before_parse(self):
+        from unittest.mock import patch
+
+        raw, definitions = b"source", b"dictionary"
+        entry = {**ed.HISTORICAL_EDITIONS["2023Q3"], "bytes": len(raw), "sha256": ed.digest(raw)}
+        with (patch.dict(ed.HISTORICAL_EDITIONS, {"2023Q3": entry}),
+              patch.object(ed, "HISTORICAL_DICTIONARY", (len(definitions), ed.digest(definitions))),
+              patch.object(ed, "dictionary", side_effect=AssertionError("No parsing on an identity failure"))):
+            for source, support, edition in (
+                (raw, definitions, "2025Q3"), (raw, definitions, "Sep-23"),
+                (raw + b" ", definitions, "2023Q3"), (b"Source", definitions, "2023Q3"),
+                (raw, definitions + b" ", "2023Q3"), (raw, b"Dictionary", "2023Q3"),
+            ):
+                with self.subTest(edition=edition), self.assertRaises(ValueError):
+                    ed.historical_rows(source, support, edition=edition)
+
+    def test_dictionary_ordinals_names_and_original_definitions_all_matter(self):
+        row = ["123", "Example", "Sep-23", "ALL", "9", *([""] * 11)]
+        raw = self.csv_bytes([self.headings, row])
+        for row_number, field, value in ((0, 1, "Column"), (7, 1, "7"), (7, 1, 8),
+                                         (16, 2, "Other"), (3, 3, "Changed reference period definition")):
+            definitions = [list(r) for r in self.definitions()]
+            definitions[row_number][field] = value
+            with self.subTest(row=row_number, field=field), self.assertRaises(ValueError):
+                self.checked(raw, definitions=definitions)
+
+    def test_csv_header_period_width_and_suppression_fail_without_fallback(self):
+        row = ["123", "Example", "Sep-23", "ALL", "9", *([""] * 11)]
+        renamed = list(self.headings)
+        renamed[3] = "Triage_Category"
+        for header in (renamed, self.headings[:15], self.headings + ("Extra",), self.headings[::-1]):
+            with self.subTest(header=header), self.assertRaises(ValueError):
+                self.checked(self.csv_bytes([header, row]))
+        for rows in ([], [row[:-1]], [row + [""]], [row, row]):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                self.checked(self.csv_bytes([self.headings, *rows]))
+        for column, value in (
+            (0, ""), (0, "123.0"), (1, ""), (2, "Sep-2023"), (2, "Dec-23"),
+            (3, "all"), (3, "6"), (4, "-"), (4, "n.p."), (4, "<5"), (4, ""),
+            (4, "1.0"), (4, "01"), (4, "-1"), (4, " 1"), (4, "１"), (4, "=1+2"),
+        ):
+            altered = row.copy()
+            altered[column] = value
+            with self.subTest(column=column, value=value), self.assertRaises(ValueError):
+                self.checked(self.csv_bytes([self.headings, altered]))
+
+    def test_csv_physical_line_locators_and_overlapping_units_are_preserved(self):
+        hospital = ["123", "Example", "Sep-23", "ALL", "9", *([""] * 10), "First\nSecond"]
+        state = ["99999", "Queensland", "Sep-23", "ALL", "100", *([""] * 11)]
+        result = self.checked(self.csv_bytes([self.headings, hospital, state]))
+        self.assertEqual([(row["source_row"], row["source_row_end"]) for row in result["rows"]], [(2, 3), (4, 4)])
+        self.assertEqual([row["attendance_events"] for row in result["rows"]], [9, 100])
+        self.assertEqual(result["rows"][0]["native_values"][-1], "First\nSecond")
+        self.assertIsNone(result["regional_aggregate"])
+        self.assertFalse(result["triage_completeness_qualified"])
+
+    def test_headerless_workbook_keeps_first_row_and_unqualified_native_columns(self):
+        first = [123, "Example", "DEC 2022", "ALL", 76, 1.25, *([None] * 8), "unqualified"]
+        second = [124, "Other native unit", "DEC 2022", 1, 0, *([None] * 10)]
+        raw = self.shared_workbook([first, second])
+        result = self.checked(raw, "2022Q4")
+        self.assertEqual(result["first_data_row"], 1)
+        self.assertIsNone(result["header_row"])
+        self.assertIsNone(result["native_header"])
+        self.assertEqual(result["source_sheet"], "Sheet1")
+        self.assertEqual(result["period"], dict(literal="DEC 2022", quarter="2022Q4",
+                                               start="2022-10-01", end_exclusive="2023-01-01"))
+        self.assertEqual([row["native_values"] for row in result["rows"]], [first, second])
+        self.assertEqual([row["source_row"] for row in result["rows"]], [1, 2])
+        self.assertEqual([row["attendance_events"] for row in result["rows"]], [76, 0])
+        self.assertEqual(result["rows"][1]["triage_category"], "1")
+        self.assertEqual(result["unqualified_column_ordinals"], list(range(6, 16)))
+
+    def test_workbook_rejects_header_formula_missing_types_and_nonliteral_period(self):
+        import datetime as dt
+
+        row = [123, "Example", "DEC 2022", "ALL", 76, *([None] * 10)]
+        with self.assertRaises(ValueError):
+            self.checked(self.workbook([row]), "2022Q4")  # Identical text stored inline is a different schema.
+        with self.assertRaises(ValueError):
+            self.checked(self.shared_workbook([self.headings[:15], row]), "2022Q4")
+        for field, value in ((0, True), (0, 1.5), (0, None), (1, 12), (2, "Dec-22"),
+                             (2, 44896), (2, dt.date(2022, 12, 1)), (2, None), (3, True),
+                             (3, 1.5), (4, "=1+2"), (4, "n.p."), (4, None), (4, True),
+                             (4, 1.5), (5, dt.date(2022, 12, 1))):
+            altered = row.copy()
+            altered[field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                self.checked(self.shared_workbook([altered]), "2022Q4")
+
+
 class EarlierEditionComparisonTests(unittest.TestCase):
     def test_raw_workbook_dates_cannot_be_rounded_or_prefix_parsed(self):
         import datetime as dt

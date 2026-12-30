@@ -1,0 +1,2023 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import importlib.metadata, pathlib, re, sys\nif sys.version_info[:3] != (3, 15, 1):\n    raise SystemExit('Python 3.15.1 is required')\ncount = 0\nfor line in pathlib.Path(sys.argv[1]).read_text().splitlines():\n    match = re.match(r'^([A-Za-z0-9_.-]+)==([^ \\\\]+)', line)\n    if match:\n        count += 1\n        if importlib.metadata.version(match[1]) != match[2]:\n            raise SystemExit('installed dependency differs from the declared lock: ' + match[1])\nif not count:\n    raise SystemExit('required dependency declaration is empty')\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/requirements-description.txt"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.052333478999571525,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/python-dependencies",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_source_readiness.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.37573510999936843,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_source_readiness",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_health_atlas_readiness.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.17205767999985255,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_health_atlas_readiness",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_intervention_history.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.16774156799874618,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_intervention_history",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_health_descriptive.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.11120119299994258,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_health_descriptive",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_regional_equity.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.07517525200091768,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_regional_equity",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_seifa_reconciliation.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.06781660699925851,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_seifa_reconciliation",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_national_geography.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.41847455599963723,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_national_geography",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_adii_lga.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.4308413409999048,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_adii_lga",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_track07_release.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.32671934900099586,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_track07_release",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_equity_join_audit.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.10840288200051873,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_equity_join_audit",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_publication_readiness.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.09485597599996254,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_publication_readiness",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_dea_water.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.08727310099857277,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_dea_water",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_calibration_protocol.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 4.317645109000296,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_calibration_protocol",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_calibration_holdout.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.4659324080002989,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_calibration_holdout",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_intervention_windows.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.25320480600021256,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_intervention_windows",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_cci_measurements.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.06810592500005441,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_cci_measurements",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_gotrack_measurements.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.2802490680005576,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_gotrack_measurements",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_operating_observations.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.12566816800062952,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_operating_observations",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_pph_feasibility.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.1690254859986453,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_pph_feasibility",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_mobile_audit.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.26050675000078627,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_mobile_audit",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_medicare_ucc.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.09660380900095333,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_medicare_ucc",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_pharmacy_approvals.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.22048883800016483,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_pharmacy_approvals",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_gp_headcount_review.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.32244297100078256,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_gp_headcount_review",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_mbsp_identity_review.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.12060056300106226,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_mbsp_identity_review",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_carrier_site_editions.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.27485561100002087,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_carrier_site_editions",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_carrier_map_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.23963285100035137,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_carrier_map_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_mbsp_parcel_review.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.290020567999818,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_mbsp_parcel_review",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_mbs_modality_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.17540553400067438,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_mbs_modality_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_mbs_enrolment_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.11911704699923575,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_mbs_enrolment_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_round_calendar_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.3365825839991885,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_round_calendar_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_commissioning_sensitivity.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.31154381899978034,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_commissioning_sensitivity",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_economic_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.5434120080008142,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_economic_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_route_time_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.24875850299940794,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_route_time_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_health_irsd_overlap.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.5247989100007544,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_health_irsd_overlap",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_phidu_atlas.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.21842347200072254,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_phidu_atlas",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_rogs_gp.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.17170737400010694,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_rogs_gp",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_abs_telehealth.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.16445276499871397,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_abs_telehealth",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_phidu_mortality.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.2174242890014284,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_phidu_mortality",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_aihw_mortality.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.33229608300098334,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_aihw_mortality",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_workforce_verification.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.1386944619989663,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_workforce_verification",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_school_primary_care.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.1079003710001416,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_school_primary_care",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_study_calendar.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.10748814900034631,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_study_calendar",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_water.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.07053359700148576,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_water",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_cairns_travel_sources.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.08338055300009728,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_cairns_travel_sources",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_public_area_snapshots.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.08742410199920414,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_public_area_snapshots",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_restoration.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.27989864200026204,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_restoration",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_outage_validation.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.4078155939987482,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_outage_validation",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.08519805600008112,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_service_windows.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.16989024499889638,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_service_windows",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_gfm.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.05298350799967011,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_gfm",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_sensitivity.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.28630528900066565,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_sensitivity",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_stage.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.08233353200012061,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_stage",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_coastal_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.13351668900031655,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_coastal_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_fnq_traffic.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.06570219400055066,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_fnq_traffic",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_bitre_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.0653836820001743,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_bitre_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_mobile_pair_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.1289208790003613,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_mobile_pair_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_mobile_audit_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.05110809199868527,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_mobile_audit_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_audit_route_inventory.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.34061246600140294,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_audit_route_inventory",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_audit_vintages.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.26745006300006935,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_audit_vintages",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_mbsp_award_history.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.1407363019989134,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_mbsp_award_history",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_mbsp_funding_audit.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.12591338400125096,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_mbsp_funding_audit",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_gp_billing.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.1561854610008595,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_gp_billing",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_licensed_facilities.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.09722381299980043,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_licensed_facilities",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_ed_activity.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.9709926609994,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_ed_activity",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_palmerston.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.14694531500026642,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_palmerston",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_power.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.07094339200011746,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_power",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_priority_links.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.31617397000081837,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_priority_links",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_continuation_registry.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 7.073806545999105,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_continuation_registry",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_frontier_roadmap.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.0733046679997642,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_frontier_roadmap",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_prepare_medallion_registration.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.7155342330006533,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_prepare_medallion_registration",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_adii_context.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.7158502420006698,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_adii_context",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_study01_support.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 19.481287990000055,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_study01_support",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_study01_report.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.34065840800030855,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_study01_report",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_study02_joint_barriers.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.14506821400027547,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_study02_joint_barriers",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_study03_thresholds.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.10285835799913912,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_study03_thresholds",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_python_wheels.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.1698556949995691,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_python_wheels",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_temporal_graph.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.20378893599990988,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_temporal_graph",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_seifa_sa2.py"
+      ],
+      "dependencies": [
+        "continuation/python-dependencies"
+      ],
+      "duration_seconds": 0.7160085349987639,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_seifa_sa2",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_hospital_workforce.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.17870994899931247,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_hospital_workforce",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_rfds_references.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.3069259849999071,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_rfds_references",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_sentinel_guide.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.22692848900078388,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_sentinel_guide",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_asset.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.1638910660003603,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_asset",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_sentinel_readback.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.2791066480003792,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_sentinel_readback",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_catalogue.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.21114279299945338,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_catalogue",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_jasper_rainfall.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 1.2920452689995727,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_jasper_rainfall",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_broadband_reference.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.1782005980003305,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_broadband_reference",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_track23_spatial_equity.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.12158368000018527,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_track23_spatial_equity",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_study04.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 2.879424052998729,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_study04",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_study06.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 1.7591085650001332,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_study06",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_track23_percolation_robust_voi.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.383221442998547,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_track23_percolation_robust_voi",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_study05.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 3.3704168109998136,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_study05",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_track23_credal_information.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.13133166400075424,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_track23_credal_information",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_track22_feeder.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.7897096800006693,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_track22_feeder",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_calibration_mobile.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.2682004609996511,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_calibration_mobile",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_track20_ranges.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.6105133830005798,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "continuation/test_track20_ranges",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/tools/check_maintenance_contract.py",
+        "--output",
+        "/workspace/scratch/6fdfc58fecbe/qualification/incoming-full-profiles-v1/maintenance-source-contract.json"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.07924828799878014,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "automation/source-contract",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_maintenance_contract.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 1.8075484909986699,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "automation/test_maintenance_contract",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_operational_acceptance.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.0640866530011408,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "automation/test_operational_acceptance",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_native_suite.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.42241718100012804,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "automation/test_native_suite",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_native_evidence.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.25893654600076843,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "automation/test_native_evidence",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_coverage_reconciliation.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.07315996999932395,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "automation/test_coverage_reconciliation",
+      "reason": null,
+      "timeout_seconds": 600
+    },
+    {
+      "command": [
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+        "/workspace/scratch/6fdfc58fecbe/digitalequity-incoming-adoption",
+        "test_verification_harness.py"
+      ],
+      "dependencies": [],
+      "duration_seconds": 0.7795268089994352,
+      "environment": {},
+      "exit_code": 0,
+      "log_truncated": false,
+      "name": "automation/test_verification_harness",
+      "reason": null,
+      "timeout_seconds": 600
+    }
+  ],
+  "dependency_provisioning": "external prerequisite",
+  "fixture_seeds": "No shared seed imposed; existing fixture and qualifier seeds are retained in their source and receipts.",
+  "log_limit_bytes": 131072,
+  "native_runtime_qualified": false,
+  "profiles": [
+    "continuation",
+    "automation"
+  ],
+  "repository": "edithatogo/digitalequity",
+  "retry_policy": "no automatic retries; each new run uses a new evidence directory",
+  "runtime": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+    "system": "Linux"
+  },
+  "schema_version": 1,
+  "scientific_acceptance": false,
+  "source_after": {
+    "dirty": false,
+    "head_tree": "054c26575ecd2573051aa7c1c6d301d2d7994387",
+    "index_sha256": "ebc69d5aa1383a6d85c43de0e4be6f1b33a725cda2369ab50ed8f209d1f27457",
+    "inventoried_paths": 1784,
+    "revision": "b4a4c8b3a5ed7a114d6e30b7b5096efb93dcc739",
+    "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+    "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "untracked_paths": 0,
+    "working_files_sha256": "9cc7ef95770fc70db0f67bf4d53073cfc30418c4d01b549fb8616343b047b429"
+  },
+  "source_before": {
+    "dirty": false,
+    "head_tree": "054c26575ecd2573051aa7c1c6d301d2d7994387",
+    "index_sha256": "ebc69d5aa1383a6d85c43de0e4be6f1b33a725cda2369ab50ed8f209d1f27457",
+    "inventoried_paths": 1784,
+    "revision": "b4a4c8b3a5ed7a114d6e30b7b5096efb93dcc739",
+    "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+    "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "untracked_paths": 0,
+    "working_files_sha256": "9cc7ef95770fc70db0f67bf4d53073cfc30418c4d01b549fb8616343b047b429"
+  }
+}

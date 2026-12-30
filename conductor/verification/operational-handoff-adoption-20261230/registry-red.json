@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "preserved_red_before_operational_adoption",
+  "candidate_revision": "54e0ef7b76ce74dc4757ed3fac5eae78904a727e",
+  "candidate_tree": "52a10d8c6b04bc5ecf9db8368b4e660b969a7f27",
+  "python": "3.15.1",
+  "command": [
+    "/workspace/scratch/6fdfc58fecbe/repository-standards/.venv/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_continuation_registry.PublicReceiptTests.test_infrastructure_extension_binds_current_adapters_and_operational_source",
+    "tests.test_continuation_registry.PublicReceiptTests.test_maintenance_repairs_bind_current_source_without_rewriting_evidence"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 2.032,
+  "source_sha256": {
+    ".github/opengrep-reviewed-findings.json": "3d22ab2fc076a9553af89eb850e1a23f820e5a6cc1ef9fb5973d530a7ccec950",
+    "tools/verify.py": "89ffabd065e25e584e7e30eb96d4416ef494cfd0c1250168699df80fcd19d92c",
+    "tests/test_continuation_registry.py": "f947a5e00de57eb2d52e762b303f007f70d66bbe0a97ba8329ed40d564ac0a02",
+    "conductor/verification/automation-acceptance-20261230/source-forward.json": "b9b8d63e2d4a6f9067292b0b04c3f2f709bfe9f710d2b520ac99454d98ba7213"
+  },
+  "log": "registry-red.log.gz",
+  "log_sha256": "4e016595b7b614dc378e01df5e0eaf1d6c9ffe6307205fa6d428a5f3b356e5b7",
+  "acceptance_inferred": false,
+  "log_compression": "gzip",
+  "log_archive_sha256": "9724c77fa57cf5326e4074a42b721a1c6db67456d98c09295d223291200d7876"
+}
