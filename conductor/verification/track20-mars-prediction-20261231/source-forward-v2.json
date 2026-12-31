@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-MARS-PREDICTION-20261231-V2",
+  "as_of": "2026-12-31",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "24d73dbbe47790ac4d10199dece3b318fcd747d3",
+  "prior_revision_kind": "unpublished_local_candidate",
+  "prior_tree": "2466e04733f4e722510f0b7b9a1d2b9cd74bfa7a",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-mars-prediction-20261231/source-forward-v1.json": "a1b03cf59713087d3a48feaf979558988984ce98c9c75b1161d88b5c3af35ea0"
+  },
+  "source_sha256": {
+    "tests/test_continuation_registry.py": {
+      "prior": "611231abecf4f737ad104efee713a9455938fa636d03b284e62ddb3ad357d3a1",
+      "current": "950daf5cf8e75b022783898d46b00e20dd20fd67626e66847beb36135252df61"
+    }
+  },
+  "finding": {
+    "id": "MARS-PREDICTION-INVENTORY-001",
+    "failed_suite": "continuation/test_continuation_registry",
+    "tests_run": 67,
+    "failed_assertions": 2,
+    "cause": "Six explicitly bound MARS paths were omitted from the second maintenance-source census.",
+    "correction": "Register the six exact paths while retaining every existing source inventory entry.",
+    "failed_software_receipt_sha256": "8081049051a70b96f226e6f446142f2c86557318a49196059b66afd099f0a845",
+    "native_behavior_changed": false
+  },
+  "qualification": {
+    "current_software_rerun": "pending",
+    "current_hosted_execution": "pending",
+    "independent_final_panel": "pending",
+    "protected_receiving": "pending"
+  },
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false
+}

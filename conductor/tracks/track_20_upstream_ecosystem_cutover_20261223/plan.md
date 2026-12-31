@@ -188,11 +188,23 @@ passing interop parity receipt verified).
     exact `[0, 1]` and binary64 `[1, 0]` near-tie results, and the prior
     offline-cache failure. The native binding passed 1,034 comparisons
     and 14 refusals; an independent integer oracle reproduced its digest.
-  - [~] Receive the [exact allocation exchange](../../../docs/exact-populate-allocation.md)
-    through linked Arrow manifests and independent Polars decoding. Require
-    the merged provider, actual native result, current source bindings and
-    protected consumer receiving before changing the production allocator.
-    Preserve the separate cohort/TRS pin and exact local fitting policy.
+  - [x] Receive the [exact allocation exchange](../../../docs/exact-populate-allocation.md)
+    through linked Arrow manifests and independent Polars decoding.
+    [PR #341](https://github.com/edithatogo/digitalequity/pull/341) received the
+    reviewed provider at `9832498c4a1b7f4b6bca73b4e23f486be29e34b5`, with 267
+    controls, 534 native calls and 1,068 independent decodes. Preserve the
+    separate cohort/TRS pin and exact local fitting policy.
+  - [x] Qualify explicit bounded Populate allocation through the existing
+    population and cascade API and CLI. [PR #347](https://github.com/edithatogo/digitalequity/pull/347)
+    received the reviewed candidate at
+    `6d69fdae9622aa98f4fb7429f1e29de0d259c1d2`, after the fresh hosted run,
+    three independent reviews and eleven protected checks passed. Ten
+    application scenarios, seven edges, 29 calls, 58 decodes, 25 refusals
+    and four actual CLI success/refusal cases passed. The original Decimal
+    failure is retained; the correction preserves the 4,300-digit guard.
+    Protected status and publication holds reach every result and both
+    valuation exports refuse held output. The default wider local policy
+    and exact IPF fitter remain; no implementation is retired.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md)
     and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
@@ -228,10 +240,22 @@ passing interop parity receipt verified).
     per-term scores through model import/export. The three-role panel,
     native Python matrix and all 16 binding jobs passed. Keep the recorded
     skips, expected failures and unrelated welcome-workflow startup failure.
-  - [~] Qualify that merged MARS revision through the existing three consumer
-    exchanges. Require null-score identity instead of the historical
-    null-to-zero accommodation. Preserve the original grouped-fit control,
-    historical receipts, empirical holds and distinct fitting policies.
+  - [x] Qualify that merged MARS revision through the existing three consumer
+    exchanges. [PR #341](https://github.com/edithatogo/digitalequity/pull/341)
+    received the reviewed provider at
+    `9832498c4a1b7f4b6bca73b4e23f486be29e34b5`, including 88 native calls and
+    16,080 grouped predictions with maximum absolute error
+    `2.689046148265808e-13`. Null scores retain their identity; the original
+    grouped-fit control, historical receipts, empirical holds and distinct
+    fitting policies remain preserved. Compiled fitting was not exercised.
+  - [~] Qualify the explicit received MARS prediction option through
+    `grouped_hinges.export` and `outer_holdouts.compare`. Require whole-model
+    matrix execution, exact provider/build identities, independent decoding,
+    closed manifest validation and numerical comparison with the independent
+    rational controls. Retain local fitting, CV, model selection and reported
+    predictions. Require the scoped native workflow, three independent
+    reviews and ordinary protected receiving before claiming this bounded
+    application capability; it does not retire the wider local predictor.
   Compare the
   [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with
   exact enumerations

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-POPULATE-APPLICATION-20261231-V2",
+  "as_of": "2026-12-31",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "da05fdf6aa7b4f4d35109d7c80e7698b03a2d5a3",
+  "receiving_integrator": "Track 20 chat, explicitly designated by the repository owner",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-populate-application-20261231/source-forward-v1.json": "69a89ea79b5eb35ad1820129c543ba61f41ae1cd22b7960de5d253718c49d8da"
+  },
+  "source_sha256": {
+    ".github/workflows/track20-populate-application.yml": {
+      "prior": "b7db5f4ea7c19ea3874dcbfefc9ee15f53ef854c0e1989501da7d84fdbcb2075",
+      "current": "9bbcd447e379d75f988f8905ee824198eeda382b60bde8516e1fbfde3264ecfa"
+    },
+    "frontier/populate_exchange.py": {
+      "prior": "a84150c6a6e298a7ccfa3f03ae5fe42f2da5912c58d153f2afcf4c9360efaf26",
+      "current": "40cb9b243c5f08317005b3082953ed675ab81228224a044dcbc902386b05d189"
+    },
+    "frontier/kairos_populate_fnq_twin.py": {
+      "prior": "f1f5e0877443b66e64a8380d53ca23f22f1c570e21305738a1a1bbafb0bea1f6",
+      "current": "676bd396c18ce0a3973cdccf672a03c9e23636aaa4491d6a02ac375260626c1e"
+    },
+    "tests/test_track20_exact_allocation.py": {
+      "prior": "d20a29fed8525fea654dc58bfca81b261ab8104313dc24ce7d623268b3e9b9b4",
+      "current": "b82e0dfe0ceec4b0044492f75a776eaf22265bbf239a36362ea153702b20923b"
+    },
+    "tests/verify_track20_exact_allocation.py": {
+      "prior": "54468830e7af08ac9619765c0f8832ac75d8201772e165594f0cddb77aa8cebb",
+      "current": "146216e2341b2d0f4d3f6b7ad957cc3d9858d725d07060a43db9ce815cf9d993"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "7544a2cc6719838d11738e1fc63e2634de3ab2e4494e2f8e11790830307155f1",
+      "current": "35758d2b1e51520d177cdcceea57a36e5820a0b80f0bb03d53e244c3456a3a7c"
+    }
+  },
+  "provider": {
+    "repository": "edithatogo/populate",
+    "received_revision": "e79a947f7574182fce52cc702e6162c0dcd5cd16",
+    "tree": "37bf05b4a5337655e7bf65ca360e83bd1552561b",
+    "consumer_stage_a_receiving": "https://github.com/edithatogo/digitalequity/pull/341",
+    "consumer_stage_a_received_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5"
+  },
+  "scope": "Correct exact Decimal conversion and control construction across accelerated and pure Python backends without changing process-wide integer conversion guards or the native allocation contract.",
+  "preserved_failure": {
+    "finding_id": "POPULATE-APPLICATION-RUNTIME-001",
+    "candidate_revision": "da05fdf6aa7b4f4d35109d7c80e7698b03a2d5a3",
+    "run_id": 52870339552,
+    "artifact_id": 18289648421,
+    "artifact_sha256": "99d6193986780f85cf229adc5a2c1c1e58d14155340dabe9798b7551d67aac8d",
+    "application_status": "failed",
+    "completed_cli_commands": 0,
+    "successful_candidate_binding": false
+  },
+  "correction": {
+    "decimal_controls": "Construct exact decimal tuples; convert coefficient digits to exact integers without string conversion; serialize large integers in bounded decimal chunks.",
+    "integer_conversion_limit": 4300,
+    "integer_conversion_limit_mutated": false,
+    "u64_control": "Use the already supported rational-object representation; retain the decimal-string grammar.",
+    "frozen_allocation_controls_changed": false,
+    "native_policy_changed": false,
+    "local_wider_domain_preserved": true
+  },
+  "local_execution": {
+    "receipt_sha256": "dbc5b11409b14dcca100fc725f3f187a7afd93f698e7defc04f30cc73b47cd73",
+    "native_library_sha256": "5b5ea7fda55250ad027270c4e92a40af798d655d1e74d0463b556450fb109edd",
+    "library_origin_run": 52870339552,
+    "locally_compiled": false,
+    "status": "passed",
+    "application_scenarios": 10,
+    "edge_controls": 7,
+    "native_calls": 29,
+    "independent_decodes": 58,
+    "refusals": 25,
+    "successful_cli_commands": 2,
+    "refused_cli_commands": 2,
+    "fresh_hosted_execution": "pending"
+  },
+  "qualification": {
+    "current_hosted_execution": "pending",
+    "independent_panel": "pending",
+    "protected_receiving": "pending"
+  },
+  "rollback": "Select the unchanged default local allocation route, or revert this additive slice together with its explicit inventory registrations. The frozen default replay is retained and must pass again in the application qualification.",
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false
+}

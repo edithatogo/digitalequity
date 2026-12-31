@@ -107,17 +107,28 @@ class ManifestTests(unittest.TestCase):
         pins = json.loads(PINS.read_bytes())["current_source_sha256"]
         forward = json.loads((ROOT / "conductor/verification/track20-upstream-receiving-20261230/source-forward-v2.json").read_bytes())
         pins.update({name: binding["current"] for name, binding in forward["source_sha256"].items()})
+        selected = json.loads((ROOT / "conductor/verification/track20-mars-prediction-20261231/source-forward-v1.json").read_bytes())
+        pins.update({name: binding["current"] for name, binding in selected["source_sha256"].items()})
         expected = {filename(name) for name in CONTRACTS}
         workflow = FLOW.read_text()
         files = {p.relative_to(ROOT).as_posix() for folder in ("frontier", "tests/interop")
                  for p in (ROOT / folder).glob("*.schema.json")}
-        self.assertEqual(files, expected)
+        selected_path = "frontier/mars-prediction.schema.json"
+        self.assertEqual(files, expected | {selected_path})
         for path in expected:
             self.assertEqual(pins[path], sha256((ROOT / path).read_bytes()).hexdigest())
             self.assertIn(f"      - '{path}'", workflow)
             schema = json.loads((ROOT / path).read_bytes())
             self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
             self.assertIs(schema["additionalProperties"], False)
+        schema = json.loads((ROOT / selected_path).read_bytes())
+        Draft202012Validator.check_schema(schema)
+        self.assertEqual(schema["properties"]["schema_version"]["const"], "dhe.mars.grouped_prediction.v1")
+        self.assertIs(schema["additionalProperties"], False)
+        self.assertIs(schema["properties"]["public_promotion_hold"]["const"], True)
+        self.assertIs(schema["properties"]["publication_authorised"]["const"], False)
+        self.assertEqual(pins[selected_path], sha256((ROOT / selected_path).read_bytes()).hexdigest())
+        self.assertIn(f"      - '{selected_path}'", (ROOT / ".github/workflows/track20-mars-prediction.yml").read_text())
 
     def test_every_leg_matches_only_its_own_schema(self):
         index = []
