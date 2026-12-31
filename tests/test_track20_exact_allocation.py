@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Transport controls; native numerical qualification has a separate driver."""
 import json
+import decimal
+import _pydecimal
 from copy import deepcopy
 from fractions import Fraction
 from hashlib import sha256
@@ -93,6 +95,56 @@ class ExactAllocationApplicationTests(unittest.TestCase):
         return SimpleNamespace(EXACT_ALLOCATION_POLICY=wire.POLICY,
                                integerize_largest_remainder_exact_json=mock.Mock(side_effect=allocate))
 
+    def test_large_decimal_backends_preserve_exact_values_and_integer_guard(self):
+        self.assertEqual(sys.get_int_max_str_digits(), 4300)
+        denominator = 10**4500
+        expected = [Fraction(1, denominator), Fraction(denominator - 1, denominator)]
+        expected_wire = [dict(numerator="1", denominator="1" + "0" * 4500),
+                         dict(numerator="9" * 4500, denominator="1" + "0" * 4500)]
+        for selection, backend in (("default", decimal), ("forced_python", _pydecimal)):
+            with self.subTest(selection=selection), mock.patch.dict(sys.modules, {"decimal": backend}), \
+                    mock.patch.object(sys, "set_int_max_str_digits", side_effect=AssertionError("changed integer guard")):
+                values = [backend.Decimal((0, (1,), -4500)),
+                          backend.Decimal((0, (9,) * 4500, -4500))]
+                self.assertTrue([twin.parse_exact_fraction(value) for value in values] == expected)
+                for value, answer in ((backend.Decimal((0, (1, 2, 3, 4), -2)), Fraction(617, 50)),
+                                      (backend.Decimal((0, (1, 2, 3, 4), 2)), Fraction(123400)),
+                                      (backend.Decimal((1, (0,), -5000)), Fraction(0))):
+                    self.assertTrue(twin.parse_exact_fraction(value) == answer)
+                engine = SimpleNamespace(EXACT_ALLOCATION_POLICY=wire.POLICY,
+                    integerize_largest_remainder_exact_json=mock.Mock(return_value="[0,1]"))
+                margin = [{"dimension": "kind", "categories": [dict(value=label, count=value)
+                          for label, value in zip(("left", "right"), values, strict=True)]}]
+                with mock.patch.object(wire, "runtime_identity", return_value=self.identity()):
+                    rows = twin.ipf_synthesize([{"kind": "left"}, {"kind": "right"}], margin,
+                                               ["kind"], 1, allocation_engine=engine)
+                self.assertEqual([row["household_count"] for row in rows], [0, 1])
+                self.assertEqual(json.loads(engine.integerize_largest_remainder_exact_json.call_args.args[0]),
+                                 expected_wire)
+                self.assertEqual(sys.get_int_max_str_digits(), 4300)
+
+    def test_exact_decimal_formatting_keeps_qualified_component_bounds(self):
+        self.assertEqual(sys.get_int_max_str_digits(), 4300)
+        with mock.patch.object(sys, "set_int_max_str_digits", side_effect=AssertionError("changed integer guard")):
+            for value, expected in ((0, "0"), (10**9 - 1, "999999999"), (10**9, "1000000000"),
+                                    (10**9 + 1, "1000000001"), (10**4951 - 1, "9" * 4951)):
+                self.assertEqual(wire.exact_integer_decimal(value), expected)
+            for value in (-1, True, 1.0, "1", 2**16448):
+                with self.assertRaises(ValueError):
+                    wire.exact_integer_decimal(value)
+            with mock.patch.dict(sys.modules, {"decimal": _pydecimal}):
+                values = [_pydecimal.Decimal((0, (1,), -5000)),
+                          _pydecimal.Decimal((0, (9,) * 5000, -5000))]
+                margin = [{"dimension": "kind", "categories": [dict(value=label, count=value)
+                          for label, value in zip(("left", "right"), values, strict=True)]}]
+                engine = self.engine()
+                with mock.patch.object(wire, "runtime_identity", return_value=self.identity()):
+                    with self.assertRaisesRegex(ValueError, "arithmetic limit"):
+                        twin.ipf_synthesize([{"kind": "left"}, {"kind": "right"}], margin,
+                                            ["kind"], 1, allocation_engine=engine)
+                engine.integerize_largest_remainder_exact_json.assert_not_called()
+        self.assertEqual(sys.get_int_max_str_digits(), 4300)
+
     def test_explicit_application_route_preserves_counts_and_holds_every_output(self):
         baseline = twin.run_twin_pipeline(sa3_codes=("A", "B"),
                                          households_per_sa3={"A": 137, "B": 500})
@@ -147,8 +199,14 @@ class ExactAllocationApplicationTests(unittest.TestCase):
                      "count": {"numerator": str(total), "denominator": "1"}}]}]
         total = 2 ** 64
         self.assertEqual(twin.ipf_synthesize(seed, constraints(total), ["kind"], total)[0]["household_count"], total)
+        wide = twin.ipf_synthesize(seed * 33333, constraints(1), ["kind"], 1)
+        self.assertEqual([row["household_count"] for row in wide], [1] + [0] * 33332)
         engine = self.engine()
         with mock.patch.object(wire, "runtime_identity", return_value=self.identity()):
+            maximum = twin.ipf_synthesize(seed, constraints(2**64 - 1), ["kind"], 2**64 - 1,
+                                          allocation_engine=engine)
+            self.assertEqual(maximum[0]["household_count"], 2**64 - 1)
+            engine.integerize_largest_remainder_exact_json.reset_mock()
             for rows, count in ((seed, total), (seed * 33333, 1)):
                 with self.assertRaisesRegex(ValueError, "native allocation domain"):
                     twin.ipf_synthesize(rows, constraints(count), ["kind"], count, allocation_engine=engine)

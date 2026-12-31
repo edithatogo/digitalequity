@@ -146,9 +146,22 @@ def parse_exact_fraction(value: Any, *, allow_zero: bool = True) -> Fraction:
     )
     if isinstance(value, decimal.Decimal):
         require(
-            value.is_finite() and value >= 0, "Decimal must be finite and non-negative"
+            value.is_finite() and (not value.is_signed() or value.is_zero()),
+            "Decimal must be finite and non-negative",
         )
-        frac = Fraction(value)
+        # Pure-Python Decimal comparison and as_integer_ratio() convert the
+        # entire coefficient through int(str), subject to the global guard.
+        # Its public tuple contains exact digits under either backend.
+        _, digits, exponent = value.as_tuple()
+        coefficient = 0
+        for digit in digits:
+            coefficient = 10 * coefficient + digit
+        if not coefficient:
+            frac = Fraction(0)
+        elif exponent >= 0:
+            frac = Fraction(coefficient * 10**exponent)
+        else:
+            frac = Fraction(coefficient, 10**-exponent)
     elif isinstance(value, str):
         require(
             EXACT_DECIMAL_RE.fullmatch(value) is not None,
@@ -301,15 +314,11 @@ def ipf_synthesize(
         for i in sorted(range(len(seed)), key=remainders.__getitem__, reverse=True)[:remaining]:
             counts[i] += 1
     else:
-        from decimal import Decimal
-
-        # Decimal(int) is exact and avoids changing the interpreter's global
-        # integer-string limit for denominators up to the qualified 16384 bits.
         require(all(weight.denominator.bit_length() <= 16384
                     and weight.numerator.bit_length() <= 16448 for weight in weights),
                 "outside the qualified native allocation domain")
-        values = [dict(numerator=format(Decimal(weight.numerator), "f"),
-                       denominator=format(Decimal(weight.denominator), "f")) for weight in weights]
+        values = [dict(numerator=allocation.exact_integer_decimal(weight.numerator),
+                       denominator=allocation.exact_integer_decimal(weight.denominator)) for weight in weights]
         protected = protected or any(_geography_type(row) in CARE_GEOGRAPHY_TYPES for row in seed)
         trace = []
         counts = allocation.call(allocation_engine, values, target_total,

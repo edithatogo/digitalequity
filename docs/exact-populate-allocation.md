@@ -108,9 +108,11 @@ twin output. There is no automatic local fallback. Library callers can use
 `allocation_engine` to the existing application functions.
 
 The local IPF fit stays exact. Its final fractions go directly to the native
-integeriser as canonical numerator/denominator strings. `Decimal(int)`
-formats large exact components without changing Python's global integer
-string limit. The six-decimal display remainder never becomes an allocation
+integeriser as canonical numerator/denominator strings. Decimal inputs use
+their exact public digit/exponent tuple; bounded nine-digit integer chunks
+format the native components. Neither operation changes Python's global
+integer-string limit or rounds through a Decimal context. The six-decimal
+display remainder never becomes an allocation
 input. Native application calls accept positive targets up to `2**64 - 1`
 and at most 33,332 seed rows per call. The request uses `3 + 3n` typed rows
 under the 100,000-row manifest ceiling. Each illustrative area in the
@@ -150,7 +152,8 @@ retains new evidence in a fresh directory outside Git:
 
 The additional replay checks closed-form fitted weights, five population
 totals in both protected states, repeatability, exact near ties and stable
-ties, large exact components under the default conversion limit, derived
+ties, large exact components under the unchanged default conversion limit,
+both the default and explicitly selected Python Decimal implementations, derived
 cascade quantities, all hold fields and area-export refusals. It makes the
 local integerisation branch raise if the selected native pipeline reaches
 it. Polars independently decodes the captured API exchanges. The real CLI
@@ -174,3 +177,31 @@ provenance/hold plumbing and their registrations together, preserving the
 received exact exchange, native APIs, historical controls and failure
 receipts. This is an available rollback route, not a claim of an executed
 production rollback or default-policy migration.
+
+## Decimal backend portability correction
+
+The [first hosted application attempt](https://github.com/edithatogo/digitalequity/actions/runs/52870339552/job/163673923279)
+retained its native build and exact-allocation comparisons, then failed
+while constructing the large Decimal control under the Python implementation.
+That implementation converted the entire coefficient through `int(str)` and
+hit the 4,300-digit guard. Its comparison with integer zero,
+`as_integer_ratio()` used by `Fraction(Decimal)`, and `Decimal(large_int)`
+serialization also depend on guarded whole-number conversions. The original
+failure and source-forward V1 remain historical evidence; they do not qualify
+the complete application route.
+
+The correction constructs the control from digit tuples, validates sign and
+zero using Decimal predicates, forms the exact fraction from its public tuple,
+and formats only bounded integer chunks. Tests explicitly select `_pydecimal`
+even when the accelerated implementation is available, retain the 4,300-digit
+guard throughout, and refuse coefficients or fitted denominators beyond the
+existing qualified bounds. The native qualifier also preserves the frozen
+267-control digest and no longer changes the process-wide conversion limit.
+
+`decimal_runtime` records the actual default implementation, the Python
+implementation's source digest and the conversion limit. Each
+`decimal_backend_checks` entry identifies its selection and implementation
+using class identity against `_pydecimal.Decimal`; the shared `__module__`
+name alone cannot distinguish them. A host without the accelerator reports
+two Python configurations honestly. Local controlled-engine tests remain
+separate from actual native execution and protected receiving.

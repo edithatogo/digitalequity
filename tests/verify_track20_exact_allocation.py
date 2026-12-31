@@ -3,7 +3,8 @@
 from fractions import Fraction
 from hashlib import sha256
 from copy import deepcopy
-from decimal import Decimal
+import decimal
+import _pydecimal
 import importlib.util
 import io
 from itertools import product
@@ -84,7 +85,8 @@ def main(provider, library):
         order = sorted(range(len(values)), key=lambda i: (-(values[i] - expected[i]), i))
         for i in order[:target - sum(expected)]:
             expected[i] += 1
-        weights = [dict(numerator=str(x.numerator), denominator=str(x.denominator)) for x in values]
+        weights = [dict(numerator=wire.exact_integer_decimal(x.numerator),
+                        denominator=wire.exact_integer_decimal(x.denominator)) for x in values]
         for protected in (False, True):
             trace = []
             actual = wire.call(native, weights, target, protected=protected, transcript=trace)
@@ -142,6 +144,8 @@ def main(provider, library):
             raise ValueError("invalid exact request accepted")
     require(git("rev-parse", "HEAD") == wire.REVISION
             and not git("status", "--porcelain", "--untracked-files=all"), "provider changed during execution")
+    require(wire.ipc.digest(controls) == "465fef5d56d16c47a0ef6ff5b53ce6cb63ad00cde40e74f801a8dee3a84bba4d",
+            "frozen 267-control identity changed")
     receipt = dict(
         schema_version=1, status="passed", synthetic_only=True, method=wire.POLICY,
         provider_revision=wire.REVISION, provider_tree=git("rev-parse", "HEAD^{tree}"),
@@ -183,6 +187,11 @@ def application_replay(provider, library, qualification, output):
                   native_route_added=True, default_route_changed=False, stage_b_received=False,
                   production_implementations_retired=[], scientific_acceptance=False,
                   publication_authorised=False, public_promotion_hold=True)
+    result["decimal_runtime"] = dict(
+        default_implementation="python" if decimal.Decimal is _pydecimal.Decimal else "accelerated",
+        pure_python_source_sha256=sha256(Path(_pydecimal.__file__).read_bytes()).hexdigest(),
+        integer_string_limit=sys.get_int_max_str_digits())
+    result["decimal_backend_checks"] = []
 
     def save(name, value):
         (output / name).write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
@@ -304,25 +313,30 @@ def application_replay(provider, library, qualification, output):
                 rows = twin.ipf_synthesize(seed, margin, ["kind"], 1, allocation_engine=native)
             require([row["household_count"] for row in rows] == expected, "application near tie or order differs")
 
-        # Large exact components cross Python's default 4300-digit conversion
-        # threshold without changing it inside production code.
-        previous_limit = sys.get_int_max_str_digits()
-        try:
-            sys.set_int_max_str_digits(4300)
-            margin = [{"dimension": "kind", "categories": [
-                dict(value="left", count=Decimal("1e-4500")),
-                dict(value="right", count=Decimal("0." + "9" * 4500))]}]
-            with mock.patch.object(wire, "call", side_effect=capture):
+        # Tuple construction avoids the pure backend's guarded int(str)
+        # normalisation. Neither the driver nor production changes the limit.
+        require(sys.get_int_max_str_digits() == 4300, "default integer conversion guard required")
+        for selection, backend in (("default", decimal), ("forced_python", _pydecimal)):
+            check = dict(selection=selection,
+                         implementation="python" if backend.Decimal is _pydecimal.Decimal else "accelerated",
+                         status="running", integer_string_limit_before=sys.get_int_max_str_digits())
+            result["decimal_backend_checks"].append(check)
+            with mock.patch.dict(sys.modules, {"decimal": backend}), \
+                    mock.patch.object(wire, "call", side_effect=capture):
+                margin = [{"dimension": "kind", "categories": [
+                    dict(value="left", count=backend.Decimal((0, (1,), -4500))),
+                    dict(value="right", count=backend.Decimal((0, (9,) * 4500, -4500)))]}]
                 rows = twin.ipf_synthesize(seed, margin, ["kind"], 1, allocation_engine=native)
             require([row["household_count"] for row in rows] == [0, 1]
-                    and sys.get_int_max_str_digits() == 4300, "large exact conversion changed precision or global limits")
-        finally:
-            sys.set_int_max_str_digits(previous_limit)
+                    and sys.get_int_max_str_digits() == 4300,
+                    "large exact conversion changed precision or global limits")
+            check.update(status="passed", integer_string_limit_after=sys.get_int_max_str_digits(), counts=[0, 1])
 
         for count, total in ((wire.MAX_WEIGHTS, 1), (1, 2**64 - 1)):
             with mock.patch.object(wire, "call", side_effect=capture):
                 rows = twin.ipf_synthesize([{"kind": "one"}] * count,
-                    [{"dimension": "kind", "categories": [{"value": "one", "count": str(total)}]}],
+                    [{"dimension": "kind", "categories": [{"value": "one", "count": {
+                        "numerator": str(total), "denominator": "1"}}]}],
                     ["kind"], total, allocation_engine=native)
             require([row["household_count"] for row in rows] == [total] + [0] * (count - 1),
                     "application positive count or row boundary changed")
@@ -362,7 +376,7 @@ def application_replay(provider, library, qualification, output):
         save("application-controls.json", controls)
         save("application-messages.json", messages)
         result.update(status="passed", application_cases=len(controls),
-                      direct_exact_edge_cases=6, observed_api_native_calls=len(messages),
+                      direct_exact_edge_cases=7, observed_api_native_calls=len(messages),
                       independently_decoded_messages=2 * len(messages),
                       refusal_checks=len(refusals), refusals=refusals,
                       controls_sha256=wire.ipc.digest(controls), transcript_sha256=wire.ipc.digest(messages),
@@ -390,7 +404,6 @@ if __name__ == "__main__":
     parser.add_argument("--library", type=Path, required=True)
     parser.add_argument("--application-output", type=Path)
     args = parser.parse_args()
-    sys.set_int_max_str_digits(0)
     provider, library = args.provider_root.resolve(strict=True), args.library.resolve(strict=True)
     receipt = main(provider, library)
     if args.application_output is not None:

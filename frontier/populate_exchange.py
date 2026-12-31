@@ -25,6 +25,24 @@ HOLDS = dict(public_promotion_hold=True, publication_authorised=False,
              scientific_acceptance=False)
 
 
+def exact_integer_decimal(value):
+    """Format a qualified unsigned component without a whole-number conversion.
+
+    Nine-digit chunks obey even Python's smallest configurable decimal guard.
+    The qualified numerator limit also bounds work and output length here;
+    callers separately enforce the stricter denominator limit.
+    """
+    if type(value) is not int or value < 0 or value.bit_length() > 16448:
+        raise ValueError("outside the qualified exact component domain")
+    if value == 0:
+        return "0"
+    chunks = []
+    while value:
+        value, remainder = divmod(value, 10**9)
+        chunks.append(remainder)
+    return str(chunks[-1]) + "".join(f"{part:09d}" for part in reversed(chunks[:-1]))
+
+
 def validate_runtime_identity(identity):
     """Validate recorded identity, without treating a declaration as provenance."""
     expected = dict(provider="populate", provider_revision=REVISION, provider_tree=TREE,

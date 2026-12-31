@@ -141,7 +141,7 @@ jobs:
           assert receipt['native_library_sha256'] == application['native_library_sha256'] == build['library_sha256']
           assert (receipt['cases'], receipt['native_calls'], receipt['independently_decoded_messages']) == (267, 534, 1068)
           assert application['application_cases'] == 10
-          assert (application['direct_exact_edge_cases'], application['observed_api_native_calls'], application['independently_decoded_messages'], application['refusal_checks']) == (6, 28, 56, 25)
+          assert (application['direct_exact_edge_cases'], application['observed_api_native_calls'], application['independently_decoded_messages'], application['refusal_checks']) == (7, 29, 58, 25)
           assert application['successful_cli_commands'] == application['refused_cli_commands'] == 2
           assert receipt['production_route_changed'] is True and application['native_route_added'] is True
           assert application['default_route_changed'] is False and application['stage_b_received'] is False

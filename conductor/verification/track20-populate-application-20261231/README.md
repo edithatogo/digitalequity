@@ -49,6 +49,23 @@ protected receiving remain required. The [source handoff](source-forward-v1.json
 preserves earlier receipts and binds the exact additive source changes.
 Source implementation alone does not satisfy that gate.
 
+### Preserved first hosted failure
+
+Candidate `da05fdf6aa7b4f4d35109d7c80e7698b03a2d5a3` passed the exact native
+build and the preceding 267 allocation controls, but application run
+[52870339552](https://github.com/edithatogo/digitalequity/actions/runs/52870339552)
+failed on the 4,500-digit precision control. The hosted runtime used the
+pure-Python decimal implementation, whose whole-number string conversions
+hit the default 4,300-digit guard. Ten application scenarios and their
+actual/repeated bundles were retained; no CLI command completed.
+
+Finding `POPULATE-APPLICATION-RUNTIME-001` requires portable exact decimal
+construction, fraction conversion and integer serialization under both
+decimal implementations, without increasing the process-wide conversion
+limit. The [V2 source handoff](source-forward-v2.json) preserves the original
+V1 receipt and failed artifact identity. Fresh hosted application execution
+and exact-source independent review remain required after that correction.
+
 ## Rollback and retirement boundary
 
 The default route remains the historical local policy. Explicitly selecting
