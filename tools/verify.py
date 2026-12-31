@@ -67,6 +67,7 @@ CONTINUATION_TESTS = (
     "test_jasper_power.py", "test_priority_links.py", "test_continuation_registry.py",
     "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",
     "test_study01_support.py",
+    "test_study01_report.py",
     "test_study02_joint_barriers.py",
     "test_study03_thresholds.py",
     "test_python_wheels.py",

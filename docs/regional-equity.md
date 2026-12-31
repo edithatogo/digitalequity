@@ -55,6 +55,55 @@ described in the health guide, including the retained originals when a publisher
 endpoint is unavailable. No alternate credentials or access-control bypass is
 part of acquisition.
 
+### Retain verified progress and recover existing originals
+
+The same helper accepts an optional external cache. Its `source-lock.json`
+contains the exact supplied lock bytes; `objects/<sha256>` contains independently
+copied, verified source bytes. Use one writer per cache. A changed lock requires
+a different cache, even when only its JSON formatting differs.
+
+```sh
+.venv/bin/python -I -B tools/acquire_descriptive_sources.py \
+  --source-lock conductor/protocols/continuation-20261218-source-lock.json \
+  --cache ../descriptive-cache --output ../descriptive-sources
+```
+
+An interrupted packet leaves no successful output directory. Its already verified
+objects remain in the cache, alongside an immutable `attempts/*/receipt.json`
+failure record. Each later invocation rechecks cached length and SHA-256 before
+reuse; corrupt objects are refused and never replaced. The helper performs no
+automatic retry. Investigate the recorded failure before deliberately retrying
+an incomplete packet. The original mode without `--cache` still discards its
+temporary files on failure.
+
+For a complete cache, add `--cache-only` and select a fresh output directory.
+A missing object fails without contacting a publisher. This retains the existing
+ABS/ADII host list and ten-megabyte per-file acquisition limit.
+
+Previously saved original archives and their terms can instead be copied from
+a complete retained source root, using the same source-lock validator:
+
+```sh
+.venv/bin/python -I -B tools/acquire_descriptive_sources.py \
+  --source-lock "$REVIEWED_SOURCE_LOCK" --retained-root "$RETAINED_SOURCE_ROOT" \
+  --output ../recovered-sources
+```
+
+`--retained-root` is an offline mode and cannot be combined with cache options.
+It requires every locked original and terms file at its declared relative path,
+checks their exact identities and research-use decisions, then checks the fresh
+copy again. It does not apply network host or download-size limits because it
+never requests a URL. Source, cache and output paths must be physical directories
+outside Git; inputs and outputs cannot overlap. The retained originals are not
+modified. Existing output directories and symlinked inputs are refused.
+
+Receipts distinguish publisher acquisition, cache reuse and retained recovery.
+Source bytes remain deterministic; attempt times and receipt identities are
+specific to each invocation. Recovery does not grant redistribution, register a
+catalogue partition, run an analysis or supply scientific acceptance. Real
+analytical execution and catalogue preparation remain in the reviewed GitHub
+Actions workflow, with Track 15 retaining catalogue ownership.
+
 ## Execute FNQ before national
 
 First run the health supplement for FNQ and nationally. Independently retain each
