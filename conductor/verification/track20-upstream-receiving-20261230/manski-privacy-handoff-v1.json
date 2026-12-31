@@ -1,0 +1,185 @@
+{
+  "schema_version": "track20.provider-privacy-handoff.v1",
+  "handoff_id": "TRACK20-MANSKI-NONSECRET-20261230-V1",
+  "date": "2026-12-30",
+  "owning_workstream": 3,
+  "receiving_workstream": "Operational automation and Repository Standards (WS2)",
+  "reviewer": "/root/provider_evidence_review",
+  "repository": "edithatogo/voiage",
+  "pull_request": 1499,
+  "candidate_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+  "candidate_tree": "2106adb7e408d008068310e39469facbeaf18fc0",
+  "status": "source_nonsecret_evidence_verified_registry_admission_pending",
+  "disposition": "The flagged source values are verified public content checksums. This handoff does not waive the failed privacy gate or claim the trusted registry has admitted them.",
+  "failure": {
+    "run_id": 52753606469,
+    "job_id": 163276443605,
+    "workflow_head": "5c85795843f36910cd7a085a8e252ad96174afa2",
+    "actual_checkout": "a3fe44ad8e4b5d2e20ef7b67df72a19a0d78cd03",
+    "actual_checkout_tree": "2106adb7e408d008068310e39469facbeaf18fc0",
+    "actual_checkout_parents": [
+      "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+      "5c85795843f36910cd7a085a8e252ad96174afa2"
+    ],
+    "raw_log": "evidence/manski/privacy-5c85795-failure.log",
+    "raw_log_bytes": 46806,
+    "raw_log_sha256": "290aad56b7665a1d6c5ff5f8b5744518813aa718feeec5619c26981aa0d85898",
+    "gitleaks_version": "8.30.1",
+    "gitleaks_detected": 4,
+    "gitleaks_blocking": 4,
+    "rule": "generic-api-key",
+    "reported_locations": [
+      {
+        "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json",
+        "line": 83,
+        "count": 2
+      },
+      {
+        "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json",
+        "line": 98,
+        "count": 2
+      }
+    ],
+    "presidio_blocking": 0,
+    "presidio_advisory": 2,
+    "preserved": true
+  },
+  "source_evidence": {
+    "candidate_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+    "handoff_path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json",
+    "handoff_sha256": "d4f12b796116a1d2486639c63748d24d2aea00a0a3a372f6ca81706fa700df5a",
+    "handoff_git_blob": "704274125fce132cc89e7ceb19806dc2a97b902d",
+    "referenced_source": "tests/test_structure_api_abi_audit.py",
+    "referenced_source_bytes": 5584,
+    "referenced_source_git_blob": "1c0f3baa9f687e9100b3522a417f97d59b0d6ab1",
+    "source_digest_value": "6deb9493aeff5f0f91211a457f6fbe051702dea157fdd365c0438ec1e5432268",
+    "candidate_value_sha256": "a5e494306cdf0d1ad355c803258ee670cc4d9365528425367f5fb615d039cfb1",
+    "verified_source_lines": [
+      {
+        "line": 83,
+        "text": "    \"tests/test_structure_api_abi_audit.py\": \"6deb9493aeff5f0f91211a457f6fbe051702dea157fdd365c0438ec1e5432268\","
+      },
+      {
+        "line": 98,
+        "text": "        \"tests/test_structure_api_abi_audit.py\": \"6deb9493aeff5f0f91211a457f6fbe051702dea157fdd365c0438ec1e5432268\","
+      }
+    ],
+    "failure_log_bytes": 46806,
+    "failure_log_sha256": "290aad56b7665a1d6c5ff5f8b5744518813aa718feeec5619c26981aa0d85898",
+    "gitleaks_available": false
+  },
+  "independent_checks": [
+    "All four public scanner summary entries name this exact v4 handoff and lines83/98; each line appears twice in the summary.",
+    "The two source lines both bind the same test file in source_files_sha256 and the nested direct-contract-check receipt.",
+    "Hashing the 5584-byte immutable test source reproduces 6deb9493aeff5f0f91211a457f6fbe051702dea157fdd365c0438ec1e5432268 exactly.",
+    "The source and handoff Git blob identities match the already-reviewed remote candidate. The scanner's actual merge checkout has the same whole tree as the candidate.",
+    "The flagged data are source-integrity metadata. No authentication system, credential assignment or secret-bearing value is present in these reviewed fields.",
+    "The original privacy failure, all prior governance reviews and the immutable v4 handoff remain unchanged."
+  ],
+  "trusted_policy": {
+    "repository": "edithatogo/repository-standards",
+    "executed_producer_revision": "dd3a6d89a89a59fd1fcb231382a0dddbb868d363",
+    "entrypoint": "scripts/privacy_guard.py",
+    "entrypoint_blob": "1d79bef061ddc4ceaca759c51168e27d846fec71",
+    "scanner": "scripts/secrets_scan.py",
+    "scanner_blob": "6e628e6da719a7f423c804899df13f9ad7f10b27",
+    "registry_path": "privacy/reviewed-findings.json",
+    "registry_blob": "fd4ef51331947afe4508e7cb4e8aeec33c208f1e",
+    "required_identity": [
+      "Commit",
+      "File",
+      "RuleID",
+      "StartLine",
+      "SHA256(Secret UTF-8)"
+    ],
+    "behavior": "Only the pinned tooling registry is trusted. Exact raw scanner fields must match; identities are not normalized. The target repository's ignores or inline allows cannot suppress findings. The registry is read fresh for each scan.",
+    "scan_range_behavior": "--full-history --diff-merges=first-parent --no-ext-diff --no-textconv base..tip",
+    "presidio_registry_separate": "privacy/reviewed-privacy-findings.json uses blob/path/entity/line/start/end/value_sha256/profile identities."
+  },
+  "proposed_registry_entries": [
+    {
+      "commit": "5c85795843f36910cd7a085a8e252ad96174afa2",
+      "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json",
+      "rule_id": "generic-api-key",
+      "line": 83,
+      "value_sha256": "a5e494306cdf0d1ad355c803258ee670cc4d9365528425367f5fb615d039cfb1",
+      "reason": "Public SHA-256 checksum of the immutable tests/test_structure_api_abi_audit.py source, independently reproduced from the exact Git blob. This source-integrity value is not a credential.",
+      "evidence_urls": [
+        "https://github.com/edithatogo/voiage/blob/5c85795843f36910cd7a085a8e252ad96174afa2/conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json#L83",
+        "https://api.github.com/repos/edithatogo/voiage/git/blobs/1c0f3baa9f687e9100b3522a417f97d59b0d6ab1"
+      ]
+    },
+    {
+      "commit": "5c85795843f36910cd7a085a8e252ad96174afa2",
+      "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json",
+      "rule_id": "generic-api-key",
+      "line": 98,
+      "value_sha256": "a5e494306cdf0d1ad355c803258ee670cc4d9365528425367f5fb615d039cfb1",
+      "reason": "Public SHA-256 checksum of the immutable tests/test_structure_api_abi_audit.py source, independently reproduced from the exact Git blob. This source-integrity value is not a credential.",
+      "evidence_urls": [
+        "https://github.com/edithatogo/voiage/blob/5c85795843f36910cd7a085a8e252ad96174afa2/conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json#L98",
+        "https://api.github.com/repos/edithatogo/voiage/git/blobs/1c0f3baa9f687e9100b3522a417f97d59b0d6ab1"
+      ]
+    },
+    {
+      "commit": "a3fe44ad8e4b5d2e20ef7b67df72a19a0d78cd03",
+      "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json",
+      "rule_id": "generic-api-key",
+      "line": 83,
+      "value_sha256": "a5e494306cdf0d1ad355c803258ee670cc4d9365528425367f5fb615d039cfb1",
+      "reason": "Public SHA-256 checksum of the immutable tests/test_structure_api_abi_audit.py source, independently reproduced from the exact Git blob. This source-integrity value is not a credential.",
+      "evidence_urls": [
+        "https://github.com/edithatogo/voiage/blob/a3fe44ad8e4b5d2e20ef7b67df72a19a0d78cd03/conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json#L83",
+        "https://api.github.com/repos/edithatogo/voiage/git/blobs/1c0f3baa9f687e9100b3522a417f97d59b0d6ab1"
+      ]
+    },
+    {
+      "commit": "a3fe44ad8e4b5d2e20ef7b67df72a19a0d78cd03",
+      "path": "conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json",
+      "rule_id": "generic-api-key",
+      "line": 98,
+      "value_sha256": "a5e494306cdf0d1ad355c803258ee670cc4d9365528425367f5fb615d039cfb1",
+      "reason": "Public SHA-256 checksum of the immutable tests/test_structure_api_abi_audit.py source, independently reproduced from the exact Git blob. This source-integrity value is not a credential.",
+      "evidence_urls": [
+        "https://github.com/edithatogo/voiage/blob/a3fe44ad8e4b5d2e20ef7b67df72a19a0d78cd03/conductor/tracks/scientific_ecosystem_alignment_20261029/digital-equity-manski-20261230-v4.json#L98",
+        "https://api.github.com/repos/edithatogo/voiage/git/blobs/1c0f3baa9f687e9100b3522a417f97d59b0d6ab1"
+      ]
+    }
+  ],
+  "proposed_identity_limitations": {
+    "ready_for_registry_admission": false,
+    "raw_match_fingerprints_verified": false,
+    "gitleaks_executed_by_this_reviewer": false,
+    "gitleaks_installed_locally": false,
+    "public_summary_omits": [
+      "Commit for each finding",
+      "Secret raw matched value",
+      "value_sha256"
+    ],
+    "known": "The actual candidate, synthetic merge, source lines and public checksum values were independently verified.",
+    "inference": "The two duplicate locations may correspond to the submitted commit and the first-parent synthetic merge. Those four candidate tuples and their checksum-string digest are proposed for verification, not represented as raw scanner output.",
+    "required_confirmation": "WS2 must reproduce the pinned scan privately and confirm the raw Commit/File/RuleID/StartLine and SHA256(Secret) for each finding before admitting any entry. Preserve any discrepancy rather than fitting evidence to a proposed tuple."
+  },
+  "requested_receiving_actions": [
+    "Receive this record alongside the versioned EVPI Presidio handoff through one coordinated WS2 producer request; keep the two registry formats and their evidence separate.",
+    "Reproduce the exact failed Gitleaks range using the pinned tool/configuration in a complete checkout. Export only the safe exact identities and adjudication evidence needed by the trusted registry.",
+    "Confirm each proposed identity against the actual scanner fields. Amend proposed entries only from executed evidence if any differ.",
+    "Review only confirmed commit/path/rule/line/value identities in privacy/reviewed-findings.json. Do not exempt a file, directory, rule class, future revision or arbitrary checksum pattern.",
+    "Retain existing default rules, privacy classifier, ignore suppression protection, fail-closed behavior and regression gates.",
+    "Receive any producer update through its own protected policy and the existing qualified adoption mechanism. Confirm that the current consumer scan uses the received producer and that its exact finding identities remain valid after any new synthetic merge.",
+    "Rerun the required current-candidate privacy gate and retain both failed and successful receipts. This evidence does not by itself establish receiving eligibility."
+  ],
+  "unchanged": {
+    "voiage_source": true,
+    "handoff_blob": true,
+    "repository_standards_source": true,
+    "privacy_gate": true,
+    "branch_protections": true,
+    "prior_failures": true
+  },
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "production_retirement_authorised": false
+}
