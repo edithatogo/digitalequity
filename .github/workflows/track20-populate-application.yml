@@ -1,0 +1,195 @@
+name: Track 20 Populate application receiving
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/track20-populate-application.yml'
+      - 'frontier/populate_exchange.py'
+      - 'frontier/populate-exchange.schema.json'
+      - 'frontier/provider_ipc.py'
+      - 'frontier/kairos_populate_fnq_twin.py'
+      - 'tests/test_track20_exact_allocation.py'
+      - 'tests/test_track19_kairos_populate_fnq_twin.py'
+      - 'tests/verify_track20_exact_allocation.py'
+      - 'tests/verify_track20_innovate_consumer.py'
+      - 'tools/verify_python_wheels.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  populate-application:
+    if: github.repository == 'edithatogo/digitalequity' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    env:
+      POPULATE_CONSUMER_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - name: Start fresh scoped application evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          populate_evidence="$RUNNER_TEMP/track20-populate-application-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$populate_evidence"
+          printf 'POPULATE_EVIDENCE=%s\n' "$populate_evidence" >> "$GITHUB_ENV"
+          printf 'qualification not yet complete\n' > "$populate_evidence/started.txt"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/populate
+          ref: e79a947f7574182fce52cc702e6162c0dcd5cd16
+          path: .provider-populate-exact
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the selected Python patch
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Install the existing locked consumer IPC wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_innovate_consumer.py --wheel-pins > "$POPULATE_EVIDENCE/consumer-wheels.txt"
+          python -m pip install --only-binary=:all: --require-hashes -r "$POPULATE_EVIDENCE/consumer-wheels.txt"
+          python -m pip check 2>&1 | tee "$POPULATE_EVIDENCE/consumer-pip-check.log"
+      - name: Build the exact merged allocation provider
+        working-directory: .provider-populate-exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = e79a947f7574182fce52cc702e6162c0dcd5cd16
+          echo '7e948b84dfca6aecf88c45931e911300fe08f965e54eac437dcda3881b2b749d  Cargo.lock' | sha256sum -c -
+          rustup toolchain install 1.101.0 --profile minimal 2>&1 | tee "$POPULATE_EVIDENCE/rust-install.log"
+          rustc +1.101.0 --version --verbose > "$POPULATE_EVIDENCE/rust-version.txt"
+          PYO3_PYTHON="$(command -v python)" cargo +1.101.0 build --locked -p populate-python --message-format=json-render-diagnostics \
+            > "$POPULATE_EVIDENCE/native-build.jsonl" 2> "$POPULATE_EVIDENCE/native-build.stderr.log"
+      - name: Retain the actual native build identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+          evidence = Path(os.environ['POPULATE_EVIDENCE'])
+          provider = Path('.provider-populate-exact').resolve()
+          def git(*args):
+              return subprocess.check_output(['git', *args], cwd=provider, text=True).strip()
+          assert git('rev-parse', 'HEAD^{tree}') == '37bf05b4a5337655e7bf65ca360e83bd1552561b'
+          assert not git('status', '--porcelain=v1', '--untracked-files=all')
+          messages = [json.loads(line) for line in (evidence / 'native-build.jsonl').read_text().splitlines() if line]
+          artifact, = [m for m in messages if m.get('reason') == 'compiler-artifact'
+              and m.get('target', {}).get('name') == '_populate_native'
+              and 'cdylib' in m['target'].get('crate_types', [])]
+          assert any(m.get('reason') == 'build-finished' and m.get('success') is True for m in messages)
+          library, = [Path(name) for name in artifact['filenames'] if name.endswith('.so')]
+          assert library.resolve() == (provider / 'target/debug/lib_populate_native.so').resolve()
+          retained = evidence / 'provider-library' / library.name
+          retained.parent.mkdir()
+          shutil.copyfile(library, retained)
+          digest = hashlib.sha256(retained.read_bytes()).hexdigest()
+          assert digest == hashlib.sha256(library.read_bytes()).hexdigest()
+          record = {'provider_revision': git('rev-parse', 'HEAD'),
+              'provider_tree': git('rev-parse', 'HEAD^{tree}'),
+              'rustc': '1.101.0', 'python': '3.15.1', 'library_sha256': digest,
+              'compiler_artifact': artifact,
+              'native_build_sha256': hashlib.sha256((evidence / 'native-build.jsonl').read_bytes()).hexdigest()}
+          (evidence / 'native-build-identity.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - name: Qualify the bounded native application and retained allocation controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$POPULATE_CONSUMER_REVISION"
+          git rev-parse HEAD 'HEAD^{tree}' > "$POPULATE_EVIDENCE/consumer-source.txt"
+          git -C .provider-populate-exact rev-parse HEAD 'HEAD^{tree}' > "$POPULATE_EVIDENCE/provider-source.txt"
+          python -I -B tests/test_track20_exact_allocation.py 2>&1 | tee "$POPULATE_EVIDENCE/exact-allocation-unit.log"
+          python -I -B tests/test_track19_kairos_populate_fnq_twin.py 2>&1 | tee "$POPULATE_EVIDENCE/twin-unit.log"
+          python -I -B tests/verify_track20_exact_allocation.py \
+            --provider-root .provider-populate-exact \
+            --library .provider-populate-exact/target/debug/lib_populate_native.so \
+            --application-output "$POPULATE_EVIDENCE/application" \
+            > "$POPULATE_EVIDENCE/comparison.json" 2> "$POPULATE_EVIDENCE/comparison.log"
+          git diff --exit-code
+          git -C .provider-populate-exact diff --exit-code
+      - name: Bind the successful receipt to this candidate and native build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          evidence = Path(os.environ['POPULATE_EVIDENCE'])
+          receipt = json.loads((evidence / 'comparison.json').read_bytes())
+          application = receipt['application']
+          build = json.loads((evidence / 'native-build-identity.json').read_bytes())
+          assert receipt['status'] == application['status'] == 'passed'
+          assert application == json.loads((evidence / 'application/application-receipt.json').read_bytes())
+          assert application['qualification_sha256'] == hashlib.sha256((evidence / 'application/native-qualification.json').read_bytes()).hexdigest()
+          assert receipt['consumer_revision'] == os.environ['POPULATE_CONSUMER_REVISION']
+          assert receipt['provider_revision'] == application['provider_revision'] == build['provider_revision'] == 'e79a947f7574182fce52cc702e6162c0dcd5cd16'
+          assert receipt['provider_tree'] == application['provider_tree'] == build['provider_tree'] == '37bf05b4a5337655e7bf65ca360e83bd1552561b'
+          assert receipt['native_library_sha256'] == application['native_library_sha256'] == build['library_sha256']
+          assert (receipt['cases'], receipt['native_calls'], receipt['independently_decoded_messages']) == (267, 534, 1068)
+          assert application['application_cases'] == 10
+          assert (application['direct_exact_edge_cases'], application['observed_api_native_calls'], application['independently_decoded_messages'], application['refusal_checks']) == (7, 29, 58, 25)
+          assert application['successful_cli_commands'] == application['refused_cli_commands'] == 2
+          assert receipt['production_route_changed'] is True and application['native_route_added'] is True
+          assert application['default_route_changed'] is False and application['stage_b_received'] is False
+          assert application['production_implementations_retired'] == []
+          for record in (receipt, application):
+              assert record['public_promotion_hold'] is True
+              assert record['publication_authorised'] is False and record['scientific_acceptance'] is False
+              for name, digest in record['source_sha256'].items():
+                  assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == digest, name
+          binding = {'consumer_revision': receipt['consumer_revision'],
+              'provider_revision': receipt['provider_revision'],
+              'receipt_sha256': hashlib.sha256((evidence / 'comparison.json').read_bytes()).hexdigest(),
+              'application_receipt_sha256': hashlib.sha256((evidence / 'application/application-receipt.json').read_bytes()).hexdigest(),
+              'received': False, 'publication_authorised': False, 'scientific_acceptance': False}
+          (evidence / 'candidate-receipt-binding.json').write_text(json.dumps(binding, indent=2) + '\n')
+          PY
+      - name: Index completed and partial application evidence
+        if: always()
+        shell: bash
+        env:
+          APPLICATION_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['POPULATE_EVIDENCE'])
+          files = {}
+          for path in sorted(root.rglob('*')):
+              if path.is_file():
+                  assert not path.is_symlink()
+                  raw = path.read_bytes()
+                  files[str(path.relative_to(root))] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+          record = {'schema_version': 'track20.populate.application.hosted-artifacts.v1',
+              'files': files, 'consumer_revision': os.environ['POPULATE_CONSUMER_REVISION'],
+              'provider_revision': 'e79a947f7574182fce52cc702e6162c0dcd5cd16',
+              'job_status_before_archive': os.environ['APPLICATION_JOB_STATUS'],
+              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'scientific_acceptance': False, 'publication_authorised': False}
+          with (root / 'artifact-index.json').open('x') as output:
+              json.dump(record, output, indent=2)
+              output.write('\n')
+          PY
+      - name: Retain successful and failed application evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: track20-populate-application-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.POPULATE_EVIDENCE }}
+          if-no-files-found: error
+          retention-days: 14

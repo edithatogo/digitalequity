@@ -188,11 +188,20 @@ passing interop parity receipt verified).
     exact `[0, 1]` and binary64 `[1, 0]` near-tie results, and the prior
     offline-cache failure. The native binding passed 1,034 comparisons
     and 14 refusals; an independent integer oracle reproduced its digest.
-  - [~] Receive the [exact allocation exchange](../../../docs/exact-populate-allocation.md)
-    through linked Arrow manifests and independent Polars decoding. Require
-    the merged provider, actual native result, current source bindings and
-    protected consumer receiving before changing the production allocator.
-    Preserve the separate cohort/TRS pin and exact local fitting policy.
+  - [x] Receive the [exact allocation exchange](../../../docs/exact-populate-allocation.md)
+    through linked Arrow manifests and independent Polars decoding.
+    [PR #341](https://github.com/edithatogo/digitalequity/pull/341) received the
+    reviewed provider at `9832498c4a1b7f4b6bca73b4e23f486be29e34b5`, with 267
+    controls, 534 native calls and 1,068 independent decodes. Preserve the
+    separate cohort/TRS pin and exact local fitting policy.
+  - [~] Qualify explicit bounded Populate allocation through the existing
+    population and cascade API and CLI. Bind the actual native library and
+    qualification receipt, preserve the local exact IPF fitting identity,
+    and carry protected status and publication holds through every result.
+    Keep held outputs out of both valuation exports. Require current hosted
+    replay, independent panel review and protected receiving; preserve the
+    wider local allocation domain and the default route until its own
+    migration is accepted.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md)
     and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and

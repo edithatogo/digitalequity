@@ -1497,8 +1497,57 @@ class PublicReceiptTests(unittest.TestCase):
             live["current_source_sha256"][name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(successor[name], False)
+        application_path = BASE / "verification/track20-populate-application-20261231/source-forward-v1.json"
+        self.assertTrue(application_path.is_file() and not application_path.is_symlink())
+        application = json.loads(application_path.read_bytes())
+        self.assertEqual(application["schema_version"], 1)
+        self.assertEqual(application["handoff_id"], "TRACK20-POPULATE-APPLICATION-20261231-V1")
+        self.assertEqual(application["prior_revision"], "3966256b1d2a0f342e4a1da52c18cfa396e4083a")
+        self.assertEqual(application["preserved_receipts_sha256"], {
+            "conductor/verification/track20-upstream-receiving-20261230/source-forward-v3.json":
+            "bbd322829107e4d7bb994361b57fecac92aa2e104fa9ba5b713c0bc7ca02d476",
+        })
+        self.check_current_files(BASE.parent, application["preserved_receipts_sha256"])
+        application_sources = {
+            ".github/workflows/track20-populate-application.yml",
+            "frontier/populate_exchange.py", "frontier/kairos_populate_fnq_twin.py",
+            "tests/test_track20_exact_allocation.py", "tests/verify_track20_exact_allocation.py",
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+        }
+        self.assertEqual(set(application["source_sha256"]), application_sources)
+        for name, binding in application["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(application[name], False)
+        self.assertEqual(application["production_implementations_retired"], [])
+        correction_path = BASE / "verification/track20-populate-application-20261231/source-forward-v2.json"
+        self.assertTrue(correction_path.is_file() and not correction_path.is_symlink())
+        correction = json.loads(correction_path.read_bytes())
+        self.assertEqual(correction["schema_version"], 1)
+        self.assertEqual(correction["handoff_id"], "TRACK20-POPULATE-APPLICATION-20261231-V2")
+        self.assertEqual(correction["prior_revision"], "da05fdf6aa7b4f4d35109d7c80e7698b03a2d5a3")
+        self.assertEqual(correction["preserved_receipts_sha256"], {
+            "conductor/verification/track20-populate-application-20261231/source-forward-v1.json":
+            "69a89ea79b5eb35ad1820129c543ba61f41ae1cd22b7960de5d253718c49d8da",
+        })
+        self.check_current_files(BASE.parent, correction["preserved_receipts_sha256"])
+        self.assertEqual(set(correction["source_sha256"]), {
+            ".github/workflows/track20-populate-application.yml",
+            "frontier/populate_exchange.py", "frontier/kairos_populate_fnq_twin.py",
+            "tests/test_track20_exact_allocation.py", "tests/verify_track20_exact_allocation.py",
+            "tests/test_continuation_registry.py",
+        })
+        for name, binding in correction["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(correction[name], False)
+        self.assertEqual(correction["production_implementations_retired"], [])
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
-                                             for name in expected | set(successor["source_sha256"])})
+                                             for name in expected | set(successor["source_sha256"]) | application_sources})
         return live
 
     def check_squashed_edition(self, receipt, revision):
@@ -1863,6 +1912,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/temporal_routes.py", "tools/temporal_routes.sql",
             ".github/workflows/study01-support-replay.yml",
             ".github/workflows/outcomes-estimator.yml",
+            ".github/workflows/track20-populate-application.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
         self.assertFalse(evppi["independent_review_completed"])

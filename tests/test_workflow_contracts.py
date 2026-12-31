@@ -453,6 +453,44 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(upload["if"], "always()")
         self.assertIn("track20-exact-allocation-unit.log", upload["with"]["path"])
 
+    def test_populate_application_uses_received_native_build_and_retains_failed_evidence(self):
+        path = verify.ROOT / ".github/workflows/track20-populate-application.yml"
+        flow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(flow["permissions"], {"contents": "read"})
+        self.assertEqual(set(flow["jobs"]), {"populate-application"})
+        paths = set(flow["on"]["pull_request"]["paths"])
+        self.assertTrue({"frontier/populate_exchange.py", "frontier/provider_ipc.py",
+                         "frontier/populate-exchange.schema.json", "frontier/kairos_populate_fnq_twin.py",
+                         "tests/verify_track20_exact_allocation.py", "tests/test_track20_exact_allocation.py",
+                         "tests/test_track19_kairos_populate_fnq_twin.py"} <= paths)
+        job = flow["jobs"]["populate-application"]
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", job["if"])
+        steps = job["steps"]
+        providers = [s["with"] for s in steps if s.get("with", {}).get("repository")]
+        self.assertEqual([p["repository"] for p in providers], ["edithatogo/populate"])
+        self.assertEqual(providers[0]["ref"], "e79a947f7574182fce52cc702e6162c0dcd5cd16")
+        self.assertEqual(providers[0]["persist-credentials"], "false")
+        build, = [s for s in steps if "cargo +1.101.0 build" in s.get("run", "")]
+        self.assertNotIn("if", build)
+        self.assertIn("--locked -p populate-python --message-format=json-render-diagnostics", build["run"])
+        binding, = [s for s in steps if "compiler-artifact" in s.get("run", "")]
+        self.assertNotIn("if", binding)
+        self.assertIn("build-finished", binding["run"])
+        self.assertIn("shutil.copyfile(library, retained)", binding["run"])
+        compare, = [s for s in steps if "--application-output" in s.get("run", "")]
+        self.assertNotIn("if", compare)
+        self.assertIn("set -euo pipefail", compare["run"])
+        self.assertIn('git rev-parse HEAD)" = "$POPULATE_CONSUMER_REVISION"', compare["run"])
+        for unit in ("tests/test_track20_exact_allocation.py", "tests/test_track19_kairos_populate_fnq_twin.py"):
+            self.assertIn(f"python -I -B {unit}", compare["run"])
+        index, = [s for s in steps if "artifact-index.json" in s.get("run", "")]
+        self.assertEqual(index["if"], "always()")
+        self.assertIn("job_status_before_archive", index["run"])
+        upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+        self.assertEqual(upload["with"]["path"], "${{ env.POPULATE_EVIDENCE }}")
+
     def test_conditional_sensitivity_uses_the_existing_offline_provider(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
         spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
@@ -1092,6 +1130,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                                   "track20-cohort-evidence", "track20-mars-evidence",
                                                   "track20-bounds-evidence", "track20-exact-allocation"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
+            "track20-populate-application": {"track20-populate-application"},
             "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
             "standards-automation": {"cargo-inventory", "rust-lcov", "intake", "mutation", "scorecard",
@@ -3529,6 +3568,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                                   "kairos-parity", "cohort-parity", "mars-parity", "bounds-parity",
                                                   "exact-allocation-parity"},
             "outcomes-estimator": {"estimator"},
+            "track20-populate-application": {"populate-application"},
             "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},
             "standards-events": {"label", "observe-startup", "startup"},
