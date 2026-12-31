@@ -1,0 +1,46 @@
+{
+  "schema": "digitalequity.study01-formatter-receiving.v1",
+  "date": "2026-12-30",
+  "owner_workstream": 5,
+  "receiving_owner": "workstream 2 / single receiving integrator",
+  "status": "implementation_prepared_receiving_held",
+  "draft_pr": "https://github.com/edithatogo/digitalequity/pull/336",
+  "frozen_code_revision": "1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d",
+  "frozen_tree": "5f979ad4885e0814f8d41ebbadc80e62defd0b53",
+  "files": [
+    {
+      "path": "tools/study01_report.py",
+      "sha256": "37b106b243372a14bb45e97af78ad5b8ec1edd8295a4f17f4b64dfbf3adface1"
+    },
+    {
+      "path": "tests/test_study01_report.py",
+      "sha256": "ebe557c6cb2ee24dfe66e18dea3ac79cdfe03ab30e0f1a3b9e5a5d1af64e2d71"
+    }
+  ],
+  "required_receiving_actions": [
+    "After the separate documentation/template preparation PR is received, reconcile #336 to actual main so its intended new executable scope is only the formatter and focused test plus the operational owner's integration.",
+    "Keep the formatter under tools, within the configured OpenGrep source_path. Do not relocate it or exclude it to manufacture a passing census/scan.",
+    "The sole operational writer must adopt the new exact current-source identity in .github/opengrep-reviewed-findings.json using existing producer/review conventions; preserve historical findings and receipts.",
+    "Add test_study01_report.py to CONTINUATION_TESTS in tools/verify.py. Reconcile the existing forward-adoption test and evidence under tests/test_continuation_registry.py without relaxing historical-source checks.",
+    "Supply applicable current-source and scan evidence, three-role exact-candidate reconciliation and all eleven required hosted checks before protected receiving."
+  ],
+  "implemented_here": [
+    "Formatter of existing paired_frames and describe outputs; no estimator",
+    "Empty-shell CLI and explicitly synthetic exercise",
+    "Manuscript source-context pointer, exact fractions, separate scopes and false authority flags",
+    "Deterministic CSV/SVG/JSON/Typst output with external fresh-directory and digest checks"
+  ],
+  "executed_evidence": {
+    "focused_tests": 5,
+    "focused_result": "pass",
+    "source_unchanged": true,
+    "template_sha256": "1bcfc4ff3c6e782b601917449d2f5f9eb149620d702f25c33f9430cae0c12a4e",
+    "pdf_repeats_identical": true,
+    "inventory_test_result": "fail_new_formatter_not_adopted",
+    "inventory_log_sha256": "c8cd8b8245ef06b28210cd5287a896697529450b69f8918bb281f91721ed6d90"
+  },
+  "acknowledgement": null,
+  "harness_adoption": false,
+  "source_or_scientific_qualification": false,
+  "publication_authorised": false
+}
