@@ -1,0 +1,2203 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "versioned_handoff_to_existing_source_publisher",
+  "date": "2026-12-30",
+  "status": "prepared_qualified_objects_transfer_pending",
+  "owner": "source intake; existing Track 15 workflow/publisher receiving integrator",
+  "canonical_intake": {
+    "path": "conductor/protocols/hf-raw-archive-intake-20261223.json",
+    "sha256": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221"
+  },
+  "rights_review": {
+    "path": "conductor/verification/data-recovery-20261230/rights.json",
+    "sha256": "fadecc9c201a479598eab24135acd9961d44b9ade080b3f864d44679a7a4b353"
+  },
+  "original_archive_objects": [
+    {
+      "source_id": "ABS_ASGS2021_MB",
+      "kind": "exact_original_archive",
+      "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+      "bytes": 228000896,
+      "source_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/MB_2021_AUST_SHP_GDA2020.zip",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "product_terms_member": {
+        "path": "MB_2021_AUST_GDA2020.xml",
+        "bytes": 25449,
+        "sha256": "a94cd7f39c6966894e276cd9a8bbc989d8dec0a9158d7ce8a6c26589117c1bde"
+      },
+      "attribution": {
+        "unmodified": "Source: Australian Bureau of Statistics.",
+        "modified": "Based on Australian Bureau of Statistics data.",
+        "additional": "ABS data used with permission from the Australian Bureau of Statistics.",
+        "include": "Exact product, edition, source URL, licence, original/member hashes, historical retrieval identity, publication access date and transformations; preserve source acknowledgements",
+        "endorsement_claim": false
+      },
+      "destination": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "observed_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+        "proposed_path": "bronze/ABS_ASGS2021_MB/d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895/abs_mb_2021_gda2020.zip"
+      },
+      "redistribution": "conditionally_eligible_exact_original",
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_ASGS2021_SA1",
+      "kind": "exact_original_archive",
+      "sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+      "bytes": 100630598,
+      "source_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA1_2021_AUST_SHP_GDA2020.zip",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "product_terms_member": {
+        "path": "SA1_2021_AUST_GDA2020.xml",
+        "bytes": 25585,
+        "sha256": "9f2f78c8ffc08064629bae6810b56098dfb1cf4e47432a59f0eac0f41ee591f0"
+      },
+      "attribution": {
+        "unmodified": "Source: Australian Bureau of Statistics.",
+        "modified": "Based on Australian Bureau of Statistics data.",
+        "additional": "ABS data used with permission from the Australian Bureau of Statistics.",
+        "include": "Exact product, edition, source URL, licence, original/member hashes, historical retrieval identity, publication access date and transformations; preserve source acknowledgements",
+        "endorsement_claim": false
+      },
+      "destination": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "observed_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+        "proposed_path": "bronze/ABS_ASGS2021_SA1/177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18/abs_sa1_2021_gda2020.zip"
+      },
+      "redistribution": "conditionally_eligible_exact_original",
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_ASGS2021_SA2",
+      "kind": "exact_original_archive",
+      "sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+      "bytes": 50678443,
+      "source_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA2_2021_AUST_SHP_GDA2020.zip",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "product_terms_member": {
+        "path": "SA2_2021_AUST_GDA2020.xml",
+        "bytes": 25419,
+        "sha256": "dd4e93d88f7a186824ce64b6a12929077b8bf619d49c07c808535df3439470ef"
+      },
+      "attribution": {
+        "unmodified": "Source: Australian Bureau of Statistics.",
+        "modified": "Based on Australian Bureau of Statistics data.",
+        "additional": "ABS data used with permission from the Australian Bureau of Statistics.",
+        "include": "Exact product, edition, source URL, licence, original/member hashes, historical retrieval identity, publication access date and transformations; preserve source acknowledgements",
+        "endorsement_claim": false
+      },
+      "destination": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "observed_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+        "proposed_path": "bronze/ABS_ASGS2021_SA2/c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148/abs_sa2_2021_gda2020.zip"
+      },
+      "redistribution": "conditionally_eligible_exact_original",
+      "transfer_executed": false
+    }
+  ],
+  "exact_member_objects": [
+    {
+      "source_id": "SRC-G06-AIHW-PPH",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "member": "aihw-hpf-76-csv-file-2017-18-to-2023-24.csv",
+      "sha256": "0c0287511efc18fa580ea6d1e14a394413efec5d7d2b7f705c62883fe2b93638",
+      "bytes": 252540398,
+      "terms_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/SRC-G06-AIHW-PPH/7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332/members/aihw-hpf-76-csv-file-2017-18-to-2023-24.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "AIHW_MBS_LOCAL",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "member": "aihw-phc-19-csv_file_2324.csv",
+      "sha256": "ffc45f732725e151850ac3694439804a5de694ab8188f8a18e6c037fb3f6e0fc",
+      "bytes": 109190495,
+      "terms_sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/AIHW_MBS_LOCAL/43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea/members/aihw-phc-19-csv_file_2324.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "AIHW_MBS_LOCAL",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "member": "aihw-phc-19-csv_file_2425.csv",
+      "sha256": "27474d5e5247429b3c1f6854f0195ee08722f10e3ea923bcf710d04590225001",
+      "bytes": 108806908,
+      "terms_sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/AIHW_MBS_LOCAL/43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea/members/aihw-phc-19-csv_file_2425.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "Metadata/2021Census_geog_desc_1st_2nd_3rd_release.xlsx",
+      "sha256": "4c4bd9e44c046376376ff7d1d6289403b4d3191399e9188df03fd35e52db069b",
+      "bytes": 3411053,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_unbranded_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/Metadata/2021Census_geog_desc_1st_2nd_3rd_release.xlsx"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "Readme/2021AboutDataPacks_readme.txt",
+      "sha256": "fd431ddc32af8051abda33253943733de01ea862fe3daeddcf0793ed0fb1f492",
+      "bytes": 9453,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/Readme/2021AboutDataPacks_readme.txt"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "Readme/2021Formats_readme.txt",
+      "sha256": "b6c24c932fb0265e9a6d070a789dbf3e123fe88850cd8c3d3a7b4d1074f21f1a",
+      "bytes": 2115,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/Readme/2021Formats_readme.txt"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "Readme/2021POA_readme.txt",
+      "sha256": "52980b76db6d83b13c586ca13704cbc7d401a55dbb005c2d3f49827611f2f0f4",
+      "bytes": 5005,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/Readme/2021POA_readme.txt"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "Readme/CreativeCommons_Licensing_readme.txt",
+      "sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "bytes": 1988,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/Readme/CreativeCommons_Licensing_readme.txt"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "Readme/esri_arcmap_readme.txt",
+      "sha256": "979572ce45f3f975092f1b7bf60f63adb9b8657b73832d0e62c057fcfebf90e6",
+      "bytes": 2800,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/Readme/esri_arcmap_readme.txt"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "Readme/mapinfo_Shp_readme.txt",
+      "sha256": "9747ce58833f32577919319391e9f12251f8c43411d29b491afcb91a02bba609",
+      "bytes": 525,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/Readme/mapinfo_Shp_readme.txt"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "Readme/Summary_of_changes.txt",
+      "sha256": "4a33b4b46ec71ede26a51070e174e1a3e3f268c4ef1efea26bde0ab31a7c9bca",
+      "bytes": 4932,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/Readme/Summary_of_changes.txt"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G01_QLD_SA2.csv",
+      "sha256": "929dcb9f6acf99cd358274e7562a83d466560147feb2c05fb9df77262a4df7d6",
+      "bytes": 246015,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G01_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G02_QLD_SA2.csv",
+      "sha256": "08644860d73eb332e332fea1b5dbe3de30b02d4edab5490a7669704036ff7917",
+      "bytes": 24093,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G02_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G03_QLD_SA2.csv",
+      "sha256": "786f10d82f9fb8bf21d059245c8bf28433ffa69a2a57c199e1bc8e89bc4d85df",
+      "bytes": 208433,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G03_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G04A_QLD_SA2.csv",
+      "sha256": "716c834098d612c60d1905fb3fbe6ea2ceffbb67ce7a2c699ec249767a9050d9",
+      "bytes": 375354,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G04A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G04B_QLD_SA2.csv",
+      "sha256": "5d0dc541134a42b569cfca0920352337f2824bd503b20c0cf8774698ac967242",
+      "bytes": 194083,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G04B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G05_QLD_SA2.csv",
+      "sha256": "c68a5e0020c79ab2703c1f9b07133cd9826eb56b7154c42cf26470bb321afcd7",
+      "bytes": 326764,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G05_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G06_QLD_SA2.csv",
+      "sha256": "d3332a339547f9e65bab45a6e654eac2e230c5a6261687614f7c28f1f5cb34d3",
+      "bytes": 242854,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G06_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G07_QLD_SA2.csv",
+      "sha256": "861e08433ebbd453a3c2d0fbb79f50b8d750b38846acb0ac6f72788b476d3761",
+      "bytes": 343342,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G07_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G08_QLD_SA2.csv",
+      "sha256": "ef6bf524e4ecfdd200e4c66ca04cdc314b5108424b39db286778930674dbb0d4",
+      "bytes": 306137,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G08_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G09A_QLD_SA2.csv",
+      "sha256": "74201b97d8790646eea8ec79120fda5514686b9af919ed08618b025378b7c17e",
+      "bytes": 247047,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G09A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G09B_QLD_SA2.csv",
+      "sha256": "5bbde9817750b47b2ec296fc574925e9a589bea5c7bea9d00f34ac1de3a7c235",
+      "bytes": 236535,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G09B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G09C_QLD_SA2.csv",
+      "sha256": "af4596cae54a6da24e2fa3c578ec346be4ab013664cf2642d5bc46fe632958ea",
+      "bytes": 262099,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G09C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G09D_QLD_SA2.csv",
+      "sha256": "78c4285921ffa826902c50eacaa0d72cdf38e4a2415f75d78233f5d842fbdf42",
+      "bytes": 238136,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G09D_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G09E_QLD_SA2.csv",
+      "sha256": "9774c210720d377fa2a167412366bfed018cc19086601e130207ff6079fcac18",
+      "bytes": 239148,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G09E_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G09F_QLD_SA2.csv",
+      "sha256": "e8367e0caefd2bd0edd623f724839a95f2c1c9f9e4f71448e0820183699ebab1",
+      "bytes": 269704,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G09F_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G09G_QLD_SA2.csv",
+      "sha256": "6df73903c3d5781cde548d80b5b5673bf22cf8e28e92d97586e1dddd6c6fb48b",
+      "bytes": 243055,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G09G_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G09H_QLD_SA2.csv",
+      "sha256": "d462a262f8d290aff336cef45639901dd52514b6a88f2d1770e6c025c05282ab",
+      "bytes": 253375,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G09H_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G10A_QLD_SA2.csv",
+      "sha256": "3f2a10ab598486692aa2c93044959dc932bd362676afc19679b11b3e58b759c6",
+      "bytes": 236698,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G10A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G10B_QLD_SA2.csv",
+      "sha256": "8daaed7652674335dd7e4065964fd62cb4f9840b5da72cffed4b087531c25f6f",
+      "bytes": 239049,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G10B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G10C_QLD_SA2.csv",
+      "sha256": "9d263622706fd95e122cb106530db4584efb15f84a2a9d096214fd23b8eac38b",
+      "bytes": 251395,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G10C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G11A_QLD_SA2.csv",
+      "sha256": "bae282c70bafb3e50ed6ae2514a041daa36e3575640434a523f1c173a30dae4f",
+      "bytes": 256363,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G11A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G11B_QLD_SA2.csv",
+      "sha256": "e42ced817af84db59ac3ea1a41f60c2bdc20714d5ff5b8292450e2b59cc78d7d",
+      "bytes": 263964,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G11B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G11C_QLD_SA2.csv",
+      "sha256": "512889434ac2454fba7b555c3e4a5c386bf3dcb5005cca0d7c4685efcd325886",
+      "bytes": 245309,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G11C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G11D_QLD_SA2.csv",
+      "sha256": "6967f7f5332715085d73b509cb6a6b97bef20bac919986d6f84d944a0103d472",
+      "bytes": 229294,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G11D_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G12A_QLD_SA2.csv",
+      "sha256": "698fc420bbab3af9fb868723b03177a6dc44ea474c19e8b201ba0aecf8c12e43",
+      "bytes": 265853,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G12A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G12B_QLD_SA2.csv",
+      "sha256": "5b80d59d90c19d4c5445b594062d9805e3ec840f5054e67108e356b3394d020f",
+      "bytes": 249033,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G12B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G13A_QLD_SA2.csv",
+      "sha256": "19492a48826b760525cda1b121fb3d90a98f71d2a8f16ea1f97e8a2697016a1f",
+      "bytes": 270948,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G13A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G13B_QLD_SA2.csv",
+      "sha256": "e651d35ed42820da68302a7672cbd7448321a59895d0bfd8a2e87873569ee370",
+      "bytes": 284819,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G13B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G13C_QLD_SA2.csv",
+      "sha256": "160534f1886ee20203ec2102d9a199b7da7a55578d0ae20128e5261a220c1850",
+      "bytes": 289411,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G13C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G13D_QLD_SA2.csv",
+      "sha256": "0f404c6cc022016421d58499486b4db7427859217bb8b2ab7494b07cf1acaf62",
+      "bytes": 278518,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G13D_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G13E_QLD_SA2.csv",
+      "sha256": "fe2152f8b009c2ed88b31b68b43a80150387d44de033da8c3074a352243295cc",
+      "bytes": 82370,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G13E_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G14_QLD_SA2.csv",
+      "sha256": "321082c38149092d6b5fb768965f1ae71270eca0e218898c4158d064599f13b4",
+      "bytes": 182863,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G14_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G15_QLD_SA2.csv",
+      "sha256": "1a8f1fe6137650c73eb2a6b2edbb758986ab1fd162104406e49680d45bebd26a",
+      "bytes": 154631,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G15_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G16A_QLD_SA2.csv",
+      "sha256": "cd00c13cf3a3a9c74307191e0512a6a1c266ac848b8423f7a50b9202113343c4",
+      "bytes": 343826,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G16A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G16B_QLD_SA2.csv",
+      "sha256": "598d14f7edfe09f997e6f56860fa525eae92e2ef511feda8b4bc9264fc9fe684",
+      "bytes": 74363,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G16B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G17A_QLD_SA2.csv",
+      "sha256": "116e354f464bf66ad0db35dcdf6cdecba730bdb2e5b7788caa966ed6428fe96a",
+      "bytes": 318760,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G17A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G17B_QLD_SA2.csv",
+      "sha256": "b9695b5be2fdd3bb8bf545cb5f719e208cd767b703381dffc5ddc80b66da1764",
+      "bytes": 328229,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G17B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G17C_QLD_SA2.csv",
+      "sha256": "1b0c2cff883f721507cdefe7a336c5150098b68a8eb15fffa0023a7b42cd9c5d",
+      "bytes": 191743,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G17C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G18_QLD_SA2.csv",
+      "sha256": "4b0962033bdda07d2859a8480676c51b6ca573860d42735d308f91451d1ff578",
+      "bytes": 284294,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G18_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G19A_QLD_SA2.csv",
+      "sha256": "fc56c1bce6e922ddd5382b71fa0cb9a86b2a33174a85be0eba9ecf19ded12ad6",
+      "bytes": 315495,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G19A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G19B_QLD_SA2.csv",
+      "sha256": "14f61c59d2956ca30f62ddd2d4a7e7363c6684bbfa5ecc206d6eecf6054806f5",
+      "bytes": 336559,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G19B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G19C_QLD_SA2.csv",
+      "sha256": "fae830f1e45bbee4e35795db8bd0c060bc9222667cab5a45ca6b05e2d8c7a78e",
+      "bytes": 48429,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G19C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G20A_QLD_SA2.csv",
+      "sha256": "6fdebb0e62da0762509c157eb94be13d90d5a410bdef14146a1937cdd22e3c8d",
+      "bytes": 381898,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G20A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G20B_QLD_SA2.csv",
+      "sha256": "95f82dc6d15692018bff26320c5c0edcb4789ae76bc89aa69fee9c2486bdff2f",
+      "bytes": 29851,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G20B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G21A_QLD_SA2.csv",
+      "sha256": "d4cf444ccf9c7ca80e57d55862b67859b04f0510939c976058d461aa5ebae17a",
+      "bytes": 309294,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G21A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G21B_QLD_SA2.csv",
+      "sha256": "c4d185e47f91dd7f4d45be1936354ab685eacba956fe4286aa3676e29577f0df",
+      "bytes": 356650,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G21B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G21C_QLD_SA2.csv",
+      "sha256": "a60d33ed305520c8d24426cc4a44523bbdb79c0b9f38253cdd6a81a1bdbdd6cf",
+      "bytes": 238223,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G21C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G22_QLD_SA2.csv",
+      "sha256": "d4b4065951bd44309c4cef3728d731cf7a8db7b1fbe3e622ea32535c1f2655f2",
+      "bytes": 316473,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G22_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G23_QLD_SA2.csv",
+      "sha256": "4baab56f518552f360c8bd10153e460519553919e3719582442d73f99829aaf4",
+      "bytes": 243970,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G23_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G24A_QLD_SA2.csv",
+      "sha256": "241fd2bc13249e51bb6862b07562a05d963459f12fcc71c4c265f159a503a707",
+      "bytes": 375565,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G24A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G24B_QLD_SA2.csv",
+      "sha256": "1099a06ef34544a668bda1bbff9d447a1df3a13339775ec3c3599ccff893f41d",
+      "bytes": 28250,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G24B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G25_QLD_SA2.csv",
+      "sha256": "c7b3115bfbb00a725f54d124d105f082fdc3a990cc60e4a6b4ac500c9669bc53",
+      "bytes": 242902,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G25_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G26A_QLD_SA2.csv",
+      "sha256": "97f8205ab951e18431ab3e1d36f5164d106806ec65203b237a715ce5213f2a54",
+      "bytes": 355492,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G26A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G26B_QLD_SA2.csv",
+      "sha256": "b35a81bbb2c86a7bbe65978fd3bd04cd32981234a5b313578618ed71d2a6423c",
+      "bytes": 27698,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G26B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G27A_QLD_SA2.csv",
+      "sha256": "ddb098f29a4d4fe1e780e586c845b81f3602ecb5b4e0d02a2a5b486a4901a2f8",
+      "bytes": 332995,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G27A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G27B_QLD_SA2.csv",
+      "sha256": "23abdb4f0c36003980b5a1a01b2b45f2eb2959912a4d745567b60e5df82b5f75",
+      "bytes": 285556,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G27B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G28_QLD_SA2.csv",
+      "sha256": "918334a68d4c8862aef69492acf3241187c98fd659acc106654f155440902790",
+      "bytes": 234865,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G28_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G29_QLD_SA2.csv",
+      "sha256": "0538e4be27a586bc54f3df0fe62231ff832378a6bcf7afaa0d0212bc4ea87af6",
+      "bytes": 99341,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G29_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G30_QLD_SA2.csv",
+      "sha256": "10d6b84e988e921960126abd96340a92c85ad2e271e8646ab8f5295d08c61f8c",
+      "bytes": 167400,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G30_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G31_QLD_SA2.csv",
+      "sha256": "689e93b666ba07849630047e558c452ad30c11e01813aba37a081895f4a955bf",
+      "bytes": 18671,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G31_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G32_QLD_SA2.csv",
+      "sha256": "a4f1bdebfde2cc2d592dd1185e96ec1226c39f1fe2e985636bda2560e4fc1259",
+      "bytes": 162089,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G32_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G33_QLD_SA2.csv",
+      "sha256": "4a0cc7d4ec42ba975d6100755c2d099fda7fa2b454370134f4b86599ab1b6145",
+      "bytes": 116935,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G33_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G34_QLD_SA2.csv",
+      "sha256": "3a6d2cb274d8e71ee4a55883f7cf80aadbfcb331a45654ed3da489a6d8c480cc",
+      "bytes": 23802,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G34_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G35_QLD_SA2.csv",
+      "sha256": "6a52cb3c1fa5875337bfd20522a19bd1be0122b06e41f042b8bc412fa9a61621",
+      "bytes": 48190,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G35_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G36_QLD_SA2.csv",
+      "sha256": "fb02f921bdb2ddf9ec3ae25c704228a35d44811e31d8d6d0286f76f9d5f3ae50",
+      "bytes": 71529,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G36_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G37_QLD_SA2.csv",
+      "sha256": "8f131c151eb91cc2658f5bc7e35222f118cadb5268b70453d5737827a6259813",
+      "bytes": 115102,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G37_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G38_QLD_SA2.csv",
+      "sha256": "cbe7b10f558685d7ddbd226ef4c6356c2aebd7c2c16797b7df0222d898808ede",
+      "bytes": 113516,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G38_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G39_QLD_SA2.csv",
+      "sha256": "74c052b213ca4cdc2271dfcec6783704f2b1a1aabc928a7fac7996f26e6ed92e",
+      "bytes": 194022,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G39_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G40_QLD_SA2.csv",
+      "sha256": "6065f2c352d781251773ff46d9757bae6443b95fb12a1e78b1cabf970e944566",
+      "bytes": 153113,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G40_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G41_QLD_SA2.csv",
+      "sha256": "50170b3c7b2395a3718fb45d05b85e821c1cb799d4f1d93055f33c7a624b4dd2",
+      "bytes": 167564,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G41_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G42_QLD_SA2.csv",
+      "sha256": "d8453d37b865deac37fca72f3f97e310bd501eb9682016eb2bc37621d026dc34",
+      "bytes": 196902,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G42_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G43_QLD_SA2.csv",
+      "sha256": "1a2b06e3089440459c47b64855aba698085a1d1bd5cf7ebcce7380ec2735a345",
+      "bytes": 160729,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G43_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G44_QLD_SA2.csv",
+      "sha256": "bb40c1a74556f452ba575059a57c33b49c4ae7dcfae19ad8f3c87148125b9ad4",
+      "bytes": 96661,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G44_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G45_QLD_SA2.csv",
+      "sha256": "3df817e4b3d26c1a421af9ee0976e3c079c6df81568e7722df03b2b791547571",
+      "bytes": 105697,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G45_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G46A_QLD_SA2.csv",
+      "sha256": "ba65b4fe8218e37a2e6f6bfc1e316d4e741b8513ea185f66350608efe2369b0c",
+      "bytes": 329333,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G46A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G46B_QLD_SA2.csv",
+      "sha256": "70d3619225308b241fba6a01fa3bf32e02bf97d417469e0b5b65f71d9cb0d2b7",
+      "bytes": 300297,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G46B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G47A_QLD_SA2.csv",
+      "sha256": "183ae5436001ee750f1445f2096c990917a2d0d6085069782877d8fa3e2b9858",
+      "bytes": 270713,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G47A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G47B_QLD_SA2.csv",
+      "sha256": "b570a88642fbfaee5258f1b5c35bbcec8addbeeb57c77f3410499ad60d6f069e",
+      "bytes": 264232,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G47B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G47C_QLD_SA2.csv",
+      "sha256": "1bcb41861b2c6aa074344d7ff66b2c8c5f5567a3d2d18098473dc5a8727b7c6a",
+      "bytes": 260334,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G47C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G47D_QLD_SA2.csv",
+      "sha256": "a368df4e57b362803d770e7fc3990c72bbc22605e9d40e9ec0366753220f94b8",
+      "bytes": 249758,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G47D_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G47E_QLD_SA2.csv",
+      "sha256": "9a337bb69a1a7408189d86a832c4d3a9bc767f82f5da660f4884c06136365767",
+      "bytes": 239011,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G47E_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G47F_QLD_SA2.csv",
+      "sha256": "df1e88d0ff391987d34b8c906b2f88d9e971ba0149548315f843721ce46616b3",
+      "bytes": 229238,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G47F_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G48A_QLD_SA2.csv",
+      "sha256": "8b2a3ac2df5a2b7a77a7e9be1e6e523f32ac4fa72a09388d7565cb41cf98cd20",
+      "bytes": 262053,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G48A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G48B_QLD_SA2.csv",
+      "sha256": "c377da3360470779764cc74e5e778e568b2bfde1572ae0608bb582f7b721b510",
+      "bytes": 125734,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G48B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G49A_QLD_SA2.csv",
+      "sha256": "3bd699e10bdf6d04e354cae45b3f3d3cecaddbf983bab3b9897b98fba5588804",
+      "bytes": 324507,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G49A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G49B_QLD_SA2.csv",
+      "sha256": "87ad1e3291f434f7c4bafe28031a038de04f5e651cd0ca3f1c1e8458a8a0cdaf",
+      "bytes": 175260,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G49B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G50A_QLD_SA2.csv",
+      "sha256": "0c00337e1c1d0b4953ec2e890d8ac371f031d4159f73197848d144675f7fb8fc",
+      "bytes": 295938,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G50A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G50B_QLD_SA2.csv",
+      "sha256": "10e11a08b20c33daabb64ba285b84c9243fc4f10c1b37ad21562d313cfece383",
+      "bytes": 322262,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G50B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G50C_QLD_SA2.csv",
+      "sha256": "f11078ab729331fec6b11d3065dc3e7839fb1122305497d890c2adc8bc2210a7",
+      "bytes": 16508,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G50C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G51A_QLD_SA2.csv",
+      "sha256": "bd06574b42f87a6e941990fb386057bfed6ddbec6abe8545353737d1a7c807b0",
+      "bytes": 270341,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G51A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G51B_QLD_SA2.csv",
+      "sha256": "d33c843971e8449720b0e7f7c85de2ef985c31a26fb5e1eac812d75adddacd36",
+      "bytes": 297285,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G51B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G51C_QLD_SA2.csv",
+      "sha256": "e823633ffe6a0b612f70dfafd0e7570099226dfd7eb23288805b626a7a2aa9b6",
+      "bytes": 79767,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G51C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G52A_QLD_SA2.csv",
+      "sha256": "d0e711703bf723aa999145baf31586c6de50849552a138e023c0d32d22df76b0",
+      "bytes": 264324,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G52A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G52B_QLD_SA2.csv",
+      "sha256": "5fb2907984d188f3f626da7e2308fed974a815047cff8bd4f55743d730d299f4",
+      "bytes": 273776,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G52B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G52C_QLD_SA2.csv",
+      "sha256": "73c8c787708789899005f7668a116ee71b95e43688c99426a6ca06204f0bc04b",
+      "bytes": 129096,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G52C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G53A_QLD_SA2.csv",
+      "sha256": "9f617aca91297d999f091a4ba63eba1a4844b9ad495e4167f069c88d2b7d59c5",
+      "bytes": 275992,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G53A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G53B_QLD_SA2.csv",
+      "sha256": "668c47056e469f411263eb09734d8b4d02d03af69e4171460e144969ba612c06",
+      "bytes": 293194,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G53B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G53C_QLD_SA2.csv",
+      "sha256": "76952d9274729c2f5876689abf804ffb62e5fdf5b8f56eb4489c862684dc82ba",
+      "bytes": 74001,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G53C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G54A_QLD_SA2.csv",
+      "sha256": "5c2a90fd7f3f0e7614fe8ef0eb41c8d6b75f567bbe8bb1152c455970e626d561",
+      "bytes": 278347,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G54A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G54B_QLD_SA2.csv",
+      "sha256": "e7a6a0fa5c3620f07902f385bf6225be3fc8264f1b8f1ec4a97c16037a32771e",
+      "bytes": 279172,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G54B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G54C_QLD_SA2.csv",
+      "sha256": "dd291a01d2977975b62be6d2025424e28b502497fd73d70daaf220592f0d569e",
+      "bytes": 300762,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G54C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G54D_QLD_SA2.csv",
+      "sha256": "602ecbfffe55c7d2361044c34f1845f7ccd4a6e514d1114f4593ff4a430cd82f",
+      "bytes": 56601,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G54D_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G55A_QLD_SA2.csv",
+      "sha256": "ff2220ae3b77ea288b0091047b139ff34acdd9898da12cf8716232009aef3e8f",
+      "bytes": 279286,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G55A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G55B_QLD_SA2.csv",
+      "sha256": "f9d7fe015b2ab4fd66e18be359df0f8a46f81de82643f6d833ca004e288fd29d",
+      "bytes": 281342,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G55B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G55C_QLD_SA2.csv",
+      "sha256": "58550df89ea9569ad99342ad8b1caa87bec55d1bef115cf33231d9045d0712fc",
+      "bytes": 306838,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G55C_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G55D_QLD_SA2.csv",
+      "sha256": "ad06e7d52e7544abd95d49ae590cad57ff85b25ff5f01d406985058e82fd79ee",
+      "bytes": 58575,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G55D_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G56A_QLD_SA2.csv",
+      "sha256": "7b2cf983c50214a07d6dadefc1134f153c6a911b7c96f1f4969b7b009ec656b0",
+      "bytes": 295093,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G56A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G56B_QLD_SA2.csv",
+      "sha256": "38648abcf62f67968aa41d504b568d1fc5a5672b66f24dac58b16b9b4e741cb3",
+      "bytes": 27746,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G56B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G57A_QLD_SA2.csv",
+      "sha256": "ab49f65e248c1804145b7c512303891d478ca23789e3522fac395bbf36cf47f6",
+      "bytes": 251064,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G57A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G57B_QLD_SA2.csv",
+      "sha256": "55a4508427431069e60620bd398110906882a2cd49ee72b010f582be3b92dee2",
+      "bytes": 60564,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G57B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G58A_QLD_SA2.csv",
+      "sha256": "1c230e787b678e37984a6fdb64b4bdc23636845f4801bac3efafc6cf42562bd2",
+      "bytes": 247910,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G58A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G58B_QLD_SA2.csv",
+      "sha256": "37d1c225860b67c733ccf47bb92f5543ef58ad57775d5171742b1ff6748756f1",
+      "bytes": 61404,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G58B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G59A_QLD_SA2.csv",
+      "sha256": "b2663167f474fc8c08e9fcd428ca0953381b678842481c8d661d1d498651f0f8",
+      "bytes": 251875,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G59A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G59B_QLD_SA2.csv",
+      "sha256": "62902554520617ce9b4073883c2deeeec31251af50d83064c803593c8533bed5",
+      "bytes": 34683,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G59B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G60A_QLD_SA2.csv",
+      "sha256": "89211878b1d1669ad35aabfe5377243268fadc5dc1774487216d12d659537072",
+      "bytes": 312871,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G60A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G60B_QLD_SA2.csv",
+      "sha256": "728285fb37653ff215a2f4282ce75b4c730013ce69936424aa424aa8e39cffc8",
+      "bytes": 173346,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G60B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G61A_QLD_SA2.csv",
+      "sha256": "d6892fee791aad2bf34ff915d91e1d9af29a021a38cd3760a2e3b53855ccb14c",
+      "bytes": 318746,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G61A_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G61B_QLD_SA2.csv",
+      "sha256": "69389212cc10b861772313053069e6681d57822c4bd639469c3e58200caa1b6a",
+      "bytes": 178577,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G61B_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    },
+    {
+      "source_id": "ABS_GCP2021_QLD_SA2",
+      "kind": "exact_member_of_retained_original",
+      "original_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "member": "2021 Census GCP Statistical Area 2 for QLD/2021Census_G62_QLD_SA2.csv",
+      "sha256": "97244aeec3f60938838d762712c383cc171534bf37664fd8777aada1c657a8fe",
+      "bytes": 164213,
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "licence": "CC-BY-4.0",
+      "redistribution": "conditionally_eligible_exact_member",
+      "destination_proposal": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "path": "bronze/ABS_GCP2021_QLD_SA2/62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43/members/2021 Census GCP Statistical Area 2 for QLD/2021Census_G62_QLD_SA2.csv"
+      },
+      "transfer_executed": false
+    }
+  ],
+  "counts": {
+    "exact_original_archives": 3,
+    "exact_statistical_or_support_members": 130,
+    "aihw_csv_members": 3,
+    "gcp_members": 127
+  },
+  "conditions": [
+    "Use the existing admitted publisher; do not grant credentials or create an alternative route.",
+    "Three ABS original destinations retain the existing intake proposals. Member destinations are proposals for receiving-owner confirmation.",
+    "Preserve individual attribution from rights.json, original URLs, original/member/terms hashes and all suppression/native-support limitations.",
+    "Keep excluded metadata workbooks, whole held containers, complete HTML captures and mixed-rights outer Library packages out of public transfer.",
+    "An extracted member or rebuilt subset is not the original container; canonical original-source lineage remains required.",
+    "Record immutable Hub commit, exact object path, independent size/hash readback and separate catalogue/scientific/publication decisions."
+  ],
+  "execution": {
+    "publisher_route_admitted": false,
+    "hub_uploads": 0,
+    "hub_revision": null,
+    "readback_verified": false,
+    "catalogue_registration": false,
+    "scientific_acceptance": false
+  },
+  "blocked_by": "publish-hf.yml is currently a read-only preflight; Track 15 owns admission of the trusted writer and existing inventory/interpreter decision."
+}

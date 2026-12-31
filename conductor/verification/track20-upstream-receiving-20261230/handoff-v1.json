@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-RECEIVING-20261230-V1",
+  "as_of": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "owning_workstream": 3,
+  "recipients": [
+    "operational_automation_and_repository_standards",
+    "independent_scientific_qualification",
+    "research_portfolio",
+    "single_receiving_integrator"
+  ],
+  "base_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "packages": [
+    "TRACK-20-PR-3",
+    "TRACK-20-PR-4"
+  ],
+  "shared_registers_modified": false,
+  "shared_source_binding_modified": false,
+  "source_binding_path": "conductor/verification/maintenance-repair-20261220/track15-current-source.json",
+  "source_binding_predecessor_sha256": "9486f6f002e3134fea5ae165abd39ed899a5d1da970d5887550beca4b9c6c089",
+  "source_binding_proposal": {
+    ".github/workflows/track20-dapane-discount-receiving.yml": {
+      "previous_sha256": "16fa2330d0440b679954c42adb7da695a97f2de28a29d7dca5a6ae7980f9163c",
+      "proposed_sha256": "76adf2561652609b115b7b02663d0aa00285a6aa6be3508a36e4ac7f8f2e1bf3"
+    },
+    "frontier/populate-exchange.schema.json": {
+      "previous_sha256": null,
+      "proposed_sha256": "e243bc5e0dabb84715f0c5d2dd833963ed22a26dc111abe42ad84fe5692431f2"
+    },
+    "frontier/populate_exchange.py": {
+      "previous_sha256": null,
+      "proposed_sha256": "1f44bc0b99d8be5982313b37b1a8ff35af19d2781074d729f5aef04d73b07c01"
+    },
+    "frontier/quasi_experimental_frontier.py": {
+      "previous_sha256": "baf0bc7ce4c220f15534e0630eaf6becd5c514e896f51638c69c291f0a11e796",
+      "proposed_sha256": "d60f6ef4f9afba0f5f2b5d29d06ebd6d5471c21780e33f3460556a61f911355d"
+    },
+    "tests/interop/mars-fit.schema.json": {
+      "previous_sha256": "46f6ee633aaa692fbbbfc914104194d26976b0838d65561163b2505044e66452",
+      "proposed_sha256": "7e048cc77b996ade721942be07454020e70e4bea577e59c7091df3e2b169d703"
+    },
+    "tests/interop/mars-study04.schema.json": {
+      "previous_sha256": "2932bfb49d8295f4344f33ffcc6a0879cb2320015aade67bf2e7790129db4d06",
+      "proposed_sha256": "c8d1cf9c3826502008dbd42de19d1bc2cf7cca507170b165658fcf426474483c"
+    },
+    "tests/interop/mars.schema.json": {
+      "previous_sha256": "7de8c2bc68c3407f1ca6cda4412f4e38053845940235c2ca2f1c7e01c114b462",
+      "proposed_sha256": "52ba1c9a3a0f76328be23d425d65ce72d62859e7254a4f3e5b4ff861c3979c8c"
+    },
+    "tests/test_track17_quasi_experimental.py": {
+      "previous_sha256": "8de5a88d05c58de2cd564814749be6d59f78bb226b136784bacff2418f53c352",
+      "proposed_sha256": "cc074e19724b3075d48b71b94d2d58b563ef1cbc5c31682dd72df370ea8bd27b"
+    },
+    "tests/test_track20_exact_allocation.py": {
+      "previous_sha256": null,
+      "proposed_sha256": "9455e17e489d2f9885c4bb0ef5ec2c24ece83331aa6d77a3134ae06fabb5cce8"
+    },
+    "tests/test_track20_manifests.py": {
+      "previous_sha256": "c142e4294116366ad99989b63db74186fe7157b37bdb105a2b72ed4f4b4f1c9c",
+      "proposed_sha256": "64107329fff3c3c9977a30fb586ef5440057e98ae9e4ee6b37e3638612dd92f2"
+    },
+    "tests/verify_track20_exact_allocation.py": {
+      "previous_sha256": null,
+      "proposed_sha256": "6e2842d126d2ad95960cf92075278db8245842a13fef8aa5deb0746aefdad5d2"
+    },
+    "tests/verify_track20_mars.py": {
+      "previous_sha256": "af5e0d8c556b815058f438a0da63493ba66df7498724e7c5b8d9495a11d8c8d8",
+      "proposed_sha256": "c49076c709287ccce399ec779becca1cc9d3198a0965ecfad38a2363b31c13da"
+    }
+  },
+  "source_binding_patch": "source-bindings-v1.patch",
+  "source_binding_patch_sha256": "3b837ee87a3527b026b231fcfa7c2711be137463f5eeeee9a0e236b1c1878b17",
+  "received_upstream": [
+    {
+      "repository": "edithatogo/populate",
+      "pr": 24,
+      "revision": "e79a947f7574182fce52cc702e6162c0dcd5cd16",
+      "tree": "37bf05b4a5337655e7bf65ca360e83bd1552561b",
+      "scope": "largest_remainder_exact_rational_v1",
+      "native_run": 52742398164,
+      "native_job": 163238626334,
+      "native_comparisons": 1034,
+      "refusals": 14,
+      "comparison_sha256": "9e7e66fabaa202b861e634c9151936de0cee79e839c8c572130316eaf99de972",
+      "historical_240_cell_sha256": "456c50a0c11b427c503157611f560e57e8d81f612745ff7cb8a9aadfdf2cb8c9",
+      "independent_panel": "three distinct reviewer executions passed",
+      "consumer_receiving": "pending"
+    },
+    {
+      "repository": "edithatogo/mars",
+      "pr": 270,
+      "revision": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+      "tree": "391f9fe7aac74f97d208bff7081baebe651f2702",
+      "scope": "portable-model explicit null score preservation",
+      "native_run": 52742207691,
+      "bindings_run": 52742207644,
+      "linux_tests": {
+        "passed": 452,
+        "skipped": 3,
+        "expected_failures": 7
+      },
+      "independent_panel": "three distinct reviewer executions passed",
+      "consumer_receiving": "pending",
+      "retained_unrelated_failure": 52742207351
+    }
+  ],
+  "local_checks": {
+    "quasi_experimental_tests_passed": 45,
+    "exact_exchange_tests_passed": 4,
+    "schema_shape_tests_passed": 3,
+    "workflow_contracts": {
+      "executed": 103,
+      "failed": 4,
+      "status": "pending_owned_census_and_pin_adoption"
+    },
+    "source_binding_test": "failed as expected until integrator adopts the changed exact hashes"
+  },
+  "integrator_actions": [
+    "Verify the predecessor hash and adopt only this source-binding delta after reviewing the exact candidate.",
+    "Register tests/test_track20_exact_allocation.py in the existing explicit verification inventory.",
+    "In the owned workflow contract tests, receive MARS53c8a6aa, schema count21, exact-allocation-parity Python job and its artifact uploader; preserve the original five-failure receipt and corrected guard.",
+    "Retain failed source-binding and disk-full attempts; run the actual required checks on the integrated candidate.",
+    "Receive the actual native exact-allocation and MARS three-exchange receipts before any production cutover.",
+    "Link the owning Track 20 plan without completing the full Stage A/B packages while requirements remain open."
+  ],
+  "other_workstream_inputs": [
+    "EVPI-COMMON-OFFSET-1 from scientific qualification is under upstream Voiage correction; historical evidence stays unchanged.",
+    "Research portfolio WS5-UPSTREAM-01 requires preserved publication/atlas controls and a successor notice for changed output contracts.",
+    "User indicated Digital Equity as publication package owner after checking the other chats; a reusable versioned package is being qualified separately."
+  ],
+  "production_implementations_retired": [],
+  "stage_b_authorised_by_this_record": false,
+  "empirical_scientific_acceptance": false,
+  "publication_authorised": false
+}

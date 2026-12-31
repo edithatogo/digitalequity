@@ -59,8 +59,16 @@ against `d4f03e788a2880fc5a1cd8d1e8d31a8b9f4ba67c`: all three passed.
 No numerical implementation or executed result changed, so no broad rerun
 was needed. Historical qualifications and failed attempts are not overwritten.
 
-Hosted checks and protected receiving continue through
-[PR #335](https://github.com/edithatogo/digitalequity/pull/335). This final
-review-record update changes only review/receiving metadata and the owning
-Track 11 plan; the reviewed method, contracts and numerical evidence retain
-their exact hashes. The PR records reconciliation of this receiving update.
+All eleven required hosted checks passed on final head `f67aed33`, and
+[PR #335](https://github.com/edithatogo/digitalequity/pull/335) was protected-squash
+merged as `0a22a74d963ad92607f5dad7b99dfe8ca6e907f9` at 22:29 Brisbane on
+30 December 2026. The actual merge tree equals the independently reviewed
+head tree; the completed remote branch is absent. The
+[receiving receipt](receiving.json) retains exact check identities and the
+hosted estimator's tested-tree mapping. The supplementary Library archive
+retains its original hosted artifact beyond GitHub's artifact expiry.
+
+This close-out changes only receiving metadata and the owning Track 11 plan.
+The method, contracts, numerical evidence and empirical holds retain their
+exact hashes. Earlier pending checkpoints remain historical observations,
+and failed attempts are preserved. No additional scientific run is claimed.

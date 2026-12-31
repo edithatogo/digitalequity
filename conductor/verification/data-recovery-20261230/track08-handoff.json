@@ -1,0 +1,591 @@
+{
+  "format": "track08_bounded_source_recovery_handoff_v1",
+  "version": "1.0.0",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "https://github.com/edithatogo/digitalequity",
+  "live_main_sha": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "local_base_sha": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "agent": "/root/failure_diagnostics",
+  "scope": "One bounded official-public source-intake review, no real analysis or repository writes.",
+  "canonical_requirement_ids": [
+    "TRACK-08-PR-2",
+    "T06-F01"
+  ],
+  "downstream_tracks": [
+    "TRACK-11",
+    "TRACK-12"
+  ],
+  "baseline_identified_before_search": true,
+  "baseline_evidence": [
+    {
+      "path": "AGENTS.md",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 2324,
+      "sha256": "2519d1b987d5a3e1431df156fad73e6f7191f170167be1df5e36f0956da88b77"
+    },
+    {
+      "path": "conductor/workflow.md",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 10790,
+      "sha256": "59f291d94776029e24ce0cee71aa811da1e0bafebd0e9921f48457ca6436d449"
+    },
+    {
+      "path": "conductor/tracks/track_08_intervention_history_20261218/plan.md",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 18695,
+      "sha256": "ef42224c1e0b6dbeeb29df765289f0c4d83ba53816dcb6decc7ab4af38dedd3b"
+    },
+    {
+      "path": "conductor/tracks/track_08_intervention_history_20261218/spec.md",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 2442,
+      "sha256": "36a97a16db701a8730803a94cf2f8c53f271091a0d6df7c226a0555d89053e6b"
+    },
+    {
+      "path": "docs/track-08-information-requests.md",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 16739,
+      "sha256": "ee9c6201da8216795795843828d558c82491bcebd25512d9f7b9044a92190299"
+    },
+    {
+      "path": "conductor/verification/track-08-20261219/identity/qualification.json",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 9295,
+      "sha256": "68043e070732527bed28a33f7f77c60141c0741c0b1bd55308d5b2819090b21a"
+    },
+    {
+      "path": "conductor/verification/track-08-20261219/identity/sources.json",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 11957,
+      "sha256": "7f02c24d3f898afd4fa01db71052d27b9057d3f7c3d4ce6fe2fd407fe0db7383"
+    },
+    {
+      "path": "conductor/verification/track-08-20261219/commissioning/sources.json",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 8901,
+      "sha256": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
+    },
+    {
+      "path": "conductor/verification/track-08-20261220/evidence-followthrough/receipt.json",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 20946,
+      "sha256": "2b889bac88d306237d1c14d85f559f8f3de00353e12447f96f1986ae6f76f552"
+    },
+    {
+      "path": "conductor/verification/track-08-20261221/kmz-intake.json",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 1936,
+      "sha256": "b39cb01a4398075c878c29a7aafd3aa109bf0dc5dfffa127bd7d66cb01f5bb14"
+    },
+    {
+      "path": "tools/mbsp_identity_review.py",
+      "git_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+      "bytes": 17243,
+      "sha256": "041d0a19d197b85ebe8b496beb157d109fe7f433534df6baecb1fbe4bf11051c"
+    }
+  ],
+  "summary": {
+    "identity_cases_reviewed": 13,
+    "timing_conflicts_reviewed": 5,
+    "new_complete_historical_serving_asset_resolutions": 0,
+    "new_resolved_timing_conflicts": 0,
+    "new_documentary_subfacts": 1,
+    "new_source_files_retained_for_viewing": 2,
+    "new_dataset_admissions": 0,
+    "new_catalogue_partitions": 0,
+    "new_first_service_intervals": 0,
+    "new_treated_histories": 0,
+    "new_untreated_controls": 0,
+    "real_data_analytical_runs": 0,
+    "external_outreach": 0,
+    "remaining_identity_cases": 13,
+    "remaining_timing_conflicts": 5,
+    "unchanged_prior_matches": 17,
+    "unchanged_prior_operational_upper_bounds": 12
+  },
+  "new_documentary_subfacts": [
+    {
+      "native_label": "Musgrave River",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "fact": "DA/4673 decision: approval on 25 June 2024, notice 3 July 2024; approved application parcel Lot 1 SP314593.",
+      "status": "source_fact_verified",
+      "locators": [
+        "physical page 1: decision and notice dates",
+        "physical page 2: parcel and outstanding building-work permit",
+        "physical pages 4 and 8: commencement conditions and notification"
+      ],
+      "source_url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/07/DA4673-Decision-Notice-Approved.pdf",
+      "not_resolved": [
+        "as-built parcel",
+        "relationship to older 1 PLAN 730465",
+        "RFNSA 4892002 versus 0822132 conflict",
+        "link to Optus 2019 survey",
+        "public-service date"
+      ],
+      "event_semantics": "planning_approval",
+      "analytical_admission": false
+    }
+  ],
+  "identity_cases": [
+    {
+      "native_label": "Cooktown",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP2-QLD-036"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "street_locality_corroborated",
+      "decision": "unresolved",
+      "pass_finding": "Existing programme/locality association remains corroborated; no serving-transmitter crosswalk found.",
+      "source_urls": [
+        "https://tcica.com.au/wp-content/uploads/2021/08/tcica-digital-connectivity-strategy.pdf",
+        "https://www.infrastructure.gov.au/sites/default/files/submissions/telstra_1_of_2.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Eliot Falls",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP4-QLD-011"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "historical_award_not_built",
+      "decision": "unresolved",
+      "pass_finding": "Official FAQ still separates cancelled/unbuilt awards from coverage. Current parks guidance is not a June 2019 observation and cannot repair the positive-survey attribution.",
+      "source_urls": [
+        "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/mobile-black-spot-program/frequently-asked-questions-mobile-black-spot-program",
+        "https://www.infrastructure.gov.au/sites/default/files/mbsp_round_4_-_list_of_180_funded_base_stations_0.pdf",
+        "https://www.infrastructure.gov.au/sites/default/files/documents/foi24-204-documents-released.pdf",
+        "https://parks.qld.gov.au/parks/apudthama/camping/eliot-falls"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Musgrave River",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP4-QLD-021",
+        "MBSP5-QLD-042"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "historical_award_not_built",
+      "decision": "unresolved",
+      "pass_finding": "Newly retained decision identifies the approved 2024 application parcel; it does not establish an as-built survey crosswalk, commissioning, or equivalence of the Optus and Telstra awards.",
+      "source_urls": [
+        "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/mobile-black-spot-program/frequently-asked-questions-mobile-black-spot-program",
+        "https://www.cook.qld.gov.au/wp-content/uploads/2025/10/DA4673-IR-response.pdf",
+        "https://www.cook.qld.gov.au/wp-content/uploads/2024/07/DA4673-Decision-Notice-Approved.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Between Croydon and Georgetown",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP-QLD-037"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "corroborated_corridor_outside_selection",
+      "decision": "unresolved",
+      "pass_finding": "Programme/corridor association remains outside fixed regional selection; no survey-to-serving-asset crosswalk.",
+      "source_urls": [
+        "https://www.burke.qld.gov.au/files/assets/public/v/1/our-region/documents/lower_gulf_marine_and_riverine_economic_development_strategy.pdf",
+        "https://www.infrastructure.gov.au/sites/default/files/submissions/telstra_1_of_2.pdf",
+        "https://www.telstra.com.au/content/dam/tcom/personal/coverage/PDF/mobile-network-hardening-program-sitelist.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Long Pocket",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP-QLD-045"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "exact_outside_selection",
+      "decision": "unresolved",
+      "pass_finding": "Exact programme locality remains in Hinchinbrook outside selection; the source is untested, not nonoperational.",
+      "source_urls": [
+        "https://www.telstra.com.au/content/dam/tcom/personal/coverage/PDF/mobile-network-hardening-program-sitelist.pdf",
+        "https://www.hpw.qld.gov.au/__data/assets/pdf_file/0016/4282/mobilecoveragelocations.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Goldsborough",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP-QLD-034"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "spatial_candidate_only",
+      "decision": "unresolved",
+      "pass_finding": "Existing spatial candidate and forecast remain; no authoritative historical label correction or first-service record found.",
+      "source_urls": [
+        "https://www.telstra.com.au/content/dam/tcom/personal/coverage/PDF/mobile-network-hardening-program-sitelist.pdf",
+        "https://www.infrastructure.gov.au/sites/default/files/submissions/telstra_1_of_2.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Forsyth",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP-QLD-031"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "parish_spelling_unresolved",
+      "decision": "unresolved",
+      "pass_finding": "Current council names Forsayth. It does not correct the historical Forsyth label or identify its transmitter.",
+      "source_urls": [
+        "https://www.etheridge.qld.gov.au/Visitors/Getting-Here",
+        "https://www.infrastructure.gov.au/sites/default/files/submissions/telstra_1_of_2.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Speerwah",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP-QLD-059"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "spelling_unresolved",
+      "decision": "unresolved",
+      "pass_finding": "2022 council recollection names Speewah and a mobile tower; no authorised historical label correction or commissioning date.",
+      "source_urls": [
+        "https://websync.msc.qld.gov.au/council_meetings/files/104/Council%20Meeting%20Agenda%2016%20November%202022.pdf",
+        "https://www.infrastructure.gov.au/sites/default/files/submissions/telstra_1_of_2.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Daintree",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "two_places_combined",
+      "decision": "unresolved",
+      "pass_finding": "Official Priority Locations outcome combines Daintree/Cape Tribulation; no unique transmitter link to the survey.",
+      "source_urls": [
+        "https://www.infrastructure.gov.au/sites/default/files/list-125-priority-locations-outcomes_0.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Bloomfield River",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP4-QLD-002"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "different_round",
+      "decision": "unresolved",
+      "pass_finding": "Later school award is Round 4; historical survey refers to Round 1. No transfer across rounds.",
+      "source_urls": [
+        "https://www.infrastructure.gov.au/sites/default/files/mbsp_round_4_-_list_of_180_funded_base_stations_0.pdf",
+        "https://statements.qld.gov.au/statements/82381"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Northern Peninsular Airport",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP4-QLD-023"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "airport_carrier_disagreement",
+      "decision": "unresolved",
+      "pass_finding": "Round 4 award is Telstra; original table says Optus while original KMZ label says Telstra. Administrative July 2021 completion is not first service.",
+      "source_urls": [
+        "https://www.infrastructure.gov.au/sites/default/files/mbsp_round_4_-_list_of_180_funded_base_stations_0.pdf",
+        "https://www.infrastructure.gov.au/sites/default/files/documents/foi-24-436-documents-for-disclosure-log.pdf",
+        "https://www.fnqroc.qld.gov.au/files/media/original/004/996/ee8/c8c/190815_FNQROC017_Report_Final_V2.1.pdf",
+        "https://www.fnqroc.qld.gov.au/files/media/original/004/997/100/e9f/FNQROC_MobileCoverage_Final.kmz"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Pawngilly",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP2-QLD-054"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "carrier_disagreement",
+      "decision": "unresolved",
+      "pass_finding": "Official programme evidence remains Optus while the survey says Telstra; locality/name matching cannot correct operator attribution.",
+      "source_urls": [
+        "https://www.hpw.qld.gov.au/__data/assets/pdf_file/0016/4282/mobilecoveragelocations.pdf",
+        "https://www.infrastructure.gov.au/sites/default/files/documents/foi-24-436-documents-for-disclosure-log.pdf",
+        "https://www.fnqroc.qld.gov.au/files/media/original/004/996/ee8/c8c/190815_FNQROC017_Report_Final_V2.1.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Whyanbeel",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP2-QLD-068"
+      ],
+      "candidate_ids_are_assignments": false,
+      "prior_disposition": "carrier_disagreement",
+      "decision": "unresolved",
+      "pass_finding": "Live index still has conflicting Lot 15/Lot 18 entries under MCUC 2016_1664. No revision chronology or as-built parcel inferred; survey Telstra versus award Optus remains unresolved.",
+      "source_urls": [
+        "https://douglas.qld.gov.au/development-applications/",
+        "https://douglas.qld.gov.au/download/planning-services/development_applications/Application_39.pdf",
+        "https://www.fnqroc.qld.gov.au/files/media/original/004/996/ee8/c8c/190815_FNQROC017_Report_Final_V2.1.pdf"
+      ],
+      "serving_asset_assignment": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    }
+  ],
+  "timing_cases": [
+    {
+      "native_label": "Injinoo",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP2-QLD-037"
+      ],
+      "candidate_ids_are_assignments": false,
+      "decision": "unresolved",
+      "reason": "Positive June 2019 survey conflicts with later construction correspondence and June 2020 administrative completion. Existing January 2020 minutes describe efforts to start construction. An alternative/temporary serving installation is not identified.",
+      "source_urls": [
+        "https://www.nparc.qld.gov.au/files/assets/public/v/1/our-council/documents/council-meetings/2020/npa_regional_council_meeting__minutes_of_concil_orindary_meeting_tuesday_21st_january_2020__injinoo_injinoo.pdf",
+        "https://www.infrastructure.gov.au/sites/default/files/documents/foi-24-436-documents-for-disclosure-log.pdf"
+      ],
+      "commissioning_date": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Lake Barrine",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSP2-QLD-042",
+        "MBSP2-QLD-024",
+        "MBSP2-QLD-078"
+      ],
+      "candidate_ids_are_assignments": false,
+      "decision": "unresolved",
+      "reason": "Positive June 2019 survey precedes March 2020 administrative completion. Lake Barrine/Danbulla/Boondooma variation and replacement evidence establishes obligations, not activation.",
+      "source_urls": [
+        "https://www.infrastructure.gov.au/sites/default/files/documents/foi-24-436-documents-for-disclosure-log.pdf",
+        "https://www.infrastructure.gov.au/sites/default/files/documents/foi24-258-documents-for-publication-on-disclosure-log.pdf",
+        "https://www.telstra.com.au/content/dam/tcom/personal/coverage/PDF/mobile-network-hardening-program-sitelist.pdf"
+      ],
+      "commissioning_date": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Wonga Beach",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSPPL-QLD-37"
+      ],
+      "candidate_ids_are_assignments": false,
+      "decision": "unresolved",
+      "reason": "Positive June 2019 survey precedes October 2019 administrative completion. Planning documents and a separate pre-existing Telstra structure leave competing assets; no authoritative serving-asset attribution found.",
+      "source_urls": [
+        "https://www.infrastructure.gov.au/sites/default/files/documents/foi-24-436-documents-for-disclosure-log.pdf",
+        "https://douglas.qld.gov.au/download/planning-services/development_applications/Application_108.pdf",
+        "https://douglas.qld.gov.au/download/planning-services/development_applications/Application_48_2.pdf"
+      ],
+      "commissioning_date": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Weipa",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [
+        "MBSPPL-QLD-34"
+      ],
+      "candidate_ids_are_assignments": false,
+      "decision": "unresolved",
+      "reason": "Positive June 2019 survey precedes December 2019 administrative completion. July/September national milestones mention Weipa without local project/service date.",
+      "source_urls": [
+        "https://www.infrastructure.gov.au/sites/default/files/documents/foi-24-436-documents-for-disclosure-log.pdf",
+        "https://www.telstra.com.au/aboutus/media/media-releases/Historic_gold_mining_town_Telstras_600th_Mobile_Black_Spot_site",
+        "https://www.telstra.com.au/aboutus/media/media-releases/Mobile-black-spot-switched-on-boosting-coverage-for-Barwon-Downs"
+      ],
+      "commissioning_date": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    },
+    {
+      "native_label": "Ayton",
+      "requirement_ids": [
+        "TRACK-08-PR-2",
+        "T06-F01"
+      ],
+      "candidate_programme_ids": [],
+      "candidate_ids_are_assignments": false,
+      "decision": "unresolved",
+      "reason": "Negative June 2019 survey remains distinct from prior administrative completion. Statement 82381 separates the macro tower, supplementary small cell, microwave upgrade and incomplete footprint; no actual activation/continuity record found.",
+      "source_urls": [
+        "https://statements.qld.gov.au/statements/82381"
+      ],
+      "commissioning_date": null,
+      "first_service_interval": null,
+      "eligible_control": false
+    }
+  ],
+  "acquisition": [
+    {
+      "file": "source-view-only/cook-terms.pdf",
+      "url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/08/Privacy-Statement-Terms-and-Conditions.pdf",
+      "started_utc": "2026-12-30T12:09:55.454819+00:00",
+      "finished_utc": "2026-12-30T12:10:02.165075+00:00",
+      "curl_exit_code": 0,
+      "http_status": 200,
+      "final_url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/08/Privacy-Statement-Terms-and-Conditions.pdf",
+      "bytes": 33114,
+      "sha256": "1bd617a40c207e8226b36201d842a9247eea083de85551372bfe5f65178fe7fa",
+      "content_type": "application/pdf",
+      "stderr": "",
+      "purpose": "private original viewing and source-intake audit; whole-file research and redistribution permission not granted",
+      "credential_used": false,
+      "retries": 0
+    },
+    {
+      "file": "source-view-only/DA4673-Decision-Notice-Approved.pdf",
+      "url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/07/DA4673-Decision-Notice-Approved.pdf",
+      "started_utc": "2026-12-30T12:10:02.165173+00:00",
+      "finished_utc": "2026-12-30T12:10:07.577420+00:00",
+      "curl_exit_code": 0,
+      "http_status": 200,
+      "final_url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/07/DA4673-Decision-Notice-Approved.pdf",
+      "bytes": 9299977,
+      "sha256": "cd5594981d8cc5574863a297221fdd432876664bad66b44a6f99d85365fcfeaa",
+      "content_type": "application/pdf",
+      "stderr": "",
+      "purpose": "private original viewing and source-intake audit; whole-file research and redistribution permission not granted",
+      "credential_used": false,
+      "retries": 0
+    }
+  ],
+  "rights": {
+    "cook_council_material": "Terms page 2 permits noncommercial reproduction with attribution and no substantial alteration.",
+    "third_party_material": "Terms expressly exclude third-party permission; embedded Telstra plans are rights-reserved. Private original viewing only; no open-data or whole-PDF redistribution admission.",
+    "terms_metadata_warning": "Published PDF title includes DRAFT and October 2024; no inferred historical effective date.",
+    "source_admission": false,
+    "research_dataset_use": "not_admitted",
+    "redistribution": "not_admitted",
+    "catalogue_registration": false,
+    "scientific_acceptance": false,
+    "publication": false
+  },
+  "retained_holds": [
+    "KMZ-specific rights and independent source review",
+    "authoritative table-to-feature and test-to-serving-cell crosswalk",
+    "source-specific technology, footprint, native time and timezone",
+    "first unrestricted public service versus planning, completion or announcement",
+    "withdrawals/reversals and observation windows",
+    "untreated comparison and population support"
+  ],
+  "execution_handoff": {
+    "action": "Record this as a source-recovery supplement under the incumbent Track 08 owner; preserve all previous receipts.",
+    "new_analytical_command_authorised": null,
+    "why": "No newly qualified analytical input. Existing replay commands remain bound to their original immutable locks.",
+    "next_qualified_work": "Independent source/rights review of the bounded council-owned decision facts; only then append an evidence-ledger planning_approval fact. Do not assign it a first-service interval.",
+    "files_must_remain_outside_git": [
+      "source-view-only/DA4673-Decision-Notice-Approved.pdf",
+      "source-view-only/cook-terms.pdf",
+      "source-view-only/DA4673-council-pages-1-8.txt"
+    ]
+  },
+  "limitations": [
+    "Search discovery is not proof that no other public evidence exists.",
+    "No unchanged denied download was retried.",
+    "Search snippets are discovery only; no snippet was made a new source-admitted claim.",
+    "This is a source-intake handoff, not a SearchRight-generated canonical receipt.",
+    "Concurrent integrator modifications were visible; this agent modified no repository path."
+  ],
+  "retained_original_evidence_sha256": "39d7774e62dee029d7245df2af25977a0a48df9aa1274b970d4ab730e75774f8",
+  "retained_file_namespace": "retained-track08-evidence paths identify external source-view-only evidence, not files in Git."
+}

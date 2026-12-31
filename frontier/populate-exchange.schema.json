@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DHE exact Populate allocation exchange v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "format", "provider", "provider_revision", "lock_sha256", "method", "allocation_policy", "units", "weight_precision", "count_precision", "missingness", "medallion_layer", "epistemic_class", "protected", "public_promotion_hold", "publication_authorised", "scientific_acceptance", "direction", "rows", "request_sha256", "payload_sha256", "ipc_sha256"],
+  "properties": {
+    "schema_version": {"const": "dhe.populate.exact-allocation.v1"},
+    "format": {"const": "arrow_ipc_stream"},
+    "provider": {"const": "populate"},
+    "provider_revision": {"const": "e79a947f7574182fce52cc702e6162c0dcd5cd16"},
+    "lock_sha256": {"const": "7e948b84dfca6aecf88c45931e911300fe08f965e54eac437dcda3881b2b749d"},
+    "method": {"const": "integerize_largest_remainder_exact_json"},
+    "allocation_policy": {"const": "largest_remainder_exact_rational_v1"},
+    "units": {"const": "count"},
+    "weight_precision": {"const": "exact_rational_decimal"},
+    "count_precision": {"const": "u64_decimal"},
+    "missingness": {"const": "refuse_missing_weights"},
+    "medallion_layer": {"const": "silver"},
+    "epistemic_class": {"const": "modelled_scenario"},
+    "protected": {"enum": [false, true]},
+    "public_promotion_hold": {"const": true},
+    "publication_authorised": {"const": false},
+    "scientific_acceptance": {"const": false},
+    "direction": {"enum": ["request", "reply"]},
+    "rows": {"type": "integer", "minimum": 2, "maximum": 100000},
+    "request_sha256": {"$ref": "#/$defs/digest"},
+    "payload_sha256": {"$ref": "#/$defs/digest"},
+    "ipc_sha256": {"$ref": "#/$defs/digest"}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64}
+  }
+}

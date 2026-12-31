@@ -114,11 +114,13 @@ Evidence:
 - [x] Complete the three-role independent panel for the corrected frozen
   candidate. The [reconciled review](../../verification/scientific-readiness-20261230/reviews-v2.json)
   records three passes and preserves the initial required corrections.
-- [~] Complete protected receiving through
+- [x] Complete protected receiving through
   [PR #335](https://github.com/edithatogo/digitalequity/pull/335).
-  Hosted checks and receiving remain separate from the executed local
-  checks and scientific review in the
-  [evidence index](../../verification/scientific-readiness-20261230/README.md).
+  All eleven required contexts passed on reviewed head `f67aed33`; protected
+  squash receiving completed as `0a22a74d963ad92607f5dad7b99dfe8ca6e907f9`
+  at 22:29 Brisbane on 30 December. The completed remote branch was pruned.
+  The [receiving receipt](../../verification/scientific-readiness-20261230/receiving.json)
+  binds the actual merge, identical reviewed tree, checks and preserved holds.
 
 The unchanged bridge completed 4,096 fits. Independent point and analytical
 variance comparisons passed; bounded simultaneous coverage at the 20-cluster

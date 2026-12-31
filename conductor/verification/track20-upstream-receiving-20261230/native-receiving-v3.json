@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-NATIVE-RECEIVING-20261230-V3",
+  "as_of": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "pr_head": "93011b0b32ea8e96f94d61f741e69be37cd3cde2",
+  "actual_execution_revision": "15f01ad67a186d78c54167d964ff8ba71985c6b6",
+  "actual_execution_tree": "a850a4d123c8ad4214919df4f0980dbd050927f8",
+  "run_id": 52755733229,
+  "exact_allocation": {
+    "job_id": 163283631563,
+    "artifact_id": 18244425815,
+    "archive_sha256": "6fe654b1984d47a2e8fde6d47d0204a7d5be64d666dd09340973432cd5c16ddc",
+    "receipt": {
+      "binary64_near_tie": [
+        1,
+        0
+      ],
+      "cases": 267,
+      "consumer_revision": "15f01ad67a186d78c54167d964ff8ba71985c6b6",
+      "controls_sha256": "465fef5d56d16c47a0ef6ff5b53ce6cb63ad00cde40e74f801a8dee3a84bba4d",
+      "exact_near_tie": [
+        0,
+        1
+      ],
+      "historical_cells": 240,
+      "historical_sha256": "456c50a0c11b427c503157611f560e57e8d81f612745ff7cb8a9aadfdf2cb8c9",
+      "independently_decoded_messages": 1068,
+      "method": "largest_remainder_exact_rational_v1",
+      "native_calls": 534,
+      "native_library_sha256": "5b5ea7fda55250ad027270c4e92a40af798d655d1e74d0463b556450fb109edd",
+      "native_refusals": 6,
+      "polars": "2.2.0",
+      "production_route_changed": false,
+      "provider_lock_sha256": "7e948b84dfca6aecf88c45931e911300fe08f965e54eac437dcda3881b2b749d",
+      "provider_revision": "e79a947f7574182fce52cc702e6162c0dcd5cd16",
+      "provider_tree": "37bf05b4a5337655e7bf65ca360e83bd1552561b",
+      "public_promotion_hold": true,
+      "publication_authorised": false,
+      "pyarrow": "27.0.0",
+      "python": "3.15.1",
+      "schema_version": 1,
+      "scientific_acceptance": false,
+      "source_sha256": {
+        "frontier/populate-exchange.schema.json": "e243bc5e0dabb84715f0c5d2dd833963ed22a26dc111abe42ad84fe5692431f2",
+        "frontier/populate_exchange.py": "1f44bc0b99d8be5982313b37b1a8ff35af19d2781074d729f5aef04d73b07c01",
+        "frontier/provider_ipc.py": "eac44f3a71623d13f6d64f746c39b03686560bcd62b46160cdd0dd2b1199285b",
+        "tests/verify_track20_exact_allocation.py": "6e2842d126d2ad95960cf92075278db8245842a13fef8aa5deb0746aefdad5d2"
+      },
+      "stage_a_received": false,
+      "status": "passed",
+      "synthetic_only": true,
+      "transcript_sha256": "8fd6755f48a5daedc481449cc0aafab7c2c74c11a61b1da2f3e543dc935ef674"
+    }
+  },
+  "mars": {
+    "job_id": 163283631255,
+    "artifact_id": 18241959954,
+    "archive_sha256": "159bd0d532933e3f9b89f64fa98eb1341d8cca86ed6af45936f051cb358b0694",
+    "native_prediction_calls": 88,
+    "grouped_models": 80,
+    "grouped_predictions": 16080,
+    "max_grouped_pair_error": 2.689046148265808e-13,
+    "general_training_equivalence": false
+  },
+  "bounds": {
+    "job_id": 163283631259,
+    "artifact_id": 18244166903,
+    "archive_sha256": "4e5411b6b05f8a3c4054c894313d8a887e63da6ab69040aef2859f0609c2e8e9",
+    "status": "passed"
+  },
+  "panel": {
+    "methods_review_sha256": "fd9f3f1deb63c5b1cf29c81104515d898ec6b9e83741bd0290b41aecac2bbb78",
+    "governance_review_sha256": "861e1f75b4e3f08d02f626ffd8d5e59ad9391ca4552f45b7e40f470f1e82a8b6",
+    "reproducibility_review_sha256": "54e6cd0bda33766c80339111d50606608b34e427e85df892a57da03e0d7aad55",
+    "overall": "estimator provisioning correction and exact-successor checks required"
+  },
+  "synthetic_only": true,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false,
+  "production_implementations_retired": []
+}

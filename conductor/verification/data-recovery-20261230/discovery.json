@@ -1,0 +1,1771 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "noncanonical_public_source_discovery_handoff",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/digitalequity",
+  "scope": "Bounded primary-source website and metadata discovery; no repository edits, source analytics, live jobs, publication or outreach.",
+  "canonical_owner": "Existing source-intake/Conductor registry and Track15 catalogue receiver; this file creates no competing registry or orchestrator.",
+  "searchright": {
+    "revision": "68995c0ced5240c2288a3f9af36bffb523600b96",
+    "runtime_executed": false,
+    "source_receipt_emitted": false,
+    "native_cli_available": false,
+    "callable_searchright_tools": 0,
+    "reason": "No searchright CLI on PATH or named tool available. Checkout tool map describes fixture execution and unresolved live gates. Public web search used explicitly; no Searchright live execution claimed.",
+    "contracts_consulted": [
+      "docs/supplementary-discovery.md",
+      "contracts/json-schema/discovery-run.v1.schema.json",
+      "contracts/json-schema/source-receipt.v1.schema.json",
+      "crates/searchright-contracts/src/discovery.rs",
+      "contracts/fixtures/discovery-source-methods.json"
+    ],
+    "projection_status": "Prepared graph contract for receiving review; not executed or natively validated.",
+    "manual_log_adaptation": "SearchRight ManualDiscoveryLog fields used below as an external assistant-authored log. DocumentedManual upstream description refers to human execution; this is not represented as a human search."
+  },
+  "method": {
+    "provider": "mcp__codex_apps__search_service_web_run",
+    "execution": "External web tool, primary public publishers and official catalogue metadata",
+    "query_batches": [
+      {
+        "engine": "system2",
+        "queries": [
+          "site.acma.gov.au radiocommunications licence data download historic archive RRL 2024",
+          "site.acma.gov.au UOMO 2 GHz MSS 2026 data",
+          "site.accc.gov.au Measuring Broadband Australia data download csv December 2023 October 2024",
+          "site.data.gov.au PBS monthly prescriptions statistics data"
+        ]
+      },
+      {
+        "engine": "system1",
+        "recency_days": 3650,
+        "queries": [
+          "site.data.gov.au \"Measuring Broadband Australia\" \"27\"",
+          "site.accc.gov.au measuring broadband australia download data report 23 2023"
+        ]
+      },
+      {
+        "engine": "system2",
+        "queries": [
+          "site.data.gov.au \"Medicare Item Reports\" \"2023\"",
+          "site.data.gov.au \"Pharmaceutical Benefits\" \"monthly\" \"Statistics\"",
+          "site.aer.gov.au Ergon 2023-24 annual reporting RIN reliability excluded events",
+          "site.data.qld.gov.au Cyclone Jasper flood extent emergency department 2023 quarterly"
+        ]
+      },
+      {
+        "engine": "system2",
+        "queries": [
+          "site.data.qld.gov.au \"Jasper\" flood",
+          "site.ga.gov.au \"Jasper\" flood satellite",
+          "site.geoscience.gov.au stac dea water observations",
+          "Australia indoor outdoor mobile measurements open dataset paired latency upload research"
+        ]
+      },
+      {
+        "engine": "system1",
+        "recency_days": 3650,
+        "queries": [
+          "site.aihw.gov.au \"pbs-monthly\" \"csv\"",
+          "site.data.gov.au \"medicare-statistics\" \"2023\"",
+          "site.data.qld.gov.au \"Bluetooth\" \"travel\"",
+          "Australia \"indoor\" \"outdoor\" mobile dataset RSRP latency upload public"
+        ]
+      },
+      {
+        "engine": "system2",
+        "queries": [
+          "site.aemo.com.au \"Jasper\" \"2023\" report",
+          "site.powerlink.com.au 2023 2024 reliability performance unplanned outages",
+          "site.researchdata.edu.au Australia vehicle GPS trajectories public dataset",
+          "site.data.qld.gov.au \"travel\" \"2024\" \"Bluetooth\""
+        ]
+      },
+      {
+        "engine": "system2",
+        "queries": [
+          "site.data.casey.vic.gov.au \"Cellular Mapping Data\" licence license date",
+          "site.aihw.gov.au \"Jan 2015 onwards\" \"supplementary\" PBS",
+          "site.ausstats.abs.gov.au General Social Survey 2020 internet access digital 2024",
+          "site.acma.gov.au \"RRL Archive\" \"Spectra\""
+        ]
+      },
+      {
+        "engine": "system2",
+        "queries": [
+          "site.aihw.gov.au/getContentAsset \"PBS\" \"csv\"",
+          "site.aihw.gov.au/getmedia \"pbs\" \"xlsx\"",
+          "site.acma.gov.au \"How we use the internet\" \"2024\" \"data\"",
+          "site.bom.gov.au \"Cyclone Jasper\" \"data\" \"rainfall\""
+        ]
+      },
+      {
+        "engine": "system1",
+        "queries": [
+          {
+            "q": "site.acma.gov.au \"temporary changes\" \"4 January 2027\"",
+            "recency": 30
+          },
+          {
+            "q": "site.accc.gov.au \"Report 28\" \"December 2024\"",
+            "recency": 3650
+          }
+        ]
+      },
+      {
+        "engine": "system2",
+        "queries": [
+          "site.data.gov.au \"Measuring Broadband Australia Report 24 Dataset Release\"",
+          "site.accc.gov.au \"Report 24 is based\" \"December 2023\"",
+          "site.acma.gov.au \"How we use the internet\" \"xlsx\" \"2024\"",
+          "site.aer.gov.au \"Ergon Energy 2023-24\" \"xlsx\""
+        ]
+      }
+    ],
+    "query_count": 36,
+    "search_result_limit": "Tool default; no exhaustive result count reported",
+    "inspected_candidate_entries": 17,
+    "total_source_results": null,
+    "filters": [
+      "Australia-only analytical scope",
+      "No outreach",
+      "No access-control bypass",
+      "No new ADII originals investigation without new evidence",
+      "Primary sources required for positive technical claims"
+    ],
+    "coverage_risk": "high",
+    "limitations": [
+      "Search indexes and cached webpages may be stale or incomplete.",
+      "A tool accessibility error does not prove publisher HTTP status or asset absence.",
+      "Binary data and exact archived rights were not acquired in this task.",
+      "No qualifying new paired mobile or independent reference-trip dataset was established."
+    ]
+  },
+  "root_cause_findings": [
+    {
+      "id": "acma-published-holiday-window",
+      "url": "https://www.acma.gov.au/temporary-changes-acma-online-services",
+      "source_ref": "turn202984976view0",
+      "fact": "ACMA states affected online services are suspended from 24 December2026 12:00 AEDT to 4 January2027 08:00 AEDT.",
+      "brisbane_window": {
+        "start": "2026-12-24T11:00:00+10:00",
+        "end": "2027-01-04T07:00:00+10:00"
+      },
+      "interpretation": "Temporary publisher restriction is documented. The notice does not identify each RRL component, so individual historical failures remain causally unproven.",
+      "recommended_retry_policy": "Defer unchanged ACMA portal requests until after the published end, then perform one bounded metadata check."
+    },
+    {
+      "id": "rrl-route-assumption",
+      "fact": "ACMA explicitly documents monthly table-query archive; page-link screens for dated ZIP files do not establish historical snapshot availability."
+    },
+    {
+      "id": "mba-edition-period",
+      "fact": "December publication labels refer to September measurement months in Reports23 and27. December2023 is Report24; December2024 is Report28."
+    },
+    {
+      "id": "sentinel-nrt-retention",
+      "fact": "Current official Sentinel2 NRT documentation describes rolling three-month availability, despite product-start metadata in March2023. Retained December2023 scenes must be demonstrated separately."
+    },
+    {
+      "id": "ed-not-new-recovery",
+      "fact": "Observed ED quarter resource IDs already appear in Dec26/27 receipts; those receipts retain layout/period failures after HTTP200. Re-discovery does not clear them."
+    }
+  ],
+  "adii_carry_forward": {
+    "original_inputs_required": 36,
+    "original_inputs_recovered_this_task": 0,
+    "new_search_performed": false,
+    "reason": "Prior bounded Library/HF/local investigation exhausted known leads; no new original-archive evidence arose.",
+    "historical_producer_evidence": "See priority-source-recovery-20261230.json",
+    "hold": "Original 32 chart responses and four support identities remain mandatory for historical registration."
+  },
+  "candidates": [
+    {
+      "id": "acma-rrl-monthly-archive",
+      "existing_source_ids": [
+        "ACMA_RRL_LICENSE"
+      ],
+      "novelty": "new_documented_route_for_existing_requirement",
+      "title": "ACMA monthly RRL historical query archive",
+      "url": "https://www.acma.gov.au/register-radiocommunications-licences-archive",
+      "routes": [
+        {
+          "kind": "official_archive_interface",
+          "url": "https://rrlarchive.acma.gov.au/RRLArchiveWebSite/",
+          "observed": "Linked by ACMA; not accessible through web tool."
+        },
+        {
+          "kind": "current_register",
+          "url": "https://www.acma.gov.au/register-radiocommunication-licences-rrl",
+          "observed": "Current register route linked from the data download page."
+        }
+      ],
+      "edition": "Monthly extracts, 28 March 1996 onward; RRL_Extract through 1 June 2014 and Spectra_Extract from 2 June 2014.",
+      "geography": "Australian licensed sites and assignments; SITE datum/units require the exact edition dictionary.",
+      "variables": [
+        "licence/site/device/assignment identities",
+        "frequency and technical parameters where present",
+        "monthly record presence"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-22-PR-1",
+          "requirement": "Historical technical records around September-November 2024, 700-3500 MHz; source-history and 3G-reliance evidence."
+        },
+        {
+          "track": "TRACK-07",
+          "requirement": "Historical infrastructure and prediction-source provenance."
+        },
+        {
+          "track": "TRACK-08",
+          "requirement": "Public technical corroboration for unresolved identities, without treating a licence date as commissioning."
+        },
+        {
+          "track": "TRACK-23",
+          "requirement": "3G-transition exposure evidence; actual technology/service dates still required."
+        }
+      ],
+      "terms": {
+        "url": "https://www.acma.gov.au/radiocomms-licence-data",
+        "observed": "Bespoke RRL licence permits use/adaptation/derivatives with conditions and required attribution; natural-person Client Information cannot enter derivatives.",
+        "decision": "Existing technical-only and client-exclusion rules remain."
+      },
+      "limitations": [
+        "Historical archive is a query interface, not demonstrated dated ZIP links.",
+        "Register presence does not establish an active cell, serving footprint, cellular generation, decommissioning, commissioning, backhaul or backup power.",
+        "API requires Digital ID; no API credentials sought or access controls bypassed.",
+        "Official holiday service notice is consistent with access failures but does not prove the cause of every prior failed request."
+      ],
+      "next_action": "After documented service window, inspect the official Spectra archive for the three target monthly selections, retaining request, selected table/date, schema and exact technical-only response bytes. Do not retry unchanged dated-ZIP guesses.",
+      "refs": [
+        "turn701250762view0",
+        "turn833114684view2",
+        "turn833114684view5",
+        "turn202984976view0"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "acma-uomo-dec2026",
+      "existing_source_ids": [],
+      "novelty": "new_policy_edition_for_existing_consumer",
+      "title": "2 GHz MSS allocation approach consultation, December 2026",
+      "url": "https://www.acma.gov.au/consultations/2026-12/allocation-approach-2-ghz-mobile-satellite-service-band",
+      "routes": [
+        {
+          "kind": "official_pdf",
+          "url": "https://www.acma.gov.au/sites/default/files/2026-12/Allocation%20approach%20for%20the%202%20GHz%20mobile-satellite%20service%20band_consultation%20paper_1.pdf",
+          "observed": "Official linked PDF; documentation read only."
+        },
+        {
+          "kind": "ministerial_policy",
+          "url": "https://www.infrastructure.gov.au/media-communications/spectrum/spectrum-allocations/2-ghz-mobile-satellite-service/ministerial-policy-statement-universal-outdoor-mobile-obligation",
+          "observed": "Official policy statement page identified."
+        }
+      ],
+      "edition": "Consultation opened 16 December 2026; closes 9 February 2027.",
+      "geography": "Australia-wide spectrum policy",
+      "variables": [
+        "1980-2005 MHz and 2170-2195 MHz bands",
+        "proposed 2027 short-term apparatus licences",
+        "proposed later long-term allocation"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-16-PR-2",
+          "requirement": "Versioned UOMO/2 GHz policy context."
+        },
+        {
+          "track": "TRACK-23",
+          "requirement": "Explicit policy timing and scenario assumptions."
+        }
+      ],
+      "terms": {
+        "url": "https://www.acma.gov.au/copyright",
+        "observed": "Exact edition rights not acquired in this discovery.",
+        "decision": "Policy reference only; no new redistribution decision."
+      },
+      "limitations": [
+        "Consultation proposal is not implemented coverage, measured availability, deployment or indoor broadband capability.",
+        "No submission or outreach performed."
+      ],
+      "next_action": "Archive this as a separately dated policy reference through existing intake after rights review; pass to the existing policy/scientific owner.",
+      "refs": [
+        "turn480746057view2",
+        "turn743754527view3",
+        "turn596289404search20"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "accc-mba-report23",
+      "existing_source_ids": [],
+      "novelty": "official_asset_route_recovered",
+      "title": "MBA Report 23 dataset",
+      "url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-23-dataset-release",
+      "routes": [
+        {
+          "kind": "official_csv",
+          "url": "https://data.gov.au/data/dataset/eb9aab58-6dad-402c-bb25-664530444be1/resource/96b10959-09ab-4473-a4a6-fce58736ca02/download/mba_report_23_data_release_2023-11-24.csv",
+          "observed": "Exact download URL on official resource metadata; no CSV download in this investigation."
+        },
+        {
+          "kind": "official_guide",
+          "url": "https://data.gov.au/data/dataset/eb9aab58-6dad-402c-bb25-664530444be1/resource/57d4d866-1de7-4477-bd85-183194446269/download/mba-report-23-guide-to-the-data-december-2023.pdf",
+          "observed": "Official guide read."
+        }
+      ],
+      "edition": "Released December 2023; observations 1-30 September 2023.",
+      "geography": "De-identified Australian Whiteboxes; State/Territory and published geography categories, no supported SA3 location.",
+      "variables": [
+        "connection_type",
+        "technology",
+        "tier",
+        "rsp",
+        "state_or_territory",
+        "geography",
+        "impairment/underperformance flags",
+        "all-hour and busy-hour download/upload/latency aggregates",
+        "average daily outages"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-16-PR-2",
+          "requirement": "Public independent fixed-broadband descriptive evidence."
+        },
+        {
+          "track": "TRACK-21-PR-2",
+          "requirement": "Real-data MBA adapter input."
+        },
+        {
+          "track": "TRACK-22-PR-1",
+          "requirement": "Independent broadband measurement source."
+        }
+      ],
+      "terms": {
+        "url": "https://creativecommons.org/licenses/by/2.5/au/",
+        "observed": "Dataset and resource explicitly name CC BY 2.5 Australia.",
+        "decision": "Eligible for exact-byte/attribution review; no new publication approval."
+      },
+      "limitations": [
+        "Release month is not measurement month; does not observe December 2023 Jasper.",
+        "Volunteer household tests are not representative persons, paired mobile observations or a local tower outage log.",
+        "Public dictionary reports data types as text; typed parsing requires guide verification.",
+        "Portal advertises a hash of unspecified algorithm; it is not a verified SHA-256."
+      ],
+      "next_action": "Fetch the exact CSV and guide once in qualified Actions intake, pin size/SHA-256 and preserve Whitebox/metric denominators. Do not coerce missing tests to zeros.",
+      "refs": [
+        "turn833114684view0",
+        "turn202984976view1",
+        "turn202984976view2"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "accc-mba-report24",
+      "existing_source_ids": [],
+      "novelty": "official_edition_route_recovered",
+      "title": "MBA Report 24 dataset for December 2023",
+      "url": "https://data.gov.au/data/dataset/6339742d-2df9-4ad6-bbdc-53fee7e179b2",
+      "routes": [
+        {
+          "kind": "official_resource_metadata",
+          "url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-24-dataset-release/resource/a9314b4c-ef3a-495c-a192-fbfec2474f54",
+          "observed": "Resource link resolved; metadata fetch unavailable through tool."
+        },
+        {
+          "kind": "official_guide",
+          "url": "https://data.gov.au/data/dataset/6339742d-2df9-4ad6-bbdc-53fee7e179b2/resource/ecaa653f-8eb8-4d52-b97f-cf860af42b0e/download/mba-report-24-guide-to-the-data-march-2024.pdf",
+          "observed": "Official guide read."
+        },
+        {
+          "kind": "official_report",
+          "url": "https://www.accc.gov.au/system/files/mba-report-24_0.pdf",
+          "observed": "Primary report confirms December 2023 observations."
+        }
+      ],
+      "edition": "Released March 2024; observations 1-31 December 2023.",
+      "geography": "De-identified national Whitebox aggregates; local FNQ support not established.",
+      "variables": [
+        "download",
+        "upload",
+        "latency",
+        "outage aggregates",
+        "Whitebox group metadata"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-12",
+          "requirement": "Potential Jasper-month fixed-broadband contextual comparison."
+        },
+        {
+          "track": "TRACK-16-PR-2",
+          "requirement": "Versioned fixed-broadband archive."
+        },
+        {
+          "track": "TRACK-21-PR-2",
+          "requirement": "Qualified real MBA execution."
+        }
+      ],
+      "terms": {
+        "url": "https://creativecommons.org/licenses/by/2.5/au/",
+        "observed": "Official catalogue lists CC BY 2.5 Australia.",
+        "decision": "Exact original and metadata still require pinning and review."
+      },
+      "limitations": [
+        "Month-long aggregates do not locate daily Jasper failures or FNQ households.",
+        "Catalogue prose may repeat Report 23 wording; verify edition against guide, file contents and primary report.",
+        "No continuity of unit identifiers across reports assumed."
+      ],
+      "next_action": "Use this edition, rather than December 2023 publication label, for a December 2023 measurement-month candidate. Resolve resource download on Actions, preserving conflicting catalogue prose.",
+      "refs": [
+        "turn480746057view1",
+        "turn743754527view1",
+        "turn743754527view2",
+        "turn642435301search41"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "accc-mba-report27-28",
+      "existing_source_ids": [],
+      "novelty": "official_edition_routes_recovered",
+      "title": "MBA Report 27 and 28 datasets around October 2024",
+      "url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-27-dataset-release",
+      "routes": [
+        {
+          "kind": "official_resource_metadata",
+          "url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-27-dataset-release/resource/7b2e6294-6846-4d5e-bef8-1c9e23898e4f",
+          "observed": "Resolved official resource ID; resource metadata unavailable through tool."
+        },
+        {
+          "kind": "official_catalogue",
+          "url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-28-dataset-release",
+          "observed": "Official catalogue read."
+        },
+        {
+          "kind": "official_resource_metadata",
+          "url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-28-dataset-release/resource/9824c71f-0a2f-4013-9bd0-03f2567f77d1",
+          "observed": "Resolved official resource ID; resource metadata unavailable through tool."
+        }
+      ],
+      "edition": "Report 27 observes 1-30 September 2024; Report 28 observes 1-31 December 2024.",
+      "geography": "De-identified Australian volunteer Whiteboxes",
+      "variables": [
+        "fixed-line/fixed-wireless performance and service-group metrics",
+        "Report 28 catalogue additionally tags satellite broadband; actual rows not inspected"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-16-PR-2",
+          "requirement": "Versioned broadband context."
+        },
+        {
+          "track": "TRACK-21-PR-2",
+          "requirement": "Real-source inputs."
+        },
+        {
+          "track": "TRACK-23",
+          "requirement": "Potential contextual pre/post period references, not a causal mobile exposure."
+        }
+      ],
+      "terms": {
+        "url": "https://creativecommons.org/licenses/by/2.5/au/",
+        "observed": "Both catalogues explicitly name CC BY 2.5 Australia.",
+        "decision": "Exact files and guides require source-specific review."
+      },
+      "limitations": [
+        "Neither records October 2024 directly.",
+        "Fixed broadband cannot establish 3G-only mobile dependence.",
+        "Whitebox identities, overlap and sample changes need explicit harmonisation."
+      ],
+      "next_action": "Resolve and archive original CSV plus guide for both editions; preserve measurement dates independently from release dates and keep causal acceptance separate.",
+      "refs": [
+        "turn833114684view1",
+        "turn538647472view1",
+        "turn538647472search2",
+        "turn642435301view0"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "services-australia-mbs-monthly",
+      "existing_source_ids": [
+        "SA_MBS_ITEM_STATE"
+      ],
+      "novelty": "existing_source_reconciled_no_target_recovery",
+      "title": "Services Australia monthly MBS item/State resources",
+      "url": "https://data.gov.au/data/dataset/medicare-statistics",
+      "routes": [
+        {
+          "kind": "official_metadata_api",
+          "url": "https://data.gov.au/data/api/3/action/package_show?id=medicare-statistics",
+          "observed": "Previously documented API; unavailable through web tool in this investigation."
+        },
+        {
+          "kind": "official_publisher",
+          "url": "https://www.servicesaustralia.gov.au/medicare-statistics?context=22",
+          "observed": "Publisher explicitly offers CSV and links the catalogue."
+        },
+        {
+          "kind": "official_historical_interface",
+          "url": "https://medicarestatistics.humanservices.gov.au/VEA0032/SAS.Web/statistics/mth_qtr_std_report.html",
+          "observed": "Official monthly/quarterly reporting documentation indexed; no query submitted."
+        }
+      ],
+      "edition": "Outstanding targets December 2023 and October 2024; existing repository pins November 2025-October 2026 and overlapping Jan-Jun 2026.",
+      "geography": "Published State field by item and processing month; regional attribution unqualified.",
+      "variables": [
+        "MBS item",
+        "subgroup",
+        "Services",
+        "processing month",
+        "State",
+        "benefits if specified by original resource"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-09-PR-3",
+          "requirement": "Item/modality/state, enrolment denominator and effective schedule reconciliation."
+        },
+        {
+          "track": "TRACK-16-PR-3",
+          "requirement": "Monthly video/telephone telehealth context."
+        },
+        {
+          "track": "TRACK-22-PR-2",
+          "requirement": "December 2023 and October 2024 activity windows."
+        }
+      ],
+      "terms": {
+        "url": "https://creativecommons.org/licenses/by/3.0/au/",
+        "observed": "Existing source lock records dataset CC BY 3.0 AU and conflicting isopen=false metadata; MBS schedule rights are separately restrictive.",
+        "decision": "Preserve existing review and do not propagate schedule text under dataset licence."
+      },
+      "limitations": [
+        "No new exact target-period item files located.",
+        "Processing month differs from service date.",
+        "Same supplier half-year release overlaps monthly files; do not double count.",
+        "Enrolment denominator/state assignment and suppression remain unqualified."
+      ],
+      "next_action": "Use existing lock's exact monthly object URLs for retained recent-period recovery. For target historical months, request a catalogue review only after availability changes; do not repeat unchanged API failures.",
+      "refs": [
+        "turn701250762view2",
+        "turn202984976search12",
+        "turn224391856view0"
+      ],
+      "repo_evidence": [
+        "conductor/verification/track-09-20261219/mbs-modality/source-lock.json",
+        "conductor/verification/track-09-20261219/enrolment/source-lock.json"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "aihw-pbs-monthly",
+      "existing_source_ids": [],
+      "novelty": "new_source_candidate",
+      "title": "AIHW PBS/RPBS monthly prescription and expenditure rates",
+      "url": "https://www.aihw.gov.au/reports/medicines/pbs-monthly-data/data",
+      "routes": [
+        {
+          "kind": "official_methods",
+          "url": "https://www.aihw.gov.au/reports/medicines/pbs-monthly-data/contents/technical-notes",
+          "observed": "Primary documentation read."
+        },
+        {
+          "kind": "official_dashboard",
+          "url": "https://www.aihw.gov.au/reports/medicines/pbs-monthly-data/contents/dashboard",
+          "observed": "Publisher directs analysis to supplied data tables."
+        }
+      ],
+      "edition": "Report updated 27 October 2026; monthly series January 2015 onward, separate historical May 2002-January 2015 tables.",
+      "geography": "Australia, State/Territory and LGA of residence; exact geography vintage must be verified.",
+      "variables": [
+        "prescriptions dispensed per resident",
+        "government expenditure per resident",
+        "ATC medicine group",
+        "age group where published",
+        "month of supply"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-09",
+          "requirement": "Medication utilisation context, separate from approved-pharmacy counts."
+        },
+        {
+          "track": "TRACK-16-PR-3",
+          "requirement": "Outcome-sensitivity public summaries."
+        },
+        {
+          "track": "TRACK-22-PR-2",
+          "requirement": "Monthly PBS activity for target windows."
+        },
+        {
+          "track": "TRACK-25",
+          "requirement": "Potential source support for downstream studies after methodology review."
+        }
+      ],
+      "terms": {
+        "url": "https://www.aihw.gov.au/copyright",
+        "observed": "AIHW default licence with exclusions; exact tables/terms not acquired.",
+        "decision": "Candidate only pending source-specific rights and exact-byte review."
+      },
+      "limitations": [
+        "Public summaries are available; underlying PBS unit records are restricted.",
+        "Supply month differs from Services Australia processing month.",
+        "Patient major enrolment postcode is allocated then aggregated; not pharmacy location.",
+        "Late claims, revisions and revised populations change releases.",
+        "Prescription counts do not measure adherence, doses, disease prevalence or clinician activity."
+      ],
+      "next_action": "Use the official data-page downloads for ATC Level 1 tables, record original file and terms hashes, then inspect target months, population denominators, suppression and LGA vintage in Actions. No table URL was exposed by this tool's non-JavaScript view.",
+      "refs": [
+        "turn701250762view3",
+        "turn209915163search0",
+        "turn209915163search1",
+        "turn209915163search2",
+        "turn538647472view2"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "aihw-pbs-2013-2023",
+      "existing_source_ids": [],
+      "novelty": "new_historical_source_candidate",
+      "title": "AIHW PBS prescriptions over time historical CSV release",
+      "url": "https://www.aihw.gov.au/reports/medicines/pbs-prescriptions-over-time/data",
+      "routes": [
+        {
+          "kind": "official_report",
+          "url": "https://www.aihw.gov.au/getcontentasset/fd531434-6fc7-4c5d-b894-fd04f4d568a9/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/pharmaceutical-benefits-scheme-prescriptions-over-time.pdf",
+          "observed": "Primary report describes machine-readable files."
+        }
+      ],
+      "edition": "26 September 2024 release; monthly January 2013-December 2023.",
+      "geography": "Published remoteness and SEIFA strata, exact native support pending file inspection.",
+      "variables": [
+        "prescription rates",
+        "expenditure rates",
+        "ATC Level 1",
+        "SEIFA strata",
+        "remoteness"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-22-PR-2",
+          "requirement": "Historical monthly PBS and equity dimensions."
+        },
+        {
+          "track": "TRACK-09",
+          "requirement": "Utilisation context."
+        },
+        {
+          "track": "TRACK-25",
+          "requirement": "Candidate historical source support."
+        }
+      ],
+      "terms": {
+        "url": "https://www.aihw.gov.au/copyright",
+        "observed": "Default AIHW terms; no exact-source redistribution review yet.",
+        "decision": "Acquisition candidate only."
+      },
+      "limitations": [
+        "Overlaps the monthly dashboard release; not independent evidence.",
+        "Does not cover October 2024.",
+        "No local geography or source-cell acceptance assumed."
+      ],
+      "next_action": "Resolve publisher-linked CSVs through the official data page, pin the 2024 producer edition and compare with monthly source lineage without pooling duplicates.",
+      "refs": [
+        "turn242143936view3",
+        "turn615329684search56",
+        "turn202984976search63"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "ergon-rin-2023-24",
+      "existing_source_ids": [
+        "AER_ERGON_RIN_2024"
+      ],
+      "novelty": "existing_route_and_new_catalogue_edition_reconciled",
+      "title": "Ergon 2023-24 annual reliability RIN",
+      "url": "https://www.aer.gov.au/documents/ergon-energy-2023-24-annual-reporting-rin-templates",
+      "routes": [
+        {
+          "kind": "official_original_xlsx_from_existing_lock",
+          "url": "https://www.aer.gov.au/system/files/2024-11/Ergon%20Energy%202023-24%20-%20Annual%20Reporting%20-%20RIN%20response%20-%20Consolidated%20-%2031%20October%202024%20-%20PUBLIC%2817475185.1%29.xlsx",
+          "observed": "Historical pin from repository; not downloaded again."
+        },
+        {
+          "kind": "official_later_catalogue",
+          "url": "https://www.aer.gov.au/documents/ergon-energy-2023-24-rin-responses",
+          "observed": "Later official catalogue labels same reporting period; binary equivalence unverified."
+        }
+      ],
+      "edition": "Reporting year ending June 2024; original workbook titled 31 October 2024.",
+      "geography": "Ergon distribution network and published feeder/feeder-class summaries.",
+      "variables": [
+        "SAIDI",
+        "SAIFI",
+        "annual customer denominators",
+        "published exclusion events and dates"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-12-PR-2",
+          "requirement": "Observed power interruption contextual evidence."
+        },
+        {
+          "track": "TRACK-22-PR-3",
+          "requirement": "Annual feeder reliability table intake."
+        },
+        {
+          "track": "TRACK-23",
+          "requirement": "Power dependency scenario inputs, subject to evidence scope."
+        }
+      ],
+      "terms": {
+        "url": "https://www.aer.gov.au/about/policies/disclaimer-copyright",
+        "observed": "AER CC BY 4.0 excludes third-party content; Ergon is the workbook author.",
+        "decision": "Existing third-party redistribution hold remains."
+      },
+      "limitations": [
+        "Annual totals cannot identify Jasper service windows or tower-specific outages.",
+        "Excluded-event lists omit other events.",
+        "Current catalogue date is not the historical observation date or proof of identical workbook bytes."
+      ],
+      "next_action": "Recover original workbook from retained evidence or fetch exact locked URL once under changed availability. Verify 1274648 bytes and sha256 ed0ec16640a3f2066ab470b0993f40f2e7b72d37883c7562a419addb4fbba3ad before parsing; maintain third-party hold.",
+      "refs": [
+        "turn224391856view2",
+        "turn642435301search2",
+        "turn480746057view0"
+      ],
+      "repo_evidence": [
+        "conductor/verification/track-12-20261219/power/sources.json"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "ergon-jasper-cost-evidence",
+      "existing_source_ids": [
+        "AER_ERGON_RIN_2024"
+      ],
+      "novelty": "known_reference_confirmed_no_outage_dataset",
+      "title": "Ergon Jasper pass-through application and affected-area attachments",
+      "url": "https://www.aer.gov.au/industry/networks/cost-pass-throughs/ergon-energy-cyclone-jasper-cost-pass-through-application",
+      "routes": [
+        {
+          "kind": "official_application_from_existing_lock",
+          "url": "https://www.aer.gov.au/system/files/2024-12/Ergon%20Energy%20-%20Cost%20Pass%20Through%20Application%20-%20Tropical%20Cyclone%20Jasper%20-%20October%202024.pdf",
+          "observed": "Historical exact route recorded in repository."
+        },
+        {
+          "kind": "official_attachment_from_existing_lock",
+          "url": "https://www.aer.gov.au/system/files/2024-12/Ergon%20Energy%20-%20Attachment%203%20-%20Use%20of%20polygons%20to%20identify%20affected%20areas%20and%20assets%20-%20October%202024.pdf",
+          "observed": "Historical exact route recorded in repository."
+        }
+      ],
+      "edition": "Application October 2024; AER decision 24 April 2025; event December 2023.",
+      "geography": "Affected Ergon Queensland network; published polygons in report.",
+      "variables": [
+        "regulatory event description",
+        "repair-cost categories",
+        "affected-area documentation"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-12",
+          "requirement": "Independent event corroboration and geographic context."
+        },
+        {
+          "track": "TRACK-11",
+          "requirement": "Economic context with correct event/cost timing."
+        }
+      ],
+      "terms": {
+        "url": "https://www.aer.gov.au/about/policies/disclaimer-copyright",
+        "observed": "Third-party content excluded from AER blanket CC BY.",
+        "decision": "Reference-only existing scope; no raw publication."
+      },
+      "limitations": [
+        "Not timestamped customer/tower outage telemetry.",
+        "Cost areas do not establish common-cause topology or individual service restoration."
+      ],
+      "next_action": "Reuse existing source locks and reports; no unchanged re-download needed. Seek source-specific permissive published time records only if a new public lead arises.",
+      "refs": [
+        "turn224391856view3",
+        "turn480746057view0"
+      ],
+      "repo_evidence": [
+        "conductor/verification/track-12-20261219/power/sources.json"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "powerlink-annual2023-24",
+      "existing_source_ids": [],
+      "novelty": "annual_context_candidate_not_event_calibration",
+      "title": "Powerlink 2023-24 transmission reliability report",
+      "url": "https://www.powerlink.com.au/annual-report/annual-report-202324",
+      "routes": [
+        {
+          "kind": "official_pdf",
+          "url": "https://www.powerlink.com.au/sites/default/files/2024-10/Powerlink%20Queensland%20Annual%20Report%20and%20Financial%20Statements%202023-24.pdf",
+          "observed": "Official primary annual report indexed."
+        }
+      ],
+      "edition": "Financial year 2023-24",
+      "geography": "Queensland transmission network",
+      "variables": [
+        "annual loss-of-supply performance",
+        "network reliability indicators"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-22-PR-3",
+          "requirement": "Powerlink public reliability context."
+        },
+        {
+          "track": "TRACK-12",
+          "requirement": "Separate transmission versus distribution context."
+        }
+      ],
+      "terms": {
+        "url": "https://www.powerlink.com.au/annual-report/annual-report-202324",
+        "observed": "Exact report copyright not reviewed.",
+        "decision": "Reference candidate only."
+      },
+      "limitations": [
+        "Transmission-level metrics are not Ergon feeder SAIDI/SAIFI.",
+        "Cannot establish power delivery to a tower, mobile restoration or Jasper outage duration."
+      ],
+      "next_action": "Inspect exact report rights and indicator definitions before admission. Do not substitute it for event-resolved distribution data.",
+      "refs": [
+        "turn786792353search1",
+        "turn786792353search59"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "dea-landsat-water",
+      "existing_source_ids": [],
+      "novelty": "documented_alternate_access_route_for_existing_source",
+      "title": "DEA Landsat Collection 3 water observations via STAC",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-landsat/",
+      "routes": [
+        {
+          "kind": "documented_public_metadata_endpoint",
+          "url": "https://explorer.dea.ga.gov.au/stac/",
+          "observed": "Official access guide identifies STAC and public S3 assets."
+        },
+        {
+          "kind": "official_access_guide",
+          "url": "https://knowledge.dea.ga.gov.au/notebooks/How_to_guides/Downloading_data_with_STAC/",
+          "observed": "Read only; no notebook executed."
+        }
+      ],
+      "edition": "Current documentation: ga_ls_wo_3 version 2.0.0; temporal coverage from August 1986.",
+      "geography": "Australian Landsat scenes, 30-m pixels; exact CRS/item support per scene.",
+      "variables": [
+        "wet/dry/invalid class",
+        "water and quality bitfields",
+        "scene observation time",
+        "native pixel support"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-12",
+          "requirement": "Observed Jasper flood support at actual scene times."
+        },
+        {
+          "track": "TRACK-22-PR-3",
+          "requirement": "DEA flood source acquisition."
+        }
+      ],
+      "terms": {
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "observed": "Official product explicitly names CC BY 4.0.",
+        "decision": "Exact historical scene and processor edition still require admission."
+      },
+      "limitations": [
+        "Current product version differs from any previously locked version unless verified.",
+        "A scene timestamp is not peak flood time; clouds/shadows invalidate support.",
+        "No STAC search, raster acquisition or coverage conclusion performed."
+      ],
+      "next_action": "Use the documented endpoint with the already frozen Track12 bbox/windows on Actions. Capture pagination, scene IDs, processor/version and asset hashes; preserve earlier empty/failed searches and do not infer absence from tool errors.",
+      "refs": [
+        "turn615329684view1",
+        "turn743754527view0"
+      ],
+      "repo_evidence": [
+        "conductor/verification/continuation-20261218/hazards/dea-lock.json"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "dea-sentinel-nrt-retention",
+      "existing_source_ids": [],
+      "novelty": "documented_temporal_limitation",
+      "title": "DEA Sentinel-2 NRT Water Observations retention constraint",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-sentinel-2-nrt/?tab=credits",
+      "routes": [],
+      "edition": "Current ga_s2_wo_provisional_3 version 1.1.6; product metadata begins March 2023 but narrative describes a rolling three-month window.",
+      "geography": "Mainland Australia and Tasmania, 10-m pixels.",
+      "variables": [
+        "provisional water class",
+        "cloud/shadow/quality bitfields"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-12",
+          "requirement": "Jasper event observation availability."
+        },
+        {
+          "track": "TRACK-22-PR-3",
+          "requirement": "Sentinel-2 guide/edition screen."
+        }
+      ],
+      "terms": {
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "observed": "Product explicitly declares CC BY 4.0.",
+        "decision": "Permission does not resolve historical retention or scientific accuracy."
+      },
+      "limitations": [
+        "Explicitly provisional, unvalidated and of unknown accuracy.",
+        "Do not infer December 2023 assets remain available from the temporal-start label.",
+        "A distinct retained 2023 archive or archival product must be identified before admitting Jasper scenes."
+      ],
+      "next_action": "Classify as current provisional source plus historical-retention hold; prefer the separate historical Landsat candidate where actual cloud-free scenes exist.",
+      "refs": [
+        "turn127344432view2"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "qld-ed-quarters",
+      "existing_source_ids": [],
+      "novelty": "known_resource_identity_reconciliation_not_new_recovery",
+      "title": "Queensland ED quarterly native hospital tables",
+      "url": "https://www.data.qld.gov.au/dataset/emergency-departments-quarterly-data",
+      "routes": [
+        {
+          "kind": "official_csv",
+          "url": "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/400c41fe-9112-4023-aec3-c906393abd14/download/ed_quarterlysep23.csv",
+          "observed": "Resource metadata read; no data download."
+        },
+        {
+          "kind": "official_csv",
+          "url": "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/fff38b0c-b6c3-4b73-8c4c-c43dd0d9797d/download/ed_hosp-dec23.csv",
+          "observed": "Resource metadata read; no data download."
+        },
+        {
+          "kind": "official_csv",
+          "url": "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/ce4b7a8c-11bd-489b-bf55-fc0872dc540f/download/ed_hosp-mar24.csv",
+          "observed": "Resource metadata read; no data download."
+        },
+        {
+          "kind": "official_resource_metadata",
+          "url": "https://www.data.qld.gov.au/dataset/emergency-departments-quarterly-data/resource/ca781f6d-e7ee-41bc-896a-4bc0009d2efc",
+          "observed": "December2022 resource hit JavaScript verification wall; no bypass."
+        }
+      ],
+      "edition": "Quarter-ending December2022, September2023, December2023, March2024; current metadata updated in 2025/2026.",
+      "geography": "Hospital/HHS code, triage category and quarter.",
+      "variables": [
+        "attendances",
+        "waiting-time summaries",
+        "seen within recommended time",
+        "did-not-wait",
+        "admitted percentage",
+        "four-hour indicators"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-09",
+          "requirement": "Native hospital utilisation support."
+        },
+        {
+          "track": "TRACK-12",
+          "requirement": "Jasper-quarter emergency-care context."
+        },
+        {
+          "track": "TRACK-22-PR-3",
+          "requirement": "Four-quarter ED intake and source-cell comparison."
+        }
+      ],
+      "terms": {
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "observed": "Catalogue/resource declare CC BY 4.0.",
+        "decision": "Current repository layout/period holds remain."
+      },
+      "limitations": [
+        "Same resource IDs already appear in Dec26/27 receipts: not newly recovered evidence.",
+        "Earlier jobs obtained HTTP200 objects but layout/period remained unverified.",
+        "Quarter totals cannot attribute attendance to Jasper or define event-day care access.",
+        "Original catalogued file types vary, including XLSX in December2022."
+      ],
+      "next_action": "Review existing track22-ed-comparison receipt and retained bytes before any regeneration. Resolve the exact layout/period mismatch on Actions; current metadata discovery alone closes no gate.",
+      "refs": [
+        "turn786792353view1",
+        "turn306981940view2",
+        "turn306981940view3",
+        "turn306981940view4",
+        "turn306981940view5"
+      ],
+      "repo_evidence": [
+        "conductor/verification/track22-ed-layouts-20261227/decision.json",
+        "conductor/verification/track22-ed-comparison-20261227/decision.json"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "casey-cellular-measurements",
+      "existing_source_ids": [],
+      "novelty": "new_australian_measurement_candidate",
+      "title": "City of Casey independent 4G/5G Cellular Mapping Data",
+      "url": "https://discover.data.vic.gov.au/dataset/cellular-mapping-data",
+      "routes": [
+        {
+          "kind": "official_resource_metadata",
+          "url": "https://discover.data.vic.gov.au/dataset/cellular-mapping-data/resource/1dcbea6c-8eed-5af8-bcdd-783f6763b6d4",
+          "observed": "Primary metadata and dictionary read."
+        },
+        {
+          "kind": "official_csv_export",
+          "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/cellular-mapping-data/exports/csv?delimiter=%2C",
+          "observed": "Exact export route on official Victorian metadata; not downloaded."
+        },
+        {
+          "kind": "official_api_documentation",
+          "url": "https://data.casey.vic.gov.au/explore/dataset/cellular-mapping-data/api/",
+          "observed": "Publisher documents Explore API 2.1."
+        }
+      ],
+      "edition": "Resource created/data last updated 3 December 2025; metadata later updated 10 September2026. Actual observation range unverified.",
+      "geography": "Point locations in City of Casey, Victoria; no FNQ observations established.",
+      "variables": [
+        "date/time",
+        "geolocation",
+        "EARFCN",
+        "MCC/MNC",
+        "cell ID/TAC/PCI",
+        "RSRP/RSRQ",
+        "band and bandwidth",
+        "DL/UL frequency",
+        "network name",
+        "signal descriptors"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-13-PR-2",
+          "requirement": "Candidate independent Australian radio measurements; paired mobile episode criteria still unmet."
+        },
+        {
+          "track": "TRACK-22-PR-1",
+          "requirement": "Additional independent public mobile radio evidence."
+        },
+        {
+          "track": "TRACK-07",
+          "requirement": "Potential separate measured coverage layer after admission."
+        }
+      ],
+      "terms": {
+        "url": "https://discover.data.vic.gov.au/dataset/cellular-mapping-data/resource/1dcbea6c-8eed-5af8-bcdd-783f6763b6d4",
+        "observed": "Official resource says other-open, not a specific CC licence.",
+        "decision": "Research/reuse and redistribution held until exact publisher licence is established."
+      },
+      "limitations": [
+        "Band penetration descriptor such as Indoor Coverage is not observed indoor/outdoor setting.",
+        "Dictionary exposes no paired upload/verified RTT or measured reference journey.",
+        "Spatial transfer to FNQ and instrument/device independence remain unqualified.",
+        "Portal hash has unspecified algorithm and is not a verified source SHA-256."
+      ],
+      "next_action": "Review original City of Casey terms without outreach, then acquire a pinned permitted release only if rights resolve; assess device/timestamp and measurement support against existing Track13 contract.",
+      "refs": [
+        "turn615329684view0",
+        "turn480746057view3",
+        "turn127344432search16",
+        "turn209915163search8"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "qld-priority-travel-existing",
+      "existing_source_ids": [
+        "QLD_TMR_PRIORITY_LINKS",
+        "TMR_CAIRNS_2014",
+        "TMR_CAIRNS_2022",
+        "TRANSLINK_CNS_PRODUCTS"
+      ],
+      "novelty": "existing_candidates_rechecked_no_new_eligible_journeys",
+      "title": "Queensland public travel measurements and current eligibility limits",
+      "url": "https://www.data.qld.gov.au/dataset/travel-times-for-key-priority-routes-2022",
+      "routes": [
+        {
+          "kind": "official_csv",
+          "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/01c9bfdd-6f03-4c64-8631-9af9d9a74bad/download/priority-route-bluetooth-travel-times-july-2023.csv",
+          "observed": "Official resource metadata confirms existing route."
+        }
+      ],
+      "edition": "2022-2023 monthly series; earlier 2016-2021 series distinct.",
+      "geography": "Published priority road links; specific FNQ support not established by this screen.",
+      "variables": [
+        "15-minute link average travel times",
+        "link identifiers",
+        "interval end"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-13-PR-2",
+          "requirement": "Independent observed directed journeys with repeated visits."
+        },
+        {
+          "track": "TRACK-13-PR-3",
+          "requirement": "Disjoint spatial and temporal holdouts."
+        }
+      ],
+      "terms": {
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "observed": "Existing QLD source review records CC BY 4.0.",
+        "decision": "Existing limited evidence status unchanged."
+      },
+      "limitations": [
+        "Aggregate link intervals do not establish independent journeys or repeat-visit pairing.",
+        "Previously found overlap/conflicts and missing intervals remain.",
+        "No eligible new Australian paired mobile or instrumented trip packet found in this bounded search."
+      ],
+      "next_action": "Keep empirical fitting/validation held. Do not expand a rejected summary series into claimed independent trip observations.",
+      "refs": [
+        "turn209915163search6",
+        "turn209915163search7"
+      ],
+      "repo_evidence": [
+        "conductor/verification/track-13-20261219/priority-links/priority-lock.json",
+        "conductor/verification/track-13-20261219/journeys/source-lock.json",
+        "conductor/tracks/track_13_empirical_calibration_20261218/plan.md"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    },
+    {
+      "id": "acma-internet-2024",
+      "existing_source_ids": [],
+      "novelty": "new_aggregate_digital_context_candidate",
+      "title": "ACMA How we use the internet 2024 downloadable research data",
+      "url": "https://www.acma.gov.au/publications/2024-12/report/communications-and-media-australia-how-we-use-internet",
+      "routes": [
+        {
+          "kind": "official_report_pdf",
+          "url": "https://www.acma.gov.au/sites/default/files/2024-12/How%20we%20use%20the%20internet%20-%20Executive%20summary%20and%20key%20findings.pdf",
+          "observed": "Primary report indexed."
+        },
+        {
+          "kind": "official_methods",
+          "url": "https://www.acma.gov.au/communications-and-media-australia-methodology",
+          "observed": "Current method page exists; exact historical methods need preservation."
+        }
+      ],
+      "edition": "December2024 publication, 2024 survey and historical comparison series.",
+      "geography": "National/demographic and published regional categories; no LGA/provider-area microdata assumed.",
+      "variables": [
+        "home internet access",
+        "device usage",
+        "online activities",
+        "telehealth use where published"
+      ],
+      "consumers": [
+        {
+          "track": "TRACK-22-PR-2",
+          "requirement": "Independent digital-access context while ADII2024 original-input hold persists."
+        },
+        {
+          "track": "TRACK-16-PR-2",
+          "requirement": "Compounding-barrier descriptive context."
+        }
+      ],
+      "terms": {
+        "url": "https://www.acma.gov.au/copyright",
+        "observed": "Exact downloadable data and rights not obtained; preserve source-specific review.",
+        "decision": "Candidate only, no substitution for ADII original release."
+      },
+      "limitations": [
+        "Does not recover ADII2024 chart responses or solve provider-area lineage.",
+        "Later methods may change survey weights and populations.",
+        "No original dataset file read or qualified."
+      ],
+      "next_action": "Follow the publisher's data download and freeze 2024 data/method/terms together after service availability permits. Keep separate from GSS and ADII series.",
+      "refs": [
+        "turn615329684search0",
+        "turn615329684search4",
+        "turn615329684search57"
+      ],
+      "decisions": {
+        "discovered": true,
+        "analytical_asset_acquired_this_task": false,
+        "source_admission": "unchanged_pending_existing_owner",
+        "catalogue_registration": "not_performed",
+        "scientific_acceptance": "not_performed",
+        "publication": "not_performed"
+      },
+      "source_bytes_sha256": null,
+      "terms_bytes_sha256": null
+    }
+  ],
+  "external_manual_logs": [
+    {
+      "log_id": "external-log-acma-rrl-monthly-archive",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.acma.gov.au/register-radiocommunications-licences-archive and the named official routes in candidate acma-rrl-monthly-archive; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Monthly extracts, 28 March 1996 onward; RRL_Extract through 1 June 2014 and Spectra_Extract from 2 June 2014.",
+        "Australian licensed sites and assignments; SITE datum/units require the exact edition dictionary."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "acma-rrl-monthly-archive"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Historical archive is a query interface, not demonstrated dated ZIP links.",
+        "Register presence does not establish an active cell, serving footprint, cellular generation, decommissioning, commissioning, backhaul or backup power.",
+        "API requires Digital ID; no API credentials sought or access controls bypassed.",
+        "Official holiday service notice is consistent with access failures but does not prove the cause of every prior failed request."
+      ]
+    },
+    {
+      "log_id": "external-log-acma-uomo-dec2026",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.acma.gov.au/consultations/2026-12/allocation-approach-2-ghz-mobile-satellite-service-band and the named official routes in candidate acma-uomo-dec2026; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Consultation opened 16 December 2026; closes 9 February 2027.",
+        "Australia-wide spectrum policy"
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "acma-uomo-dec2026"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Consultation proposal is not implemented coverage, measured availability, deployment or indoor broadband capability.",
+        "No submission or outreach performed."
+      ]
+    },
+    {
+      "log_id": "external-log-accc-mba-report23",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://data.gov.au/data/dataset/measuring-broadband-australia-report-23-dataset-release and the named official routes in candidate accc-mba-report23; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Released December 2023; observations 1-30 September 2023.",
+        "De-identified Australian Whiteboxes; State/Territory and published geography categories, no supported SA3 location."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "accc-mba-report23"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Release month is not measurement month; does not observe December 2023 Jasper.",
+        "Volunteer household tests are not representative persons, paired mobile observations or a local tower outage log.",
+        "Public dictionary reports data types as text; typed parsing requires guide verification.",
+        "Portal advertises a hash of unspecified algorithm; it is not a verified SHA-256."
+      ]
+    },
+    {
+      "log_id": "external-log-accc-mba-report24",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://data.gov.au/data/dataset/6339742d-2df9-4ad6-bbdc-53fee7e179b2 and the named official routes in candidate accc-mba-report24; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Released March 2024; observations 1-31 December 2023.",
+        "De-identified national Whitebox aggregates; local FNQ support not established."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "accc-mba-report24"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Month-long aggregates do not locate daily Jasper failures or FNQ households.",
+        "Catalogue prose may repeat Report 23 wording; verify edition against guide, file contents and primary report.",
+        "No continuity of unit identifiers across reports assumed."
+      ]
+    },
+    {
+      "log_id": "external-log-accc-mba-report27-28",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://data.gov.au/data/dataset/measuring-broadband-australia-report-27-dataset-release and the named official routes in candidate accc-mba-report27-28; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Report 27 observes 1-30 September 2024; Report 28 observes 1-31 December 2024.",
+        "De-identified Australian volunteer Whiteboxes"
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "accc-mba-report27-28"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Neither records October 2024 directly.",
+        "Fixed broadband cannot establish 3G-only mobile dependence.",
+        "Whitebox identities, overlap and sample changes need explicit harmonisation."
+      ]
+    },
+    {
+      "log_id": "external-log-services-australia-mbs-monthly",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://data.gov.au/data/dataset/medicare-statistics and the named official routes in candidate services-australia-mbs-monthly; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Outstanding targets December 2023 and October 2024; existing repository pins November 2025-October 2026 and overlapping Jan-Jun 2026.",
+        "Published State field by item and processing month; regional attribution unqualified."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "services-australia-mbs-monthly"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "No new exact target-period item files located.",
+        "Processing month differs from service date.",
+        "Same supplier half-year release overlaps monthly files; do not double count.",
+        "Enrolment denominator/state assignment and suppression remain unqualified."
+      ]
+    },
+    {
+      "log_id": "external-log-aihw-pbs-monthly",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.aihw.gov.au/reports/medicines/pbs-monthly-data/data and the named official routes in candidate aihw-pbs-monthly; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Report updated 27 October 2026; monthly series January 2015 onward, separate historical May 2002-January 2015 tables.",
+        "Australia, State/Territory and LGA of residence; exact geography vintage must be verified."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "aihw-pbs-monthly"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Public summaries are available; underlying PBS unit records are restricted.",
+        "Supply month differs from Services Australia processing month.",
+        "Patient major enrolment postcode is allocated then aggregated; not pharmacy location.",
+        "Late claims, revisions and revised populations change releases.",
+        "Prescription counts do not measure adherence, doses, disease prevalence or clinician activity."
+      ]
+    },
+    {
+      "log_id": "external-log-aihw-pbs-2013-2023",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.aihw.gov.au/reports/medicines/pbs-prescriptions-over-time/data and the named official routes in candidate aihw-pbs-2013-2023; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "26 September 2024 release; monthly January 2013-December 2023.",
+        "Published remoteness and SEIFA strata, exact native support pending file inspection."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "aihw-pbs-2013-2023"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Overlaps the monthly dashboard release; not independent evidence.",
+        "Does not cover October 2024.",
+        "No local geography or source-cell acceptance assumed."
+      ]
+    },
+    {
+      "log_id": "external-log-ergon-rin-2023-24",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.aer.gov.au/documents/ergon-energy-2023-24-annual-reporting-rin-templates and the named official routes in candidate ergon-rin-2023-24; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Reporting year ending June 2024; original workbook titled 31 October 2024.",
+        "Ergon distribution network and published feeder/feeder-class summaries."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "ergon-rin-2023-24"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Annual totals cannot identify Jasper service windows or tower-specific outages.",
+        "Excluded-event lists omit other events.",
+        "Current catalogue date is not the historical observation date or proof of identical workbook bytes."
+      ]
+    },
+    {
+      "log_id": "external-log-ergon-jasper-cost-evidence",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.aer.gov.au/industry/networks/cost-pass-throughs/ergon-energy-cyclone-jasper-cost-pass-through-application and the named official routes in candidate ergon-jasper-cost-evidence; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Application October 2024; AER decision 24 April 2025; event December 2023.",
+        "Affected Ergon Queensland network; published polygons in report."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "ergon-jasper-cost-evidence"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Not timestamped customer/tower outage telemetry.",
+        "Cost areas do not establish common-cause topology or individual service restoration."
+      ]
+    },
+    {
+      "log_id": "external-log-powerlink-annual2023-24",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.powerlink.com.au/annual-report/annual-report-202324 and the named official routes in candidate powerlink-annual2023-24; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Financial year 2023-24",
+        "Queensland transmission network"
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "powerlink-annual2023-24"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Transmission-level metrics are not Ergon feeder SAIDI/SAIFI.",
+        "Cannot establish power delivery to a tower, mobile restoration or Jasper outage duration."
+      ]
+    },
+    {
+      "log_id": "external-log-dea-landsat-water",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-landsat/ and the named official routes in candidate dea-landsat-water; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Current documentation: ga_ls_wo_3 version 2.0.0; temporal coverage from August 1986.",
+        "Australian Landsat scenes, 30-m pixels; exact CRS/item support per scene."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "dea-landsat-water"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Current product version differs from any previously locked version unless verified.",
+        "A scene timestamp is not peak flood time; clouds/shadows invalidate support.",
+        "No STAC search, raster acquisition or coverage conclusion performed."
+      ]
+    },
+    {
+      "log_id": "external-log-dea-sentinel-nrt-retention",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-sentinel-2-nrt/?tab=credits and the named official routes in candidate dea-sentinel-nrt-retention; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Current ga_s2_wo_provisional_3 version 1.1.6; product metadata begins March 2023 but narrative describes a rolling three-month window.",
+        "Mainland Australia and Tasmania, 10-m pixels."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "dea-sentinel-nrt-retention"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Explicitly provisional, unvalidated and of unknown accuracy.",
+        "Do not infer December 2023 assets remain available from the temporal-start label.",
+        "A distinct retained 2023 archive or archival product must be identified before admitting Jasper scenes."
+      ]
+    },
+    {
+      "log_id": "external-log-qld-ed-quarters",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.data.qld.gov.au/dataset/emergency-departments-quarterly-data and the named official routes in candidate qld-ed-quarters; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Quarter-ending December2022, September2023, December2023, March2024; current metadata updated in 2025/2026.",
+        "Hospital/HHS code, triage category and quarter."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "qld-ed-quarters"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Same resource IDs already appear in Dec26/27 receipts: not newly recovered evidence.",
+        "Earlier jobs obtained HTTP200 objects but layout/period remained unverified.",
+        "Quarter totals cannot attribute attendance to Jasper or define event-day care access.",
+        "Original catalogued file types vary, including XLSX in December2022."
+      ]
+    },
+    {
+      "log_id": "external-log-casey-cellular-measurements",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://discover.data.vic.gov.au/dataset/cellular-mapping-data and the named official routes in candidate casey-cellular-measurements; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "Resource created/data last updated 3 December 2025; metadata later updated 10 September2026. Actual observation range unverified.",
+        "Point locations in City of Casey, Victoria; no FNQ observations established."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "casey-cellular-measurements"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Band penetration descriptor such as Indoor Coverage is not observed indoor/outdoor setting.",
+        "Dictionary exposes no paired upload/verified RTT or measured reference journey.",
+        "Spatial transfer to FNQ and instrument/device independence remain unqualified.",
+        "Portal hash has unspecified algorithm and is not a verified source SHA-256."
+      ]
+    },
+    {
+      "log_id": "external-log-qld-priority-travel-existing",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.data.qld.gov.au/dataset/travel-times-for-key-priority-routes-2022 and the named official routes in candidate qld-priority-travel-existing; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "2022-2023 monthly series; earlier 2016-2021 series distinct.",
+        "Published priority road links; specific FNQ support not established by this screen."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "qld-priority-travel-existing"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Aggregate link intervals do not establish independent journeys or repeat-visit pairing.",
+        "Previously found overlap/conflicts and missing intervals remain.",
+        "No eligible new Australian paired mobile or instrumented trip packet found in this bounded search."
+      ]
+    },
+    {
+      "log_id": "external-log-acma-internet-2024",
+      "source_id": "organisational-websites",
+      "method": "grey_literature",
+      "conducted_on": "2026-12-30",
+      "exact_method_text": "Inspect https://www.acma.gov.au/publications/2024-12/report/communications-and-media-australia-how-we-use-internet and the named official routes in candidate acma-internet-2024; query text preserved in method.query_batches.",
+      "operator_role": "AI research assistant using external public web tool; human search/release not claimed",
+      "scope_details": [
+        "December2024 publication, 2024 survey and historical comparison series.",
+        "National/demographic and published regional categories; no LGA/provider-area microdata assumed."
+      ],
+      "total_results": null,
+      "results_inspected": 1,
+      "discovered_ids": [
+        "acma-internet-2024"
+      ],
+      "contact_outcome": null,
+      "last_follow_up_on": null,
+      "limitations": [
+        "Does not recover ADII2024 chart responses or solve provider-area lineage.",
+        "Later methods may change survey weights and populations.",
+        "No original dataset file read or qualified."
+      ]
+    }
+  ],
+  "retained_original_evidence_sha256": "9fed3cd22de6b9e6753cf1d641448a72da410564ef8fb2938f082d3a8a8a89f5"
+}

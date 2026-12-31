@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-RECEIVING-20261230-V3",
+  "as_of": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "93011b0b32ea8e96f94d61f741e69be37cd3cde2",
+  "receiving_main": "ee383a283f72b312b76b2c2d43a48cd0174c9c69",
+  "receiving_integrator": "Track 20 chat, explicitly designated by the repository owner",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-upstream-receiving-20261230/source-forward-v2.json": "6472d6436c33c707540bfcd456d596a84b2ca793da343e2f8908e09235fb2614"
+  },
+  "source_sha256": {
+    ".github/workflows/outcomes-estimator.yml": {
+      "prior": null,
+      "current": "f4c57f824f036f92f92568fe441bae0e23a4af852ce48b13b67a3f7a2886f4ed"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "35d4db076abb8dfe2718cc97520ce25e5abff646f02f600122c5b74ecdc0009d",
+      "current": "0ff6b7f4d48d66cb9ef0c2f455a4fd2cfac5ebfe0da71d176b05779f1a97727b"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior": "6c68b794647db6ef7217ec094c17ddf3ba1bbdf9a8b2644ec37d279640cd5fe7",
+      "current": "8eb2011dd0589e7dfda94a0241a92b10415d83e51285b2ad567fd413dc58a5fe"
+    }
+  },
+  "finding": "DE341-REPRO-001",
+  "failed_execution": {
+    "run_id": 52755733047,
+    "job_id": 163283629701,
+    "artifact_id": 18242474307,
+    "archive_sha256": "656ddf936825d3697a54287e90aa82166628ac5de0cbdcc238692aa85dec6494",
+    "cause": "The isolated estimator environment lacked jsonschema; three transport test methods errored. Other estimator checks passed."
+  },
+  "correction": "Provision the existing eight hash-locked IPC/schema wheels before the estimator profile and run pip check. Numerical, provider, schema and transport implementations are unchanged.",
+  "independent_review": {
+    "role": "reproducibility",
+    "review_sha256": "54e6cd0bda33766c80339111d50606608b34e427e85df892a57da03e0d7aad55",
+    "reviewed_revision": "93011b0b32ea8e96f94d61f741e69be37cd3cde2",
+    "disposition": "changes-required; original record retained"
+  },
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false,
+  "local_preflight_correction": {
+    "earlier_local_revision": "8d8b3ad99254f793963a8e471d77eb31bd715ad2",
+    "result": "three continuation failures retained",
+    "cause": "The new outcomes workflow was absent from the explicit live-path census, and the observer historical identity check still read its current bytes.",
+    "correction": "Add the exact live path and use the existing verified ancestor-source reader for the two frozen observer workflow identities. All current bytes remain checked through the forward map."
+  }
+}

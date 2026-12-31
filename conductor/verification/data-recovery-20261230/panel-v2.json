@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "independent_panel_receiving_reconciliation",
+  "version": 2,
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 340,
+  "candidate_commit": "5c05363d02f686f97c41477315d8e238980e87ff",
+  "candidate_tree": "d9e927ae1a2c292e63dbbd2abf45fc5bede31123",
+  "receiving_base": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+  "reviews": [
+    {
+      "reviewer_agent": "/root/source_methods_panel",
+      "role": "source-methods",
+      "disposition": "pass",
+      "review_sha256": "c0e1d9e8133a276f9f2dfa9a0bab2a28a644cc349b10d57fe83562be49dc1b95",
+      "filename": "source-methods-panel-20261230/review-v2.json"
+    },
+    {
+      "reviewer_agent": "/root/source_governance_panel",
+      "role": "source-governance",
+      "disposition": "pass",
+      "review_sha256": "700c6eff06054a213d51cf3f76d50605d5bc365448e52353a1acd51f2516dc46",
+      "filename": "source-governance-panel-20261230/review-v2.json"
+    },
+    {
+      "reviewer_agent": "/root/source_reproducibility_panel",
+      "role": "source-reproducibility",
+      "disposition": "pass",
+      "review_sha256": "31021f8e56c9e17b8cef435b74a1fd936b39d5260fca9517343d5e8860f89a20",
+      "filename": "source-reproducibility-panel-20261230/review-v2.json"
+    }
+  ],
+  "initial_findings_preserved": "conductor/verification/data-recovery-20261230/panel-v1.json",
+  "resolved_findings": [
+    "REPRO-01",
+    "REPRO-02"
+  ],
+  "nonblocking_clarification_resolved": "Unexplained 52,913 national-vs-summed-SA3 unscored/excluded residual; no adjustment or allocation.",
+  "consolidated_disposition": "pass_for_evidence_only_receiving",
+  "unresolved_material_findings": [],
+  "implementation_received": false,
+  "implementation_pull_request": 338,
+  "source_scientific_catalogue_publication_decisions_unchanged": true,
+  "local_verification_scope": {
+    "result": "104/104 pass",
+    "executed_head_revision": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+    "executed_working_files_sha256": "e16cd283ab6cd2aff58fed9a97b739b7339358478197e61af67bb8a7462f86dc",
+    "clean_committed_execution": false,
+    "unchanged_during_execution": true,
+    "final_receiving_tree_executed_locally": false
+  },
+  "hosted_protected_receiving": "Required separately on actual current head; no bypass."
+}

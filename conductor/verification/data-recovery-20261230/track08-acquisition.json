@@ -1,0 +1,41 @@
+{
+  "format": "track08_public_view_capture_v1",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "sources": [
+    {
+      "file": "source-view-only/cook-terms.pdf",
+      "url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/08/Privacy-Statement-Terms-and-Conditions.pdf",
+      "started_utc": "2026-12-30T12:09:55.454819+00:00",
+      "finished_utc": "2026-12-30T12:10:02.165075+00:00",
+      "curl_exit_code": 0,
+      "http_status": 200,
+      "final_url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/08/Privacy-Statement-Terms-and-Conditions.pdf",
+      "bytes": 33114,
+      "sha256": "1bd617a40c207e8226b36201d842a9247eea083de85551372bfe5f65178fe7fa",
+      "content_type": "application/pdf",
+      "stderr": "",
+      "purpose": "private original viewing and source-intake audit; whole-file research and redistribution permission not granted",
+      "credential_used": false,
+      "retries": 0
+    },
+    {
+      "file": "source-view-only/DA4673-Decision-Notice-Approved.pdf",
+      "url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/07/DA4673-Decision-Notice-Approved.pdf",
+      "started_utc": "2026-12-30T12:10:02.165173+00:00",
+      "finished_utc": "2026-12-30T12:10:07.577420+00:00",
+      "curl_exit_code": 0,
+      "http_status": 200,
+      "final_url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/07/DA4673-Decision-Notice-Approved.pdf",
+      "bytes": 9299977,
+      "sha256": "cd5594981d8cc5574863a297221fdd432876664bad66b44a6f99d85365fcfeaa",
+      "content_type": "application/pdf",
+      "stderr": "",
+      "purpose": "private original viewing and source-intake audit; whole-file research and redistribution permission not granted",
+      "credential_used": false,
+      "retries": 0
+    }
+  ],
+  "retained_original_evidence_sha256": "269037ea9a9c39415300aae4ea39d1533bc8b929fb5a5d13b39f809a9fe3b4ff",
+  "retained_file_namespace": "retained-track08-evidence paths identify external source-view-only evidence, not files in Git."
+}
