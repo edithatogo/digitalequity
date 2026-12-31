@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "hosted_evidence_candidate_checkpoint",
+  "candidate_revision": "5c05363d02f686f97c41477315d8e238980e87ff",
+  "candidate_tree": "d9e927ae1a2c292e63dbbd2abf45fc5bede31123",
+  "receiving_base": "0a22a74d963ad92607f5dad7b99dfe8ca6e907f9",
+  "executed_merge_revision": "969e95119d7aa9c10854ace1919c29ca3f52bb4b",
+  "executed_tree": "d9e927ae1a2c292e63dbbd2abf45fc5bede31123",
+  "executed_tree_equals_reviewed_candidate": true,
+  "executed_commit_identity_url": "https://api.github.com/repos/edithatogo/digitalequity/git/commits/969e95119d7aa9c10854ace1919c29ca3f52bb4b",
+  "hosted_artifacts": [
+    {
+      "artifact_id": 18241937890,
+      "filename": "verification-contracts-52750620592-1.zip",
+      "bytes": 50764,
+      "sha256": "2f7361aa8408e94a3aa8ca44aa7236c455b9a8ed82508f8bf1204ec0cdba89d7",
+      "result": "pass",
+      "counts": {
+        "pass": 29
+      },
+      "revision": "969e95119d7aa9c10854ace1919c29ca3f52bb4b",
+      "manifest_sha256": "286468f151b5eeeb7fd48cf3acc6b9fa698d2918085957d5cac97de7db197fea",
+      "receipt_sha256": "dc0f5ba936af83e933b7210140067d58e0f905023571447dc1df1993142367dc",
+      "candidate_head": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "run_is_real_data_execution": false
+    },
+    {
+      "artifact_id": 18243440367,
+      "filename": "verification-continuation-52750621267-1.zip",
+      "bytes": 75849,
+      "sha256": "f7edb1471bc7e3074a075eab323b5ebf4f58bb3c6e48725186e61c06293f3fbe",
+      "result": "pass",
+      "counts": {
+        "pass": 97
+      },
+      "revision": "969e95119d7aa9c10854ace1919c29ca3f52bb4b",
+      "manifest_sha256": "9d1df5c75e83692b489244917a943adc3c27cc238db0c9a2c92ad735e2b1180e",
+      "receipt_sha256": "c201edbf9cc656dc1ea050df1ee09c55d503ce20fe4aa1bcef051522f86eca39",
+      "candidate_head": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "run_is_real_data_execution": false
+    }
+  ],
+  "meaning": "The contract and continuation runs passed on this historical PR merge. This record does not establish final-head protected receiving after main moved.",
+  "current_receiving": "New candidate must include accepted main and pass current required checks and independent review.",
+  "all_eleven_required_checks_passed_on_original_head": true,
+  "main_advanced_before_receiving": "ee383a283f72b312b76b2c2d43a48cd0174c9c69",
+  "required_checks": [
+    {
+      "name": "contracts",
+      "id": 163274419181,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T13:00:22Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750620592/job/163274419181"
+    },
+    {
+      "name": "continuation-contracts",
+      "id": 163275314413,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:59:30Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750621267/job/163275314413"
+    },
+    {
+      "name": "estimator",
+      "id": 163273932709,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:57:42Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750620662/job/163273932709"
+    },
+    {
+      "name": "source-contract",
+      "id": 163275313992,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:57:02Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750621267/job/163275313992"
+    },
+    {
+      "name": "rust-advisory / advisory-audit",
+      "id": 163275314376,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T12:59:02Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750621267/job/163275314376"
+    },
+    {
+      "name": "policy",
+      "id": 163280147037,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T13:04:51Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750621278/job/163280147037"
+    },
+    {
+      "name": "lock-inventory",
+      "id": 163280147376,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T13:05:39Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750621278/job/163280147376"
+    },
+    {
+      "name": "privacy",
+      "id": 163280147654,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T13:05:51Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750621278/job/163280147654"
+    },
+    {
+      "name": "coverage",
+      "id": 163280147595,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T13:08:12Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750621278/job/163280147595"
+    },
+    {
+      "name": "mutation",
+      "id": 163280147410,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T13:04:59Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750621278/job/163280147410"
+    },
+    {
+      "name": "evidence",
+      "id": 163286083175,
+      "head_sha": "5c05363d02f686f97c41477315d8e238980e87ff",
+      "app": 15368,
+      "conclusion": "success",
+      "completed_at": "2026-12-30T13:13:28Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52750621278/job/163286083175"
+    }
+  ],
+  "real_data_execution": false,
+  "new_catalogue_partitions": 0,
+  "new_hugging_face_revisions": 0
+}

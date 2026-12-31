@@ -1,0 +1,639 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "external_official_source_acquisition_handoff",
+  "created_at_utc": "2026-12-30T12:03:08.401664+00:00",
+  "user_date": "2026-12-30",
+  "user_timezone": "Australia/Brisbane",
+  "scope": "Bounded acquisition of exact published MBA23/24 originals, metadata and rights, outside repository. No analytical parsing, transformations, real-data jobs, repository edits, publishers or new pipeline.",
+  "summary": {
+    "streamed_http_requests": 11,
+    "successful_metadata_or_terms_requests": 4,
+    "failed_http403_requests": 7,
+    "dataset_files_acquired": 0,
+    "guide_files_acquired": 0,
+    "successful_source_metadata_files": 1,
+    "successful_terms_files": 3,
+    "successful_response_bytes": 340954,
+    "failed_response_bytes": 6433,
+    "unchanged_url_http_retries": 0,
+    "github_actions_runs": 0,
+    "registered_partitions": 0,
+    "scientifically_accepted_datasets": 0,
+    "hub_bytes_uploaded": 0
+  },
+  "acquired_assets": [
+    {
+      "id": "cc-by-2.5-au-deed",
+      "kind": "terms",
+      "url": "https://creativecommons.org/licenses/by/2.5/au/",
+      "path": "retained-mba-evidence/01-metadata-and-terms/cc-by-2.5-au-deed/terms.html",
+      "bytes": 34634,
+      "sha256": "c81961f1720ac7c5aa0c6d4df82148875483f41126a8b964c3a741c2cf20070c",
+      "receipt_path": "retained-mba-evidence/01-metadata-and-terms/cc-by-2.5-au-deed/request-receipt.json",
+      "receipt_sha256": "16ff1249e1396926afedbafe5be68fa224f7dd837663926473a3ae457f05ba24"
+    },
+    {
+      "id": "cc-by-2.5-au-legalcode",
+      "kind": "terms",
+      "url": "https://creativecommons.org/licenses/by/2.5/au/legalcode",
+      "path": "retained-mba-evidence/01-metadata-and-terms/cc-by-2.5-au-legalcode/legalcode.html",
+      "bytes": 42496,
+      "sha256": "4d5495d98301d98c3729fa6727e508c7c7c2f5cdab3e358c8ce460ff66d25fde",
+      "receipt_path": "retained-mba-evidence/01-metadata-and-terms/cc-by-2.5-au-legalcode/request-receipt.json",
+      "receipt_sha256": "9cf3aeb52e2a8cd9c4509957860677fe24495552455401615d126c75d7a31c64"
+    },
+    {
+      "id": "accc-copyright",
+      "kind": "terms",
+      "url": "https://www.accc.gov.au/about-us/using-our-website/disclaimer-and-copyright",
+      "path": "retained-mba-evidence/03-accc-rights-and-release-metadata/accc-copyright/copyright.html",
+      "bytes": 104992,
+      "sha256": "286826c15e09e10375c552893b1522f73ee72d4d5244020a560e1d155a997f3d",
+      "receipt_path": "retained-mba-evidence/03-accc-rights-and-release-metadata/accc-copyright/request-receipt.json",
+      "receipt_sha256": "4788de7a3fc2e7ea2a2a6ec338d38304221edd12cd3d73da8c46b90661a0b05b"
+    },
+    {
+      "id": "accc-release-list",
+      "kind": "release_metadata",
+      "url": "https://www.accc.gov.au/by-industry/telecommunications-and-internet/telecommunications-monitoring/measuring-broadband-australia-program/previous-performance-reports/performance-reports",
+      "path": "retained-mba-evidence/03-accc-rights-and-release-metadata/accc-release-list/performance-reports.html",
+      "bytes": 158832,
+      "sha256": "6f20dd9e4bc7f9827941c082b6f1f7f1a63ad84134a47819bfa9851335fb0652",
+      "receipt_path": "retained-mba-evidence/03-accc-rights-and-release-metadata/accc-release-list/request-receipt.json",
+      "receipt_sha256": "d391108a9d7ca899dd32acf54917c2cfc21f91f08aeefccab83e5e3100f836ab"
+    }
+  ],
+  "source_releases": [
+    {
+      "publisher": "Australian Competition and Consumer Commission",
+      "producer": "SamKnows, appointed by ACCC; exact release guide/CSV producer linkage remains to be archived",
+      "canonical_family": "accc_mba",
+      "canonical_source_candidate": "ACCC_MBA",
+      "canonical_owner": "TRACK-16-PR-2",
+      "native_unit": "Deidentified individual Whitebox summary records, according to prior official guide discovery; exact source bytes not acquired",
+      "native_geography": "Australia, published state/territory and geography classifications; no FNQ or SA3 support established",
+      "source_bytes_sha256": null,
+      "source_bytes_available": false,
+      "dataset_licence_observed": "CC BY 2.5 Australia in earlier official dataset/resource metadata",
+      "current_raw_dataset_metadata_available": false,
+      "current_metadata_status": "HTTP 403, response archived",
+      "source_admission": "held",
+      "catalogue_registration": "not_performed",
+      "scientific_acceptance": "not_performed",
+      "publication": "not_performed",
+      "release_id": "mba-report-23",
+      "official_catalogue_id": "eb9aab58-6dad-402c-bb25-664530444be1",
+      "official_csv_resource_id": "96b10959-09ab-4473-a4a6-fce58736ca02",
+      "catalogue_url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-23-dataset-release",
+      "resource_url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-23-dataset-release/resource/96b10959-09ab-4473-a4a6-fce58736ca02",
+      "observation_period": {
+        "start": "2023-09-01",
+        "end": "2023-09-30"
+      },
+      "report_release_date": "2023-12-12",
+      "consumers": [
+        "TRACK-16-PR-2",
+        "TRACK-21-PR-2",
+        "TRACK-22-PR-1"
+      ],
+      "acquisition_result": "Exact CSV URL requested once; HTTP 403. No CSV bytes recovered.",
+      "source_version_identity": {
+        "catalogue_id": "eb9aab58-6dad-402c-bb25-664530444be1",
+        "resource_id": "96b10959-09ab-4473-a4a6-fce58736ca02",
+        "report_number": 23,
+        "original_bytes_sha256": null,
+        "identity_closed": false
+      },
+      "guide_request_receipt": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report23-original-guide/request-receipt.json",
+      "catalogue_request_receipt": "retained-mba-evidence/01-metadata-and-terms/report23-catalogue/request-receipt.json",
+      "package_show_request_receipt": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report23-package-show/request-receipt.json",
+      "csv_request_receipt": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report23-dataset-csv/request-receipt.json",
+      "csv_url": "https://data.gov.au/data/dataset/eb9aab58-6dad-402c-bb25-664530444be1/resource/96b10959-09ab-4473-a4a6-fce58736ca02/download/mba_report_23_data_release_2023-11-24.csv"
+    },
+    {
+      "publisher": "Australian Competition and Consumer Commission",
+      "producer": "SamKnows, appointed by ACCC; exact release guide/CSV producer linkage remains to be archived",
+      "canonical_family": "accc_mba",
+      "canonical_source_candidate": "ACCC_MBA",
+      "canonical_owner": "TRACK-16-PR-2",
+      "native_unit": "Deidentified individual Whitebox summary records, according to prior official guide discovery; exact source bytes not acquired",
+      "native_geography": "Australia, published state/territory and geography classifications; no FNQ or SA3 support established",
+      "source_bytes_sha256": null,
+      "source_bytes_available": false,
+      "dataset_licence_observed": "CC BY 2.5 Australia in earlier official dataset/resource metadata",
+      "current_raw_dataset_metadata_available": false,
+      "current_metadata_status": "HTTP 403, response archived",
+      "source_admission": "held",
+      "catalogue_registration": "not_performed",
+      "scientific_acceptance": "not_performed",
+      "publication": "not_performed",
+      "release_id": "mba-report-24",
+      "official_catalogue_id": "6339742d-2df9-4ad6-bbdc-53fee7e179b2",
+      "official_csv_resource_id": "a9314b4c-ef3a-495c-a192-fbfec2474f54",
+      "catalogue_url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-24-dataset-release",
+      "resource_url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-24-dataset-release/resource/a9314b4c-ef3a-495c-a192-fbfec2474f54",
+      "observation_period": {
+        "start": "2023-12-01",
+        "end": "2023-12-31"
+      },
+      "report_release_date": "2024-03-27",
+      "consumers": [
+        "TRACK-16-PR-2",
+        "TRACK-21-PR-2",
+        "TRACK-12"
+      ],
+      "acquisition_result": "Known resource ID retained. Exact CSV filename remains unresolved because official metadata/package routes returned HTTP 403. No guessed download request made.",
+      "source_version_identity": {
+        "catalogue_id": "6339742d-2df9-4ad6-bbdc-53fee7e179b2",
+        "resource_id": "a9314b4c-ef3a-495c-a192-fbfec2474f54",
+        "report_number": 24,
+        "original_bytes_sha256": null,
+        "identity_closed": false
+      },
+      "guide_request_receipt": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report24-original-guide/request-receipt.json",
+      "catalogue_request_receipt": "retained-mba-evidence/01-metadata-and-terms/report24-catalogue/request-receipt.json",
+      "package_show_request_receipt": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report24-package-show/request-receipt.json"
+    }
+  ],
+  "permissions": {
+    "acquisition": {
+      "decision": "Permitted public-route acquisition attempted; source objects blocked by HTTP403",
+      "basis": "Prior exact catalogue CC BY 2.5 Australia labels and public published download routes. No access challenge bypass or request identity changes."
+    },
+    "research_use": {
+      "decision": "Conditional open-licence eligibility; source admission remains held",
+      "basis": "CC BY 2.5 AU permits copying and derivatives subject to its terms. No original CSV is present, and source-specific metadata/guide closure remains missing."
+    },
+    "redistribution": {
+      "decision": "Not approved for any new dataset/guide in this handoff",
+      "basis": "Data catalogue designation is CC BY 2.5 AU. Current ACCC website default CC BY 4.0 has explicit third-party, logo, coat-of-arms and contrary-notice exclusions; it must not replace the dataset licence or automatically cover SamKnows guides/reports. Exact source/terms linkage and attribution required."
+    },
+    "terms_snapshots": {
+      "cc_by_2_5_au_deed": "c81961f1720ac7c5aa0c6d4df82148875483f41126a8b964c3a741c2cf20070c",
+      "cc_by_2_5_au_legalcode": "4d5495d98301d98c3729fa6727e508c7c7c2f5cdab3e358c8ce460ff66d25fde",
+      "accc_current_copyright": "286826c15e09e10375c552893b1522f73ee72d4d5244020a560e1d155a997f3d"
+    },
+    "metadata_only_rights_checks": {
+      "cc_by_2_5_au_legalcode_read": true,
+      "accc_current_copyright_read": true,
+      "accc_third_party_exclusion_verified_in_archived_html": true,
+      "cc_by_4_not_substituted_for_cc_by_2_5_au": true,
+      "publication_or_external_outreach_performed": false
+    }
+  },
+  "failure_diagnosis": {
+    "observed_status": 403,
+    "body_class": "CloudFront Request blocked HTML",
+    "body_bytes_each": 919,
+    "distinct_failed_urls": 7,
+    "not_established": [
+      "Exact upstream infrastructure root cause",
+      "Permanent absence of the archives",
+      "A change or revocation of source-use permission",
+      "HTTP503 in this new run"
+    ],
+    "interpretation": "Both human catalogue pages, package_show metadata, the exact Report23 CSV and both exact guides returned the same class of HTTP403 error. Existing historic 503/portal-notice receipts remain separate and unchanged. No successful original-file identity may be inferred from the 919-byte error pages.",
+    "request_policy": "Each streamed URL attempted once; no unchanged HTTP retry, user-agent switch, direct-origin access, authentication or challenge bypass."
+  },
+  "track16_mapping_hold": {
+    "owner": "TRACK-16-PR-2",
+    "implementation_path": "frontier/broadband_uomo_barriers.py",
+    "implementation_sha256": "34851939bfc988bdc52b9998da57c9342174d0c0a11df46fe95f2020b44e6bd0",
+    "entrypoint": "frontier.broadband_uomo_barriers.ingest_accc_mba_csv",
+    "required_contract_fields": [
+      "quarter",
+      "state",
+      "remoteness_area",
+      "technology",
+      "download_mbps_busy_hour",
+      "upload_mbps_busy_hour",
+      "latency_ms_median",
+      "daily_outages_mean",
+      "sample_services"
+    ],
+    "native_source_warning": "Earlier original-guide discovery describes Whitebox records and trimmed mean/minimum/maximum measures. Do not rename geographic classes to remoteness, assume median latency, infer population denominators, or claim a whole-quarter measurement period from one observed month.",
+    "status": "held_before_mapping_and_actions_validation",
+    "real_data_ingestion_executed": false
+  },
+  "retained_copy_check": {
+    "method": "Read-only rg --files filename screen of current workspace, two known prior checkouts and /tmp",
+    "matched_dataset_or_guide_filenames": 0,
+    "limits": "This screen does not inspect every compressed archive and does not prove global absence."
+  },
+  "searchright": {
+    "runtime_executed": false,
+    "source_receipt_emitted": false,
+    "discovery_handoff_path": "conductor/verification/data-recovery-20261230/discovery.json",
+    "external_provider": "mcp__codex_apps__search_service_web_run",
+    "current_primary_refs": [
+      "turn361303923view2",
+      "turn274474576view2",
+      "turn330115379view0",
+      "turn330115379view1",
+      "turn241583096search5"
+    ],
+    "failed_web_reads_not_http_status_evidence": true
+  },
+  "receiving_actions": [
+    "Retain these 11 external HTTP receipts separately from historical GitHub Actions job counts; preserve all prior failed attempts.",
+    "Do not dispatch unchanged blocked URLs without a justified access-condition change or newly documented permitted archive route.",
+    "If a rights-cleared original is retained elsewhere, match official catalogue/resource identities and archive its exact bytes and metadata; do not invent Report24 filenames.",
+    "Keep canonical Track16 accc_mba mapping, catalogue registration, scientific acceptance and publication separate; coordinate future catalogue integration with Track15 PR6."
+  ],
+  "size_guards": {
+    "maximum_per_object_bytes": 100000000,
+    "metadata_and_guide_cap_bytes": 5000000,
+    "stream_block_bytes": 65536,
+    "workspace_reserve_bytes": 150000000,
+    "workspace_free_bytes_after": 476798976,
+    "large_report_pdfs_acquired": false,
+    "why_no_large_report_download": "Published reports are about 15.15 MB (23) and 14.17 MB (24); they would not recover the blocked original CSVs or exact dataset guides. Only the release-list HTML was archived."
+  },
+  "request_receipts": [
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "cc-by-2.5-au-deed",
+      "started_at_utc": "2026-12-30T11:57:52.405802+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://creativecommons.org/licenses/by/2.5/au/",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "redirects": [],
+      "status_code": 200,
+      "response_headers": {
+        "date": "Wed, 30 Dec 2026 11:57:56 GMT",
+        "content-type": "text/html",
+        "server": "envoy",
+        "last-modified": "Thu, 17 Dec 2026 06:53:39 GMT"
+      },
+      "outcome": "acquired_metadata_or_terms",
+      "bytes_saved": 34634,
+      "sha256": "c81961f1720ac7c5aa0c6d4df82148875483f41126a8b964c3a741c2cf20070c",
+      "searchright_executed": false,
+      "final_url": "https://creativecommons.org/licenses/by/2.5/au/",
+      "body_path": "retained-mba-evidence/01-metadata-and-terms/cc-by-2.5-au-deed/terms.html",
+      "complete_response_body": true,
+      "finished_at_utc": "2026-12-30T11:57:56.583524+00:00",
+      "elapsed_seconds": 4.178,
+      "receipt_path": "retained-mba-evidence/01-metadata-and-terms/cc-by-2.5-au-deed/request-receipt.json",
+      "receipt_sha256": "16ff1249e1396926afedbafe5be68fa224f7dd837663926473a3ae457f05ba24"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "cc-by-2.5-au-legalcode",
+      "started_at_utc": "2026-12-30T11:57:52.403902+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://creativecommons.org/licenses/by/2.5/au/legalcode",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "redirects": [],
+      "status_code": 200,
+      "response_headers": {
+        "date": "Wed, 30 Dec 2026 11:57:56 GMT",
+        "content-type": "text/html",
+        "server": "envoy",
+        "last-modified": "Thu, 17 Dec 2026 06:53:39 GMT"
+      },
+      "outcome": "acquired_metadata_or_terms",
+      "bytes_saved": 42496,
+      "sha256": "4d5495d98301d98c3729fa6727e508c7c7c2f5cdab3e358c8ce460ff66d25fde",
+      "searchright_executed": false,
+      "final_url": "https://creativecommons.org/licenses/by/2.5/au/legalcode",
+      "body_path": "retained-mba-evidence/01-metadata-and-terms/cc-by-2.5-au-legalcode/legalcode.html",
+      "complete_response_body": true,
+      "finished_at_utc": "2026-12-30T11:57:56.577800+00:00",
+      "elapsed_seconds": 4.174,
+      "receipt_path": "retained-mba-evidence/01-metadata-and-terms/cc-by-2.5-au-legalcode/request-receipt.json",
+      "receipt_sha256": "9cf3aeb52e2a8cd9c4509957860677fe24495552455401615d126c75d7a31c64"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "report23-catalogue",
+      "started_at_utc": "2026-12-30T11:57:52.399489+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-23-dataset-release",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "redirects": [],
+      "status_code": 403,
+      "response_headers": {
+        "server": "envoy",
+        "date": "Wed, 30 Dec 2026 11:57:57 GMT",
+        "content-type": "text/html",
+        "content-length": "919"
+      },
+      "outcome": "http_failure_preserved",
+      "bytes_saved": 919,
+      "sha256": "558255884b8ecc27f41c84ac524795fe269e070a4a005b362ee7aeabe7fb2d37",
+      "searchright_executed": false,
+      "final_url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-23-dataset-release",
+      "body_path": "retained-mba-evidence/01-metadata-and-terms/report23-catalogue/failed-response-body.bin",
+      "complete_response_body": true,
+      "finished_at_utc": "2026-12-30T11:57:57.626895+00:00",
+      "elapsed_seconds": 5.227,
+      "receipt_path": "retained-mba-evidence/01-metadata-and-terms/report23-catalogue/request-receipt.json",
+      "receipt_sha256": "e220bed9ba04dd263879de18e5ffc5e20985aa92de0a8ab4a0b30c8ac8b8ca20"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "report24-catalogue",
+      "started_at_utc": "2026-12-30T11:57:52.400804+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-24-dataset-release",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "redirects": [],
+      "status_code": 403,
+      "response_headers": {
+        "server": "envoy",
+        "date": "Wed, 30 Dec 2026 11:57:57 GMT",
+        "content-type": "text/html",
+        "content-length": "919"
+      },
+      "outcome": "http_failure_preserved",
+      "bytes_saved": 919,
+      "sha256": "b14ea397ca71cdc3b18510c59cb34ff27122af157332c86b89321ddf659f59a0",
+      "searchright_executed": false,
+      "final_url": "https://data.gov.au/data/dataset/measuring-broadband-australia-report-24-dataset-release",
+      "body_path": "retained-mba-evidence/01-metadata-and-terms/report24-catalogue/failed-response-body.bin",
+      "complete_response_body": true,
+      "finished_at_utc": "2026-12-30T11:57:57.695318+00:00",
+      "elapsed_seconds": 5.295,
+      "receipt_path": "retained-mba-evidence/01-metadata-and-terms/report24-catalogue/request-receipt.json",
+      "receipt_sha256": "78607e55fed0d027da24b4efde644c7522af4e3aa15e8d6d6d779128a4f52b4b"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "report23-dataset-csv",
+      "started_at_utc": "2026-12-30T11:59:42.473148+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://data.gov.au/data/dataset/eb9aab58-6dad-402c-bb25-664530444be1/resource/96b10959-09ab-4473-a4a6-fce58736ca02/download/mba_report_23_data_release_2023-11-24.csv",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 100000000,
+      "retry_count": 0,
+      "redirects": [],
+      "status_code": 403,
+      "response_headers": {
+        "server": "envoy",
+        "date": "Wed, 30 Dec 2026 11:59:48 GMT",
+        "content-type": "text/html",
+        "content-length": "919"
+      },
+      "bytes_saved": 919,
+      "sha256": "87e59cb14943e88f1b426a1af5a35e56d09e33128cf7b7e18a3993d9a034c423",
+      "outcome": "http_failure_preserved",
+      "searchright_executed": false,
+      "analytical_values_parsed": false,
+      "final_url": "https://data.gov.au/data/dataset/eb9aab58-6dad-402c-bb25-664530444be1/resource/96b10959-09ab-4473-a4a6-fce58736ca02/download/mba_report_23_data_release_2023-11-24.csv",
+      "complete_response_body": true,
+      "body_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report23-dataset-csv/failed-response-body.bin",
+      "finished_at_utc": "2026-12-30T11:59:48.113353+00:00",
+      "elapsed_seconds": 5.64,
+      "receipt_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report23-dataset-csv/request-receipt.json",
+      "receipt_sha256": "4c9213b3fa5e41bd0c6d71884ad96e88f46fc7a499cb6d92e6e0701076a84f2c"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "report23-original-guide",
+      "started_at_utc": "2026-12-30T11:59:42.474219+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://data.gov.au/data/dataset/eb9aab58-6dad-402c-bb25-664530444be1/resource/57d4d866-1de7-4477-bd85-183194446269/download/mba-report-23-guide-to-the-data-december-2023.pdf",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "redirects": [],
+      "status_code": 403,
+      "response_headers": {
+        "server": "envoy",
+        "date": "Wed, 30 Dec 2026 11:59:48 GMT",
+        "content-type": "text/html",
+        "content-length": "919"
+      },
+      "bytes_saved": 919,
+      "sha256": "57906f9608ba0cca7949ecb1e5812ab44ba1f52863d903f19036a4c78f5a9b87",
+      "outcome": "http_failure_preserved",
+      "searchright_executed": false,
+      "analytical_values_parsed": false,
+      "final_url": "https://data.gov.au/data/dataset/eb9aab58-6dad-402c-bb25-664530444be1/resource/57d4d866-1de7-4477-bd85-183194446269/download/mba-report-23-guide-to-the-data-december-2023.pdf",
+      "complete_response_body": true,
+      "body_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report23-original-guide/failed-response-body.bin",
+      "finished_at_utc": "2026-12-30T11:59:48.113978+00:00",
+      "elapsed_seconds": 5.64,
+      "receipt_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report23-original-guide/request-receipt.json",
+      "receipt_sha256": "7695c5c712b5cce2a31e94a26b1ff4e1dd1d822400fb37efc589ab9cb90974ac"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "report23-package-show",
+      "started_at_utc": "2026-12-30T11:59:48.114040+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://data.gov.au/data/api/3/action/package_show?id=eb9aab58-6dad-402c-bb25-664530444be1",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "redirects": [],
+      "status_code": 403,
+      "response_headers": {
+        "server": "envoy",
+        "date": "Wed, 30 Dec 2026 11:59:52 GMT",
+        "content-type": "text/html",
+        "content-length": "919"
+      },
+      "bytes_saved": 919,
+      "sha256": "46cba85086f29f40b2581d8b2c0fbc8ff3986b7d2b1fa10b775cd3b368c917ad",
+      "outcome": "http_failure_preserved",
+      "searchright_executed": false,
+      "analytical_values_parsed": false,
+      "final_url": "https://data.gov.au/data/api/3/action/package_show?id=eb9aab58-6dad-402c-bb25-664530444be1",
+      "complete_response_body": true,
+      "body_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report23-package-show/failed-response-body.bin",
+      "finished_at_utc": "2026-12-30T11:59:52.402690+00:00",
+      "elapsed_seconds": 4.289,
+      "receipt_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report23-package-show/request-receipt.json",
+      "receipt_sha256": "1b979ca82db5ca1d73ec3f55a242b5e0a99d36b631873836d6f2a1a961968a4c"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "report24-original-guide",
+      "started_at_utc": "2026-12-30T11:59:42.476417+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://data.gov.au/data/dataset/6339742d-2df9-4ad6-bbdc-53fee7e179b2/resource/ecaa653f-8eb8-4d52-b97f-cf860af42b0e/download/mba-report-24-guide-to-the-data-march-2024.pdf",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "redirects": [],
+      "status_code": 403,
+      "response_headers": {
+        "server": "envoy",
+        "date": "Wed, 30 Dec 2026 11:59:48 GMT",
+        "content-type": "text/html",
+        "content-length": "919"
+      },
+      "bytes_saved": 919,
+      "sha256": "3df6e0ee96873f33bca3737567c7240897e83b974ebd402b4f0843ce88876db0",
+      "outcome": "http_failure_preserved",
+      "searchright_executed": false,
+      "analytical_values_parsed": false,
+      "final_url": "https://data.gov.au/data/dataset/6339742d-2df9-4ad6-bbdc-53fee7e179b2/resource/ecaa653f-8eb8-4d52-b97f-cf860af42b0e/download/mba-report-24-guide-to-the-data-march-2024.pdf",
+      "complete_response_body": true,
+      "body_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report24-original-guide/failed-response-body.bin",
+      "finished_at_utc": "2026-12-30T11:59:48.114645+00:00",
+      "elapsed_seconds": 5.638,
+      "receipt_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report24-original-guide/request-receipt.json",
+      "receipt_sha256": "05aa985de8962e95c2f465a62ed4b7661f82b0430ddb34cf8f69ceac5609b0a7"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "report24-package-show",
+      "started_at_utc": "2026-12-30T11:59:48.115250+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://data.gov.au/data/api/3/action/package_show?id=6339742d-2df9-4ad6-bbdc-53fee7e179b2",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "redirects": [],
+      "status_code": 403,
+      "response_headers": {
+        "server": "envoy",
+        "date": "Wed, 30 Dec 2026 11:59:52 GMT",
+        "content-type": "text/html",
+        "content-length": "919"
+      },
+      "bytes_saved": 919,
+      "sha256": "a59cfb4f112e7f96a8aaf6a4ce77d63414f051dc2e9e60e9f9816c5b3b8b8f83",
+      "outcome": "http_failure_preserved",
+      "searchright_executed": false,
+      "analytical_values_parsed": false,
+      "final_url": "https://data.gov.au/data/api/3/action/package_show?id=6339742d-2df9-4ad6-bbdc-53fee7e179b2",
+      "complete_response_body": true,
+      "body_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report24-package-show/failed-response-body.bin",
+      "finished_at_utc": "2026-12-30T11:59:52.358936+00:00",
+      "elapsed_seconds": 4.244,
+      "receipt_path": "retained-mba-evidence/02-exact-published-assets-and-package-metadata/report24-package-show/request-receipt.json",
+      "receipt_sha256": "b9d974d4d98fc9a06a42106f7a3081ee27e20c1a0b3a31a4dd29b296d53461e1"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "accc-copyright",
+      "started_at_utc": "2026-12-30T12:01:17.231879+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://www.accc.gov.au/about-us/using-our-website/disclaimer-and-copyright",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "status_code": 200,
+      "outcome": "acquired_metadata_or_terms",
+      "bytes_saved": 104992,
+      "sha256": "286826c15e09e10375c552893b1522f73ee72d4d5244020a560e1d155a997f3d",
+      "searchright_executed": false,
+      "analytical_values_parsed": false,
+      "final_url": "https://www.accc.gov.au/about-us/using-our-website/disclaimer-and-copyright",
+      "response_headers": {
+        "content-type": "text/html; charset=UTF-8",
+        "last-modified": "Wed, 30 Dec 2026 08:18:20 GMT",
+        "etag": "\"1798618700-gzip\"",
+        "cache-control": "public, max-age=300",
+        "date": "Wed, 30 Dec 2026 12:01:22 GMT",
+        "server": "envoy"
+      },
+      "complete_response_body": true,
+      "body_path": "retained-mba-evidence/03-accc-rights-and-release-metadata/accc-copyright/copyright.html",
+      "finished_at_utc": "2026-12-30T12:01:22.734158+00:00",
+      "elapsed_seconds": 5.502,
+      "receipt_path": "retained-mba-evidence/03-accc-rights-and-release-metadata/accc-copyright/request-receipt.json",
+      "receipt_sha256": "4788de7a3fc2e7ea2a2a6ec338d38304221edd12cd3d73da8c46b90661a0b05b"
+    },
+    {
+      "schema_version": "external-source-byte-receipt-1",
+      "request_id": "accc-release-list",
+      "started_at_utc": "2026-12-30T12:01:17.234077+00:00",
+      "request": {
+        "method": "GET",
+        "url": "https://www.accc.gov.au/by-industry/telecommunications-and-internet/telecommunications-monitoring/measuring-broadband-australia-program/previous-performance-reports/performance-reports",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "User-Agent": "digitalequity-public-source-archive/1.0"
+        }
+      },
+      "max_bytes": 5000000,
+      "retry_count": 0,
+      "status_code": 200,
+      "outcome": "acquired_metadata_or_terms",
+      "bytes_saved": 158832,
+      "sha256": "6f20dd9e4bc7f9827941c082b6f1f7f1a63ad84134a47819bfa9851335fb0652",
+      "searchright_executed": false,
+      "analytical_values_parsed": false,
+      "final_url": "https://www.accc.gov.au/by-industry/telecommunications-and-internet/telecommunications-monitoring/measuring-broadband-australia-program/previous-performance-reports/performance-reports",
+      "response_headers": {
+        "content-type": "text/html; charset=UTF-8",
+        "last-modified": "Wed, 30 Dec 2026 12:00:40 GMT",
+        "etag": "\"1798632040-gzip\"",
+        "cache-control": "public, max-age=300",
+        "date": "Wed, 30 Dec 2026 12:01:22 GMT",
+        "server": "envoy"
+      },
+      "complete_response_body": true,
+      "body_path": "retained-mba-evidence/03-accc-rights-and-release-metadata/accc-release-list/performance-reports.html",
+      "finished_at_utc": "2026-12-30T12:01:22.912209+00:00",
+      "elapsed_seconds": 5.678,
+      "receipt_path": "retained-mba-evidence/03-accc-rights-and-release-metadata/accc-release-list/request-receipt.json",
+      "receipt_sha256": "d391108a9d7ca899dd32acf54917c2cfc21f91f08aeefccab83e5e3100f836ab"
+    }
+  ],
+  "retained_original_evidence_sha256": "b10ccf94ff5a7fa0c3709755fe08ad9a0acae044c69bd4e3c5f8d4d13c7853e0",
+  "retained_file_namespace": "retained-mba-evidence paths identify the external retained evidence package, not files committed to Git."
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "providers": [
+    {
+      "repository": "edithatogo/populate",
+      "pr": 24,
+      "reviewed_revision": "006aba18177cbcd39894eab6048924c499e37242",
+      "received_revision": "e79a947f7574182fce52cc702e6162c0dcd5cd16",
+      "reviewed_and_received_tree": "37bf05b4a5337655e7bf65ca360e83bd1552561b",
+      "review_comment": 6559817831,
+      "all_registered_checks": {
+        "passed": 15
+      },
+      "native_run": 52742398164,
+      "native_job": 163238626334,
+      "scope": "largest_remainder_exact_rational_v1; binary64/TRS bodies unchanged",
+      "native_comparisons": 1034,
+      "native_refusals": 14,
+      "rust_tests": 24,
+      "independent_integer_oracle_cases": 2048,
+      "comparison_sha256": "9e7e66fabaa202b861e634c9151936de0cee79e839c8c572130316eaf99de972",
+      "artifact_sha256": "ed41a4d1d733f235b6f9f96ca0e6a288170d5597f1597f09c0960e393a702290",
+      "rollback": "Retain existing binary64/TRS API and old consumer pins. Remove additive exact consumer route only as a reviewed unit if receiving fails.",
+      "independent_agent_panel": [
+        {
+          "record": "methods-review-root.json",
+          "sha256": "0ffd1eb3140a72a4ab339d74f3fbffebf915fb46d0f5e8236b8f7e1ddad0fc4d",
+          "reviewer": "/root",
+          "role": "independent_methods",
+          "disposition": "pass"
+        },
+        {
+          "record": "reproducibility-review.json",
+          "sha256": "4712b58125e2e22fd86acac10505147fab7e76419da7d54518b19d47f6bd7a85",
+          "reviewer": "/root/provider_evidence_review",
+          "role": "reproducibility",
+          "disposition": "pass"
+        },
+        {
+          "record": "evidence-governance-review.json",
+          "sha256": "3543b28bccb0718fa87e1b1bcf4ca083b7f94e7cfefc85799cf7e4d6e0cbd0b7",
+          "reviewer": "publication_provider",
+          "role": "independent_evidence_and_governance",
+          "disposition": "pass"
+        }
+      ],
+      "upstream_received": true,
+      "consumer_received": false,
+      "stage_a_complete": false,
+      "stage_b_complete": false,
+      "publication_authorised": false
+    },
+    {
+      "repository": "edithatogo/mars",
+      "pr": 270,
+      "reviewed_revision": "edac9147ad355fbdf37372b53bfbbeb327e977fb",
+      "received_revision": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+      "reviewed_and_received_tree": "391f9fe7aac74f97d208bff7081baebe651f2702",
+      "review_comment": 6559873871,
+      "all_registered_checks": {
+        "passed": 34,
+        "intentionally_skipped_docs_deploy": 1
+      },
+      "native_run": 52742207691,
+      "bindings_run": 52742207644,
+      "native_job": 163237984906,
+      "scope": "explicit null gcv/rss remains missing through portable model export/import",
+      "python_tests": {
+        "passed": 452,
+        "skipped": 3,
+        "expected_failures": 7
+      },
+      "binding_jobs_passed": 16,
+      "rust_core_tests": 13,
+      "independent_exact_predictions": 1323,
+      "unrelated_workflow_failure_retained": 52742207351,
+      "repository_protection": "no active main protection observed; normal PR receiving without bypass",
+      "rollback": "Restore prior consumer pin and historical round-trip contract as a unit; preserve missingness discrepancy and all upstream evidence. General training equivalence is not established.",
+      "independent_agent_panel": [
+        {
+          "record": "methods-review.json",
+          "sha256": "020e5c65c8f2e895903459c5558af7ddf7ebf2948e337abef19c1274385d1f3d",
+          "reviewer": "/root/publication_provider",
+          "role": "independent_methods",
+          "disposition": "pass"
+        },
+        {
+          "record": "reproducibility-review-populate-agent.json",
+          "sha256": "9a8fbd3ad0843c3b65c4d319bbf89c88a74a745abf4693f3316a8a1b606ff7e3",
+          "reviewer": "/root/populate_parity",
+          "role": "reproducibility_and_integration",
+          "disposition": "pass"
+        },
+        {
+          "record": "evidence-governance-review.json",
+          "sha256": "daeada2d356112fa5490f558c1fd17def13479050a369acbace7c9786d4f9cbc",
+          "reviewer": "/root/provider_evidence_review",
+          "role": "evidence_and_governance",
+          "disposition": "pass"
+        }
+      ],
+      "upstream_received": true,
+      "consumer_received": false,
+      "stage_a_complete": false,
+      "stage_b_complete": false,
+      "publication_authorised": false
+    }
+  ],
+  "source_binding_gate": "awaiting sole receiving integrator",
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}

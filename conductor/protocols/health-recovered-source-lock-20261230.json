@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Recovered exact HPF76 and PHC19 archives and their distinct historical terms, for existing health-descriptive/1 input verification; no new scientific or public-distribution acceptance.",
+  "sources": [
+    {
+      "id": "SRC-G06-AIHW-PPH",
+      "path": "pph-2017-2024-csv.zip",
+      "url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "bytes": 6906798,
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "attribution": "Source: Australian Institute of Health and Welfare.",
+      "reference_period": "2017-18 to 2023-24",
+      "native_support": "Publisher native ASGS2021 SA3 and national observations; preserve source measure, period, population and suppression flags.",
+      "rights": {
+        "license": "CC-BY-4.0 with AIHW exclusions",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "SRC-G06-AIHW-PPH_TERMS"
+      }
+    },
+    {
+      "id": "SRC-G06-AIHW-PPH_TERMS",
+      "path": "copyright-hpf76.html",
+      "url": "https://www.aihw.gov.au/copyright",
+      "bytes": 111559,
+      "sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+      "attribution": "Australian Institute of Health and Welfare",
+      "reference_period": "Historical terms retained with the 18 December 2026 execution",
+      "native_support": "Terms evidence for this exact source archive; distinct from the other captured edition.",
+      "rights": {
+        "license": "Terms reference only; preserve AIHW exclusions",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "SRC-G06-AIHW-PPH_TERMS"
+      }
+    },
+    {
+      "id": "AIHW_MBS_LOCAL",
+      "path": "aihw-phc-019-csv-file-2324-2425.zip",
+      "url": "https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+      "bytes": 7089403,
+      "sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "attribution": "Source: Australian Institute of Health and Welfare.",
+      "reference_period": "2023-24 and 2024-25 (this two-year archive only)",
+      "native_support": "Publisher native ASGS2021 SA3 and national observations; preserve source measure, period, population and suppression flags.",
+      "rights": {
+        "license": "CC-BY-4.0 with AIHW exclusions",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "AIHW_MBS_LOCAL_TERMS"
+      }
+    },
+    {
+      "id": "AIHW_MBS_LOCAL_TERMS",
+      "path": "copyright-phc19.html",
+      "url": "https://www.aihw.gov.au/copyright",
+      "bytes": 111569,
+      "sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+      "attribution": "Australian Institute of Health and Welfare",
+      "reference_period": "Historical terms retained with the 18 December 2026 execution",
+      "native_support": "Terms evidence for this exact source archive; distinct from the other captured edition.",
+      "rights": {
+        "license": "Terms reference only; preserve AIHW exclusions",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "AIHW_MBS_LOCAL_TERMS"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "local_execution_revision": "d283b8c7864ae16571bc254c27f721bd677f2b06",
+  "published_execution_revision": "b5bd07877c38f501c8c226032784a50206cc825f",
+  "identical_git_tree": "c297618520506d7ecd3cd4a941b9b2d98f5879f0",
+  "native_run_source_clean_and_unchanged": true,
+  "commands": [
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -I -B tests/qualify_outcomes_operating_characteristics.py --output-dir <fresh external path>",
+      "exit_code": 0,
+      "replications": 512,
+      "panels": 2048,
+      "fits": 4096
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 make verify PYTHON=.venv/bin/python VERIFY_PROFILES=estimator VERIFY_OUTPUT=<fresh external path>",
+      "exit_code": 0,
+      "profile_checks": 7
+    }
+  ],
+  "retained_failures": [
+    {
+      "stage": "venv bootstrap",
+      "command": "python3.15 -m venv --copies .venv",
+      "result": "failed ensurepip and missing encodings: symlink executable gave incorrect venv home",
+      "correction": "Use physical CPython 3.15.1 executable to create repo-local venv."
+    },
+    {
+      "stage": "dependency provisioning",
+      "command": "uv sync --offline --frozen --all-groups --python .venv/bin/python",
+      "result": "failed because required locked wheels were not cached",
+      "correction": "Provision existing frozen lock with verified system certificates before offline computation."
+    },
+    {
+      "stage": "smoke-v1",
+      "result": "failed independent integration at n=100 clusters per arm; all numerical bridge comparisons passed",
+      "receipt": "failed-smoke-v1.json",
+      "correction": "Split integration at distribution scales; same 1e-10 tolerance, five scales covered in regression check."
+    },
+    {
+      "stage": "git publication",
+      "command": "git push -u origin science/readiness-qualification-20261230",
+      "result": "failed: no CLI GitHub credentials",
+      "correction": "Use GitHub connector; independently compare complete Git tree identities."
+    }
+  ],
+  "runtime_inventory_location": "external evidence archive only",
+  "artifact_manifest": {
+    "environment.json": {
+      "bytes": 2178,
+      "sha256": "2ee630c11b0ca0cc978e5f4c23ecc774154c9d93e43498a0d12b9d795d3cf58f"
+    },
+    "fits.jsonl.gz": {
+      "bytes": 1328347,
+      "sha256": "36521a7a35cd4787530cd99a2bfc31c9b974b33aa5a7cf77960e69d50800c72d"
+    },
+    "inputs.jsonl.gz": {
+      "bytes": 12277656,
+      "sha256": "10b1f018a838357fc452a1503e43c28b2ba3c7169857d888ef2c9c83c0b0a908"
+    },
+    "specification.json": {
+      "bytes": 1532,
+      "sha256": "3075b7d102750c57e663c144673d73405df6954e4b83d32e41ac63aca7877376"
+    },
+    "summary.json": {
+      "bytes": 14667,
+      "sha256": "cd4adabe1b6bde142cc4ecd47d7230de74fb058338c4e259bdb3c33daef48adb"
+    }
+  },
+  "historical_receipts_changed": false,
+  "production_estimator_changed": false,
+  "new_dependencies": [],
+  "empirical_estimates": false,
+  "receiving_status": "PR #335 protected-squash merged as 0a22a74d963ad92607f5dad7b99dfe8ca6e907f9 on 2026-12-30T12:29:09Z; all eleven required contexts passed and completed remote branch pruned",
+  "receiving_receipt": "receiving.json"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "status": "recovered_exact_bytes",
+  "source_lock_sha256": "868c9a47b37ba2dd1287077b2687e4386c35db6c8d627e91949ce0529b40cda1",
+  "attempt_started_at_utc": "2026-12-30T11:43:12.048114+00:00",
+  "analysis_performed": false,
+  "catalogue_registration": false,
+  "scientific_admission_granted": false,
+  "publication_authorised": false,
+  "sources": [
+    {
+      "source_id": "SRC-G06-AIHW-PPH",
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "bytes": 6906798,
+      "url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "retrieval": "retained",
+      "retrieved_at_utc": "2026-12-30T11:43:12.050576+00:00"
+    },
+    {
+      "source_id": "SRC-G06-AIHW-PPH_TERMS",
+      "sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+      "bytes": 111559,
+      "url": "https://www.aihw.gov.au/copyright",
+      "retrieval": "retained",
+      "retrieved_at_utc": "2026-12-30T11:43:12.053231+00:00"
+    },
+    {
+      "source_id": "AIHW_MBS_LOCAL",
+      "sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "bytes": 7089403,
+      "url": "https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+      "retrieval": "retained",
+      "retrieved_at_utc": "2026-12-30T11:43:12.055815+00:00"
+    },
+    {
+      "source_id": "AIHW_MBS_LOCAL_TERMS",
+      "sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+      "bytes": 111569,
+      "url": "https://www.aihw.gov.au/copyright",
+      "retrieval": "retained",
+      "retrieved_at_utc": "2026-12-30T11:43:12.056190+00:00"
+    }
+  ]
+}

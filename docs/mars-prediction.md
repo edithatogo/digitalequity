@@ -9,7 +9,7 @@ Python 3.15.1. The [worker](../tests/interop/mars_worker.py) uses Python
 
 ## Reproduce the check
 
-Use a clean checkout of [the provider](https://github.com/edithatogo/mars/tree/dfc8a8c0139c00a55296e2994e97d1b1a029b202).
+Use a clean checkout of [the received provider](https://github.com/edithatogo/mars/tree/53c8a6aa0655a2a5410e9e343a621964efd5737a).
 Follow the `mars-parity` job in [the receiving workflow](../.github/workflows/track20-dapane-discount-receiving.yml).
 Check the two locks, use the pinned Rust toolchain and install the upstream
 project from its locked environment with a non-editable build. Add only
@@ -171,12 +171,16 @@ exact rational calculation to absolute tolerance `1e-9`.
    ordered matrix and the returned column. Compare this column
    with the consumer's predictions as well.
 3. Export the provider model again and evaluate the result with
-   the Track 17 predictor. The pinned provider's
-   [term reader](https://github.com/edithatogo/mars/blob/dfc8a8c0139c00a55296e2994e97d1b1a029b202/pymars/_model_spec.py#L162-L168)
-   turns unavailable per-term GCV and RSS scores into `0.0`. Require
-   this exact change in the returned copy. Keep nulls on the
-   original and reject any other difference in the prediction
-   fields. The residual sum of squares for the whole fit is separate.
+   the Track 17 predictor. The merged [missing-score correction](https://github.com/edithatogo/mars/pull/270)
+   preserves unavailable per-term GCV and RSS scores as `null`.
+   Require the returned scores to remain null and reject a substituted
+   zero. The residual sum of squares for the whole fit is separate.
+
+The historical `dfc8a8c0139c00a55296e2994e97d1b1a029b202` comparison
+explicitly recorded null-to-zero substitution on the returned copy.
+Its receipts remain unchanged. The current receiving comparison uses
+`53c8a6aa0655a2a5410e9e343a621964efd5737a` and removes that accommodation;
+it does not change the original fixed-design fits or their exact control.
 
 The replay checks every byte of the receipt. It reports 88 compiled
 prediction calls across the three exchanges. The 80 grouped models

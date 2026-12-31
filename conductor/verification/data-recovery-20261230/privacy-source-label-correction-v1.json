@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "source_metadata_privacy_correction",
+  "version": 1,
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "prior_candidate": "400f74bad353d9a8c7cf6ca77698bb602f1c6712",
+  "prior_tree": "ac101e99313326367d6dde40f2ae0fc38b1657a5",
+  "prior_pull_request": 340,
+  "source_path": "conductor/verification/data-recovery-20261230/pbs-monthly-source-recovery-v1.json",
+  "original_projection_sha256": "dbf12e005ce87ddd605fd57d76b215123cb875e3e3f77d7bbc12228692831b4d",
+  "corrected_projection_sha256": "f1778891bc6d97ad5c238ed517666c6e7257613370cb6b3d8c7befcdb1eda300",
+  "corrected_property": "proposed_source_identifier",
+  "public_source_identifier": "aihw_hwe98_pbs_monthly_atc1_20261027",
+  "meaning": "Descriptive public publisher, dataset, classification and release-date identifier; not an authentication credential.",
+  "finding": {
+    "workflow_run_id": 52759053651,
+    "job_id": 163294819665,
+    "job_url": "https://github.com/edithatogo/digitalequity/actions/runs/52759053651/job/163294819665",
+    "scanner": "gitleaks",
+    "rule": "generic-api-key",
+    "mode": "commit_range",
+    "reported_matches": 2,
+    "source_line": 46,
+    "exit_code": 1,
+    "original_log_bytes": 49740,
+    "original_log_sha256": "46a7b0abc5364cb615e98674ca8be7c4d0d20fce9d253b48bf7db0bf7cfa1fc6"
+  },
+  "independent_adjudication": {
+    "roles": [
+      "source_governance_panel",
+      "source_reproducibility_panel"
+    ],
+    "classification": "public_descriptive_identifier_not_credential",
+    "decision": "Correct the source-owned metadata property and retain its unchanged public value. Required current checks and a reconciled three-role panel remain mandatory."
+  },
+  "receiving_route": {
+    "replacement_branch": "codex/source-evidence-receiving-20261230",
+    "base_revision": "ee383a283f72b312b76b2c2d43a48cd0174c9c69",
+    "prior_branch_preserved": true,
+    "prior_failed_checks_preserved": true,
+    "force_push_performed": false,
+    "shared_privacy_policy_or_inventory_changed": false,
+    "source_or_original_receipt_bytes_changed": false,
+    "boundary": "Replacement receiving candidate from accepted main; no history is rewritten. Prior PR and failed commit remain auditable."
+  },
+  "operational_owner_handoff": {
+    "dependency": "Full-history --all scans can still see the preserved historical public-label finding. The sole operational privacy owner must apply its established exact reviewed-nonsecret process if it admits that disposition.",
+    "full_history_qualification_granted": false,
+    "scanner_exception_added": false,
+    "historical_scanner_failure_relabelled": false
+  },
+  "source_admission": false,
+  "catalogue_registration": false,
+  "scientific_acceptance": false,
+  "publication": false
+}

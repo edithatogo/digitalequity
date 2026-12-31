@@ -79,22 +79,21 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
                     t.grouped, "export", return_value={**full, key: value}), self.assertRaises(ValueError):
                 t.study_export(fit, points[:1])
         src = t.study_export(fit, points)
-        good = dict(src, module_version=None, basis_terms=[
-            dict(v, gcv_score=0., rss_score=0.) for v in src["basis_terms"]])
+        good = dict(src, module_version=None)
         t.check_study_export(src, good)
-        with self.assertRaises(ValueError):
-            t.check_export(src, good)
+        t.check_export(src, good)
         self.assertTrue(all(term["rss_score"] is term["gcv_score"] is None for term in src["basis_terms"]))
         with self.assertRaises(ValueError):
             t.check_study_export({**good}, good)
-        for change in ({"module_version": "x"}, {"extra": True}, {"basis_terms": src["basis_terms"]},
+        for change in ({"module_version": "x"}, {"extra": True},
+                       {"basis_terms": [dict(v, gcv_score=0., rss_score=0.) for v in src["basis_terms"]]},
                        {"coefficients": good["coefficients"][::-1]},
                        {"metrics": dict(good["metrics"], mse=0.)},
                        {"params": dict(good["params"], penalty=3.)},
                        {"feature_schema": dict(n_features=3, feature_names=["context", "access", "year"])}):
             with self.subTest(key=list(change)), self.assertRaises(ValueError):
                 t.check_study_export(src, {**good, **change})
-        for name, v in (("rss_score", 0), ("gcv_score", None), ("knot_val", 33.),
+        for name, v in (("rss_score", 0), ("gcv_score", 0.), ("knot_val", 33.),
                         ("variable_idx", False), ("is_right_hinge", False)):
             terms = [*good["basis_terms"][:-1], dict(good["basis_terms"][-1], **{name: v})]
             with self.subTest(name=name), self.assertRaises(ValueError):
@@ -106,8 +105,7 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         points, models = t.study_panel()
         fit = models["fold1_d57"]
         source = t.study_export(fit, points)
-        returned = dict(source, module_version=None, basis_terms=[
-            dict(v, gcv_score=0., rss_score=0.) for v in source["basis_terms"]])
+        returned = dict(source, module_version=None)
         rows = [dict(access=float(p.access), context=float(p.context), year=float(p.year)) for p in points]
         numbers = [float(fit.predict(p)) for p in points]
         result = t.study_check(fit, points, rows, source, returned, numbers)
