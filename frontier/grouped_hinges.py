@@ -170,7 +170,7 @@ def _check_binary64(model):
         raise ValueError("portable prediction error bound exceeded")
 
 
-def _check_predictions(model, spec, support):
+def _check_predictions(model, spec, support, provider=None):
     probes = [Row(0, 0, t, x, c, 0) for x in (0, *model.knots, 100) for c in (0, 1) for t in (0, 3)]
     probes.extend(support)
     inputs = []
@@ -182,12 +182,20 @@ def _check_predictions(model, spec, support):
         if any(v and float(v) < float_info.min for v in (r.access, r.context)):
             raise ValueError("underflow in portable predictors")
         inputs.append(dict(access=float(r.access), context=float(r.context), year=r.year))
-    actual = portable.predict_mars_model_spec(spec, inputs)
+    receipt = None
+    if provider is None:
+        actual = portable.predict_mars_model_spec(spec, inputs)
+    else:
+        from frontier import mars_prediction
+
+        actual, receipt = mars_prediction.predict(spec, inputs, **provider)
     if any(abs(F(y) - model.predict(r)) > EXPORT_TOLERANCE for r, y in zip(probes, actual, strict=True)):
         raise ValueError("portable predictions disagree with exact fit")
+    return receipt
 
 
-def export(model, support=()):
+def export(model, support=(), *, provider_root=None, provider_python=None,
+           provider_binary_sha256=None):
     """Track 17 prediction format. No forward search or estimated tuning errors."""
     _check_binary64(model)
     names = ["access", "context", "year"]
@@ -205,6 +213,13 @@ def export(model, support=()):
         metrics=dict(rss=float(model.rss), mse=None, gcv=None),
         discovered_knots=list(map(float, model.knots)),
         cv_config=dict(method="leave_one_jurisdiction_out", loss="equal_area_mae"), cv_metrics={}))
-    _check_predictions(model, result, support)
-    return dict(result, synthetic=True, public_promotion_hold=True, publication_authorised=False,
-                care_approval=False, empirical_admission=False, estimation="fixed_design_ols")
+    result = dict(result, synthetic=True, public_promotion_hold=True, publication_authorised=False,
+                  care_approval=False, empirical_admission=False, estimation="fixed_design_ols")
+    provider = None
+    if any(v is not None for v in (provider_root, provider_python, provider_binary_sha256)):
+        provider = dict(provider_root=provider_root, provider_python=provider_python,
+                        provider_binary_sha256=provider_binary_sha256)
+    receipt = _check_predictions(model, result, support, provider)
+    if receipt is not None:
+        result["prediction_validation"] = receipt
+    return result
