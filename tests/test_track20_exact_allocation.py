@@ -1,14 +1,20 @@
 # SPDX-License-Identifier: Apache-2.0
 """Transport controls; native numerical qualification has a separate driver."""
 import json
+from copy import deepcopy
+from fractions import Fraction
+from hashlib import sha256
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from frontier import populate_exchange as wire
-from tests.verify_track20_exact_allocation import independent_decode
+from frontier import kairos_populate_fnq_twin as twin
+from tests.verify_track20_exact_allocation import application_replay, independent_decode
 
 
 class ExactAllocationExchangeTests(unittest.TestCase):
@@ -62,6 +68,198 @@ class ExactAllocationExchangeTests(unittest.TestCase):
             wire.call(engine, [dict(numerator="1", denominator="1")], 1, protected=False)
         with self.assertRaises(ValueError):
             wire.call(self.engine([1]), [], 1, protected="false")
+
+
+class ExactAllocationApplicationTests(unittest.TestCase):
+    """Controlled engine doubles test routing; the separate driver uses native code."""
+
+    def identity(self):
+        return dict(provider="populate", provider_revision=wire.REVISION,
+                    provider_version=wire.PROVIDER_VERSION,
+                    provider_tree=wire.TREE, lock_sha256=wire.LOCK_SHA256,
+                    method=wire.METHOD, allocation_policy=wire.POLICY,
+                    native_library_sha256="a" * 64, qualification_sha256="b" * 64,
+                    python="3.15.1", pyarrow="27.0.0", polars="2.2.0")
+
+    def engine(self):
+        def allocate(raw, total):
+            weights = [Fraction(int(w["numerator"]), int(w["denominator"]))
+                       for w in json.loads(raw)]
+            counts = [w.numerator // w.denominator for w in weights]
+            order = sorted(range(len(weights)), key=lambda i: (-(weights[i] - counts[i]), i))
+            for i in order[:total - sum(counts)]:
+                counts[i] += 1
+            return json.dumps(counts)
+        return SimpleNamespace(EXACT_ALLOCATION_POLICY=wire.POLICY,
+                               integerize_largest_remainder_exact_json=mock.Mock(side_effect=allocate))
+
+    def test_explicit_application_route_preserves_counts_and_holds_every_output(self):
+        baseline = twin.run_twin_pipeline(sa3_codes=("A", "B"),
+                                         households_per_sa3={"A": 137, "B": 500})
+        engine = self.engine()
+        with mock.patch.object(wire, "runtime_identity", return_value=self.identity()), \
+                mock.patch.object(twin.math, "floor", side_effect=AssertionError("local allocation used")):
+            actual = twin.run_twin_pipeline(sa3_codes=("A", "B"),
+                                           households_per_sa3={"A": 137, "B": 500},
+                                           allocation_engine=engine, protected=True)
+            repeated = twin.run_twin_pipeline(sa3_codes=("A", "B"),
+                                             households_per_sa3={"A": 137, "B": 500},
+                                             allocation_engine=engine, protected=True)
+        self.assertEqual(engine.integerize_largest_remainder_exact_json.call_count, 4)
+        self.assertEqual(actual, repeated)
+        self.assertEqual([r["household_count"] for r in actual["population"]["households"]],
+                         [r["household_count"] for r in baseline["population"]["households"]])
+        self.assertEqual(actual["cascade"], baseline["cascade"])
+        self.assertEqual(actual["populate_pinned_revision"], wire.REVISION)
+        self.assertEqual(actual["populate_version"], "0.2.0")
+        outputs = [actual, actual["population"], *actual["population"]["households"],
+                   *actual["resource_events"], *actual["strategy_matrix"]]
+        for row in outputs:
+            self.assertIs(row["protected"], True)
+            self.assertIs(row["public_promotion_hold"], True)
+            self.assertIs(row["publication_authorised"], False)
+            self.assertIs(row["scientific_acceptance"], False)
+        for exporter in (twin.build_dapane_usage_ledger, twin.build_voiage_strategy_table):
+            with self.assertRaisesRegex(ValueError, "staging"):
+                exporter(actual)
+
+    def test_selected_native_failure_never_falls_back_or_writes_output(self):
+        engine = self.engine()
+        engine.integerize_largest_remainder_exact_json.side_effect = ValueError("native refusal")
+        with mock.patch.object(wire, "runtime_identity", return_value=self.identity()):
+            with self.assertRaisesRegex(ValueError, "native refusal"):
+                twin.run_twin_pipeline(allocation_engine=engine)
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "result.json"
+            with mock.patch.object(wire, "load_native", side_effect=ValueError("changed native identity")):
+                self.assertEqual(twin.main(["--offline", "--output", str(output),
+                    "--populate-provider-root", directory, "--populate-library", directory,
+                    "--populate-qualification", directory, "--populate-qualification-sha256", "b" * 64]), 2)
+            self.assertFalse(output.exists())
+            self.assertEqual(twin.main(["--offline", "--output", str(output),
+                                       "--populate-provider-root", directory]), 2)
+            self.assertFalse(output.exists())
+
+    def test_native_domain_refusals_leave_wider_local_policy_available(self):
+        seed = [{"kind": "one"}]
+        def constraints(total):
+            return [{"dimension": "kind", "categories": [{"value": "one",
+                     "count": {"numerator": str(total), "denominator": "1"}}]}]
+        total = 2 ** 64
+        self.assertEqual(twin.ipf_synthesize(seed, constraints(total), ["kind"], total)[0]["household_count"], total)
+        engine = self.engine()
+        with mock.patch.object(wire, "runtime_identity", return_value=self.identity()):
+            for rows, count in ((seed, total), (seed * 33333, 1)):
+                with self.assertRaisesRegex(ValueError, "native allocation domain"):
+                    twin.ipf_synthesize(rows, constraints(count), ["kind"], count, allocation_engine=engine)
+        engine.integerize_largest_remainder_exact_json.assert_not_called()
+
+    def test_changed_native_frame_identity_hold_or_counts_is_refused(self):
+        with mock.patch.object(wire, "runtime_identity", return_value=self.identity()):
+            population = twin.generate_fnq_population(sa3_codes=("A",), allocation_engine=self.engine())
+        for change in (lambda p: p["allocation"].update(provider_revision="0" * 40),
+                       lambda p: p.update(public_promotion_hold=False),
+                       lambda p: p["households"][0].update(protected=True),
+                       lambda p: p["households"][0].update(household_count=0),
+                       lambda p: p.update(allocation=None)):
+            changed = deepcopy(population)
+            change(changed)
+            with self.assertRaises(ValueError):
+                twin.build_cascade_twin(changed)
+
+    def test_care_receipt_cannot_release_the_independent_provider_hold(self):
+        with mock.patch.object(wire, "runtime_identity", return_value=self.identity()):
+            population = twin.generate_fnq_population(sa3_codes=("A",), allocation_engine=self.engine(),
+                                                      protected=True)
+        population["households"][0]["geography_type"] = "IARE"
+        bundle = twin.finalize_bundle(twin.build_cascade_twin(population, care_governance_receipt={
+            "receipt_id": "synthetic-test-only", "signed_by": "synthetic-test-only"}))
+        self.assertTrue(bundle["care_governance_receipt_supplied"])
+        self.assertTrue(bundle["public_promotion_hold"])
+        self.assertTrue(all(row["public_promotion_hold"] for row in bundle["resource_events"]))
+        self.assertFalse(any(row["care_hold"] for row in bundle["resource_events"]))
+        for exporter in (twin.build_dapane_usage_ledger, twin.build_voiage_strategy_table):
+            with self.assertRaises(ValueError):
+                exporter(bundle)
+
+    def test_rehashed_native_counts_cannot_escape_the_declared_u64_domain(self):
+        with mock.patch.object(wire, "runtime_identity", return_value=self.identity()):
+            original = twin.generate_fnq_population(sa3_codes=("A",), allocation_engine=self.engine())
+        for counts in ([2**64] + [0] * 47, [2**64 - 1, 1] + [0] * 46):
+            population = deepcopy(original)
+            response_digest = wire.ipc.digest(dict(counts=list(map(str, counts))))
+            for row, count in zip(population["households"], counts, strict=True):
+                row["household_count"] = count
+                row["allocation_response_sha256"] = response_digest
+            population["total_synthetic_households"] = sum(counts)
+            population["allocation"]["exchanges"][0]["response"]["payload_sha256"] = response_digest
+            with self.assertRaisesRegex(ValueError, "u64 domain"):
+                twin.build_cascade_twin(population)
+
+    def test_selected_cli_uses_the_existing_pipeline_and_preserves_hold(self):
+        engine = self.engine()
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "result.json"
+            with mock.patch.object(wire, "runtime_identity", return_value=self.identity()), \
+                    mock.patch.object(wire, "load_native", return_value=engine) as loader:
+                status = twin.main(["--offline", "--output", str(output), "--sa3-codes", "A", "--protected",
+                    "--populate-provider-root", directory, "--populate-library", directory,
+                    "--populate-qualification", directory, "--populate-qualification-sha256", "b" * 64])
+            self.assertEqual(status, 0)
+            loader.assert_called_once()
+            engine.integerize_largest_remainder_exact_json.assert_called_once()
+            bundle = json.loads(output.read_bytes())
+            self.assertTrue(bundle["protected"])
+            self.assertTrue(bundle["public_promotion_hold"])
+            self.assertFalse(bundle["publication_authorised"])
+
+    def test_qualification_digest_is_checked_before_loading_native_code(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            receipt = root / "qualification.json"
+            receipt.write_text("{}\n")
+            with mock.patch("importlib.util.spec_from_file_location") as loader:
+                with self.assertRaisesRegex(ValueError, "qualification"):
+                    wire.load_native(root, root / "absent.so", receipt, "0" * 64)
+                with self.assertRaisesRegex(ValueError, "qualification"):
+                    wire.load_native(root, root / "absent.so", receipt,
+                                     sha256(receipt.read_bytes()).hexdigest())
+                loader.assert_not_called()
+
+    def test_failed_driver_retains_actual_packets_and_disagreeing_bundles(self):
+        for failure in ("decoder", "comparison"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                provider = root / "provider"
+                provider.mkdir()
+                library = provider / "unit-double-only.so"
+                library.write_bytes(b"unit double; no native code")
+                output = root / "application"
+                engine = self.engine()
+                ordinary = engine.integerize_largest_remainder_exact_json.side_effect
+                def disagree(raw, total):
+                    counts = json.loads(ordinary(raw, total))
+                    if engine.integerize_largest_remainder_exact_json.call_count == 2:
+                        counts = counts[1:] + counts[:1]
+                    return json.dumps(counts)
+                engine.integerize_largest_remainder_exact_json.side_effect = disagree
+                decoder = mock.Mock(side_effect=ValueError("deliberate decoder refusal")) \
+                    if failure == "decoder" else independent_decode
+                with mock.patch.object(wire, "load_native", return_value=engine), \
+                        mock.patch.object(wire, "runtime_identity", return_value=self.identity()), \
+                        mock.patch("tests.verify_track20_exact_allocation.independent_decode", decoder):
+                    with self.assertRaises(ValueError):
+                        application_replay(provider, library, {"unit_double_only": True}, output)
+                receipt = json.loads((output / "application-receipt.json").read_bytes())
+                index = json.loads((output / "artifact-index.json").read_bytes())
+                self.assertEqual(receipt["status"], "failed")
+                self.assertIn("exchange-000-request.packet", index)
+                self.assertIn("exchange-000-response.packet", index)
+                if failure == "comparison":
+                    self.assertIn("application-1-0.json", index)
+                    self.assertIn("application-1-0-repeat.json", index)
+                    self.assertNotEqual((output / "application-1-0.json").read_bytes(),
+                                        (output / "application-1-0-repeat.json").read_bytes())
 
 
 if __name__ == "__main__":

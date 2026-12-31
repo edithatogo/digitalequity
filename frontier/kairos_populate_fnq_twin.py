@@ -2,7 +2,9 @@
 """Offline deterministic kairos + populate FNQ Cyclone Jasper twin (TRACK-19-PR-3).
 
 Generates synthetic household scenarios using a pure-Python IPF routine
-and ABS DataPack-style fixtures. The local cascade computes household
+and ABS DataPack-style fixtures. Explicit native allocation is available
+with a pinned Populate qualification receipt; the default remains local.
+The local cascade computes household
 scenarios and formats resource and strategy rows for downstream consumers.
 The scheduler has a separate native compatibility check. The Python
 cascade itself does not call Kairos or estimate observed event timings.
@@ -11,7 +13,7 @@ This module performs zero network I/O. Raw ABS DataPack snapshots and real deriv
 research tables stay outside Git; only synthetic fixtures are embedded for
 deterministic replay.
 
-Pinned provider revisions (referenced, not imported at runtime):
+Historical default-route references (not imported as runtime providers):
 - populate: 006fe14648fc665a0a730471a5a8664776166137 (edithatogo/populate)
 - kairos:   9cae22be79cd1eb103263bc1796fd174d6974378 (edithatogo/kairos)
 
@@ -36,6 +38,9 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 SCHEMA_VERSION = "0.2.0-draft"
 SLICE_ID = "TRACK-19-PR-3"
@@ -204,6 +209,9 @@ def ipf_synthesize(
     seed_id: str = "synthetic_abs_datapack",
     max_iterations: int = MAX_IPF_ITERATIONS,
     tolerance: Fraction = IPF_TOLERANCE,
+    allocation_engine: Any = None,
+    protected: bool = False,
+    allocation_transcript: list | None = None,
 ) -> list[dict[str, Any]]:
     """Fit nonnegative household margins and allocate an integer total.
 
@@ -217,6 +225,16 @@ def ipf_synthesize(
             and len(set(dimensions)) == len(dimensions), "expected unique dimensions")
     require(type(target_total) is int and target_total > 0,
             "target_total must be a positive integer")
+    require(type(protected) is bool and (allocation_engine is not None or not protected),
+            "protected allocation requires an explicitly selected native provider")
+    require(allocation_transcript is None or type(allocation_transcript) is list,
+            "allocation_transcript must be a list")
+    if allocation_engine is not None:
+        from frontier import populate_exchange as allocation
+
+        require(target_total < 2**64 and len(seed) <= allocation.MAX_WEIGHTS,
+                "outside the qualified native allocation domain")
+        allocation.runtime_identity(allocation_engine)
     require(type(max_iterations) is int and max_iterations > 0,
             "max_iterations must be a positive integer")
     require(isinstance(tolerance, Fraction) and 0 <= tolerance < 1,
@@ -273,12 +291,38 @@ def ipf_synthesize(
     else:
         raise ValueError("IPF did not converge within max_iterations")
 
-    # Rank exact remainders. The six-decimal display field is never an input.
-    counts = [math.floor(weight) for weight in weights]
-    remainders = [weight - count for weight, count in zip(weights, counts, strict=True)]
-    remaining = target_total - sum(counts)
-    for i in sorted(range(len(seed)), key=remainders.__getitem__, reverse=True)[:remaining]:
-        counts[i] += 1
+    # The six-decimal display field is never an allocation input.
+    remainders = [weight - weight.numerator // weight.denominator for weight in weights]
+    allocation_fields = {}
+    if allocation_engine is None:
+        # Retained local exact policy supports larger counts and seed tables.
+        counts = [math.floor(weight) for weight in weights]
+        remaining = target_total - sum(counts)
+        for i in sorted(range(len(seed)), key=remainders.__getitem__, reverse=True)[:remaining]:
+            counts[i] += 1
+    else:
+        from decimal import Decimal
+
+        # Decimal(int) is exact and avoids changing the interpreter's global
+        # integer-string limit for denominators up to the qualified 16384 bits.
+        require(all(weight.denominator.bit_length() <= 16384
+                    and weight.numerator.bit_length() <= 16448 for weight in weights),
+                "outside the qualified native allocation domain")
+        values = [dict(numerator=format(Decimal(weight.numerator), "f"),
+                       denominator=format(Decimal(weight.denominator), "f")) for weight in weights]
+        protected = protected or any(_geography_type(row) in CARE_GEOGRAPHY_TYPES for row in seed)
+        trace = []
+        counts = allocation.call(allocation_engine, values, target_total,
+                                 protected=protected, transcript=trace)
+        request, reply = [json.loads(raw.split(b"\n", 1)[0]) for raw in trace[0]]
+        allocation_fields = dict(allocation_provider_revision=allocation.REVISION,
+                                 allocation_provider_version=allocation.PROVIDER_VERSION,
+                                 allocation_policy=allocation.POLICY,
+                                 allocation_request_sha256=request["payload_sha256"],
+                                 allocation_response_sha256=reply["payload_sha256"],
+                                 protected=protected, **allocation.HOLDS)
+        if allocation_transcript is not None:
+            allocation_transcript.extend(trace)
 
     records = []
     for idx, row in enumerate(seed):
@@ -294,6 +338,7 @@ def ipf_synthesize(
                 "remainder_fraction": round(float(remainders[idx]), 6),
                 "epistemic_class": "modelled_scenario",
                 "synthetic": True,
+                **allocation_fields,
             }
         )
 
@@ -308,12 +353,19 @@ _POPULATION_SOURCE = {
 }
 _FRAME_KEYS = {"epistemic_class", "synthetic", "sa3_codes", "households",
                "total_synthetic_households", "seed", *_POPULATION_SOURCE}
+_ALLOCATION_HOLD_KEYS = {"protected", "public_promotion_hold", "publication_authorised",
+                         "scientific_acceptance"}
+_ALLOCATION_CELL_KEYS = {"allocation_provider_revision", "allocation_provider_version", "allocation_policy",
+                         "allocation_request_sha256", "allocation_response_sha256",
+                         *_ALLOCATION_HOLD_KEYS}
 _CELL_KEYS = {"epistemic_class", "synthetic", "household_id", "sa3_code", "household_count",
               "geography_type", "sa1_code", "mesh_block_code", "dimensions", "remainder_fraction"}
 
 
 _RESERVED_DIMENSIONS = (_FRAME_KEYS | _CELL_KEYS | _base_holds().keys()
                         | {"public_promotion_hold", "care_hold", "care_governance_receipt"})
+_FRAME_KEYS |= {"allocation", *_ALLOCATION_HOLD_KEYS}
+_CELL_KEYS |= _ALLOCATION_CELL_KEYS
 
 
 def _check_cell_labels(row: dict[str, Any]) -> None:
@@ -327,6 +379,8 @@ def _check_cell_labels(row: dict[str, Any]) -> None:
             require(key in row and value == row[key], "inconsistent household geography")
         else:
             require(key not in _RESERVED_DIMENSIONS, "reserved household category")
+            if _ALLOCATION_CELL_KEYS & row.keys():
+                require(key not in {"allocation", *_ALLOCATION_CELL_KEYS}, "reserved native household category")
     for key in ("sa1_code", "mesh_block_code"):
         if key in row:
             require(type(row[key]) is str and row[key].strip(), "invalid household label")
@@ -340,6 +394,8 @@ def generate_fnq_population(
     sa3_codes: tuple[str, ...] = FNQ_SA3_CODES,
     households_per_sa3: dict[str, int] | None = None,
     seed: int = 20231213,
+    allocation_engine: Any = None,
+    protected: bool = False,
 ) -> dict[str, Any]:
     """Generate synthetic household counts per illustrative area via IPF.
 
@@ -354,6 +410,8 @@ def generate_fnq_population(
         "sa3_codes must be unique non-empty strings",
     )
     require(type(seed) is int, "expected an integer population seed")
+    require(type(protected) is bool and (allocation_engine is not None or not protected),
+            "protected allocation requires an explicitly selected native provider")
     if households_per_sa3 is None:
         households_per_sa3 = {s: 500 for s in sa3_codes}
     require(
@@ -362,6 +420,16 @@ def generate_fnq_population(
         and all(type(v) is int and v > 0 for v in households_per_sa3.values()),
         "households_per_sa3 must map SA3 codes to positive integers",
     )
+    allocation_metadata = None
+    if allocation_engine is not None:
+        from frontier import populate_exchange as allocation
+
+        require(all(n < 2**64 for n in households_per_sa3.values()),
+                "outside the qualified native allocation domain")
+        allocation_metadata = dict(runtime=allocation.runtime_identity(allocation_engine),
+                                   fitting_method="digitalequity.local_exact_ipf",
+                                   fitting_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                                   exchanges=[])
 
     # Synthetic ABS DataPack-style seed: dimensions are age_band x household_type
     # x tenure for each synthetic area.
@@ -431,13 +499,20 @@ def generate_fnq_population(
                 ],
             })
 
+        trace = []
+        options = {} if allocation_engine is None else dict(
+            allocation_engine=allocation_engine, protected=protected, allocation_transcript=trace)
         synth = ipf_synthesize(
             seed=seed_rows,
             constraints=constraints,
             dimensions=["age_band", "household_type", "tenure"],
             target_total=n_hh,
             seed_id=f"populate-{sa3}",
+            **options,
         )
+        if allocation_metadata is not None:
+            request, response = [json.loads(raw.split(b"\n", 1)[0]) for raw in trace[0]]
+            allocation_metadata["exchanges"].append(dict(sa3_code=sa3, request=request, response=response))
         for rec in synth:
             rec["sa3_code"] = sa3
         all_records.extend(synth)
@@ -451,7 +526,66 @@ def generate_fnq_population(
         "households": all_records,
         "epistemic_class": "modelled_scenario",
         "synthetic": True,
+        **({} if allocation_metadata is None else
+           dict(allocation=allocation_metadata, protected=protected, **allocation.HOLDS)),
     }
+
+
+def _allocation_context(population: dict[str, Any]) -> dict[str, Any]:
+    """Check the bounded native frame and retain its independent publication hold."""
+    rows = population["households"]
+    metadata = population.get("allocation")
+    if "allocation" not in population:
+        require(not any(k in population for k in _ALLOCATION_HOLD_KEYS)
+                and not any(_ALLOCATION_CELL_KEYS & row.keys() for row in rows),
+                "native allocation fields require their provenance")
+        return {}
+    from frontier import populate_exchange as allocation
+
+    require(type(metadata) is dict
+            and metadata.keys() == {"runtime", "fitting_method", "fitting_source_sha256", "exchanges"}
+            and metadata["fitting_method"] == "digitalequity.local_exact_ipf"
+            and metadata["fitting_source_sha256"] == hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "changed native allocation fitting identity")
+    allocation.validate_runtime_identity(metadata["runtime"])
+    protected = population.get("protected")
+    require(type(protected) is bool
+            and all(population.get(k) is v for k, v in allocation.HOLDS.items()),
+            "lost native allocation hold")
+    require(type(metadata["exchanges"]) is list
+            and len(metadata["exchanges"]) == len(population["sa3_codes"]),
+            "invalid native allocation exchanges")
+    for area, exchange in zip(population["sa3_codes"], metadata["exchanges"], strict=True):
+        area_rows = [row for row in rows if row["sa3_code"] == area]
+        require(all(0 <= row["household_count"] < 2**64 for row in area_rows)
+                and 0 < sum(row["household_count"] for row in area_rows) < 2**64,
+                "native allocation counts exceed their u64 domain")
+        require(type(exchange) is dict and exchange.keys() == {"sa3_code", "request", "response"}
+                and exchange["sa3_code"] == area, "changed native allocation area")
+        request, response = exchange["request"], exchange["response"]
+        require(all(allocation.validator().is_valid(header) for header in (request, response)),
+                "invalid native allocation manifest")
+        require(request["direction"] == "request" and response["direction"] == "reply"
+                and request["request_sha256"] == request["payload_sha256"] == response["request_sha256"]
+                and request["protected"] is protected and response["protected"] is protected
+                and request["rows"] == 3 + 3 * len(area_rows)
+                and response["rows"] == 2 + len(area_rows)
+                and response["payload_sha256"] == allocation.ipc.digest(
+                    dict(counts=[str(row["household_count"]) for row in area_rows])),
+                "changed native allocation output binding")
+        expected = dict(allocation_provider_revision=allocation.REVISION,
+                        allocation_provider_version=allocation.PROVIDER_VERSION,
+                        allocation_policy=allocation.POLICY,
+                        allocation_request_sha256=request["payload_sha256"],
+                        allocation_response_sha256=response["payload_sha256"],
+                        protected=protected, **allocation.HOLDS)
+        require(all(all(type(row.get(k)) is type(v) and row.get(k) == v for k, v in expected.items())
+                    and (protected or _geography_type(row) not in CARE_GEOGRAPHY_TYPES) for row in area_rows),
+                "changed native household identity or hold")
+    return dict(protected=protected, allocation_provider_revision=allocation.REVISION,
+                allocation_provider_version=allocation.PROVIDER_VERSION,
+                allocation_policy=allocation.POLICY,
+                allocation_provenance_sha256=_digest(metadata), **allocation.HOLDS)
 
 
 # ---------------------------------------------------------------------------
@@ -591,11 +725,13 @@ def build_cascade_twin(
     require(all(totals.values()), "every area requires positive household support")
     total = population.get("total_synthetic_households")
     require(type(total) is int and total == sum(totals.values()), "household totals disagree")
+    allocation_fields = _allocation_context(population)
 
     # Validate CARE strata: ILOC/IARE require a care_governance_receipt.
     care_count = sum(_geography_type(rec) in CARE_GEOGRAPHY_TYPES for rec in households)
     receipt_valid = validate_care_receipt(care_governance_receipt)
-    public_promotion_hold = care_count > 0 and not receipt_valid
+    care_hold = care_count > 0 and not receipt_valid
+    public_promotion_hold = care_hold or bool(allocation_fields)
 
     require(type(seed) is int, "expected an integer scenario seed")
     population_id = _digest({"schema": SCHEMA_VERSION, "population": population})
@@ -648,10 +784,11 @@ def build_cascade_twin(
                 "unit": unit,
                 "sa3_code": hh["sa3_code"],
                 "geography_type": _geography_type(hh),
-                "care_hold": public_promotion_hold,
+                "care_hold": care_hold,
                 "epistemic_class": "modelled_scenario",
                 "dapane_provider_revision": DAPANE_PINNED_REVISION,
                 "standalone_mchs_dependency": None,
+                **allocation_fields,
             })
 
         if power:
@@ -686,7 +823,8 @@ def build_cascade_twin(
                     ),
                     "epistemic_class": "modelled_scenario",
                     "voiage_provider_revision": VOIAGE_PINNED_REVISION,
-                    "care_hold": public_promotion_hold,
+                    "care_hold": care_hold,
+                    **allocation_fields,
                 }
             )
 
@@ -698,8 +836,8 @@ def build_cascade_twin(
         "data_origin": "synthetic_abs_datapack_and_deterministic_cascade",
         "kairo_ecs_pinned_revision": KAIROS_PINNED_REVISION,
         "kairo_ecs_version": KAIROS_VERSION,
-        "populate_pinned_revision": POPULATE_PINNED_REVISION,
-        "populate_version": POPULATE_VERSION,
+        "populate_pinned_revision": allocation_fields.get("allocation_provider_revision", POPULATE_PINNED_REVISION),
+        "populate_version": allocation_fields.get("allocation_provider_version", POPULATE_VERSION),
         "dapane_provider_revision": DAPANE_PINNED_REVISION,
         "voiage_provider_revision": VOIAGE_PINNED_REVISION,
         "seed": seed,
@@ -723,6 +861,7 @@ def build_cascade_twin(
         "emails_sent": 0,
         "deterministic_replay_sha256": "",
         **_base_holds(),
+        **allocation_fields,
     }
 
 
@@ -782,12 +921,16 @@ def run_twin_pipeline(
     households_per_sa3: dict[str, int] | None = None,
     seed: int = 20231213,
     care_governance_receipt: dict[str, Any] | None = None,
+    allocation_engine: Any = None,
+    protected: bool = False,
 ) -> dict[str, Any]:
     """End-to-end: synthetic FNQ population -> Jasper cascade twin -> outputs."""
     population = generate_fnq_population(
         sa3_codes=sa3_codes,
         households_per_sa3=households_per_sa3,
         seed=seed,
+        allocation_engine=allocation_engine,
+        protected=protected,
     )
     bundle = build_cascade_twin(
         population,
@@ -941,16 +1084,34 @@ def main(argv: list[str] | None = None) -> int:
         default=500,
         help="synthetic households per illustrative area",
     )
+    parser.add_argument("--populate-provider-root", type=Path)
+    parser.add_argument("--populate-library", type=Path)
+    parser.add_argument("--populate-qualification", type=Path)
+    parser.add_argument("--populate-qualification-sha256")
+    parser.add_argument("--protected", action="store_true",
+                        help="retain an explicit protected marker on the selected native allocation")
     args = parser.parse_args(argv)
 
     try:
         out_path = _no_symlink_destination(args.output)
         sa3_codes = tuple(s.strip() for s in args.sa3_codes.split(","))
+        selection = (args.populate_provider_root, args.populate_library,
+                     args.populate_qualification, args.populate_qualification_sha256)
+        require(not any(value is not None for value in selection)
+                or all(value is not None for value in selection),
+                "native Populate selection requires source, library, qualification and receipt digest")
+        allocation_engine = None
+        if all(value is not None for value in selection):
+            from frontier import populate_exchange as allocation
+
+            allocation_engine = allocation.load_native(*selection)
 
         bundle = run_twin_pipeline(
             sa3_codes=sa3_codes,
             households_per_sa3={s: args.households_per_sa3 for s in sa3_codes},
             seed=args.seed,
+            allocation_engine=allocation_engine,
+            protected=args.protected,
         )
 
         out_bytes = (

@@ -58,12 +58,119 @@ software comparisons grant neither scientific admission nor publication.
 
 ## Stage A and rollback
 
-Upstream receiving is complete for this allocation policy. Consumer native
-execution, registered source bindings, independent review and protected
-receiving must complete Stage A before a Stage B production change.
-Current production allocation, the old cohort/TRS pin and all historical
-receipts remain unchanged.
+Upstream receiving and the bounded consumer Stage A were completed through
+[Digital Equity PR 341](https://github.com/edithatogo/digitalequity/pull/341)
+at `9832498c4a1b7f4b6bca73b4e23f486be29e34b5`. The initial receiving slice
+left production allocation, the cohort/TRS pin and historical receipts
+unchanged. This acceptance concerns exact allocation, not general native
+IPF fitting or a replacement of the TRS policy.
 
 Rollback the additive exchange, schema, driver, test registration and
 workflow step together. Preserve upstream and failed-attempt records.
-No production implementation is removed by this candidate.
+No production implementation was removed by that receiving slice.
+
+## Explicit bounded application selection
+
+The application candidate adds an optional native allocation route to the
+existing `run_twin_pipeline`, `generate_fnq_population`, `ipf_synthesize`
+and offline twin CLI. The default local route remains available and its
+historical replay stays unchanged. Adding this selection does not establish
+full Stage B completion, production deployment or mirror retirement.
+
+Provision the exact merged source and native library with the existing
+Python 3.15.1 / Rust 1.101.0 locked build recipe. Retain the build command,
+Cargo output and library, and obtain the passing exact-allocation receipt
+from that build. The application loader requires the receipt's independently
+pinned SHA256, source revision/tree, clean source and Cargo lock, matching
+library bytes and the qualified Python/PyArrow/Polars versions. A JSON file
+created by a caller is not a build attestation; the receipt must come from
+the reviewed provisioning and qualification process. The loader performs
+no download, installation or compilation.
+
+The existing CLI selects the route only when all four native arguments
+are supplied:
+
+```bash
+.venv/bin/python -I -B frontier/kairos_populate_fnq_twin.py \
+  --offline --output /outside/git/native-twin.json \
+  --populate-provider-root /outside/git/populate \
+  --populate-library /outside/git/populate/target/debug/lib_populate_native.so \
+  --populate-qualification /outside/git/exact-qualification.json \
+  --populate-qualification-sha256 "$POPULATE_QUALIFICATION_SHA256"
+```
+
+Use `--protected` when the caller supplies an explicit protected marker.
+An ILOC/IARE seed also sets the protected marker at the exact allocator
+boundary. Missing or inconsistent arguments, changed identities, unsupported
+inputs and provider failures refuse the selected route before writing a
+twin output. There is no automatic local fallback. Library callers can use
+`populate_exchange.load_native(...)` and pass its result as
+`allocation_engine` to the existing application functions.
+
+The local IPF fit stays exact. Its final fractions go directly to the native
+integeriser as canonical numerator/denominator strings. `Decimal(int)`
+formats large exact components without changing Python's global integer
+string limit. The six-decimal display remainder never becomes an allocation
+input. Native application calls accept positive targets up to `2**64 - 1`
+and at most 33,332 seed rows per call. The request uses `3 + 3n` typed rows
+under the 100,000-row manifest ceiling. Each illustrative area in the
+existing generator makes a separate 48-row call; there is no additional
+aggregate area limit. The wider local target/row domain remains a distinct
+available contract.
+
+The native population records the actual allocator source, version, method, policy,
+library and receipt identities separately from the local IPF fitter's
+source hash. The received provider's [workspace version is 0.2.0](https://github.com/edithatogo/populate/blob/e79a947f7574182fce52cc702e6162c0dcd5cd16/Cargo.toml);
+the native twin reports that version while retaining the old 0.1.0 local
+fitting reference separately. Per-area request/reply manifests bind the output counts.
+The frame, household rows, twin, resource rows and strategy rows retain
+protected status, `public_promotion_hold=true`,
+`publication_authorised=false` and `scientific_acceptance=false`.
+The original CARE condition remains separately recorded; even a supplied
+CARE receipt cannot release the allocator's independent hold.
+
+Both existing area-export adapters consequently refuse these held native
+twins. This candidate does not alter Dapane/Voiage staging permissions or
+claim an empirical result. Full fitting replacement, the separate TRS
+contract and any wider production retirement remain unqualified here.
+
+## Application qualification and withdrawal
+
+After building the pinned library, the extended existing driver exercises
+the real application API and real CLI, records exact library bytes and
+retains new evidence in a fresh directory outside Git:
+
+```bash
+.venv/bin/python -I -B tests/test_track20_exact_allocation.py
+.venv/bin/python -I -B tests/verify_track20_exact_allocation.py \
+  --provider-root /outside/git/populate \
+  --library /outside/git/populate/target/debug/lib_populate_native.so \
+  --application-output /outside/git/new-application-evidence
+```
+
+The additional replay checks closed-form fitted weights, five population
+totals in both protected states, repeatability, exact near ties and stable
+ties, large exact components under the default conversion limit, derived
+cascade quantities, all hold fields and area-export refusals. It makes the
+local integerisation branch raise if the selected native pipeline reaches
+it. Polars independently decodes the captured API exchanges. The real CLI
+is compared with the API and refuses changed receipt identity and an
+unsupported total without creating an output. Retained packet files,
+bundles, commands, failures and an artifact index support independent
+inspection. Unit tests with controlled engine doubles establish routing
+and refusals only; they do not establish native execution.
+
+The nested application receipt declares `native_route_added=true`,
+`default_route_changed=false`, no retired implementations and
+`stage_b_received=false`. The saved `native-qualification.json` retains the
+earlier exchange-only scope, including its unchanged-production flag. The
+combined stdout receipt explicitly records the added application selection.
+Hosted execution, independent review and protected receiving are required
+before calling the application candidate qualified and received.
+
+To withdraw the selected route, use the unchanged local invocation without
+native arguments. A code rollback removes the loader and selection,
+provenance/hold plumbing and their registrations together, preserving the
+received exact exchange, native APIs, historical controls and failure
+receipts. This is an available rollback route, not a claim of an executed
+production rollback or default-policy migration.
