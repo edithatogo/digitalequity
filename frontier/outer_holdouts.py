@@ -181,7 +181,7 @@ def _scores(points, groups):
                 outside=by_group([p for p in test if not p.in_range]), spatial=spatial)
 
 
-def _archive(train, test):
+def _archive(train, test, provider=None):
     report = group.select(train)
     ordered = tuple((r.area, r.year) for r in train)
     deciles = tuple(group._deciles(train))
@@ -191,7 +191,7 @@ def _archive(train, test):
     # Keep outcomes out of the portable evaluation.
     def exports(fits, support):
         predictors = [r._replace(outcome=None) for r in support]
-        return {k: group.export(fit, predictors) for k, fit in fits.items() if fit is not None}
+        return {k: group.export(fit, predictors, **(provider or {})) for k, fit in fits.items() if fit is not None}
 
     report["exports"] = exports(report["full"], train + test)
     for held, fold in report["folds"].items():
@@ -209,7 +209,8 @@ def _withhold_pooled(scores):
             _withhold_pooled(group)
 
 
-def compare(releases, areas, cells, *, locked):
+def compare(releases, areas, cells, *, locked, provider_root=None, provider_python=None,
+            provider_binary_sha256=None):
     """Compare held-out years and jurisdictions on exactly the frozen rows."""
     frame = freeze(releases, areas, cells)
     if type(locked) is not Frame or locked != frame:
@@ -218,10 +219,12 @@ def compare(releases, areas, cells, *, locked):
     if len(groups) < 5 or set(groups) != {r.group for r in frame.rows}:
         raise ValueError("at least five complete jurisdictions required")
     reports, selected, points = {}, {}, []
+    provider = dict(provider_root=provider_root, provider_python=provider_python,
+                    provider_binary_sha256=provider_binary_sha256)
     for held in groups:
         train = [r for r in frame.rows if r.year < 3 and r.group != held]
         test = [r for r in frame.rows if r.group == held]
-        report = reports[held] = _archive(train, test)
+        report = reports[held] = _archive(train, test, provider)
         linear = report["full"][()]
         model = selected[held] = report["full"][report["winner"]]
         left, right = report["span"]

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-MARS-PREDICTION-20261231-V3",
+  "as_of": "2026-12-31",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "40a55083e418efb973e85f6b3684a29494342297",
+  "prior_revision_kind": "unpublished_local_candidate",
+  "prior_tree": "6d7b1affb3a22205f1ac2aa2a1abe0d0c1124703",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-mars-prediction-20261231/source-forward-v2.json": "fee263bd7f33d0a12687050bcf1d84ac5ec40f14eccfc7341523bb41b9107687"
+  },
+  "source_sha256": {
+    ".github/opengrep-reviewed-findings.json": {
+      "prior": "a1b5d63a54e2e33018602e4b3d942096a4d14c9e95cbd896c32d39fb4e82a7d5",
+      "current": "729a180f2306b399cff53789ffcc71581de2ff10421e0c3a8bb600c22d0f1861"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "950daf5cf8e75b022783898d46b00e20dd20fd67626e66847beb36135252df61",
+      "current": "cbd21688d83306b292c5c70c86c8c84544f7f5c2fca0b8b417caee1797cd5ea1"
+    }
+  },
+  "finding": {
+    "id": "MARS-PREDICTION-HARNESS-BINDING-002",
+    "failed_suite": "continuation/test_continuation_registry",
+    "tests_run": 67,
+    "failed_assertions": 1,
+    "cause": "The local reviewed-source inventory retained the prior tools/verify.py digest after adding two explicit estimator checks.",
+    "correction": "Update only the tools/verify.py source digest and register the two exact additional estimator lines in the historical-driver comparison. The latter comparison was not reached in the failed run. Preserve all ten reviewed findings and all prior inventory bindings.",
+    "failed_software_receipt_sha256": "a33c2e2bfef99360615a3dca8046255bf0e5794306a60a35baade28357bc879d",
+    "native_behavior_changed": false
+  },
+  "qualification": {
+    "current_software_rerun": "pending",
+    "current_hosted_execution": "pending",
+    "independent_final_panel": "pending",
+    "protected_receiving": "pending"
+  },
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false
+}

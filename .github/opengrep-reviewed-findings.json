@@ -9,7 +9,7 @@
     },
     {
       "path": "tools/acquire_descriptive_sources.py",
-      "sha256": "7599a0e61be0e45edff5e9ac5836c736bb4825b97999750ca165d9fd9b18de25"
+      "sha256": "c8e8d739ae4f20265806e0abf082ad51f05f14180749d0339aca4777644d8909"
     },
     {
       "path": "tools/acquire_mbsp_inventory.py",
@@ -133,7 +133,7 @@
     },
     {
       "path": "tools/ed_activity.py",
-      "sha256": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7"
+      "sha256": "8a1dfc72517ca24a748eb62630214fbf2daaeb420e83141fec5f731141aa97b1"
     },
     {
       "path": "tools/ed_feed_coverage.py",
@@ -432,6 +432,10 @@
       "sha256": "0d35337df5bbe6acc7de4692b33b2ada136b46ed4d165ffb471698b94cc4a55e"
     },
     {
+      "path": "tools/study01_report.py",
+      "sha256": "37b106b243372a14bb45e97af78ad5b8ec1edd8295a4f17f4b64dfbf3adface1"
+    },
+    {
       "path": "tools/study01_support.py",
       "sha256": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe"
     },
@@ -469,7 +473,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "be2ce0092c32e048e45c039be14ba2742d877baa727007468209391aa65ab063"
+      "sha256": "483c7a49c6c238fbd881e1a715dea88be8098ab40f70bbc53b7663a3b310fd5e"
     },
     {
       "path": "tools/verify_adii_dashboard.py",

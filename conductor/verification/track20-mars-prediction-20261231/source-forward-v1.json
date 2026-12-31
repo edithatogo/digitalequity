@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-MARS-PREDICTION-20261231-V1",
+  "as_of": "2026-12-31",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "6d69fdae9622aa98f4fb7429f1e29de0d259c1d2",
+  "receiving_integrator": "Track 20 chat, explicitly designated by the repository owner",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-populate-application-20261231/source-forward-v2.json": "57ecfdc09628587aa2829d8427a09b2cedca5e21f6ab44334bc1317ffef8eb6a"
+  },
+  "source_sha256": {
+    ".github/workflows/track20-mars-prediction.yml": {
+      "prior": null,
+      "current": "d3df09949462781d2fa846b68f6a72327f5f5c743cc4f2c9d5559a2bc5937c0d"
+    },
+    "frontier/grouped_hinges.py": {
+      "prior": "491a30d4b6e0e9352f1d738ed21a7ab47512fa9ed3554fb8ac59742f5b497d6a",
+      "current": "e6d5ade5e57f936f5e46f2b960935abf873d2bab7eb4417afeb7f13d734d69b7"
+    },
+    "frontier/outer_holdouts.py": {
+      "prior": "c67f597a5b034d3b391c6ba8c3fd72b8a1739ede80172dc6c8259ef52634f545",
+      "current": "03ea3c7dbcc480880dcb9a399d5e5d3c3fea5c2a1cab69bc7c3ffc5c7d0433e5"
+    },
+    "frontier/mars_prediction.py": {
+      "prior": null,
+      "current": "542d4b0c34093df8176d73bb54fe45122f154bd62fd8c95704c09cfff8256f50"
+    },
+    "frontier/mars-prediction.schema.json": {
+      "prior": null,
+      "current": "8f95355c902e16bd696a9f88195ca0fc034d47983c2146681f707660c4ed704d"
+    },
+    "tests/test_track20_mars_prediction.py": {
+      "prior": null,
+      "current": "a8103c0578fa1829aa540be57999cfafc601294cfdaa095b0ba6779da7425ee0"
+    },
+    "tests/verify_track20_mars_prediction.py": {
+      "prior": null,
+      "current": "cd8227833280e22ee8a2be423b8d3a77d369dc0fd463eab797eef68e6a526e1b"
+    },
+    "tests/test_track20_manifests.py": {
+      "prior": "2a86771eabbc8b8ec85ee5a067bc3360654a8d141ebaa22bde8392a52513f1f8",
+      "current": "648ad9b593df1567e357c908b5dec8f63f7a1b507ca4d0e8e34f1442560379db"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior": "c8f84926fd3439799e0c5e8d6f9482451642a68b5945cbaa297bf2a505f7c519",
+      "current": "1490cbb7a1bc1a2cfd410449192cb47e1af23c24daf59fb56802c9c6d35de85a"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "35758d2b1e51520d177cdcceea57a36e5820a0b80f0bb03d53e244c3456a3a7c",
+      "current": "611231abecf4f737ad104efee713a9455938fa636d03b284e62ddb3ad357d3a1"
+    },
+    "tools/verify.py": {
+      "prior": "be2ce0092c32e048e45c039be14ba2742d877baa727007468209391aa65ab063",
+      "current": "5d1f3ef58509713b31133ea5dab45deebfb94e66e5260ed632e9bd78e2d0a0a2"
+    },
+    "docs/mars-prediction.md": {
+      "prior": null,
+      "current": "8a188d6527f5a71c9753039fee221c0354e076c52609b9268a4c59a94d29fa3d"
+    }
+  },
+  "base_source_sha256": {
+    ".github/workflows/track20-mars-prediction.yml": null,
+    "frontier/grouped_hinges.py": "491a30d4b6e0e9352f1d738ed21a7ab47512fa9ed3554fb8ac59742f5b497d6a",
+    "frontier/outer_holdouts.py": "c67f597a5b034d3b391c6ba8c3fd72b8a1739ede80172dc6c8259ef52634f545",
+    "frontier/mars_prediction.py": null,
+    "frontier/mars-prediction.schema.json": null,
+    "tests/test_track20_mars_prediction.py": null,
+    "tests/verify_track20_mars_prediction.py": null,
+    "tests/test_track20_manifests.py": "2a86771eabbc8b8ec85ee5a067bc3360654a8d141ebaa22bde8392a52513f1f8",
+    "tests/test_workflow_contracts.py": "c8f84926fd3439799e0c5e8d6f9482451642a68b5945cbaa297bf2a505f7c519",
+    "tests/test_continuation_registry.py": "35758d2b1e51520d177cdcceea57a36e5820a0b80f0bb03d53e244c3456a3a7c",
+    "tools/verify.py": "be2ce0092c32e048e45c039be14ba2742d877baa727007468209391aa65ab063",
+    "docs/mars-prediction.md": "00f6bcdb7cece4e0802839450a2c7f665ddc8110837aa71da1f47365d1fcf1a3"
+  },
+  "prior_binding_semantics": "source_sha256.prior is the preceding maintenance-map binding; a null prior means the path was not previously registered. base_source_sha256 separately records actual preceding source bytes when the file existed.",
+  "provider": {
+    "repository": "edithatogo/mars",
+    "received_revision": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+    "tree": "391f9fe7aac74f97d208bff7081baebe651f2702",
+    "package": "mars-earth==1.0.4",
+    "provider_python": "3.14.10",
+    "consumer_python": "3.15.1",
+    "consumer_stage_a_receiving": "https://github.com/edithatogo/digitalequity/pull/341",
+    "consumer_stage_a_received_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+    "unreceived_pull_request_271_used": false
+  },
+  "scope": "Explicit selected prediction validation of bounded grouped portable model exports through existing grouped_hinges.export and outer_holdouts.compare application boundaries.",
+  "required_native_evidence": {
+    "fixed_controls": 3,
+    "application_export_checks": 25,
+    "native_prediction_calls": 28,
+    "independently_decoded_messages": 56,
+    "independently_decoded_refusal_messages": 1,
+    "refusals": 4,
+    "compiled_fit_calls": 0,
+    "maximum_absolute_error": 1e-09
+  },
+  "qualification": {
+    "current_hosted_execution": "pending",
+    "independent_final_panel": "pending",
+    "protected_receiving": "pending",
+    "offline_preliminary_methods": "pass",
+    "offline_preliminary_governance": "pass"
+  },
+  "prior_stage_a": {
+    "three_consumer_exchanges": true,
+    "native_calls": 88,
+    "grouped_predictions": 16080,
+    "maximum_grouped_absolute_error": 2.689046148265808e-13,
+    "compiled_fit_calls": 0
+  },
+  "unchanged_methods": [
+    "exact fitting",
+    "cross-validation",
+    "model selection",
+    "Fit.predict",
+    "reported holdout predictions",
+    "default local route",
+    "provider_ipc",
+    "quasi_experimental_frontier"
+  ],
+  "rollback": "Omit explicit provider selection to restore the preserved default route; revert this additive slice and its schema/test/workflow registrations together. Retain independent historical controls and prior receipts.",
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false
+}
