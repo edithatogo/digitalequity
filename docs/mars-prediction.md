@@ -189,3 +189,92 @@ links, case errors and maximum discrepancy. This exercise does not
 test provider training on the grouped data, establish an empirical
 threshold or authorise publication. To withdraw it, revert the third
 exchange, schema, path filters, tests and live source bindings together.
+
+## Selected grouped-model prediction validation
+
+The grouped exporter can explicitly select the received MARS native predictor
+to check its portable model. The default route remains unchanged. This is a
+bounded application integration after fitting and model selection. Exact
+`Fit.predict` values still determine cross-validation losses, selected models,
+reported outer-holdout predictions and scores. The local quantile, paired-hinge,
+ridge and cross-validation fitter also remains in place. This route does not
+depend on the unreceived raw-fitting correction in MARS PR #271.
+
+Use the three keyword arguments together on `grouped_hinges.export`, or on
+`outer_holdouts.compare` to forward the choice to all exported models:
+
+```python
+exported = grouped_hinges.export(
+    fit, support,
+    provider_root=Path("/absolute/clean/mars-53c8a6aa"),
+    provider_python=Path("/absolute/clean/mars-53c8a6aa/.venv/bin/python"),
+    provider_binary_sha256=verified_build_receipt["native_library_sha256"],
+)
+```
+
+The checksum must come from the qualified build record. The consumer requires
+Python 3.15.1 and PyArrow 27.0.0. The isolated provider retains Python 3.14.10,
+the locked, non-editable `mars-earth==1.0.4` installation at
+`53c8a6aa0655a2a5410e9e343a621964efd5737a`, Rust 1.100.1 and the matching Arrow
+wheel. The source tree, both locks, installed runtime Python source and compiled
+library identity are checked. A missing, changed or failed provider raises an
+error; selecting this route never falls back to the local evaluator.
+
+The [production boundary](../frontier/mars_prediction.py) uses the existing
+public `pymars_runtime.predict_json` entry point. It starts one process for an
+exported model's complete probe and support matrix, with no fit operation.
+It reuses `provider_ipc` for typed Arrow streams and the versioned
+[request/reply manifest](../frontier/mars-prediction.schema.json). Production
+does not import the fixture-specific qualification worker. The provider has
+not adopted a native Arrow ABI; typed transport ends at the isolated worker,
+which calls the received numerical interface.
+
+The selected contract accepts only the grouped export: Earth ModelSpec 1.0,
+ordered Access/context/year features, a constant, three linear terms and zero
+to two right Access hinges. Access stays in 0–100, context in 0–1 and the year
+index in 0–3. Existing overflow, underflow, collapsed-knot and cancellation
+guards remain. Predictors must be finite and complete; neither suppressed nor
+missing predictors become zero. Only unlabelled predictors cross the boundary.
+
+Each packet binds the full model, retained consumer metadata, quantity and
+binary64 precision declarations, row order, provider revision/tree/library,
+payload and IPC digests. The synthetic outcome unit is explicitly unspecified;
+the exchange assigns no clinical, cost or QALY unit. All unavailable term
+scores, MSE/GCV and scientific fields stay null. Source/protected markers,
+scientific limitations and governance holds remain consumer metadata, which
+the response must preserve exactly. The consumer retains the model it created
+and adds a `prediction_validation` receipt; it does not replace its scientific
+record with a provider re-export.
+
+The [focused checks](../tests/test_track20_mars_prediction.py) exercise the
+selected route, typed refusals and unchanged default behaviour. The separate
+[hosted driver](../tests/verify_track20_mars_prediction.py) requires three new
+known-answer models and a 15-area, five-jurisdiction affine application replay.
+It checks 25 application exports without rerunning the historical 80-model or
+five-fit benchmarks. An independent rational calculation checks native
+predictions at an absolute tolerance of `1e-9`. PyArrow and Polars independently
+decode original request/reply bytes, including a protected synthetic marker
+and all retained nulls. Wrong binary identity, changed revision, removed
+publication hold and missing provider controls must refuse.
+
+```sh
+.venv/bin/python -I -B tests/test_track20_mars_prediction.py
+.venv/bin/python -I -B tests/verify_track20_mars_prediction.py \
+  --provider-root /absolute/clean/mars-53c8a6aa \
+  --provider-python /absolute/clean/mars-53c8a6aa/.venv/bin/python \
+  --provider-binary-sha256 <verified-library-sha256> \
+  --output-dir /absolute/external/fresh-mars-evidence
+```
+
+The output directory must be new and outside the consumer repository. It keeps
+`receipt.json`, an artifact digest index, original packets, execution records
+and provider logs, including failed attempts. A passing software receipt grants
+no empirical identification, scientific acceptance, CARE approval or publication
+authority. It does not establish general training parity or complete Track 20
+Stage B, and this additive route retires no production implementation.
+
+Rollback consists of explicitly deselecting the provider arguments, or reverting
+the selected route and its typed contract, tests, driver and integration
+registrations together. Preserve the earlier qualification receipts and every
+failed attempt. The existing wider-domain predictor and exact fit controls
+remain available throughout.
