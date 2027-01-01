@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-30",
+  "verification_scope": "citation metadata and abstracts re-read through PubMed; findings bounded by the reading depth",
+  "records": [
+    {
+      "pmid": "36935672",
+      "doi": "10.3389/fpubh.2023.1014302",
+      "title": "Equitable psychiatry, telehealth, and the COVID-19 pandemic: Analysis of national data.",
+      "publication_date": "2023",
+      "journal": "Frontiers in public health",
+      "authors": [
+        "Thomas Yeatman",
+        "Joanne Enticott",
+        "Vinay Lakra",
+        "Graham Meadows"
+      ],
+      "citation": "Thomas Yeatman, Joanne Enticott, Vinay Lakra, et al. Equitable psychiatry, telehealth, and the COVID-19 pandemic: Analysis of national data. Frontiers in public health. 2023;11:1014302. doi:10.3389/fpubh.2023.1014302. PMID:36935672.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36935672/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "39825772",
+      "doi": "10.1177/00207640241311846",
+      "title": "An observational study of socioeconomic disparities in psychiatry consultation uptake in Australia, using routinely collected national data from 2015 to 2022.",
+      "publication_date": "2025 Aug",
+      "journal": "The International journal of social psychiatry",
+      "authors": [
+        "Edward Meehan",
+        "Thomas Yeatman",
+        "Frances Shawyer",
+        "Darren Rajit",
+        "Vinay Lakra",
+        "Graham Meadows",
+        "Joanne Enticott"
+      ],
+      "citation": "Edward Meehan, Thomas Yeatman, Frances Shawyer, et al. An observational study of socioeconomic disparities in psychiatry consultation uptake in Australia, using routinely collected national data from 2015 to 2022. The International journal of social psychiatry. 2025 Aug;71(5):945-953. doi:10.1177/00207640241311846. PMID:39825772.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39825772/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "39688101",
+      "doi": "10.5694/mja2.52562",
+      "title": "Bulk-billing rates and out-of-pocket costs for general practitioner services in Australia, 2022, by SA3 region: analysis of Medicare claims data.",
+      "publication_date": "2025 Feb 17",
+      "journal": "The Medical journal of Australia",
+      "authors": [
+        "Karinna Saxby",
+        "Yuting Zhang"
+      ],
+      "citation": "Karinna Saxby, Yuting Zhang. Bulk-billing rates and out-of-pocket costs for general practitioner services in Australia, 2022, by SA3 region: analysis of Medicare claims data. The Medical journal of Australia. 2025 Feb 17;222(3):144-148. doi:10.5694/mja2.52562. PMID:39688101.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39688101/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "31518858",
+      "doi": "10.1016/j.ijmedinf.2019.103960",
+      "title": "Determinants of access to eHealth services in regional Australia.",
+      "publication_date": "2019 Nov",
+      "journal": "International journal of medical informatics",
+      "authors": [
+        "Khorshed Alam",
+        "Rashidul Alam Mahumud",
+        "Fariha Alam",
+        "Syed Afroz Keramat",
+        "Michael O Erdiaw-Kwasie",
+        "Abdur Razzaque Sarker"
+      ],
+      "citation": "Khorshed Alam, Rashidul Alam Mahumud, Fariha Alam, et al. Determinants of access to eHealth services in regional Australia. International journal of medical informatics. 2019 Nov;131:103960. doi:10.1016/j.ijmedinf.2019.103960. PMID:31518858.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31518858/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "42107453",
+      "doi": "10.1016/j.healthplace.2026.103671",
+      "title": "Assessing equity of access: a needs index for digital health stations in Queensland, Australia.",
+      "publication_date": "2026 May",
+      "journal": "Health & place",
+      "authors": [
+        "Leah Flitcroft",
+        "Won Sun Chen",
+        "Loredana Tirlea",
+        "Denny Meyer"
+      ],
+      "citation": "Leah Flitcroft, Won Sun Chen, Loredana Tirlea, et al. Assessing equity of access: a needs index for digital health stations in Queensland, Australia. Health & place. 2026 May;99:103671. doi:10.1016/j.healthplace.2026.103671. PMID:42107453.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42107453/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "27283160",
+      "doi": "10.1093/ije/dyw098",
+      "title": "Interrupted time series regression for the evaluation of public health interventions: a tutorial.",
+      "publication_date": "2017 Feb 01",
+      "journal": "International journal of epidemiology",
+      "authors": [
+        "James Lopez Bernal",
+        "Steven Cummins",
+        "Antonio Gasparrini"
+      ],
+      "citation": "James Lopez Bernal, Steven Cummins, Antonio Gasparrini. Interrupted time series regression for the evaluation of public health interventions: a tutorial. International journal of epidemiology. 2017 Feb 01;46(1):348-355. doi:10.1093/ije/dyw098. PMID:27283160.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27283160/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "32165869",
+      "doi": "10.1080/01621459.2018.1562932",
+      "title": "Value of Information: Sensitivity Analysis and Research Design in Bayesian Evidence Synthesis.",
+      "publication_date": "2019",
+      "journal": "Journal of the American Statistical Association",
+      "authors": [
+        "Christopher Jackson",
+        "Anne Presanis",
+        "Stefano Conti",
+        "Daniela De Angelis"
+      ],
+      "citation": "Christopher Jackson, Anne Presanis, Stefano Conti, et al. Value of Information: Sensitivity Analysis and Research Design in Bayesian Evidence Synthesis. Journal of the American Statistical Association. 2019;114(528):1436-1449. doi:10.1080/01621459.2018.1562932. PMID:32165869.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32165869/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "32845233",
+      "doi": "10.1177/0272989X20944875",
+      "title": "Optimal Allocation of Research Funds under a Budget Constraint.",
+      "publication_date": "2020 Aug",
+      "journal": "Medical decision making : an international journal of the Society for Medical Decision Making",
+      "authors": [
+        "Michael Fairley",
+        "Lauren E Cipriano",
+        "Jeremy D Goldhaber-Fiebert"
+      ],
+      "citation": "Michael Fairley, Lauren E Cipriano, Jeremy D Goldhaber-Fiebert. Optimal Allocation of Research Funds under a Budget Constraint. Medical decision making : an international journal of the Society for Medical Decision Making. 2020 Aug;40(6):797-814. doi:10.1177/0272989X20944875. PMID:32845233.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32845233/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "35034542",
+      "doi": "10.1177/0272989X211073098",
+      "title": "Calculating Expected Value of Sample Information Adjusting for Imperfect Implementation.",
+      "publication_date": "2022 Jul",
+      "journal": "Medical decision making : an international journal of the Society for Medical Decision Making",
+      "authors": [
+        "Anna Heath"
+      ],
+      "citation": "Anna Heath. Calculating Expected Value of Sample Information Adjusting for Imperfect Implementation. Medical decision making : an international journal of the Society for Medical Decision Making. 2022 Jul;42(5):626-636. doi:10.1177/0272989X211073098. PMID:35034542.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35034542/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "25544290",
+      "doi": "10.1017/S1049023X1400137X",
+      "title": "Analyzing the impact of severe tropical cyclone Yasi on public health infrastructure and the management of noncommunicable diseases.",
+      "publication_date": "2015 Feb",
+      "journal": "Prehospital and disaster medicine",
+      "authors": [
+        "Benjamin J Ryan",
+        "Richard C Franklin",
+        "Frederick M Burkle",
+        "Kerrianne Watt"
+      ],
+      "citation": "Benjamin J Ryan, Richard C Franklin, Frederick M Burkle, et al. Analyzing the impact of severe tropical cyclone Yasi on public health infrastructure and the management of noncommunicable diseases. Prehospital and disaster medicine. 2015 Feb;30(1):28-37. doi:10.1017/S1049023X1400137X. PMID:25544290.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25544290/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "25908564",
+      "doi": "10.1177/0272989X15583266",
+      "title": "Distributional Cost-Effectiveness Analysis: A Tutorial.",
+      "publication_date": "2016 Jan",
+      "journal": "Medical decision making : an international journal of the Society for Medical Decision Making",
+      "authors": [
+        "Miqdad Asaria",
+        "Susan Griffin",
+        "Richard Cookson"
+      ],
+      "citation": "Miqdad Asaria, Susan Griffin, Richard Cookson. Distributional Cost-Effectiveness Analysis: A Tutorial. Medical decision making : an international journal of the Society for Medical Decision Making. 2016 Jan;36(1):8-19. doi:10.1177/0272989X15583266. PMID:25908564.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25908564/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "31104729",
+      "doi": "10.1016/j.jval.2019.03.006",
+      "title": "Aggregate Distributional Cost-Effectiveness Analysis of Health Technologies.",
+      "publication_date": "2019 May",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "authors": [
+        "James Love-Koh",
+        "Richard Cookson",
+        "Nils Gutacker",
+        "Thomas Patton"
+      ],
+      "citation": "James Love-Koh, Richard Cookson, Nils Gutacker, et al. Aggregate Distributional Cost-Effectiveness Analysis of Health Technologies. Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research. 2019 May;22(5):518-526. doi:10.1016/j.jval.2019.03.006. PMID:31104729.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31104729/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "32608317",
+      "doi": "10.1177/0272989X20935883",
+      "title": "Impact of Socioeconomic Differences on Distributional Cost-effectiveness Analysis.",
+      "publication_date": "2020 Jul",
+      "journal": "Medical decision making : an international journal of the Society for Medical Decision Making",
+      "authors": [
+        "Fan Yang",
+        "Colin Angus",
+        "Ana Duarte",
+        "Duncan Gillespie"
+      ],
+      "citation": "Fan Yang, Colin Angus, Ana Duarte, et al. Impact of Socioeconomic Differences on Distributional Cost-effectiveness Analysis. Medical decision making : an international journal of the Society for Medical Decision Making. 2020 Jul;40(5):606-618. doi:10.1177/0272989X20935883. PMID:32608317.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32608317/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "42830714",
+      "doi": "10.1111/ajr.70248",
+      "title": "The Impact of Telepsychiatry on Spatial Equity of Medicare-Reimbursed Private Psychiatric Service Utilisation Across States and Territories in Australia (2005-2023): A Time Series Analysis.",
+      "publication_date": "2026 Oct",
+      "journal": "The Australian journal of rural health",
+      "authors": [
+        "Luke Sy-Cherng Woon",
+        "Tarun Bastiampillai",
+        "David Smith",
+        "Paul A Maguire",
+        "Rebecca E Reay",
+        "Jeffrey C L Looi"
+      ],
+      "citation": "Luke Sy-Cherng Woon, Tarun Bastiampillai, David Smith, et al. The Impact of Telepsychiatry on Spatial Equity of Medicare-Reimbursed Private Psychiatric Service Utilisation Across States and Territories in Australia (2005-2023): A Time Series Analysis. The Australian journal of rural health. 2026 Oct;34(5):e70248. doi:10.1111/ajr.70248. PMID:42830714.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42830714/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "42948877",
+      "doi": "10.1177/17455057261502030",
+      "title": "Travel time modelling of access to surgical abortion services in Australia: A nationwide spatial analysis of distance, geographic, and socio-economic inequities.",
+      "publication_date": "2026",
+      "journal": "Women's health (London, England)",
+      "authors": [
+        "Sarah M Wood",
+        "Anna Noonan",
+        "Neil T Coffee",
+        "Vincent L Versace"
+      ],
+      "citation": "Sarah M Wood, Anna Noonan, Neil T Coffee, et al. Travel time modelling of access to surgical abortion services in Australia: A nationwide spatial analysis of distance, geographic, and socio-economic inequities. Women's health (London, England). 2026;22:17455057261502030. doi:10.1177/17455057261502030. PMID:42948877.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42948877/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    },
+    {
+      "pmid": "25859689",
+      "doi": "10.1017/dmp.2014.118",
+      "title": "Perceptions of the utility and acceptability of an emergency child minding service for health staff.",
+      "publication_date": "2014 Dec",
+      "journal": "Disaster medicine and public health preparedness",
+      "authors": [
+        "Jenine Lawlor",
+        "Richard C Franklin",
+        "Peter Aitken",
+        "Bethany Hooke",
+        "Jeremy Furyk",
+        "Andrew Johnson"
+      ],
+      "citation": "Jenine Lawlor, Richard C Franklin, Peter Aitken, et al. Perceptions of the utility and acceptability of an emergency child minding service for health staff. Disaster medicine and public health preparedness. 2014 Dec;8(6):485-8. doi:10.1017/dmp.2014.118. PMID:25859689.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25859689/",
+      "full_text_retrieved_this_refresh": false,
+      "claim_support": "abstract only; see literature README for bounded use"
+    }
+  ]
+}

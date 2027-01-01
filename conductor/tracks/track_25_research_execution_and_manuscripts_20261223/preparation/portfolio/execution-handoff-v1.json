@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "TRACK25-RESEARCH-PREPARATION-20261230-v1",
+  "created_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "baseline_commit": "0c3127c9e2ddecdb085865cce50257f5ceda0393",
+  "owner": "workstream-5 research portfolio and manuscript readiness",
+  "status": "preparation_handoff_only",
+  "protocol_changes": false,
+  "new_estimators": false,
+  "real_data_executed": false,
+  "publication_authorised": false,
+  "external_outreach_performed": false,
+  "shared_register_writer": "single receiving integrator; no shared register edits in this handoff",
+  "interfaces": {
+    "workstream_1": "Return admitted exact source/product hashes, source-specific terms/attribution, native geography/time/denominators, missingness states and approved Actions replay receipts. Do not replace original bytes with unapproved derivatives.",
+    "workstream_2": "Operational qualification remains independent. Preparation does not depend on its completion and supplies no controller acceptance.",
+    "workstream_3": "Return exact accepted provider/contract revisions and consumer parity receipts. Keep unresolved conditional choices and empirical bounds visible.",
+    "workstream_4": "Assess the named real-data applicability/identification decisions and remaining method requirements; reuse existing implementations. Return a versioned acceptance, conditional acceptance or held decision bound to protocol/input/output hashes.",
+    "receiving_integrator": "Reconcile current main and relevant PRs, preserve historical failures, integrate owning-track preparation evidence, and update shared registers once. Do not close TRACK-25-PR-2/3 empirical/publication gates from preparation alone."
+  },
+  "studies": [
+    {
+      "study_id": "01",
+      "title": "Measurement atlas",
+      "protocol_path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-protocol.md",
+      "status": "manuscript_preparation_ready_full_snapshot_held",
+      "source_owner_tracks": [
+        "TRACK-07",
+        "TRACK-09",
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "method_owner_tracks": [
+        "TRACK-11",
+        "TRACK-25"
+      ],
+      "source_requirements": [
+        "Exact admitted HPF76 and PHC19 archives and original terms snapshots",
+        "Locked ABS/ADII inputs and approved intake/readback receipts",
+        "Fixed ASGS2021 frames and independent source-cell/denominator review"
+      ],
+      "method_requirements": [
+        "Apply accepted M1-M4 without protocol changes",
+        "Independently review full snapshot and retained denominator residual",
+        "Preserve zero compatible local digital-health pairs as unavailable association"
+      ],
+      "existing_method_evidence": [
+        "conductor/verification/track-25-20261226/pr1-protocol-decision.json",
+        "conductor/verification/public-replay-20261226/README.md",
+        "conductor/verification/track25-observation-selection-20261227/README.md",
+        "conductor/verification/track25-count-layouts-20261228/README.md"
+      ],
+      "expected_outputs": [
+        "M1 fixed-frame paired coverage and missingness",
+        "M2 direct-national-reference area contrasts",
+        "M3 native deprivation context and paired sensitivity",
+        "M4 label-collision/rejection diagnostic",
+        "Source/support, denominator, suppression and provenance appendix"
+      ],
+      "noncausal_fallback": "Accepted standalone M3/M4 replay scope only, clearly historical; no replacement of full snapshot.",
+      "protocol_sha256": "d3ca02b57361d2eeb7a8cb4bdfe40f8138d10693c1ae49c0fb6ea4e4e969a100",
+      "real_data_execution_authorised_by_this_handoff": false,
+      "scientific_admission": false,
+      "publication_authorised": false,
+      "output_location": "Outside Git and routine CI artifacts; return accepted receipts and permitted summaries only.",
+      "governance_requirements": [
+        "Source-specific rights and attribution",
+        "Statistical disclosure across full output family",
+        "Institutional ethics/governance assessment",
+        "CARE and affected-community decisions where applicable",
+        "Scientific review of actual outputs",
+        "Separate publication authority"
+      ],
+      "evidence_sha256": {
+        "conductor/verification/track-25-20261226/pr1-protocol-decision.json": "7c6282d65472444f27ed8f5d0f82077a4c97f396f726421fc1fc56ed9701bf00",
+        "conductor/verification/public-replay-20261226/README.md": "7aaca0baca89b1a4230e7886e74ff944eb4db5288f2b79c352bfb19a5d6b53d2",
+        "conductor/verification/track25-observation-selection-20261227/README.md": "d20bf22b12b96df560aa82b49e7ba3d6533aef33b89a73783c9b94908224cd88",
+        "conductor/verification/track25-count-layouts-20261228/README.md": "60050ab0d2a57dd59a8640dbf723cf4af46b900df90757d35da968154ff1eec9"
+      }
+    },
+    {
+      "study_id": "02",
+      "title": "Joint digital and physical barriers",
+      "protocol_path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-02.md",
+      "status": "reporting_preparation_ready_joint_support_held",
+      "source_owner_tracks": [
+        "TRACK-07",
+        "TRACK-09",
+        "TRACK-13",
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "method_owner_tracks": [
+        "TRACK-11",
+        "TRACK-23"
+      ],
+      "source_requirements": [
+        "Verified 2024 LGA digital boundary/provider keys and exact regional containment",
+        "Dated GP operating/availability calendars, origin populations and independently validated journeys",
+        "Separate Access/Affordability/Ability scores on locked national reference support"
+      ],
+      "method_requirements": [
+        "Review real support against existing classification rules",
+        "Preserve conservative non-sharp upper bounds and missing weight refusals",
+        "Determine whether survey design uncertainty is supported; no binomial precision from area counts"
+      ],
+      "existing_method_evidence": [
+        "conductor/verification/track25-portfolio/README.md",
+        "docs/study02-feasibility.md"
+      ],
+      "expected_outputs": [
+        "Fixed-frame eligibility and resident-month coverage",
+        "Four barrier cells with paired denominators",
+        "Full-frame bounds and weighted counterparts where permitted",
+        "Seven definitions on common and available pairs separately"
+      ],
+      "noncausal_fallback": "Support/missingness inventory; no joint prevalence when compatible pairs are unavailable.",
+      "protocol_sha256": "897f17c0f89cd20244aa876100047024478004d9cb917b346ad3fec777a0bc53",
+      "real_data_execution_authorised_by_this_handoff": false,
+      "scientific_admission": false,
+      "publication_authorised": false,
+      "output_location": "Outside Git and routine CI artifacts; return accepted receipts and permitted summaries only.",
+      "governance_requirements": [
+        "Source-specific rights and attribution",
+        "Statistical disclosure across full output family",
+        "Institutional ethics/governance assessment",
+        "CARE and affected-community decisions where applicable",
+        "Scientific review of actual outputs",
+        "Separate publication authority"
+      ],
+      "evidence_sha256": {
+        "conductor/verification/track25-portfolio/README.md": "b35865c43ff98c199ec502b000fb2bc6443018d001397414ea033f9559c64b44",
+        "docs/study02-feasibility.md": "0c8555050e835525e32f44d13476cd3012a90689a4d80f12ff549978e074f601"
+      }
+    },
+    {
+      "study_id": "03",
+      "title": "Investment thresholds and information",
+      "protocol_path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-03.md",
+      "status": "scenario_reporting_ready_empirical_economics_held",
+      "source_owner_tracks": [
+        "TRACK-11",
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "method_owner_tracks": [
+        "TRACK-11",
+        "TRACK-17",
+        "TRACK-20",
+        "TRACK-23"
+      ],
+      "source_requirements": [
+        "Eligible project/comparison, resources, price basis, follow-up and health consequences",
+        "Accepted joint uncertainty and costed sampling design with delay and implementation model"
+      ],
+      "method_requirements": [
+        "Independent identification/economic admission before empirical values",
+        "Resolve conditional action/tie fidelity via provider owner; compare choices as well as aggregate values",
+        "Qualify EVSI update, delayed comparison and raw versus reported information quantities"
+      ],
+      "existing_method_evidence": [
+        "conductor/verification/track25-portfolio/README.md",
+        "docs/study03-thresholds.md",
+        "conductor/protocols/track-11-conditional-economics-20261220.json"
+      ],
+      "expected_outputs": [
+        "Assumption and resource/transfer tables",
+        "Capital threshold, current action and regret",
+        "Decision-specific EVPPI without summing overlapping values",
+        "EVSI, delay and net sampling benefit only when separately admitted"
+      ],
+      "noncausal_fallback": "Explicit hypothetical threshold arithmetic; empirical EVSI and net sampling benefit remain unavailable.",
+      "protocol_sha256": "8c35c54d7637c4f752059aed55e6a0ddaff78869335c2b0cdde6e082e0286ea9",
+      "real_data_execution_authorised_by_this_handoff": false,
+      "scientific_admission": false,
+      "publication_authorised": false,
+      "output_location": "Outside Git and routine CI artifacts; return accepted receipts and permitted summaries only.",
+      "governance_requirements": [
+        "Source-specific rights and attribution",
+        "Statistical disclosure across full output family",
+        "Institutional ethics/governance assessment",
+        "CARE and affected-community decisions where applicable",
+        "Scientific review of actual outputs",
+        "Separate publication authority"
+      ],
+      "evidence_sha256": {
+        "conductor/verification/track25-portfolio/README.md": "b35865c43ff98c199ec502b000fb2bc6443018d001397414ea033f9559c64b44",
+        "docs/study03-thresholds.md": "2614dccc5f76c2e15db3d497f15eaabb4d0b30bafdd60437d7de50700da97743",
+        "conductor/protocols/track-11-conditional-economics-20261220.json": "2b52cd0df72f00a96e1f16438ed7132a02f2acf1e24b52d3f00a5b5106e3b14c"
+      }
+    },
+    {
+      "study_id": "04",
+      "title": "Nonlinear prediction reproducibility",
+      "protocol_path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-04.md",
+      "status": "reporting_and_synthetic_method_ready_real_panel_held",
+      "source_owner_tracks": [
+        "TRACK-07",
+        "TRACK-09",
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "method_owner_tracks": [
+        "TRACK-11",
+        "TRACK-17",
+        "TRACK-23"
+      ],
+      "source_requirements": [
+        "Four compatible financial years of native SA3 Access and HPF76 outcomes",
+        "Accepted Study01 M3 context, geographic/year linkage and independent data checks"
+      ],
+      "method_requirements": [
+        "Review applicability of existing grouped training and outer holdouts to real panel",
+        "Preserve failed fits, range exclusions and exact selection rules",
+        "No replacement fitter; synthetic qualification already received"
+      ],
+      "existing_method_evidence": [
+        "conductor/verification/track23-study04-20261228/README.md",
+        "docs/grouped-hinges.md",
+        "docs/outer-holdouts.md",
+        "docs/mars-prediction.md"
+      ],
+      "expected_outputs": [
+        "Panel eligibility by period/jurisdiction",
+        "Candidate fits and exclusions",
+        "Paired held-out MAE and squared-error sensitivity",
+        "Range violations and knot/sign stability"
+      ],
+      "noncausal_fallback": "Panel feasibility or null prediction result; no causal threshold or individual risk claim.",
+      "protocol_sha256": "3f39261c00466b4670703a346f53b4d78a443e4fb6d841c2b4c2f59c9b5b51c0",
+      "real_data_execution_authorised_by_this_handoff": false,
+      "scientific_admission": false,
+      "publication_authorised": false,
+      "output_location": "Outside Git and routine CI artifacts; return accepted receipts and permitted summaries only.",
+      "governance_requirements": [
+        "Source-specific rights and attribution",
+        "Statistical disclosure across full output family",
+        "Institutional ethics/governance assessment",
+        "CARE and affected-community decisions where applicable",
+        "Scientific review of actual outputs",
+        "Separate publication authority"
+      ],
+      "evidence_sha256": {
+        "conductor/verification/track23-study04-20261228/README.md": "1ea875526e69498ba8619c54668e96d0c536ba049e7f0de9af8c5f0d85fef72a",
+        "docs/grouped-hinges.md": "5f10b9ad183c20128abed261e535342fa90b9a37393e5815f06a2b561f217012",
+        "docs/outer-holdouts.md": "fdf381bcc8b8d22669fc04b83b24dca8701168a20dc273fe97dd11db254ee8c2",
+        "docs/mars-prediction.md": "4bcc6c2978be37a051e9966c5c47cd7438ce292d1838733979f4a10272efa267"
+      }
+    },
+    {
+      "study_id": "05",
+      "title": "Jasper service continuity",
+      "protocol_path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-05.md",
+      "status": "scenario_reporting_ready_event_frame_held",
+      "source_owner_tracks": [
+        "TRACK-08",
+        "TRACK-12",
+        "TRACK-13",
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "method_owner_tracks": [
+        "TRACK-19",
+        "TRACK-23"
+      ],
+      "source_requirements": [
+        "Matched operator, power, backhaul, road and clinical-endpoint intervals with clock basis",
+        "Eligible at-risk origin-service pairs, observation coverage and restoration uncertainty"
+      ],
+      "method_requirements": [
+        "Verify frame and interval union/intersection invariants on admitted inputs",
+        "Qualify failure-domain/topology assumptions before empirical scenario interpretation",
+        "Keep modelled counterfactual configurations separate from observations"
+      ],
+      "existing_method_evidence": [
+        "conductor/verification/track-12-outage-validation-20261221/README.md",
+        "conductor/verification/track-19-20261222/pr3-kairos-populate-fnq-twin.json"
+      ],
+      "expected_outputs": [
+        "Evidence and timing coverage matrix",
+        "Unavailable remote minutes per pair and bounds",
+        "Matched backup-minus-baseline interval",
+        "Joint remote/road failure fraction and scenario sensitivities"
+      ],
+      "noncausal_fallback": "Evidence inventory plus explicitly hypothetical scenarios; no inferred customer totals, person-hours or storm-attributed health effects.",
+      "protocol_sha256": "0dd11001e6f3a83d6c9fed7bda63da66c8e99fc7b26b57caa22f46695ef409d2",
+      "real_data_execution_authorised_by_this_handoff": false,
+      "scientific_admission": false,
+      "publication_authorised": false,
+      "output_location": "Outside Git and routine CI artifacts; return accepted receipts and permitted summaries only.",
+      "governance_requirements": [
+        "Source-specific rights and attribution",
+        "Statistical disclosure across full output family",
+        "Institutional ethics/governance assessment",
+        "CARE and affected-community decisions where applicable",
+        "Scientific review of actual outputs",
+        "Separate publication authority"
+      ],
+      "evidence_sha256": {
+        "conductor/verification/track-12-outage-validation-20261221/README.md": "a71812aef65dd814baf4aebcfac19973942eb8572e82f64d7f092901c283651e",
+        "conductor/verification/track-19-20261222/pr3-kairos-populate-fnq-twin.json": "163657130efb7b2345cf37aff375ef6c38a1025b53f84e504493ad88efe0012b"
+      }
+    },
+    {
+      "study_id": "06",
+      "title": "3G closure and billed activity",
+      "protocol_path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-06.md",
+      "status": "design_and_reporting_ready_real_comparison_held",
+      "source_owner_tracks": [
+        "TRACK-07",
+        "TRACK-08",
+        "TRACK-09",
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "method_owner_tracks": [
+        "TRACK-11",
+        "TRACK-17",
+        "TRACK-23"
+      ],
+      "source_requirements": [
+        "Resident-based pre-closure dependence and independent local anticipation/completion dates",
+        "Compatible residence/service-month SA3 video and phone counts, item concordance and midpoint populations",
+        "Independent assignment/failure components and spillover evidence"
+      ],
+      "method_requirements": [
+        "Review timing, positivity, comparison and independent component support",
+        "Retain five-month contrast as descriptive because seasonality is unresolved",
+        "Require separately accepted causal design and logical outcome bounds for any extension"
+      ],
+      "existing_method_evidence": [
+        "conductor/verification/track23-shutdown-20261228/README.md",
+        "docs/shutdown-frame.md",
+        "docs/shutdown-dose.md",
+        "conductor/protocols/track-11-conditional-sap-20261220.json"
+      ],
+      "expected_outputs": [
+        "Eligibility, timing and denominator flow",
+        "Group and component counts separately by outcome",
+        "Five-month descriptive change contrast where eligible",
+        "Fixed-cut neighbour sensitivity and explicit withheld comparisons"
+      ],
+      "noncausal_fallback": "Design-eligibility/coverage report; no shutdown effect from announcements or state processing-month series.",
+      "protocol_sha256": "cdc650664d5c65b218eaf1004183b2dc7cf457a24748d700d17a43fdd6ffa7a9",
+      "real_data_execution_authorised_by_this_handoff": false,
+      "scientific_admission": false,
+      "publication_authorised": false,
+      "output_location": "Outside Git and routine CI artifacts; return accepted receipts and permitted summaries only.",
+      "governance_requirements": [
+        "Source-specific rights and attribution",
+        "Statistical disclosure across full output family",
+        "Institutional ethics/governance assessment",
+        "CARE and affected-community decisions where applicable",
+        "Scientific review of actual outputs",
+        "Separate publication authority"
+      ],
+      "evidence_sha256": {
+        "conductor/verification/track23-shutdown-20261228/README.md": "58647d591a690794d733a321f657f90568fc7de510a1e13d5397b243a7d69be6",
+        "docs/shutdown-frame.md": "c004efb9f92855727cbe82b99870937a00b4e14ccf789e57ecd4e4cc915bb4d1",
+        "docs/shutdown-dose.md": "c999c9bfd5eba8d33b88fb8e35c60b3827d36955e7b1560a0824c776ef8756b0",
+        "conductor/protocols/track-11-conditional-sap-20261220.json": "c15b78d339a0aa2781fbb2f0a8d11d414b17b57e6807f0ceaa1df94c48b6e60a"
+      }
+    },
+    {
+      "study_id": "07",
+      "title": "Distributional value",
+      "protocol_path": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/portfolio/study-07.md",
+      "status": "reporting_preparation_ready_effects_economics_and_preferences_held",
+      "source_owner_tracks": [
+        "TRACK-11",
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "method_owner_tracks": [
+        "TRACK-11",
+        "TRACK-17",
+        "TRACK-20",
+        "TRACK-23"
+      ],
+      "source_requirements": [
+        "Accepted subgroup health/effects and utility mapping on compatible population support",
+        "Resources/prices, horizon, joint uncertainty and justified opportunity-cost/displacement inputs"
+      ],
+      "method_requirements": [
+        "Accept causal/economic applicability separately",
+        "Verify total-resource and population-weighted health accounting identities",
+        "Keep Atkinson choices as sensitivity assumptions unless legitimately approved",
+        "Withhold QALYs without mapping and equivalent health for nonpositive health inputs"
+      ],
+      "existing_method_evidence": [
+        "conductor/protocols/track-11-conditional-economics-20261220.json",
+        "conductor/verification/track-17-20261222/pr2-voiage-decision-analytics.json"
+      ],
+      "expected_outputs": [
+        "Group-support and resource/transfer tables",
+        "Paired total monetary net benefit",
+        "Health-budget displacement and group health changes",
+        "Preference-sensitive distributions, losses and rank reversals"
+      ],
+      "noncausal_fallback": "Conditional accounting and hypothetical preference sensitivity; no empirical QALYs, ICERs or equity weights.",
+      "protocol_sha256": "e273620c3edcc1e8bd68e3c6200260f6f750c967327c114a71159b1d01eea45b",
+      "real_data_execution_authorised_by_this_handoff": false,
+      "scientific_admission": false,
+      "publication_authorised": false,
+      "output_location": "Outside Git and routine CI artifacts; return accepted receipts and permitted summaries only.",
+      "governance_requirements": [
+        "Source-specific rights and attribution",
+        "Statistical disclosure across full output family",
+        "Institutional ethics/governance assessment",
+        "CARE and affected-community decisions where applicable",
+        "Scientific review of actual outputs",
+        "Separate publication authority"
+      ],
+      "evidence_sha256": {
+        "conductor/protocols/track-11-conditional-economics-20261220.json": "2b52cd0df72f00a96e1f16438ed7132a02f2acf1e24b52d3f00a5b5106e3b14c",
+        "conductor/verification/track-17-20261222/pr2-voiage-decision-analytics.json": "14c9bc018baea5328e978c59967bc566a181d35930e4b85bfd5f75f6904da723"
+      }
+    }
+  ]
+}

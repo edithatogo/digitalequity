@@ -4,7 +4,7 @@
   "type": "refactor",
   "status": "in_progress",
   "created_at": "2026-12-23",
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "description": "Two-stage upstream cutover into owning repositories and shared packages, including external jordandeklerk/moderndid and the canonical generic publication package within Digital Equity. Existing capabilities are retired only after received exact revisions, native/typed parity and independent review.",
   "repositories": [
     "."

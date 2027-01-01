@@ -1,0 +1,261 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Track 20 MARS prediction receiving
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/track20-mars-prediction.yml'
+      - 'frontier/grouped_hinges.py'
+      - 'frontier/outer_holdouts.py'
+      - 'frontier/mars_prediction.py'
+      - 'frontier/mars-prediction.schema.json'
+      - 'frontier/provider_ipc.py'
+      - 'frontier/quasi_experimental_frontier.py'
+      - 'tests/test_track20_mars_prediction.py'
+      - 'tests/verify_track20_mars_prediction.py'
+      - 'tests/verify_track20_innovate_consumer.py'
+      - 'requirements-outcomes.txt'
+      - 'tools/verify_python_wheels.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mars-prediction:
+    if: github.repository == 'edithatogo/digitalequity' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    env:
+      MARS_CONSUMER_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      RUSTUP_TOOLCHAIN: '1.100.1'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - name: Start fresh scoped prediction evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mars_evidence="$RUNNER_TEMP/track20-mars-prediction-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$mars_evidence"
+          printf 'MARS_EVIDENCE=%s\n' "$mars_evidence" >> "$GITHUB_ENV"
+          printf 'qualification not yet complete\n' > "$mars_evidence/started.txt"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/mars
+          ref: 53c8a6aa0655a2a5410e9e343a621964efd5737a
+          path: .provider-mars
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the selected consumer Python patch
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+        with:
+          version: '0.14.0'
+          enable-cache: false
+      - name: Install existing locked consumer and provider IPC wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_innovate_consumer.py --wheel-pins > "$MARS_EVIDENCE/consumer-wheels.txt"
+          python -m pip install --only-binary=:all: --require-hashes -r "$MARS_EVIDENCE/consumer-wheels.txt" \
+            > "$MARS_EVIDENCE/consumer-install.stdout.log" 2> "$MARS_EVIDENCE/consumer-install.stderr.log"
+          python -m pip check 2>&1 | tee "$MARS_EVIDENCE/consumer-pip-check.log"
+          awk '/^pyarrow==/ { copy=1 } copy { print; if (!/\\$/) exit }' requirements-outcomes.txt > "$MARS_EVIDENCE/arrow-wheels.txt"
+          test -s "$MARS_EVIDENCE/arrow-wheels.txt"
+      - name: Build and normally install the received MARS package
+        working-directory: .provider-mars
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 53c8a6aa0655a2a5410e9e343a621964efd5737a
+          test "$(git rev-parse 'HEAD^{tree}')" = 391f9fe7aac74f97d208bff7081baebe651f2702
+          echo '4c6d1845107564c13414cf78b509cd499e414ba3acd42982c23ff4cbb9beeedc  uv.lock' | sha256sum -c -
+          echo 'e51df0ffc5f3432c653ccfcb1954d08bbb37a9e3ffa258f76f5497e1859fc4dc  rust-runtime/Cargo.lock' | sha256sum -c -
+          rustup toolchain install 1.100.1 --profile minimal 2>&1 | tee "$MARS_EVIDENCE/rust-install.log"
+          rustc --version --verbose > "$MARS_EVIDENCE/rust-version.txt"
+          uv --version > "$MARS_EVIDENCE/uv-version.txt"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/track20-mars-build-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          uv sync --locked --no-dev --no-editable --python 3.14.10 \
+            > "$MARS_EVIDENCE/provider-build.stdout.log" 2> "$MARS_EVIDENCE/provider-build.stderr.log"
+          .venv/bin/python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 14, 10))'
+          uv pip install --python .venv/bin/python --no-deps --only-binary=:all: --require-hashes -r "$MARS_EVIDENCE/arrow-wheels.txt" \
+            > "$MARS_EVIDENCE/provider-arrow.stdout.log" 2> "$MARS_EVIDENCE/provider-arrow.stderr.log"
+          uv pip check --python .venv/bin/python 2>&1 | tee "$MARS_EVIDENCE/provider-pip-check.log"
+          git diff --exit-code
+      - name: Retain installed native source and build identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          .provider-mars/.venv/bin/python -I -B - <<'PY'
+          import base64, csv, hashlib, importlib.metadata as metadata, io, json, os, shutil, subprocess, sys
+          from pathlib import Path
+          import pymars_runtime
+          evidence = Path(os.environ['MARS_EVIDENCE'])
+          provider = Path('.provider-mars').resolve()
+          def git(*args):
+              return subprocess.check_output(['git', *args], cwd=provider, text=True).strip()
+          assert sys.version_info[:3] == (3, 14, 10)
+          assert git('rev-parse', 'HEAD') == '53c8a6aa0655a2a5410e9e343a621964efd5737a'
+          assert git('rev-parse', 'HEAD^{tree}') == '391f9fe7aac74f97d208bff7081baebe651f2702'
+          assert not git('status', '--porcelain=v1', '--untracked-files=all')
+          versions = {name: metadata.version(name) for name in ('mars-earth', 'numpy', 'scikit-learn', 'pyarrow')}
+          assert versions == {'mars-earth': '1.0.4', 'numpy': '2.4.4', 'scikit-learn': '1.8.0', 'pyarrow': '27.0.0'}
+          assert (evidence / 'rust-version.txt').read_text().startswith('rustc 1.100.1 ')
+          assert (evidence / 'uv-version.txt').read_text().startswith('uv 0.14.0')
+          assert pymars_runtime._IS_COMPILED and pymars_runtime._native is not None
+          library = Path(pymars_runtime._native.__file__).resolve(strict=True)
+          assert library.is_relative_to((provider / '.venv').resolve()) and library.suffix == '.so'
+          distribution = metadata.distribution('mars-earth')
+          package_root = Path(distribution.locate_file('')).resolve()
+          direct = json.loads(distribution.read_text('direct_url.json'))
+          assert direct['url'] == provider.as_uri() and not direct.get('dir_info', {}).get('editable', False)
+          source_sha256 = {}
+          for item in distribution.files:
+              name = str(item)
+              if item.parts[0] in ('pymars', 'pymars_runtime') and item.suffix == '.py':
+                  original, installed = provider / name, Path(distribution.locate_file(item))
+                  assert original.is_file() and installed.read_bytes() == original.read_bytes(), name
+                  source_sha256[name] = hashlib.sha256(installed.read_bytes()).hexdigest()
+          assert {'pymars_runtime/__init__.py', 'pymars/_model_spec.py'} <= source_sha256.keys()
+          digest = hashlib.sha256(library.read_bytes()).hexdigest()
+          records = list(csv.reader(io.StringIO(distribution.read_text('RECORD'))))
+          row, = [r for r in records if r[0] == library.relative_to(package_root).as_posix()]
+          assert row[1] == 'sha256=' + base64.urlsafe_b64encode(bytes.fromhex(digest)).decode().rstrip('=')
+          assert int(row[2]) == library.stat().st_size
+          retained = evidence / 'installed-provider'
+          retained.mkdir()
+          shutil.copyfile(library, retained / library.name)
+          for name in ('METADATA', 'WHEEL', 'RECORD', 'direct_url.json'):
+              item, = [item for item in distribution.files if str(item).endswith('.dist-info/' + name)]
+              shutil.copyfile(distribution.locate_file(item), retained / name)
+          identity = {'schema_version': 1, 'provider_revision': git('rev-parse', 'HEAD'),
+              'provider_tree': git('rev-parse', 'HEAD^{tree}'), 'python': sys.version.split()[0],
+              'package_versions': versions, 'native_library_sha256': digest,
+              'native_library_name': library.name, 'native_library_relative_path': str(library.relative_to(provider)),
+              'installed_source_sha256': source_sha256,
+              'direct_url': direct, 'native_record': row, 'provider_source_clean': True,
+              'provider_locks': {name: hashlib.sha256((provider / name).read_bytes()).hexdigest()
+                  for name in ('uv.lock', 'rust-runtime/Cargo.lock')},
+              'build_logs_sha256': {name: hashlib.sha256((evidence / name).read_bytes()).hexdigest()
+                  for name in ('provider-build.stdout.log', 'provider-build.stderr.log', 'rust-version.txt', 'uv-version.txt')}}
+          assert identity['provider_locks'] == {'uv.lock': '4c6d1845107564c13414cf78b509cd499e414ba3acd42982c23ff4cbb9beeedc',
+              'rust-runtime/Cargo.lock': 'e51df0ffc5f3432c653ccfcb1954d08bbb37a9e3ffa258f76f5497e1859fc4dc'}
+          (evidence / 'native-build-identity.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write('MARS_PROVIDER_BINARY_SHA256=' + digest + '\n')
+          PY
+      - name: Qualify selected portable prediction through the application
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$MARS_CONSUMER_REVISION"
+          git rev-parse HEAD 'HEAD^{tree}' > "$MARS_EVIDENCE/consumer-source.txt"
+          git status --porcelain=v1 --untracked-files=all > "$MARS_EVIDENCE/consumer-status-before.txt"
+          python -I -B tests/test_track20_mars_prediction.py 2>&1 | tee "$MARS_EVIDENCE/prediction-unit.log"
+          python -I -B tests/verify_track20_mars_prediction.py \
+            --provider-root .provider-mars \
+            --provider-python .provider-mars/.venv/bin/python \
+            --provider-binary-sha256 "$MARS_PROVIDER_BINARY_SHA256" \
+            --output-dir "$MARS_EVIDENCE/prediction" \
+            > "$MARS_EVIDENCE/qualification.stdout.log" 2> "$MARS_EVIDENCE/qualification.stderr.log"
+          git diff HEAD --exit-code
+          git -C .provider-mars diff HEAD --exit-code
+          git status --porcelain=v1 --untracked-files=all > "$MARS_EVIDENCE/consumer-status-after.txt"
+      - name: Bind the successful receipt to this candidate and native build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import hashlib, json, math, os, subprocess
+          from pathlib import Path
+          evidence = Path(os.environ['MARS_EVIDENCE'])
+          receipt_path = evidence / 'prediction/receipt.json'
+          receipt = json.loads(receipt_path.read_bytes())
+          build = json.loads((evidence / 'native-build-identity.json').read_bytes())
+          assert receipt['schema_version'] == 'track20.mars.selected_prediction.v1'
+          assert receipt['status'] == 'passed'
+          assert receipt['scope'] == 'selected_grouped_portable_prediction_validation'
+          assert receipt['consumer_revision'] == os.environ['MARS_CONSUMER_REVISION']
+          assert receipt['consumer_tree'] == subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
+          assert receipt['provider_revision'] == build['provider_revision'] == '53c8a6aa0655a2a5410e9e343a621964efd5737a'
+          assert receipt['provider_tree'] == build['provider_tree'] == '391f9fe7aac74f97d208bff7081baebe651f2702'
+          assert receipt['native_library_sha256'] == build['native_library_sha256'] == os.environ['MARS_PROVIDER_BINARY_SHA256']
+          library = (Path('.provider-mars') / build['native_library_relative_path']).resolve(strict=True)
+          assert library.is_relative_to(Path('.provider-mars/.venv').resolve())
+          assert hashlib.sha256(library.read_bytes()).hexdigest() == receipt['native_library_sha256']
+          assert hashlib.sha256((evidence / 'installed-provider' / build['native_library_name']).read_bytes()).hexdigest() == receipt['native_library_sha256']
+          for name, expected in {'fixed_controls': 3, 'compiled_fit_calls': 0,
+                  'application_export_checks': 25, 'native_prediction_calls': 28,
+                  'independently_decoded_messages': 56}.items():
+              assert type(receipt[name]) is int and receipt[name] == expected, name
+          assert len(receipt['refusals']) == 4
+          assert receipt['independently_decoded_refusal_messages'] == 1
+          assert math.isfinite(receipt['max_abs_error']) and 0 <= receipt['max_abs_error'] <= 1e-9
+          assert receipt['public_promotion_hold'] is True
+          assert receipt['scientific_acceptance'] is False and receipt['publication_authorised'] is False
+          assert receipt['production_implementations_retired'] == []
+          assert set(receipt['source_sha256']) == {'frontier/grouped_hinges.py', 'frontier/outer_holdouts.py',
+              'frontier/mars_prediction.py', 'frontier/mars-prediction.schema.json',
+              'frontier/provider_ipc.py', 'frontier/quasi_experimental_frontier.py',
+              'tests/test_track20_mars_prediction.py', 'tests/verify_track20_mars_prediction.py',
+              'docs/mars-prediction.md'}
+          for name, digest in receipt['source_sha256'].items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == digest, name
+          before = (evidence / 'consumer-status-before.txt').read_text()
+          after = (evidence / 'consumer-status-after.txt').read_text()
+          assert before == after and set(after.splitlines()) <= {'?? .provider-mars/'}
+          binding = {'schema_version': 1, 'consumer_revision': receipt['consumer_revision'],
+              'consumer_tree': receipt['consumer_tree'], 'provider_revision': receipt['provider_revision'],
+              'receipt_sha256': hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
+              'native_build_identity_sha256': hashlib.sha256((evidence / 'native-build-identity.json').read_bytes()).hexdigest(),
+              'consumer_tracked_source_clean': True, 'consumer_status': after,
+              'received': False, 'scientific_acceptance': False, 'publication_authorised': False,
+              'production_implementations_retired': []}
+          (evidence / 'candidate-receipt-binding.json').write_text(json.dumps(binding, indent=2) + '\n')
+          PY
+      - name: Index completed and partial prediction evidence
+        if: always()
+        shell: bash
+        env:
+          PREDICTION_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['MARS_EVIDENCE'])
+          files = {}
+          for path in sorted(root.rglob('*')):
+              if path.is_file():
+                  assert not path.is_symlink()
+                  raw = path.read_bytes()
+                  files[str(path.relative_to(root))] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+          record = {'schema_version': 'track20.mars.prediction.hosted-artifacts.v1',
+              'files': files, 'consumer_revision': os.environ['MARS_CONSUMER_REVISION'],
+              'provider_revision': '53c8a6aa0655a2a5410e9e343a621964efd5737a',
+              'job_status_before_archive': os.environ['PREDICTION_JOB_STATUS'],
+              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'scientific_acceptance': False, 'publication_authorised': False}
+          with (root / 'artifact-index.json').open('x') as output:
+              json.dump(record, output, indent=2)
+              output.write('\n')
+          PY
+      - name: Retain successful and failed prediction evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: track20-mars-prediction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.MARS_EVIDENCE }}
+          if-no-files-found: error
+          retention-days: 14

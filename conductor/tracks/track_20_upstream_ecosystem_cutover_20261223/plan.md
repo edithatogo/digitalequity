@@ -198,6 +198,17 @@ passing interop parity receipt verified).
     bounded exchange does not narrow unbounded local inputs or retire
     the production allocator; the [receiving receipt](../../verification/track20-receiving-reconciliation-20261230/protected-receiving-9832498.json)
     keeps that Stage B decision open.
+  - [x] Qualify explicit bounded Populate allocation through the existing
+    population and cascade API and CLI. [PR #347](https://github.com/edithatogo/digitalequity/pull/347)
+    received the reviewed candidate at
+    `6d69fdae9622aa98f4fb7429f1e29de0d259c1d2`, after the fresh hosted run,
+    three independent reviews and eleven protected checks passed. Ten
+    application scenarios, seven edges, 29 calls, 58 decodes, 25 refusals
+    and four actual CLI success/refusal cases passed. The original Decimal
+    failure is retained; the correction preserves the 4,300-digit guard.
+    Protected status and publication holds reach every result and both
+    valuation exports refuse held output. The default wider local policy
+    and exact IPF fitter remain; no implementation is retired.
   - [x] Compare all eight [event gates](../../../docs/household-occupancy.md)
     and the unpriced quantities of
     the frozen household examples with native Kairos dispatch and
@@ -242,6 +253,14 @@ passing interop parity receipt verified).
     receipts, empirical holds and distinct fitting policies. Five Python
     synthetic fits remain separate from compiled native fitting, for
     which this receiving evidence records zero fits.
+  - [~] Qualify the explicit received MARS prediction option through
+    `grouped_hinges.export` and `outer_holdouts.compare`. Require whole-model
+    matrix execution, exact provider/build identities, independent decoding,
+    closed manifest validation and numerical comparison with the independent
+    rational controls. Retain local fitting, CV, model selection and reported
+    predictions. Require the scoped native workflow, three independent
+    reviews and ordinary protected receiving before claiming this bounded
+    application capability; it does not retire the wider local predictor.
   Compare the
   [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with
   exact enumerations

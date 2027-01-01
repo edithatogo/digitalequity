@@ -70,7 +70,7 @@ jobs:
           retention-days: 14
 
   rust-advisory:
-    uses: edithatogo/repository-standards/.github/workflows/rust-audit.yml@28404ad0200f1b4e63cb715347c0c9a5f5d3068e
+    uses: edithatogo/repository-standards/.github/workflows/rust-audit.yml@9125e9978a8018053d877f8a1169e12c0a61bb23
     with:
       workspace-directory: .
       rust-version: '1.100.1'
@@ -93,7 +93,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
         with:
           repository: edithatogo/repository-standards
-          ref: 28404ad0200f1b4e63cb715347c0c9a5f5d3068e
+          ref: 9125e9978a8018053d877f8a1169e12c0a61bb23
           path: standards
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6

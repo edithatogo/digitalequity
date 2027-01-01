@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-POPULATE-APPLICATION-RECEIVED-20261231-V1",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 347,
+  "reviewed_revision": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+  "reviewed_tree": "01c3396f427980d0615f4f335daea3b3b28a23fe",
+  "reviewed_base": "3966256b1d2a0f342e4a1da52c18cfa396e4083a",
+  "received_revision": "6d69fdae9622aa98f4fb7429f1e29de0d259c1d2",
+  "received_tree": "01c3396f427980d0615f4f335daea3b3b28a23fe",
+  "received_at": "2026-12-31T01:03:59Z",
+  "tree_equivalent": true,
+  "protected_receiving": true,
+  "ruleset": {
+    "id": 30015852,
+    "name": "Digital Equity main acceptance",
+    "target": "branch",
+    "source_type": "Repository",
+    "source": "edithatogo/digitalequity",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "refs/heads/main"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 0,
+          "dismiss_stale_reviews_on_push": false,
+          "required_reviewers": [],
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": true,
+          "require_extra_approval_for_unattributed_changes": false,
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ]
+        }
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "contracts",
+              "integration_id": 15368
+            },
+            {
+              "context": "continuation-contracts",
+              "integration_id": 15368
+            },
+            {
+              "context": "estimator",
+              "integration_id": 15368
+            },
+            {
+              "context": "source-contract",
+              "integration_id": 15368
+            },
+            {
+              "context": "rust-advisory / advisory-audit",
+              "integration_id": 15368
+            },
+            {
+              "context": "policy",
+              "integration_id": 15368
+            },
+            {
+              "context": "lock-inventory",
+              "integration_id": 15368
+            },
+            {
+              "context": "privacy",
+              "integration_id": 15368
+            },
+            {
+              "context": "coverage",
+              "integration_id": 15368
+            },
+            {
+              "context": "mutation",
+              "integration_id": 15368
+            },
+            {
+              "context": "evidence",
+              "integration_id": 15368
+            }
+          ]
+        }
+      }
+    ],
+    "node_id": "RRS_lACqUmVwb3NpdG9yec5ZPBlszgHKAWw",
+    "created_at": "2026-12-20T11:30:42.452+10:00",
+    "updated_at": "2026-12-28T19:19:51.982+10:00",
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/edithatogo/digitalequity/rulesets/30015852"
+      },
+      "html": {
+        "href": "https://github.com/edithatogo/digitalequity/rules/30015852"
+      }
+    }
+  },
+  "required_check_results": [
+    {
+      "name": "evidence",
+      "id": 163687201070,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "privacy",
+      "id": 163685633047,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "lock-inventory",
+      "id": 163685633015,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "mutation",
+      "id": 163685632880,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "coverage",
+      "id": 163685632810,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "policy",
+      "id": 163685632518,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "rust-advisory / advisory-audit",
+      "id": 163685632192,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "source-contract",
+      "id": 163685632053,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "estimator",
+      "id": 163685631682,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "continuation-contracts",
+      "id": 163685631547,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    },
+    {
+      "name": "contracts",
+      "id": 163685630905,
+      "app_id": 15368,
+      "head_sha": "bd8dac8a8e6e64d1d5b7cb3fb0e202c6156adaba",
+      "conclusion": "success"
+    }
+  ],
+  "review_threads_resolved": true,
+  "independent_panel_sha256": "84f373d2fcd2944bb880c61eed9071fc0876045b8732b5a03635608cb38ccbac",
+  "panel_review_id": 6568571510,
+  "scope": "Explicit bounded native allocation through existing population/cascade API and CLI.",
+  "upstream_revision": "e79a947f7574182fce52cc702e6162c0dcd5cd16",
+  "native_run_id": 52873831728,
+  "native_artifact_sha256": "1cfac8e68f376b3300b3a5505b842aafa1c1cff7103a67ab10abdea9fe5250dd",
+  "branch_pruning": {
+    "status": "completed",
+    "mechanism": "repository delete_branch_on_merge",
+    "branch": "track20/populate-application-receiving-20261231",
+    "matching_refs": [],
+    "direct_ref_status": 404
+  },
+  "bypass_used": false,
+  "protection_changed": false,
+  "default_route_changed": false,
+  "production_implementations_retired": [],
+  "full_stage_b_complete": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}

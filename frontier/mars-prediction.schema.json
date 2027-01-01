@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:digitalequity:mars:grouped-prediction:v1",
+  "title": "Selected synthetic grouped-model prediction request or reply",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "format",
+    "method",
+    "direction",
+    "provider_revision",
+    "provider_tree",
+    "provider_package",
+    "provider_python",
+    "model_type",
+    "model_spec_version",
+    "feature_names",
+    "quantities",
+    "medallion_layer",
+    "epistemic_class",
+    "public_promotion_hold",
+    "publication_authorised",
+    "native_library_sha256",
+    "model_sha256",
+    "metadata_sha256",
+    "data_rows",
+    "rows",
+    "payload_sha256",
+    "ipc_sha256",
+    "request_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "dhe.mars.grouped_prediction.v1"
+    },
+    "format": {
+      "const": "arrow_ipc_stream"
+    },
+    "method": {
+      "const": "earth_model_spec_1_0_prediction"
+    },
+    "direction": {
+      "enum": [
+        "request",
+        "reply"
+      ]
+    },
+    "provider_revision": {
+      "const": "53c8a6aa0655a2a5410e9e343a621964efd5737a"
+    },
+    "provider_tree": {
+      "const": "391f9fe7aac74f97d208bff7081baebe651f2702"
+    },
+    "provider_package": {
+      "const": "mars-earth==1.0.4"
+    },
+    "provider_python": {
+      "const": "3.14.10"
+    },
+    "model_type": {
+      "const": "Earth"
+    },
+    "model_spec_version": {
+      "const": "1.0"
+    },
+    "feature_names": {
+      "const": [
+        "access",
+        "context",
+        "year"
+      ]
+    },
+    "quantities": {
+      "const": {
+        "access": "synthetic_index_0_100",
+        "context": "fraction_0_1",
+        "year": "elapsed_year_index_0_3",
+        "prediction": "unspecified_synthetic_outcome",
+        "precision": "binary64"
+      }
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "publication_authorised": {
+      "const": false
+    },
+    "native_library_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "model_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "metadata_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "data_rows": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "payload_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "ipc_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "request_sha256": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "if": {
+    "properties": {
+      "direction": {
+        "const": "request"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "request_sha256": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "request_sha256": {
+        "$ref": "#/$defs/sha256"
+      }
+    }
+  }
+}
