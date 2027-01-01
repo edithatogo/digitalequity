@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "url": "https://api.datacite.org/dois/10.60836/mtsq-at22",
+  "retrieval_outcome": "successful JSON response with matching DOI",
+  "raw_response_sha256": "6cf091f7defdf94b2320f42579ce80318a062134a968f9c8f83e7faf6091b1b2",
+  "fields": {
+    "doi": "10.60836/mtsq-at22",
+    "titles": [
+      {
+        "lang": null,
+        "title": "Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index",
+        "titleType": null
+      }
+    ],
+    "creators": [
+      {
+        "name": "Thomas, Julian",
+        "nameType": "Personal",
+        "givenName": "Julian",
+        "familyName": "Thomas",
+        "affiliation": [],
+        "nameIdentifiers": []
+      },
+      {
+        "name": "McCosker, Anthony",
+        "nameType": "Personal",
+        "givenName": "Anthony",
+        "familyName": "McCosker",
+        "affiliation": [],
+        "nameIdentifiers": []
+      },
+      {
+        "name": "Parkinson, Sharon",
+        "nameType": "Personal",
+        "givenName": "Sharon",
+        "familyName": "Parkinson",
+        "affiliation": [],
+        "nameIdentifiers": []
+      },
+      {
+        "name": "et al.",
+        "nameType": null,
+        "givenName": null,
+        "familyName": null,
+        "affiliation": [],
+        "nameIdentifiers": []
+      }
+    ],
+    "publicationYear": 2025,
+    "publisher": "ARC Centre of Excellence for Automated Decision-Making and Society",
+    "dates": [
+      {
+        "date": "2025",
+        "dateType": "Issued",
+        "dateInformation": null
+      }
+    ],
+    "url": "https://apo.org.au/node/332322",
+    "rightsList": []
+  },
+  "scope": "bibliographic identity only; metadata rights list empty and not a licence decision"
+}

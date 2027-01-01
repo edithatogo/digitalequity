@@ -1,0 +1,1600 @@
+{
+  "schema_version": "1.0.0",
+  "verification_scope": "bibliographic identity, not findings or methodological quality",
+  "records": [
+    {
+      "doi_requested": "10.3389/fpubh.2023.1014302",
+      "url": "https://api.crossref.org/works/10.3389/fpubh.2023.1014302",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "3a0fdb0612bc8ccb72597eab49834dc7333cce8b8b792e4ef05df481e1b08a6c",
+      "fields": {
+        "DOI": "10.3389/fpubh.2023.1014302",
+        "title": [
+          "Equitable psychiatry, telehealth, and the COVID-19 pandemic: Analysis of national data"
+        ],
+        "author": [
+          {
+            "given": "Thomas",
+            "family": "Yeatman"
+          },
+          {
+            "given": "Joanne",
+            "family": "Enticott"
+          },
+          {
+            "given": "Vinay",
+            "family": "Lakra"
+          },
+          {
+            "given": "Graham",
+            "family": "Meadows"
+          }
+        ],
+        "container-title": [
+          "Frontiers in Public Health"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              3,
+              1
+            ]
+          ]
+        },
+        "published-print": null,
+        "published-online": {
+          "date-parts": [
+            [
+              2023,
+              3,
+              1
+            ]
+          ]
+        },
+        "volume": "11",
+        "issue": null,
+        "page": null,
+        "publisher": "Frontiers Media SA",
+        "URL": "https://doi.org/10.3389/fpubh.2023.1014302"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1177/00207640241311846",
+      "url": "https://api.crossref.org/works/10.1177/00207640241311846",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "26dda1427bf5b1a96cd72385d22c17e0d4d34b5b06a7b1c287870fa47725b871",
+      "fields": {
+        "DOI": "10.1177/00207640241311846",
+        "title": [
+          "An observational study of socioeconomic disparities in psychiatry consultation uptake in Australia, using routinely collected national data from 2015 to 2022"
+        ],
+        "author": [
+          {
+            "given": "Edward",
+            "family": "Meehan"
+          },
+          {
+            "given": "Thomas",
+            "family": "Yeatman"
+          },
+          {
+            "given": "Frances",
+            "family": "Shawyer"
+          },
+          {
+            "given": "Darren",
+            "family": "Rajit"
+          },
+          {
+            "given": "Vinay",
+            "family": "Lakra"
+          },
+          {
+            "given": "Graham",
+            "family": "Meadows"
+          },
+          {
+            "given": "Joanne",
+            "family": "Enticott"
+          }
+        ],
+        "container-title": [
+          "International Journal of Social Psychiatry"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              1,
+              18
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2025,
+              8
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2025,
+              1,
+              18
+            ]
+          ]
+        },
+        "volume": "71",
+        "issue": "5",
+        "page": "945-953",
+        "publisher": "SAGE Publications",
+        "URL": "https://doi.org/10.1177/00207640241311846"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.5694/mja2.52562",
+      "url": "https://api.crossref.org/works/10.5694/mja2.52562",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "71c5d4fce078b246a710a43c5c53f61453e03295ead1c32c72b786d0fb8247b9",
+      "fields": {
+        "DOI": "10.5694/mja2.52562",
+        "title": [
+          "Bulk‐billing rates and out‐of‐pocket costs for general practitioner services in Australia, 2022, by SA3 region: analysis of Medicare claims data"
+        ],
+        "author": [
+          {
+            "given": "Karinna",
+            "family": "Saxby"
+          },
+          {
+            "given": "Yuting",
+            "family": "Zhang"
+          }
+        ],
+        "container-title": [
+          "Medical Journal of Australia"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              17
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2025,
+              2,
+              17
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              17
+            ]
+          ]
+        },
+        "volume": "222",
+        "issue": "3",
+        "page": "144-148",
+        "publisher": "Wiley",
+        "URL": "https://doi.org/10.5694/mja2.52562"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1016/j.ijmedinf.2019.103960",
+      "url": "https://api.crossref.org/works/10.1016/j.ijmedinf.2019.103960",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "56d3b6a44228357484e557db3cd6cfd60bf3c4af9224698bd2f5f08a37e3f1d5",
+      "fields": {
+        "DOI": "10.1016/j.ijmedinf.2019.103960",
+        "title": [
+          "Determinants of access to eHealth services in regional Australia"
+        ],
+        "author": [
+          {
+            "given": "Khorshed",
+            "family": "Alam"
+          },
+          {
+            "given": "Rashidul Alam",
+            "family": "Mahumud"
+          },
+          {
+            "given": "Fariha",
+            "family": "Alam"
+          },
+          {
+            "given": "Syed Afroz",
+            "family": "Keramat"
+          },
+          {
+            "given": "Michael O.",
+            "family": "Erdiaw-Kwasie"
+          },
+          {
+            "given": "Abdur Razzaque",
+            "family": "Sarker"
+          }
+        ],
+        "container-title": [
+          "International Journal of Medical Informatics"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              11
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2019,
+              11
+            ]
+          ]
+        },
+        "published-online": null,
+        "volume": "131",
+        "issue": null,
+        "page": "103960",
+        "publisher": "Elsevier BV",
+        "URL": "https://doi.org/10.1016/j.ijmedinf.2019.103960"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.1371/journal.pmed.0040296",
+      "url": "https://api.crossref.org/works/10.1371/journal.pmed.0040296",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "a8b44a2964af132a48bd476ab8f6a145578cd52728c9fc746a10cf193e99cd1f",
+      "fields": {
+        "DOI": "10.1371/journal.pmed.0040296",
+        "title": [
+          "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) Statement: Guidelines for Reporting Observational Studies"
+        ],
+        "author": [
+          {
+            "given": "Erik",
+            "family": "von Elm"
+          },
+          {
+            "given": "Douglas G",
+            "family": "Altman"
+          },
+          {
+            "given": "Matthias",
+            "family": "Egger"
+          },
+          {
+            "given": "Stuart J",
+            "family": "Pocock"
+          },
+          {
+            "given": "Peter C",
+            "family": "Gøtzsche"
+          },
+          {
+            "given": "Jan P",
+            "family": "Vandenbroucke"
+          },
+          {
+            "name": "for the STROBE Initiative"
+          }
+        ],
+        "container-title": [
+          "PLoS Medicine"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2007,
+              10,
+              16
+            ]
+          ]
+        },
+        "published-print": null,
+        "published-online": {
+          "date-parts": [
+            [
+              2007,
+              10,
+              16
+            ]
+          ]
+        },
+        "volume": "4",
+        "issue": "10",
+        "page": "e296",
+        "publisher": "Public Library of Science (PLoS)",
+        "URL": "https://doi.org/10.1371/journal.pmed.0040296"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.1371/journal.pmed.1001885",
+      "url": "https://api.crossref.org/works/10.1371/journal.pmed.1001885",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "2009cbfda95a796f0dcdf13f2af7f2c13160bd99af2b6f6c9cd09efcf28b760e",
+      "fields": {
+        "DOI": "10.1371/journal.pmed.1001885",
+        "title": [
+          "The REporting of studies Conducted using Observational Routinely-collected health Data (RECORD) Statement"
+        ],
+        "author": [
+          {
+            "given": "Eric I.",
+            "family": "Benchimol"
+          },
+          {
+            "given": "Liam",
+            "family": "Smeeth"
+          },
+          {
+            "given": "Astrid",
+            "family": "Guttmann"
+          },
+          {
+            "given": "Katie",
+            "family": "Harron"
+          },
+          {
+            "given": "David",
+            "family": "Moher"
+          },
+          {
+            "given": "Irene",
+            "family": "Petersen"
+          },
+          {
+            "given": "Henrik T.",
+            "family": "Sørensen"
+          },
+          {
+            "given": "Erik",
+            "family": "von Elm"
+          },
+          {
+            "given": "Sinéad M.",
+            "family": "Langan"
+          },
+          {
+            "name": "RECORD Working Committee"
+          }
+        ],
+        "container-title": [
+          "PLOS Medicine"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              10,
+              6
+            ]
+          ]
+        },
+        "published-print": null,
+        "published-online": {
+          "date-parts": [
+            [
+              2015,
+              10,
+              6
+            ]
+          ]
+        },
+        "volume": "12",
+        "issue": "10",
+        "page": "e1001885",
+        "publisher": "Public Library of Science (PLoS)",
+        "URL": "https://doi.org/10.1371/journal.pmed.1001885"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.60836/mtsq-at22",
+      "url": "https://api.crossref.org/works/10.60836/mtsq-at22",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "error": "HTTP Error 404: Not Found",
+      "http_status": 404,
+      "interpretation": "Crossref404 does not imply an invalid DOI; independently verified through DataCite."
+    },
+    {
+      "doi_requested": "10.1111/ajr.70248",
+      "url": "https://api.crossref.org/works/10.1111/ajr.70248",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "1001a3736c0cd6adeb467de059727d5cc98ef53de2f74c42c55988cdd674b5d1",
+      "fields": {
+        "DOI": "10.1111/ajr.70248",
+        "title": [
+          "The Impact of Telepsychiatry on Spatial Equity of Medicare‐Reimbursed Private Psychiatric Service Utilisation Across States and Territories in Australia (2005–2023): A Time Series Analysis"
+        ],
+        "author": [
+          {
+            "given": "Luke Sy‐Cherng",
+            "family": "Woon"
+          },
+          {
+            "given": "Tarun",
+            "family": "Bastiampillai"
+          },
+          {
+            "given": "David",
+            "family": "Smith"
+          },
+          {
+            "given": "Paul A.",
+            "family": "Maguire"
+          },
+          {
+            "given": "Rebecca E.",
+            "family": "Reay"
+          },
+          {
+            "given": "Jeffrey C. L.",
+            "family": "Looi"
+          }
+        ],
+        "container-title": [
+          "Australian Journal of Rural Health"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              10
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2026,
+              10
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2026,
+              10,
+              5
+            ]
+          ]
+        },
+        "volume": "34",
+        "issue": "5",
+        "page": null,
+        "publisher": "Wiley",
+        "URL": "https://doi.org/10.1111/ajr.70248"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1016/j.healthplace.2026.103671",
+      "url": "https://api.crossref.org/works/10.1016/j.healthplace.2026.103671",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "0d620c44d392a4b560d9642505d3a451eef25eb45beeeaeb06cf3cfbb58ad08a",
+      "fields": {
+        "DOI": "10.1016/j.healthplace.2026.103671",
+        "title": [
+          "Assessing equity of access: a needs index for digital health stations in Queensland, Australia"
+        ],
+        "author": [
+          {
+            "given": "Leah",
+            "family": "Flitcroft"
+          },
+          {
+            "given": "Won Sun",
+            "family": "Chen"
+          },
+          {
+            "given": "Loredana",
+            "family": "Tirlea"
+          },
+          {
+            "given": "Denny",
+            "family": "Meyer"
+          }
+        ],
+        "container-title": [
+          "Health &amp; Place"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              5
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2026,
+              5
+            ]
+          ]
+        },
+        "published-online": null,
+        "volume": "99",
+        "issue": null,
+        "page": "103671",
+        "publisher": "Elsevier BV",
+        "URL": "https://doi.org/10.1016/j.healthplace.2026.103671"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.1016/j.jrurstud.2015.12.018",
+      "url": "https://api.crossref.org/works/10.1016/j.jrurstud.2015.12.018",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "c1c0c26cc60d303ba721746627499b733015c8a5d38f1332c464895ca9a08cfd",
+      "fields": {
+        "DOI": "10.1016/j.jrurstud.2015.12.018",
+        "title": [
+          "Digital inequalities in rural Australia: A double jeopardy of remoteness and social exclusion"
+        ],
+        "author": [
+          {
+            "given": "Sora",
+            "family": "Park"
+          }
+        ],
+        "container-title": [
+          "Journal of Rural Studies"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              8
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2017,
+              8
+            ]
+          ]
+        },
+        "published-online": null,
+        "volume": "54",
+        "issue": null,
+        "page": "399-407",
+        "publisher": "Elsevier BV",
+        "URL": "https://doi.org/10.1016/j.jrurstud.2015.12.018"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.1080/01621459.2018.1562932",
+      "url": "https://api.crossref.org/works/10.1080/01621459.2018.1562932",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "4f86bf2a2a0b87a60be17be804cf070270f345e8050fd965b525b4b18dce1a5c",
+      "fields": {
+        "DOI": "10.1080/01621459.2018.1562932",
+        "title": [
+          "Value of Information: Sensitivity Analysis and Research Design in Bayesian Evidence Synthesis"
+        ],
+        "author": [
+          {
+            "given": "Christopher",
+            "family": "Jackson"
+          },
+          {
+            "given": "Anne",
+            "family": "Presanis"
+          },
+          {
+            "given": "Stefano",
+            "family": "Conti"
+          },
+          {
+            "given": "Daniela",
+            "family": "De Angelis"
+          }
+        ],
+        "container-title": [
+          "Journal of the American Statistical Association"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              4,
+              30
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2019,
+              10,
+              2
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2019,
+              4,
+              30
+            ]
+          ]
+        },
+        "volume": "114",
+        "issue": "528",
+        "page": "1436-1449",
+        "publisher": "Informa UK Limited",
+        "URL": "https://doi.org/10.1080/01621459.2018.1562932"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.1177/0272989X211073098",
+      "url": "https://api.crossref.org/works/10.1177/0272989X211073098",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "4a52eab16b14a327224547049716603ee45962a9f21f8c2c8d82c5a88ac2e458",
+      "fields": {
+        "DOI": "10.1177/0272989x211073098",
+        "title": [
+          "Calculating Expected Value of Sample Information Adjusting for Imperfect Implementation"
+        ],
+        "author": [
+          {
+            "given": "Anna",
+            "family": "Heath"
+          }
+        ],
+        "container-title": [
+          "Medical Decision Making"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              1,
+              16
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2022,
+              7
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2022,
+              1,
+              16
+            ]
+          ]
+        },
+        "volume": "42",
+        "issue": "5",
+        "page": "626-636",
+        "publisher": "SAGE Publications",
+        "URL": "https://doi.org/10.1177/0272989x211073098"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1111/ecog.02881",
+      "url": "https://api.crossref.org/works/10.1111/ecog.02881",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "8ca66417f02861ee35279fa85a6b76d0a5ba76fad5c5ef00e46fe92fd4d09d9b",
+      "fields": {
+        "DOI": "10.1111/ecog.02881",
+        "title": [
+          "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure"
+        ],
+        "author": [
+          {
+            "given": "David R.",
+            "family": "Roberts"
+          },
+          {
+            "given": "Volker",
+            "family": "Bahn"
+          },
+          {
+            "given": "Simone",
+            "family": "Ciuti"
+          },
+          {
+            "given": "Mark S.",
+            "family": "Boyce"
+          },
+          {
+            "given": "Jane",
+            "family": "Elith"
+          },
+          {
+            "given": "Gurutzeta",
+            "family": "Guillera‐Arroita"
+          },
+          {
+            "given": "Severin",
+            "family": "Hauenstein"
+          },
+          {
+            "given": "José J.",
+            "family": "Lahoz‐Monfort"
+          },
+          {
+            "given": "Boris",
+            "family": "Schröder"
+          },
+          {
+            "given": "Wilfried",
+            "family": "Thuiller"
+          },
+          {
+            "given": "David I.",
+            "family": "Warton"
+          },
+          {
+            "given": "Brendan A.",
+            "family": "Wintle"
+          },
+          {
+            "given": "Florian",
+            "family": "Hartig"
+          },
+          {
+            "given": "Carsten F.",
+            "family": "Dormann"
+          }
+        ],
+        "container-title": [
+          "Ecography"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              3,
+              3
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2017,
+              8
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2017,
+              3,
+              3
+            ]
+          ]
+        },
+        "volume": "40",
+        "issue": "8",
+        "page": "913-929",
+        "publisher": "Wiley",
+        "URL": "https://doi.org/10.1111/ecog.02881"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1017/S1049023X1400137X",
+      "url": "https://api.crossref.org/works/10.1017/S1049023X1400137X",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "350431398cc24837bc8316359d620c4ec156aa404c3d3bc70c560613460cb497",
+      "fields": {
+        "DOI": "10.1017/s1049023x1400137x",
+        "title": [
+          "Analyzing the Impact of Severe Tropical Cyclone Yasi on Public Health Infrastructure and the Management of Noncommunicable Diseases"
+        ],
+        "author": [
+          {
+            "given": "Benjamin J.",
+            "family": "Ryan"
+          },
+          {
+            "given": "Richard C.",
+            "family": "Franklin"
+          },
+          {
+            "given": "Frederick M.",
+            "family": "Burkle",
+            "suffix": "Jr."
+          },
+          {
+            "given": "Kerrianne",
+            "family": "Watt"
+          },
+          {
+            "given": "Peter",
+            "family": "Aitken"
+          },
+          {
+            "given": "Erin C.",
+            "family": "Smith"
+          },
+          {
+            "given": "Peter",
+            "family": "Leggat"
+          }
+        ],
+        "container-title": [
+          "Prehospital and Disaster Medicine"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2014,
+              12,
+              29
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2015,
+              2
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2014,
+              12,
+              29
+            ]
+          ]
+        },
+        "volume": "30",
+        "issue": "1",
+        "page": "28-37",
+        "publisher": "Cambridge University Press (CUP)",
+        "URL": "https://doi.org/10.1017/s1049023x1400137x"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1093/ije/dyw098",
+      "url": "https://api.crossref.org/works/10.1093/ije/dyw098",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "8793220b7a1d805286f11ee1cb6c8249b84d1de6e00056a63a49223f2523a500",
+      "fields": {
+        "DOI": "10.1093/ije/dyw098",
+        "title": [
+          "Interrupted time series regression for the evaluation of public health interventions: a tutorial"
+        ],
+        "author": [
+          {
+            "given": "James",
+            "family": "Lopez Bernal"
+          },
+          {
+            "given": "Steven",
+            "family": "Cummins"
+          },
+          {
+            "given": "Antonio",
+            "family": "Gasparrini"
+          }
+        ],
+        "container-title": [
+          "International Journal of Epidemiology"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              6,
+              9
+            ]
+          ]
+        },
+        "published-print": null,
+        "published-online": {
+          "date-parts": [
+            [
+              2016,
+              6,
+              9
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "dyw098",
+        "publisher": "Oxford University Press (OUP)",
+        "URL": "https://doi.org/10.1093/ije/dyw098"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.1177/0272989X15583266",
+      "url": "https://api.crossref.org/works/10.1177/0272989X15583266",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "7c3e0c806e91062e592ca0d2333511543e433a355d49131d5d94b0ca862bbb4d",
+      "fields": {
+        "DOI": "10.1177/0272989x15583266",
+        "title": [
+          "Distributional Cost-Effectiveness Analysis"
+        ],
+        "author": [
+          {
+            "given": "Miqdad",
+            "family": "Asaria"
+          },
+          {
+            "given": "Susan",
+            "family": "Griffin"
+          },
+          {
+            "given": "Richard",
+            "family": "Cookson"
+          }
+        ],
+        "container-title": [
+          "Medical Decision Making"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              4,
+              23
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2016,
+              1
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2015,
+              4,
+              23
+            ]
+          ]
+        },
+        "volume": "36",
+        "issue": "1",
+        "page": "8-19",
+        "publisher": "SAGE Publications",
+        "URL": "https://doi.org/10.1177/0272989x15583266"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1016/j.jval.2019.03.006",
+      "url": "https://api.crossref.org/works/10.1016/j.jval.2019.03.006",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "4454e048c41d6a001630f33e984419c6c136de2a31c8f217180d53c35cb73982",
+      "fields": {
+        "DOI": "10.1016/j.jval.2019.03.006",
+        "title": [
+          "Aggregate Distributional Cost-Effectiveness Analysis of Health Technologies"
+        ],
+        "author": [
+          {
+            "given": "James",
+            "family": "Love-Koh"
+          },
+          {
+            "given": "Richard",
+            "family": "Cookson"
+          },
+          {
+            "given": "Nils",
+            "family": "Gutacker"
+          },
+          {
+            "given": "Thomas",
+            "family": "Patton"
+          },
+          {
+            "given": "Susan",
+            "family": "Griffin"
+          }
+        ],
+        "container-title": [
+          "Value in Health"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              5
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2019,
+              5
+            ]
+          ]
+        },
+        "published-online": null,
+        "volume": "22",
+        "issue": "5",
+        "page": "518-526",
+        "publisher": "Elsevier BV",
+        "URL": "https://doi.org/10.1016/j.jval.2019.03.006"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.1177/0272989X20935883",
+      "url": "https://api.crossref.org/works/10.1177/0272989X20935883",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "19c4f3758c1794234de30bc4222d85d0f6271c3036b3eaa1309d80a0505e7223",
+      "fields": {
+        "DOI": "10.1177/0272989x20935883",
+        "title": [
+          "Impact of Socioeconomic Differences on Distributional Cost-effectiveness Analysis"
+        ],
+        "author": [
+          {
+            "given": "Fan",
+            "family": "Yang"
+          },
+          {
+            "given": "Colin",
+            "family": "Angus"
+          },
+          {
+            "given": "Ana",
+            "family": "Duarte"
+          },
+          {
+            "given": "Duncan",
+            "family": "Gillespie"
+          },
+          {
+            "given": "Simon",
+            "family": "Walker"
+          },
+          {
+            "given": "Susan",
+            "family": "Griffin"
+          }
+        ],
+        "container-title": [
+          "Medical Decision Making"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              7
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2020,
+              7
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2020,
+              7,
+              1
+            ]
+          ]
+        },
+        "volume": "40",
+        "issue": "5",
+        "page": "606-618",
+        "publisher": "SAGE Publications",
+        "URL": "https://doi.org/10.1177/0272989x20935883"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1016/j.jeconom.2020.12.001",
+      "url": "https://api.crossref.org/works/10.1016/j.jeconom.2020.12.001",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "2831bca813ec8bba8ef850b37d6e36bff8426d75108b5d0c901389627676102a",
+      "fields": {
+        "DOI": "10.1016/j.jeconom.2020.12.001",
+        "title": [
+          "Difference-in-Differences with multiple time periods"
+        ],
+        "author": [
+          {
+            "given": "Brantly",
+            "family": "Callaway"
+          },
+          {
+            "given": "Pedro H.C.",
+            "family": "Sant’Anna"
+          }
+        ],
+        "container-title": [
+          "Journal of Econometrics"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              12
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2021,
+              12
+            ]
+          ]
+        },
+        "published-online": null,
+        "volume": "225",
+        "issue": "2",
+        "page": "200-230",
+        "publisher": "Elsevier BV",
+        "URL": "https://doi.org/10.1016/j.jeconom.2020.12.001"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.1093/restud/rdad018",
+      "url": "https://api.crossref.org/works/10.1093/restud/rdad018",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "5966181b6f6dace27666a41057656e19bf330a2807b31c076d9b5450420acbbc",
+      "fields": {
+        "DOI": "10.1093/restud/rdad018",
+        "title": [
+          "A More Credible Approach to Parallel Trends"
+        ],
+        "author": [
+          {
+            "given": "Ashesh",
+            "family": "Rambachan"
+          },
+          {
+            "given": "Jonathan",
+            "family": "Roth"
+          }
+        ],
+        "container-title": [
+          "Review of Economic Studies"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              2,
+              15
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2023,
+              9,
+              5
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2023,
+              2,
+              15
+            ]
+          ]
+        },
+        "volume": "90",
+        "issue": "5",
+        "page": "2555-2591",
+        "publisher": "Oxford University Press (OUP)",
+        "URL": "https://doi.org/10.1093/restud/rdad018"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1080/10438599.2019.1664708",
+      "url": "https://api.crossref.org/works/10.1080/10438599.2019.1664708",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "ed91b2ff7d18e405cb1d7bf148abda2c742e5bbd9703df6a022197e12e292e90",
+      "fields": {
+        "DOI": "10.1080/10438599.2019.1664708",
+        "title": [
+          "Do social exclusion and remoteness explain the digital divide in Australia? Evidence from a panel data estimation approach"
+        ],
+        "author": [
+          {
+            "given": "Mohammad",
+            "family": "Afshar Ali"
+          },
+          {
+            "given": "Khorshed",
+            "family": "Alam"
+          },
+          {
+            "given": "Brad",
+            "family": "Taylor"
+          }
+        ],
+        "container-title": [
+          "Economics of Innovation and New Technology"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              9,
+              20
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2020,
+              8,
+              17
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2019,
+              9,
+              20
+            ]
+          ]
+        },
+        "volume": "29",
+        "issue": "6",
+        "page": "643-659",
+        "publisher": "Informa UK Limited",
+        "URL": "https://doi.org/10.1080/10438599.2019.1664708"
+      },
+      "doi_matches": true,
+      "abstract_available": false
+    },
+    {
+      "doi_requested": "10.1177/0272989X20944875",
+      "url": "https://api.crossref.org/works/10.1177/0272989X20944875",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "3bec1949fe9e77d5e4a319a02ba59bd20f6efed6f78a74797885a06f35c0ed03",
+      "fields": {
+        "DOI": "10.1177/0272989x20944875",
+        "title": [
+          "Optimal Allocation of Research Funds under a Budget Constraint"
+        ],
+        "author": [
+          {
+            "given": "Michael",
+            "family": "Fairley"
+          },
+          {
+            "given": "Lauren E.",
+            "family": "Cipriano"
+          },
+          {
+            "given": "Jeremy D.",
+            "family": "Goldhaber-Fiebert"
+          }
+        ],
+        "container-title": [
+          "Medical Decision Making"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              8
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2020,
+              8
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2020,
+              8,
+              26
+            ]
+          ]
+        },
+        "volume": "40",
+        "issue": "6",
+        "page": "797-814",
+        "publisher": "SAGE Publications",
+        "URL": "https://doi.org/10.1177/0272989x20944875"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1177/17455057261502030",
+      "url": "https://api.crossref.org/works/10.1177/17455057261502030",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "3416d744ce7a28940bcb7a9951520e688d95765b7be91dcdef773a1aa53c0a8c",
+      "fields": {
+        "DOI": "10.1177/17455057261502030",
+        "title": [
+          "Travel time modelling of access to surgical abortion services in Australia: A nationwide spatial analysis of distance, geographic, and socio-economic inequities"
+        ],
+        "author": [
+          {
+            "given": "Sarah M.",
+            "family": "Wood"
+          },
+          {
+            "given": "Anna",
+            "family": "Noonan"
+          },
+          {
+            "given": "Neil T.",
+            "family": "Coffee"
+          },
+          {
+            "given": "Vincent L.",
+            "family": "Versace"
+          }
+        ],
+        "container-title": [
+          "Women's Health"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              10
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2026,
+              10
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2026,
+              10,
+              28
+            ]
+          ]
+        },
+        "volume": "22",
+        "issue": null,
+        "page": null,
+        "publisher": "SAGE Publications",
+        "URL": "https://doi.org/10.1177/17455057261502030"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    },
+    {
+      "doi_requested": "10.1017/dmp.2014.118",
+      "url": "https://api.crossref.org/works/10.1017/dmp.2014.118",
+      "retrieved_date": "2026-12-30",
+      "timezone": "Australia/Brisbane",
+      "http_status": 200,
+      "raw_response_sha256": "4dea02adc37e8c939d0372fa21a09f1b3287ab374c8dca3cf27cbeb7359d262c",
+      "fields": {
+        "DOI": "10.1017/dmp.2014.118",
+        "title": [
+          "Perceptions of the Utility and Acceptability of an Emergency Child Minding Service for Health Staff"
+        ],
+        "author": [
+          {
+            "given": "Jenine",
+            "family": "Lawlor"
+          },
+          {
+            "given": "Richard C.",
+            "family": "Franklin"
+          },
+          {
+            "given": "Peter",
+            "family": "Aitken"
+          },
+          {
+            "given": "Bethany",
+            "family": "Hooke"
+          },
+          {
+            "given": "Jeremy",
+            "family": "Furyk"
+          },
+          {
+            "given": "Andrew",
+            "family": "Johnson"
+          }
+        ],
+        "container-title": [
+          "Disaster Medicine and Public Health Preparedness"
+        ],
+        "type": "journal-article",
+        "published": {
+          "date-parts": [
+            [
+              2014,
+              12
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2014,
+              12
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2014,
+              12,
+              31
+            ]
+          ]
+        },
+        "volume": "8",
+        "issue": "6",
+        "page": "485-488",
+        "publisher": "Cambridge University Press (CUP)",
+        "URL": "https://doi.org/10.1017/dmp.2014.118"
+      },
+      "doi_matches": true,
+      "abstract_available": true
+    }
+  ],
+  "metadata_extraction": "Author names retained; institutional affiliations, ORCIDs and contributor-role metadata omitted from this compact citation receipt. Raw response digest refers to the complete API response."
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-PUBLICATION-RECEIVING-20261230-V9",
+  "as_of": "2027-01-01",
+  "timezone": "Australia/Brisbane",
+  "prior_main_revision": "7fbefd544340e12d42525107cf532d6459fa9284",
+  "prior_publication_revision": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+  "provider_revision": "692f74b2c9e004e9c4febe53accd8135bf9908b2",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-publication-receiving-20261230/source-forward-v8.json": "d06ceefe5fab90f77dfddd3c8f46cc577870fea2284635177d31bb3ab92dcc85",
+    "conductor/verification/operational-handoff-adoption-20261231/source-forward-v2.json": "346dbf93a3c33e21e79b6ded04e881e6264c7991ecb41affafcc2b93aea46c88"
+  },
+  "source_sha256": {
+    ".github/opengrep-reviewed-findings.json": {
+      "prior_main": "1c2eb5be4e1485755e6c03ccf8404d6cdc2f0182e26e78be9078aff9eee97d65",
+      "prior_publication": "22a4e8bb61ab6cd0470793f128c7d26c9ea54894dd25c46528f0d62c2c51dd77",
+      "current": "20fa81931e6a9f62b1ecc48af4b1180e7432ed338084c0fba03578226d93f947"
+    },
+    ".github/workflows/track20-dapane-discount-receiving.yml": {
+      "prior_main": "daf01f315838f6132db6b77adaabf1465a6cc64c1af81dcc79ef3143f43f89e4",
+      "prior_publication": "0d5b90233efd551a8fa303c5873857bf0d73f4d4d7a2aea1fa028a2b65ca3903",
+      "current": "0d5b90233efd551a8fa303c5873857bf0d73f4d4d7a2aea1fa028a2b65ca3903"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior_main": "1f1ca88040d8a99bdb8faef20867e06c09a7b8bc1d47628f43dc0434c32b8e60",
+      "prior_publication": "522829303e71392e38739faf976fee514179a252a4d868acb8d7060e2361b59e",
+      "current": "64122b9dabb938d2dbdea78d649ee90a33f83b9018e5742af84d5c45a84504b2"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior_main": "1490cbb7a1bc1a2cfd410449192cb47e1af23c24daf59fb56802c9c6d35de85a",
+      "prior_publication": "66d305ad732437010f60f43613def256e58d4764a78d5932a95300cd0e69a664",
+      "current": "a7c09f4fb211ec2c7e96c90bfde77d88a93236647036013750405163e3c12612"
+    },
+    "tools/verify.py": {
+      "prior_main": "483c7a49c6c238fbd881e1a715dea88be8098ab40f70bbc53b7663a3b310fd5e",
+      "prior_publication": "744765fbfb8e8fb2d23224b984389ca4d05170af24d138419ab6caf19b2d857f",
+      "current": "3291b2919250c4d273c3ebd6fb31ee078ebb61cedf30f150c1eac176ddd816c9"
+    }
+  },
+  "correction": "Reconcile merge of origin/main (7fbefd5443) into PR #339 (track20/publication-package-20261230 @ f9c84ce3fa). Preserve both origin/main's source-forward chain and PR #339's publication V4-V8 chain byte-for-byte; keep all 15 frozen publication files strictly byte-identical.",
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false
+}
