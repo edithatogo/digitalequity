@@ -1833,6 +1833,25 @@ class PublicReceiptTests(unittest.TestCase):
             live["current_source_sha256"].setdefault(name, digest)
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(merge_receipt[name], False)
+        pin_adoption_path = BASE / "verification/maintenance-20270101/privacy-track20-source-adoption.json"
+        pin_adoption = json.loads(pin_adoption_path.read_bytes())
+        self.assertEqual(pin_adoption["producer"]["revision"], "9125e9978a8018053d877f8a1169e12c0a61bb23")
+        reg_update = pin_adoption["consumer"]["continuation_registry_sha256"]
+        self.assertEqual(reg_update["prior"], "1f1ca88040d8a99bdb8faef20867e06c09a7b8bc1d47628f43dc0434c32b8e60")
+        v10_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v10.json"
+        self.assertTrue(v10_path.is_file() and not v10_path.is_symlink())
+        v10 = json.loads(v10_path.read_bytes())
+        self.assertEqual(v10["schema_version"], 1)
+        self.assertEqual(v10["handoff_id"], "TRACK20-PUBLICATION-RECEIVING-20261230-V10")
+        self.check_current_files(BASE.parent, v10["preserved_receipts_sha256"])
+        self.assertEqual(set(v10["source_sha256"]), {"tests/test_continuation_registry.py"})
+        v10_reg = v10["source_sha256"]["tests/test_continuation_registry.py"]
+        self.assertEqual(v10_reg["prior_main"], reg_update["current"])
+        self.assertEqual(v10_reg["prior_publication"], live["current_source_sha256"]["tests/test_continuation_registry.py"])
+        live["current_source_sha256"]["tests/test_continuation_registry.py"] = v10_reg["current"]
+        publication_live["tests/test_continuation_registry.py"] = v10_reg["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(v10[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])})
         self.check_current_files(BASE.parent, {name: publication_live[name]
@@ -3242,6 +3261,34 @@ class PublicReceiptTests(unittest.TestCase):
         })
         counts = consumer["pin_occurrences"]
         self.assertEqual(sum(counts.values()), 28)
+        superseded_at = "7fbefd5443c70c62f82c3afaa468431a7a226e4a"
+        for name, count in counts.items():
+            original = read_historical_source(BASE.parent, name, consumer["prior_sha256"][name], anchor)
+            historical = read_historical_source(BASE.parent, name, consumer["candidate_sha256"][name], superseded_at)
+            self.assertEqual(original.count(old_pin.encode()), count)
+            self.assertEqual(historical, original.replace(old_pin.encode(), pin.encode()))
+        self.check_current_files(BASE.parent, {
+            "conductor/sources.json": history["sources_json_preserved_sha256"],
+        })
+
+    def test_privacy_track20_source_adoption_preserves_exact_source_bindings(self):
+        from tools import check_maintenance_contract
+        relative = "verification/maintenance-20270101/privacy-track20-source-adoption.json"
+        record = json.loads((BASE / relative).read_bytes())
+        history, producer, consumer = record["history"], record["producer"], record["consumer"]
+        anchor = "7fbefd5443c70c62f82c3afaa468431a7a226e4a"
+        old_pin = "28404ad0200f1b4e63cb715347c0c9a5f5d3068e"
+        pin = "9125e9978a8018053d877f8a1169e12c0a61bb23"
+        self.assertEqual(history["prior_consumer_revision"], anchor)
+        self.assertEqual((producer["prior_revision"], producer["revision"]), (old_pin, pin))
+        self.assertEqual(producer["privacy_pr"], 878)
+        self.assertIs(producer["received_on_main"], True)
+        self.assertTrue(record["limits"] and all(v is False for v in record["limits"].values()))
+        self.check_current_files(BASE.parent, {
+            history["prior_adoption_path"]: history["prior_adoption_sha256"],
+        })
+        counts = consumer["pin_occurrences"]
+        self.assertEqual(sum(counts.values()), 30)
         for name, count in counts.items():
             original = read_historical_source(BASE.parent, name, consumer["prior_sha256"][name], anchor)
             current, digest = read_regular(BASE.parent, name)
@@ -3252,9 +3299,6 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(setup["upstream"]["revision"], pin)
         self.assertEqual(setup["maintenance_profile"]["template_sha256"],
                          check_maintenance_contract.MANAGED_CALLERS)
-        self.check_current_files(BASE.parent, {
-            "conductor/sources.json": history["sources_json_preserved_sha256"],
-        })
 
     def test_maintenance_repairs_bind_current_source_without_rewriting_evidence(self):
         folder = BASE / "verification/maintenance-repair-20261220"
