@@ -1685,7 +1685,7 @@ class PublicReceiptTests(unittest.TestCase):
         pin_adoption_path = BASE / "verification/maintenance-20270101/privacy-track20-source-adoption.json"
         pin_adoption = json.loads(pin_adoption_path.read_bytes())
         self.assertEqual(pin_adoption["producer"]["revision"], "9125e9978a8018053d877f8a1169e12c0a61bb23")
-        reg_update = pin_adoption["consumer"].get("continuation_registry_sha256")
+        reg_update = pin_adoption["consumer"]["continuation_registry_sha256"]
         self.assertEqual(reg_update["prior"], live["current_source_sha256"]["tests/test_continuation_registry.py"])
         live["current_source_sha256"]["tests/test_continuation_registry.py"] = reg_update["current"]
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
