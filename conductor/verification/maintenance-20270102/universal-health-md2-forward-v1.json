@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "handoff_id": "UNIVERSAL-HEALTH-MD2-FORWARD-20270102-V1",
+  "date": "2027-01-02",
+  "preserved_receipts_sha256": {
+    "conductor/verification/maintenance-20270102/privacy-pbs-and-universal-health-adoption.json": "416ac03233d98db3ced4575df11d33087d18a6603adfd8ccff104d833b0f4203"
+  },
+  "source_sha256": {
+    "packages/epistemic-publication/README.md": {
+      "prior": "592ef892f51a8a80e593bc5b76135358aa1702eac521add89924e5d3bc863d72",
+      "current": "c3964de61717a8fee9cb81a829e607115fad33caf4ca94c4158f06add76277d9"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "3a9e75827c9eb2e065be4f676f25687891eecde528a469d4f51ab4c0e098f531",
+      "current": "288f807dd0c9bd57261d7cdd12c2346ddd75dddfecadbe4be0f191d0c911f992"
+    }
+  },
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false
+}
