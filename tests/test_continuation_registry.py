@@ -2013,6 +2013,23 @@ class PublicReceiptTests(unittest.TestCase):
                 publication_live[name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(typos_fwd[name], False)
+        rs5188_path = BASE / "verification/maintenance-20270102/repository-standards-5188e6d-adoption-v1.json"
+        self.assertTrue(rs5188_path.is_file() and not rs5188_path.is_symlink())
+        rs5188 = json.loads(rs5188_path.read_bytes())
+        self.assertEqual(rs5188["schema_version"], 1)
+        self.assertEqual(rs5188["handoff_id"], "REPOSITORY-STANDARDS-5188E6D-ADOPTION-20270102-V1")
+        self.assertEqual(rs5188["producer"]["prior_revision"], "b9cf96c03ae00b5dcc55bacbbdbdfc4460f1fe79")
+        self.assertEqual(rs5188["producer"]["revision"], "5188e6dbf8d7c820d76686ed88ff21b9119dab86")
+        self.assertIs(rs5188["producer"]["received_on_main"], True)
+        self.check_current_files(BASE.parent, rs5188["preserved_receipts_sha256"])
+        for name, binding in rs5188["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"][name])
+            live["current_source_sha256"][name] = binding["current"]
+            if name in publication_live:
+                publication_live[name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(rs5188[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])})
         self.check_current_files(BASE.parent, {name: publication_live[name]
@@ -3513,7 +3530,7 @@ class PublicReceiptTests(unittest.TestCase):
             self.assertEqual(original.count(old_pin.encode()), count)
             self.assertEqual(historical, original.replace(old_pin.encode(), pin.encode()))
         setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
-        self.assertEqual(setup["upstream"]["revision"], "b9cf96c03ae00b5dcc55bacbbdbdfc4460f1fe79")
+        self.assertEqual(setup["upstream"]["revision"], "5188e6dbf8d7c820d76686ed88ff21b9119dab86")
         self.assertEqual(setup["maintenance_profile"]["template_sha256"],
                          check_maintenance_contract.MANAGED_CALLERS)
 
