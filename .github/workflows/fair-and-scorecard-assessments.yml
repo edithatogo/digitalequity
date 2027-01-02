@@ -174,7 +174,21 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Check api.scorecard.dev availability
+        id: scorecard-api
+        env:
+          REPO_FULL: "${{ github.repository }}"
+        run: |
+          set -euo pipefail
+          HTTP_CODE=$(curl -sS -o /dev/null -w '%{http_code}' "https://api.scorecard.dev/projects/github.com/${REPO_FULL}" || echo "000")
+          echo "http_status=${HTTP_CODE}" >> "${GITHUB_OUTPUT}"
+          if [[ "${HTTP_CODE}" == "200" ]]; then
+            echo "indexed=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "indexed=false" >> "${GITHUB_OUTPUT}"
+          fi
       - name: Run ossf/scorecard-monitor (read-only)
+        if: steps.scorecard-api.outputs.indexed == 'true'
         uses: ossf/scorecard-monitor@a3a9c4cfa0684480ec5f86fa178fc22c4394b69e # v2.0.0-beta8
         with:
           scope: .github/scorecard-monitor-scope.json
@@ -185,6 +199,28 @@ jobs:
           generate-issue: false
           render-badge: true
           github-token: ${{ github.token }}
+      - name: Record unindexed scorecard-monitor receipt
+        if: steps.scorecard-api.outputs.indexed != 'true'
+        env:
+          REPO_FULL: "${{ github.repository }}"
+          HTTP_CODE: "${{ steps.scorecard-api.outputs.http_status }}"
+        run: |
+          set -euo pipefail
+          ENDPOINT="https://api.scorecard.dev/projects/github.com/${REPO_FULL}"
+          cat > "${RUNNER_TEMP}/scorecard-monitor-db.json" <<JSON
+          {
+            "status": "not_yet_indexed_on_api_scorecard_dev",
+            "repository": "${REPO_FULL}",
+            "endpoint": "${ENDPOINT}",
+            "http_status": "${HTTP_CODE}",
+            "note": "ossf/scorecard-monitor requires prior indexing on api.scorecard.dev; local ossf/scorecard-action runs via standards-automation.yml."
+          }
+          JSON
+          cat > "${RUNNER_TEMP}/scorecard-monitor-report.md" <<MD
+          Repository \`${REPO_FULL}\` is not yet indexed on \`api.scorecard.dev\` (HTTP \`${HTTP_CODE}\` from \`${ENDPOINT}\`).
+
+          Local OpenSSF Scorecard scanning continues in \`standards-automation.yml\`. Once indexed by OpenSSF, this job automatically runs \`ossf/scorecard-monitor\`.
+          MD
       - name: Summarize scorecard-monitor report
         if: always()
         run: |
