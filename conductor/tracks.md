@@ -47,7 +47,8 @@ retains the separate receiving-delivery boundary.
 ## Completed Medicare source admission
 
 - [x] **TRACK-06-MEDICARE** —
-  [AIHW PHC19 GP outcome source admission](./archive/track_06_medicare_admission_20261216/index.md).
+  [AIHW PHC19 GP outcome source admission](./archive/track_06_medicare_admission_20261216/index.md)
+  .
   One bounded slice; 39 native cases and 25 PPH compatibility cases pass, with
   eight independently verified public observations.
   [Completion evidence](./verification/track-06-medicare/completion.json)
@@ -60,12 +61,14 @@ Seven tracks retain unmet evidence or operating requirements. Track 11 may
 estimate effects only when its evidence gates pass.
 
 - [!] **TRACK-07 — National source acquisition and geography support** —
-  [specification and plan](./tracks/track_07_national_sources_20261218/index.md).
+  [specification and plan](./tracks/track_07_national_sources_20261218/index.md)
+  .
   [Public releases verified](../docs/track-07-digital-inclusion.md).
   [Mobile review](../docs/reviews/track-07-mobile.md) records the verified
   September file and outstanding source requirements.
 - [~] **TRACK-08 — Telecom intervention histories and operational evidence** —
-  [specification and plan](./tracks/track_08_intervention_history_20261218/index.md).
+  [specification and plan](./tracks/track_08_intervention_history_20261218/index.md)
+  .
   Inventory-bound timing contract reviewed; source and outage acceptance remain
   open. Unsent external requests closed 22 December; public data and agent
   review only.
@@ -76,20 +79,26 @@ estimate effects only when its evidence gates pass.
   pass bounded PHIDU and AIHW source reproduction. Native, scientific and
   publication acceptance remain separate.
 - [!] **TRACK-11 — Evidence-gated causal and health economic studies** —
-  [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).
+  [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md)
+  .
   22 December public-data agent review: 5 passable, 5 partial/scenario-only,
   7 blocked. Empirical hold retained.
 - [!] **TRACK-12 — Observed disaster and emergency resilience extension** —
-  [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md).
+  [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md)
+  .
   Hazard checks complete. Matched outage histories and empirical resilience
   remain blocked.
 - [!] **TRACK-13 — Empirical indoor, connectivity and travel calibration** —
-  [specification and plan](./tracks/track_13_empirical_calibration_20261218/index.md).
+  [specification and plan](./tracks/track_13_empirical_calibration_20261218/index.md)
+  .
 - [~] **TRACK-15 — Repository standards, cumulative maintenance and
   distribution automation** —
-  [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
-  PR-6 is complete for the [catalogue and native profiles](./verification/native-reception-20261226/README.md)
-  at two verified revisions. The [29 December review](./verification/reconciliation-20261229/README.md)
+  [specification and plan](./tracks/track_15_repository_standards_20261218/index.md)
+  .
+  PR-6 is complete for the
+  [catalogue and native profiles](./verification/native-reception-20261226/README.md)
+  at two verified revisions. The
+  [29 December review](./verification/reconciliation-20261229/README.md)
   records the manual standards pass and the maintenance preview.
   PR-5 remains open for the original schedules and separate decisions.
 
@@ -113,7 +122,8 @@ fourth Rust tier in `src/medallion.rs` yet).
   IODA, Cloudflare Radar, NASA Black Marble VIIRS, BoM, ACCC MBA, NBN SIP,
   ACMA UOMO, ABS barriers, AIHW SA3 mental health, MBS video-vs-phone, ABDS,
   and Closing the Gap Target 17 (CARE structural safeguards; zero outreach).
-- [x] **TRACK-17 — Dapane microcosting, voiage VOI and quasi-experimental frontier**
+- [x] **TRACK-17 — Dapane microcosting, voiage VOI and quasi-experimental
+  frontier**
   —
   [index](./tracks/track_17_dapane_voiage_decision_analytics_20261222/index.md).
   Replaces fictional `tools/economic_support.py` with `dapane` (absorbing
@@ -125,11 +135,13 @@ fourth Rust tier in `src/medallion.rs` yet).
   Five provenance-stamped static figures and a zero-server offline PMTiles /
   DuckDB-Wasm Atlas with the four-gate Platinum readiness checklist.
 - [x] **TRACK-19 — Ecosystem simulation and UOMO policy frontier** —
-  [index](./tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/index.md).
+  [index](./tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/index.md)
+  .
   `innovate` (UOMO Paradox), `paignia` + `UOGTO` (credal Nash / correlated
   equilibrium), and `kairos` + `populate` (Cyclone Jasper twin streaming into
   `dapane` and `voiage`).
-- [~] **TRACK-20 — Upstream ecosystem cutover and non-destructive mirror retirement**
+- [~] **TRACK-20 — Upstream ecosystem cutover and non-destructive mirror
+  retirement**
   —
   [index](./tracks/track_20_upstream_ecosystem_cutover_20261223/index.md).
   Two-stage cutover of reusable logic from `frontier/*.py` into verified owning
@@ -141,35 +153,45 @@ fourth Rust tier in `src/medallion.rs` yet).
   [historical allocation comparison](./verification/reconciliation-20261229/README.md#track-20-provider-comparison)
   retains the original Populate #22 near-tie difference. The separate exact
   allocation and bounded MARS prediction/null-score exchanges were received
-  in PR341; [current receiving evidence](./verification/track20-receiving-reconciliation-20261230/README.md)
+  in PR341;
+  [current receiving evidence](./verification/track20-receiving-reconciliation-20261230/README.md)
   records exact revisions, native results and remaining gates.
   [Six routes](./verification/track20-stage-b1/README.md) use Dapane
   and Voiage by default. All six retain their scientific holds.
-  The [three diffusion scenarios and two games](./verification/track20-stage-b2/README.md)
+  The
+  [three diffusion scenarios and two games](./verification/track20-stage-b2/README.md)
   use Innovate, Paignia and the pinned UOGTO core. Retain the historical
   reference files as test controls. No ontology entailment is claimed.
-  The [historical publication prototype](./verification/track20-publication-20261226/README.md)
+  The
+  [historical publication prototype](./verification/track20-publication-20261226/README.md)
   is preserved. Its generic package successor in PR339 has native qualification
   and a passing panel; required privacy admission and protected receiving remain
-  open. Shared Manski, the EVPI correction, additional Kairos bindings and Stage B
+  open. Shared Manski, the EVPI correction, additional Kairos bindings and Stage
+  B
   production replays remain explicit requirements.
 - [~] **TRACK-21 — Rust-first runtime convergence,
   packaging, and real public-data execution** —
-  [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).
-  The [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md)
+  [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md)
+  .
+  The
+  [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md)
   records the unified wheel set, CLI logging, tabular replay and offline
   atlas checks. The controller workflow is deferred. Real Track 16
   execution still requires qualified originals and terms.
-- [~] **TRACK-22 — Expanded public Australian datasets (AU-only, zero outreach)**
+- [~] **TRACK-22 — Expanded public Australian datasets (AU-only, zero
+  outreach)**
   —
-  [index](./tracks/track_22_expanded_public_australian_datasets_20261223/index.md).
+  [index](./tracks/track_22_expanded_public_australian_datasets_20261223/index.md)
+  .
   ACMA RRL/Radcomms snapshots, Ookla Open Data (non-commercial gated), ABS
   SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, monthly
   MBS/PBS, AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents, and RFDS/QLD ED
   summaries.
-- [~] **TRACK-23 — Frontier econometric, spatial, and decision-analytic extensions**
+- [~] **TRACK-23 — Frontier econometric, spatial, and decision-analytic
+  extensions**
   —
-  [index](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/index.md).
+  [index](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/index.md)
+  .
   `BYM2` spatial smoothing, SII/RII/Kakwani/Oaxaca–Blinder equity
   decompositions, continuous-dose staggered DiD with spatial spillovers, `N-k`
   network percolation, and dynamic/minimax-regret VOI.
@@ -182,16 +204,20 @@ The [dated readiness audit](./verification/research-readiness-20261223/audit.md)
 is the historical baseline.
 TRACK-24 is deliberately not assigned by this change: retain the separate
 versioned-source-intake owner's pending numbering/receiving reconciliation.
-Both tracks began at the planning stage. The entries below record subsequent work.
+Both tracks began at the planning stage. The entries below record subsequent
+work.
 
 - [~] **TRACK-25 — Research execution and manuscripts** —
-  [index](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md).
+  [index](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md)
+  .
   P0 first bounded paper; P1 conditional
   study portfolio. Use existing accepted descriptions and disclosure
   receipts; no dependency on graph completion or all source families.
 - [x] **TRACK-26 — Versioned graph projection and optional hybrid retrieval** —
-  [index](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md).
-  [Three decisions](./verification/track-26-20261226/README.md) cover the synthetic
+  [index](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md)
+  .
+  [Three decisions](./verification/track-26-20261226/README.md) cover the
+  synthetic
   Silver projection, 64 path outcomes and 32 evidence questions. Keep SQL
   and exact words for this fixture. Track 23 owns the outage scenarios.
 

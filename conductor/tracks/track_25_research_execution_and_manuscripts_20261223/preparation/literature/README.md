@@ -66,24 +66,149 @@ of evidence. No external correspondence was sent.
 
 ## Verified claim boundaries
 
-| Study/use | Source and reading depth | Claim supported for preparation | What it cannot establish |
-| --- | --- | --- | --- |
-| 01, prior Australian work | [Yeatman et al., 2023](https://pubmed.ncbi.nlm.nih.gov/36935672/) and [Meehan et al., 2025](https://pubmed.ncbi.nlm.nih.gov/39825772/); PubMed abstracts and Crossref identities | National SA3 psychiatry service inequity has already been analysed using Medicare and disadvantage measures. | Novelty of mapping, individual access, GP modality from total PHC19 attendances, or permission to infer suppressed counts. |
-| 01/02, GP access context | [Saxby and Zhang, 2025](https://pubmed.ncbi.nlm.nih.gov/39688101/); abstract and DOI check | GP bulk billing and out-of-pocket costs have been studied at SA3 support by disadvantage and remoteness. | The project's PHC19 totals contain affordability, appointments, need or visit-level information. |
-| 01/02, construct separation | [Alam et al., 2019](https://pubmed.ncbi.nlm.nih.gov/31518858/); abstract and DOI check | A regional Queensland household survey studied reported eHealth access and its correlates. | A household effect from area-level ADII, or transportability of its estimated associations to FNQ. |
-| 02, existing digital inequality concept | [Park, 2017](https://doi.org/10.1016/j.jrurstud.2015.12.018) and [Ali et al.](https://doi.org/10.1080/10438599.2019.1664708); title and Crossref metadata only in this refresh | Digital inequality, remoteness and social exclusion are established research topics; these are targeted full-text comparators. | A newly discovered concept of double exclusion, or detailed findings not re-read here. |
-| 01/02, geographic access | [Flitcroft et al., 2026](https://pubmed.ncbi.nlm.nih.gov/42107453/) and [Wood et al., 2026](https://pubmed.ncbi.nlm.nih.gov/42948877/); abstracts and DOI checks | Queensland health-station geography and national travel-time service access have already been analysed. | That a station location, surgical service route or needs index validates the accepted GP journey definition. |
-| 01/06, additional comparison | [Woon et al., 2026](https://pubmed.ncbi.nlm.nih.gov/42830714/); abstract and DOI check | State/territory telepsychiatry variation and policy-associated changes have been studied. | SA3 digital exposure, the effect of 3G closure, or a comparable source frame. |
-| 03, information value | [Jackson et al., 2019](https://pubmed.ncbi.nlm.nih.gov/32165869/); abstract and DOI check | Value of information can relate decision loss to parameters and defined research designs within an evidence-synthesis model. | An empirical value for an unobserved dataset, unidentified health effect or unspecified study. |
-| 03, implementation and budget | [Heath, 2022](https://pubmed.ncbi.nlm.nih.gov/35034542/) and [Fairley et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32845233/); abstracts and DOI checks | Implementation constraints and the research budget matter when valuing and allocating research. | A free study, instantaneous implementation, additive overlapping EVPPI or justification for a new estimator here. |
-| 04, validation | [Roberts et al., 2017](https://doi.org/10.1111/ecog.02881); publisher-deposited abstract in Crossref | Structured data motivate carefully chosen blocked validation; blocking can create extrapolation. | Clinical validity of an area-level hinge model, or success on real SA3 data. Application to this project is a methodological inference. |
-| 05, service continuity | [Lawlor et al., 2014](https://pubmed.ncbi.nlm.nih.gov/25859689/); primary service survey abstract and DOI check | A post-Yasi staff-support service was evaluated as a practical continuity intervention. | Jasper outage intervals, remote consultation availability or causal health consequences. |
-| 05, contextual background only | [Ryan et al., 2015](https://pubmed.ncbi.nlm.nih.gov/25544290/); review abstract and DOI check | The review identifies infrastructure and service issues relevant to chronic disease continuity after cyclones. | Primary Jasper measurements or transferable numerical effect parameters. |
-| 06, event design | [Lopez Bernal et al., 2017](https://pubmed.ncbi.nlm.nih.gov/27283160/); tutorial abstract and DOI check | Timing, a prespecified impact model, seasonality, autocorrelation and time-varying confounding matter in interrupted time series. | That five selected months satisfy an ITS design. The accepted five-month comparison remains descriptive. |
-| 06, sensitivity | [Rambachan and Roth, 2023](https://doi.org/10.1093/restud/rdad018); publisher-deposited abstract and DOI check | Sensitivity analysis for violations of parallel trends depends on explicit restrictions; causal parameters can be only partially identified. | A data-free identification certificate or interpreting the project's synthetic bound as a confidence interval. |
-| 06, future method reference | [Callaway and Sant'Anna, 2021](https://doi.org/10.1016/j.jeconom.2020.12.001); Crossref identity only in this refresh | Identifies the established multiple-period DiD reference already relevant to the method owner. | A recommendation to activate staggered estimation without verified staggered timing; no new substantive claim is drawn here. |
-| 07, distributional analysis | [Asaria et al., 2016](https://pubmed.ncbi.nlm.nih.gov/25908564/), [Love-Koh et al., 2019](https://pubmed.ncbi.nlm.nih.gov/31104729/) and [Yang et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32608317/); abstracts and DOI checks | DCEA needs distributions of health and costs, explicit social judgements and sensitivity to socioeconomic inputs. | Observed subgroup benefits, QALYs, opportunity costs or a community-approved equity preference. |
-| Reporting | [STROBE](https://doi.org/10.1371/journal.pmed.0040296) and [RECORD](https://doi.org/10.1371/journal.pmed.1001885); identities independently checked here | The manuscript drafter can bind the reporting checklist to the correct editions. | Design validation, an ethics determination or empirical execution. See the manuscript's separate reading and applicability assessment. |
+- **Study/use:** 01, prior Australian work
+  - **Source and reading depth:**
+    [Yeatman et al., 2023](https://pubmed.ncbi.nlm.nih.gov/36935672/) and
+    [Meehan et al., 2025](https://pubmed.ncbi.nlm.nih.gov/39825772/) ; PubMed
+    abstracts and Crossref identities
+  - **Claim supported for preparation:** National SA3 psychiatry service
+    inequity has already been analysed using Medicare and disadvantage measures.
+  - **What it cannot establish:** Novelty of mapping, individual access, GP
+    modality from total PHC19 attendances, or permission to infer suppressed
+    counts.
+- **Study/use:** 01/02, GP access context
+  - **Source and reading depth:**
+    [Saxby and Zhang, 2025](https://pubmed.ncbi.nlm.nih.gov/39688101/) ;
+    abstract and DOI check
+  - **Claim supported for preparation:** GP bulk billing and out-of-pocket costs
+    have been studied at SA3 support by disadvantage and remoteness.
+  - **What it cannot establish:** The project's PHC19 totals contain
+    affordability, appointments, need or visit-level information.
+- **Study/use:** 01/02, construct separation
+  - **Source and reading depth:**
+    [Alam et al., 2019](https://pubmed.ncbi.nlm.nih.gov/31518858/) ; abstract
+    and DOI check
+  - **Claim supported for preparation:** A regional Queensland household survey
+    studied reported eHealth access and its correlates.
+  - **What it cannot establish:** A household effect from area-level ADII, or
+    transportability of its estimated associations to FNQ.
+- **Study/use:** 02, existing digital inequality concept
+  - **Source and reading depth:**
+    [Park, 2017](https://doi.org/10.1016/j.jrurstud.2015.12.018) and
+    [Ali et al.](https://doi.org/10.1080/10438599.2019.1664708) ; title and
+    Crossref metadata only in this refresh
+  - **Claim supported for preparation:** Digital inequality, remoteness and
+    social exclusion are established research topics; these are targeted
+    full-text comparators.
+  - **What it cannot establish:** A newly discovered concept of double
+    exclusion, or detailed findings not re-read here.
+- **Study/use:** 01/02, geographic access
+  - **Source and reading depth:**
+    [Flitcroft et al., 2026](https://pubmed.ncbi.nlm.nih.gov/42107453/) and
+    [Wood et al., 2026](https://pubmed.ncbi.nlm.nih.gov/42948877/) ; abstracts
+    and DOI checks
+  - **Claim supported for preparation:** Queensland health-station geography and
+    national travel-time service access have already been analysed.
+  - **What it cannot establish:** That a station location, surgical service
+    route or needs index validates the accepted GP journey definition.
+- **Study/use:** 01/06, additional comparison
+  - **Source and reading depth:**
+    [Woon et al., 2026](https://pubmed.ncbi.nlm.nih.gov/42830714/) ; abstract
+    and DOI check
+  - **Claim supported for preparation:** State/territory telepsychiatry
+    variation and policy-associated changes have been studied.
+  - **What it cannot establish:** SA3 digital exposure, the effect of 3G
+    closure, or a comparable source frame.
+- **Study/use:** 03, information value
+  - **Source and reading depth:**
+    [Jackson et al., 2019](https://pubmed.ncbi.nlm.nih.gov/32165869/) ; abstract
+    and DOI check
+  - **Claim supported for preparation:** Value of information can relate
+    decision loss to parameters and defined research designs within an
+    evidence-synthesis model.
+  - **What it cannot establish:** An empirical value for an unobserved dataset,
+    unidentified health effect or unspecified study.
+- **Study/use:** 03, implementation and budget
+  - **Source and reading depth:**
+    [Heath, 2022](https://pubmed.ncbi.nlm.nih.gov/35034542/) and
+    [Fairley et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32845233/) ;
+    abstracts and DOI checks
+  - **Claim supported for preparation:** Implementation constraints and the
+    research budget matter when valuing and allocating research.
+  - **What it cannot establish:** A free study, instantaneous implementation,
+    additive overlapping EVPPI or justification for a new estimator here.
+- **Study/use:** 04, validation
+  - **Source and reading depth:**
+    [Roberts et al., 2017](https://doi.org/10.1111/ecog.02881) ;
+    publisher-deposited abstract in Crossref
+  - **Claim supported for preparation:** Structured data motivate carefully
+    chosen blocked validation; blocking can create extrapolation.
+  - **What it cannot establish:** Clinical validity of an area-level hinge
+    model, or success on real SA3 data. Application to this project is a
+    methodological inference.
+- **Study/use:** 05, service continuity
+  - **Source and reading depth:**
+    [Lawlor et al., 2014](https://pubmed.ncbi.nlm.nih.gov/25859689/) ; primary
+    service survey abstract and DOI check
+  - **Claim supported for preparation:** A post-Yasi staff-support service was
+    evaluated as a practical continuity intervention.
+  - **What it cannot establish:** Jasper outage intervals, remote consultation
+    availability or causal health consequences.
+- **Study/use:** 05, contextual background only
+  - **Source and reading depth:**
+    [Ryan et al., 2015](https://pubmed.ncbi.nlm.nih.gov/25544290/) ; review
+    abstract and DOI check
+  - **Claim supported for preparation:** The review identifies infrastructure
+    and service issues relevant to chronic disease continuity after cyclones.
+  - **What it cannot establish:** Primary Jasper measurements or transferable
+    numerical effect parameters.
+- **Study/use:** 06, event design
+  - **Source and reading depth:**
+    [Lopez Bernal et al., 2017](https://pubmed.ncbi.nlm.nih.gov/27283160/) ;
+    tutorial abstract and DOI check
+  - **Claim supported for preparation:** Timing, a prespecified impact model,
+    seasonality, autocorrelation and time-varying confounding matter in
+    interrupted time series.
+  - **What it cannot establish:** That five selected months satisfy an ITS
+    design. The accepted five-month comparison remains descriptive.
+- **Study/use:** 06, sensitivity
+  - **Source and reading depth:**
+    [Rambachan and Roth, 2023](https://doi.org/10.1093/restud/rdad018) ;
+    publisher-deposited abstract and DOI check
+  - **Claim supported for preparation:** Sensitivity analysis for violations of
+    parallel trends depends on explicit restrictions; causal parameters can be
+    only partially identified.
+  - **What it cannot establish:** A data-free identification certificate or
+    interpreting the project's synthetic bound as a confidence interval.
+- **Study/use:** 06, future method reference
+  - **Source and reading depth:**
+    [Callaway and Sant'Anna, 2021](https://doi.org/10.1016/j.jeconom.2020.12.001)
+    ; Crossref identity only in this refresh
+  - **Claim supported for preparation:** Identifies the established
+    multiple-period DiD reference already relevant to the method owner.
+  - **What it cannot establish:** A recommendation to activate staggered
+    estimation without verified staggered timing; no new substantive claim is
+    drawn here.
+- **Study/use:** 07, distributional analysis
+  - **Source and reading depth:**
+    [Asaria et al., 2016](https://pubmed.ncbi.nlm.nih.gov/25908564/) ,
+    [Love-Koh et al., 2019](https://pubmed.ncbi.nlm.nih.gov/31104729/) and
+    [Yang et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32608317/) ; abstracts
+    and DOI checks
+  - **Claim supported for preparation:** DCEA needs distributions of health and
+    costs, explicit social judgements and sensitivity to socioeconomic inputs.
+  - **What it cannot establish:** Observed subgroup benefits, QALYs, opportunity
+    costs or a community-approved equity preference.
+- **Study/use:** Reporting
+  - **Source and reading depth:**
+    [STROBE](https://doi.org/10.1371/journal.pmed.0040296) and
+    [RECORD](https://doi.org/10.1371/journal.pmed.1001885) ; identities
+    independently checked here
+  - **Claim supported for preparation:** The manuscript drafter can bind the
+    reporting checklist to the correct editions.
+  - **What it cannot establish:** Design validation, an ethics determination or
+    empirical execution. See the manuscript's separate reading and applicability
+    assessment.
 
 ## Research decision
 

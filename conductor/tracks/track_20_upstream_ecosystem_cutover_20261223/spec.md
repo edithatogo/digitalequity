@@ -3,7 +3,8 @@
 ## Objective
 
 Move reusable, domain-agnostic algorithms currently mirrored in
-`digitalequity/frontier/*.py` into their verified owning repositories or canonical shared package
+`digitalequity/frontier/*.py` into their verified owning repositories or
+canonical shared package
 boundaries without losing any verified repository capability in the interim.
 
 ## Non-Destructive Two-Stage Cutover Rule
@@ -100,7 +101,8 @@ be removed** before Stage A confirmation is recorded and verified.
 - Consolidate upstream spatial microsimulation in `Syspop` (`syspop-core`)
   consuming `populate.cohort.v1`, eliminating duplicated Python/R/mirror IPF
   logic.
-- Propagate `draw_id` cohort uncertainty from `populate` into `voiage` DCEA/EVPPI/EVSI.
+- Propagate `draw_id` cohort uncertainty from `populate` into `voiage`
+  DCEA/EVPPI/EVSI.
 - Carry `"medallion_layer": "bronze" | "silver" | "gold"` on all sibling JSON
   manifests (keeping `src/medallion.rs` strictly 3-tier; Platinum remains
   conceptual).
@@ -108,7 +110,8 @@ be removed** before Stage A confirmation is recorded and verified.
 ### Won't Have
 
 - No standalone `mchs` dependency (all costing targets `dapane`).
-- No fourth storage tier in `src/medallion.rs` or unverified removal of `frontier/*.py`.
+- No fourth storage tier in `src/medallion.rs` or unverified removal of
+  `frontier/*.py` .
 - No vector/LLM GraphRAG indexing inside core crates (`populate-core`,
   `syspop-core`, `kairos`) and zero indexing of unit-record agents, suppressed
   `ILOC`/`IARE` cells, or `public_promotion_hold == true` artifacts.
@@ -140,14 +143,16 @@ flowchart TD
 ## Frontier & Beyond-Frontier Horizon (Reuse-First)
 
 - **IPU household-person synthesis** (`populate` → `Syspop`).
-- **Credal interval-marginal ensembles** (`populate` `draw_id` → `paignia` → `voiage`).
+- **Credal interval-marginal ensembles** (`populate` `draw_id` → `paignia` →
+  `voiage` ).
 - **Disclosure-controlled synthesis (`DP-IPF` / RR3)** via `privacy_budget`
   (`epsilon`, `delta`, `mechanism`).
 - **Zero-copy Arrow C Data Interface** (`kairo-ecs-arrow-ffi`, `Polars`,
   `DuckDB-Wasm`, `PMTiles`).
 - **Longitudinal lifecourse & disaster displacement** (`Syspop`
   `activity_diary_v1` → `kairos` → `innovate`).
-- **Formal bounded verification** (`proptest` + optional `Kani` on small Rust kernels).
+- **Formal bounded verification** (`proptest` + optional `Kani` on small Rust
+  kernels).
 
 ### TRACK-20-PR-4 — Shared Epistemic Publication & Governance Package Extraction
 

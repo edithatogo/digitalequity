@@ -32,8 +32,10 @@ assert not screen["structural_pass"]
 `classify_vsup_cell` takes dimensionless binary64 scores in `[0, 1]`.
 Suppressed and unknown scores must be null; observed zero remains numeric.
 Missing uncertainty on a numeric cell retains the historical display default
-`0.15`. That default is a display policy, not measured uncertainty. The thresholds
-are `0.35` and `0.65`; high-certainty axis thresholds are `0.5`. Generic bin names
+`0.15` . That default is a display policy, not measured uncertainty. The
+thresholds
+are `0.35` and `0.65` ; high-certainty axis thresholds are `0.5` . Generic bin
+names
 `high_x`, `high_y` and `high_both` leave domain labels to the caller.
 
 `paint_vsup_cell` applies the same palette, hatching and label contrast to an
@@ -42,7 +44,8 @@ historical rendering operations without adding a renderer framework. Geographic
 layout, canvas implementation, SVG/PDF provenance and legends stay with the
 application. Cell-level painting does not authorize release of the figure.
 
-`screen_complementary_suppression` requires unique cell identities and keeps each
+`screen_complementary_suppression` requires unique cell identities and keeps
+each
 ordered stratum tuple separate.
 One suppressed cell and a published total in the same stratum fail its screen.
 Two suppressed cells at different geographic scales cannot protect each other.
@@ -72,7 +75,8 @@ metadata, not a legal assessment by this package.
 
 ## Versioned exchange and qualification
 
-The package version is `0.1.0`, algorithm contract is `epistemic.publication.v1`,
+The package version is `0.1.0` , algorithm contract is
+`epistemic.publication.v1` ,
 and separate request, response and exchange schemas end in `.v1`. The repository
 qualification driver uses its existing `frontier/provider_ipc.py` transport;
 the package itself has no transport dependency. It records the exact provider

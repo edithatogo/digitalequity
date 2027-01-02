@@ -1,7 +1,9 @@
 # Retained source recovery and qualification — 30 December 2026
 
-Status: **bounded source recovery and publication-candidate preparation recorded;
-adapter receiving, canonical registration and real analytical execution remain pending**.
+Status: **bounded source recovery and publication-candidate preparation
+recorded;
+adapter receiving, canonical registration and real analytical execution remain
+pending**.
 
 Baseline: `0c3127c9e2ddecdb085865cce50257f5ceda0393` (#334), verified from
 current main before work. This increment belongs to source intake, Track 21
@@ -11,18 +13,50 @@ the single receiving integrator; TRACK-24 is still explicitly unassigned.
 
 ## What is now available
 
-| Result | Exact evidence | Meaning |
-| --- | --- | --- |
-| Ten original data objects and five terms/support objects recovered | [Health/regional recovery](recovery.json), [foundation recovery](foundation-recovery.json) | Nine AIHW/ABS data packages plus the previously admitted ADII 2025 report; original availability, not new source admission |
-| Four historical health/regional runs restored | [Recovery mapping](recovery.json) | 24 output files and four execution receipts; no regeneration or new numerical result |
-| Seven distinct historical producer files restored | [Downstream handoff](downstream-handoff.json) | Exact Git blobs from `896afcb6140159d91999b5067e5b68a242a05ffa`, hashed as evidence and not executed |
-| All 37 ABS/ADII public release paths read back exactly | [Public file receipt](public-file-recovery.json) | 36 distinct digests, including 20 candidate Silver paths with 19 distinct digests |
-| Thirteen mobile metadata paths read back at two immutable revisions | [Mobile metadata receipt](mobile-metadata-readback.json) | Ten distinct digests; no raw observation file recovered |
-| Four older Queensland ED originals recovered | [Acquisition](ed-acquisition.json), [schema diagnosis](ed-schema-inspection.json) | Original availability and metadata diagnosis; historical reporting-unit identity and attendance interpretation remain separate |
-| Four MBA terms/release documents acquired; seven HTTP 403 responses retained | [MBA acquisition](mba-acquisition.json) | Zero MBA data files or guides acquired; no unchanged requests retried |
-| Three exact ABS boundary ZIPs conditionally qualified for redistribution | [Independent rights review](rights.json) | Embedded product licences and member identities checked; transfer and independent Hub readback not performed |
-| 130 eligible exact source members staged | [Publisher handoff](publisher-handoff.json) | Three AIHW CSVs and 127 GCP data/support members, preserving original-container lineage |
-| Seventeen source/discovery-route candidates investigated | [Discovery record](discovery.json) | Official routes, periods, rights leads and downstream requirements; discovery is not admission |
+- **Result:** Ten original data objects and five terms/support objects recovered
+  - **Exact evidence:** [Health/regional recovery](recovery.json) ,
+    [foundation recovery](foundation-recovery.json)
+  - **Meaning:** Nine AIHW/ABS data packages plus the previously admitted ADII
+    2025 report; original availability, not new source admission
+- **Result:** Four historical health/regional runs restored
+  - **Exact evidence:** [Recovery mapping](recovery.json)
+  - **Meaning:** 24 output files and four execution receipts; no regeneration or
+    new numerical result
+- **Result:** Seven distinct historical producer files restored
+  - **Exact evidence:** [Downstream handoff](downstream-handoff.json)
+  - **Meaning:** Exact Git blobs from `896afcb6140159d91999b5067e5b68a242a05ffa`
+    , hashed as evidence and not executed
+- **Result:** All 37 ABS/ADII public release paths read back exactly
+  - **Exact evidence:** [Public file receipt](public-file-recovery.json)
+  - **Meaning:** 36 distinct digests, including 20 candidate Silver paths with
+    19 distinct digests
+- **Result:** Thirteen mobile metadata paths read back at two immutable
+  revisions
+  - **Exact evidence:** [Mobile metadata receipt](mobile-metadata-readback.json)
+  - **Meaning:** Ten distinct digests; no raw observation file recovered
+- **Result:** Four older Queensland ED originals recovered
+  - **Exact evidence:** [Acquisition](ed-acquisition.json) ,
+    [schema diagnosis](ed-schema-inspection.json)
+  - **Meaning:** Original availability and metadata diagnosis; historical
+    reporting-unit identity and attendance interpretation remain separate
+- **Result:** Four MBA terms/release documents acquired; seven HTTP 403
+  responses retained
+  - **Exact evidence:** [MBA acquisition](mba-acquisition.json)
+  - **Meaning:** Zero MBA data files or guides acquired; no unchanged requests
+    retried
+- **Result:** Three exact ABS boundary ZIPs conditionally qualified for
+  redistribution
+  - **Exact evidence:** [Independent rights review](rights.json)
+  - **Meaning:** Embedded product licences and member identities checked;
+    transfer and independent Hub readback not performed
+- **Result:** 130 eligible exact source members staged
+  - **Exact evidence:** [Publisher handoff](publisher-handoff.json)
+  - **Meaning:** Three AIHW CSVs and 127 GCP data/support members, preserving
+    original-container lineage
+- **Result:** Seventeen source/discovery-route candidates investigated
+  - **Exact evidence:** [Discovery record](discovery.json)
+  - **Meaning:** Official routes, periods, rights leads and downstream
+    requirements; discovery is not admission
 
 The three boundary originals are the Mesh Block, SA1 and SA2 ASGS 2021
 GDA2020 ZIPs. The recovered Census DataPack is **Queensland SA2 only**.
@@ -38,8 +72,12 @@ measurement definitions with each observation.
 
 The two public releases remain:
 
-- ABS: `edithatogo/digitalequity-public-data@0e3afd440712aeb7a9f2091f8e4ed07abf3caceb`.
-- ADII: `edithatogo/digitalequity-adii-2024@1bae673dcf47a1b40b3aa14f734bbd7b82c468e5`.
+- ABS:
+  `edithatogo/digitalequity-public-data@0e3afd440712aeb7a9f2091f8e4ed07abf3caceb`
+  .
+- ADII:
+  `edithatogo/digitalequity-adii-2024@1bae673dcf47a1b40b3aa14f734bbd7b82c468e5`
+  .
 
 The mobile-audit metadata revisions were independently read back as
 `cf21a09308cbecea74e507d0e95640cb7091b3ab` (five historical paths) and
@@ -72,11 +110,13 @@ terms snapshots are retained even where URL and length agree. Changed
 current bytes cannot silently replace those snapshots or establish a
 changed substantive licence.
 
-The [official ACMA notice](https://www.acma.gov.au/temporary-changes-acma-online-services)
+The
+[official ACMA notice](https://www.acma.gov.au/temporary-changes-acma-online-services)
 documents a temporary suspension of affected portals through **4 January
 2027, 07:00 Brisbane** (08:00 AEDT). Defer unchanged requests to affected
 services until then. This notice does not prove the cause of every earlier
-RRL request. The [documented RRL archive](https://www.acma.gov.au/register-radiocommunications-licences-archive)
+RRL request. The
+[documented RRL archive](https://www.acma.gov.au/register-radiocommunications-licences-archive)
 uses monthly query tables; the earlier dated-ZIP-link screen cannot prove
 that historical records do not exist. Licence validity still cannot
 substitute for commissioning or actual service timing.
@@ -142,10 +182,12 @@ lock](../../protocols/health-recovered-source-lock-20261230.json). The
 [execution receipt](health-retained-recovery.json) binds lock SHA-256
 `868c9a47b37ba2dd1287077b2687e4386c35db6c8d627e91949ce0529b40cda1`.
 It explicitly records no analysis, catalogue registration or publication.
-The [candidate regional guide](https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/docs/regional-equity.md#retain-verified-progress-and-recover-existing-originals)
+The
+[candidate regional guide](https://github.com/edithatogo/digitalequity/blob/701e345e99f3654af7eb35cb6272da660f82f53b/docs/regional-equity.md#retain-verified-progress-and-recover-existing-originals)
 documents the same existing helper and operational limits.
 
-The same candidate extends the existing ED module with the explicit library function
+The same candidate extends the existing ED module with the explicit library
+function
 `historical_rows(raw, dictionary_raw, edition=...)` for `2022Q4`, `2023Q3`,
 `2023Q4` and `2024Q1`. It checks the exact original and dictionary identities,
 preserves every decoded native field and row locator, and normalises only
@@ -164,9 +206,11 @@ or aggregation is claimed.
 The [operational-owner handoff](operational-owner-handoff.json) binds both
 modified tools and their existing explicit test suites. The sole Track 15
 operational writer must review and adopt those exact source bytes in the
-current-source inventory. This evidence-only increment contains neither adapter implementation nor its
+current-source inventory. This evidence-only increment contains neither adapter
+implementation nor its
 modified tests/guide. Those five paths remain in PR #338, held for operational
-adoption. The shared inventory, verification harness and workflows remain unchanged.
+adoption. The shared inventory, verification harness and workflows remain
+unchanged.
 
 The [first complete focused verification](verification-attempt-1.json) ran
 the existing automation and continuation profiles on unchanged source:
@@ -201,7 +245,8 @@ handoff also makes the unresolved 52,913 residual explicit. No source or
 executable bytes changed in response to these findings.
 
 All three roles permit an independently reviewed evidence-only split, with
-the implementation remaining in PR #338. A [fresh unchanged-source run](evidence-only-verification.json)
+the implementation remaining in PR #338. A
+[fresh unchanged-source run](evidence-only-verification.json)
 of the existing automation and continuation profiles passed **all 104 checks**
 for this evidence-only worktree. That pass does not admit the excluded code.
 The exact receiving tree still requires panel reconciliation and hosted checks.
@@ -245,7 +290,8 @@ The [human-readable handoff](downstream-handoff.md) and
 periods, permissions, producer revisions, resolved availability requirements,
 remaining gates and the existing execution commands.
 
-The [canonical registration procedure](../../../docs/medallion-registration-handoff.md)
+The
+[canonical registration procedure](../../../docs/medallion-registration-handoff.md)
 already supports the recovered health/regional runs and ABS release.
 The Track 15 PR-6 receiving owner must supply the approved external 1.1.0
 inventory and interpreter decision, and an admitted transport into the

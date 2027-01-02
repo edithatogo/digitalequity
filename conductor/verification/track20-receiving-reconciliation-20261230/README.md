@@ -41,7 +41,8 @@ not complete, and both Australian production modules remain unchanged.
 
 [Consumer PR #344](https://github.com/edithatogo/digitalequity/pull/344)
 at `8f5f8854435bbc0e4b3054a3615677e2d33dc136` passed native job
-[163349178526](https://github.com/edithatogo/digitalequity/actions/runs/52775007343/job/163349178526).
+[163349178526](https://github.com/edithatogo/digitalequity/actions/runs/52775007343/job/163349178526)
+.
 The [qualification summary](./manski-native-8f5f885-summary.json) preserves
 the original receipt digest, provider source/build identities, 188 installed
 native calls, 83 numerical cases, eleven refusals, 94 parameter decodes and
@@ -54,7 +55,8 @@ The provider is Voiage `5c85795843f36910cd7a085a8e252ad96174afa2` from
 Its upstream protected receiving remains open. The three independent
 methods, governance and reproducibility reviews now pass; the
 [panel receipt](./manski-receiving-panel-8f5f885.json) records their scopes
-and exact evidence identities. PR344 follows PR339; the upstream provider must be received
+and exact evidence identities. PR344 follows PR339; the upstream provider must
+be received
 before this consumer. Exact-rational bounds, incompatible assumptions,
 true zero and binary64 reporting underflow remain distinct. No units,
 missingness, protected status or publication authority are inferred.
@@ -90,7 +92,8 @@ receiving remain open.
 ## Kairos authoritative identities and receiving sequence
 
 The [three-role panel](./receiving-panel-690ecd6-v1.json) passes the bounded
-identity and copied Arrow contract at PR555 `690ecd65f0785adb0681c030d94871a3bdb50ec8`.
+identity and copied Arrow contract at PR555
+`690ecd65f0785adb0681c030d94871a3bdb50ec8` .
 The exact Rust 1.99.1/Python 3.15.2/PyArrow 26 artifact passed thirteen binding
 tests. Independent replay verifies five events, two IPC streams and fourteen
 columns; C11 and ctypes layouts agree. Opaque handles and authoritative EventIds
@@ -98,7 +101,8 @@ remain distinct, and each reset starts a new identity namespace. Native
 LargeUtf8 and copied DTO Utf8 retain separate physical profiles. Consumers
 continue to own payload copies, units, missingness, protection and holds.
 
-PR554's test-only prerequisite was [received under the existing protection](./protected-receiving-86c2fe6-v1.json)
+PR554's test-only prerequisite was
+[received under the existing protection](./protected-receiving-86c2fe6-v1.json)
 at `86c2fe680c32aa85fa53e6a5de344519d3258ddc`, with all five enforced contexts
 and the exact reviewed tree. Its independent source-receiving addendum applies
 the repository's owned-surface rule; four failed ancillary documentation,
@@ -112,7 +116,8 @@ Application payload/occupancy replay, rollback and Stage B remain separate.
 
 [MARS PR271](https://github.com/edithatogo/mars/pull/271), candidate
 `bfe9c388d8d73067e19bcba899926385c56f49c0`, preserves complete training feature
-width and refuses invalid individual weights. Its [panel](./receiving-panel-bfe9c38-v1.json)
+width and refuses invalid individual weights. Its
+[panel](./receiving-panel-bfe9c38-v1.json)
 passes three independent reviews and authenticates Rust 1.101.0/Python 3.14.11
 hosted execution: 43 tests without skips, sixteen fit calls (eleven successful,
 five refused), 829 predictions including 434 held-out points, and 44 matched
@@ -134,7 +139,8 @@ unprotected merge is not silently counted as the requested protected receipt.
 ## Exact privacy handoffs to the existing central writer
 
 The existing central writer now receives its bounded parent package through
-[Repository Standards PR #836](https://github.com/edithatogo/repository-standards/pull/836),
+[Repository Standards PR #836](https://github.com/edithatogo/repository-standards/pull/836)
+,
 which consolidates the successors of historical PR805 and PR831. The
 [versioned Track20 carry-forward](https://github.com/edithatogo/repository-standards/pull/836#issuecomment-8227557684)
 supplies the complete handoffs without expanding that package's existing
@@ -143,11 +149,19 @@ These additive records supply native
 finding identities and substantive source proofs. They do not alter admission,
 disable detectors, change consumer pins or mark any failed privacy gate passed.
 
-| Capability | Native identity record | Independent review | Current admission |
-| --- | --- | --- | --- |
-| Publication | [Native V2](./publication-privacy-native-v2.json) | [Review V2](./publication-privacy-review-v2.json) | Two blockers, zero reviewed |
-| Manski | [Native V2](./manski-privacy-native-v2.json) | [Review V2](./manski-privacy-review-v2.json) | Four blockers, zero reviewed |
-| EVPI | [Native V2](./evpi-privacy-native-v2.json) | [Review V2](./evpi-privacy-review-v2.json) | Sixteen blocking synthetic numeric spans |
+- **Capability:** Publication
+  - **Native identity record:**
+    [Native V2](./publication-privacy-native-v2.json)
+  - **Independent review:** [Review V2](./publication-privacy-review-v2.json)
+  - **Current admission:** Two blockers, zero reviewed
+- **Capability:** Manski
+  - **Native identity record:** [Native V2](./manski-privacy-native-v2.json)
+  - **Independent review:** [Review V2](./manski-privacy-review-v2.json)
+  - **Current admission:** Four blockers, zero reviewed
+- **Capability:** EVPI
+  - **Native identity record:** [Native V2](./evpi-privacy-native-v2.json)
+  - **Independent review:** [Review V2](./evpi-privacy-review-v2.json)
+  - **Current admission:** Sixteen blocking synthetic numeric spans
 
 Publication uses unchanged producer `28404ad0200f1b4e63cb715347c0c9a5f5d3068e`
 and the actual hosted merge range. Both observed Gitleaks matches are the
@@ -173,8 +187,10 @@ checks must then pass. Technical classification is not research disclosure
 approval.
 
 PR345's copied native receipts also expose two public scanner-source checksums
-as four commit-bound findings. Their [exact identity handoff](https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8226545189)
-and [independent native/source review](https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8227241151)
+as four commit-bound findings. Their
+[exact identity handoff](https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8226545189)
+and
+[independent native/source review](https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8227241151)
 preserve exit 1 and zero reviewed findings. Later source-identical merge copies
 still require the existing complete-file, mode and ancestry controls; no
 arbitrary future-commit admission is inferred.
@@ -192,7 +208,8 @@ empirical scientific findings or permission to release research.
 
 ## Capability and provider revision matrix
 
-The [current versioned matrix](./provider-revisions-v2.json) separates received bounded
+The [current versioned matrix](./provider-revisions-v2.json) separates received
+bounded
 capabilities from unreceived candidates and remaining production migrations.
 Its status does not expand any historical qualification domain. The
 [V1 matrix](./provider-revisions-v1.json) remains an unchanged historical

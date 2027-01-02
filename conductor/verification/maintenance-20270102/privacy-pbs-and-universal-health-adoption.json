@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "status": "candidate_adoption",
+  "date": "2027-01-02",
+  "history": {
+    "prior_consumer_revision": "3b87bf52006f785735f7e6e66194b80bcf6fdb68",
+    "prior_adoption_path": "conductor/verification/maintenance-20270102/privacy-351-frozen-controls-adoption.json",
+    "prior_adoption_sha256": "b194cab77c5ce6070ed19d8d598dd36292a3332747b9b4e99c8232027dd05739"
+  },
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "prior_revision": "55da846222eedb2142f3a7ac6c3e2cc33cd69701",
+    "revision": "b9cf96c03ae00b5dcc55bacbbdbdfc4460f1fe79",
+    "privacy_pr": 939,
+    "received_on_main": true,
+    "note": "Adopts verified pbs-monthly-source-recovery-v1.json:46 public AIHW HWE 98 dataset identifier FP (49/49 full_history privacy) and fixes all 268 markdownlint errors across 22 files for universal-health."
+  },
+  "consumer": {
+    "pin_occurrences": {
+      ".github/repository-standards.json": 1,
+      ".github/workflows/local-agent-maintenance.yml": 2,
+      ".github/workflows/operational-acceptance.yml": 1,
+      ".github/workflows/repository-maintenance.yml": 2,
+      ".github/workflows/standards-automation.yml": 18,
+      ".github/workflows/standards-events.yml": 6
+    },
+    "prior_sha256": {
+      ".github/repository-standards.json": "74ef0e11813068ca7f4bac79933ba4dbc5c616a238145f1b2f6d77d2e41a10c8",
+      ".github/workflows/local-agent-maintenance.yml": "1638538d107624d71720d2c65ae11ce32538cfe423fbce9d5af17f0ac78f9826",
+      ".github/workflows/operational-acceptance.yml": "71aee71c68071847f368fd0e85ce9fcae0310f0e6e79d4408b09009792d5f0ed",
+      ".github/workflows/repository-maintenance.yml": "53a860331d7125da6ffbe773cf845cf14a24544dd99746637546eec5e5067350",
+      ".github/workflows/standards-automation.yml": "6c6627a5167a6231c01f05eb96288d681823279b599e47c853a9eeaed8e5f10d",
+      ".github/workflows/standards-events.yml": "98309612911ac7a954fae997f09e4dd7a16d6359c7c6814ad4d73d8b6c836ed7"
+    },
+    "candidate_sha256": {
+      ".github/repository-standards.json": "c8c4d4149e75d3ec62beffc7602a523c227c00234c37c8f2e0c352f5e404f7bc",
+      ".github/workflows/local-agent-maintenance.yml": "59d61beb99279fe8f2f09248497a8c2055b57b299f3235bf9663bb6d89fc5720",
+      ".github/workflows/operational-acceptance.yml": "faba34a1dc323e9a9a4fcc9dd2c55e270e7f842a782be020e05fa1a8b4608b1a",
+      ".github/workflows/repository-maintenance.yml": "69e936a62185f8dd67d47f7a13658571f01b39995d0756ebfbaf5cfc75c6f6ed",
+      ".github/workflows/standards-automation.yml": "59ba0d67215af599f2597f8178c5f89ab911af86dc3cb3f46e8f3b7d3ec03c77",
+      ".github/workflows/standards-events.yml": "f8a49193414b717751a6257dcad04cbc4aa10a048ed45ae0b4488746c9afe034"
+    },
+    "continuation_registry_sha256": {
+      "prior": "6bb751337590743c00d132b4e0c0191e42f6b667ff1844f482a38c2264dae2c2",
+      "current": "3a9e75827c9eb2e065be4f676f25687891eecde528a469d4f51ab4c0e098f531"
+    }
+  },
+  "source_forward": {
+    "docs/epistemic-publication.md": {
+      "prior": "40de2f0d609d99179eec198408aab96bb0fd56ce3ae44b352c6211e88a75a25d",
+      "current": "69a3c0209e097dbd22643862f8d1388d40b2cd26122dd1126652e1ea17bf1912"
+    },
+    "packages/epistemic-publication/README.md": {
+      "prior": "fe2e2b7852f84abde4033611cb744770b31a46cd5021f33d4dd55b62363ed19b",
+      "current": "592ef892f51a8a80e593bc5b76135358aa1702eac521add89924e5d3bc863d72"
+    },
+    ".github/workflows/track20-dapane-discount-receiving.yml": {
+      "prior": "2e2057001ee27924fc4cd4d0e524f4b2464f3c3f6ebc9b9f90aaeabc0e269a33",
+      "current": "2e2057001ee27924fc4cd4d0e524f4b2464f3c3f6ebc9b9f90aaeabc0e269a33"
+    }
+  }
+}

@@ -12,32 +12,41 @@ passing interop parity receipt verified).
   schemas and Arrow IPC or Parquet at each provider boundary.
   The six default calculations below cover method agreement and
   consumer-side tables only.
-  - [x] Check [provider manifest separation](../../../docs/provider-manifests.md)
+  - [x] Check
+    [provider manifest separation](../../../docs/provider-manifests.md)
     across all registered local provider schemas. Verify the data
     layers, promotion holds, version and IPC digest fields. Require
     cross-schema rejection and keep external provider file contracts
     and native command interfaces explicit.
-    The [receiving record](../../verification/track20-clocks-and-sets-20261228/README.md)
+    The
+    [receiving record](../../verification/track20-clocks-and-sets-20261228/README.md)
     verifies the 20 registered local schemas. External file contracts
     and native implementation APIs have separate checks. Shared
     publication and partial-identification routes remain open.
   - [x] Exchange requests and replies at the Voiage worker boundary
     using versioned manifests and typed Arrow data. Preserve the
     provider edition, scenario outputs and independent JSON comparator.
-  - [x] Carry the three [Dapane CLI operations](../../../docs/dapane-runtime.md#typed-request-and-response)
+  - [x] Carry the three
+    [Dapane CLI operations](../../../docs/dapane-runtime.md#typed-request-and-response)
     through a versioned Arrow IPC bridge. Keep the pinned command's
     JSON interface, original monetary precision and independent tests.
-  The [receiving evidence](../../verification/track20-worker-exchanges-20261227/README.md)
+  The
+  [receiving evidence](../../verification/track20-worker-exchanges-20261227/README.md)
   distinguishes the worker and bridge from the JSON comparisons
   and records the four provider jobs that finished after #256 merged.
 
 ## Slice 1 — `TRACK-20-PR-1`: `dapane` & `voiage` Upstream Cutover
 
-- [x] **Stage A:** Six bounded capabilities qualified with merged, pinned upstream
-  providers and verified hosted parity. See the [Slice 1 acceptance receipt](../../verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json).
-  Consumer Python 3.15.1; Dapane native CLI; Voiage locked Python 3.15.2 provider.
+- [x] **Stage A:** Six bounded capabilities qualified with merged, pinned
+  upstream
+  providers and verified hosted parity. See the
+  [Slice 1 acceptance receipt](../../verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json)
+  .
+  Consumer Python 3.15.1; Dapane native CLI; Voiage locked Python 3.15.2
+  provider.
   EVPPI parity is against the versioned current cross-fitted implementation;
-  historical in-sample differences remain preserved. Formal EVSI, observed costs,
+  historical in-sample differences remain preserved. Formal EVSI, observed
+  costs,
   scientific promotion and production mirror retirement are not accepted by this
   gate.
 - [x] **Stage B** began with the opt-in NEP26 discount comparison in
@@ -62,11 +71,13 @@ passing interop parity receipt verified).
   `paignia-solve`/`paignia-io`, and `UOGTO`, pin SHAs, and record passing
   parity receipts via `verify_track19_innovate_interop.py` and
   `verify_track19_paignia_uogto_interop.py`.
-- [x] **Stage B:** The [receiving decision](../../verification/track20-stage-b2/README.md)
+- [x] **Stage B:** The
+  [receiving decision](../../verification/track20-stage-b2/README.md)
   records the default Innovate and Paignia consumers, the pinned UOGTO
   annotation check, retired production solvers and retained historical
   controls. The standalone game helper requires an exact rational proof.
-  - [x] Exchange the 15 [Innovate calls](../../../docs/innovate-runtime.md#numerical-exchange)
+  - [x] Exchange the 15
+    [Innovate calls](../../../docs/innovate-runtime.md#numerical-exchange)
     as versioned manifests and typed numerical streams. Check the bytes
     handed to and from the worker with an independent reader. Freeze a
     pre-cutover control for solver retirement.
@@ -108,12 +119,14 @@ passing interop parity receipt verified).
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
-  - [~] Qualify the [stateful native identity and event-log boundary](../../verification/track20-kairos-stateful-20261230/README.md)
+  - [~] Qualify the
+    [stateful native identity and event-log boundary](../../verification/track20-kairos-stateful-20261230/README.md)
     through an installed Python 3.15.2 provider and a separate Python 3.15.1
     consumer. Preserve run namespaces, payload snapshots, missingness, holds
     and distinct Arrow physical profiles. Kairos PR #555 remains unreceived
     pending applicable documentation checks; no production scheduler is retired.
-  - [x] Reconstructed [eleven additional comparisons](../../verification/track20-extended-comparisons-20261227/README.md)
+  - [x] Reconstructed
+    [eleven additional comparisons](../../verification/track20-extended-comparisons-20261227/README.md)
     against the original Git trees. Preserve differences in allocation
     and interval methods. Upstream support for the bounded treatment
     assumptions and the full Stage A decision remain open.
@@ -141,7 +154,8 @@ passing interop parity receipt verified).
     and Arrow stream as the Python producer. Reject a different
     population, protected status, run identity or trailing data before
     dispatch. Retain the original event and replay fingerprints.
-  - [x] Verify the [Populate and Syspop exchanges](../../../docs/cohort-interop.md#typed-household-calls)
+  - [x] Verify the
+    [Populate and Syspop exchanges](../../../docs/cohort-interop.md#typed-household-calls)
     on both paths through fitting, rounding and population construction.
     Keep a protected population out of diary generation and scheduling.
     Retain both integerisation policies and all Stage A requirements.
@@ -157,12 +171,14 @@ passing interop parity receipt verified).
     Retain only aggregate evidence after the comparison. Keep the
     [failed checks and corrected aggregate](../../verification/track20-held-cohort/README.md#why-the-two-summaries-differ)
     with the original reference.
-  - [x] Pass only the unheld [synthetic weight draws](../../../docs/cohort-draws.md)
+  - [x] Pass only the unheld
+    [synthetic weight draws](../../../docs/cohort-draws.md)
     to the paired welfare and information checks. Keep the 34 draw
     identities and both boundary cases separate from the 32-state
     decision comparison. Do not release either population.
   - [x] Verify household and person margins together on two synthetic
-    areas with [iterative proportional updating](../../../docs/household-person-fit.md).
+    areas with
+    [iterative proportional updating](../../../docs/household-person-fit.md) .
     Check the exact integer solutions and assigned households under
     the pinned providers. Withhold nonconvergent and ambiguous fits.
     Keep the held examples out of diaries and scheduling.
@@ -171,17 +187,21 @@ passing interop parity receipt verified).
     budget metadata and row and column fitting. Repeat with the same
     public seeds for software comparison. Keep every example on hold
     and make no privacy or disclosure guarantee.
-  - [x] Check the [population, game and welfare comparison](../../../docs/weight-enclosures.md).
+  - [x] Check the
+    [population, game and welfare comparison](../../../docs/weight-enclosures.md)
+    .
     Preserve draw identity through Paignia and Voiage. Verify joint
     payoff support separately from the reported outer bounds. Never
     use a protected population to form a game or welfare request.
-    The [four comparison records](../../verification/track20-synthetic-weights-20261228/README.md)
+    The
+    [four comparison records](../../verification/track20-synthetic-weights-20261228/README.md)
     cover only these synthetic examples. Exact allocation parity,
     shared partial identification and full Stage A remain open.
   - [x] Merge `integerize_largest_remainder` and PyO3 binding upstream in
     `edithatogo/populate` PR #22 (`36e7d6f040c416b605e0179cc290486f03398ccf`),
     preserving the Stage B mirror-retirement hold on `frontier/*.py`.
-  - [x] Replay the [five synthetic allocations](../../verification/reconciliation-20261229/README.md#track-20-provider-comparison)
+  - [x] Replay the
+    [five synthetic allocations](../../verification/reconciliation-20261229/README.md#track-20-provider-comparison)
     on the merged tree. The Python binding matched 240 counts. A
     separate two-cell control showed that binary64 rounding can change
     the order of exact remainders. The exact-rational proposal is
@@ -193,7 +213,8 @@ passing interop parity receipt verified).
     exact `[0, 1]` and binary64 `[1, 0]` near-tie results, and the prior
     offline-cache failure. The native binding passed 1,034 comparisons
     and 14 refusals; an independent integer oracle reproduced its digest.
-  - [x] Receive the [exact allocation exchange](../../../docs/exact-populate-allocation.md)
+  - [x] Receive the
+    [exact allocation exchange](../../../docs/exact-populate-allocation.md)
     through linked Arrow manifests and independent Polars decoding in
     [PR #341](https://github.com/edithatogo/digitalequity/pull/341), received at
     `9832498c4a1b7f4b6bca73b4e23f486be29e34b5`. The 267 controls passed
@@ -201,10 +222,12 @@ passing interop parity receipt verified).
     All eleven required checks and the three-role panel passed. Preserve
     the separate cohort/TRS pin and exact local fitting policy. This
     bounded exchange does not narrow unbounded local inputs or retire
-    the production allocator; the [receiving receipt](../../verification/track20-receiving-reconciliation-20261230/protected-receiving-9832498.json)
+    the production allocator; the
+    [receiving receipt](../../verification/track20-receiving-reconciliation-20261230/protected-receiving-9832498.json)
     keeps that Stage B decision open.
   - [x] Qualify explicit bounded Populate allocation through the existing
-    population and cascade API and CLI. [PR #347](https://github.com/edithatogo/digitalequity/pull/347)
+    population and cascade API and CLI.
+    [PR #347](https://github.com/edithatogo/digitalequity/pull/347)
     received the reviewed candidate at
     `6d69fdae9622aa98f4fb7429f1e29de0d259c1d2`, after the fresh hosted run,
     three independent reviews and eleven protected checks passed. Ten
@@ -223,7 +246,8 @@ passing interop parity receipt verified).
     using separate, invented test rates. Preserve the source ledger as
     unpriced and do not add costs across overlapping resource types.
     Withhold valuation and all economic conclusions.
-  - [x] Bind the [native occupancy request and all dispatch replies](../../../docs/household-occupancy.md#native-dispatch-messages)
+  - [x] Bind the
+    [native occupancy request and all dispatch replies](../../../docs/household-occupancy.md#native-dispatch-messages)
     to the reviewed manifests. Preserve the six prior refusals, both
     protected paths and every earlier event and quantity digest.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
@@ -234,11 +258,13 @@ passing interop parity receipt verified).
   synthetic inputs, hinge and interaction model specifications, and
   return predictions through Arrow IPC. Keep the Track 11 holds in the
   consumer and treat fitting and threshold discovery as separate gates.
-  - [x] Compare five [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
+  - [x] Compare five
+    [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
     with their known knots, each provider export and the 64 withheld
     points per curve. Keep empirical thresholds, confidence intervals
     and training equivalence outside this benchmark.
-  - [x] Verify [grouped predictions](../../../docs/mars-prediction.md#grouped-study-04-predictions)
+  - [x] Verify
+    [grouped predictions](../../../docs/mars-prediction.md#grouped-study-04-predictions)
     from the fixed-design consumer across all eligible folds on
     synthetic rows. Restrict the exchange to provider model fields,
     metadata and unlabelled predictors. Keep the original absent scores.
@@ -272,23 +298,28 @@ passing interop parity receipt verified).
   and the local sensitivity routine. Retain empty smoothness sets when
   the pre-periods contradict the proposed restriction. This comparison
   leaves confidence set equivalence and Manski provider support open.
-  - [x] Check [known-path coverage](../../../docs/moderndid-bounds.md#known-path-coverage)
+  - [x] Check
+    [known-path coverage](../../../docs/moderndid-bounds.md#known-path-coverage)
     in the same 96 examples. Compare conservative intervals with
     folded-normal critical values at a fixed standard error. Preserve
     the different procedures, the 15 empty sets and all empirical holds.
-  - [x] Check the [bounded treatment assumptions](../../../docs/manski-support.md)
+  - [x] Check the
+    [bounded treatment assumptions](../../../docs/manski-support.md)
     and missingness ranges against an independent four-mean enumeration.
     Preserve incompatible sets, protected inputs and the Stage A gate.
-  - [x] Check the pinned optimizer for [two noisy pre-periods](../../../docs/moderndid-bounds.md#two-noisy-pre-periods)
+  - [x] Check the pinned optimizer for
+    [two noisy pre-periods](../../../docs/moderndid-bounds.md#two-noisy-pre-periods)
     against an independent calculation. Report numerical tolerances
     and distinguish the conservative local interval from the provider
     interval under a fixed Gaussian error model. Keep the empirical hold.
-  - [x] Compare [conditional confidence sets](../../../docs/conditional-sensitivity.md)
+  - [x] Compare
+    [conditional confidence sets](../../../docs/conditional-sensitivity.md)
     on complete synthetic grids, including disconnected sets. Check
     each ModernDiD decision independently and compare the conservative
     local interval under its own assumptions. Preserve empty sets,
     hold status and the separate shared Manski requirement.
-  - [x] Check [containment between ticks](../../../docs/conditional-sensitivity.md#does-containment-survive-between-ticks)
+  - [x] Check
+    [containment between ticks](../../../docs/conditional-sensitivity.md#does-containment-survive-between-ticks)
     on the same 220 synthetic designs. The six
     [tests](../../../tests/test_track20_ranges.py) reconstruct all 35,420
     paired decisions and the conditional components. Six main cases
@@ -327,16 +358,20 @@ passing interop parity receipt verified).
 ### Receiving successor V3 — 30 December 2026
 
 The owner designated this Track 20 chat as the sole receiving integrator for
-versioned workstream handoffs. [Native receiving V3](../../verification/track20-upstream-receiving-20261230/native-receiving-v3.json) records the exact
+versioned workstream handoffs.
+[Native receiving V3](../../verification/track20-upstream-receiving-20261230/native-receiving-v3.json)
+records the exact
 reviewed tree and independent allocation/MARS comparisons. All eight jobs in
 run 52755733229 passed. The separate estimator job failed because its isolated
 environment lacked `jsonschema`; that failure and the changes-required
-reproducibility review remain retained. [Source forward V3](../../verification/track20-upstream-receiving-20261230/source-forward-v3.json)
+reproducibility review remain retained.
+[Source forward V3](../../verification/track20-upstream-receiving-20261230/source-forward-v3.json)
 adds the existing hash-locked schema dependencies and preserves V2 bytes.
 Current-successor hosted checks and receiving review remain required.
 
 [Manski privacy handoff V1](../../verification/track20-upstream-receiving-20261230/manski-privacy-handoff-v1.json)
-and [EVPI privacy handoff V1](../../verification/track20-upstream-receiving-20261230/evpi-privacy-handoff-v1.json)
+and
+[EVPI privacy handoff V1](../../verification/track20-upstream-receiving-20261230/evpi-privacy-handoff-v1.json)
 route exact nonsecret/synthetic finding evidence to the operational automation
 and Repository Standards owner. Trusted scanner admission remains their
 implementation responsibility. No privacy gate, scientific hold or production
@@ -345,9 +380,12 @@ implementation is retired by this receiving correction.
 ### Shared publication receiving V4 — 30 December 2026
 
 Following the user's guidance and the cross-workstream ownership check,
-Digital Equity remains the current canonical owner. The independently versioned package lives
-in `packages/epistemic-publication`. [Package handoff V3](../../verification/track20-publication-receiving-20261230/package-handoff-v3.json)
-and [panel V4](../../verification/track20-publication-receiving-20261230/panel-v4.json)
+Digital Equity remains the current canonical owner. The independently versioned
+package lives
+in `packages/epistemic-publication` .
+[Package handoff V3](../../verification/track20-publication-receiving-20261230/package-handoff-v3.json)
+and
+[panel V4](../../verification/track20-publication-receiving-20261230/panel-v4.json)
 record the reviewed provider revision, deterministic installed wheel, retained
 licence correction and bounded independent comparisons.
 
@@ -358,7 +396,6 @@ separate environment and retains all completed and partial qualification
 evidence. Current hosted execution, integration review and protected receipt
 remain outstanding; Stage B remains gated. The live browser implementation
 is a separate consumer boundary and is not retired by this Python package.
-
 
 ### Receiving reconciliation V4 — 30 December 2026
 
@@ -373,10 +410,12 @@ retired by this reconciliation.
   full-tox gate passed. Digital Equity PR344 at
   `8f5f8854435bbc0e4b3054a3615677e2d33dc136` passed 188 installed native
   calls, 83 numerical cases and eleven refusals through Arrow/Polars.
-  The [native summary](../../verification/track20-receiving-reconciliation-20261230/manski-native-8f5f885-summary.json)
+  The
+  [native summary](../../verification/track20-receiving-reconciliation-20261230/manski-native-8f5f885-summary.json)
   retains exact identities, output digests, true-zero versus reporting-underflow
   behavior and all holds. The three independent consumer reviews now pass;
-  the [panel](../../verification/track20-receiving-reconciliation-20261230/manski-receiving-panel-8f5f885.json)
+  the
+  [panel](../../verification/track20-receiving-reconciliation-20261230/manski-receiving-panel-8f5f885.json)
   retains their bounded scopes. Receive the upstream provider before the
   downstream candidate; do not infer Stage A from a passed job.
 - [~] Resolve the demonstrated Voiage common-offset EVPI regression through
@@ -398,7 +437,9 @@ retired by this reconciliation.
   sixteen binding/conformance jobs passed. The three independent reviews
   pass their bounded scopes; required privacy and upstream receiving remain
   open. Preserve
-  the [failed run](../../verification/track20-receiving-reconciliation-20261230/evpi-full-tox-failure-80689a1-v1.json), distinct runtime
+  the
+  [failed run](../../verification/track20-receiving-reconciliation-20261230/evpi-full-tox-failure-80689a1-v1.json)
+  , distinct runtime
   profiles and narrower Blocker-Bounty refusal domain. Do not repeat unrelated
   accepted provider qualifications.
 - [~] Qualify the additional Kairos stateful scheduler and occupancy contract
@@ -424,7 +465,8 @@ retired by this reconciliation.
 - [x] Compare the raw MARS fitting policy independently with known answers and
   the retained Digital Equity policy. Three frozen controls show non-equivalence
   in both directions; preserve the local quantile hinge-pair/ridge method and
-  its CV helpers as a distinct contract. Do not override the compiled `Earth.fit`
+  its CV helpers as a distinct contract. Do not override the compiled
+  `Earth.fit`
   support flag or hide fitting-policy differences with a tolerance.
 - [~] Receive the bounded raw-fit boundary correction in
   [MARS PR271](https://github.com/edithatogo/mars/pull/271), candidate

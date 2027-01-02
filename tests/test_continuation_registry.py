@@ -1932,6 +1932,9 @@ class PublicReceiptTests(unittest.TestCase):
         p351_adoption_path = BASE / "verification/maintenance-20270102/privacy-351-frozen-controls-adoption.json"
         p351_adoption = json.loads(p351_adoption_path.read_bytes())
         self.assertEqual(p351_adoption["producer"]["revision"], "55da846222eedb2142f3a7ac6c3e2cc33cd69701")
+        pbs_uh_path = BASE / "verification/maintenance-20270102/privacy-pbs-and-universal-health-adoption.json"
+        pbs_uh = json.loads(pbs_uh_path.read_bytes())
+        self.assertEqual(pbs_uh["producer"]["revision"], "b9cf96c03ae00b5dcc55bacbbdbdfc4460f1fe79")
         # Merge non-overlapping Kairos stateful files from kairos_live
         for name in (
             ".github/workflows/track20-kairos-stateful-receiving.yml",
@@ -1972,6 +1975,16 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(p351_reg_update["prior"], live["current_source_sha256"]["tests/test_continuation_registry.py"])
         live["current_source_sha256"]["tests/test_continuation_registry.py"] = p351_reg_update["current"]
         publication_live["tests/test_continuation_registry.py"] = p351_reg_update["current"]
+        for name, binding in pbs_uh["source_forward"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            if name in live["current_source_sha256"]:
+                live["current_source_sha256"][name] = binding["current"]
+            if name in publication_live:
+                publication_live[name] = binding["current"]
+        pbs_reg_update = pbs_uh["consumer"]["continuation_registry_sha256"]
+        self.assertEqual(pbs_reg_update["prior"], live["current_source_sha256"]["tests/test_continuation_registry.py"])
+        live["current_source_sha256"]["tests/test_continuation_registry.py"] = pbs_reg_update["current"]
+        publication_live["tests/test_continuation_registry.py"] = pbs_reg_update["current"]
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])})
         self.check_current_files(BASE.parent, {name: publication_live[name]
@@ -3472,7 +3485,7 @@ class PublicReceiptTests(unittest.TestCase):
             self.assertEqual(original.count(old_pin.encode()), count)
             self.assertEqual(historical, original.replace(old_pin.encode(), pin.encode()))
         setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
-        self.assertEqual(setup["upstream"]["revision"], "55da846222eedb2142f3a7ac6c3e2cc33cd69701")
+        self.assertEqual(setup["upstream"]["revision"], "b9cf96c03ae00b5dcc55bacbbdbdfc4460f1fe79")
         self.assertEqual(setup["maintenance_profile"]["template_sha256"],
                          check_maintenance_contract.MANAGED_CALLERS)
 
