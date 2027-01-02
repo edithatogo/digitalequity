@@ -93,7 +93,8 @@ synthetic software evidence only.
 Build offline with the pinned, bundled uv 0.13.15 backend:
 
 ```sh
-uv build --offline --no-python-downloads --wheel --out-dir /tmp/epistemic-wheel .
+uv build --offline --no-python-downloads --wheel \
+  --out-dir /tmp/epistemic-wheel .
 ```
 
 The current additive extraction changes no production consumer. Stage A still
