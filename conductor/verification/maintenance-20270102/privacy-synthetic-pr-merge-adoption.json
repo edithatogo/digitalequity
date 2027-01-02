@@ -40,6 +40,10 @@
       ".github/workflows/repository-maintenance.yml": "4a8a94a7c73dd66e8f0251df8e92061f74e97b10f9b38647a9f02b310f9bf0fc",
       ".github/workflows/standards-automation.yml": "90aaf1e9368e009b5dfdfe08ca698a6eb9426459f902963e8abb16f3fd87ac0b",
       ".github/workflows/standards-events.yml": "15a72f992b1818439ec44b006b91a78d1ab9d67df01e4ec6c3a48aafec0bad46"
+    },
+    "continuation_registry_sha256": {
+      "prior": "96e207f6877babcfdf21436449dc9c44869e1b9a48aa1595c9964873c64075a9",
+      "current": "fe04b948be0fd8941ee485f8516cee81f37717013763cb3504a53d99c711ea20"
     }
   },
   "limits": {

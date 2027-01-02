@@ -1688,6 +1688,12 @@ class PublicReceiptTests(unittest.TestCase):
         reg_update = pin_adoption["consumer"]["continuation_registry_sha256"]
         self.assertEqual(reg_update["prior"], live["current_source_sha256"]["tests/test_continuation_registry.py"])
         live["current_source_sha256"]["tests/test_continuation_registry.py"] = reg_update["current"]
+        synth_adoption_path = BASE / "verification/maintenance-20270102/privacy-synthetic-pr-merge-adoption.json"
+        synth_adoption = json.loads(synth_adoption_path.read_bytes())
+        self.assertEqual(synth_adoption["producer"]["revision"], "e6b1a31a0cfbb244ab9c5c16cb085f422a12bfdc")
+        synth_reg_update = synth_adoption["consumer"]["continuation_registry_sha256"]
+        self.assertEqual(synth_reg_update["prior"], live["current_source_sha256"]["tests/test_continuation_registry.py"])
+        live["current_source_sha256"]["tests/test_continuation_registry.py"] = synth_reg_update["current"]
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])})
         return live
