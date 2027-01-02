@@ -4,19 +4,28 @@ This evidence concerns manuscript, protocol, literature, governance and
 presentation preparation. It does not accept a full analytical snapshot,
 an empirical study, an ethics decision or research publication.
 
-The [package](../../tracks/track_25_research_execution_and_manuscripts_20261223/preparation/README.md)
+The
+[package](../../tracks/track_25_research_execution_and_manuscripts_20261223/preparation/README.md)
 preserves the accepted Study 01 protocol and six conditional protocols. The
 owning plan retains the original source, analysis and release-package gates.
 Shared Conductor registers and operational code remain with their owners.
 
 ## Two receiving scopes
 
-| Scope | Evidence and remaining decision |
-| --- | --- |
-| Manuscript, literature, protocol addenda, disclosure materials and Typst templates | Three-role panel accepted preparation at `4bd714b6a6c59efbc7720fe622e2f43f89969d3e`; protected receiving remains a separate actual PR check. No empirical result is populated. |
-| Formatter and five focused tests | Implemented and tested at `1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d`, retained in [draft PR #336](https://github.com/edithatogo/digitalequity/pull/336). Receiving is held for the operational owner's current-source inventory and explicit-test adoption. |
+- **Scope:** Manuscript, literature, protocol addenda, disclosure materials and
+  Typst templates
+  - **Evidence and remaining decision:** Three-role panel accepted preparation
+    at `4bd714b6a6c59efbc7720fe622e2f43f89969d3e` ; protected receiving remains
+    a separate actual PR check. No empirical result is populated.
+- **Scope:** Formatter and five focused tests
+  - **Evidence and remaining decision:** Implemented and tested at
+    `1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d` , retained in
+    [draft PR #336](https://github.com/edithatogo/digitalequity/pull/336) .
+    Receiving is held for the operational owner's current-source inventory and
+    explicit-test adoption.
 
-The [implementation handoff](../../tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json)
+The
+[implementation handoff](../../tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json)
 binds the exact executable/test hashes and expected adoption. Keeping the
 executable under `tools/` preserves its intended scan coverage. It was not
 moved or excluded to manufacture a passing inventory check. The document
@@ -99,7 +108,8 @@ the shared register as preparation within the existing manuscript slice.
 The formatter has its own explicit operational receiving hold.
 
 For empirical work, follow the
-[source and study handoff](../../tracks/track_25_research_execution_and_manuscripts_20261223/preparation/handoff-v1.json).
+[source and study handoff](../../tracks/track_25_research_execution_and_manuscripts_20261223/preparation/handoff-v1.json)
+.
 Recover and admit the exact HPF76/PHC19 originals and their distinct terms,
 verify the locked ABS/ADII inputs, review source cells and denominators,
 and execute FNQ before national in the authorised Actions venue. Review

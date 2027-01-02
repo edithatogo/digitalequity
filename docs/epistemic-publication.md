@@ -15,12 +15,26 @@ a separate receiving decision on the exact qualified revision.
 
 ## Boundary and compatibility
 
-| Capability | Reusable operation | Application responsibility |
-| --- | --- | --- |
-| VSUP | Classify dimensionless bivariate scores, preserve nulls, paint palette/hatching/labels on an existing vector canvas | Domain axis labels, geography, cartogram layout, full legends, provenance, licence footers and output writing |
-| Suppression | Find singleton suppressed cells under a published total in the exact ordered stratum | Source suppression policy, native geography type, membership, published totals and wider disclosure assessment |
-| PMTiles v3 | Inspect binary header fields, section bounds and supplied spatial envelope | Whole archive provenance, actual content/geometry validation, geography admission and disclosure within tiles |
-| Publication | Four structural gates for licence separation, singleton suppression, epistemic labels and governance receipt fields | Authentic rights/governance decisions, scientific acceptance and permission to publish research |
+- **Capability:** VSUP
+  - **Reusable operation:** Classify dimensionless bivariate scores, preserve
+    nulls, paint palette/hatching/labels on an existing vector canvas
+  - **Application responsibility:** Domain axis labels, geography, cartogram
+    layout, full legends, provenance, licence footers and output writing
+- **Capability:** Suppression
+  - **Reusable operation:** Find singleton suppressed cells under a published
+    total in the exact ordered stratum
+  - **Application responsibility:** Source suppression policy, native geography
+    type, membership, published totals and wider disclosure assessment
+- **Capability:** PMTiles v3
+  - **Reusable operation:** Inspect binary header fields, section bounds and
+    supplied spatial envelope
+  - **Application responsibility:** Whole archive provenance, actual
+    content/geometry validation, geography admission and disclosure within tiles
+- **Capability:** Publication
+  - **Reusable operation:** Four structural gates for licence separation,
+    singleton suppression, epistemic labels and governance receipt fields
+  - **Application responsibility:** Authentic rights/governance decisions,
+    scientific acceptance and permission to publish research
 
 Package `0.1.0` uses algorithm contract `epistemic.publication.v1` and separate
 versioned request, response and exchange schemas. It has no runtime dependencies
@@ -29,19 +43,23 @@ test controls; the wheel contains only the importable package, schemas, typing
 marker and normal distribution metadata/licence files.
 
 The bivariate `x`/`y` API is deliberately domain neutral. Its `high_x`, `high_y`
-and `high_both` bins map to the old health-deficit, digital-gap and double-burden
+and `high_both` bins map to the old health-deficit, digital-gap and
+double-burden
 names. The colours, tier thresholds, hatching, numeric/non-numeric distinction
 and cartogram-cell drawing operations match the frozen controls. Domain labels
 remain application bindings. Numeric uncertainty omitted as null retains the
 historical `0.15` display default; it is not an empirical uncertainty estimate.
 
-The suppression result requires unique cell identities and is limited to a singleton within a published total's
+The suppression result requires unique cell identities and is limited to a
+singleton within a published total's
 exact stratum. A pass does not establish protection against all combinations
 of overlapping aggregates. In the Australian binding, `(state, geography_type)`
-is the full stratum: SA3, ILOC and IARE cells cannot protect each other's totals.
+is the full stratum: SA3, ILOC and IARE cells cannot protect each other's
+totals.
 
 The PMTiles profile has explicit stricter refusal rules than the historical
-Python header helper. The [v3 specification](https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md)
+Python header helper. The
+[v3 specification](https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md)
 requires the complete root directory inside the first 16,384 bytes. This profile
 also requires nonempty metadata/tiles, nonoverlapping sections, no unsigned
 endpoint overflow and sufficient length when archive size is supplied. Bounds
@@ -49,9 +67,11 @@ use raw E7 integers before display rounding. Seven differential controls record
 the historical acceptance and new refusal; none is reported as exact parity.
 The profile keeps the existing maximum zoom of 24. PMTiles uint64 fields become
 decimal strings at the typed exchange boundary, including `2**64 - 1`, without
-float conversion or truncation. The `"0"` count remains an unknown PMTiles count.
+float conversion or truncation. The `"0"` count remains an unknown PMTiles
+count.
 
-The four-gate result is `structural_pass`, never publication approval. It retains
+The four-gate result is `structural_pass` , never publication approval. It
+retains
 inherited promotion holds, scientific limitations, protected status, units,
 precision and null values. `causal_estimate` remains refused. A governance
 receipt's nonempty identifier and signer establish only that the required
@@ -79,9 +99,11 @@ The explicit qualification inventory is:
 - 128 independently enumerated suppression cases over three separate strata.
 - 301 PMTiles headers checked against the frozen parser and independent byte
   reads, including the largest uint64 counters.
-- 120 four-gate screens preserving gate outcomes, record/licence/evidence counts,
+- 120 four-gate screens preserving gate outcomes, record/licence/evidence
+  counts,
   protected strata, synthetic labels and inherited holds.
-- 52 named refusal controls, including unique cell identity, units/precision, protected/missingness
+- 52 named refusal controls, including unique cell identity, units/precision,
+  protected/missingness
   types, prohibited evidence, governance-related metadata, provider identities,
   digests, altered/trailing/truncated Arrow messages and seven stricter PMTiles
   profile differences.
@@ -94,18 +116,23 @@ protected status, promotion/publication holds, scientific limitations and
 input/output digests are validated. The transport profile is a held synthetic
 qualification profile, not a newly added production service.
 
-Development execution passed this inventory on CPython 3.15.1 and PyArrow 27.0.0.
+Development execution passed this inventory on CPython 3.15.1 and PyArrow
+27.0.0.
 Those initial runs used uncommitted development source and are explicitly not
 receiving evidence. The final review handoff must identify the clean frozen
-commit, installed wheel digest, final receipt and independent panel dispositions.
-The first missing-package test and offline build failure are retained externally.
+commit, installed wheel digest, final receipt and independent panel
+dispositions.
+The first missing-package test and offline build failure are retained
+externally.
 The unavailable setuptools cache was resolved by using the existing uv 0.13.15
-[bundled standard build backend](https://docs.astral.sh/uv/concepts/build-backend/#bundled-build-backend),
+[bundled standard build backend](https://docs.astral.sh/uv/concepts/build-backend/#bundled-build-backend)
+,
 pinned as `uv_build==0.13.15`; no runtime dependency was added.
 
 ## Reproduce without editing shared runtime or automation
 
-From the repository root, using the already provisioned Python 3.15.1 environment:
+From the repository root, using the already provisioned Python 3.15.1
+environment:
 
 ```sh
 .venv/bin/python -I -B tests/test_epistemic_publication.py
@@ -134,10 +161,12 @@ The previous unpublished Rust kit remains historical evidence; this Python
 package is a freshly qualified implementation, not a recovery of that kit.
 Its destination, code and runtime evidence must be reviewed on their own merits.
 Independent panel review, protected merge, exact revision pinning and recorded
-acceptance/rollback remain Stage A gates. The integrator owns those decisions and
+acceptance/rollback remain Stage A gates. The integrator owns those decisions
+and
 the shared Track 20 plan.
 
-Before Stage A receiving, rollback removes only the additive package, its isolated
+Before Stage A receiving, rollback removes only the additive package, its
+isolated
 tests and this document. Existing production capabilities remain available.
 After receiving, a separate Stage B change may replace the qualified algorithms
 with direct imports and thin Australian bindings. It must recheck application

@@ -1,13 +1,16 @@
 # Deterministic Study 01 review documents
 
 This preparation slice contains the reviewed templates and instructions. The
-executable formatter and its test are prepared in [draft PR #336](https://github.com/edithatogo/digitalequity/pull/336),
+executable formatter and its test are prepared in
+[draft PR #336](https://github.com/edithatogo/digitalequity/pull/336) ,
 at frozen revision `1d3cf72f92803e1d68234e80ad1746d6ec8a0b3d`. They are **not
-received on main**. The [implementation handoff](./implementation-handoff-v1.json)
+received on main**. The
+[implementation handoff](./implementation-handoff-v1.json)
 requires the operational owner's current-source inventory and test adoption.
 Use that exact companion checkout for the commands below until receiving.
 
-The formatter is a presentation layer for the existing Study 01 summary functions.
+The formatter is a presentation layer for the existing Study 01 summary
+functions.
 It adds no estimator, source reader, workflow, publishing service or authority
 flag that can enable release. The command produces empty shells. The separate
 test driver exercises the same formatter on invented observations using the
@@ -31,16 +34,26 @@ conversion is used only to position an already computed share in the SVG.
 
 ## Outputs and scope
 
-| Output | Purpose |
-| --- | --- |
-| `manuscript-source.json` | Exact draft SHA256, repository path and immutable commit permalink; follow source/supplement links in that pinned checkout |
-| `coverage.csv` | M1 cells and paired/available denominators, separately by scope/outcome |
-| `contrasts.csv` | Existing M2 summary statistics with source units, period and reference issue |
-| `context.csv` | Existing standalone M3 area summaries |
-| `support.csv` | Existing M4 label/support diagnostics |
-| `coverage.svg` | Plot of already computed paired shares; no pooled denominator |
-| `review.md`, `review.json`, `review.typ` | Readable and typeset review views of the summaries |
-| `formatting-receipt.json` | Formatter/input-summary and output digests, with both authority flags false |
+- **Output:** `manuscript-source.json`
+  - **Purpose:** Exact draft SHA256, repository path and immutable commit
+    permalink; follow source/supplement links in that pinned checkout
+- **Output:** `coverage.csv`
+  - **Purpose:** M1 cells and paired/available denominators, separately by
+    scope/outcome
+- **Output:** `contrasts.csv`
+  - **Purpose:** Existing M2 summary statistics with source units, period and
+    reference issue
+- **Output:** `context.csv`
+  - **Purpose:** Existing standalone M3 area summaries
+- **Output:** `support.csv`
+  - **Purpose:** Existing M4 label/support diagnostics
+- **Output:** `coverage.svg`
+  - **Purpose:** Plot of already computed paired shares; no pooled denominator
+- **Output:** `review.md` , `review.json` , `review.typ`
+  - **Purpose:** Readable and typeset review views of the summaries
+- **Output:** `formatting-receipt.json`
+  - **Purpose:** Formatter/input-summary and output digests, with both authority
+    flags false
 
 These are staging views of the
 [complete table/figure worklist](../study01/table-figure-shells.json), not all
@@ -65,7 +78,8 @@ evidence gate for an arbitrary caller's data.
 ## Typst and existing conventions
 
 The unchanged `lib.typ` is copied from Repository Standards commit
-[`6874349bd7089e488f40b107d9d3417fb01d1788`](https://github.com/edithatogo/repository-standards/blob/6874349bd7089e488f40b107d9d3417fb01d1788/templates/typst/lib.typ),
+[`6874349bd7089e488f40b107d9d3417fb01d1788`](https://github.com/edithatogo/repository-standards/blob/6874349bd7089e488f40b107d9d3417fb01d1788/templates/typst/lib.typ)
+,
 Git blob `002158a4eb0437b26a5943714e3efab448cb178f`. Its MIT notice is retained
 in `LICENSE.upstream`. The new formatter and review template are Apache-2.0;
 source-data and research publication rights remain separate.
@@ -76,7 +90,8 @@ Linux x86-64 release digests are respectively
 for the Typst archive and
 `3a07eccb9e7153354015b13911a50cbcc07c2b10afaf753e1f41e54076793537`
 for Typstyle. These are the
-[upstream starter pins](https://github.com/edithatogo/repository-standards/blob/6874349bd7089e488f40b107d9d3417fb01d1788/templates/typst/.github/workflows/ci.yml),
+[upstream starter pins](https://github.com/edithatogo/repository-standards/blob/6874349bd7089e488f40b107d9d3417fb01d1788/templates/typst/.github/workflows/ci.yml)
+,
 not new dependencies in the analysis environment. Do not download fonts or
 Typst packages during a replay; the template uses bundled New Computer Modern.
 
@@ -113,5 +128,6 @@ qualify the deferred executable. A real-input binding is likewise deferred
 to the qualified source/execution workstream.
 
 After executable adoption, rollback removes the formatter, its focused test
-and template integration together. It does not change the accepted protocol, source manifests,
+and template integration together. It does not change the accepted protocol,
+source manifests,
 historical receipts, analytical modules, publication controls or source locks.

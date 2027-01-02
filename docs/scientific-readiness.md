@@ -7,7 +7,8 @@ The existing methods have substantial bounded numerical qualification. The
 useful additional work is a repeated-sampling audit of the accepted causal
 bridge and precise empirical execution contracts. No estimator, dependency,
 provider replacement, source acquisition or manuscript is introduced here.
-The [versioned handoff](../conductor/verification/scientific-readiness-20261230/empirical-handoffs-v1.json)
+The
+[versioned handoff](../conductor/verification/scientific-readiness-20261230/empirical-handoffs-v1.json)
 defines 13 analytical packages under the existing tracks, not new tracks.
 
 All nine causal and eight economic evidence requirements remain unchanged.
@@ -16,14 +17,30 @@ ICERs. A correct synthetic calculation supplies no empirical policy result.
 
 ## Six distinct questions
 
-| Dimension | Evidence that addresses it | What it cannot establish |
-| --- | --- | --- |
-| Mathematical correctness | Derivation, estimand definition, exact identities and assumptions | That the assumptions describe a population |
-| Numerical correctness | Independent reference calculations, tolerances and stability | Sampling coverage or identification |
-| Software correctness | Input/refusal contracts, reproducibility, exact-source checks | An admissible scientific design |
-| Statistical operating characteristics | Repeated sampling under a stated generator, with Monte Carlo uncertainty | Uniform validity beyond those generators |
-| Empirical identification | Accepted assignment, exposure, comparison, measurement and scientific evidence | Transportability to another population |
-| External validity | Independently supported population, setting, time and measurement transport | Supplied by a software or synthetic pass |
+- **Dimension:** Mathematical correctness
+  - **Evidence that addresses it:** Derivation, estimand definition, exact
+    identities and assumptions
+  - **What it cannot establish:** That the assumptions describe a population
+- **Dimension:** Numerical correctness
+  - **Evidence that addresses it:** Independent reference calculations,
+    tolerances and stability
+  - **What it cannot establish:** Sampling coverage or identification
+- **Dimension:** Software correctness
+  - **Evidence that addresses it:** Input/refusal contracts, reproducibility,
+    exact-source checks
+  - **What it cannot establish:** An admissible scientific design
+- **Dimension:** Statistical operating characteristics
+  - **Evidence that addresses it:** Repeated sampling under a stated generator,
+    with Monte Carlo uncertainty
+  - **What it cannot establish:** Uniform validity beyond those generators
+- **Dimension:** Empirical identification
+  - **Evidence that addresses it:** Accepted assignment, exposure, comparison,
+    measurement and scientific evidence
+  - **What it cannot establish:** Transportability to another population
+- **Dimension:** External validity
+  - **Evidence that addresses it:** Independently supported population, setting,
+    time and measurement transport
+  - **What it cannot establish:** Supplied by a software or synthetic pass
 
 “Bounded synthetic qualified” below concerns the specific recorded calculation.
 It does not imply that all six dimensions have passed. A method that explicitly
@@ -52,7 +69,8 @@ treated and never-treated arms. Two separate 60-cluster experiments add a
 differential untreated trend of 0.5 per period or exchange the treatment labels
 of one fifth of the clusters in each arm. The latter changes the reported-group
 contrast: coverage against the original treatment effect is an identification
-stress test, not a claim that uncertainty should repair exposure misclassification.
+stress test, not a claim that uncertainty should repair exposure
+misclassification.
 
 The bootstrap retains the conditional SAP choice of 9,999 multiplier draws and
 seed 20261220. Panel seeds are `20261230 + 100000 * case_index + replication`,
@@ -103,12 +121,26 @@ computed difference of cluster means; the largest absolute discrepancy was
 sum-of-squares formula to at most `3.331e-16`. These are numerical findings,
 separate from the coverage findings below.
 
-| Synthetic experiment | Selected-cell bias (Monte Carlo SE) | Analytical selected-cell coverage | Bootstrap whole-family coverage (95% Wilson Monte Carlo interval) |
-| --- | ---: | ---: | ---: |
-| Parallel trends, 20 clusters | −0.00996 (0.02655) | 471/512 = 91.99% | 464/512 = 90.63% (87.79–92.86%) |
-| Parallel trends, 60 clusters | −0.00963 (0.01610) | 482/512 = 94.14% | 482/512 = 94.14% (91.76–95.87%) |
-| Differential trend, 60 clusters | 0.47778 (0.01612) | 367/512 = 71.68% | 29/512 = 5.66% (3.97–8.02%) |
-| Misclassified exposure, 60 clusters | −0.42235 (0.01569) | 401/512 = 78.32% | 402/512 = 78.52% (74.75–81.85%) |
+- **Synthetic experiment:** Parallel trends, 20 clusters
+  - **Selected-cell bias (Monte Carlo SE):** −0.00996 (0.02655)
+  - **Analytical selected-cell coverage:** 471/512 = 91.99%
+  - **Bootstrap whole-family coverage (95% Wilson Monte Carlo interval):**
+    464/512 = 90.63% (87.79–92.86%)
+- **Synthetic experiment:** Parallel trends, 60 clusters
+  - **Selected-cell bias (Monte Carlo SE):** −0.00963 (0.01610)
+  - **Analytical selected-cell coverage:** 482/512 = 94.14%
+  - **Bootstrap whole-family coverage (95% Wilson Monte Carlo interval):**
+    482/512 = 94.14% (91.76–95.87%)
+- **Synthetic experiment:** Differential trend, 60 clusters
+  - **Selected-cell bias (Monte Carlo SE):** 0.47778 (0.01612)
+  - **Analytical selected-cell coverage:** 367/512 = 71.68%
+  - **Bootstrap whole-family coverage (95% Wilson Monte Carlo interval):**
+    29/512 = 5.66% (3.97–8.02%)
+- **Synthetic experiment:** Misclassified exposure, 60 clusters
+  - **Selected-cell bias (Monte Carlo SE):** −0.42235 (0.01569)
+  - **Analytical selected-cell coverage:** 401/512 = 78.32%
+  - **Bootstrap whole-family coverage (95% Wilson Monte Carlo interval):**
+    402/512 = 78.52% (74.75–81.85%)
 
 The bootstrap's selected-cell coverage differs from simultaneous coverage:
 it was 96.68% at 20 clusters and 98.24% at 60 clusters. A favourable selected
@@ -128,23 +160,85 @@ and every planned replication remain in the evidence.
 
 ## Readiness by method
 
-| Method | Retained bounded qualification | Real-data position and next evidence |
-| --- | --- | --- |
-| Binary staggered DiD | Independent numerical/inference checks; new bounded operating characteristics | Existing native workflow and bridge; complete treatment/control producer, compatible source support and nine causal gates still required |
-| Continuous dose and interference | Known fixed dose, cohort, quantile, graph and spillover calculations | Fixed synthetic examples; empirical adapter and stronger cross-dose/interference identification remain unqualified |
-| Sensitivity and partial identification | Exact scalar/binary-treatment bounds and provider comparisons | Require target, support, restrictions and compatible full covariance; plug-in sets are not confidence regions |
-| Conditional spatial BYM2 | 448 parameter sets and 3,072 independent rate comparisons | Synthetic-only binomial model; choose a valid empirical likelihood and prior before any adapter |
-| Spatial posterior integration | Independent small-graph integration and covariance checks | At most 12 available leaves, three per component and 20 trials/leaf; moments only, no national fit or interval-coverage qualification |
-| Equity indices/decompositions | Exact rational/rank/conservation and independent SVD checks | Point algebra available on admitted compatible support; sampling uncertainty and causal interpretation are not supplied |
-| Threshold/digital-cliff prediction | 6,624 candidate checks and 1,720 outer predictions | Synthetic-only; longitudinal compatible Access input and empirical admission missing; stability is descriptive |
-| Mobile/indoor and travel calibration | Training/holdout and independent score arithmetic; subgroup harm retained | Observed-packet checker exists; fit/score drivers are fictional; independent measurements and qualified empirical fitting/validation needed |
-| Network resilience | Independent static/timed graph and service-window comparisons | Deterministic scenarios only until actual dependencies, backup state and observed interruptions are verified |
-| Health economics | Exact resource accounting and accepted provider comparisons | Adequate arithmetic, absent identified effects/resources/prices/utilities; eight economic requirements remain binding |
-| DCEA | Paired synthetic health and high-precision welfare comparisons | Study 07 has no empirical input route; baseline health, displacement, normative choices and economic evidence needed |
-| EVPI/EVPPI/perspective | Received bounded finite-law and provider checks | Priors and conditional response models unvalidated for real decisions; a new local large-offset reference defect is handed to workstream 3 |
-| Sequential/robust decisions | Exact finite policy enumeration and timing comparisons | Bounded solver callable for a scientifically admitted model; study likelihoods, costs, dependence and timing still absent |
+- **Method:** Binary staggered DiD
+  - **Retained bounded qualification:** Independent numerical/inference checks;
+    new bounded operating characteristics
+  - **Real-data position and next evidence:** Existing native workflow and
+    bridge; complete treatment/control producer, compatible source support and
+    nine causal gates still required
+- **Method:** Continuous dose and interference
+  - **Retained bounded qualification:** Known fixed dose, cohort, quantile,
+    graph and spillover calculations
+  - **Real-data position and next evidence:** Fixed synthetic examples;
+    empirical adapter and stronger cross-dose/interference identification remain
+    unqualified
+- **Method:** Sensitivity and partial identification
+  - **Retained bounded qualification:** Exact scalar/binary-treatment bounds and
+    provider comparisons
+  - **Real-data position and next evidence:** Require target, support,
+    restrictions and compatible full covariance; plug-in sets are not confidence
+    regions
+- **Method:** Conditional spatial BYM2
+  - **Retained bounded qualification:** 448 parameter sets and 3,072 independent
+    rate comparisons
+  - **Real-data position and next evidence:** Synthetic-only binomial model;
+    choose a valid empirical likelihood and prior before any adapter
+- **Method:** Spatial posterior integration
+  - **Retained bounded qualification:** Independent small-graph integration and
+    covariance checks
+  - **Real-data position and next evidence:** At most 12 available leaves, three
+    per component and 20 trials/leaf; moments only, no national fit or
+    interval-coverage qualification
+- **Method:** Equity indices/decompositions
+  - **Retained bounded qualification:** Exact rational/rank/conservation and
+    independent SVD checks
+  - **Real-data position and next evidence:** Point algebra available on
+    admitted compatible support; sampling uncertainty and causal interpretation
+    are not supplied
+- **Method:** Threshold/digital-cliff prediction
+  - **Retained bounded qualification:** 6,624 candidate checks and 1,720 outer
+    predictions
+  - **Real-data position and next evidence:** Synthetic-only; longitudinal
+    compatible Access input and empirical admission missing; stability is
+    descriptive
+- **Method:** Mobile/indoor and travel calibration
+  - **Retained bounded qualification:** Training/holdout and independent score
+    arithmetic; subgroup harm retained
+  - **Real-data position and next evidence:** Observed-packet checker exists;
+    fit/score drivers are fictional; independent measurements and qualified
+    empirical fitting/validation needed
+- **Method:** Network resilience
+  - **Retained bounded qualification:** Independent static/timed graph and
+    service-window comparisons
+  - **Real-data position and next evidence:** Deterministic scenarios only until
+    actual dependencies, backup state and observed interruptions are verified
+- **Method:** Health economics
+  - **Retained bounded qualification:** Exact resource accounting and accepted
+    provider comparisons
+  - **Real-data position and next evidence:** Adequate arithmetic, absent
+    identified effects/resources/prices/utilities; eight economic requirements
+    remain binding
+- **Method:** DCEA
+  - **Retained bounded qualification:** Paired synthetic health and
+    high-precision welfare comparisons
+  - **Real-data position and next evidence:** Study 07 has no empirical input
+    route; baseline health, displacement, normative choices and economic
+    evidence needed
+- **Method:** EVPI/EVPPI/perspective
+  - **Retained bounded qualification:** Received bounded finite-law and provider
+    checks
+  - **Real-data position and next evidence:** Priors and conditional response
+    models unvalidated for real decisions; a new local large-offset reference
+    defect is handed to workstream 3
+- **Method:** Sequential/robust decisions
+  - **Retained bounded qualification:** Exact finite policy enumeration and
+    timing comparisons
+  - **Real-data position and next evidence:** Bounded solver callable for a
+    scientifically admitted model; study likelihoods, costs, dependence and
+    timing still absent
 
-The existing [spatial](../conductor/verification/track23-spatial-20261228/README.md),
+The existing
+[spatial](../conductor/verification/track23-spatial-20261228/README.md) ,
 [Study 04](../conductor/verification/track23-study04-20261228/README.md),
 [shutdown](../conductor/verification/track23-shutdown-20261228/README.md) and
 [timing/decision](../conductor/verification/track23-timing-20261228/README.md)
@@ -204,7 +298,8 @@ invented examples. Future expansion should answer a named admitted problem.
 
 ## Cross-workstream negative finding
 
-The [EVPI handoff](../conductor/verification/scientific-readiness-20261230/negative-findings-v1.json)
+The
+[EVPI handoff](../conductor/verification/scientific-readiness-20261230/negative-findings-v1.json)
 records an exact-rational counterexample for the active local reference
 `compute_evpi`. Two strategies with payoffs `1e16` and `1e16 + 2` in
 opposite states have exact EVPI one. The local reference returns two for two
@@ -237,7 +332,8 @@ digests. Smaller runs are software smoke checks, not replacements for the
 recorded 512 repetitions. The new deterministic known-answer test is already
 within the existing estimator inventory; no workflow changes are needed.
 
-The [evidence index](../conductor/verification/scientific-readiness-20261230/README.md)
+The
+[evidence index](../conductor/verification/scientific-readiness-20261230/README.md)
 separates executed local evidence, failed attempts, exact-source review and
 protected receiving. Native platform qualification, source admission,
 scientific model acceptance and publication remain separate.
@@ -245,7 +341,9 @@ scientific model acceptance and publication remain separate.
 ## Primary methodological sources
 
 1. MacKinnon, Nielsen and Webb (2023). Cluster-robust inference: a guide to
-   empirical practice. [doi:10.1016/j.jeconom.2022.04.001](https://doi.org/10.1016/j.jeconom.2022.04.001).
+   empirical practice.
+   [doi:10.1016/j.jeconom.2022.04.001](https://doi.org/10.1016/j.jeconom.2022.04.001)
+   .
 2. Callaway, Goodman-Bacon and Sant'Anna (2026). Difference-in-differences
    with a continuous treatment. *AER* 116(12), 4437–4483.
    [doi:10.1257/aer.20240137](https://doi.org/10.1257/aer.20240137).
@@ -254,7 +352,8 @@ scientific model acceptance and publication remain separate.
 4. Rambachan and Roth (2023). A more credible approach to parallel trends.
    [doi:10.1093/restud/rdad018](https://doi.org/10.1093/restud/rdad018).
 5. Riebler et al. (2016). An intuitive Bayesian spatial model for disease
-   mapping that accounts for scaling. [arXiv:1601.01180](https://arxiv.org/abs/1601.01180).
+   mapping that accounts for scaling.
+   [arXiv:1601.01180](https://arxiv.org/abs/1601.01180) .
 6. Freni-Sterrantino, Ventrucci and Rue (2017 preprint). A note on intrinsic
    conditional autoregressive models for disconnected graphs.
    [arXiv:1705.04854](https://arxiv.org/abs/1705.04854).
@@ -265,11 +364,15 @@ scientific model acceptance and publication remain separate.
    calculating the sample size required for an external validation study.
    [doi:10.1136/bmj-2023-074821](https://doi.org/10.1136/bmj-2023-074821).
 9. Asaria, Griffin and Cookson (2016). Distributional cost-effectiveness
-   analysis: a tutorial. [doi:10.1177/0272989X15583266](https://doi.org/10.1177/0272989X15583266).
+   analysis: a tutorial.
+   [doi:10.1177/0272989X15583266](https://doi.org/10.1177/0272989X15583266) .
 10. Moriarty et al. (2026, ahead of print 28 September). Routine distributional
     analysis of health inequality impact by socioeconomic group: technical
     feasibility study in Queensland, Australia.
-    [doi:10.1016/j.vhri.2026.102127](https://doi.org/10.1016/j.vhri.2026.102127).
+    [doi:10.1016/j.vhri.2026.102127](https://doi.org/10.1016/j.vhri.2026.102127)
+    .
 11. Rothery et al. (2020). Value of information analytical methods: Report 2
     of the ISPOR Value of Information Analysis Emerging Good Practices Task
-    Force. [doi:10.1016/j.jval.2020.01.004](https://doi.org/10.1016/j.jval.2020.01.004).
+    Force.
+    [doi:10.1016/j.jval.2020.01.004](https://doi.org/10.1016/j.jval.2020.01.004)
+    .

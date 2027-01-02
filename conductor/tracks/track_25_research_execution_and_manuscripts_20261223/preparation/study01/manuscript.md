@@ -1,9 +1,12 @@
-# Geographical support and denominator transparency in an Australian digital health equity atlas: an ecological measurement study
+# Geographical support and denominator transparency
+
+In an Australian digital health equity atlas: an ecological measurement study.
 
 Preparation edition 1.0.0, 30 December 2026 (Australia/Brisbane).
 
 **Internal manuscript draft. Results are pending; this is not a completed
-analytical snapshot or release package.** The [accepted protocol decision](../../../../verification/track-25-20261226/pr1-protocol-decision.json)
+analytical snapshot or release package.** The
+[accepted protocol decision](../../../../verification/track-25-20261226/pr1-protocol-decision.json)
 governs the unchanged [Study 01 v0.2.0 protocol](../../study-01-protocol.md).
 It supersedes the pending-review wording preserved in that historical
 candidate. This preparation does not amend its estimands or grant scientific,
@@ -97,7 +100,7 @@ name-only comparison admit that the support checks reject? Joint digital
 and physical access, health effects and economic evaluation remain
 separate conditional studies [P1].
 
-## Methods
+## Empirical methods
 
 ### Design and protocol status
 
@@ -136,7 +139,8 @@ observation [P1, P4].
 
 The [source-support manifest](../../study-01-source-support.json) binds
 exact source hashes, original terms identities, derivative revisions
-and historical receipts. T1 in the [shell specification](table-figure-shells.json)
+and historical receipts. T1 in the
+[shell specification](table-figure-shells.json)
 defines the source roles.
 
 The primary outcome is HPF76 total PPH in 2023–24: all-person, directly
@@ -300,7 +304,7 @@ First Nations community interpretation or release. No external
 engagement occurred during this preparation. Prior engagement, if
 any, must be established before describing public involvement.
 
-## Results
+## Empirical results
 
 ### Source accounting and paired availability
 
@@ -427,7 +431,8 @@ institutions**. Passing the report build cannot resolve these fields.
 
 R1–R6 bibliographic metadata and abstract claims were checked against
 PubMed on 30 December 2026. R5/R6 full text was also read via the
-rights-eligible PMC connector. The [literature verification record](../literature/crossref-doi-verification-20261230.json)
+rights-eligible PMC connector. The
+[literature verification record](../literature/crossref-doi-verification-20261230.json)
 provides independent registry checks. This verifies citation identity
 and claim scope, not literature-search completeness.
 
@@ -451,28 +456,44 @@ and claim scope, not literature-search completeness.
   Sarker AR. Determinants of access to eHealth services in regional
   Australia. *Int J Med Inform*. 2019;131:103960.
   [PubMed 31518858](https://pubmed.ncbi.nlm.nih.gov/31518858/).
-  DOI [10.1016/j.ijmedinf.2019.103960](https://doi.org/10.1016/j.ijmedinf.2019.103960).
+  DOI
+  [10.1016/j.ijmedinf.2019.103960](https://doi.org/10.1016/j.ijmedinf.2019.103960)
+  .
 - **R5.** von Elm E, Altman DG, Egger M, et al. The Strengthening the
   Reporting of Observational Studies in Epidemiology (STROBE) statement:
   guidelines for reporting observational studies. *PLoS Med*.
   2007;4(10):e296. [PubMed 17941714](https://pubmed.ncbi.nlm.nih.gov/17941714/).
-  DOI [10.1371/journal.pmed.0040296](https://doi.org/10.1371/journal.pmed.0040296).
+  DOI
+  [10.1371/journal.pmed.0040296](https://doi.org/10.1371/journal.pmed.0040296) .
 - **R6.** Benchimol EI, Smeeth L, Guttmann A, et al. The REporting of
   studies Conducted using Observational Routinely-collected health Data
   (RECORD) statement. *PLoS Med*. 2015;12(10):e1001885.
   [PubMed 26440803](https://pubmed.ncbi.nlm.nih.gov/26440803/).
-  DOI [10.1371/journal.pmed.1001885](https://doi.org/10.1371/journal.pmed.1001885).
-- **R7.** AIHW. [HPF76 methods](https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/about-the-methods).
+  DOI
+  [10.1371/journal.pmed.1001885](https://doi.org/10.1371/journal.pmed.1001885) .
+- **R7.** AIHW.
+  [HPF76 methods](https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/about-the-methods)
+  .
   Explanatory reference checked 30 December 2026; not a substitute
   for locked source or terms bytes.
-- **R8.** AIHW. [PHC19 method](https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/technical-notes/about-the-method).
+- **R8.** AIHW.
+  [PHC19 method](https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/technical-notes/about-the-method)
+  .
   Explanatory reference checked 30 December 2026; the accepted edition
   and selection rules remain authoritative.
 - **P1.** [Study 01 protocol](../../study-01-protocol.md).
-- **P2.** [Protocol-only acceptance](../../../../verification/track-25-20261226/pr1-protocol-decision.json).
+- **P2.**
+  [Protocol-only acceptance](../../../../verification/track-25-20261226/pr1-protocol-decision.json)
+  .
 - **P3.** [Novelty assessment](../../study-01-novelty.md) and
   [retained PubMed/Crossref search](../../study-01-search.md).
-- **P4.** [Health definitions and source pins](../../../../../docs/health-descriptive.md).
-- **P5.** [Public replay decision](../../../../verification/public-replay-20261226/README.md)
-  and [reproduction receipt](../../../../verification/public-replay-20261226/reproduction.json).
-- **P6.** [Count-table disclosure screen](../../../../../docs/study01-disclosure.md).
+- **P4.**
+  [Health definitions and source pins](../../../../../docs/health-descriptive.md)
+  .
+- **P5.**
+  [Public replay decision](../../../../verification/public-replay-20261226/README.md)
+  and
+  [reproduction receipt](../../../../verification/public-replay-20261226/reproduction.json)
+  .
+- **P6.**
+  [Count-table disclosure screen](../../../../../docs/study01-disclosure.md) .

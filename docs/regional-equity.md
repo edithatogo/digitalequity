@@ -1,12 +1,15 @@
 # Regional-first descriptive equity profiles
 
-The offline supplement joins published healthcare rates to population distributions
-of deprivation at exact ASGS2021 SA3 support. It presents digital inclusion at its
+The offline supplement joins published healthcare rates to population
+distributions
+of deprivation at exact ASGS2021 SA3 support. It presents digital inclusion at
+its
 own published geography. It does not assign Queensland digital scores to FNQ or
 infer a digital-health association from incompatible geography.
 
 The accepted execution first covers six FNQ SA3s, then all 340 published SA3s.
-The FNQ definition is Cairns - North, Cairns - South, Innisfail - Cassowary Coast,
+The FNQ definition is Cairns - North, Cairns - South, Innisfail - Cassowary
+Coast,
 Port Douglas - Daintree, Tablelands (East) - Kuranda and Far North. These form a
 statistical study region, not an official HHS or community boundary. The telecom
 inventory's source-LGA selection is a separate regional context.
@@ -14,15 +17,18 @@ inventory's source-LGA selection is a separate regional context.
 ## Inputs and rights
 
 The [source lock](../conductor/protocols/continuation-20261218-source-lock.json)
-fixes exact bytes, attribution, reference period, native support, terms and reuse
+fixes exact bytes, attribution, reference period, native support, terms and
+reuse
 decisions for the ABS 2021 SA3 population-distribution workbook, ABS copyright
 page and ADII 2025 report. ABS terms retain product exceptions. ADII text/data
-and derived tables retain CC BY-NC-SA 4.0; logos are excluded. Public availability
+and derived tables retain CC BY-NC-SA 4.0; logos are excluded. Public
+availability
 does not imply unrestricted reuse. Original source files and real derived tables
 remain outside Git.
 
 The [health supplement](health-descriptive.md) supplies the exact admitted
-AIHW HPF76 and PHC19 observations. Each profile joins by geography type, vintage,
+AIHW HPF76 and PHC19 observations. Each profile joins by geography type,
+vintage,
 code and reviewed original names. The three explicitly reviewed 32-character ABS
 name truncations retain both names and a match classification. Other name
 differences fail; no generic prefix or fuzzy matching is used.
@@ -58,7 +64,8 @@ part of acquisition.
 ### Retain verified progress and recover existing originals
 
 The same helper accepts an optional external cache. Its `source-lock.json`
-contains the exact supplied lock bytes; `objects/<sha256>` contains independently
+contains the exact supplied lock bytes; `objects/<sha256>` contains
+independently
 copied, verified source bytes. Use one writer per cache. A changed lock requires
 a different cache, even when only its JSON formatting differs.
 
@@ -68,7 +75,8 @@ a different cache, even when only its JSON formatting differs.
   --cache ../descriptive-cache --output ../descriptive-sources
 ```
 
-An interrupted packet leaves no successful output directory. Its already verified
+An interrupted packet leaves no successful output directory. Its already
+verified
 objects remain in the cache, alongside an immutable `attempts/*/receipt.json`
 failure record. Each later invocation rechecks cached length and SHA-256 before
 reuse; corrupt objects are refused and never replaced. The helper performs no
@@ -93,7 +101,8 @@ a complete retained source root, using the same source-lock validator:
 It requires every locked original and terms file at its declared relative path,
 checks their exact identities and research-use decisions, then checks the fresh
 copy again. It does not apply network host or download-size limits because it
-never requests a URL. Source, cache and output paths must be physical directories
+never requests a URL. Source, cache and output paths must be physical
+directories
 outside Git; inputs and outputs cannot overlap. The retained originals are not
 modified. Existing output directories and symlinked inputs are refused.
 
@@ -106,7 +115,8 @@ Actions workflow, with Track 15 retaining catalogue ownership.
 
 ## Execute FNQ before national
 
-First run the health supplement for FNQ and nationally. Independently retain each
+First run the health supplement for FNQ and nationally. Independently retain
+each
 successful receipt's SHA-256. The example paths below are outside the checkout;
 the hash placeholders must be replaced by the reviewed receipt identities.
 
@@ -140,7 +150,8 @@ runtime qualification.
 Each immutable output directory contains `seifa_profiles.csv`,
 `adii_geographic_context.csv`, `health_seifa_profiles.csv`,
 `health_linkage_exclusions.csv`, `summary.json`, `report.md` and `receipt.json`.
-The [qualification](../conductor/verification/continuation-20261218/description/qualification.json)
+The
+[qualification](../conductor/verification/continuation-20261218/description/qualification.json)
 binds the accepted code and executed regional/national receipts.
 
 FNQ has 24 latest all-person health profiles, six areas and 286,008 usual
@@ -151,12 +162,14 @@ rates. Twelve rows retain the
 three reviewed name differences, once for each of four health outcomes.
 
 The national SA3 population sum is 25,369,716 against the separately published
-25,422,629. The difference of 52,913 is unresolved and is not allocated to areas.
+25,422,629. The difference of 52,913 is unresolved and is not allocated to
+areas.
 The scored population agrees exactly at 25,249,743; the discrepancy is entirely
 in the excluded/unscored totals, 119,973 across SA3s versus 172,886 nationally.
 General source caveats do not establish the cause of this particular difference.
 
-IRSD below 900 is a prespecified distribution summary over scored SA1 populations,
+IRSD below 900 is a prespecified distribution summary over scored SA1
+populations,
 not a population quintile or an individual attribute. Health rates retain their
 publisher denominators; Census populations never replace Medicare ERP. PPH
 standardised rates are not averaged or reconstructed from counts. Suppression
@@ -188,12 +201,15 @@ The 19 December replay used the reviewed release reader that verifies SEIFA
 entries against the regional and national source receipts. All four public
 file digests and both support tables matched. The original
 [join audit](../conductor/verification/continuation-20261218/description/join-audit.json)
-and [overlap receipt](../conductor/verification/continuation-20261218/description/health-irsd-overlap.json)
+and
+[overlap receipt](../conductor/verification/continuation-20261218/description/health-irsd-overlap.json)
 remain fixed for their existing consumers. Only the reader, implementation
 and receipt references changed in the new editions.
 
 Use physical directories without symlinks. The command checks FNQ before
-Australia and compares the result with the [retained audit](../conductor/verification/continuation-20261218/description/join-audit-20261219.json).
+Australia and compares the result with the
+[retained audit](../conductor/verification/continuation-20261218/description/join-audit-20261219.json)
+.
 
 ```sh
 .venv/bin/python -I -B tools/equity_join_audit.py --offline \
@@ -201,13 +217,15 @@ Australia and compares the result with the [retained audit](../conductor/verific
   cmp - conductor/verification/continuation-20261218/description/join-audit-20261219.json
 ```
 
-The [profile replay](../conductor/verification/continuation-20261218/description/health-irsd-overlap-20261219.json)
+The
+[profile replay](../conductor/verification/continuation-20261218/description/health-irsd-overlap-20261219.json)
 reproduced the original observation and profile hashes. All 24 FNQ pairs had
 both values. Nationally, all eight cells without an IRSD share fell among
 the 43 missing health cells. Another 35 lacked health data alone. Both values
 were available for **1,317 of 1,360** outcome and area pairs. Each area
 contributes four outcomes. The earlier summary-only bounds remain in the
-[join audit](../conductor/verification/continuation-20261218/description/join-audit-20261219.json).
+[join audit](../conductor/verification/continuation-20261218/description/join-audit-20261219.json)
+.
 
 Run the producer and an independent raw-cell reader against the same frozen
 inputs. The AIHW copyright page captured for replay differs from earlier
@@ -236,13 +254,18 @@ separate panels. The audit estimates no digital association or effect.
   --study-protocol conductor/protocols/continuation-20261218-study-readiness.json
 ```
 
-The current [readiness execution](../conductor/verification/continuation-20261218/readiness/execution.json)
-returns `not_estimable` for both studies and leaves effects, ICERs and QALYs null.
-Nine causal gates and eight economic gates record specific missing or insufficient
+The current
+[readiness execution](../conductor/verification/continuation-20261218/readiness/execution.json)
+returns `not_estimable` for both studies and leaves effects, ICERs and QALYs
+null.
+Nine causal gates and eight economic gates record specific missing or
+insufficient
 evidence. Even a fully passed checklist returns eligibility for independent
-scientific review, never an automatically identified effect. Unit-cost and utility
+scientific review, never an automatically identified effect. Unit-cost and
+utility
 sources have not yet been selected or admitted. These gates do not block
 descriptive output.
 
 See the [current findings and remaining work](continuation-20261218.md) for
-interpretation, the full health results and the programme's outstanding evidence.
+interpretation, the full health results and the programme's outstanding
+evidence.

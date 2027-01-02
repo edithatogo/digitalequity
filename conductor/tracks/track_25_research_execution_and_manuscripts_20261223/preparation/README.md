@@ -8,19 +8,24 @@ unavailable source files. It does not complete `TRACK-25-PR-2`, the planned
 release package, or any empirical, ethical, community or publication gate.
 No real analytical computation is performed in preparing it.
 
-The [accepted Study 01 decision](../../../verification/track-25-20261226/pr1-protocol-decision.json)
-and [accepted conditional portfolio decision](../../../verification/track-25-20261226/pr4-portfolio-decision.json)
+The
+[accepted Study 01 decision](../../../verification/track-25-20261226/pr1-protocol-decision.json)
+and
+[accepted conditional portfolio decision](../../../verification/track-25-20261226/pr4-portfolio-decision.json)
 govern interpretation of the frozen files. Their earlier candidate labels
 remain historical text. The accepted protocol, source-support manifest and
 six conditional protocols are unchanged.
 
 ## Package
 
-- [Study 01 manuscript](./study01/manuscript.md): draft, table and figure specification, supplements,
+- [Study 01 manuscript](./study01/manuscript.md) : draft, table and figure
+  specification, supplements,
   reproducibility appendix and journal assessment.
-- [Literature update](./literature/README.md): exact queries, source verification and
+- [Literature update](./literature/README.md) : exact queries, source
+  verification and
   inclusion rationale; not an exhaustive systematic review.
-- [Portfolio readiness](./portfolio/readiness-matrix.md): study-specific analysis and manuscript addenda
+- [Portfolio readiness](./portfolio/readiness-matrix.md) : study-specific
+  analysis and manuscript addenda
   that reuse the accepted protocols and existing method owners.
 - [Methods coordination](./portfolio/methods-receiving-v1.json): records the
   independent scientific workstream's open PR and limitations without treating
