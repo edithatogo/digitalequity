@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "handoff_id": "SCORECARDS-WORKFLOW-FORWARD-20270102-V1",
+  "date": "2027-01-02",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-consolidation-20270102/source-forward-v1.json": "f524bd15ea5c0a51620ca247fae072e81caaece897bdc0dc7e97efce1a6e207e"
+  },
+  "source_sha256": {
+    "tests/test_workflow_contracts.py": {
+      "prior": "224b216fa251bf3662951bc4c566907991196e1758a8b185762450f0c2c66ad5",
+      "current": "d6af0ac04e52c15840f6d1a86698d8af46368386d1bf177ada253fe43801c5da"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "2f3f7181cde73381a086dcaded0e73a8438f303f67d3d640c9acf255d78ac436",
+      "current": "663198b4ebc5ff8fa21597dd3e25c94948b724ff2365936bbdafc42701037c1e"
+    }
+  },
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false
+}

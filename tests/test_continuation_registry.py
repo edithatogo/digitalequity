@@ -1951,6 +1951,20 @@ class PublicReceiptTests(unittest.TestCase):
                 publication_live[name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(cons[name], False)
+        sc_path = BASE / "verification/maintenance-20270102/scorecards-workflow-forward-v1.json"
+        self.assertTrue(sc_path.is_file() and not sc_path.is_symlink())
+        sc = json.loads(sc_path.read_bytes())
+        self.assertEqual(sc["schema_version"], 1)
+        self.assertEqual(sc["handoff_id"], "SCORECARDS-WORKFLOW-FORWARD-20270102-V1")
+        self.check_current_files(BASE.parent, sc["preserved_receipts_sha256"])
+        for name, binding in sc["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"][name])
+            live["current_source_sha256"][name] = binding["current"]
+            if name in publication_live:
+                publication_live[name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(sc[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])})
         self.check_current_files(BASE.parent, {name: publication_live[name]
