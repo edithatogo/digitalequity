@@ -1,0 +1,61 @@
+{
+  "schema_version": "track20.kairos.source-integration.v1",
+  "record_id": "TRACK20-KAIROS-STATEFUL-INTEGRATION-20261230-V1",
+  "source_base_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "handoff_revision": "94ccbfc63ddf4c95e5d250ce5e5992e39698196c",
+  "handoff_tree": "327742db96973ff3420627c13f0c1f5f672e1cc9",
+  "handoff_sha256": "390706cb711f9d8828ad274a6e25566a85df9d7c023082dbbb3f5943129f2e4b",
+  "files": {
+    "tests/verify_track20_kairos_stateful.py": {
+      "original_sha256": "6c97e3f866394cfca4b20582afd11417f4ce43c1399260edd5470bd97249e925",
+      "integrated_sha256": "69cbda5ade891222ff7e323a50088a0810a7ad89bb3d5ceef8fe598680f5a1c8"
+    },
+    "tests/interop/kairos_stateful.py": {
+      "original_sha256": "f72894849aafd9c7a7f3189e3c0bc666369fcb2bb5364d241f82e324fe971843",
+      "integrated_sha256": "f72894849aafd9c7a7f3189e3c0bc666369fcb2bb5364d241f82e324fe971843"
+    },
+    "tests/interop/kairos-stateful.schema.json": {
+      "original_sha256": "719b0934dc091429649d6436c21aebfc713325fbe0a670c76b54ae705967f051",
+      "integrated_sha256": "719b0934dc091429649d6436c21aebfc713325fbe0a670c76b54ae705967f051"
+    },
+    "tests/test_track20_kairos_stateful.py": {
+      "original_sha256": "c431af44c6a7dac2e1ec6a5bc19b69a37c42f36c1f9ea6f9fe535b1d569df12d",
+      "integrated_sha256": "bf5d7d01ce2da173c01ed940961a2d53114e08054a04f305b5ca7a7c898ec2c6"
+    }
+  },
+  "writer_handoff": "Author froze and handed off the four new paths; the designated receiving integrator applied the two explicitly recorded fixture/test corrections.",
+  "corrections": [
+    {
+      "finding": "KAIROS-CONSUMER-METHODS-STATEFUL-001",
+      "reviewer": "/root/kairos_consumer_methods",
+      "path": "tests/verify_track20_kairos_stateful.py",
+      "change": "Later current event priority -1 to -3, which precedes already dispatched early priority -2 in a global sort but must follow it in the actual stateful trajectory."
+    },
+    {
+      "finding": "KAIROS-CONSUMER-METHODS-STATEFUL-001",
+      "path": "tests/test_track20_kairos_stateful.py",
+      "change": "Require the independently known stateful order to differ from the complete-input global sort."
+    }
+  ],
+  "source_forward_status": "worker and schema byte-identical; driver and offline test changed as recorded",
+  "previous_native_diagnostics": {
+    "attempts_preserved": [
+      1,
+      2,
+      3
+    ],
+    "latest_receipt_sha256": "bbceb1466eefceb0dfc3f2e4fcc6d7d052e262e877286af24ab15ee9d1a2d19d",
+    "profile": "native-core-v1",
+    "acceptance": "Prior source only. Does not qualify this corrected integrated source or native-data."
+  },
+  "required_evidence": [
+    "Fresh authenticated native-data build at pinned Kairos source and exact integrated consumer source.",
+    "Three independent reviewer executions at the final candidate and actual evidence.",
+    "Upstream ordinary receiving and actual merged provider identity before downstream receiving."
+  ],
+  "upstream_received": false,
+  "stage_a_complete": false,
+  "stage_b_complete": false,
+  "production_implementations_retired": [],
+  "publication_authorised": false
+}

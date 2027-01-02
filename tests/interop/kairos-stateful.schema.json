@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded Kairos stateful consumer qualification, version1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "dhe.kairos.stateful.v1"
+    },
+    "contract_version": {
+      "const": "0.1.0-draft"
+    },
+    "format": {
+      "const": "arrow_ipc_stream"
+    },
+    "medallion_layer": {
+      "const": "gold"
+    },
+    "epistemic_class": {
+      "const": "modelled_scenario"
+    },
+    "evidence_class": {
+      "const": "synthetic_known_answer"
+    },
+    "empirical_status": {
+      "const": "not_estimable"
+    },
+    "public_promotion_hold": {
+      "const": true
+    },
+    "protected_data": {
+      "const": false
+    },
+    "protected_status": {
+      "const": "synthetic_markers_only"
+    },
+    "publication_authorised": {
+      "const": false
+    },
+    "model_id": {
+      "const": "dhe.synthetic.stateful-control.v1"
+    },
+    "method_id": {
+      "const": "stable_tick_priority_insertion.v1"
+    },
+    "units": {
+      "const": {
+        "time": "simulation_tick",
+        "seconds_per_tick": null,
+        "priority": "dimensionless",
+        "money": "AUD_cent",
+        "probability": "exact_rational_string"
+      }
+    },
+    "precision": {
+      "const": {
+        "ticks": "u64",
+        "priority": "i32",
+        "kind": "u32",
+        "payload": "canonical_json"
+      }
+    },
+    "direction": {
+      "enum": [
+        "request",
+        "reply"
+      ]
+    },
+    "provider_identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "provider_identity_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "request_manifest_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "format",
+    "medallion_layer",
+    "epistemic_class",
+    "evidence_class",
+    "empirical_status",
+    "public_promotion_hold",
+    "protected_data",
+    "protected_status",
+    "publication_authorised",
+    "model_id",
+    "method_id",
+    "units",
+    "precision",
+    "direction",
+    "provider_identity",
+    "provider_identity_sha256",
+    "request_manifest_sha256",
+    "artifacts"
+  ],
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "dhe.kairos.runtime-identity.v1"
+        },
+        "repository": {
+          "const": "edithatogo/kairos"
+        },
+        "provider_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "provider_tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "build_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "build_tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "receiving_status": {
+          "enum": [
+            "candidate_only",
+            "received"
+          ]
+        },
+        "receiving_receipt_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rustc": {
+          "const": "1.99.1"
+        },
+        "native_profile": {
+          "enum": [
+            "native-core-v1",
+            "native-data"
+          ]
+        },
+        "provider_python": {
+          "const": "3.15.2"
+        },
+        "provider_pyarrow": {
+          "enum": [
+            "26.0.1",
+            "27.0.0"
+          ]
+        },
+        "wheel_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "library_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "build_evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "repository",
+        "provider_revision",
+        "provider_tree",
+        "build_revision",
+        "build_tree",
+        "receiving_status",
+        "receiving_receipt_sha256",
+        "rustc",
+        "native_profile",
+        "provider_python",
+        "provider_pyarrow",
+        "wheel_sha256",
+        "library_sha256",
+        "build_evidence_sha256"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "receiving_status": {
+                "const": "received"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "receiving_receipt_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "native_profile": {
+                "const": "native-data"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "receiving_receipt_sha256": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]*\\.arrow$"
+        },
+        "role": {
+          "enum": [
+            "operations",
+            "associations",
+            "states",
+            "refusals",
+            "native_log",
+            "dto_log"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "schema_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operation_index": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 17
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_namespace": {
+          "anyOf": [
+            {
+              "enum": [
+                "stateful-run-a",
+                "stateful-run-b"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "file",
+        "role",
+        "sha256",
+        "schema_sha256",
+        "rows",
+        "operation_index",
+        "run_namespace"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "request"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "properties": {
+                "role": {
+                  "const": "operations"
+                },
+                "rows": {
+                  "const": 18
+                },
+                "operation_index": {
+                  "type": "null"
+                },
+                "run_namespace": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "request_manifest_sha256": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "artifacts": {
+            "minItems": 39,
+            "maxItems": 39,
+            "items": {
+              "properties": {
+                "role": {
+                  "enum": [
+                    "associations",
+                    "states",
+                    "refusals",
+                    "native_log",
+                    "dto_log"
+                  ]
+                }
+              }
+            }
+          },
+          "request_manifest_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  ]
+}

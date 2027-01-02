@@ -1498,6 +1498,7 @@ class PublicReceiptTests(unittest.TestCase):
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(successor[name], False)
         publication_live = dict(live["current_source_sha256"])
+        kairos_live = dict(live["current_source_sha256"])
         application_path = BASE / "verification/track20-populate-application-20261231/source-forward-v1.json"
         self.assertTrue(application_path.is_file() and not application_path.is_symlink())
         application = json.loads(application_path.read_bytes())
@@ -1691,6 +1692,54 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_workflow_contracts.py",
             "tools/verify.py",
         }
+        kairos_path = BASE / "verification/track20-kairos-stateful-20261230/source-forward-v1.json"
+        self.assertTrue(kairos_path.is_file() and not kairos_path.is_symlink())
+        kairos = json.loads(kairos_path.read_bytes())
+        self.assertEqual(kairos["schema_version"], 1)
+        self.assertEqual(kairos["handoff_id"], "TRACK20-KAIROS-STATEFUL-SOURCE-20261230-V1")
+        self.assertEqual(kairos["prior_revision"], "9832498c4a1b7f4b6bca73b4e23f486be29e34b5")
+        self.assertEqual(kairos["preserved_receipts_sha256"], {
+            "conductor/verification/track20-upstream-receiving-20261230/source-forward-v3.json":
+            "bbd322829107e4d7bb994361b57fecac92aa2e104fa9ba5b713c0bc7ca02d476",
+            "conductor/verification/track20-kairos-stateful-20261230/source-integration-v1.json":
+            "1e23c2156a4ffadcd6ea787c6b9bfea2b234619180298fa86ab89a08d8862066",
+        })
+        self.check_current_files(BASE.parent, kairos["preserved_receipts_sha256"])
+        self.assertEqual(set(kairos["source_sha256"]), {
+            ".github/opengrep-reviewed-findings.json", "tools/verify.py",
+            ".github/workflows/track20-kairos-stateful-receiving.yml",
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+            "tests/verify_track20_kairos_stateful.py", "tests/test_track20_kairos_stateful.py",
+            "tests/interop/kairos_stateful.py", "tests/interop/kairos-stateful.schema.json",
+        })
+        for name, binding in kairos["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], kairos_live.get(name))
+            kairos_live[name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received", "upstream_received"):
+            self.assertIs(kairos[name], False)
+        kairos_census_path = BASE / "verification/track20-kairos-stateful-20261230/source-forward-v2.json"
+        self.assertTrue(kairos_census_path.is_file() and not kairos_census_path.is_symlink())
+        kairos_census = json.loads(kairos_census_path.read_bytes())
+        self.assertEqual(kairos_census["schema_version"], 1)
+        self.assertEqual(kairos_census["handoff_id"], "TRACK20-KAIROS-STATEFUL-SOURCE-20261231-V2")
+        self.assertEqual(kairos_census["prior_revision"], "b824a30c456e7198436d363b58083b0c59c1dd9a")
+        self.assertEqual(kairos_census["preserved_receipts_sha256"], {
+            "conductor/verification/track20-kairos-stateful-20261230/source-forward-v1.json":
+            "2479b34c80b71e95bffee30d3be78a596d91f59c1f2e24781488b3533bb91ed7",
+        })
+        self.check_current_files(BASE.parent, kairos_census["preserved_receipts_sha256"])
+        self.assertEqual(set(kairos_census["source_sha256"]), {
+            ".github/workflows/track20-kairos-stateful-receiving.yml",
+            "tests/test_track20_manifests.py", "tests/test_workflow_contracts.py",
+            "tests/test_continuation_registry.py",
+        })
+        for name, binding in kairos_census["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], kairos_live.get(name))
+            kairos_live[name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received", "upstream_received"):
+            self.assertIs(kairos_census[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in (expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])) - reconciled_after_merge})
         publication_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v4.json"
@@ -2265,6 +2314,9 @@ class PublicReceiptTests(unittest.TestCase):
             "frontier/mars_prediction.py", "frontier/mars-prediction.schema.json",
             "tests/test_track20_mars_prediction.py", "tests/verify_track20_mars_prediction.py",
             "docs/mars-prediction.md",
+            ".github/workflows/track20-kairos-stateful-receiving.yml",
+            "tests/verify_track20_kairos_stateful.py", "tests/test_track20_kairos_stateful.py",
+            "tests/interop/kairos_stateful.py", "tests/interop/kairos-stateful.schema.json",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
         self.assertFalse(evppi["independent_review_completed"])
@@ -3398,7 +3450,7 @@ class PublicReceiptTests(unittest.TestCase):
         publication = b'        checks.append(test("estimator", "test_epistemic_publication.py", ("estimator/python-dependencies",)))\n'
         self.assertEqual(current_driver.count(publication), 1)
         current_driver = current_driver.replace(publication, b"", 1)
-        for added_suite in ("test_track20_manski.py", "test_track20_mars_prediction.py", "test_track20_manifests.py"):
+        for added_suite in ("test_track20_manski.py", "test_track20_mars_prediction.py", "test_track20_manifests.py", "test_track20_kairos_stateful.py"):
             addition = (f'        checks.append(test("estimator", "{added_suite}", '
                         '("estimator/python-dependencies",)))\n').encode("utf-8")
             self.assertEqual(current_driver.count(addition), 1)

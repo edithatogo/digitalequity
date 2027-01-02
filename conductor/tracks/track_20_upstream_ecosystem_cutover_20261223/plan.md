@@ -108,6 +108,11 @@ passing interop parity receipt verified).
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
+  - [~] Qualify the [stateful native identity and event-log boundary](../../verification/track20-kairos-stateful-20261230/README.md)
+    through an installed Python 3.15.2 provider and a separate Python 3.15.1
+    consumer. Preserve run namespaces, payload snapshots, missingness, holds
+    and distinct Arrow physical profiles. Kairos PR #555 remains unreceived
+    pending applicable documentation checks; no production scheduler is retired.
   - [x] Reconstructed [eleven additional comparisons](../../verification/track20-extended-comparisons-20261227/README.md)
     against the original Git trees. Preserve differences in allocation
     and interval methods. Upstream support for the bounded treatment

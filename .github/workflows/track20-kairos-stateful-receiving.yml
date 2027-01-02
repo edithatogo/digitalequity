@@ -1,0 +1,324 @@
+name: Track 20 Kairos stateful receiving
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/track20-kairos-stateful-receiving.yml'
+      - 'tests/verify_track20_kairos_stateful.py'
+      - 'tests/test_track20_kairos_stateful.py'
+      - 'tests/test_track20_manifests.py'
+      - 'tests/interop/kairos_stateful.py'
+      - 'tests/interop/kairos-stateful.schema.json'
+      - 'frontier/kairos_populate_fnq_twin.py'
+      - 'tests/verify_track20_innovate_consumer.py'
+      - 'tools/verify_python_wheels.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stateful-parity:
+    if: github.repository == 'edithatogo/digitalequity' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: consumer
+    env:
+      KAIROS_PROVIDER_ROOT: ${{ github.workspace }}/.provider-kairos-stateful
+      KAIROS_PROVIDER_REVISION: 83cef034ca43ec69195c5ff351caa5dd13598c63
+      KAIROS_PROVIDER_TREE: d003b84e22dc78c447cdc7f94911921092a9eae0
+      KAIROS_PROVIDER_RECEIVED: 'false'
+      KAIROS_CONSUMER_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      RUSTUP_TOOLCHAIN: '1.99.1'
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Start fresh scoped stateful evidence
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          kairos_evidence="$RUNNER_TEMP/track20-kairos-stateful-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$kairos_evidence"
+          printf 'KAIROS_EVIDENCE=%s\n' "$kairos_evidence" >> "$GITHUB_ENV"
+          printf 'qualification not yet complete\n' > "$kairos_evidence/started.txt"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: consumer
+          persist-credentials: false
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/kairos
+          ref: 83cef034ca43ec69195c5ff351caa5dd13598c63
+          path: .provider-kairos-stateful
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the selected Python patch
+        id: runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+        with:
+          version: '0.13.6'
+          enable-cache: false
+      - name: Bind exact consumer and provider source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$KAIROS_CONSUMER_REVISION"
+          test "$(git -C "$KAIROS_PROVIDER_ROOT" rev-parse HEAD)" = "$KAIROS_PROVIDER_REVISION"
+          test "$(git -C "$KAIROS_PROVIDER_ROOT" rev-parse 'HEAD^{tree}')" = "$KAIROS_PROVIDER_TREE"
+          test -z "$(git -C "$KAIROS_PROVIDER_ROOT" status --porcelain=v1 --untracked-files=no)"
+          printf 'SOURCE_DATE_EPOCH=%s\n' "$(git -C "$KAIROS_PROVIDER_ROOT" show -s --format=%ct HEAD)" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s\n' "$RUNNER_TEMP/kairos-stateful-target" >> "$GITHUB_ENV"
+          git rev-parse HEAD 'HEAD^{tree}' > "$KAIROS_EVIDENCE/consumer-source.txt"
+          git -C "$KAIROS_PROVIDER_ROOT" rev-parse HEAD 'HEAD^{tree}' > "$KAIROS_EVIDENCE/provider-source.txt"
+          sha256sum "$KAIROS_PROVIDER_ROOT/Cargo.lock" \
+            "$KAIROS_PROVIDER_ROOT/scripts/package-python-tools.lock" \
+            "$KAIROS_PROVIDER_ROOT/tests/interop/requirements-linux.lock" \
+            > "$KAIROS_EVIDENCE/provider-locks.txt"
+      - name: Install locked consumer transport and schema dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_innovate_consumer.py --wheel-pins > "$KAIROS_EVIDENCE/consumer-wheels.txt"
+          python -m pip install --require-hashes --only-binary=:all: -r "$KAIROS_EVIDENCE/consumer-wheels.txt" \
+            2>&1 | tee "$KAIROS_EVIDENCE/consumer-install.log"
+          python -m pip check 2>&1 | tee "$KAIROS_EVIDENCE/consumer-pip-check.log"
+      - name: Install the separate provider Python and locked build and reader tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv --version | tee "$KAIROS_EVIDENCE/uv-version.txt"
+          test "$(uv --version | cut -d ' ' -f 2)" = '0.13.6'
+          uv venv --python 3.15.2 "$RUNNER_TEMP/kairos-stateful-runtime" \
+            2>&1 | tee "$KAIROS_EVIDENCE/provider-venv.log"
+          kairos_python="$RUNNER_TEMP/kairos-stateful-runtime/bin/python"
+          "$kairos_python" -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 2))'
+          printf 'KAIROS_PROVIDER_PYTHON=%s\n' "$kairos_python" >> "$GITHUB_ENV"
+          uv pip install --python "$kairos_python" --require-hashes --only-binary=:all: \
+            -r "$KAIROS_PROVIDER_ROOT/scripts/package-python-tools.lock" \
+            -r "$KAIROS_PROVIDER_ROOT/tests/interop/requirements-linux.lock" \
+            2>&1 | tee "$KAIROS_EVIDENCE/provider-tools-install.log"
+      - name: Build native-data FFI and install the provider wheel
+        working-directory: .provider-kairos-stateful
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.99.1 --profile minimal 2>&1 | tee "$KAIROS_EVIDENCE/rust-install.log"
+          rustc +1.99.1 --version --verbose > "$KAIROS_EVIDENCE/rust-version.txt"
+          cargo +1.99.1 rustc --locked -p kairo-ecs-ffi --features native-data --lib \
+            --crate-type cdylib --message-format=json-render-diagnostics \
+            > "$KAIROS_EVIDENCE/ffi-build.jsonl" 2> "$KAIROS_EVIDENCE/ffi-build.stderr.log"
+          node scripts/validation/select-native-artifact.mjs \
+            "$KAIROS_EVIDENCE/ffi-build.jsonl" "$KAIROS_EVIDENCE/ffi-artifact.json" >> "$GITHUB_ENV"
+          "$KAIROS_PROVIDER_PYTHON" -I -m build --wheel --no-isolation \
+            --outdir "$KAIROS_EVIDENCE/provider-wheel" bindings/python \
+            2>&1 | tee "$KAIROS_EVIDENCE/provider-wheel-build.log"
+          kairos_wheel="$KAIROS_EVIDENCE/provider-wheel/kairo_ecs-0.1.0-py3-none-any.whl"
+          test -f "$kairos_wheel"
+          uv pip install --python "$KAIROS_PROVIDER_PYTHON" --no-index --no-deps "$kairos_wheel" \
+            2>&1 | tee "$KAIROS_EVIDENCE/provider-wheel-install.log"
+          uv pip check --python "$KAIROS_PROVIDER_PYTHON" \
+            2>&1 | tee "$KAIROS_EVIDENCE/provider-pip-check.log"
+          printf 'KAIROS_PROVIDER_WHEEL=%s\n' "$kairos_wheel" >> "$GITHUB_ENV"
+          git diff --exit-code
+      - name: Bind the actual native-data build and installed runtime identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+          evidence = Path(os.environ["KAIROS_EVIDENCE"])
+          provider = Path(os.environ["KAIROS_PROVIDER_ROOT"])
+          def digest(path):
+              with path.open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+          def git(*args):
+              return subprocess.check_output(["git", *args], cwd=provider, text=True).strip()
+          assert os.environ["KAIROS_PROVIDER_RECEIVED"] == "false"
+          assert git("rev-parse", "HEAD") == os.environ["KAIROS_PROVIDER_REVISION"]
+          assert git("rev-parse", "HEAD^{tree}") == os.environ["KAIROS_PROVIDER_TREE"]
+          assert not git("status", "--porcelain=v1", "--untracked-files=no")
+          messages = [json.loads(line) for line in (evidence / "ffi-build.jsonl").read_text().splitlines() if line]
+          artifact, = [m for m in messages if m.get("reason") == "compiler-artifact"
+              and m.get("target", {}).get("name") == "kairo_ecs_ffi"
+              and "cdylib" in m["target"].get("crate_types", [])]
+          assert "native-data" in artifact["features"]
+          assert any(m.get("reason") == "build-finished" and m.get("success") is True for m in messages)
+          selected = json.loads((evidence / "ffi-artifact.json").read_bytes())
+          library = Path(os.environ["KAIRO_ECS_FFI_LIBRARY"])
+          assert library.is_absolute() and library.resolve() == Path(selected["library"]).resolve()
+          assert digest(library) == selected["sha256"]
+          assert selected["source_commit"] == os.environ["KAIROS_PROVIDER_REVISION"]
+          assert selected["rustc"].split()[1] == "1.99.1"
+          retained = evidence / "provider-library" / "libkairo_ecs_ffi.so"
+          retained.parent.mkdir()
+          shutil.copyfile(library, retained)
+          assert digest(retained) == selected["sha256"]
+          wheel = Path(os.environ["KAIROS_PROVIDER_WHEEL"])
+          probe = "import json,platform,pyarrow,polars; from importlib.metadata import version; print(json.dumps({'python':platform.python_version(),'pyarrow':pyarrow.__version__,'polars':polars.__version__,'provider_version':version('kairo-ecs')}))"
+          runtime = json.loads(subprocess.check_output([os.environ["KAIROS_PROVIDER_PYTHON"], "-I", "-B", "-c", probe], text=True))
+          assert runtime == {"python": "3.15.2", "pyarrow": "26.0.1", "polars": "2.2.0", "provider_version": "0.1.0"}
+          build = {"schema_version": "dhe.kairos.build-evidence.v1",
+              "provider_revision": os.environ["KAIROS_PROVIDER_REVISION"],
+              "provider_tree": os.environ["KAIROS_PROVIDER_TREE"],
+              "rustc": selected["rustc"], "compiler_features": artifact["features"],
+              "compiler_profile": artifact["profile"], "native_profile": "native-data",
+              "runtime": runtime, "wheel_sha256": digest(wheel), "library_sha256": digest(retained),
+              "source_locks": {name: digest(provider / name) for name in
+                  ("Cargo.lock", "scripts/package-python-tools.lock", "tests/interop/requirements-linux.lock")},
+              "cargo_log_sha256": digest(evidence / "ffi-build.jsonl"),
+              "selector_receipt_sha256": digest(evidence / "ffi-artifact.json"),
+              "workflow_sha256": digest(Path(".github/workflows/track20-kairos-stateful-receiving.yml")),
+              "upstream_received": False, "stage_a_complete": False}
+          with (evidence / "build-evidence.json").open("x") as output:
+              json.dump(build, output, indent=2)
+              output.write("\n")
+          identity = {"schema_version": "dhe.kairos.runtime-identity.v1", "repository": "edithatogo/kairos",
+              "provider_revision": build["provider_revision"], "provider_tree": build["provider_tree"],
+              "build_revision": build["provider_revision"], "build_tree": build["provider_tree"],
+              "receiving_status": "candidate_only", "receiving_receipt_sha256": None,
+              "rustc": "1.99.1", "native_profile": "native-data", "provider_python": "3.15.2",
+              "provider_pyarrow": "26.0.1", "wheel_sha256": build["wheel_sha256"],
+              "library_sha256": build["library_sha256"],
+              "build_evidence_sha256": digest(evidence / "build-evidence.json")}
+          with (evidence / "provider-identity.json").open("x") as output:
+              json.dump(identity, output, indent=2)
+              output.write("\n")
+          with Path(os.environ["GITHUB_ENV"]).open("a") as output:
+              output.write(f"KAIROS_RETAINED_LIBRARY={retained}\n")
+          PY
+      - name: Compare stateful native execution with independent historical controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B tests/test_track20_kairos_stateful.py \
+            2>&1 | tee "$KAIROS_EVIDENCE/offline-unit-tests.log"
+          python -I -B tests/test_track20_manifests.py --receipt \
+            > "$KAIROS_EVIDENCE/manifest-shapes.json" \
+            2> "$KAIROS_EVIDENCE/manifest-shapes.log"
+          python -I -B tests/verify_track20_kairos_stateful.py \
+            --provider-python "$KAIROS_PROVIDER_PYTHON" \
+            --provider-wheel "$KAIROS_PROVIDER_WHEEL" \
+            --native-library "$KAIROS_RETAINED_LIBRARY" \
+            --provider-revision "$KAIROS_PROVIDER_REVISION" \
+            --provider-identity "$KAIROS_EVIDENCE/provider-identity.json" \
+            --output "$KAIROS_EVIDENCE/qualification" \
+            2>&1 | tee "$KAIROS_EVIDENCE/comparison.log"
+          git diff --exit-code
+          git -C "$KAIROS_PROVIDER_ROOT" diff --exit-code
+      - name: Verify the candidate receipt and report the bounded result
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          evidence = Path(os.environ["KAIROS_EVIDENCE"])
+          receipt = json.loads((evidence / "qualification/receipt.json").read_bytes())
+          identity = json.loads((evidence / "provider-identity.json").read_bytes())
+          build = json.loads((evidence / "build-evidence.json").read_bytes())
+          def digest(path):
+              with path.open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+          assert receipt["status"] == "passed"
+          assert receipt["qualification"] == "candidate_only_diagnostic"
+          assert receipt["provider_identity"] == identity
+          assert identity["native_profile"] == "native-data"
+          assert identity["receiving_status"] == "candidate_only"
+          assert identity["receiving_receipt_sha256"] is None
+          assert identity["build_evidence_sha256"] == digest(evidence / "build-evidence.json")
+          assert build["upstream_received"] is False and build["stage_a_complete"] is False
+          assert receipt["provider_revision"] == os.environ["KAIROS_PROVIDER_REVISION"]
+          assert receipt["consumer_revision"] == os.environ["KAIROS_CONSUMER_REVISION"]
+          assert receipt["consumer_tree"] == subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
+          assert receipt["consumer_python"] == "3.15.1" and receipt["consumer_pyarrow"] == "27.0.0"
+          for name, expected in receipt["source_sha256"].items():
+              assert digest(Path(name)) == expected, name
+          expected = {"submitted_events": 7, "dispatched_events": 7, "run_namespaces": 2,
+              "state_snapshots": 18, "native_refusals": 13, "independent_request_decodes": 1,
+              "independent_response_decodes": 39, "independently_decoded_log_streams": 36}
+          assert {key: receipt[key] for key in expected} == expected
+          assert receipt["independent_decoder"] == {"library": "polars", "version": "2.2.0", "streams": 40}
+          shapes = json.loads((evidence / "manifest-shapes.json").read_bytes())
+          assert shapes["status"] == "passed" and shapes["consumer_revision"] == receipt["consumer_revision"]
+          assert (shapes["schemas"], shapes["shapes"], shapes["schema_inventory_files"]) == (21, 79, 22)
+          assert shapes["native_payloads_checked"] is False
+          assert receipt["reset_identity_reuse"] is True and receipt["public_promotion_hold"] is True
+          assert receipt["empirical_status"] == "not_estimable"
+          assert receipt["production_mirrors_retired"] == []
+          for key in ("stage_a_complete", "stage_b_complete", "publication_authorised",
+              "historical_603_schedules_rerun", "historical_3840_clocks_rerun"):
+              assert receipt[key] is False, key
+          binding = {"schema_version": "track20.kairos.candidate-receipt-binding.v1",
+              "consumer_revision": receipt["consumer_revision"], "consumer_tree": receipt["consumer_tree"],
+              "provider_revision": receipt["provider_revision"], "provider_tree": identity["provider_tree"],
+              "receipt_sha256": digest(evidence / "qualification/receipt.json"),
+              "build_evidence_sha256": identity["build_evidence_sha256"],
+              "joined_output_sha256": receipt["joined_output_sha256"],
+              "upstream_received": False, "stage_a_complete": False, "stage_b_complete": False}
+          with (evidence / "candidate-receipt-binding.json").open("x") as output:
+              json.dump(binding, output, indent=2)
+              output.write("\n")
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as output:
+              output.write("## Kairos bounded stateful candidate comparison\n\n")
+              output.write(f"Consumer: `{receipt['consumer_revision']}`\n\nProvider: `{receipt['provider_revision']}`\n\n")
+              output.write("Passed: 7 dispatches, 18 snapshots, 13 refusals and 40 independent Polars IPC decodes.\n\n")
+              output.write("Schema census: 21 legacy contracts/79 shape cases plus one separately qualified stateful contract.\n\n")
+              output.write("Actual native-data build; provider Python 3.15.2/PyArrow 26.0.1; consumer Python 3.15.1/PyArrow 27.0.0.\n\n")
+              output.write("Upstream receiving, Stage A and Stage B remain incomplete. No production implementation retired or publication authorised.\n\n")
+              output.write(f"Evidence artifact: `track20-kairos-stateful-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}`\n")
+          PY
+      - name: Index completed and partial stateful evidence
+        if: always() && steps.runtime.outcome == 'success'
+        shell: bash
+        env:
+          KAIROS_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["KAIROS_EVIDENCE"])
+          paths = sorted(root.rglob("*"))
+          assert not (root / "artifact-index.json").exists()
+          assert not any(p.is_symlink() or any(s.startswith(".") for s in p.relative_to(root).parts) for p in paths)
+          files = {p.relative_to(root).as_posix(): {"bytes": p.stat().st_size,
+              "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths if p.is_file()}
+          index = {"schema_version": "track20.kairos.stateful.hosted-artifacts.v1",
+              "files": files, "job_status_before_archive": os.environ["KAIROS_JOB_STATUS"],
+              "consumer_revision": os.environ["KAIROS_CONSUMER_REVISION"],
+              "provider_revision": os.environ["KAIROS_PROVIDER_REVISION"],
+              "provider_tree": os.environ["KAIROS_PROVIDER_TREE"],
+              "build_profile": "kairo-ecs-ffi/native-data",
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "upstream_received": os.environ["KAIROS_PROVIDER_RECEIVED"] == "true",
+              "stage_a_complete": False, "production_implementations_retired": [],
+              "scientific_acceptance": False, "publication_authorised": False}
+          with (root / "artifact-index.json").open("x") as output:
+              json.dump(index, output, indent=2)
+              output.write("\n")
+          if not (root / "candidate-receipt-binding.json").is_file():
+              with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as output:
+                  output.write("## Kairos candidate qualification incomplete\n\n")
+                  output.write("Retained the failed or partial attempt. No Stage A, Stage B or production receiving acceptance.\n")
+          PY
+      - name: Retain exact tested artifacts and failed-attempt evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: track20-kairos-stateful-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/track20-kairos-stateful-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 14

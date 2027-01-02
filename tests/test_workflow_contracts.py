@@ -428,11 +428,21 @@ class MaintenanceProfileTests(unittest.TestCase):
         schemas = {p.relative_to(verify.ROOT).as_posix() for directory in ("tests/interop", "frontier")
                    for p in (verify.ROOT / directory).glob("*.schema.json")}
         selected = {"frontier/mars-prediction.schema.json"}
-        self.assertEqual(len(schemas - selected), 21)
-        self.assertEqual(len(schemas), 22)
-        self.assertFalse((schemas - selected) - incoming)
+        dedicated = {"tests/interop/kairos-stateful.schema.json"}
+        self.assertEqual(len(schemas), 23)
+        self.assertTrue((selected | dedicated) <= schemas)
+        self.assertEqual(len(schemas - selected - dedicated), 21)
+        self.assertFalse((schemas - selected - dedicated) - incoming)
         prediction = yaml.load((verify.ROOT / ".github/workflows/track20-mars-prediction.yml").read_text(), Loader=WorkflowLoader)
         self.assertTrue(selected <= set(prediction["on"]["pull_request"]["paths"]))
+        stateful = yaml.load((verify.ROOT / ".github/workflows/track20-kairos-stateful-receiving.yml").read_text(),
+                             Loader=WorkflowLoader)
+        self.assertTrue(dedicated | {unit} <= set(stateful["on"]["pull_request"]["paths"]))
+        stateful_check, = [s for s in stateful["jobs"]["stateful-parity"]["steps"]
+                          if "tests/test_track20_kairos_stateful.py" in s.get("run", "")]
+        self.assertNotIn("if", stateful_check)
+        self.assertNotIn("continue-on-error", stateful_check)
+        self.assertIn(f"python -I -B {unit} --receipt", stateful_check["run"])
         steps = spec["jobs"]["bounds-parity"]["steps"]
         comparison, = [s for s in steps if unit in s.get("run", "")]
         self.assertNotIn("if", comparison)
@@ -1179,6 +1189,7 @@ class MaintenanceProfileTests(unittest.TestCase):
     def test_retained_evidence_uses_the_qualified_node24_uploader(self):
         expected = {
             "contracts": {"verification-contracts", "qualified-dhe"},
+            "track20-kairos-stateful-receiving": {"track20-kairos-stateful"},
             "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence",
                                                   "track20-paignia-evidence", "track20-kairos-evidence",
                                                   "track20-cohort-evidence", "track20-mars-evidence",
@@ -3789,9 +3800,44 @@ class MaintenanceProfileTests(unittest.TestCase):
             self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True, check=False).returncode, 0)
             self.assertFalse(index_path.exists())
 
+    def test_kairos_stateful_qualification_binds_candidate_build_without_receiving(self):
+        path = verify.ROOT / ".github/workflows/track20-kairos-stateful-receiving.yml"
+        flow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(flow["permissions"], {"contents": "read"})
+        self.assertEqual(set(flow["on"]), {"pull_request", "workflow_dispatch"})
+        job = flow["jobs"]["stateful-parity"]
+        self.assertEqual(job["env"]["KAIROS_PROVIDER_RECEIVED"], "false")
+        self.assertEqual(job["defaults"]["run"]["working-directory"], "consumer")
+        steps = job["steps"]
+        provider, = [s for s in steps if s.get("with", {}).get("repository") == "edithatogo/kairos"]
+        self.assertEqual(provider["with"]["ref"], job["env"]["KAIROS_PROVIDER_REVISION"])
+        self.assertEqual(provider["with"]["path"], ".provider-kairos-stateful")
+        self.assertEqual(provider["with"]["persist-credentials"], "false")
+        build, = [s for s in steps if "cargo +1.99.1 rustc" in s.get("run", "")]
+        self.assertIn("--locked -p kairo-ecs-ffi --features native-data", build["run"])
+        self.assertIn("select-native-artifact.mjs", build["run"])
+        self.assertIn('--no-index --no-deps "$kairos_wheel"', build["run"])
+        identity, = [s for s in steps if 'assert "native-data" in artifact["features"]' in s.get("run", "")]
+        compare, = [s for s in steps if "--provider-identity" in s.get("run", "")]
+        binding, = [s for s in steps if 'assert receipt["provider_identity"] == identity' in s.get("run", "")]
+        self.assertLess(steps.index(build), steps.index(identity))
+        self.assertLess(steps.index(identity), steps.index(compare))
+        self.assertLess(steps.index(compare), steps.index(binding))
+        for step in (build, identity, compare, binding):
+            self.assertNotIn("if", step)
+            self.assertNotIn("continue-on-error", step)
+            self.assertIn("set -euo pipefail", step["run"])
+        index, = [s for s in steps if "job_status_before_archive" in s.get("run", "")]
+        self.assertEqual(index["if"], "always() && steps.runtime.outcome == 'success'")
+        upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+        self.assertNotIn("--profile all", compare["run"])
+
     def test_direct_python_jobs_verify_the_selected_patch_before_use(self):
         required = {
             "contracts": {"contracts"},
+            "track20-kairos-stateful-receiving": {"stateful-parity"},
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
                                                   "kairos-parity", "cohort-parity", "mars-parity", "bounds-parity",
                                                   "exact-allocation-parity", "publication-package-parity", "manski-parity"},
