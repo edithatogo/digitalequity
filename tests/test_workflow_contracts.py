@@ -427,8 +427,12 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn(unit, incoming)
         schemas = {p.relative_to(verify.ROOT).as_posix() for directory in ("tests/interop", "frontier")
                    for p in (verify.ROOT / directory).glob("*.schema.json")}
-        self.assertEqual(len(schemas), 21)
-        self.assertFalse(schemas - incoming)
+        selected = {"frontier/mars-prediction.schema.json"}
+        self.assertEqual(len(schemas - selected), 21)
+        self.assertEqual(len(schemas), 22)
+        self.assertFalse((schemas - selected) - incoming)
+        prediction = yaml.load((verify.ROOT / ".github/workflows/track20-mars-prediction.yml").read_text(), Loader=WorkflowLoader)
+        self.assertTrue(selected <= set(prediction["on"]["pull_request"]["paths"]))
         steps = spec["jobs"]["bounds-parity"]["steps"]
         comparison, = [s for s in steps if unit in s.get("run", "")]
         self.assertNotIn("if", comparison)
@@ -452,6 +456,94 @@ class MaintenanceProfileTests(unittest.TestCase):
         upload, = [step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@")]
         self.assertEqual(upload["if"], "always()")
         self.assertIn("track20-exact-allocation-unit.log", upload["with"]["path"])
+
+    def test_populate_application_uses_received_native_build_and_retains_failed_evidence(self):
+        path = verify.ROOT / ".github/workflows/track20-populate-application.yml"
+        flow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(flow["permissions"], {"contents": "read"})
+        self.assertEqual(set(flow["jobs"]), {"populate-application"})
+        paths = set(flow["on"]["pull_request"]["paths"])
+        self.assertTrue({"frontier/populate_exchange.py", "frontier/provider_ipc.py",
+                         "frontier/populate-exchange.schema.json", "frontier/kairos_populate_fnq_twin.py",
+                         "tests/verify_track20_exact_allocation.py", "tests/test_track20_exact_allocation.py",
+                         "tests/test_track19_kairos_populate_fnq_twin.py"} <= paths)
+        job = flow["jobs"]["populate-application"]
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", job["if"])
+        steps = job["steps"]
+        providers = [s["with"] for s in steps if s.get("with", {}).get("repository")]
+        self.assertEqual([p["repository"] for p in providers], ["edithatogo/populate"])
+        self.assertEqual(providers[0]["ref"], "e79a947f7574182fce52cc702e6162c0dcd5cd16")
+        self.assertEqual(providers[0]["persist-credentials"], "false")
+        build, = [s for s in steps if "cargo +1.101.0 build" in s.get("run", "")]
+        self.assertNotIn("if", build)
+        self.assertIn("--locked -p populate-python --message-format=json-render-diagnostics", build["run"])
+        binding, = [s for s in steps if "compiler-artifact" in s.get("run", "")]
+        self.assertNotIn("if", binding)
+        self.assertIn("build-finished", binding["run"])
+        self.assertIn("shutil.copyfile(library, retained)", binding["run"])
+        compare, = [s for s in steps if "--application-output" in s.get("run", "")]
+        self.assertNotIn("if", compare)
+        self.assertIn("set -euo pipefail", compare["run"])
+        self.assertIn('git rev-parse HEAD)" = "$POPULATE_CONSUMER_REVISION"', compare["run"])
+        for unit in ("tests/test_track20_exact_allocation.py", "tests/test_track19_kairos_populate_fnq_twin.py"):
+            self.assertIn(f"python -I -B {unit}", compare["run"])
+        index, = [s for s in steps if "artifact-index.json" in s.get("run", "")]
+        self.assertEqual(index["if"], "always()")
+        self.assertIn("job_status_before_archive", index["run"])
+        upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+        self.assertEqual(upload["with"]["path"], "${{ env.POPULATE_EVIDENCE }}")
+
+    def test_selected_mars_prediction_uses_received_build_and_keeps_partial_evidence(self):
+        path = verify.ROOT / ".github/workflows/track20-mars-prediction.yml"
+        flow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(flow["permissions"], {"contents": "read"})
+        self.assertEqual(set(flow["jobs"]), {"mars-prediction"})
+        self.assertEqual(set(flow["on"]), {"pull_request", "workflow_dispatch"})
+        paths = set(flow["on"]["pull_request"]["paths"])
+        self.assertTrue({"frontier/grouped_hinges.py", "frontier/outer_holdouts.py",
+                         "frontier/mars_prediction.py", "frontier/mars-prediction.schema.json",
+                         "frontier/provider_ipc.py", "frontier/quasi_experimental_frontier.py",
+                         "tests/test_track20_mars_prediction.py", "tests/verify_track20_mars_prediction.py"} <= paths)
+        job = flow["jobs"]["mars-prediction"]
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", job["if"])
+        self.assertNotIn("permissions", job)
+        self.assertNotIn("secrets.", str(job))
+        steps = job["steps"]
+        provider, = [s["with"] for s in steps if s.get("with", {}).get("repository")]
+        self.assertEqual(provider["repository"], "edithatogo/mars")
+        self.assertEqual(provider["ref"], "53c8a6aa0655a2a5410e9e343a621964efd5737a")
+        self.assertEqual(provider["persist-credentials"], "false")
+        build, = [s for s in steps if "uv sync --locked --no-dev --no-editable" in s.get("run", "")]
+        self.assertNotIn("if", build)
+        self.assertNotIn("continue-on-error", build)
+        self.assertIn("--python 3.14.10", build["run"])
+        self.assertIn("rustup toolchain install 1.100.1", build["run"])
+        self.assertIn("export CARGO_TARGET_DIR=", build["run"])
+        identity, = [s for s in steps if "distribution.read_text('RECORD')" in s.get("run", "")]
+        self.assertNotIn("if", identity)
+        for fragment in ("pymars_runtime._IS_COMPILED", "installed.read_bytes() == original.read_bytes()",
+                         "provider_source_clean", "shutil.copyfile(library", "native_record"):
+            self.assertIn(fragment, identity["run"])
+        compare, = [s for s in steps if "python -I -B tests/verify_track20_mars_prediction.py" in s.get("run", "")]
+        self.assertNotIn("if", compare)
+        self.assertNotIn("continue-on-error", compare)
+        self.assertIn("set -euo pipefail", compare["run"])
+        self.assertIn('test "$(git rev-parse HEAD)" = "$MARS_CONSUMER_REVISION"', compare["run"])
+        self.assertIn('python -I -B tests/test_track20_mars_prediction.py', compare["run"])
+        self.assertIn('--provider-binary-sha256 "$MARS_PROVIDER_BINARY_SHA256"', compare["run"])
+        binding, = [s for s in steps if "candidate-receipt-binding.json" in s.get("run", "")]
+        for fragment in ("'native_prediction_calls': 28", "'independently_decoded_messages': 56",
+                         "'compiled_fit_calls': 0", "receipt['max_abs_error'] <= 1e-9",
+                         "receipt['production_implementations_retired'] == []"):
+            self.assertIn(fragment, binding["run"])
+        index, = [s for s in steps if "artifact-index.json" in s.get("run", "")]
+        self.assertEqual(index["if"], "always()")
+        upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+        self.assertEqual(upload["with"]["path"], "${{ env.MARS_EVIDENCE }}")
 
     def test_conditional_sensitivity_uses_the_existing_offline_provider(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
@@ -1093,6 +1185,9 @@ class MaintenanceProfileTests(unittest.TestCase):
                                                   "track20-bounds-evidence", "track20-exact-allocation", "track20-publication",
                                                   "track20-manski"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
+            "track20-populate-application": {"track20-populate-application"},
+
+            "track20-mars-prediction": {"track20-mars-prediction"},
             "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
             "standards-automation": {"cargo-inventory", "rust-lcov", "intake", "mutation", "scorecard",
@@ -3701,6 +3796,9 @@ class MaintenanceProfileTests(unittest.TestCase):
                                                   "kairos-parity", "cohort-parity", "mars-parity", "bounds-parity",
                                                   "exact-allocation-parity", "publication-package-parity", "manski-parity"},
             "outcomes-estimator": {"estimator"},
+            "track20-populate-application": {"populate-application"},
+
+            "track20-mars-prediction": {"mars-prediction"},
             "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},
             "standards-events": {"label", "observe-startup", "startup"},

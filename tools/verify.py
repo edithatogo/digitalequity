@@ -67,6 +67,7 @@ CONTINUATION_TESTS = (
     "test_jasper_power.py", "test_priority_links.py", "test_continuation_registry.py",
     "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",
     "test_study01_support.py",
+    "test_study01_report.py",
     "test_study02_joint_barriers.py",
     "test_study03_thresholds.py",
     "test_python_wheels.py",
@@ -287,6 +288,8 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
         checks.append(test("estimator", "test_track20_exact_allocation.py", ("estimator/python-dependencies",)))
         checks.append(test("estimator", "test_epistemic_publication.py", ("estimator/python-dependencies",)))
         checks.append(test("estimator", "test_track20_manski.py", ("estimator/python-dependencies",)))
+        checks.append(test("estimator", "test_track20_mars_prediction.py", ("estimator/python-dependencies",)))
+        checks.append(test("estimator", "test_track20_manifests.py", ("estimator/python-dependencies",)))
         checks.append(Check(
             "estimator/spatial-reference",
             (*python, str(root / "tests/verify_track23_spatial_reference.py")),

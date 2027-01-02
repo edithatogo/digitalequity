@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "DE-STUDY-01",
+  "edition": "preparation-20261230-v1",
+  "status": "internal_shell_specification",
+  "protocol": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/study-01-protocol.md",
+  "accepted_protocol_sha256": "d3ca02b57361d2eeb7a8cb4bdfe40f8138d10693c1ae49c0fb6ea4e4e969a100",
+  "full_study_executed": false,
+  "scientific_admission": false,
+  "publication_authorised": false,
+  "empirical_values_included": false,
+  "default_cell": {
+    "value": null,
+    "status": "pending_qualified_snapshot"
+  },
+  "rendering_rules": [
+    "Display an unavailable value with its reason; never convert null to zero or omit its frame row.",
+    "Every synthetic demonstration must be labelled SYNTHETIC in its title, legend and exported metadata.",
+    "Historical accepted checks remain historical and cannot populate new-execution fields.",
+    "Retain native units, years, geography types and source states.",
+    "Display precision is a formatting decision; keep exact upstream values and display rules in the receipt.",
+    "FNQ is nested in national; do not pool their denominators or label them independent.",
+    "All proposed fields require joint disclosure review with earlier outputs. A shell is not an approved release layout.",
+    "Do not infer compatible digital-health observations from label collisions, map overlap or a valid JSON shape."
+  ],
+  "scopes": [
+    {
+      "id": "fnq",
+      "label": "Six-SA3 FNQ statistical selection",
+      "codes": ["30601", "30602", "30603", "30604", "30605", "31501"],
+      "frame_per_outcome": 6,
+      "all_outcome_frame": 24,
+      "nested_within": "national"
+    },
+    {
+      "id": "national",
+      "label": "Australian publisher-native ASGS2021 SA3 frame",
+      "frame_per_outcome": 340,
+      "all_outcome_frame": 1360,
+      "national_code_list": "independently trusted input required; do not generate from observed rows"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "total_pph",
+      "source": "HPF76",
+      "year": "2023-24",
+      "measure": "standardised_rate_per_100000",
+      "units": "directly age-standardised separations per 100000",
+      "eligible_status": "observed"
+    },
+    {
+      "id": "gp_attendances",
+      "source": "PHC19",
+      "year": "2024-25",
+      "measure": "crude_rate_per_100",
+      "units": "crude attendances per 100 residents",
+      "eligible_status": "estimated"
+    },
+    {
+      "id": "specialist_attendances",
+      "source": "PHC19",
+      "year": "2024-25",
+      "measure": "crude_rate_per_100",
+      "units": "crude attendances per 100 residents",
+      "eligible_status": "estimated"
+    },
+    {
+      "id": "allied_health_attendances",
+      "source": "PHC19",
+      "year": "2024-25",
+      "measure": "crude_rate_per_100",
+      "units": "crude attendances per 100 residents",
+      "eligible_status": "estimated"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T1",
+      "title": "Source support, measures and execution eligibility",
+      "grain": "one row per source edition and native measure/support",
+      "source_ids": ["HPF76", "PHC19", "ABS_SEIFA_SA3_2021", "ADII_2025", "ADII_DASHBOARD"],
+      "columns": ["source_edition", "observation_period", "publication_date", "geography_type", "geography_vintage", "measure", "unit", "denominator", "source_status_rule", "rights_attribution", "admission_receipt", "execution_state"],
+      "producer": "accepted study-01-source-support.json plus reviewed source admission",
+      "notes": "Metadata can be prepared now. Admission, acquired bytes and execution state must describe actual receipts. ADII report and dashboard are distinct sources."
+    },
+    {
+      "id": "T2",
+      "title": "Paired health and deprivation availability in fixed frames",
+      "estimand": "M1",
+      "grain": "scope by four outcomes, plus separately labelled all-outcome opportunities",
+      "columns": ["scope", "outcome", "frame", "H+S+", "H+S-", "H-S+", "H-S-", "health_missing", "irsd_missing", "either_missing", "joint", "health_reasons", "irsd_reasons"],
+      "producer": "study01_health.paired_frames",
+      "input_path": "summaries.{scope}.outcomes.{outcome}.coverage; summaries.{scope}.all for pooled opportunities",
+      "preparatory_export": "coverage.csv",
+      "notes": "Counts are area-outcome opportunities, not people. The four joint cells sum to frame. Inclusive missing margins overlap. All-outcome rows are dependent on separate outcomes. No sampling interval or p-value. Every count, margin and exact share requires joint disclosure review."
+    },
+    {
+      "id": "T3",
+      "title": "Native area rates and contrasts with direct national references",
+      "estimand": "M2",
+      "grain": "scope by outcome by quantity (value, difference, ratio)",
+      "columns": ["scope", "outcome", "year", "measure", "quantity", "unit", "reference_issue", "eligible", "missing", "minimum", "q1", "median", "q3", "maximum", "iqr"],
+      "producer": "study01_health.paired_frames",
+      "input_path": "summaries.{scope}.outcomes.{outcome}.{value|difference|ratio}",
+      "preparatory_export": "contrasts.csv",
+      "notes": "Keep separate outcome units and periods. A difference retains the rate unit; a ratio is dimensionless. Include unscored areas if health values are eligible. Type-7 quantiles use exact upstream arithmetic. A zero reference permits a difference but no ratio; an absent/withheld reference permits neither. Eligible/missing counts and extrema need disclosure review with T2/T4."
+    },
+    {
+      "id": "T4",
+      "title": "Deprivation context and the effect of the coverage denominator",
+      "estimand": "M3",
+      "grain": "scope for standalone share distribution; scope by outcome for paired sensitivity",
+      "columns": ["scope", "outcome_or_standalone", "frame", "scored", "eligible", "missing", "minimum", "q1", "median", "q3", "maximum", "iqr", "joint", "among_scored", "denominator_reason"],
+      "producer": "study01_support.describe for standalone context; study01_health.paired_frames for paired sensitivity",
+      "input_path": "describe(...).m3; summaries.{scope}.outcomes.{outcome}.coverage",
+      "preparatory_export": "context.csv and coverage.csv",
+      "notes": "Use one SA3 per scope for standalone context, regardless of health. Shares describe scored usual residents, not all ERP or individual deprivation. Conditional coverage uses H+S+ + H-S+ as denominator. Do not infer paired sensitivity from a standalone context receipt. Preserve the unresolved historical population reconciliation issue separately."
+    },
+    {
+      "id": "T5",
+      "title": "Digital inclusion at native report and provider supports",
+      "estimand": "context_only",
+      "grain": "source edition by native support by wave by metric",
+      "columns": ["source", "collection_year", "publication_year", "native_geography_type", "state", "provider_map_id_if_applicable", "metric", "source_value", "value_status", "attribution", "restrictions"],
+      "producer": "existing ADII report and dashboard outputs after their own admission",
+      "preparatory_export": null,
+      "notes": "This fuller manuscript table is outside the preparatory renderer. No SA3 assignment, FNQ average or composite. Keep four NT14 conflicting cells blank with source_state_conflict. Report and dashboard estimates are not interchangeable. Do not disclose source values until rights and combined-output review allow them."
+    },
+    {
+      "id": "T6",
+      "title": "Raw-name collision and support-rejection diagnostic",
+      "estimand": "M4",
+      "grain": "scope",
+      "columns": ["scope", "sa3s", "providers", "withheld", "collisions", "compatible_digital_health_pairs", "support_failure_reason"],
+      "producer": "study01_support.describe",
+      "input_path": "describe(...).m4",
+      "preparatory_export": "support.csv",
+      "notes": "Count a native SA3 once on exact raw-name membership, regardless of state. Preserve distinct provider IDs. A structural absence of eligible pairs is not a null association. Do not report sensitivity, specificity, linkage accuracy or false-positive rate without reference correspondence labels."
+    }
+  ],
+  "figures": [
+    {
+      "id": "F1",
+      "title": "Source populations, geography vintages and allowable comparisons",
+      "kind": "conceptual support diagram",
+      "empirical_values_required": false,
+      "caption": "Conceptual design only. Health and SEIFA use native ASGS2021 SA3 support. ADII report and provider supports remain separate. A dotted or refused link denotes no admitted local digital-health comparison, not an estimated association.",
+      "publication_state": "internal_design_only",
+      "notes": "Use an exact vector diagram with source labels. Do not use a real-community map as decoration."
+    },
+    {
+      "id": "F2",
+      "title": "Coverage of paired health and deprivation measures",
+      "kind": "separate horizontal bars by scope and outcome",
+      "input_table": "T2",
+      "preparatory_export": "coverage.svg",
+      "caption": "Area-outcome support in fixed frames. FNQ is nested within the national frame. Denominators are opportunities, not people. Synthetic demonstrations are labelled and are not study findings.",
+      "publication_state": "pending_qualified_snapshot_and_joint_disclosure_review",
+      "notes": "Never combine scopes in one denominator. Rendering only the joint share does not make it safe: exact shares plus known margins can imply counts. Use accessible labels, not colour alone."
+    },
+    {
+      "id": "F3",
+      "title": "Outcome-specific area contrasts or separate native-support map panels",
+      "kind": "conditional figure worklist; final form requires substantive review",
+      "input_tables": ["T3", "T4"],
+      "preparatory_export": null,
+      "caption": "Separate periods, measures and native supports. Unknown, suppressed, not applicable and observed zero remain distinguishable. Area summaries do not identify individual need or effects.",
+      "publication_state": "pending_scientific_rights_disclosure_and_governance_decisions",
+      "notes": "Prefer a non-map display if it answers the question. A map additionally requires the exact geometry edition, permitted derivative use, native support, accessible legend and community/governance review. No digital-health common-support choropleth is authorised."
+    }
+  ],
+  "disclosure_worklist": {
+    "review_tool": "study01_health.review_coverage_layout",
+    "input_kind": "names_only_no_values",
+    "proposed_scopes": ["fnq", "national"],
+    "target_scopes": ["fnq", "national", "outside_fnq"],
+    "count_fields": ["frame", "scored", "H+S+", "H+S-", "H-S+", "H-S-", "health_missing", "irsd_missing", "either_missing", "joint", "among_scored"],
+    "outcome_summary_fields": ["value.eligible", "value.missing"],
+    "must_include": "T2, T3 count columns, T4, F2, supplements, retained historical counts and proposed other releases jointly",
+    "remaining_human_review": "actual small groups; source-specific suppression; consequential and complementary disclosure; integer/extreme totals; rounded percentages; nonlinear summaries; maps; community harms; rights and CARE",
+    "publication_authorised": false
+  }
+}

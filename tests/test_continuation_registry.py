@@ -1497,6 +1497,202 @@ class PublicReceiptTests(unittest.TestCase):
             live["current_source_sha256"][name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(successor[name], False)
+        publication_live = dict(live["current_source_sha256"])
+        application_path = BASE / "verification/track20-populate-application-20261231/source-forward-v1.json"
+        self.assertTrue(application_path.is_file() and not application_path.is_symlink())
+        application = json.loads(application_path.read_bytes())
+        self.assertEqual(application["schema_version"], 1)
+        self.assertEqual(application["handoff_id"], "TRACK20-POPULATE-APPLICATION-20261231-V1")
+        self.assertEqual(application["prior_revision"], "3966256b1d2a0f342e4a1da52c18cfa396e4083a")
+        self.assertEqual(application["preserved_receipts_sha256"], {
+            "conductor/verification/track20-upstream-receiving-20261230/source-forward-v3.json":
+            "bbd322829107e4d7bb994361b57fecac92aa2e104fa9ba5b713c0bc7ca02d476",
+        })
+        self.check_current_files(BASE.parent, application["preserved_receipts_sha256"])
+        application_sources = {
+            ".github/workflows/track20-populate-application.yml",
+            "frontier/populate_exchange.py", "frontier/kairos_populate_fnq_twin.py",
+            "tests/test_track20_exact_allocation.py", "tests/verify_track20_exact_allocation.py",
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+        }
+        self.assertEqual(set(application["source_sha256"]), application_sources)
+        for name, binding in application["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(application[name], False)
+        self.assertEqual(application["production_implementations_retired"], [])
+        correction_path = BASE / "verification/track20-populate-application-20261231/source-forward-v2.json"
+        self.assertTrue(correction_path.is_file() and not correction_path.is_symlink())
+        correction = json.loads(correction_path.read_bytes())
+        self.assertEqual(correction["schema_version"], 1)
+        self.assertEqual(correction["handoff_id"], "TRACK20-POPULATE-APPLICATION-20261231-V2")
+        self.assertEqual(correction["prior_revision"], "da05fdf6aa7b4f4d35109d7c80e7698b03a2d5a3")
+        self.assertEqual(correction["preserved_receipts_sha256"], {
+            "conductor/verification/track20-populate-application-20261231/source-forward-v1.json":
+            "69a89ea79b5eb35ad1820129c543ba61f41ae1cd22b7960de5d253718c49d8da",
+        })
+        self.check_current_files(BASE.parent, correction["preserved_receipts_sha256"])
+        self.assertEqual(set(correction["source_sha256"]), {
+            ".github/workflows/track20-populate-application.yml",
+            "frontier/populate_exchange.py", "frontier/kairos_populate_fnq_twin.py",
+            "tests/test_track20_exact_allocation.py", "tests/verify_track20_exact_allocation.py",
+            "tests/test_continuation_registry.py",
+        })
+        for name, binding in correction["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(correction[name], False)
+        self.assertEqual(correction["production_implementations_retired"], [])
+        prediction_path = BASE / "verification/track20-mars-prediction-20261231/source-forward-v1.json"
+        self.assertTrue(prediction_path.is_file() and not prediction_path.is_symlink())
+        prediction = json.loads(prediction_path.read_bytes())
+        self.assertEqual(prediction["schema_version"], 1)
+        self.assertEqual(prediction["handoff_id"], "TRACK20-MARS-PREDICTION-20261231-V1")
+        self.assertEqual(prediction["prior_revision"], "6d69fdae9622aa98f4fb7429f1e29de0d259c1d2")
+        self.assertEqual(prediction["preserved_receipts_sha256"], {
+            "conductor/verification/track20-populate-application-20261231/source-forward-v2.json":
+            "57ecfdc09628587aa2829d8427a09b2cedca5e21f6ab44334bc1317ffef8eb6a",
+        })
+        self.check_current_files(BASE.parent, prediction["preserved_receipts_sha256"])
+        prediction_sources = {
+            ".github/workflows/track20-mars-prediction.yml",
+            "frontier/grouped_hinges.py", "frontier/outer_holdouts.py",
+            "frontier/mars_prediction.py", "frontier/mars-prediction.schema.json",
+            "tests/test_track20_mars_prediction.py", "tests/verify_track20_mars_prediction.py",
+            "tests/test_track20_manifests.py", "tests/test_workflow_contracts.py",
+            "tests/test_continuation_registry.py", "tools/verify.py", "docs/mars-prediction.md",
+        }
+        self.assertEqual(set(prediction["source_sha256"]), prediction_sources)
+        for name, binding in prediction["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(prediction[name], False)
+        self.assertEqual(prediction["production_implementations_retired"], [])
+        prediction_correction_path = BASE / "verification/track20-mars-prediction-20261231/source-forward-v2.json"
+        self.assertTrue(prediction_correction_path.is_file() and not prediction_correction_path.is_symlink())
+        prediction_correction = json.loads(prediction_correction_path.read_bytes())
+        self.assertEqual(prediction_correction["schema_version"], 1)
+        self.assertEqual(prediction_correction["handoff_id"], "TRACK20-MARS-PREDICTION-20261231-V2")
+        self.assertEqual(prediction_correction["prior_revision"], "24d73dbbe47790ac4d10199dece3b318fcd747d3")
+        self.assertEqual(prediction_correction["prior_revision_kind"], "unpublished_local_candidate")
+        self.assertEqual(prediction_correction["preserved_receipts_sha256"], {
+            "conductor/verification/track20-mars-prediction-20261231/source-forward-v1.json":
+            "a1b03cf59713087d3a48feaf979558988984ce98c9c75b1161d88b5c3af35ea0",
+        })
+        self.check_current_files(BASE.parent, prediction_correction["preserved_receipts_sha256"])
+        self.assertEqual(set(prediction_correction["source_sha256"]), {"tests/test_continuation_registry.py"})
+        for name, binding in prediction_correction["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(prediction_correction[name], False)
+        self.assertEqual(prediction_correction["production_implementations_retired"], [])
+        prediction_binding_path = BASE / "verification/track20-mars-prediction-20261231/source-forward-v3.json"
+        self.assertTrue(prediction_binding_path.is_file() and not prediction_binding_path.is_symlink())
+        prediction_binding = json.loads(prediction_binding_path.read_bytes())
+        self.assertEqual(prediction_binding["schema_version"], 1)
+        self.assertEqual(prediction_binding["handoff_id"], "TRACK20-MARS-PREDICTION-20261231-V3")
+        self.assertEqual(prediction_binding["prior_revision"], "40a55083e418efb973e85f6b3684a29494342297")
+        self.assertEqual(prediction_binding["prior_revision_kind"], "unpublished_local_candidate")
+        self.assertEqual(prediction_binding["preserved_receipts_sha256"], {
+            "conductor/verification/track20-mars-prediction-20261231/source-forward-v2.json":
+            "fee263bd7f33d0a12687050bcf1d84ac5ec40f14eccfc7341523bb41b9107687",
+        })
+        self.check_current_files(BASE.parent, prediction_binding["preserved_receipts_sha256"])
+        self.assertEqual(set(prediction_binding["source_sha256"]), {
+            ".github/opengrep-reviewed-findings.json", "tests/test_continuation_registry.py",
+        })
+        for name, binding in prediction_binding["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
+            live["current_source_sha256"][name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(prediction_binding[name], False)
+        self.assertEqual(prediction_binding["production_implementations_retired"], [])
+        # Receive only the named source and formatter handoffs after the
+        # accepted Track 20 chain; every predecessor remains byte-checked.
+        path = BASE / "verification/operational-handoff-adoption-20261231/source-forward-v2.json"
+        self.assertTrue(path.is_file() and not path.is_symlink())
+        adoption = json.loads(path.read_bytes())
+        self.assertEqual(adoption["schema_version"], 1)
+        self.assertEqual(adoption["work_package"], "TRACK-15-PR-5")
+        revision = "d828e962da8705eac2e55b109339da42c91fa3eb"
+        self.assertEqual(adoption["prior_revision"], revision)
+        self.assertEqual(adoption["preserved_receipts_sha256"], {
+            "conductor/verification/track20-upstream-receiving-20261230/source-forward-v2.json":
+                "6472d6436c33c707540bfcd456d596a84b2ca793da343e2f8908e09235fb2614",
+            "conductor/verification/track20-upstream-receiving-20261230/source-forward-v3.json":
+                "bbd322829107e4d7bb994361b57fecac92aa2e104fa9ba5b713c0bc7ca02d476",
+            "conductor/verification/track20-populate-application-20261231/source-forward-v1.json":
+                "69a89ea79b5eb35ad1820129c543ba61f41ae1cd22b7960de5d253718c49d8da",
+            "conductor/verification/track20-populate-application-20261231/source-forward-v2.json":
+                "57ecfdc09628587aa2829d8427a09b2cedca5e21f6ab44334bc1317ffef8eb6a",
+            "conductor/verification/data-recovery-20261230/operational-owner-handoff.json":
+                "c1b939c0dd0fdda992a091a323d08ad09932de203eedba6b884b89fdaf7f7c6a",
+            "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json":
+                "ef5753602159a067e002612ed11c979e7b2756aa61c4ed041290925c589b5c53",
+            "conductor/verification/track20-mars-prediction-20261231/source-forward-v1.json":
+                "a1b03cf59713087d3a48feaf979558988984ce98c9c75b1161d88b5c3af35ea0",
+            "conductor/verification/track20-mars-prediction-20261231/source-forward-v2.json":
+                "fee263bd7f33d0a12687050bcf1d84ac5ec40f14eccfc7341523bb41b9107687",
+            "conductor/verification/track20-mars-prediction-20261231/source-forward-v3.json":
+                "225c2a6133fa1918a1e1d34a1d03a89f769622a5f5a94a7852c7e2ae11c262f4",
+        })
+        self.check_current_files(BASE.parent, adoption["preserved_receipts_sha256"])
+        source = json.loads((BASE / "verification/data-recovery-20261230/operational-owner-handoff.json").read_bytes())
+        formatter = json.loads((BASE / "tracks/track_25_research_execution_and_manuscripts_20261223/preparation/report/implementation-handoff-v1.json").read_bytes())
+        incoming = {row["path"]: row["candidate_sha256"] for row in source["sources"]}
+        incoming.update({row["path"]: row["sha256"] for row in source["tests"] + formatter["files"]})
+        self.assertEqual(set(incoming), {
+            "tools/acquire_descriptive_sources.py", "tools/ed_activity.py",
+            "tests/test_source_readiness.py", "tests/test_ed_activity.py",
+            "tools/study01_report.py", "tests/test_study01_report.py",
+        })
+        self.assertEqual(set(adoption["source_sha256"]), set(incoming) | {
+            "tests/test_continuation_registry.py", "tools/verify.py",
+            ".github/opengrep-reviewed-findings.json",
+        })
+        for name, binding in adoption["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            if name in incoming:
+                self.assertEqual(binding["current"], incoming[name])
+            if name in {row["path"] for row in formatter["files"]}:
+                self.assertIsNone(binding["prior"])
+                self.assertEqual(subprocess.check_output(
+                    ["git", "ls-tree", "-z", revision, "--", name], cwd=BASE.parent,
+                    env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1"},
+                    stderr=subprocess.PIPE, timeout=15), b"")
+            else:
+                read_historical_source(BASE.parent, name, binding["prior"], revision)
+            if name in live["current_source_sha256"]:
+                self.assertEqual(binding["prior"], live["current_source_sha256"][name])
+            if name not in {".github/opengrep-reviewed-findings.json",
+                            "tests/test_continuation_registry.py", "tools/verify.py"}:
+                self.check_current_files(BASE.parent, {name: binding["current"]})
+            live["current_source_sha256"][name] = binding["current"]
+        self.assertEqual(live["declared_tool_count"], 134)
+        self.assertEqual(adoption["declared_tool_count"], 135)
+        live["declared_tool_count"] = adoption["declared_tool_count"]
+        for name in ("independent_review_completed", "hosted_qualification", "source_admission",
+                     "scientific_acceptance", "authorises_release", "controller_enabled",
+                     "scheduled_acceptance"):
+            self.assertIs(adoption[name], False)
+        reconciled_after_merge = {
+            ".github/opengrep-reviewed-findings.json",
+            ".github/workflows/track20-dapane-discount-receiving.yml",
+            "tests/test_continuation_registry.py",
+            "tests/test_workflow_contracts.py",
+            "tools/verify.py",
+        }
+        self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
+                                             for name in (expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])) - reconciled_after_merge})
         publication_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v4.json"
         self.assertTrue(publication_path.is_file() and not publication_path.is_symlink())
         publication = json.loads(publication_path.read_bytes())
@@ -1532,8 +1728,8 @@ class PublicReceiptTests(unittest.TestCase):
         })
         for name, binding in publication["source_sha256"].items():
             self.assertEqual(set(binding), {"prior", "current"})
-            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
-            live["current_source_sha256"][name] = binding["current"]
+            self.assertEqual(binding["prior"], publication_live.get(name))
+            publication_live[name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(publication[name], False)
         runtime_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v5.json"
@@ -1553,8 +1749,8 @@ class PublicReceiptTests(unittest.TestCase):
         })
         for name, binding in runtime["source_sha256"].items():
             self.assertEqual(set(binding), {"prior", "current"})
-            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
-            live["current_source_sha256"][name] = binding["current"]
+            self.assertEqual(binding["prior"], publication_live.get(name))
+            publication_live[name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(runtime[name], False)
         archive_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v6.json"
@@ -1574,8 +1770,8 @@ class PublicReceiptTests(unittest.TestCase):
         })
         for name, binding in archive["source_sha256"].items():
             self.assertEqual(set(binding), {"prior", "current"})
-            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
-            live["current_source_sha256"][name] = binding["current"]
+            self.assertEqual(binding["prior"], publication_live.get(name))
+            publication_live[name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(archive[name], False)
         census_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v7.json"
@@ -1595,8 +1791,8 @@ class PublicReceiptTests(unittest.TestCase):
         })
         for name, binding in census["source_sha256"].items():
             self.assertEqual(set(binding), {"prior", "current"})
-            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
-            live["current_source_sha256"][name] = binding["current"]
+            self.assertEqual(binding["prior"], publication_live.get(name))
+            publication_live[name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(census[name], False)
         nested_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v8.json"
@@ -1616,8 +1812,8 @@ class PublicReceiptTests(unittest.TestCase):
         })
         for name, binding in nested["source_sha256"].items():
             self.assertEqual(set(binding), {"prior", "current"})
-            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
-            live["current_source_sha256"][name] = binding["current"]
+            self.assertEqual(binding["prior"], publication_live.get(name))
+            publication_live[name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(nested[name], False)
         manski_path = BASE / "verification/track20-manski-receiving-20261230/source-forward-v1.json"
@@ -1639,13 +1835,46 @@ class PublicReceiptTests(unittest.TestCase):
         })
         for name, binding in manski["source_sha256"].items():
             self.assertEqual(set(binding), {"prior", "current"})
-            self.assertEqual(binding["prior"], live["current_source_sha256"].get(name))
-            live["current_source_sha256"][name] = binding["current"]
+            self.assertEqual(binding["prior"], publication_live.get(name))
+            publication_live[name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(manski[name], False)
+        merge_receipt_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v9.json"
+        self.assertTrue(merge_receipt_path.is_file() and not merge_receipt_path.is_symlink())
+        merge_receipt = json.loads(merge_receipt_path.read_bytes())
+        self.assertEqual(merge_receipt["schema_version"], 1)
+        self.assertEqual(merge_receipt["handoff_id"], "TRACK20-PUBLICATION-RECEIVING-20261230-V9")
+        self.check_current_files(BASE.parent, merge_receipt["preserved_receipts_sha256"])
+        self.assertEqual(set(merge_receipt["source_sha256"]), reconciled_after_merge)
+        for name, binding in merge_receipt["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior_main", "prior_publication", "current"})
+            self.assertEqual(binding["prior_main"], live["current_source_sha256"][name])
+            live["current_source_sha256"][name] = binding["current"]
+        for name, digest in publication_live.items():
+            live["current_source_sha256"].setdefault(name, digest)
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(merge_receipt[name], False)
+        pin_adoption_path = BASE / "verification/maintenance-20270101/privacy-track20-source-adoption.json"
+        pin_adoption = json.loads(pin_adoption_path.read_bytes())
+        self.assertEqual(pin_adoption["producer"]["revision"], "9125e9978a8018053d877f8a1169e12c0a61bb23")
+        reg_update = pin_adoption["consumer"]["continuation_registry_sha256"]
+        self.assertEqual(reg_update["prior"], "1f1ca88040d8a99bdb8faef20867e06c09a7b8bc1d47628f43dc0434c32b8e60")
+        v10_path = BASE / "verification/track20-publication-receiving-20261230/source-forward-v10.json"
+        self.assertTrue(v10_path.is_file() and not v10_path.is_symlink())
+        v10 = json.loads(v10_path.read_bytes())
+        self.assertEqual(v10["schema_version"], 1)
+        self.assertEqual(v10["handoff_id"], "TRACK20-PUBLICATION-RECEIVING-20261230-V10")
+        self.check_current_files(BASE.parent, v10["preserved_receipts_sha256"])
+        self.assertEqual(set(v10["source_sha256"]), {"tests/test_continuation_registry.py"})
+        v10_reg = v10["source_sha256"]["tests/test_continuation_registry.py"]
+        self.assertEqual(v10_reg["prior_main"], reg_update["current"])
+        live["current_source_sha256"]["tests/test_continuation_registry.py"] = v10_reg["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(v10[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
-                                             for name in expected | set(successor["source_sha256"])
-                                             | set(publication["source_sha256"])
+                                             for name in expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])})
+        self.check_current_files(BASE.parent, {name: publication_live[name]
+                                             for name in set(publication["source_sha256"])
                                              | set(runtime["source_sha256"]) | set(archive["source_sha256"])
                                              | set(census["source_sha256"]) | set(nested["source_sha256"])
                                              | set(manski["source_sha256"])})
@@ -1915,6 +2144,7 @@ class PublicReceiptTests(unittest.TestCase):
             "conductor/verification/public-replay-20261226/actions.json",
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
+            "tests/test_study01_report.py", "tools/study01_report.py",
             "tests/test_study02_joint_barriers.py", "tools/study02_joint_barriers.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
@@ -1933,7 +2163,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/verify_ed_editions.py",
             "tools/verify_ed_layouts.py",
             "tests/test_ed_activity.py", "tests/test_verification_harness.py",
-            "tools/ed_activity.py",
+            "tools/ed_activity.py", "tools/acquire_descriptive_sources.py",
             "conductor/verification/track22-ed-files-20261226/decision.json",
             "conductor/verification/track22-ed-layouts-20261227/decision.json",
             "tools/verify_radio_editions.py",
@@ -2030,6 +2260,11 @@ class PublicReceiptTests(unittest.TestCase):
             'tests/verify_epistemic_publication.py',
             'tests/test_track20_manski.py',
             'tests/verify_track20_manski.py',
+            ".github/workflows/track20-populate-application.yml",
+            ".github/workflows/track20-mars-prediction.yml",
+            "frontier/mars_prediction.py", "frontier/mars-prediction.schema.json",
+            "tests/test_track20_mars_prediction.py", "tests/verify_track20_mars_prediction.py",
+            "docs/mars-prediction.md",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
         self.assertFalse(evppi["independent_review_completed"])
@@ -3048,6 +3283,34 @@ class PublicReceiptTests(unittest.TestCase):
         })
         counts = consumer["pin_occurrences"]
         self.assertEqual(sum(counts.values()), 28)
+        superseded_at = "7fbefd5443c70c62f82c3afaa468431a7a226e4a"
+        for name, count in counts.items():
+            original = read_historical_source(BASE.parent, name, consumer["prior_sha256"][name], anchor)
+            historical = read_historical_source(BASE.parent, name, consumer["candidate_sha256"][name], superseded_at)
+            self.assertEqual(original.count(old_pin.encode()), count)
+            self.assertEqual(historical, original.replace(old_pin.encode(), pin.encode()))
+        self.check_current_files(BASE.parent, {
+            "conductor/sources.json": history["sources_json_preserved_sha256"],
+        })
+
+    def test_privacy_track20_source_adoption_preserves_exact_source_bindings(self):
+        from tools import check_maintenance_contract
+        relative = "verification/maintenance-20270101/privacy-track20-source-adoption.json"
+        record = json.loads((BASE / relative).read_bytes())
+        history, producer, consumer = record["history"], record["producer"], record["consumer"]
+        anchor = "7fbefd5443c70c62f82c3afaa468431a7a226e4a"
+        old_pin = "28404ad0200f1b4e63cb715347c0c9a5f5d3068e"
+        pin = "9125e9978a8018053d877f8a1169e12c0a61bb23"
+        self.assertEqual(history["prior_consumer_revision"], anchor)
+        self.assertEqual((producer["prior_revision"], producer["revision"]), (old_pin, pin))
+        self.assertEqual(producer["privacy_pr"], 878)
+        self.assertIs(producer["received_on_main"], True)
+        self.assertTrue(record["limits"] and all(v is False for v in record["limits"].values()))
+        self.check_current_files(BASE.parent, {
+            history["prior_adoption_path"]: history["prior_adoption_sha256"],
+        })
+        counts = consumer["pin_occurrences"]
+        self.assertEqual(sum(counts.values()), 30)
         for name, count in counts.items():
             original = read_historical_source(BASE.parent, name, consumer["prior_sha256"][name], anchor)
             current, digest = read_regular(BASE.parent, name)
@@ -3058,9 +3321,6 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(setup["upstream"]["revision"], pin)
         self.assertEqual(setup["maintenance_profile"]["template_sha256"],
                          check_maintenance_contract.MANAGED_CALLERS)
-        self.check_current_files(BASE.parent, {
-            "conductor/sources.json": history["sources_json_preserved_sha256"],
-        })
 
     def test_maintenance_repairs_bind_current_source_without_rewriting_evidence(self):
         folder = BASE / "verification/maintenance-repair-20261220"
@@ -3138,13 +3398,16 @@ class PublicReceiptTests(unittest.TestCase):
         publication = b'        checks.append(test("estimator", "test_epistemic_publication.py", ("estimator/python-dependencies",)))\n'
         self.assertEqual(current_driver.count(publication), 1)
         current_driver = current_driver.replace(publication, b"", 1)
-        manski = b'        checks.append(test("estimator", "test_track20_manski.py", ("estimator/python-dependencies",)))\n'
-        self.assertEqual(current_driver.count(manski), 1)
-        current_driver = current_driver.replace(manski, b"", 1)
+        for added_suite in ("test_track20_manski.py", "test_track20_mars_prediction.py", "test_track20_manifests.py"):
+            addition = (f'        checks.append(test("estimator", "{added_suite}", '
+                        '("estimator/python-dependencies",)))\n').encode("utf-8")
+            self.assertEqual(current_driver.count(addition), 1)
+            current_driver = current_driver.replace(addition, b"", 1)
         # Keep the exact additional offline suites and one CLI check. Check the previous driver
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
                      b'    "test_study01_support.py",\n'
+                     b'    "test_study01_report.py",\n'
                      b'    "test_study02_joint_barriers.py",\n'
                      b'    "test_study03_thresholds.py",\n'
                      b'    "test_python_wheels.py",\n'
