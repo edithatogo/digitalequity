@@ -48,9 +48,9 @@ jobs:
       contents: write  # Only the separate publisher may create an owner-requested candidate branch.
       issues: read  # Read issue context for an assigned maintenance task.
       pull-requests: read  # Check the current PR state without changing it.
-    uses: edithatogo/repository-standards/.github/workflows/local-agent-maintenance.yml@b9cf96c03ae00b5dcc55bacbbdbdfc4460f1fe79
+    uses: edithatogo/repository-standards/.github/workflows/local-agent-maintenance.yml@5188e6dbf8d7c820d76686ed88ff21b9119dab86
     with:
-      standards_ref: 'b9cf96c03ae00b5dcc55bacbbdbdfc4460f1fe79'
+      standards_ref: '5188e6dbf8d7c820d76686ed88ff21b9119dab86'
       task_type: ${{ inputs.task_type || 'auto' }}
       task_prompt: ${{ inputs.task_prompt || '' }}
       precheck_command: 'bin="$(mktemp -d)" && python3 -Im pip install --disable-pip-version-check --only-binary=:all: --no-deps --require-hashes --target "$bin" -r /dev/stdin <<< ''uv==0.13.9 --hash=sha256:d7f459fe4fd247d830351c75686d3996ace3c6f3f728eb0e85a30b7ada0cef19'' && "$bin/bin/uv" --no-config sync --locked --only-group contracts --python 3.15.1 && test "$(.venv/bin/python --version)" = ''Python 3.15.1'' && make verify VERIFY_PROFILES=automation && git diff --check'
