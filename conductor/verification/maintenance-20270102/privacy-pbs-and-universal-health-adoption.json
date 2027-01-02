@@ -57,7 +57,7 @@
     },
     ".github/workflows/track20-dapane-discount-receiving.yml": {
       "prior": "2e2057001ee27924fc4cd4d0e524f4b2464f3c3f6ebc9b9f90aaeabc0e269a33",
-      "current": "e4d68d7639e525534c57d11a787902dfc09dcb700cadd2ceabf015849be5daf7"
+      "current": "2e2057001ee27924fc4cd4d0e524f4b2464f3c3f6ebc9b9f90aaeabc0e269a33"
     }
   }
 }
