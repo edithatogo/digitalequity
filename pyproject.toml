@@ -12,6 +12,10 @@ requires-python = ">=3.15.1"
 dependencies = []
 
 [dependency-groups]
+dev = [
+    "ruff>=0.17.0,<1",
+    "ty>=1.5.0,<2",
+]
 contracts = [
     "jsonschema==4.26.0",
     "PyYAML==6.0.5",
@@ -59,3 +63,13 @@ outcomes = [
 
 [tool.uv]
 package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM"]
+
+[tool.ty.environment]
+python-version = "3.15"
