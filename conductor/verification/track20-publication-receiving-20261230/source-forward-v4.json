@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-PUBLICATION-RECEIVING-20261230-V4",
+  "as_of": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "f1317b027541e74905695ac78505a04cd59611d4",
+  "provider_revision": "692f74b2c9e004e9c4febe53accd8135bf9908b2",
+  "provider_tree": "cfc2342c19f5838d0e8ed3d6d659022cd108ceb9",
+  "receiving_integrator": "Track 20 chat, explicitly designated by the repository owner",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-upstream-receiving-20261230/source-forward-v3.json": "bbd322829107e4d7bb994361b57fecac92aa2e104fa9ba5b713c0bc7ca02d476"
+  },
+  "source_sha256": {
+    ".github/opengrep-reviewed-findings.json": {
+      "prior": "a1b5d63a54e2e33018602e4b3d942096a4d14c9e95cbd896c32d39fb4e82a7d5",
+      "current": "22a4e8bb61ab6cd0470793f128c7d26c9ea54894dd25c46528f0d62c2c51dd77"
+    },
+    ".github/workflows/track20-dapane-discount-receiving.yml": {
+      "prior": "daf01f315838f6132db6b77adaabf1465a6cc64c1af81dcc79ef3143f43f89e4",
+      "current": "83eb47a3d7b2ed7868c5f411ed416764dec73e9793235929c4769d63a15b4c27"
+    },
+    "docs/epistemic-publication.md": {
+      "prior": null,
+      "current": "40de2f0d609d99179eec198408aab96bb0fd56ce3ae44b352c6211e88a75a25d"
+    },
+    "packages/epistemic-publication/LICENSE": {
+      "prior": null,
+      "current": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "packages/epistemic-publication/README.md": {
+      "prior": null,
+      "current": "fe2e2b7852f84abde4033611cb744770b31a46cd5021f33d4dd55b62363ed19b"
+    },
+    "packages/epistemic-publication/pyproject.toml": {
+      "prior": null,
+      "current": "b07e3a71e9a1be308a0602778b49dfafea89311aa1dc8c4923ee5b106ff8e148"
+    },
+    "packages/epistemic-publication/src/epistemic_publication/__init__.py": {
+      "prior": null,
+      "current": "fcfb9c5156fc9511619ca99dd59c5dcdc9719aeef5c857c63753a252cce4ec8d"
+    },
+    "packages/epistemic-publication/src/epistemic_publication/core.py": {
+      "prior": null,
+      "current": "e71009522cf6a9a9328c00744281b7bc7824133222488a5d4fc39320cc855942"
+    },
+    "packages/epistemic-publication/src/epistemic_publication/exchange.schema.json": {
+      "prior": null,
+      "current": "66d6372b2ab3913e2ab445f6624fa8b2b2fe1522721374e965fa47563bda777d"
+    },
+    "packages/epistemic-publication/src/epistemic_publication/py.typed": {
+      "prior": null,
+      "current": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "packages/epistemic-publication/src/epistemic_publication/request.schema.json": {
+      "prior": null,
+      "current": "847b1c044884f555da22d9c15d427f795d7eb8bf110a96a7be1184460807b06d"
+    },
+    "packages/epistemic-publication/src/epistemic_publication/response.schema.json": {
+      "prior": null,
+      "current": "c9307cda3f08552c086dbceefb60f09dd7c5ff45010f45cc0c0b8bc0c1826dda"
+    },
+    "packages/epistemic-publication/tests/frozen-controls.json": {
+      "prior": null,
+      "current": "277b0a8567ecaf81489ad28ba12fd1caed2935e047cee61315e34dad064c9175"
+    },
+    "packages/epistemic-publication/tests/frozen_australian_atlas.py": {
+      "prior": null,
+      "current": "e27cefd96e6d0a879d22b573f99b16e0beeef967323500326f18b2042908777a"
+    },
+    "packages/epistemic-publication/tests/frozen_epistemic_figures.py": {
+      "prior": null,
+      "current": "63c5c13accbba6f8100bea01ea6d884b06ed6c83e731fd973132ac5f45b686c7"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "0ff6b7f4d48d66cb9ef0c2f455a4fd2cfac5ebfe0da71d176b05779f1a97727b",
+      "current": "f4a61e5a00c4cd11464273c6e9e05306294513d54824cd18f12c1b1889676436"
+    },
+    "tests/test_epistemic_publication.py": {
+      "prior": null,
+      "current": "405316b552f482d1dcae0acd4e2b8583fe285e1629f70c5d08ee042e03acc6eb"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior": "8eb2011dd0589e7dfda94a0241a92b10415d83e51285b2ad567fd413dc58a5fe",
+      "current": "1f0ef657bcc03dd4e79aecfe24890e965f758f2d376f42199ab48e1ef0a9e83f"
+    },
+    "tests/verify_epistemic_publication.py": {
+      "prior": null,
+      "current": "e3dde3106d5244220d0099a8bba8bad439637c45cd7b744e2fdf0a77a94c9646"
+    },
+    "tools/verify.py": {
+      "prior": "be2ce0092c32e048e45c039be14ba2742d877baa727007468209391aa65ab063",
+      "current": "744765fbfb8e8fb2d23224b984389ca4d05170af24d138419ab6caf19b2d857f"
+    }
+  },
+  "qualification_scope": "Install the independently reviewed package wheel offline, compare frozen synthetic controls, independently decode both IPC directions, and retain source/wheel/output identities and refusal evidence. Candidate native execution is not upstream receiving.",
+  "methods": [
+    "vsup",
+    "render",
+    "suppression",
+    "pmtiles",
+    "publication"
+  ],
+  "wheel_sha256": "ffc575b649fea756217d0e184f2dd00eafc489e8732a1a9cfa2845b7c6751e79",
+  "governance_boundary": "Structural publication screens preserve holds and never grant research publication authority.",
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false,
+  "retained_preflight_failure": "203 focused checks ran; one historical verification-driver reconstruction required explicit removal of the newly registered publication unit. The unchanged original driver and failed log remain retained."
+}

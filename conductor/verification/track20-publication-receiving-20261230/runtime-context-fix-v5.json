@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "workflow_sha256": "e4605879ba9d54713aa870fda00412f5f11ac53bd6b7f22f740adec8e520e7dc",
+  "initialization_command_sha256": "fad5135073e634ac6e5c9771002646439103c9bb588429335c19635470f1bbee",
+  "runtime_contexts_initialized_in_step": true,
+  "environment_fields": [
+    "PUB_BUILD_CACHE",
+    "PUB_ENVIRONMENT",
+    "PUB_EVIDENCE"
+  ],
+  "fresh_started_receipt_verified": true,
+  "bash_blocks_checked": [
+    0,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "native_package_executed": false,
+  "publication_authorised": false
+}

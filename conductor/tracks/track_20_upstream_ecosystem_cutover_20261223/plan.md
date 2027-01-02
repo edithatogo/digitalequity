@@ -108,6 +108,11 @@ passing interop parity receipt verified).
   [Kairos dispatch verification](../../../docs/kairos-schedules.md)
   covers only timing, priority, ties and event budgets on synthetic schedules.
   The newer upstream workspace build failure remains recorded there.
+  - [~] Qualify the [stateful native identity and event-log boundary](../../verification/track20-kairos-stateful-20261230/README.md)
+    through an installed Python 3.15.2 provider and a separate Python 3.15.1
+    consumer. Preserve run namespaces, payload snapshots, missingness, holds
+    and distinct Arrow physical profiles. Kairos PR #555 remains unreceived
+    pending applicable documentation checks; no production scheduler is retired.
   - [x] Reconstructed [eleven additional comparisons](../../verification/track20-extended-comparisons-20261227/README.md)
     against the original Git trees. Preserve differences in allocation
     and interval methods. Upstream support for the bounded treatment
@@ -336,6 +341,23 @@ route exact nonsecret/synthetic finding evidence to the operational automation
 and Repository Standards owner. Trusted scanner admission remains their
 implementation responsibility. No privacy gate, scientific hold or production
 implementation is retired by this receiving correction.
+
+### Shared publication receiving V4 — 30 December 2026
+
+Following the user's guidance and the cross-workstream ownership check,
+Digital Equity remains the current canonical owner. The independently versioned package lives
+in `packages/epistemic-publication`. [Package handoff V3](../../verification/track20-publication-receiving-20261230/package-handoff-v3.json)
+and [panel V4](../../verification/track20-publication-receiving-20261230/panel-v4.json)
+record the reviewed provider revision, deterministic installed wheel, retained
+licence correction and bounded independent comparisons.
+
+[Source forward V4](../../verification/track20-publication-receiving-20261230/source-forward-v4.json)
+receives the explicit hosted job and verification inventories while preserving
+the preceding source records. The job installs the exact wheel offline in a
+separate environment and retains all completed and partial qualification
+evidence. Current hosted execution, integration review and protected receipt
+remain outstanding; Stage B remains gated. The live browser implementation
+is a separate consumer boundary and is not retired by this Python package.
 
 
 ### Receiving reconciliation V4 — 30 December 2026

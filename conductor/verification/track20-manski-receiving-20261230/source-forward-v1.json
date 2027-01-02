@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-MANSKI-RECEIVING-20261230-V1",
+  "as_of": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+  "provider_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+  "provider_tree": "2106adb7e408d008068310e39469facbeaf18fc0",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-publication-receiving-20261230/source-forward-v8.json": "d06ceefe5fab90f77dfddd3c8f46cc577870fea2284635177d31bb3ab92dcc85"
+  },
+  "source_sha256": {
+    ".github/workflows/track20-dapane-discount-receiving.yml": {
+      "prior": "0d5b90233efd551a8fa303c5873857bf0d73f4d4d7a2aea1fa028a2b65ca3903",
+      "current": "2e2057001ee27924fc4cd4d0e524f4b2464f3c3f6ebc9b9f90aaeabc0e269a33"
+    },
+    "tools/verify.py": {
+      "prior": "744765fbfb8e8fb2d23224b984389ca4d05170af24d138419ab6caf19b2d857f",
+      "current": "4b92dc125446e5d64f82d5056cf69d3aa4db0d2c8485ad902591dd357d7b5f3f"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior": "66d305ad732437010f60f43613def256e58d4764a78d5932a95300cd0e69a664",
+      "current": "d67f06d107d39d05df5155c42b10418ac1ebf12429eace9fc73e04c23505a509"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "522829303e71392e38739faf976fee514179a252a4d868acb8d7060e2361b59e",
+      "current": "e81ccf54b5cfa20262ebc6d5b8406b44c6ba1afd563c130097b508df9249f97b"
+    },
+    "tests/test_track20_manski.py": {
+      "prior": null,
+      "current": "aa71724827df9508935135cbfeb5c65779696f1b3c50f628b27a733e16856adb"
+    },
+    "tests/verify_track20_manski.py": {
+      "prior": null,
+      "current": "bfc29a38097cf04498a2cbf9d84b5ccfa55ebf47990524fdc1d018e392f13741"
+    },
+    ".github/opengrep-reviewed-findings.json": {
+      "prior": "22a4e8bb61ab6cd0470793f128c7d26c9ea54894dd25c46528f0d62c2c51dd77",
+      "current": "3fcb1edd22b67fe783ddbc28615e315aa772a183941a1c0096b22568c45272b0"
+    }
+  },
+  "scope": "Two independent qualification tests plus existing estimator inventory, native workflow and exact source bindings. No production route changes.",
+  "oracle": "Exact-rational four-variable vertex enumeration, independent of both closed-form implementations.",
+  "controls": {
+    "v1_count": 81,
+    "v1_sha256": "0903c8a8753a07e3bbdb1f26471d6091f58929356d4f04fb904f8c0024f66570",
+    "v2_count": 82,
+    "v2_sha256": "25a3c90d4e7200568297c29fc7f6400890eab836609a2ccada5cbbb6114e1e11",
+    "v1_preserved": true,
+    "added_case": "Representable shortest-decimal inputs yield exact positive tightened width 5e-325; local reporting must refuse rather than return zero.",
+    "planned_native_calls": 188,
+    "planned_numerical_cases": 83,
+    "planned_refusals": 11,
+    "planned_independent_boundary_decodes": 9,
+    "planned_independent_parameter_decodes": 94,
+    "executed_native_calls": 0
+  },
+  "prior_consumer_candidates": [
+    "75d32a0b51809acf7e6d8563120faf39ca11b0eb",
+    "9ce47a6b72313a5f1c997e372372324689b7f658",
+    "c720eaeaf988732b290b166a64d8dbed975e5657"
+  ],
+  "preserved_methods_findings": [
+    {
+      "id": "MANSKI-CONSUMER-METHODS-OBS-001",
+      "review_sha256": "7dc36ca144fdd6067af26fbb37d9c4ed7e5a41c09736f7e46ba0ea6c40ba1b01"
+    },
+    {
+      "id": "MANSKI-CONSUMER-METHODS-002",
+      "review_sha256": "cddd6eaa28c82df1c2f4ca70ebd9a76d646bbd423729bbf11b215ab13ce4a476",
+      "scope": "Injected successful-collapse probe of the qualification validator; actual production function correctly refused."
+    }
+  ],
+  "runtimes": {
+    "consumer_python": "3.15.1",
+    "consumer_pyarrow": "27.0.0",
+    "provider_python": "3.15.2",
+    "provider_pyarrow": "26.0.1",
+    "provider_uv": "0.13.6",
+    "provider_rust": "1.99.1",
+    "polars": "2.2.0"
+  },
+  "upstream_received": false,
+  "stage_a_complete": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false,
+  "production_implementations_retired": [],
+  "acceptance": "Exact-head installed replay, independent panel, qualified privacy admission and upstream protected receiving are still required.",
+  "rollback": "Remove only these qualification files and registrations; production implementations are unchanged.",
+  "local_preflight_attempt1": {
+    "workflow_tests": 110,
+    "workflow_failed": 1,
+    "continuation_tests": 67,
+    "continuation_failed": 1,
+    "causes": [
+      "New test incorrectly treated BaseLoader string false as a Python boolean.",
+      "Existing exact Opengrep tool inventory needed the changed verifier digest. Finding rules and all ten findings are unchanged."
+    ],
+    "preserved_logs": {
+      "integrated-workflow-attempt1.log": "3c0784e03a2142fb9acb0612f94822a2fbed0ea8c1a01b0a6ca1705c7506b401",
+      "integrated-continuation-attempt1.log": "f63e39fef443f20ae94daaf8e6b657163e3f0327e96ca043c20f865ba192ac44"
+    }
+  },
+  "local_preflight_attempt2": {
+    "workflow_tests": 110,
+    "workflow_errors": 1,
+    "continuation_tests": 67,
+    "continuation_passed": 67,
+    "cause": "The new workflow test matched both the provenance inventory and replay step; narrow the selector to the actual bash invocation.",
+    "workflow_log_sha256": "c9023523b75650b9eaee58470d3c7a3b269e796c0b987c7e43a021e381ba891b"
+  },
+  "local_preflight_corrected": {
+    "workflow_tests_passed": 110,
+    "continuation_tests_passed": 67,
+    "oracle_exchange_tests_passed": 11,
+    "ruff_version": "0.17.8",
+    "ruff_passed": true,
+    "diff_check_passed": true,
+    "logs_sha256": {
+      "integrated-workflow-attempt3.log": "909f87cf98975e26ca7937f2f2d7982f7c2f1c20b96afe297f665fca5df7f891",
+      "integrated-continuation-attempt2.log": "6966b95c9c0eae93f9795f2ae16227af45a72f8a9224327d0e113dd60e20e9a0",
+      "underflow-v3-tests.log": "e46cb966f838581d29222f0976f7c4786c1e2c6b6066158b9cef8204208c3818"
+    }
+  }
+}

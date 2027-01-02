@@ -428,11 +428,21 @@ class MaintenanceProfileTests(unittest.TestCase):
         schemas = {p.relative_to(verify.ROOT).as_posix() for directory in ("tests/interop", "frontier")
                    for p in (verify.ROOT / directory).glob("*.schema.json")}
         selected = {"frontier/mars-prediction.schema.json"}
-        self.assertEqual(len(schemas - selected), 21)
-        self.assertEqual(len(schemas), 22)
-        self.assertFalse((schemas - selected) - incoming)
+        dedicated = {"tests/interop/kairos-stateful.schema.json"}
+        self.assertEqual(len(schemas), 23)
+        self.assertTrue((selected | dedicated) <= schemas)
+        self.assertEqual(len(schemas - selected - dedicated), 21)
+        self.assertFalse((schemas - selected - dedicated) - incoming)
         prediction = yaml.load((verify.ROOT / ".github/workflows/track20-mars-prediction.yml").read_text(), Loader=WorkflowLoader)
         self.assertTrue(selected <= set(prediction["on"]["pull_request"]["paths"]))
+        stateful = yaml.load((verify.ROOT / ".github/workflows/track20-kairos-stateful-receiving.yml").read_text(),
+                             Loader=WorkflowLoader)
+        self.assertTrue(dedicated | {unit} <= set(stateful["on"]["pull_request"]["paths"]))
+        stateful_check, = [s for s in stateful["jobs"]["stateful-parity"]["steps"]
+                          if "tests/test_track20_kairos_stateful.py" in s.get("run", "")]
+        self.assertNotIn("if", stateful_check)
+        self.assertNotIn("continue-on-error", stateful_check)
+        self.assertIn(f"python -I -B {unit} --receipt", stateful_check["run"])
         steps = spec["jobs"]["bounds-parity"]["steps"]
         comparison, = [s for s in steps if unit in s.get("run", "")]
         self.assertNotIn("if", comparison)
@@ -1179,10 +1189,12 @@ class MaintenanceProfileTests(unittest.TestCase):
     def test_retained_evidence_uses_the_qualified_node24_uploader(self):
         expected = {
             "contracts": {"verification-contracts", "qualified-dhe"},
+            "track20-kairos-stateful-receiving": {"track20-kairos-stateful"},
             "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence",
                                                   "track20-paignia-evidence", "track20-kairos-evidence",
                                                   "track20-cohort-evidence", "track20-mars-evidence",
-                                                  "track20-bounds-evidence", "track20-exact-allocation"},
+                                                  "track20-bounds-evidence", "track20-exact-allocation", "track20-publication",
+                                                  "track20-manski"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
             "track20-populate-application": {"track20-populate-application"},
 
@@ -3604,6 +3616,111 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.subTest(workflow=path.name):
                 self.assertIn("jobs", yaml.load(path.read_text(), Loader=WorkflowLoader))
 
+    def test_publication_package_uses_frozen_installation_and_retains_failures(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        flow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertIn("packages/epistemic-publication/**", flow["on"]["pull_request"]["paths"])
+        job = flow["jobs"]["publication-package-parity"]
+        self.assertEqual(job["timeout-minutes"], "20")
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", job["if"])
+        # The runner context exists in steps, not in job-level env expressions.
+        self.assertFalse(any("runner." in value for value in job["env"].values()))
+        initialize = job["steps"][0]["run"]
+        self.assertIn('>> "$GITHUB_ENV"', initialize)
+        self.assertIn("$RUNNER_TEMP/track20-publication-", initialize)
+        for variable in ("PUB_EVIDENCE", "PUB_ENVIRONMENT", "PUB_BUILD_CACHE"):
+            self.assertNotIn(variable, job["env"])
+            self.assertIn(variable + "=%s", initialize)
+        provider, = [step["with"] for step in job["steps"]
+                     if step.get("with", {}).get("path") == ".provider-epistemic-publication"]
+        self.assertEqual(provider["ref"], "692f74b2c9e004e9c4febe53accd8135bf9908b2")
+        self.assertEqual(provider["persist-credentials"], "false")
+        commands = "\n".join(step.get("run", "") for step in job["steps"])
+        for required in ("build --offline --no-python-downloads", "pip install --offline --no-deps",
+                         "--installed-wheel", "--dependency-site", "record_parity.sh",
+                         "cfc2342c19f5838d0e8ed3d6d659022cd108ceb9",
+                         "ffc575b649fea756217d0e184f2dd00eafc489e8732a1a9cfa2845b7c6751e79",
+                         'receipt["publication_authorised"] is False',
+                         'receipt["stage_a_complete"] is False', "artifact-index.json"):
+            self.assertIn(required, commands)
+        self.assertFalse(any("continue-on-error" in step for step in job["steps"]))
+        self.assertEqual(job["steps"][-2]["if"], "always()")
+        self.assertEqual(job["steps"][-1]["if"], "always()")
+        self.assertEqual(job["steps"][-1]["with"]["path"],
+                         "${{ runner.temp }}/track20-publication-${{ github.run_id }}-${{ github.run_attempt }}/")
+        self.assertEqual(job["steps"][-1]["with"].get("include-hidden-files", "false"), "false")
+
+    def test_publication_index_excludes_only_the_verified_uv_marker(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        job = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["publication-package-parity"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "wheel").mkdir()
+            marker = root / "wheel/.gitignore"
+            marker.write_bytes(b"*")
+            payload = root / "wheel/synthetic.bin"
+            payload.write_bytes(b"synthetic artifact")
+            environment = {"PATH": os.defpath, "PUB_EVIDENCE": str(root),
+                           "PUB_JOB_STATUS": "success", "GITHUB_RUN_ID": "123",
+                           "GITHUB_RUN_ATTEMPT": "2", "PUB_CONSUMER_REVISION": "1" * 40}
+            command = ["bash", "-c", job["steps"][-2]["run"]]
+            result = subprocess.run(command, env=environment, capture_output=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            index = json.loads((root / "artifact-index.json").read_bytes())
+            self.assertEqual(set(index["files"]), {"wheel/synthetic.bin"})
+            self.assertEqual(index["files"]["wheel/synthetic.bin"]["sha256"],
+                             hashlib.sha256(payload.read_bytes()).hexdigest())
+            self.assertEqual(set(index["excluded_non_evidence"]), {"wheel/.gitignore"})
+            self.assertEqual(index["excluded_non_evidence"]["wheel/.gitignore"]["sha256"],
+                             hashlib.sha256(b"*").hexdigest())
+            marker.write_bytes(b"changed")
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True,
+                                               check=False).returncode, 0)
+            marker.write_bytes(b"*")
+            (root / ".unexpected").write_bytes(b"synthetic hidden artifact")
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True,
+                                               check=False).returncode, 0)
+            (root / ".unexpected").unlink()
+            (root / "nested").mkdir()
+            nested = root / "nested/artifact-index.json"
+            nested.write_bytes(b'{"synthetic_evidence":true}')
+            result = subprocess.run(command, env=environment, capture_output=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            index = json.loads((root / "artifact-index.json").read_bytes())
+            self.assertEqual(set(index["files"]), {"wheel/synthetic.bin", "nested/artifact-index.json"})
+            self.assertEqual(index["files"]["nested/artifact-index.json"]["sha256"],
+                             hashlib.sha256(nested.read_bytes()).hexdigest())
+            (root / ".unexpected").mkdir()
+            (root / ".unexpected/artifact-index.json").write_bytes(b'{"synthetic_hidden_evidence":true}')
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True,
+                                               check=False).returncode, 0)
+
+    def test_publication_archive_remains_scoped_when_initialization_fails(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        job = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["publication-package-parity"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            blocked = root / "not-a-directory"
+            blocked.write_text("synthetic initialization failure")
+            environment_file = root / "github-env"
+            environment_file.touch()
+            result = subprocess.run(
+                ["bash", "-c", job["steps"][0]["run"]], cwd=root,
+                env={"PATH": os.defpath, "RUNNER_TEMP": str(blocked),
+                     "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "2",
+                     "GITHUB_ENV": str(environment_file)},
+                capture_output=True, text=True, check=False,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(environment_file.read_bytes(), b"")
+            archive = job["steps"][-1]["with"]["path"]
+            for expression, value in (("${{ runner.temp }}", str(blocked)),
+                                      ("${{ github.run_id }}", "123"),
+                                      ("${{ github.run_attempt }}", "2")):
+                archive = archive.replace(expression, value)
+            self.assertEqual(Path(archive), blocked / "track20-publication-123-2")
+            self.assertNotIn("env.", archive)
+
     def test_estimator_provisions_locked_transport_schema_dependencies(self):
         path = verify.ROOT / ".github/workflows/outcomes-estimator.yml"
         steps = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["estimator"]["steps"]
@@ -3617,12 +3734,113 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("python -m pip check", command)
         self.assertNotIn("continue-on-error", steps[install])
 
+    def test_manski_uses_separate_locked_runtimes_and_scoped_evidence(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        flow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        job = flow["jobs"]["manski-parity"]
+        self.assertEqual(job["env"]["VOIAGE_SOURCE_REVISION"], "5c85795843f36910cd7a085a8e252ad96174afa2")
+        self.assertEqual(job["env"]["VOIAGE_SOURCE_TREE_GIT_OID"], "2106adb7e408d008068310e39469facbeaf18fc0")
+        self.assertEqual(job["env"]["RUSTUP_TOOLCHAIN"], "1.99.1")
+        self.assertEqual(flow["permissions"], {"contents": "read"})
+        for name in ("tests/test_track20_manski.py", "tests/verify_track20_manski.py"):
+            self.assertIn(name, flow["on"]["pull_request"]["paths"])
+        steps = job["steps"]
+        provider, = [s for s in steps if s.get("with", {}).get("repository") == "edithatogo/voiage"]
+        self.assertEqual(provider["with"]["ref"], job["env"]["VOIAGE_SOURCE_REVISION"])
+        self.assertEqual(provider["with"]["persist-credentials"], "false")
+        build, = [s for s in steps if "uv sync" in s.get("run", "")]
+        self.assertEqual(build["working-directory"], ".provider-manski")
+        self.assertIn("uv sync --python 3.15.2 --frozen --no-editable --no-default-groups --group focused-tests", build["run"])
+        self.assertIn("uv pip check --python .venv/bin/python", build["run"])
+        replay, = [s for s in steps if "bash tests/interop/record_parity.sh" in s.get("run", "")]
+        self.assertIn('"$MANSKI_PROVIDER_ROOT/.venv/bin/python"', replay["run"])
+        self.assertIn("python -I -B tests/verify_track20_manski.py", replay["run"])
+        for step in steps:
+            self.assertNotIn("continue-on-error", step)
+            if "run" in step:
+                result = subprocess.run(["bash", "-n"], input=step["run"], text=True, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(steps[-2]["if"], "always()")
+        self.assertEqual(steps[-1]["if"], "always()")
+        self.assertEqual(steps[-1]["with"]["path"],
+                         "${{ runner.temp }}/track20-manski-${{ github.run_id }}-${{ github.run_attempt }}/")
+
+    def test_manski_index_retains_partial_evidence_and_refuses_hidden_or_linked_files(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        job = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["manski-parity"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            payload = root / "partial.packet"
+            payload.write_bytes(b"synthetic incomplete packet")
+            (root / "nested").mkdir()
+            (root / "nested/artifact-index.json").write_bytes(b"{}")
+            environment = {"PATH": os.defpath, "MANSKI_EVIDENCE": str(root), "MANSKI_JOB_STATUS": "failure",
+                           "MANSKI_CONSUMER_REVISION": "1"*40, "VOIAGE_SOURCE_REVISION": "2"*40,
+                           "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "2"}
+            command = ["bash", "-c", job["steps"][-2]["run"]]
+            result = subprocess.run(command, env=environment, capture_output=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            index_path = root / "artifact-index.json"
+            original = index_path.read_bytes()
+            index = json.loads(original)
+            self.assertEqual(set(index["files"]), {"partial.packet", "nested/artifact-index.json"})
+            self.assertEqual(index["files"]["partial.packet"]["sha256"], hashlib.sha256(payload.read_bytes()).hexdigest())
+            self.assertEqual(index["job_status_before_archive"], "failure")
+            self.assertIs(index["stage_a_complete"], False)
+            self.assertIs(index["publication_authorised"], False)
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True, check=False).returncode, 0)
+            self.assertEqual(index_path.read_bytes(), original)
+            index_path.unlink()
+            hidden = root / ".unexpected"
+            hidden.write_bytes(b"hidden partial evidence")
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True, check=False).returncode, 0)
+            self.assertFalse(index_path.exists())
+            hidden.unlink()
+            (root / "linked.packet").symlink_to(payload)
+            self.assertNotEqual(subprocess.run(command, env=environment, capture_output=True, check=False).returncode, 0)
+            self.assertFalse(index_path.exists())
+
+    def test_kairos_stateful_qualification_binds_candidate_build_without_receiving(self):
+        path = verify.ROOT / ".github/workflows/track20-kairos-stateful-receiving.yml"
+        flow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(flow["permissions"], {"contents": "read"})
+        self.assertEqual(set(flow["on"]), {"pull_request", "workflow_dispatch"})
+        job = flow["jobs"]["stateful-parity"]
+        self.assertEqual(job["env"]["KAIROS_PROVIDER_RECEIVED"], "false")
+        self.assertEqual(job["defaults"]["run"]["working-directory"], "consumer")
+        steps = job["steps"]
+        provider, = [s for s in steps if s.get("with", {}).get("repository") == "edithatogo/kairos"]
+        self.assertEqual(provider["with"]["ref"], job["env"]["KAIROS_PROVIDER_REVISION"])
+        self.assertEqual(provider["with"]["path"], ".provider-kairos-stateful")
+        self.assertEqual(provider["with"]["persist-credentials"], "false")
+        build, = [s for s in steps if "cargo +1.99.1 rustc" in s.get("run", "")]
+        self.assertIn("--locked -p kairo-ecs-ffi --features native-data", build["run"])
+        self.assertIn("select-native-artifact.mjs", build["run"])
+        self.assertIn('--no-index --no-deps "$kairos_wheel"', build["run"])
+        identity, = [s for s in steps if 'assert "native-data" in artifact["features"]' in s.get("run", "")]
+        compare, = [s for s in steps if "--provider-identity" in s.get("run", "")]
+        binding, = [s for s in steps if 'assert receipt["provider_identity"] == identity' in s.get("run", "")]
+        self.assertLess(steps.index(build), steps.index(identity))
+        self.assertLess(steps.index(identity), steps.index(compare))
+        self.assertLess(steps.index(compare), steps.index(binding))
+        for step in (build, identity, compare, binding):
+            self.assertNotIn("if", step)
+            self.assertNotIn("continue-on-error", step)
+            self.assertIn("set -euo pipefail", step["run"])
+        index, = [s for s in steps if "job_status_before_archive" in s.get("run", "")]
+        self.assertEqual(index["if"], "always() && steps.runtime.outcome == 'success'")
+        upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+        self.assertNotIn("--profile all", compare["run"])
+
     def test_direct_python_jobs_verify_the_selected_patch_before_use(self):
         required = {
             "contracts": {"contracts"},
+            "track20-kairos-stateful-receiving": {"stateful-parity"},
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
                                                   "kairos-parity", "cohort-parity", "mars-parity", "bounds-parity",
-                                                  "exact-allocation-parity"},
+                                                  "exact-allocation-parity", "publication-package-parity", "manski-parity"},
             "outcomes-estimator": {"estimator"},
             "track20-populate-application": {"populate-application"},
 

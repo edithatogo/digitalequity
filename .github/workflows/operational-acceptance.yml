@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: edithatogo/repository-standards
-          ref: e6b1a31a0cfbb244ab9c5c16cb085f422a12bfdc
+          ref: d436cc8815d818d9a5c231cd844c591266502ea4
           persist-credentials: false
           path: standards
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1

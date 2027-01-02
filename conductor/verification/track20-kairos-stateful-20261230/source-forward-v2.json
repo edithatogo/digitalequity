@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-KAIROS-STATEFUL-SOURCE-20261231-V2",
+  "as_of": "2026-12-31",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "b824a30c456e7198436d363b58083b0c59c1dd9a",
+  "receiving_integrator": "Track 20 chat, explicitly designated by the repository owner",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-kairos-stateful-20261230/source-forward-v1.json": "2479b34c80b71e95bffee30d3be78a596d91f59c1f2e24781488b3533bb91ed7"
+  },
+  "source_sha256": {
+    ".github/workflows/track20-kairos-stateful-receiving.yml": {
+      "prior": "587fa07a04de5222f3c1c9a173173fdb3af95db6b56619c627ae8454d33a2c34",
+      "current": "47c192f8db2a9b6c4ac9f49457474cbf6f87bfe350e472df59f59f61795c9eb6"
+    },
+    "tests/test_track20_manifests.py": {
+      "prior": "2a86771eabbc8b8ec85ee5a067bc3360654a8d141ebaa22bde8392a52513f1f8",
+      "current": "a7c4e401d21bc34879dca63b5d2790f0d3e567b41109283cf9d6f2854e674c23"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior": "a8a87c732b7a57f6bd9d31cce9ed2452e880651d8bfc222d7d56305a35c2eaf5",
+      "current": "5bc39cb7e5877abce5cbbac1c7ae9987631020e12e89d34f5b2554ad2208c2be"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "d098b2b01fa5325d4fdd83757a4b1528eefd5f792162df1240380a736d10923b",
+      "current": "3992da14ad456a6641bb093c371e55da55c6022f4a00f7e8e30592cce78ca47d"
+    }
+  },
+  "finding": "DE346-SCHEMA-CENSUS-001",
+  "failed_execution": {
+    "run_id": 52814416218,
+    "job_id": 163484058117,
+    "artifact_id": 18268045596,
+    "archive_sha256": "60293af82f4593053c5362daee2a868f71057f57cc84f263b07e10f2759342f2",
+    "workflow_tests": 106,
+    "failed_tests": 1,
+    "cause": "The existing workflow schema census expected 21 contracts; the new independently qualified stateful protocol made 22."
+  },
+  "correction": "Bind all 22 schema files to their owning checks. Keep the 21 legacy contracts and 79 frozen shape cases unchanged; separately bind the stateful schema, its source receipt and its dedicated native workflow. Execute the four legacy shape tests inside the new stateful lane as well.",
+  "preserved_native_execution": {
+    "run_id": 52814416516,
+    "job_id": 163484058747,
+    "artifact_id": 18267920908,
+    "archive_sha256": "16ce94aa730458e58f585426b596771e5101dd5f682996fc939ecc5d3fc2c0de",
+    "status": "passed_candidate_only",
+    "native_profile": "native-data",
+    "consumer_revision": "b824a30c456e7198436d363b58083b0c59c1dd9a",
+    "driver_worker_schema_offline_unit_unchanged": true,
+    "requires_current_candidate_execution": true
+  },
+  "upstream_received": false,
+  "stage_b_received": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "production_implementations_retired": []
+}

@@ -1,0 +1,735 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/edithatogo/digitalequity/epistemic-publication/response/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "epistemic.publication.response.v1"
+    },
+    "method": {
+      "enum": [
+        "vsup",
+        "suppression",
+        "pmtiles",
+        "publication",
+        "render"
+      ]
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "publication_authorised"
+        ],
+        "properties": {
+          "publication_authorised": {
+            "const": false
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protected": {
+          "type": "boolean"
+        },
+        "public_promotion_hold": {
+          "const": true
+        },
+        "publication_authorised": {
+          "const": false
+        },
+        "epistemic_class": {
+          "const": "modelled_scenario"
+        },
+        "scientific_limitations": {
+          "const": [
+            "Synthetic software qualification; no empirical findings."
+          ]
+        }
+      },
+      "required": [
+        "protected",
+        "public_promotion_hold",
+        "publication_authorised",
+        "epistemic_class",
+        "scientific_limitations"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "method",
+    "request_sha256",
+    "results",
+    "context"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "vsup"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "bin_id": {
+                  "enum": [
+                    "high_low_low",
+                    "high_x",
+                    "high_y",
+                    "high_both",
+                    "mid_lower",
+                    "mid_elevated",
+                    "low_support",
+                    "suppressed",
+                    "unknown"
+                  ]
+                },
+                "tier": {
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "fill": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-F]{6}$"
+                },
+                "hatch": {
+                  "enum": [
+                    null,
+                    "diag45",
+                    "cross"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "plotted_numeric": {
+                  "type": "boolean"
+                },
+                "publication_authorised": {
+                  "const": false
+                }
+              },
+              "required": [
+                "bin_id",
+                "tier",
+                "fill",
+                "hatch",
+                "label",
+                "plotted_numeric",
+                "publication_authorised"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "suppression"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "structural_pass": {
+                  "type": "boolean"
+                },
+                "reconstructable_strata": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "suppressed_counts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "stratum": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "stratum",
+                      "count"
+                    ]
+                  }
+                },
+                "scope": {
+                  "const": "singleton_with_published_total"
+                },
+                "publication_authorised": {
+                  "const": false
+                }
+              },
+              "required": [
+                "structural_pass",
+                "reconstructable_strata",
+                "suppressed_counts",
+                "scope",
+                "publication_authorised"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "pmtiles"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "root_dir_offset": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "root_dir_bytes": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "json_metadata_offset": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "json_metadata_bytes": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "leaf_dirs_offset": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "leaf_dirs_bytes": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "tile_data_offset": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "tile_data_bytes": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "addressed_tiles_count": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "tile_entries_count": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "tile_contents_count": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "profile": {
+                  "const": "pmtiles-v3-publication-bounds-v1"
+                },
+                "format": {
+                  "const": "PMTiles"
+                },
+                "spec_version": {
+                  "const": 3
+                },
+                "uint64_encoding": {
+                  "const": "decimal-string"
+                },
+                "header_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "inspected_bytes": {
+                  "type": "integer",
+                  "minimum": 127
+                },
+                "clustered": {
+                  "type": "boolean"
+                },
+                "internal_compression": {
+                  "enum": [
+                    "unknown",
+                    "none",
+                    "gzip",
+                    "brotli",
+                    "zstd"
+                  ]
+                },
+                "tile_compression": {
+                  "enum": [
+                    "unknown",
+                    "none",
+                    "gzip",
+                    "brotli",
+                    "zstd"
+                  ]
+                },
+                "tile_type": {
+                  "enum": [
+                    "unknown",
+                    "mvt",
+                    "png",
+                    "jpeg",
+                    "webp",
+                    "avif"
+                  ]
+                },
+                "min_zoom": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_zoom": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bbox": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "bbox_e7": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  }
+                },
+                "center": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "center_e7": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  }
+                },
+                "coordinate_units": {
+                  "const": "degrees"
+                },
+                "coordinate_precision": {
+                  "const": "signed-int32-e7"
+                },
+                "archive_length_checked": {
+                  "type": "boolean"
+                },
+                "content_validated": {
+                  "const": false
+                },
+                "structural_pass": {
+                  "const": true
+                },
+                "publication_authorised": {
+                  "const": false
+                }
+              },
+              "required": [
+                "root_dir_offset",
+                "root_dir_bytes",
+                "json_metadata_offset",
+                "json_metadata_bytes",
+                "leaf_dirs_offset",
+                "leaf_dirs_bytes",
+                "tile_data_offset",
+                "tile_data_bytes",
+                "addressed_tiles_count",
+                "tile_entries_count",
+                "tile_contents_count",
+                "profile",
+                "format",
+                "spec_version",
+                "uint64_encoding",
+                "header_sha256",
+                "inspected_bytes",
+                "clustered",
+                "internal_compression",
+                "tile_compression",
+                "tile_type",
+                "min_zoom",
+                "max_zoom",
+                "bbox",
+                "bbox_e7",
+                "center",
+                "center_e7",
+                "coordinate_units",
+                "coordinate_precision",
+                "archive_length_checked",
+                "content_validated",
+                "structural_pass",
+                "publication_authorised"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "publication"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "schema_version": {
+                  "const": "epistemic.publication.v1"
+                },
+                "structural_pass": {
+                  "type": "boolean"
+                },
+                "gates": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "gate": {
+                          "const": "licence_separation"
+                        },
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "distinct_licences": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "gate",
+                        "passed",
+                        "distinct_licences"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "gate": {
+                          "const": "non_reconstructable_suppression"
+                        },
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "reconstructable_strata": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        },
+                        "scope": {
+                          "const": "singleton_with_published_total"
+                        }
+                      },
+                      "required": [
+                        "gate",
+                        "passed",
+                        "reconstructable_strata",
+                        "scope"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "gate": {
+                          "const": "epistemic_badge"
+                        },
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "synthetic_provenance_consistent": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "gate",
+                        "passed",
+                        "synthetic_provenance_consistent"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "gate": {
+                          "const": "governance_receipt"
+                        },
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "protected_records": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "receipt_structurally_valid": {
+                          "type": "boolean"
+                        },
+                        "governance_hold": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "gate",
+                        "passed",
+                        "protected_records",
+                        "receipt_structurally_valid",
+                        "governance_hold"
+                      ]
+                    }
+                  ],
+                  "items": false
+                },
+                "record_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "licence_counts": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "licence_partition_classes": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "value_status_counts": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "observed": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "suppressed": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "unknown": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "low_support": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "observed",
+                    "suppressed",
+                    "unknown",
+                    "low_support"
+                  ]
+                },
+                "epistemic_class_counts": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "suppressed_coerced_to_zero": {
+                  "const": false
+                },
+                "synthetic_demonstration": {
+                  "type": "boolean"
+                },
+                "protected": {
+                  "type": "boolean"
+                },
+                "public_promotion_hold": {
+                  "type": "boolean"
+                },
+                "scientific_limitations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "units": {
+                  "const": [
+                    "dimensionless",
+                    "dimensionless"
+                  ]
+                },
+                "precision": {
+                  "const": "ieee754-binary64"
+                },
+                "governance_approval": {
+                  "const": false
+                },
+                "analytical_admission": {
+                  "const": false
+                },
+                "publication_authorised": {
+                  "const": false
+                }
+              },
+              "required": [
+                "schema_version",
+                "structural_pass",
+                "gates",
+                "record_count",
+                "licence_counts",
+                "licence_partition_classes",
+                "value_status_counts",
+                "epistemic_class_counts",
+                "suppressed_coerced_to_zero",
+                "synthetic_demonstration",
+                "protected",
+                "public_promotion_hold",
+                "scientific_limitations",
+                "units",
+                "precision",
+                "governance_approval",
+                "analytical_admission",
+                "publication_authorised"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "render"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "svg_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "pdf_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "svg_nodes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "pdf_ops": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "publication_authorised": {
+                  "const": false
+                }
+              },
+              "required": [
+                "svg_sha256",
+                "pdf_sha256",
+                "svg_nodes",
+                "pdf_ops",
+                "publication_authorised"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

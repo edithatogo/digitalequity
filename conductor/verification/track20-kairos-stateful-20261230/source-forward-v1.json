@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-KAIROS-STATEFUL-SOURCE-20261230-V1",
+  "as_of": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "prior_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "receiving_integrator": "Track 20 chat, explicitly designated by the repository owner",
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-upstream-receiving-20261230/source-forward-v3.json": "bbd322829107e4d7bb994361b57fecac92aa2e104fa9ba5b713c0bc7ca02d476",
+    "conductor/verification/track20-kairos-stateful-20261230/source-integration-v1.json": "1e23c2156a4ffadcd6ea787c6b9bfea2b234619180298fa86ab89a08d8862066"
+  },
+  "source_sha256": {
+    ".github/opengrep-reviewed-findings.json": {
+      "prior": "a1b5d63a54e2e33018602e4b3d942096a4d14c9e95cbd896c32d39fb4e82a7d5",
+      "current": "9beadc9fb9c2d2170a5e9b72f2066e0c3c312da8139a9b968ee1554bbd9cafd5"
+    },
+    ".github/workflows/track20-kairos-stateful-receiving.yml": {
+      "prior": null,
+      "current": "587fa07a04de5222f3c1c9a173173fdb3af95db6b56619c627ae8454d33a2c34"
+    },
+    "tools/verify.py": {
+      "prior": "be2ce0092c32e048e45c039be14ba2742d877baa727007468209391aa65ab063",
+      "current": "5d5949fb582dca3f7b4c6ceebaa33d8a3b209b82fe8579ed72e8f53206eb2aaf"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior": "8eb2011dd0589e7dfda94a0241a92b10415d83e51285b2ad567fd413dc58a5fe",
+      "current": "a8a87c732b7a57f6bd9d31cce9ed2452e880651d8bfc222d7d56305a35c2eaf5"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "0ff6b7f4d48d66cb9ef0c2f455a4fd2cfac5ebfe0da71d176b05779f1a97727b",
+      "current": "d098b2b01fa5325d4fdd83757a4b1528eefd5f792162df1240380a736d10923b"
+    },
+    "tests/verify_track20_kairos_stateful.py": {
+      "prior": null,
+      "current": "69cbda5ade891222ff7e323a50088a0810a7ad89bb3d5ceef8fe598680f5a1c8"
+    },
+    "tests/test_track20_kairos_stateful.py": {
+      "prior": null,
+      "current": "bf5d7d01ce2da173c01ed940961a2d53114e08054a04f305b5ca7a7c898ec2c6"
+    },
+    "tests/interop/kairos_stateful.py": {
+      "prior": null,
+      "current": "f72894849aafd9c7a7f3189e3c0bc666369fcb2bb5364d241f82e324fe971843"
+    },
+    "tests/interop/kairos-stateful.schema.json": {
+      "prior": null,
+      "current": "719b0934dc091429649d6436c21aebfc713325fbe0a670c76b54ae705967f051"
+    }
+  },
+  "failed_software_attempt": {
+    "revision": "8a32be9b0928173cd73860f090f6d9c80af60302",
+    "receipt_sha256": "2490b39e0cd25e89006007e0288257d6b32274798a96d1c4349b32b46767648c",
+    "counts": {
+      "pass": 112,
+      "fail": 1
+    },
+    "failed_checks": [
+      "continuation/test_continuation_registry"
+    ],
+    "correction": "Add this explicit source-binding successor, its exact new-path census and the single new estimator suite registration to the historical driver comparison. Original receipts remain byte-identical."
+  },
+  "methods_finding": {
+    "reviewer_id": "KAIROS-CONSUMER-METHODS-001",
+    "integration_record_alias": "KAIROS-CONSUMER-METHODS-STATEFUL-001",
+    "meaning": "Both identify the same higher-priority later-event fixture correction, not two defects."
+  },
+  "upstream_received": false,
+  "stage_b_received": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "production_implementations_retired": []
+}
