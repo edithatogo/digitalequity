@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
       - name: Run howfairis assessment
@@ -50,7 +50,7 @@ jobs:
           } >> "${GITHUB_STEP_SUMMARY}"
       - name: Upload howfairis report
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
           name: howfairis-assessment-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/howfairis-report.txt
@@ -63,12 +63,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
       - name: Run EVERSE resqui action
         continue-on-error: true
-        uses: EVERSE-ResearchSoftware/resqui-github-action@0f08825840406d2f36f93138c14019534d836715 # v0.3.0
+        uses: EVERSE-ResearchSoftware/resqui-github-action@0f08825840406d2f36f93138c14019534d836715  # v0.3.0
         with:
           github_token: ${{ github.token }}
       - name: Summarize resqui results
@@ -88,7 +88,7 @@ jobs:
           } >> "${GITHUB_STEP_SUMMARY}"
       - name: Upload resqui report
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
           name: everse-resqui-assessment-${{ github.run_id }}-${{ github.run_attempt }}
           path: resqui_summary.json
@@ -158,7 +158,7 @@ jobs:
         run: docker rm -f fuji-server >/dev/null 2>&1 || true
       - name: Upload F-UJI report
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
           name: fuji-assessment-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/fuji-report.json
@@ -171,7 +171,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
       - name: Check api.scorecard.dev availability
@@ -189,7 +189,7 @@ jobs:
           fi
       - name: Run ossf/scorecard-monitor (read-only)
         if: steps.scorecard-api.outputs.indexed == 'true'
-        uses: ossf/scorecard-monitor@a3a9c4cfa0684480ec5f86fa178fc22c4394b69e # v2.0.0-beta8
+        uses: ossf/scorecard-monitor@a3a9c4cfa0684480ec5f86fa178fc22c4394b69e  # v2.0.0-beta8
         with:
           scope: .github/scorecard-monitor-scope.json
           database: ${{ runner.temp }}/scorecard-monitor-db.json
@@ -235,7 +235,7 @@ jobs:
           } >> "${GITHUB_STEP_SUMMARY}"
       - name: Upload scorecard-monitor report
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
           name: scorecard-monitor-assessment-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
