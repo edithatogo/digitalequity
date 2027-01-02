@@ -1929,6 +1929,9 @@ class PublicReceiptTests(unittest.TestCase):
         p345_adoption_path = BASE / "verification/maintenance-20270102/privacy-345-squash-adoption.json"
         p345_adoption = json.loads(p345_adoption_path.read_bytes())
         self.assertEqual(p345_adoption["producer"]["revision"], "d436cc8815d818d9a5c231cd844c591266502ea4")
+        p351_adoption_path = BASE / "verification/maintenance-20270102/privacy-351-frozen-controls-adoption.json"
+        p351_adoption = json.loads(p351_adoption_path.read_bytes())
+        self.assertEqual(p351_adoption["producer"]["revision"], "55da846222eedb2142f3a7ac6c3e2cc33cd69701")
         # Merge non-overlapping Kairos stateful files from kairos_live
         for name in (
             ".github/workflows/track20-kairos-stateful-receiving.yml",
@@ -1965,6 +1968,10 @@ class PublicReceiptTests(unittest.TestCase):
                 publication_live[name] = binding["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(sc[name], False)
+        p351_reg_update = p351_adoption["consumer"]["continuation_registry_sha256"]
+        self.assertEqual(p351_reg_update["prior"], live["current_source_sha256"]["tests/test_continuation_registry.py"])
+        live["current_source_sha256"]["tests/test_continuation_registry.py"] = p351_reg_update["current"]
+        publication_live["tests/test_continuation_registry.py"] = p351_reg_update["current"]
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])})
         self.check_current_files(BASE.parent, {name: publication_live[name]
@@ -3458,14 +3465,14 @@ class PublicReceiptTests(unittest.TestCase):
         })
         counts = consumer["pin_occurrences"]
         self.assertEqual(sum(counts.values()), 30)
+        superseded_at = "045dbf91f4cc473ffc82a5f36b452f8b9faed051"
         for name, count in counts.items():
             original = read_historical_source(BASE.parent, name, consumer["prior_sha256"][name], anchor)
-            current, digest = read_regular(BASE.parent, name)
+            historical = read_historical_source(BASE.parent, name, consumer["candidate_sha256"][name], superseded_at)
             self.assertEqual(original.count(old_pin.encode()), count)
-            self.assertEqual(current.encode(), original.replace(old_pin.encode(), pin.encode()))
-            self.assertEqual(digest, consumer["candidate_sha256"][name])
+            self.assertEqual(historical, original.replace(old_pin.encode(), pin.encode()))
         setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
-        self.assertEqual(setup["upstream"]["revision"], pin)
+        self.assertEqual(setup["upstream"]["revision"], "55da846222eedb2142f3a7ac6c3e2cc33cd69701")
         self.assertEqual(setup["maintenance_profile"]["template_sha256"],
                          check_maintenance_contract.MANAGED_CALLERS)
 
