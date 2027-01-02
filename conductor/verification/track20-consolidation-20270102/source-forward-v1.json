@@ -25,7 +25,7 @@
       "current": "2e2057001ee27924fc4cd4d0e524f4b2464f3c3f6ebc9b9f90aaeabc0e269a33"
     },
     "tests/test_continuation_registry.py": {
-      "current": "cb38acf7b5717940f7b21a15089befd38c72622186674ac3c74664ded7db2766"
+      "current": "2f3f7181cde73381a086dcaded0e73a8438f303f67d3d640c9acf255d78ac436"
     },
     "tests/test_track20_manifests.py": {
       "current": "27d80421240d0d9828dbee93c57c63173c3d7e1b08c13806c8be346be3b08932"
@@ -35,6 +35,9 @@
     },
     "tools/verify.py": {
       "current": "f547d6b10f8d8ec35d8075bc8e8a51d01803697ba2c8086db5c1cdcfd95df135"
+    },
+    "tests/verify_track20_kairos_stateful.py": {
+      "current": "920f744086aa9217f4ade8c412147629f9fb59be842fc5f146e4ea17ed02548d"
     }
   },
   "scientific_acceptance": false,

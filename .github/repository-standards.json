@@ -3,7 +3,7 @@
   "repository": "edithatogo/digitalequity",
   "upstream": {
     "repository": "edithatogo/repository-standards",
-    "revision": "e6b1a31a0cfbb244ab9c5c16cb085f422a12bfdc",
+    "revision": "d436cc8815d818d9a5c231cd844c591266502ea4",
     "component": ".github/workflows/rust-audit.yml"
   },
   "dependency_provider": "renovate",

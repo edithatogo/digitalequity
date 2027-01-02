@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve()
 WORKER = HERE.parent / "interop/kairos_stateful.py"
 SCHEMA = HERE.parent / "interop/kairos-stateful.schema.json"
 CONTROL = ROOT / "frontier/kairos_populate_fnq_twin.py"
-CONTROL_SHA256 = "e91e58905b00f52d957a8e50e81d34703368702df01ebec7021ec93140097d90"
+CONTROL_SHA256 = "676bd396c18ce0a3973cdccf672a03c9e23636aaa4491d6a02ac375260626c1e"
 spec = importlib.util.spec_from_file_location("kairos_stateful_exchange", WORKER)
 wire = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wire)

@@ -1926,6 +1926,9 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(synth_adoption["producer"]["revision"], "e6b1a31a0cfbb244ab9c5c16cb085f422a12bfdc")
         synth_reg_update = synth_adoption["consumer"]["continuation_registry_sha256"]
         self.assertEqual(synth_reg_update["prior"], reg_update["current"])
+        p345_adoption_path = BASE / "verification/maintenance-20270102/privacy-345-squash-adoption.json"
+        p345_adoption = json.loads(p345_adoption_path.read_bytes())
+        self.assertEqual(p345_adoption["producer"]["revision"], "d436cc8815d818d9a5c231cd844c591266502ea4")
         # Merge non-overlapping Kairos stateful files from kairos_live
         for name in (
             ".github/workflows/track20-kairos-stateful-receiving.yml",
@@ -3409,6 +3412,31 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(history["prior_consumer_revision"], anchor)
         self.assertEqual((producer["prior_revision"], producer["revision"]), (old_pin, pin))
         self.assertEqual(producer["privacy_pr"], 906)
+        self.assertIs(producer["received_on_main"], True)
+        self.assertTrue(record["limits"] and all(v is False for v in record["limits"].values()))
+        self.check_current_files(BASE.parent, {
+            history["prior_adoption_path"]: history["prior_adoption_sha256"],
+        })
+        counts = consumer["pin_occurrences"]
+        self.assertEqual(sum(counts.values()), 30)
+        superseded_at = "ac40922ae605c8a1fb1bc861f233954f7167cf2c"
+        for name, count in counts.items():
+            original = read_historical_source(BASE.parent, name, consumer["prior_sha256"][name], anchor)
+            historical = read_historical_source(BASE.parent, name, consumer["candidate_sha256"][name], superseded_at)
+            self.assertEqual(original.count(old_pin.encode()), count)
+            self.assertEqual(historical, original.replace(old_pin.encode(), pin.encode()))
+
+    def test_privacy_345_squash_adoption_preserves_exact_source_bindings(self):
+        from tools import check_maintenance_contract
+        relative = "verification/maintenance-20270102/privacy-345-squash-adoption.json"
+        record = json.loads((BASE / relative).read_bytes())
+        history, producer, consumer = record["history"], record["producer"], record["consumer"]
+        anchor = "ac40922ae605c8a1fb1bc861f233954f7167cf2c"
+        old_pin = "e6b1a31a0cfbb244ab9c5c16cb085f422a12bfdc"
+        pin = "d436cc8815d818d9a5c231cd844c591266502ea4"
+        self.assertEqual(history["prior_consumer_revision"], anchor)
+        self.assertEqual((producer["prior_revision"], producer["revision"]), (old_pin, pin))
+        self.assertEqual(producer["privacy_pr"], 911)
         self.assertIs(producer["received_on_main"], True)
         self.assertTrue(record["limits"] and all(v is False for v in record["limits"].values()))
         self.check_current_files(BASE.parent, {

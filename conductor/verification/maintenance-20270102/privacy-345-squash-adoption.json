@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "status": "candidate_adoption",
+  "date": "2027-01-02",
+  "history": {
+    "prior_consumer_revision": "ac40922ae605c8a1fb1bc861f233954f7167cf2c",
+    "prior_adoption_path": "conductor/verification/maintenance-20270102/privacy-synthetic-pr-merge-adoption.json",
+    "prior_adoption_sha256": "7fb777abdf326859606bf67a6c1ce22e733129495817e7ba634a81407a3fc1aa"
+  },
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "prior_revision": "e6b1a31a0cfbb244ab9c5c16cb085f422a12bfdc",
+    "revision": "d436cc8815d818d9a5c231cd844c591266502ea4",
+    "privacy_pr": 911,
+    "received_on_main": true,
+    "note": "Adopts verified byte-identical PR #345 squash (ac40922a) and #351 merge (0548549c) Gitleaks FP entries; no scanner logic weakened."
+  },
+  "consumer": {
+    "pin_occurrences": {
+      ".github/repository-standards.json": 1,
+      ".github/workflows/local-agent-maintenance.yml": 2,
+      ".github/workflows/operational-acceptance.yml": 1,
+      ".github/workflows/repository-maintenance.yml": 2,
+      ".github/workflows/standards-automation.yml": 18,
+      ".github/workflows/standards-events.yml": 6
+    },
+    "prior_sha256": {
+      ".github/repository-standards.json": "b330c12abf62d202cca52dbadb0286c45de6ed01a6ea3649be8f260b861a7a1e",
+      ".github/workflows/local-agent-maintenance.yml": "b55984a0d3f9f675fb1bdd2a9b2fceafd77847f97f3c1a71658ea63ed3b9a113",
+      ".github/workflows/operational-acceptance.yml": "d52781a7661d4edb3fb726291e24fcd6edf98ee531318eab7a248a6071d8e18d",
+      ".github/workflows/repository-maintenance.yml": "4a8a94a7c73dd66e8f0251df8e92061f74e97b10f9b38647a9f02b310f9bf0fc",
+      ".github/workflows/standards-automation.yml": "90aaf1e9368e009b5dfdfe08ca698a6eb9426459f902963e8abb16f3fd87ac0b",
+      ".github/workflows/standards-events.yml": "15a72f992b1818439ec44b006b91a78d1ab9d67df01e4ec6c3a48aafec0bad46"
+    },
+    "candidate_sha256": {
+      ".github/repository-standards.json": "49bee7a759306d6c6afca97ee050a6bdc68492d8680f06faf0c9a0ebbcd37a1c",
+      ".github/workflows/local-agent-maintenance.yml": "471c3abfe0f9374341d5ae61c91b5be9c049d2351d165c34759d92170f76a16b",
+      ".github/workflows/operational-acceptance.yml": "06e6c469298d8340213721867cd0866ccb5bf4d8edea23ba0966677e7bd2aced",
+      ".github/workflows/repository-maintenance.yml": "4380e3fd77892d3684481ab4efd4afa96b7af119e6fb67fa40172ec3ba6d9cf2",
+      ".github/workflows/standards-automation.yml": "39e2c987f8304b307537e8cb688a94fd54bdcd1f08d51387c7f5e2b3f2210487",
+      ".github/workflows/standards-events.yml": "0022eff8e62932b933744566b8d5c812906bc40991283ac997ac48e817dac73d"
+    },
+    "continuation_registry_sha256": {
+      "prior": "fe04b948be0fd8941ee485f8516cee81f37717013763cb3504a53d99c711ea20",
+      "current": "2f3f7181cde73381a086dcaded0e73a8438f303f67d3d640c9acf255d78ac436"
+    }
+  },
+  "limits": {
+    "scientific_acceptance": false,
+    "publication_authorised": false,
+    "stage_b_received": false,
+    "scanners_weakened": false
+  }
+}
