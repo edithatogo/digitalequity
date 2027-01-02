@@ -1985,6 +1985,20 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(pbs_reg_update["prior"], live["current_source_sha256"]["tests/test_continuation_registry.py"])
         live["current_source_sha256"]["tests/test_continuation_registry.py"] = pbs_reg_update["current"]
         publication_live["tests/test_continuation_registry.py"] = pbs_reg_update["current"]
+        md2_path = BASE / "verification/maintenance-20270102/universal-health-md2-forward-v1.json"
+        self.assertTrue(md2_path.is_file() and not md2_path.is_symlink())
+        md2 = json.loads(md2_path.read_bytes())
+        self.assertEqual(md2["schema_version"], 1)
+        self.assertEqual(md2["handoff_id"], "UNIVERSAL-HEALTH-MD2-FORWARD-20270102-V1")
+        self.check_current_files(BASE.parent, md2["preserved_receipts_sha256"])
+        for name, binding in md2["source_sha256"].items():
+            self.assertEqual(set(binding), {"prior", "current"})
+            self.assertEqual(binding["prior"], live["current_source_sha256"][name])
+            live["current_source_sha256"][name] = binding["current"]
+            if name in publication_live:
+                publication_live[name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(md2[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])})
         self.check_current_files(BASE.parent, {name: publication_live[name]

@@ -93,7 +93,8 @@ a complete retained source root, using the same source-lock validator:
 
 ```sh
 .venv/bin/python -I -B tools/acquire_descriptive_sources.py \
-  --source-lock "$REVIEWED_SOURCE_LOCK" --retained-root "$RETAINED_SOURCE_ROOT" \
+  --source-lock "$REVIEWED_SOURCE_LOCK" \
+  --retained-root "$RETAINED_SOURCE_ROOT" \
   --output ../recovered-sources
 ```
 
