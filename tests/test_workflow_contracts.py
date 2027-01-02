@@ -1210,6 +1210,8 @@ class MaintenanceProfileTests(unittest.TestCase):
             "publish-hf": {"hf-source-preflight"},
             "standards-events": {"maintenance-event-label", "maintenance-event-observe-startup",
                                  "maintenance-event-startup"},
+            "fair-and-scorecard-assessments": {"howfairis-assessment", "everse-resqui-assessment",
+                                               "fuji-assessment", "scorecard-monitor-assessment"},
         }
         found = {}
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):

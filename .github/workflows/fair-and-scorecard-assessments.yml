@@ -14,7 +14,6 @@ on:
     paths:
       - ".github/workflows/fair-and-scorecard-assessments.yml"
       - ".github/scorecard-monitor-scope.json"
-      - "tooling/howfairis-requirements.txt"
       - "docs/scorecards/**"
 
 permissions:
@@ -30,15 +29,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Set up Python 3.12
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.12"
-      - name: Install hash-pinned howfairis
-        run: |
-          set -euo pipefail
-          python -m venv "${RUNNER_TEMP}/howfairis-venv"
-          "${RUNNER_TEMP}/howfairis-venv/bin/pip" install --disable-pip-version-check --require-hashes -r tooling/howfairis-requirements.txt
       - name: Run howfairis assessment
         env:
           REPO_URL: "https://github.com/${{ github.repository }}"
@@ -46,7 +36,9 @@ jobs:
         run: |
           set +e
           set -o pipefail
-          "${RUNNER_TEMP}/howfairis-venv/bin/howfairis" --show-trace "${REPO_URL}" | tee "${RUNNER_TEMP}/howfairis-report.txt"
+          docker run --rm -e HOWFAIRIS_APIKEY_GITHUB \
+            fairsoftware/howfairis:0.15.0@sha256:45bb9ee5f12f2b4784434a3ba0adcd464215b9e1303599841efa4ab785024762 \
+            --show-trace "${REPO_URL}" | tee "${RUNNER_TEMP}/howfairis-report.txt"
           RC="${PIPESTATUS[0]}"
           set -e
           {
@@ -60,10 +52,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: howfairis-assessment
+          name: howfairis-assessment-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/howfairis-report.txt
-          if-no-files-found: warn
-          retention-days: 30
+          if-no-files-found: error
+          retention-days: 14
 
   everse-resqui:
     name: "EVERSE QualityPipelines (resqui)"
@@ -98,10 +90,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: everse-resqui-assessment
+          name: everse-resqui-assessment-${{ github.run_id }}-${{ github.run_attempt }}
           path: resqui_summary.json
-          if-no-files-found: warn
-          retention-days: 30
+          if-no-files-found: error
+          retention-days: 14
 
   fuji:
     name: "FAIR Data Object (F-UJI v4.1.1)"
@@ -125,43 +117,42 @@ jobs:
       - name: Evaluate target with F-UJI
         env:
           TARGET_ID: "${{ inputs.fuji_object_identifier != '' && inputs.fuji_object_identifier || format('https://github.com/{0}', github.repository) }}"
+          OUT_PATH: "${{ runner.temp }}/fuji-report.json"
         run: |
           set -euo pipefail
-          python3 - "${RUNNER_TEMP}/fuji-report.json" "${TARGET_ID}" <<'PY'
-          import ast, base64, json, subprocess, sys, urllib.request
-          out_path, target_id = sys.argv[1], sys.argv[2]
-          users_src = subprocess.check_output(
-              ["docker", "exec", "fuji-server", "cat", "/usr/src/app/fuji_server/config/users.py"],
-              text=True,
-          )
-          ns = {}
-          for node in ast.parse(users_src).body:
-              if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "fuji_users" for t in node.targets):
-                  ns["fuji_users"] = ast.literal_eval(node.value)
-          user, pwd = next(iter(ns["fuji_users"].items()))
-          token = base64.b64encode(f"{user}:{pwd}".encode()).decode("ascii")
-          payload = json.dumps({"object_identifier": target_id, "test_debug": True, "use_datacite": True}).encode("utf-8")
-          req = urllib.request.Request(
-              "http://127.0.0.1:1071/fuji/api/v1/evaluate",
-              data=payload,
-              headers={"Content-Type": "application/json", "Authorization": f"Basic {token}"},
-              method="POST",
-          )
-          with urllib.request.urlopen(req, timeout=180) as resp:
-              raw = resp.read()
-          open(out_path, "wb").write(raw)
-          PY
-          python3 - "${RUNNER_TEMP}/fuji-report.json" "${GITHUB_STEP_SUMMARY}" "${TARGET_ID}" <<'PY'
-          import json, sys
-          data = json.load(open(sys.argv[1], encoding="utf-8"))
-          summary = data.get("summary", {})
-          with open(sys.argv[2], "a", encoding="utf-8") as out:
-              out.write("## F-UJI FAIR Data Object Assessment (v4.1.1)\n")
-              out.write(f"- Target: `{sys.argv[3]}`\n")
-              out.write(f"- Score percent: `{summary.get('score_percent')}`\n")
-              out.write(f"- Maturity: `{summary.get('maturity')}`\n")
-              out.write(f"- Status counts: `{json.dumps(summary.get('status_total', {}))}`\n")
-          PY
+          node <<'JS'
+          const { execFileSync } = require("node:child_process");
+          const fs = require("node:fs");
+          const src = execFileSync("docker", ["exec", "fuji-server", "cat", "/usr/src/app/fuji_server/config/users.py"], { encoding: "utf8" });
+          const match = src.match(/fuji_users\s*=\s*\{\s*['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/);
+          if (!match) throw new Error("fuji_users not found in container users.py");
+          const token = Buffer.from(`${match[1]}:${match[2]}`).toString("base64");
+          (async () => {
+            const resp = await fetch("http://127.0.0.1:1071/fuji/api/v1/evaluate", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Authorization: `Basic ${token}` },
+              body: JSON.stringify({ object_identifier: process.env.TARGET_ID, test_debug: true, use_datacite: true }),
+              signal: AbortSignal.timeout(180000),
+            });
+            if (!resp.ok) throw new Error(`F-UJI HTTP ${resp.status}`);
+            const raw = await resp.text();
+            fs.writeFileSync(process.env.OUT_PATH, raw, "utf8");
+            const data = JSON.parse(raw);
+            const summary = data.summary || {};
+            fs.appendFileSync(
+              process.env.GITHUB_STEP_SUMMARY,
+              [
+                "## F-UJI FAIR Data Object Assessment (v4.1.1)",
+                `- Target: \`${process.env.TARGET_ID}\``,
+                `- Score percent: \`${summary.score_percent}\``,
+                `- Maturity: \`${summary.maturity}\``,
+                `- Status counts: \`${JSON.stringify(summary.status_total || {})}\``,
+                "",
+              ].join("\n"),
+              "utf8",
+            );
+          })().catch((err) => { console.error(err); process.exit(1); });
+          JS
       - name: Stop F-UJI container
         if: always()
         run: docker rm -f fuji-server >/dev/null 2>&1 || true
@@ -169,10 +160,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: fuji-assessment
+          name: fuji-assessment-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/fuji-report.json
-          if-no-files-found: warn
-          retention-days: 30
+          if-no-files-found: error
+          retention-days: 14
 
   scorecard-monitor:
     name: "OpenSSF Scorecard Monitor"
@@ -210,9 +201,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: scorecard-monitor-assessment
+          name: scorecard-monitor-assessment-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/scorecard-monitor-db.json
             ${{ runner.temp }}/scorecard-monitor-report.md
-          if-no-files-found: warn
-          retention-days: 30
+          if-no-files-found: error
+          retention-days: 14
