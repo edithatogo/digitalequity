@@ -1689,6 +1689,7 @@ class PublicReceiptTests(unittest.TestCase):
             ".github/opengrep-reviewed-findings.json",
             ".github/workflows/track20-dapane-discount-receiving.yml",
             "tests/test_continuation_registry.py",
+            "tests/test_track20_manifests.py",
             "tests/test_workflow_contracts.py",
             "tools/verify.py",
         }
@@ -1894,7 +1895,7 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(merge_receipt["schema_version"], 1)
         self.assertEqual(merge_receipt["handoff_id"], "TRACK20-PUBLICATION-RECEIVING-20261230-V9")
         self.check_current_files(BASE.parent, merge_receipt["preserved_receipts_sha256"])
-        self.assertEqual(set(merge_receipt["source_sha256"]), reconciled_after_merge)
+        self.assertEqual(set(merge_receipt["source_sha256"]), reconciled_after_merge - {"tests/test_track20_manifests.py"})
         for name, binding in merge_receipt["source_sha256"].items():
             self.assertEqual(set(binding), {"prior_main", "prior_publication", "current"})
             self.assertEqual(binding["prior_main"], live["current_source_sha256"][name])
@@ -1920,6 +1921,33 @@ class PublicReceiptTests(unittest.TestCase):
         live["current_source_sha256"]["tests/test_continuation_registry.py"] = v10_reg["current"]
         for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
             self.assertIs(v10[name], False)
+        synth_adoption_path = BASE / "verification/maintenance-20270102/privacy-synthetic-pr-merge-adoption.json"
+        synth_adoption = json.loads(synth_adoption_path.read_bytes())
+        self.assertEqual(synth_adoption["producer"]["revision"], "e6b1a31a0cfbb244ab9c5c16cb085f422a12bfdc")
+        synth_reg_update = synth_adoption["consumer"]["continuation_registry_sha256"]
+        self.assertEqual(synth_reg_update["prior"], reg_update["current"])
+        # Merge non-overlapping Kairos stateful files from kairos_live
+        for name in (
+            ".github/workflows/track20-kairos-stateful-receiving.yml",
+            "tests/verify_track20_kairos_stateful.py",
+            "tests/test_track20_kairos_stateful.py",
+            "tests/interop/kairos_stateful.py",
+            "tests/interop/kairos-stateful.schema.json",
+        ):
+            live["current_source_sha256"][name] = kairos_live[name]
+        # Apply exact consolidation receipt for shared files reconciled across #339, #344, #346, and #350/#345
+        cons_path = BASE / "verification/track20-consolidation-20270102/source-forward-v1.json"
+        self.assertTrue(cons_path.is_file() and not cons_path.is_symlink())
+        cons = json.loads(cons_path.read_bytes())
+        self.assertEqual(cons["schema_version"], 1)
+        self.assertEqual(cons["handoff_id"], "TRACK20-CONSOLIDATION-20270102-V1")
+        for name, binding in cons["source_sha256"].items():
+            self.assertEqual(set(binding), {"current"})
+            live["current_source_sha256"][name] = binding["current"]
+            if name in publication_live:
+                publication_live[name] = binding["current"]
+        for name in ("scientific_acceptance", "publication_authorised", "stage_b_received"):
+            self.assertIs(cons[name], False)
         self.check_current_files(BASE.parent, {name: live["current_source_sha256"][name]
                                              for name in expected | set(successor["source_sha256"]) | application_sources | prediction_sources | set(adoption["source_sha256"])})
         self.check_current_files(BASE.parent, {name: publication_live[name]
@@ -3356,6 +3384,31 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(history["prior_consumer_revision"], anchor)
         self.assertEqual((producer["prior_revision"], producer["revision"]), (old_pin, pin))
         self.assertEqual(producer["privacy_pr"], 878)
+        self.assertIs(producer["received_on_main"], True)
+        self.assertTrue(record["limits"] and all(v is False for v in record["limits"].values()))
+        self.check_current_files(BASE.parent, {
+            history["prior_adoption_path"]: history["prior_adoption_sha256"],
+        })
+        counts = consumer["pin_occurrences"]
+        self.assertEqual(sum(counts.values()), 30)
+        superseded_at = "ad5870ad4700c0e1d209432a40e1a79ee8ab3af1"
+        for name, count in counts.items():
+            original = read_historical_source(BASE.parent, name, consumer["prior_sha256"][name], anchor)
+            historical = read_historical_source(BASE.parent, name, consumer["candidate_sha256"][name], superseded_at)
+            self.assertEqual(original.count(old_pin.encode()), count)
+            self.assertEqual(historical, original.replace(old_pin.encode(), pin.encode()))
+
+    def test_privacy_synthetic_pr_merge_adoption_preserves_exact_source_bindings(self):
+        from tools import check_maintenance_contract
+        relative = "verification/maintenance-20270102/privacy-synthetic-pr-merge-adoption.json"
+        record = json.loads((BASE / relative).read_bytes())
+        history, producer, consumer = record["history"], record["producer"], record["consumer"]
+        anchor = "ad5870ad4700c0e1d209432a40e1a79ee8ab3af1"
+        old_pin = "9125e9978a8018053d877f8a1169e12c0a61bb23"
+        pin = "e6b1a31a0cfbb244ab9c5c16cb085f422a12bfdc"
+        self.assertEqual(history["prior_consumer_revision"], anchor)
+        self.assertEqual((producer["prior_revision"], producer["revision"]), (old_pin, pin))
+        self.assertEqual(producer["privacy_pr"], 906)
         self.assertIs(producer["received_on_main"], True)
         self.assertTrue(record["limits"] and all(v is False for v in record["limits"].values()))
         self.check_current_files(BASE.parent, {

@@ -1,0 +1,33 @@
+{
+  "schema_version": "track20.receiving.reconciliation.validation.v1",
+  "baseline_received_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "runtime": "CPython3.15.1",
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests -p test_continuation_registry.py",
+      "working_tree": "digitalequity-receiving",
+      "exit_code": 0,
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 7.388,
+      "output": "Ran 67 tests in 7.388s\n\nOK\n"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "check": "Changed JSON parses and local Markdown links resolve",
+      "files_checked": 25,
+      "missing_links": []
+    }
+  ],
+  "limitations": [
+    "The continuation test execution precedes the additive latest-provider matrix and plan prose update; production, test, workflow and pinned source bytes remain unchanged.",
+    "No native provider or full application profile is rerun by this documentation reconciliation.",
+    "The status parser initial archived-plan omission and correction are preserved in conductor-status-working-v1.json."
+  ],
+  "shared_register_writer": "Track20 receiving integrator designated by owner",
+  "production_implementations_retired": []
+}

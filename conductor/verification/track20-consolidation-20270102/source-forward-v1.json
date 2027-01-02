@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "handoff_id": "TRACK20-CONSOLIDATION-20270102-V1",
+  "date": "2027-01-02",
+  "consolidated_prs": [
+    339,
+    344,
+    346
+  ],
+  "prerequisite_main_prs": [
+    350,
+    345
+  ],
+  "preserved_receipts_sha256": {
+    "conductor/verification/track20-publication-receiving-20261230/source-forward-v10.json": "c7d3f651def2785daf0b12a04b5cc5eb0c790cef66c472335f916c8f9f37927f",
+    "conductor/verification/track20-manski-receiving-20261230/source-forward-v1.json": "8a21e0a95c255bf166259eeef913bf756cf6ac1fb9f7ed0845d3b16d9f2778e8",
+    "conductor/verification/track20-kairos-stateful-20261230/source-forward-v2.json": "03ff86b2041dcaf6a352bbe0c1c555a70cfe355e3cb76e1e4c2bd4402c36e0ba",
+    "conductor/verification/maintenance-20270102/privacy-synthetic-pr-merge-adoption.json": "7fb777abdf326859606bf67a6c1ce22e733129495817e7ba634a81407a3fc1aa"
+  },
+  "source_sha256": {
+    ".github/opengrep-reviewed-findings.json": {
+      "current": "a64186503c6900ea774d83c2bee95f83024a797f20fae4c8082ed2eb9f72079e"
+    },
+    ".github/workflows/track20-dapane-discount-receiving.yml": {
+      "current": "2e2057001ee27924fc4cd4d0e524f4b2464f3c3f6ebc9b9f90aaeabc0e269a33"
+    },
+    "tests/test_continuation_registry.py": {
+      "current": "cb38acf7b5717940f7b21a15089befd38c72622186674ac3c74664ded7db2766"
+    },
+    "tests/test_track20_manifests.py": {
+      "current": "27d80421240d0d9828dbee93c57c63173c3d7e1b08c13806c8be346be3b08932"
+    },
+    "tests/test_workflow_contracts.py": {
+      "current": "224b216fa251bf3662951bc4c566907991196e1758a8b185762450f0c2c66ad5"
+    },
+    "tools/verify.py": {
+      "current": "f547d6b10f8d8ec35d8075bc8e8a51d01803697ba2c8086db5c1cdcfd95df135"
+    }
+  },
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_b_received": false
+}

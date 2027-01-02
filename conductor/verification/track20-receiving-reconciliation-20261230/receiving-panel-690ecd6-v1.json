@@ -1,0 +1,84 @@
+{
+  "schema_version": "track20.kairos.panel.v1",
+  "recorded_at_utc": "2026-12-30T16:39:06.133242+00:00",
+  "client_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/kairos",
+  "candidate_revision": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+  "candidate_tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+  "pull_request": 555,
+  "prerequisite_pr": 554,
+  "prerequisite_revision": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+  "prerequisite_tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+  "reviews": [
+    {
+      "reviewer": "/root",
+      "role": "methods",
+      "path": "methods-review-root-690ecd6-v1.json",
+      "sha256": "e14428fae83d689c79d96960d088056d63ae0a9bc78916b4b9bfa4f9eea920bf",
+      "disposition": "PASS_FOR_REVIEWED_SOURCE_AND_BOUNDED_CONTRACT",
+      "candidate_authored_by_reviewer": false,
+      "runtime_addendum": {
+        "path": "methods-review-root-690ecd6-runtime-v1.json",
+        "sha256": "1885031a24a6e7535d5d30596a36fcd32cab7d61f9fab0c7dd71b4fb3601bdbb"
+      }
+    },
+    {
+      "reviewer": "/root/manski_repro_review",
+      "role": "native_reproducibility",
+      "path": "repro-review-690ecd6-v1.json",
+      "sha256": "67d293a3b72a0a1723f28705bc04fa69e939f5b6a60f6e8365efd1be0b8c0668",
+      "disposition": "PASS_BOUNDED_NATIVE_REPRODUCIBILITY_WITH_EXACT_HEAD_RECEIVING_HELD",
+      "candidate_authored_by_reviewer": false
+    },
+    {
+      "reviewer": "/root/manski_provider",
+      "role": "governance_and_compatibility",
+      "path": "governance-review-690ecd6-v1.json",
+      "sha256": "b8d48723246b95a02bbc50737294e2ac57efa7ac81fdc30845b8b9cc30017c8c",
+      "disposition": "PASS_BOUNDED_SOURCE_GOVERNANCE_AND_COMPATIBILITY__RECEIVING_BLOCKED",
+      "candidate_authored_by_reviewer": false
+    }
+  ],
+  "independent_reviewers": 3,
+  "bounded_source_and_native_review_passed": true,
+  "disposition": "PASS_FOR_BOUNDED_SOURCE_AND_NATIVE_IDENTITY_ARROW_CONTRACT__RECEIVING_REQUIRES_CURRENT_GATES",
+  "native_evidence": {
+    "declared_rust": "1.99.1",
+    "python": "3.15.2",
+    "pyarrow": "26.0.1",
+    "binding_job": 163379837077,
+    "artifact_id": 18254244937,
+    "artifact_sha256": "492fbe96ef63caaed7ed99f8be8657d72a18f77ec249a9073de034d9113535bb",
+    "binding_tests": 13,
+    "independent_events": 5,
+    "independent_ipc_streams": 2,
+    "arrow_columns": 14,
+    "layouts": "Independent C11 and CPython3.15.2 ctypes: identity24, ArrowSchema72, ArrowArray80 bytes; all offsets agree."
+  },
+  "current_gate_observations": {
+    "pr554_required_contexts": "All five enforced contexts passed at read; four other jobs failed. Their scope is undergoing independent receiving-policy reconciliation.",
+    "pr555_project_coverage": "No completed trusted exact-base main coverage run at still-unreceived PR554 head. Failure precedes coverage comparison; does not show a coverage decrease.",
+    "pr555_coverage_job": 163396177054,
+    "pr555_required_aggregate_job": 163402125777,
+    "operational_handoff": "https://github.com/edithatogo/digitalequity/issues/90#issuecomment-8226550479"
+  },
+  "contract_limits": [
+    "Opaque cancellation handle and authoritative EventId are distinct.",
+    "EventId is scoped to one engine between resets; downstream must retain run namespace.",
+    "Copied Arrow snapshots survive reset/close; LargeUtf8 native and Utf8 DTO are separate physical contracts.",
+    "Payload copy, units, application metadata, protected status and publication holds remain consumer responsibilities.",
+    "Historical603schedules/3840clocks were not repeated."
+  ],
+  "remaining_requirements": [
+    "Reconcile current PR554 required/owned-surface gates under existing policy and receive ordinarily.",
+    "Obtain trusted main coverage at actual received base, then retarget555, review source-forward and qualify current gates.",
+    "Receive555 before downstream payload/stateful/occupancy application replay and any StageB replacement."
+  ],
+  "protected_received": false,
+  "stage_a_complete": false,
+  "stage_b_complete": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "production_implementations_retired": []
+}

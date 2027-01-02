@@ -1,0 +1,86 @@
+{
+  "schema_version": "track20.kairos.protected-receiving.v1",
+  "repository": "edithatogo/kairos",
+  "pull_request": 554,
+  "reviewed_head": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+  "reviewed_tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+  "received_revision": "86c2fe680c32aa85fa53e6a5de344519d3258ddc",
+  "received_tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+  "received_parent": "a022f0be7380025b53a5f35933aa944ebfd11a76",
+  "reviewed_received_tree_equal": true,
+  "method": "ordinary squash PR merge",
+  "required_ruleset": 24119475,
+  "bypass_used": false,
+  "required_checks": [
+    {
+      "name": "Rust core quality",
+      "id": 163397296129,
+      "app_id": 15368,
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226390/job/163397296129"
+    },
+    {
+      "name": "code and repository health",
+      "id": 163373766902,
+      "app_id": 15368,
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226402/job/163373766902"
+    },
+    {
+      "name": "Reject CI skip directives",
+      "id": 163373759597,
+      "app_id": 15368,
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226354/job/163373759597"
+    },
+    {
+      "name": "gitleaks",
+      "id": 163373758485,
+      "app_id": 15368,
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226338/job/163373758485"
+    },
+    {
+      "name": "Analyze (javascript-typescript)",
+      "id": 163373684850,
+      "app_id": 15368,
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782201924/job/163373684850"
+    }
+  ],
+  "independent_panel_review": 6563486944,
+  "independent_source_receiving_addendum_sha256": "fe2faf9fb2c0edfd82f786261dce7c7629f0f4194d2f925c2e1835c6f49bbfa5",
+  "ancillary_failed_checks_preserved": [
+    {
+      "name": "npm-package",
+      "id": 163373767502,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226610/job/163373767502"
+    },
+    {
+      "name": "docs-quality",
+      "id": 163373766521,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226437/job/163373766521"
+    },
+    {
+      "name": "Installed native beta (x86_64-unknown-linux-gnu)",
+      "id": 163373766003,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226462/job/163373766003"
+    },
+    {
+      "name": "build-docs",
+      "id": 163373765649,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226504/job/163373765649"
+    }
+  ],
+  "scope": "Six-file test/evidence/changelog slice. Owned-surface CI and all five enforced contexts pass; separate documentation/package/native-beta failures are not converted into passes.",
+  "branch_pruned": false,
+  "branch_pruning_condition": "Retarget and authenticate the dependent PR555 first; retain its source history and exact receipts.",
+  "trusted_main_coverage": "Pending newly triggered push/main execution at this actual received revision; prior PR artifact is not substituted.",
+  "rollback": "An ordinary protected revert may restore the prior source tree at a022f0be while preserving every receipt. No rollback was executed.",
+  "release_qualified": false,
+  "digital_equity_stage_a_complete": false,
+  "stage_b_complete": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}

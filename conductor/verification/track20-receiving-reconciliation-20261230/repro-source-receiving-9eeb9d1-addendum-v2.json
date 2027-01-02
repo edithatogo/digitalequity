@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "kairos-pr554-source-receiving-policy-9eeb9d1-v2",
+  "reviewer": "/root/manski_repro_review",
+  "role": "Independent reproducibility and policy applicability reviewer",
+  "client_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/kairos",
+  "pull_request": 554,
+  "candidate_revision": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+  "candidate_tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+  "current_main": "a022f0be7380025b53a5f35933aa944ebfd11a76",
+  "actual_pr_merge": "5dfe9b096f36b6b55c9eafab420e2ace8d540a32",
+  "authored_source": false,
+  "disposition": "PASS_FOR_ORDINARY_PROTECTED_RECEIVING_OF_THE_BOUNDED_TEST_ONLY_SOURCE_SLICE",
+  "scope": "Determine whether four failed ancillary jobs prohibit ordinary source receipt of PR554, independently of release, beta, full Track108 or Digital Equity StageA/B qualification.",
+  "source_scope": {
+    "changed_paths": [
+      {
+        "path": "CHANGELOG.md",
+        "git_blob": "69bca0db014968ca45452f695a9f35b4ca469c82",
+        "bytes": 53584,
+        "sha256": "aaad171ea832a14c20f800005c0ac4083a8d56df8274b54fd9f548b907ab91ee"
+      },
+      {
+        "path": "bindings/python/native_tests/test_stateful_scheduler.py",
+        "git_blob": "0692f48bab591cd6d5ea903d7469cde8605dbbc6",
+        "bytes": 6811,
+        "sha256": "b97621971cc949bb69ca7ec74a3808c8ecbac44d1a6fbb912bea368d24a780b1"
+      },
+      {
+        "path": "conductor/tracks/108-scientific-ecosystem-alignment/digitalequity-stateful-scheduler-20261230-v1.json",
+        "git_blob": "d74638b573f9e1a4f4d2c2f756f5fe2f3f8721de",
+        "bytes": 6635,
+        "sha256": "756e06018fed1c024b69ca466e37e943870e973a46d5e2669a813581d0696bd9"
+      },
+      {
+        "path": "conductor/tracks/108-scientific-ecosystem-alignment/digitalequity-stateful-scheduler-20261230-v2.json",
+        "git_blob": "8f0c4840373e9a17232b58c3695ad091662338b4",
+        "bytes": 3441,
+        "sha256": "61ecc7cb3af23432c97e7f96416e33fd1db814eb8d5cb6f7a9a61a7c99a791f6"
+      },
+      {
+        "path": "conductor/tracks/108-scientific-ecosystem-alignment/handoff.md",
+        "git_blob": "5b378636108bb7370a1d4f6579f2d34262fde0b9",
+        "bytes": 16434,
+        "sha256": "db65c6fa7a7e0f8c7c88dddc6d91bc7424aa0cf603126266b70dd5081ea2ac0d"
+      },
+      {
+        "path": "crates/kairo-ecs-des/tests/stateful_trajectory_contract.rs",
+        "git_blob": "d2b111db915ae6e8a97f4e6bd3a7db3536df970d",
+        "bytes": 8993,
+        "sha256": "de6b58fcb8cb709b667c228d6da105571f74e08be838ed1c68c82d9b0a7ddd65"
+      }
+    ],
+    "changed_source_or_test_files": 2,
+    "runtime_ffi_api_arrow_schema_dependency_lock_workflow_policy_changes": false,
+    "new_public_contract": false,
+    "new_controls": {
+      "rust_stateful": 4,
+      "python_native_stateful": 4
+    },
+    "historical_603_and_3840_qualification_repeated": false
+  },
+  "policy_applicability": [
+    {
+      "policy": "conductor/workflow.md Merge protocol",
+      "finding": "Ordinary integration requires passing CI for the owned surface and relevant conformance. This candidate changes two test files and its handoff/changelog, with no production API, ABI, schema, package or workflow change."
+    },
+    {
+      "policy": "AGENTS.md Change and validation rules; CONTRIBUTING.md Required checks before PR",
+      "finding": "Both permit a smallest relevant validator or relevant subset, with omitted or blocked checks explained. They preserve full integration, package and release checks at the milestones those checks actually qualify."
+    },
+    {
+      "policy": "conductor/workflow.md Principle and release rule; conductor/release-gates.md",
+      "finding": "Docs, package, compatibility and complete installed-beta support gates govern release/promotion. This review requests only ordinary test-source receipt and cannot certify those still-failing capabilities."
+    },
+    {
+      "policy": "Track108 v1/v2 handoff and test matrix",
+      "finding": "The historical Rust1.99.0 local diagnostic is not substituted for declared-runtime gates. Exact final Rust1.99.1 native and CPython3.15.2 tests now actually pass. No Track108 phase closeout, provider pin change or downstream consumer acceptance follows from this leaf merge."
+    },
+    {
+      "policy": "Active GitHub main ruleset24119475",
+      "finding": "All five currently enforced status contexts pass at the exact candidate and correct GitHub Actions app. No bypass, settings change, retry or threshold relaxation is required by this assessment."
+    },
+    {
+      "policy": "SECURITY.md vulnerability policy gates",
+      "finding": "The npm audit failures stay unresolved and block the affected package/release claims. This interpretation does not create or extend a vulnerability exception and does not waive a required source-merge context."
+    }
+  ],
+  "policies_read": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "069e5bc5c6a0b6717b244a5c16f4335ba99a60fea6cf575f0d1dfbd7adf0c5c8",
+      "url": "https://github.com/edithatogo/kairos/blob/9eeb9d19518f17896b42c7e6e6a28270645a15db/AGENTS.md"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "2d9160e4bdbf723f654536bf9c439ff41f79a893130ad499d66e015e26bff622",
+      "url": "https://github.com/edithatogo/kairos/blob/9eeb9d19518f17896b42c7e6e6a28270645a15db/CONTRIBUTING.md"
+    },
+    {
+      "path": "conductor/workflow.md",
+      "sha256": "8e92d5aeb7148399822d7e309d1cffa937c7b490019af6a5485d3ff3ccbc375b",
+      "url": "https://github.com/edithatogo/kairos/blob/9eeb9d19518f17896b42c7e6e6a28270645a15db/conductor/workflow.md"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "1dd6ced9e76ab639cc87c543ad2c9f5ed306232155226e116e15f373f7cbd9b8",
+      "url": "https://github.com/edithatogo/kairos/blob/9eeb9d19518f17896b42c7e6e6a28270645a15db/SECURITY.md"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b87dde0873d2bec5e8d1374f5b479fa96e9b07e7ec2b7d29c727694b65d5e96c",
+      "url": "https://github.com/edithatogo/kairos/blob/9eeb9d19518f17896b42c7e6e6a28270645a15db/README.md"
+    },
+    {
+      "path": "conductor/tracks/108-scientific-ecosystem-alignment/test-matrix.md",
+      "sha256": "e574310cba9097e70482aeefe89888a354c66b71539efde9bceda2809da818eb",
+      "url": "https://github.com/edithatogo/kairos/blob/9eeb9d19518f17896b42c7e6e6a28270645a15db/conductor/tracks/108-scientific-ecosystem-alignment/test-matrix.md"
+    },
+    {
+      "path": "conductor/release-gates.md",
+      "sha256": "df4c81723ebec630c4304b01a751c983cf4eeb5bd0043b003a5d06569e815906",
+      "url": "https://github.com/edithatogo/kairos/blob/9eeb9d19518f17896b42c7e6e6a28270645a15db/conductor/release-gates.md",
+      "read_from_immutable_remote_because_not_materialized_locally": true
+    },
+    {
+      "path": "conductor/subagents.md",
+      "sha256": "ca2271e3c774aec83f489aa070b040b07754dfdafc293f79d5e676ea0d6e9365",
+      "url": "https://github.com/edithatogo/kairos/blob/9eeb9d19518f17896b42c7e6e6a28270645a15db/conductor/subagents.md",
+      "read_from_immutable_remote_because_not_materialized_locally": true
+    }
+  ],
+  "remote_snapshot": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-source-receiving-remote-9eeb9d1-v1.json",
+    "bytes": 354014,
+    "sha256": "331e5f2cffbbbb922eb48c1e23ddd96f26fa520b611a22c039a1c584b701124e"
+  },
+  "protected_contexts": [
+    {
+      "name": "Rust core quality",
+      "job_id": 163397296129,
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226390/job/163397296129"
+    },
+    {
+      "name": "Analyze (javascript-typescript)",
+      "job_id": 163373684850,
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782201924/job/163373684850"
+    },
+    {
+      "name": "gitleaks",
+      "job_id": 163373758485,
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226338/job/163373758485"
+    },
+    {
+      "name": "Reject CI skip directives",
+      "job_id": 163373759597,
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226354/job/163373759597"
+    },
+    {
+      "name": "code and repository health",
+      "job_id": 163373766902,
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226402/job/163373766902"
+    }
+  ],
+  "all_check_summary": {
+    "total": 55,
+    "success": 47,
+    "skipped": 4,
+    "failure": 4
+  },
+  "exact_native_evidence": {
+    "rust": {
+      "run_id": 52782226390,
+      "job_id": 163379036447,
+      "actual_checkout": "5dfe9b096f36b6b55c9eafab420e2ace8d540a32",
+      "actual_tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+      "matches_candidate_tree": true,
+      "rustc": "1.99.1 (58cf8f9c3 2026-10-13)",
+      "tests_passed": 1180,
+      "skipped": 9,
+      "new_stateful_controls_passed": 4,
+      "actual_control_log_lines": [
+        "2026-12-30T16:01:44.5442853Z         PASS [   0.007s] ( 463/1180) kairo-ecs-des::stateful_trajectory_contract budgets_are_per_call_and_new_equal_tick_events_follow_pending_ties",
+        "2026-12-30T16:01:44.5473658Z         PASS [   0.006s] ( 464/1180) kairo-ecs-des::stateful_trajectory_contract copied_requests_and_returned_records_do_not_alias_future_queue_entries",
+        "2026-12-30T16:01:44.5506320Z         PASS [   0.006s] ( 466/1180) kairo-ecs-des::stateful_trajectory_contract occupancy_requires_dispatched_boundaries_and_seals_the_observed_endpoint",
+        "2026-12-30T16:01:44.5551501Z         PASS [   0.006s] ( 467/1180) kairo-ecs-des::stateful_trajectory_contract raw_trajectory_retains_its_wide_and_backdated_contract"
+      ],
+      "core_line_coverage": "1656/1714 (96.62%)",
+      "core_required_percent": 90,
+      "log": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-rust-job163379036447.log",
+        "bytes": 501038,
+        "sha256": "740e009f7fb4dc43929a78af09a5478c6e7cff314f3b0e981412769cea4a4024"
+      }
+    },
+    "aggregate": {
+      "job_id": 163397296129,
+      "conclusion": "success",
+      "all_five_dependency_results_successful": true,
+      "log": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-core-quality-job163397296129.log",
+        "bytes": 3667,
+        "sha256": "932e2beef4a64257f5141ace8843e44ca5c74b553b08c89298b52b8aa98f1936"
+      }
+    },
+    "project_coverage": {
+      "artifact": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-project-coverage-9eeb9d1.zip",
+        "bytes": 781,
+        "sha256": "6644a8225c1f7f6332c44aea0c8b5f9dc35006c9f30efb004158491d287167b1"
+      },
+      "artifact_id": 18256227489,
+      "receipt": {
+        "schemaVersion": 1,
+        "repository": "edithatogo/kairos",
+        "baseSha": "a022f0be7380025b53a5f35933aa944ebfd11a76",
+        "candidateSha": "5dfe9b096f36b6b55c9eafab420e2ace8d540a32",
+        "baselineRunId": 52292369974,
+        "baselineArtifactId": 18049198941,
+        "baselineArchiveDigest": "sha256:6727bee41628977cc6de0f7fec5ccd481229113e7b5923ac3dffbba90d819519",
+        "baselineNativeJobs": [
+          {
+            "name": "Classify Rust changes",
+            "conclusion": "success",
+            "headSha": "a022f0be7380025b53a5f35933aa944ebfd11a76"
+          },
+          {
+            "name": "Rust core quality",
+            "conclusion": "success",
+            "headSha": "a022f0be7380025b53a5f35933aa944ebfd11a76"
+          },
+          {
+            "name": "Rust 1.99.1 verification",
+            "conclusion": "success",
+            "headSha": "a022f0be7380025b53a5f35933aa944ebfd11a76"
+          },
+          {
+            "name": "Rust 1.99.1 workspace checks",
+            "conclusion": "success",
+            "headSha": "a022f0be7380025b53a5f35933aa944ebfd11a76"
+          },
+          {
+            "name": "Rust 1.99.1 WebAssembly check",
+            "conclusion": "success",
+            "headSha": "a022f0be7380025b53a5f35933aa944ebfd11a76"
+          },
+          {
+            "name": "Rust project coverage",
+            "conclusion": "success",
+            "headSha": "a022f0be7380025b53a5f35933aa944ebfd11a76"
+          }
+        ],
+        "baseReportSha256": "32f532a7c2b93bd5dafa0d73a9be8f023f5c154ff068418398f0109de58604f5",
+        "candidateReportSha256": "d493470fd0b9eb30a39600646974c280e41c6d6705e24112520c840e39329b50",
+        "scope": "complete workspace --all-features LCOV (rust-core upload flag)",
+        "base": {
+          "files": 113,
+          "found": 43390,
+          "hit": 38445,
+          "percentage": 88.60336483060613
+        },
+        "candidate": {
+          "files": 113,
+          "found": 43390,
+          "hit": 38453,
+          "percentage": 88.62180225858492
+        },
+        "thresholdPercentagePoints": 0,
+        "status": "pass"
+      },
+      "interpretation": "The retained exact-source decision uses the existing trusted main baseline and preserves the zero percentage-point regression threshold. Its baseline archive was not downloaded again in this bounded followup."
+    },
+    "python": {
+      "actual_checkout": "5dfe9b096f36b6b55c9eafab420e2ace8d540a32",
+      "tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+      "python_tests_passed": 10,
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "library_sha256": "60431499bd3da19f28a672db907c81135799418bd2ebe3312ccb303832cb463b",
+      "original_and_current_cargo_artifact_messages_equal_after_sorting_only": true,
+      "cargo_message_count": 40,
+      "original_cargo_log_sha256": "ed4bada7caca297f8e3af3b608be866c1be8ec92536f8f680a8f09bdedae868c",
+      "current_cargo_log_sha256": "1b637af12fdc751232ab5512fd904d332fb723a657e2ff3f522c0953a72ead1d",
+      "artifact_id": 18255286667,
+      "run_id": 52782226548,
+      "job_id": 163376194690,
+      "python": "3.15.2",
+      "artifact": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-python-native-9eeb9d1.zip",
+        "bytes": 3530,
+        "sha256": "e7d77d90ef7874eb306c98ce6f2fc4762f401b388008fc303be9f29c0a596298"
+      },
+      "reviewed_before_and_reused_without_execution": true,
+      "independent_archive_continuity": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-python-continuity-9eeb9d1-v1.json",
+        "sha256": "69313037e25c3362854ee46651ad44554ab4949078b4ba113a09c65986b6921e",
+        "authenticated_digest_matches": true,
+        "actual_retained_log_decoded": true
+      }
+    },
+    "other_relevant_jobs": "Binding CI, fixture validation, changelog policy, dependency review, privacy-and-secrets and repository validation pass at this exact head."
+  },
+  "failed_checks_preserved": {
+    "jobs": [
+      {
+        "id": 163373767502,
+        "name": "npm-package",
+        "url": "https://github.com/edithatogo/kairos/actions/runs/52782226610/job/163373767502",
+        "conclusion": "failure"
+      },
+      {
+        "id": 163373766521,
+        "name": "docs-quality",
+        "url": "https://github.com/edithatogo/kairos/actions/runs/52782226437/job/163373766521",
+        "conclusion": "failure"
+      },
+      {
+        "id": 163373766003,
+        "name": "Installed native beta (x86_64-unknown-linux-gnu)",
+        "url": "https://github.com/edithatogo/kairos/actions/runs/52782226462/job/163373766003",
+        "conclusion": "failure"
+      },
+      {
+        "id": 163373765649,
+        "name": "build-docs",
+        "url": "https://github.com/edithatogo/kairos/actions/runs/52782226504/job/163373765649",
+        "conclusion": "failure"
+      }
+    ],
+    "docs_quality": {
+      "job_id": 163373766521,
+      "failure": "Website npm install/audit gate exits1 before the documentation validation sequence completes. No new source-linked docs assertion failure is established.",
+      "log": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-docs-quality-job163373766521.log",
+        "bytes": 39002,
+        "sha256": "aeb6a67b84494cd2dffdc9e19dda3ce99df5a7687e91ef64046a85e5f2e3e7ba"
+      }
+    },
+    "build_docs": {
+      "job_id": 163373765649,
+      "failure": "Website npm install/audit gate exits1; the docs build is not qualified.",
+      "log": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-docs-job163373765649.log",
+        "bytes": 31053,
+        "sha256": "733601c4c98d4880d9f6f3c4a9d18baa78d6b780290f9b0e7ce0f967a7c28925"
+      }
+    },
+    "npm_package": {
+      "job_id": 163373767502,
+      "failure": "Existing strict npm audit reports blocked dependency entries and exits1. Package/release qualification remains failed.",
+      "log": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-npm-job163373767502.log",
+        "bytes": 52530,
+        "sha256": "c86dc1088d8a7710e0f18763fac301ac886250b630c92db889465d6b8c1cd3fb"
+      }
+    },
+    "linux_beta": {
+      "job_id": 163373766003,
+      "failure": "Rustup1.99.1 setup reports a clippy component conflict at bin/cargo-clippy before the installed-beta build/tests. That specific Linux-beta run remains failed.",
+      "log": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-linux-beta-job163373766003-failed.log",
+        "bytes": 29223,
+        "sha256": "d17a2c88a1fc13649654faf8246cedeeec6e18c5f8c08e773f6f21bf32e1db4a"
+      }
+    },
+    "operational_owner_handoffs": [
+      {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/operational-dependency-handoff-v1.json",
+        "bytes": 9654,
+        "sha256": "3a61868e8d6fc595ba4c0c3f60a06a7798bea535fb49ba4b09e11f0ec378b2b8"
+      },
+      {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/operational-dependency-handoff-v2.json",
+        "bytes": 1759,
+        "sha256": "e88b6149e1b50daaf59d2df944349a51619d04f959fad2a4f4839e1bbe3e4109"
+      }
+    ],
+    "disposition": "Retain these four failures and repair through the existing operational owner. They block their docs/package/Linux-beta and release capabilities; the reviewed policies do not make them blanket blockers for this unchanged-runtime, test-only ordinary source receipt."
+  },
+  "receiving_conditions": [
+    "Use the existing normal protected PR/integration flow; do not bypass settings or required checks.",
+    "Record the received immutable commit/tree and retained ancillary failures. Main is not received yet at this observation.",
+    "After receiving554, require the existing successful push/main ci-core coverage artifact at the exact actual received main revision before qualifying555 against it.",
+    "PR555 must retain its failed trusted-baseline/aggregate history and obtain passing exact resulting revision checks after retargeting/synchronization. Do not synthesize or relabel a PR artifact as trusted-main coverage."
+  ],
+  "does_not_authorise": [
+    "Publishing packages, tags, beta/stable releases or research",
+    "Advertising the failed Linux-beta profile as passed",
+    "Closing Track108 or Track20",
+    "Receiving PR555 without its required exact-base coverage and aggregate gates",
+    "Digital Equity provider promotion, production-route replacement or mirror retirement"
+  ],
+  "limits": [
+    "Classic branch-protection detail returned403; the active ruleset and exact checks are independently available. Normal protected receiving must enforce any additional server-side requirements; this review permits no bypass.",
+    "Several policy files are absent from the sparse local materialization and were read from immutable GitHub resources rather than treated as repository deletions.",
+    "This is a policy applicability and exact evidence addendum, not a replay of accepted603/3840 control qualification or an empirical model validation."
+  ],
+  "previous_review": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-review-690ecd6-v1.json",
+    "bytes": 36072,
+    "sha256": "67d293a3b72a0a1723f28705bc04fa69e939f5b6a60f6e8365efd1be0b8c0668"
+  },
+  "previous_governance_review": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/governance-review-690ecd6-v1.json",
+    "bytes": 16458,
+    "sha256": "b8d48723246b95a02bbc50737294e2ac57efa7ac81fdc30845b8b9cc30017c8c"
+  },
+  "new_source_regression_found": false,
+  "all_failure_history_retained": true,
+  "normal_source_receiving_permitted": true,
+  "source_received": false,
+  "release_qualified": false,
+  "linux_beta_failure_waived": false,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "source_modified": false,
+  "shared_registers_modified": false,
+  "remote_mutation": false,
+  "production_implementations_retired": [],
+  "supersedes_for_final_receiving_review": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-source-receiving-9eeb9d1-addendum-v1.json",
+    "sha256": "e9933203f655dca5cccba7289215b51bd750595989ada9bc4fe6b27fd5d5934f",
+    "change": "Add explicit existing Python-native artifact continuity verification and retained reviewer evidence-lookup correction; no policy, disposition or candidate source change."
+  }
+}

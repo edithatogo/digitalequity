@@ -1,0 +1,147 @@
+{
+  "schema_version": "track20.evpi.panel.v1",
+  "recorded_at_utc": "2026-12-30T16:46:22.992502+00:00",
+  "client_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/voiage",
+  "pull_request": 1500,
+  "candidate_revision": "1d30e5381ed7a812910cc4d9172525e5be8fa791",
+  "candidate_tree": "aca578e03d41cbdddef8ec5f72e90297dfa72ba5",
+  "reviews": [
+    {
+      "reviewer": "/root",
+      "role": "methods",
+      "file": "methods-review-root-1d30e53-addendum.json",
+      "sha256": "ed9435d049ae8a76f5d36ee7f1889bfd3d3531c60df755360e3840f6219dd710",
+      "disposition": "PASS_FOR_REVIEWED_NUMERICAL_AND_INTERFACE_CORRECTION",
+      "candidate_authored_by_reviewer": false
+    },
+    {
+      "reviewer": "/root/provider_evidence_review",
+      "role": "governance",
+      "file": "governance-review-1d30e53-addendum.json",
+      "sha256": "fffd9fa949ff6aaedbc74fd4a772c71d21e9c56c0720c6afaa48739982f5a9e7",
+      "disposition": "PASS_BOUNDED_GOVERNANCE_CORRECTION_NATIVE_AND_RECEIVING_HELD",
+      "candidate_authored_by_reviewer": false
+    },
+    {
+      "reviewer": "/root/manski_repro_review",
+      "role": "native_reproducibility",
+      "file": "repro-review-1d30e53-v1.json",
+      "sha256": "3615fe424c9c1199e40921b4a431623f2c054056311d9edce6dcd751e3a87d4c",
+      "disposition": "PASS_BOUNDED_SOURCE_AND_EXACT_NATIVE_REPRODUCIBILITY_WITH_PRIVACY_AND_PROTECTED_RECEIVING_HELD",
+      "candidate_authored_by_reviewer": false
+    }
+  ],
+  "independent_reviewers": 3,
+  "independent_panel_complete": true,
+  "disposition": "PASS_FOR_BOUNDED_NUMERICAL_CORRECTION_AND_EXACT_NATIVE_QUALIFICATION__PRIVACY_RECEIVING_HELD",
+  "native_proof": {
+    "file": "repro-v7-native-artifact-proof.json",
+    "sha256": "dd18ee0b8bcda3b47ea176c59ffcf78ccbc61187c9d646d04c2bc47dbe7755d7"
+  },
+  "full_tox": {
+    "run_id": 52788926007,
+    "job_id": 163396791779,
+    "artifact_id": 18259065341,
+    "artifact_bytes": 120951,
+    "artifact_sha256": "ca2c221142772fd9f4e6e8c4aa51f40031f14e901ebf64774037b3b4767af8f4",
+    "environments": [
+      "lint",
+      "pandas-free",
+      "producer-compatibility",
+      "vale",
+      "joss",
+      "harness",
+      "typecheck",
+      "docs",
+      "ingestion-conformance",
+      "frontier-contract",
+      "version-sync",
+      "py315",
+      "min_versions",
+      "max_versions",
+      "coverage_report"
+    ],
+    "all_15_successful": true,
+    "python": "3.15.2",
+    "coverage_report": {
+      "passed": 6727,
+      "skipped": 35,
+      "xfailed": 1,
+      "numpy": "2.6.0",
+      "typer": "0.33.0",
+      "installed_package": true
+    },
+    "minimum_numpy": "2.5.4",
+    "three_installed_reference_suites": {
+      "profiles": [
+        "py315",
+        "min_versions",
+        "max_versions"
+      ],
+      "passed_each": 287
+    }
+  },
+  "operational": {
+    "passed": 6727,
+    "skipped": 35,
+    "xfailed": 1,
+    "changed_lines_hit": 25,
+    "changed_lines_total": 25,
+    "changed_branches_hit": 6,
+    "changed_branches_total": 6,
+    "numpy": "2.5.5",
+    "typer": "0.30.1"
+  },
+  "other_native_checks": {
+    "main_ci_passed": 22,
+    "main_ci_intentional_skips": 2,
+    "bridge_jobs_passed": 4,
+    "binding_conformance_jobs_passed": 16,
+    "rust_coverage": "pass"
+  },
+  "independent_source_tests": {
+    "tests_per_typer_profile": 157,
+    "typer_profiles": [
+      "0.30.1",
+      "0.33.0"
+    ],
+    "forced_style_cases": 45,
+    "negative_control_failures": 45
+  },
+  "retained_numerical_controls": {
+    "independent_controls": 1257,
+    "exact": 1241,
+    "one_ulp_differences": 16,
+    "rerun_on_final_revision": false,
+    "source_forward_reviewed": true,
+    "universal_correct_rounding_claimed": false
+  },
+  "historical_failures_preserved": [
+    "V5 full-tox52776590285:14/15 environments passed; six Typer0.33 deprecation diagnostics.",
+    "V6 Operational52783628248:45 ANSI assertion failures,6637 passed,35 skipped,1 xfailed.",
+    "V6 full-tox52784251868 cancelled after supersession; not a qualification pass.",
+    "V7 source-only initial forced-style probe and formatting failure retained."
+  ],
+  "privacy": {
+    "blocking_phone_number_spans": 16,
+    "advisories": 1,
+    "selected_files_scanned": 29,
+    "selected_files_total": 29,
+    "central_handoff": "https://github.com/edithatogo/repository-standards/pull/836#issuecomment-8227557684"
+  },
+  "limitations": [
+    "Frozen/reference numerical controls remain synthetic.",
+    "Source-only CLI tests are distinct from installed native qualification.",
+    "Provider profiles and artifact identities remain distinct.",
+    "Narrower Blocker-Bounty finite computation domain remains explicit."
+  ],
+  "upstream_received": false,
+  "downstream_received": false,
+  "stage_a_complete": false,
+  "stage_b_complete": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}

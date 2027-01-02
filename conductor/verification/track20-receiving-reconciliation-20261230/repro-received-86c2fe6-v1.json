@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "reviewer": "/root/manski_repro_review",
+  "client_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "scope": "Independent ordinary source receiving verification and initial exact-main coverage observation",
+  "disposition": "PASS_RECEIVED_SOURCE_TREE_EQUIVALENCE__TRUSTED_MAIN_COVERAGE_PENDING",
+  "repository": "edithatogo/kairos",
+  "pr": 554,
+  "reviewed_candidate": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+  "received_commit": "86c2fe680c32aa85fa53e6a5de344519d3258ddc",
+  "received_tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+  "whole_tree_identical_to_reviewed_candidate": true,
+  "parent": "a022f0be7380025b53a5f35933aa944ebfd11a76",
+  "merged_at_utc": "2026-12-30T16:50:08Z",
+  "github_commit_verification": {
+    "verified": true,
+    "reason": "valid"
+  },
+  "source_receiving_review": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-source-receiving-9eeb9d1-addendum-v2.json",
+    "sha256": "fe2faf9fb2c0edfd82f786261dce7c7629f0f4194d2f925c2e1835c6f49bbfa5",
+    "bytes": 21239
+  },
+  "remote_snapshot": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-received-86c2fe6-initial-remote.json",
+    "sha256": "169afcdeb87f2ced74cff24250225cdf895c90d158f3b8c4234a4038538cd674",
+    "bytes": 44524
+  },
+  "unchanged_coverage_policy_copy": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-received-86c2fe6-coverage-policy.mjs",
+    "sha256": "515422170c3fd74b12b727e982f820eaa2fe76d778b27b449f1b9b5a56a238c8",
+    "bytes": 24131
+  },
+  "coverage": {
+    "run_id": 52795709278,
+    "event": "push",
+    "branch": "main",
+    "attempt": 1,
+    "head": "86c2fe680c32aa85fa53e6a5de344519d3258ddc",
+    "status": "in_progress",
+    "artifact_available": false,
+    "native_job_in_progress": 163420272662,
+    "accepted_as_trusted_baseline": false,
+    "requirements": [
+      "Completed ci-core workflow at exact received main head with matching repository identities",
+      "All six existing classification/native/coverage/aggregate baseline jobs successful at that head",
+      "Exactly one unexpired rust-coverage artifact with exact run/head/main/repository provenance and SHA256 digest",
+      "Actual ZIP digest and lcov.info contents verified"
+    ]
+  },
+  "preserved_pr554_failures": [
+    {
+      "job": 163373766521,
+      "name": "docs-quality"
+    },
+    {
+      "job": 163373765649,
+      "name": "build-docs"
+    },
+    {
+      "job": 163373767502,
+      "name": "npm-package"
+    },
+    {
+      "job": 163373766003,
+      "name": "Installed native beta Linux"
+    }
+  ],
+  "prior_pr_artifact_relabelled_as_push_main": false,
+  "broad_local_execution": false,
+  "release_qualified": false,
+  "pr555_receiving_authorised": false,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "source_or_remote_modified": false,
+  "production_implementations_retired": []
+}

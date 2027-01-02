@@ -1,0 +1,249 @@
+{
+  "schema_version": "track20.evpi.governance.review.v1",
+  "reviewer": "/root/provider_evidence_review",
+  "role": "Independent governance, evidence and bounded integration review; no candidate authorship.",
+  "repository": "edithatogo/voiage",
+  "repository_id": 1012862812,
+  "pull_request": 1500,
+  "candidate_revision": "cba43c9690eb8a9a7abc4ce89fd6e63a281b21b6",
+  "candidate_tree": "34d64c76de85f55cf40fe2383db9718ec3318ff2",
+  "parent_revision": "80689a1a4c14a815c6a02d373dbe957ad1eb10fd",
+  "parent_tree": "d7f56453ecd27dd3cf293d77e30dcaee34093dde",
+  "observed_at_utc": "2026-12-30 15:53:47 UTC",
+  "disposition": "REQUEST_CHANGES",
+  "bounded_source_assessment": "PASS: exact four-path delta, preserved positive-resource-limit semantics and numerical identities, and truthful source-only qualification boundaries.",
+  "findings": [
+    {
+      "id": "EVPI-GOV-007",
+      "severity": "required",
+      "status": "open",
+      "title": "CLI display assertions fail with actual native runner ANSI styling.",
+      "path": "tests/test_standardized_ingestion_cli_limits.py",
+      "run_id": 52783628248,
+      "job_id": 163378617842,
+      "failed": 45,
+      "passed": 6637,
+      "skipped": 35,
+      "xfailed": 1,
+      "failed_invalid_input_cases": 42,
+      "failed_help_cases": 3,
+      "installed_typer": "0.30.1",
+      "observed": "All 45 failures are in the new test module. Refusal cases passed exit-code-two and Invalid value assertions before failing literal option-name membership in ANSI-styled result.output. Help cases passed exit-code-zero before failing literal option-name membership. Subsequent policy-capture/no-output assertions in failed tests were not reached.",
+      "required_correction": "Use a deliberately plain or correctly normalized display representation for option-name assertions and add a real styled-output regression. Preserve semantic exit-code, captured-policy/no-ingestion and no-output checks. Obtain exact-successor native and unchanged coverage/full-tox evidence.",
+      "qualification": "This observed test portability failure blocks current native acceptance. No runtime resource-limit bypass or numerical failure is inferred, and no gate waiver is justified."
+    }
+  ],
+  "identity_and_scope": {
+    "remote_local_revision_and_tree_equal": true,
+    "clean_checkout": true,
+    "remote_git_blobs_verified": 4,
+    "changed_paths": [
+      "voiage/ingestion/cli.py",
+      "tests/test_standardized_ingestion_cli_limits.py",
+      "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230-v6.json",
+      "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230.md"
+    ],
+    "tested_source_test_tree_independently_reconstructed": "4f482b2a244fae7f0aeea2e3318cffdeacc44d4c",
+    "unchanged_source_bindings_verified": 13,
+    "ast_comparison": "Removing the one helper and restoring its six callback keywords to the original min=1 keywords reconstructs the complete parent CLI AST.",
+    "numerical_sources_controls_contracts_locks_workflows_thresholds_unchanged": true,
+    "previous_scoped_note_append_only": true,
+    "prior_v5_handoff_retained_sha256": "8979ae2b7949d53315023a63f366c3d93a28b64ea46ad5e5841fd6e006c5050e"
+  },
+  "boundary_semantics": {
+    "commands": [
+      "validate",
+      "normalize",
+      "calculate-from-dataset"
+    ],
+    "limits": [
+      "max-resource-bytes",
+      "max-resource-rows"
+    ],
+    "defaults": {
+      "bytes": 536870912,
+      "rows": 10000000
+    },
+    "minimum": 1,
+    "upper_clamp_added": false,
+    "assessment": "Typer converts the input; the typed callback rejects converted values below one using BadParameter and returns positive integers unchanged. Defaults, integer types and absence of an upper clamp remain intact.",
+    "tests_meaningfulness": "Real CLI parsing creates the typed SourceAccessPolicy. Only the ingestion entry point is replaced to observe policy before resource access. Defaults, positive representations, large integers, invalid inputs and help are covered. These boundary tests do not establish actual dataset-ingestion or installed-provider qualification.",
+    "governance_changes": "No units, missingness, protection, disclosure, model/method/provider identity or publication-hold conversion is introduced."
+  },
+  "evidence_review": {
+    "qualification_sha256": "111fa508bd7760b4f77369412474981a31b01010d16d67d2fcae4e7f8ce23a9b",
+    "publication_sha256": "f3f74d559dee763cecb20996da3dbeec427f874905391be288987d7efcef887a",
+    "author_evidence_files_rehashed": 22,
+    "saved_differential_invocations_revalidated": 576,
+    "saved_comparison_pairs": 288,
+    "saved_mismatches": 0,
+    "all_576_invocations_rerun_by_reviewer": false,
+    "reviewer_execution": {
+      "python": "3.15.2",
+      "typer": "0.33.0",
+      "click": "8.5.1",
+      "profile": "Source CLI diagnostic with read-only reused Digital Equity dependencies; not installed Voiage qualification.",
+      "focused_pytest_passed": 84,
+      "additional_public_cli_invocations": 24,
+      "additional_mismatches": 0
+    },
+    "callback_coverage": {
+      "lines": "4/4",
+      "branches": "2/2",
+      "original_coverage_database_independently_read": true,
+      "new_coverage_measurement": false,
+      "repository_coverage_gate_pass_claimed": false
+    },
+    "legacy_dependency_limit": "The retained Typer0.9.0/Click8.5.1 help incompatibility affects both parent and successor. A historical Click8.1.8 probe does not qualify the full current declared dependency range. No range, lock, warning policy or threshold was changed.",
+    "reviewer_probe_failures": "Retained in governance-cba43c9-probe-failures-v1.json. The first record oracle incorrectly equated Typer parsing with Python int(raw); a second introspection assumed a Click-style .type attribute. Actual public CLI invocations subsequently confirmed the two bounded parser cases. Neither is a candidate finding."
+  },
+  "historical_evidence": {
+    "full_tox_revision": "80689a1a4c14a815c6a02d373dbe957ad1eb10fd",
+    "full_tox_run": 52776590285,
+    "full_tox_job": 163354564920,
+    "conclusion": "failure",
+    "archive_sha256": "21457a5f7612e096f2c44266f37efb07d0ecae5a4d78ad386a8f35de287cb9f2",
+    "tox_result_sha256": "189c8296a1ae8fd3e73eb7b6364712ff23870650a90ad8055e6678ab655c3452",
+    "log_sha256": "3a2472ef862f9d5bd54d5bfc3a92aecac274c6c24616cc198a563bff91fc349b",
+    "all_default_environment_results_independently_checked": 15,
+    "passed_environments": 14,
+    "failed_environments": [
+      "typecheck"
+    ],
+    "original_failures_numeric_controls_privacy_receipts_and_reviews_preserved": true,
+    "prior_successes_not_promoted_to_successor_acceptance": true
+  },
+  "current_gates": {
+    "operational": {
+      "run": 52783628248,
+      "job": 163378617842,
+      "conclusion": "failure",
+      "finding": "EVPI-GOV-007",
+      "full_log_retained": true,
+      "artifact_id": 18255546003,
+      "artifact_reported_bytes": 186686,
+      "artifact_reported_sha256": "fcfb834e8458c2c0c6240024e4a88d16f69f0e783f6c1288eaea9ff2a6175723",
+      "artifact_downloaded_by_this_reviewer": false
+    },
+    "privacy": {
+      "run": 52783628208,
+      "job": 163378615745,
+      "conclusion": "failure",
+      "blocking_phone_number_findings": 16,
+      "advisory_email_findings": 1,
+      "reviewed_nonidentifier_count": 0,
+      "coverage_complete": true,
+      "unchanged_synthetic_fixture": true,
+      "native_identity_capture_exists": true,
+      "capture_is_admission": false
+    },
+    "full_tox": {
+      "run": 52784251868,
+      "job": 163380767946,
+      "status_at_observation": "queued",
+      "conclusion": null,
+      "subsequent_integrator_intent": "Root stated that the now-superseded queued run will be cancelled and its actual cancellation receipt preserved. Cancellation is not claimed as executed by this review.",
+      "reviewer_dispatched": false,
+      "gate_waived": false
+    },
+    "checks_at_observation": {
+      "successful": 56,
+      "skipped": 4,
+      "queued": 1,
+      "in_progress": 6,
+      "failed": 2
+    },
+    "protected_main": {
+      "ruleset": 18831614,
+      "active": true,
+      "linear_history": true,
+      "signed_commits": true,
+      "required_thread_resolution": true,
+      "required_checks": true,
+      "repository_required_approvals": 0,
+      "user_independent_panel_required": true,
+      "pr_draft": true,
+      "merged": false,
+      "unsigned_pr_head_alone_is_not_qualification_failure": true,
+      "no_bypass": true
+    }
+  },
+  "remaining_evidence": [
+    "Correct EVPI-GOV-007 and independently review the frozen successor.",
+    "Pass exact-successor installed/native Operational Assurance and unchanged aggregate/critical/changed-line and branch coverage gates.",
+    "Complete the final full tox run on exact Python3.15.2 with the unchanged resource guard. Per-lane successes do not replace the full gate.",
+    "Receive the scoped privacy producer/consumer dependency through its owning Repository Standards workflow and obtain current privacy success.",
+    "Complete remaining required current-head checks and protected upstream receiving. Bind the reviewed merged revision and downstream typed/native qualification before Stage B."
+  ],
+  "protected_received": false,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "public_promotion_hold": true,
+  "production_implementations_retired": [],
+  "source_modified": false,
+  "shared_registers_or_repository_standards_modified": false,
+  "remote_mutations": false,
+  "native_numerical_requalification_repeated": false,
+  "new_empirical_data_used": false,
+  "whole_dependency_range_qualified": false,
+  "evidence": {
+    "governance-cba43c9-source-proof.json": {
+      "bytes": 8252,
+      "sha256": "bfeb631b26a8b7f13c2e579f949f447d95a386ddac3df78312fe6ddfb95e8d98"
+    },
+    "governance-cba43c9-focused-cli.log": {
+      "bytes": 179,
+      "sha256": "65a5974f5c373a017aa332de711271a8afd8a6a0339abb458ad6f925a2e3c6f6"
+    },
+    "governance-cba43c9-parser-boundaries.json": {
+      "bytes": 6827,
+      "sha256": "5e7a4a4ba57081a3afced11263a1e80d5e0a7f0e9e941b171559a09610a07026"
+    },
+    "governance-cba43c9-probe-failures-v1.json": {
+      "bytes": 1030,
+      "sha256": "f140de617118b58aa1840b8357643fa5aae50d2960f4d686a5465e058ef7c7e4"
+    },
+    "governance-cba43c9-remote-snapshot.json": {
+      "bytes": 31145,
+      "sha256": "6e79f2dbdde80ee306be1546fd8e148a963c3d8c68ababb4311c737bbd2a6cea"
+    },
+    "governance-cba43c9-current-checks-v1.json": {
+      "bytes": 28541,
+      "sha256": "b6cc84e0d77389daf308a681ae7b47335aa7da96a86d0fb1f563851cdbee317e"
+    },
+    "governance-cba43c9-operational-job-163378617842.log": {
+      "bytes": 258069,
+      "sha256": "034d84affa681abac1be721558349d576f6a5d9919570d7f59cee468ccccf6b9"
+    },
+    "governance-cba43c9-privacy-job-163378615745.log": {
+      "bytes": 48516,
+      "sha256": "8cc867e5412de4ee7bb7eac78e3e1ca9c205549e917726edef469d0ab68bc297"
+    },
+    "governance-cba43c9-privacy-summary.json": {
+      "bytes": 4136,
+      "sha256": "d09e4b0f6b155b1e9a486f5180b2135decd5c299b1fc01f929bb7b6782a61664"
+    },
+    "cli-v6/qualification-v6.json": {
+      "bytes": 8505,
+      "sha256": "111fa508bd7760b4f77369412474981a31b01010d16d67d2fcae4e7f8ce23a9b"
+    },
+    "cli-v6/publication-v6.json": {
+      "bytes": 1872,
+      "sha256": "f3f74d559dee763cecb20996da3dbeec427f874905391be288987d7efcef887a"
+    },
+    "privacy-native-identities-v2.json": {
+      "bytes": 15180,
+      "sha256": "12b490276a4fa3107be2f2e78878882740d30a00f08adc51687c95f4fb99503e"
+    },
+    "privacy-native-identities-v2-review-v1.json": {
+      "bytes": 8461,
+      "sha256": "4bd1fc889c3a73eada4bc1fa82e8a06f9d4b19c18fa20c370d02f202e6fb465f"
+    },
+    "governance-review-80689a1-addendum.json": {
+      "bytes": 11021,
+      "sha256": "944bb1974b1912648e845f2614f123b1d527b2a068d4f2860c05f33e65110fbd"
+    }
+  }
+}

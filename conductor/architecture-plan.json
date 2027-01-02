@@ -3013,9 +3013,11 @@
       "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "verification": "verification/track20-ranges-20261228/README.md",
-      "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing parity receipts in kairos, populate, mars-earth, and moderndid before Stage B retires frontier/kairos_populate_fnq_twin.py or frontier/quasi_experimental_frontier.py mirrors.",
+      "acceptance_note": "Stage A must confirm received implementations, exact reviewed provider revisions, native and interoperability qualification, independent comparison and acceptance/rollback evidence for each supported capability in the verified owning repositories before Stage B retires production mirrors. Distinct local fitting and interval policies remain separate contracts.",
       "followup_evidence": [
-        "verification/reconciliation-20261229/record.json"
+        "verification/reconciliation-20261229/record.json",
+        "verification/track20-receiving-reconciliation-20261230/README.md",
+        "verification/track20-receiving-reconciliation-20261230/provider-revisions-v2.json"
       ]
     },
     {
@@ -3035,7 +3037,11 @@
       "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "verification": "verification/track20-publication-20261226/summary.json",
-      "acceptance_note": "Stage A must confirm the shared edithatogo epistemic publication/governance crate is published, pinned, and parity-verified before Stage B slims frontier/epistemic_figures.py and frontier/australian_atlas.py."
+      "acceptance_note": "Stage A must receive the canonical generic packages/epistemic-publication provider in digitalequity, pin its reviewed revision and verify installed native/typed parity with independent acceptance and rollback evidence before Stage B delegates Australian callers. Technical screening grants no authority to publish research.",
+      "followup_evidence": [
+        "verification/track20-receiving-reconciliation-20261230/README.md",
+        "verification/track20-receiving-reconciliation-20261230/provider-revisions-v2.json"
+      ]
     },
     {
       "id": "TRACK-21-PR-1",

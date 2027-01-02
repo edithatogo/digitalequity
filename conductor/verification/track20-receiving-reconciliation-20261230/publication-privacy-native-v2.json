@@ -1,0 +1,382 @@
+{
+  "schema_version": 2,
+  "handoff_id": "TRACK20-PUBLICATION-NATIVE-PRIVACY-IDENTITIES-V2",
+  "repository": "edithatogo/digitalequity",
+  "producer_revision": "28404ad0200f1b4e63cb715347c0c9a5f5d3068e",
+  "original_workflow_run": 52772329918,
+  "original_job_id": 163345455526,
+  "base_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "candidate_revision": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+  "actual_original_merge": "cedf048e5e0539b4bfcc6ef74dd71856efdb886e",
+  "merge_parents": [
+    "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+    "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29"
+  ],
+  "scan_mode": "commit_range",
+  "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+  "gitleaks_version": "8.30.1",
+  "verified_release_asset_sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+  "binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "tooling_sha256": {
+    "scripts/install_gitleaks.py": "5995885e3d1e39da26680ebe5e18cf32f03a2a28ffdaeb37ccad6c1a9f29c711",
+    "scripts/secrets_scan.py": "b02fb9dd1c86a807d8b31bd8f07acb4a8e7356e377fb9c173bdee07cedd1dc46",
+    "privacy/gitleaks.toml": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330",
+    "privacy/reviewed-findings.json": "9243c894d6337a4ca05cfe74f24601cd0c93a3c9888986824b067105a256b033",
+    "privacy/reviewed-merge-copies.json": "1e6576c4e0f455376c8f3bda27a2178bef01fd9befcef6b51082d246b56b52cc"
+  },
+  "unhooked_native_exit_code": 1,
+  "captured_native_exit_code": 1,
+  "unhooked_native_summary": {
+    "scanner": "gitleaks",
+    "status": "findings",
+    "finding_count": 2,
+    "counts_by_rule": {
+      "generic-api-key": 2
+    },
+    "findings": [
+      {
+        "rule_id": "generic-api-key",
+        "file": "packages/epistemic-publication/tests/frozen-controls.json",
+        "line": 53
+      },
+      {
+        "rule_id": "generic-api-key",
+        "file": "packages/epistemic-publication/tests/frozen-controls.json",
+        "line": 53
+      }
+    ],
+    "summary_truncated": false,
+    "detected_finding_count": 2,
+    "reviewed_nonsecret_count": 0,
+    "mode": "commit_range"
+  },
+  "captured_native_summary": {
+    "scanner": "gitleaks",
+    "status": "findings",
+    "finding_count": 2,
+    "counts_by_rule": {
+      "generic-api-key": 2
+    },
+    "findings": [
+      {
+        "rule_id": "generic-api-key",
+        "file": "packages/epistemic-publication/tests/frozen-controls.json",
+        "line": 53
+      },
+      {
+        "rule_id": "generic-api-key",
+        "file": "packages/epistemic-publication/tests/frozen-controls.json",
+        "line": 53
+      }
+    ],
+    "summary_truncated": false,
+    "detected_finding_count": 2,
+    "reviewed_nonsecret_count": 0,
+    "mode": "commit_range"
+  },
+  "native_finding_identities": [
+    {
+      "commit": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+      "path": "packages/epistemic-publication/tests/frozen-controls.json",
+      "rule_id": "generic-api-key",
+      "line": 53,
+      "value_sha256": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27"
+    },
+    {
+      "commit": "cedf048e5e0539b4bfcc6ef74dd71856efdb886e",
+      "path": "packages/epistemic-publication/tests/frozen-controls.json",
+      "rule_id": "generic-api-key",
+      "line": 53,
+      "value_sha256": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27"
+    }
+  ],
+  "source_line_proofs": [
+    {
+      "finding_identity": {
+        "commit": "cedf048e5e0539b4bfcc6ef74dd71856efdb886e",
+        "path": "packages/epistemic-publication/tests/frozen-controls.json",
+        "rule_id": "generic-api-key",
+        "line": 53,
+        "value_sha256": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27"
+      },
+      "mode": "100644",
+      "git_blob": "b8a0d2ccabf97cfc4c46dfb1500fdd9c021babbd",
+      "bytes": 4902,
+      "sha256": "277b0a8567ecaf81489ad28ba12fd1caed2935e047cee61315e34dad064c9175"
+    },
+    {
+      "finding_identity": {
+        "commit": "6069c9a742c6e33a9b8752cd783b408cddd9a3b0",
+        "path": "packages/epistemic-publication/tests/frozen-controls.json",
+        "rule_id": "generic-api-key",
+        "line": 53,
+        "value_sha256": "7dc7ef0ef0c87d65783dda005d693dc1b12f8f9d942151d433e73af75b759c27"
+      },
+      "mode": "100644",
+      "git_blob": "b8a0d2ccabf97cfc4c46dfb1500fdd9c021babbd",
+      "bytes": 4902,
+      "sha256": "277b0a8567ecaf81489ad28ba12fd1caed2935e047cee61315e34dad064c9175"
+    }
+  ],
+  "full_file_and_mode_identical": true,
+  "introduced_revision_is_ancestor_of_actual_merge": true,
+  "independently_recomputed_source_elements": [
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "SLICE_ID",
+      "bytes": 27,
+      "sha256": "ad85a6a291b77126ecc8556302e603c299e6289c6eeb375e4ec3b44d997f7d70"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "CANVAS_WIDTH",
+      "bytes": 21,
+      "sha256": "1b4d7fda9102cb8324f9c14725c2d2e4116892a896c64b34e47ace626a3b6e02"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "CANVAS_HEIGHT",
+      "bytes": 22,
+      "sha256": "450dff346955865ff0d1dea6b78d0284799a993eaa63ec1994bac8b6b52b21fa"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "ALLOWED_CELL_STATUSES",
+      "bytes": 221,
+      "sha256": "863d92debc5f4f11516507f955fdcd339392000acd61343136994167b73ccb8a"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "NON_NUMERIC_STATUSES",
+      "bytes": 60,
+      "sha256": "44e55957672a662a36e8c1194c32260e88abf2f5895c10d753ac1bf3862c1458"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "VSUP_COLORS",
+      "bytes": 706,
+      "sha256": "cc550e04b6a2ad2b5b5471363f6703553d7988ea469b5a35e0c59862916b6350"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "require",
+      "bytes": 108,
+      "sha256": "5a212007149d55ef65c9d42546acb8468e3dfb2fe4288aa0208f13f563fd818b"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "_finite_float",
+      "bytes": 300,
+      "sha256": "8ad5fce295d17f8d6cc07933789d8784593f024a1555e7ad276033dc4470a4ee"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "classify_vsup_cell",
+      "bytes": 2464,
+      "sha256": "4cb7d53168b585e8a3ff1802dcc7947b42f3469acb705df5ba5aab2d71b7155e"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "_hex_to_rgb01",
+      "bytes": 281,
+      "sha256": "e70a568a81eadaa9d04fc7641d40c3f92f6d9f732a1675b66bf1b7b24a72eb11"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "_pdf_ascii_text",
+      "bytes": 752,
+      "sha256": "4a5fedbf170681630861768965e3f4e98d69c98c1a209919274a5cad524b57a7"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "VectorCanvas",
+      "bytes": 13538,
+      "sha256": "a6ed639e118699e3b53463204d8f6ec2127bbfb92705979fd5e7e562c9b5ecb4"
+    },
+    {
+      "source_path": "frontier/epistemic_figures.py",
+      "name": "_clip_segment_to_rect",
+      "bytes": 844,
+      "sha256": "dc407d7959a29897c646c55e2001f60a5c0896d44e94c3805a2105aa983e1f36"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "ATLAS_SCHEMA_VERSION",
+      "bytes": 29,
+      "sha256": "55ffd9ce4ec0af8e28d41d75dca84471b132a1269838c382fd1a158f35e3f22f"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "COUNTRY_CODE",
+      "bytes": 20,
+      "sha256": "41d4aff16a6af6d646bb18c36267aa40fd1283d94cc93ee2312d334d714b0ec5"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "PMTILES_HEADER_BYTES",
+      "bytes": 27,
+      "sha256": "89b4a7d06c48d3355668032b0bbca832f57e0525c26b517ed015049b0c24b99b"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "PMTILES_HEADER_STRUCT",
+      "bytes": 56,
+      "sha256": "90352d40de41a6119211403bad68477b8fde480f37b904dfaf135335e3b4520e"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "ALLOWED_EPISTEMIC_CLASSES",
+      "bytes": 202,
+      "sha256": "f516dad8791f1483d380a657952a546dd66a443abd41bcb6c2b11becbb447bbb"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "OBSERVED_VALUE_EPISTEMIC_CLASSES",
+      "bytes": 168,
+      "sha256": "f753b9d92408c78c7467cba86c5d6e595c61951b1b84b1a9180bc416667a02d7"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "ALLOWED_VALUE_STATUSES",
+      "bytes": 89,
+      "sha256": "753da545847221e1ee42187cac9a17c84b6ed0550d3ef49f408308684c9c49e9"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "ADMITTED_LICENCE_PARTITIONS",
+      "bytes": 440,
+      "sha256": "a8dc7600c7cdd704e096f6efa530539cf4ee62f501222bb9ba1dae7a5d38f741"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "ALLOWED_LICENCES",
+      "bytes": 58,
+      "sha256": "236d38bc930c8bb0e52fee8e5e19553ff9aab04ecf9e27e3495ca8e70250b8f3"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "AUSTRALIAN_STATES",
+      "bytes": 85,
+      "sha256": "875c39dcbf4cfcfe9f90fd9e5b0564adb3085f3cfe78ce32d36153ab8ac354c5"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "CARE_GEOGRAPHY_TYPES",
+      "bytes": 51,
+      "sha256": "78c1e737ec7995cc6496eb4553ba3f0352fbc77b84a562b5e3d9d9ff4514b3dd"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "ALLOWED_GEOGRAPHY_TYPES",
+      "bytes": 61,
+      "sha256": "784e35510ff7da8bc1ccd825823e916d51371b763f022e38ba692d9798cf2f3d"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "SA3_CODE_RE",
+      "bytes": 43,
+      "sha256": "2582f162a804007654e9a4f28890218b47038c5e28e3d6e04e2c5259db52dfa8"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "GEOGRAPHY_CODE_RES",
+      "bytes": 161,
+      "sha256": "e8997e081a43d4b10f07ee7863bdeaa988570fe48130cb33fe16aa2338dba4c2"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "GEOGRAPHY_CODE_FIELDS",
+      "bytes": 117,
+      "sha256": "439d08df30d360e912d4bec9a71ec83bbde5d1f5eef4ed260c94372245307492"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "_extract_geography_code",
+      "bytes": 1039,
+      "sha256": "3d67bc962489fb2a62b6b8902388646946abafe812bc67ebcb6184a732c43d92"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "PMTILES_TILE_TYPES",
+      "bytes": 116,
+      "sha256": "bfa26ff7016192acd60d51d96024b301ee66b2363249be47e83bc75986cd9281"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "PMTILES_COMPRESSIONS",
+      "bytes": 107,
+      "sha256": "d6769ce281d3d1831d009765157e689e5fdfefc6092333ba0d9a40126ba18139"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "_base_holds",
+      "bytes": 439,
+      "sha256": "a62d68affe2a72179b01ed3e035980af5c9c2e2028c74292b46b06d61a464d3d"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "require",
+      "bytes": 108,
+      "sha256": "5a212007149d55ef65c9d42546acb8468e3dfb2fe4288aa0208f13f563fd818b"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "_finite_float",
+      "bytes": 280,
+      "sha256": "57feef4972edaa225864b1cf1267babfa2f8bca2ab5bb61105d09c879bbe2ff9"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "validate_care_receipt",
+      "bytes": 377,
+      "sha256": "c314eba12ab596d403ddeed5dc88f6b345f7a1140f24fa80d73f01a75a0eaf2c"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "_contains_synthetic_token",
+      "bytes": 118,
+      "sha256": "8e3c65a684a5c68a0137d948c2576d2eadb8a9679983560a8d41df78bf442bdc"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "has_synthetic_provenance",
+      "bytes": 593,
+      "sha256": "ef196eaa45c1b6ce3b29bdb946d8defe4beec5f28a8f32a6042f32bfaa748b31"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "build_synthetic_pmtiles_header",
+      "bytes": 1225,
+      "sha256": "0a53641d6c97dde220eb4aaa7490314d07085c3b70f35acb1046d1182607f3cd"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "inspect_pmtiles_header",
+      "bytes": 3862,
+      "sha256": "1db479311f67876e3d021e0adc7d4c77481738d1f06388cff347650d7fe6c316"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "evaluate_platinum_checklist",
+      "bytes": 9753,
+      "sha256": "d1a1f9aca2ea7744ae4d07d0d40177f96f2e7d51f848fbf78c47702ba49ffce4"
+    },
+    {
+      "source_path": "frontier/australian_atlas.py",
+      "name": "build_synthetic_demo_bundle",
+      "bytes": 7331,
+      "sha256": "c4b0badf6496bc74629eebbb92e29647c1397f68242705f7b1864971c4be48a2"
+    }
+  ],
+  "capture_returns_original_summary": true,
+  "admission_changed": false,
+  "repository_and_pinned_tooling_unchanged": true,
+  "privacy_pass": false,
+  "presidio_executed_by_this_capture": false,
+  "stage_b_allowed": false,
+  "limitations": [
+    "This records native findings, not central reviewed-finding admission.",
+    "The required privacy gate still fails; no registry or scanner is changed.",
+    "Presidio results must be taken from the original hosted job separately."
+  ]
+}

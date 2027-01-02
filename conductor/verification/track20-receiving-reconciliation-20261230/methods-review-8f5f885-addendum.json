@@ -1,0 +1,191 @@
+{
+  "schema_version": "track20.manski.consumer.methods-review.addendum.v2",
+  "date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "/root/publication_provider",
+  "role": "independent_methods",
+  "authored_candidate": false,
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 344,
+  "candidate_revision": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+  "candidate_tree": "7a1db6f118179781445d08f8fa540aadfe2eec59",
+  "local_same_tree_revision": "5613803c4edf70bc3d54cf227fd7523d88fc4eff",
+  "stacked_baseline_revision": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+  "retained_correction_commit": "c720eaeaf988732b290b166a64d8dbed975e5657",
+  "disposition": "PASS",
+  "scope": "Independent methods and qualification-design review of the corrected two-file Manski consumer and its explicit integration above the unchanged stacked publication baseline. This approves the reviewed source/preflight scope, not completed installed native qualification or protected receiving.",
+  "material_findings": [],
+  "resolved_findings": [
+    {
+      "id": "MANSKI-CONSUMER-METHODS-OBS-001",
+      "status": "resolved_in_reviewed_source",
+      "resolution": "The original 81 controls and digest are preserved. The versioned extension adds the valid shortest-decimal-input case with exact tightened interval [0,5e-325] and explicitly distinguishes the local reporting-underflow refusal from a true zero interval and incompatible assumptions."
+    },
+    {
+      "id": "MANSKI-CONSUMER-METHODS-002",
+      "status": "resolved_in_reviewed_source",
+      "resolution": "The normal-return path now rejects any nonzero exact oracle report quantity that converts to binary64 zero before comparing rounded local results. The prior collapsed-success probe now refuses with the expected message, and the committed regression requires this refusal."
+    }
+  ],
+  "assessment": [
+    "Verified the published remote commit/tree and all eight changed local/remote blobs. Remote8f5f885 and local5613803 have the identical full tree. This review is confined to that exact delta, not a new review of the stacked publication implementation.",
+    "All seven source-forward current hashes match exact candidate bytes. Prior hashes match the stacked baseline; the two new test paths are genuinely absent from that baseline. The prior publication V8 forwarding record is byte-identical.",
+    "The original control generator is unchanged apart from its preserved name. Nineteen other verifier functions, including the exact oracle, independent decoder, schema/result checks and installed worker, are unchanged from the reviewed first candidate. The local production Manski function is unchanged.",
+    "The corrected reporting classifier accepts the real documented underflow refusal only with a feasible exact set, the exact expected error message and a nonzero exact reporting quantity that rounds to zero. It rejects collapsed successful reporting, spurious underflow for a genuine zero case and unrelated errors.",
+    "The existing estimator inventory gains only the explicit offline Manski suite; no unrestricted discovery, skipped method, relaxed tolerance or changed production routing is introduced. Opengrep changes update the verifier file digest without changing the ten findings or scanner policy.",
+    "The hosted job checks out the exact consumer head and provider5c85795/tree2106, verifies source and lock identities, uses Rust1.99.1 and uv0.13.6, and installs the provider frozen and non-editable under Python3.15.2. The consumer remains Python3.15.1 with the existing hash-locked eight-wheel selection. Worker guards separately require provider PyArrow26.0.1 and consumer PyArrow27.0.0.",
+    "The worker requires an installed compiled extension, exact provider runtime/build/source/lock identity and installed Python bytes; it calls both Arrow and Polars public interfaces and counts invocations of the actual compiled method. Its exact endpoint, fraction, width, units, missingness, protected-refusal, hold, limitation and digest checks remain in force.",
+    "The new job uses runtime-directory initialization through a shell step and GITHUB_ENV, preserves nonzero failures through pipefail/record_parity.sh, and indexes/uploads completed and partial evidence under always(). The focused index test includes a nested artifact-index file and refuses hidden/symlink inputs and index overwrite.",
+    "The planned188 calls,83 numerical cases and11 refusals are asserted against the completed detailed receipt; this is a future execution requirement, not evidence that those calls occurred. Receipt flags retain upstream_received=false, stage_a_complete=false, scientific_acceptance=false and publication_authorised=false.",
+    "Historical review findings, the injected false-success probe, missing-provider preflight and failed workflow/continuation attempts remain retained. The source handoff and PR body accurately distinguish those failures, local passes and pending installed replay."
+  ],
+  "independent_execution": {
+    "runtime": "CPython3.15.1",
+    "native_executed": false,
+    "direct_reporting_probes": [
+      "real expected underflow refusal",
+      "collapsed successful output must refuse",
+      "genuine zero singleton remains accepted",
+      "spurious underflow on zero must refuse",
+      "unrelated local error must refuse"
+    ],
+    "scoped_tests": [
+      "test_track20_manski.ManskiOracleTests.test_positive_unrepresentable_output_is_not_zero_or_incompatibility",
+      "test_workflow_contracts.MaintenanceProfileTests.test_manski_uses_separate_locked_runtimes_and_scoped_evidence",
+      "test_workflow_contracts.MaintenanceProfileTests.test_manski_index_retains_partial_evidence_and_refuses_hidden_or_linked_files"
+    ],
+    "scoped_tests_passed": 3,
+    "failures": 0,
+    "errors": 0,
+    "all_previously_qualified_provider_comparisons_reexecuted": false
+  },
+  "preserved_controls": {
+    "v1_count": 81,
+    "v1_sha256": "0903c8a8753a07e3bbdb1f26471d6091f58929356d4f04fb904f8c0024f66570",
+    "v2_count": 82,
+    "v2_sha256": "25a3c90d4e7200568297c29fc7f6400890eab836609a2ccada5cbbb6114e1e11"
+  },
+  "planned_native_profile": {
+    "provider_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+    "provider_tree": "2106adb7e408d008068310e39469facbeaf18fc0",
+    "compiled_calls": 188,
+    "numerical_cases": 83,
+    "refused_cases": 11,
+    "independent_boundary_decodes": 9,
+    "independent_parameter_decodes": 94,
+    "retained_packets": 6,
+    "executed_by_this_reviewer": false
+  },
+  "current_hosted_check_snapshot": [
+    {
+      "id": 163349190270,
+      "name": "continuation-contracts",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52775008002/job/163349190270"
+    },
+    {
+      "id": 163349178872,
+      "name": "contracts",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52775007696/job/163349178872"
+    },
+    {
+      "id": 163349178526,
+      "name": "manski-parity",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52775007343/job/163349178526"
+    },
+    {
+      "id": 163349178069,
+      "name": "estimator",
+      "status": "in_progress",
+      "conclusion": null,
+      "head_sha": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52775007254/job/163349178069"
+    }
+  ],
+  "remaining_receiving_evidence": [
+    "Complete and inspect the exact-head installed native replay and all188 actual call/results/refusal records, both API paths, independent decodes, runtime/build identities, retained packets and output/receipt digests.",
+    "Complete the independent panel and applicable current downstream gates; the captured Manski job is queued and must not be treated as passed.",
+    "Complete upstream privacy/protected receiving, then bind the actual merged provider revision through an explicit provenance/qualification addendum before downstream receiving.",
+    "Any Stage B production change requires separate full application-context evidence for units, protected state, inherited holds, accepted input/output domains and rollback. This test-only candidate retires no production implementation."
+  ],
+  "synthetic_only": true,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "production_implementations_retired": [],
+  "source_modified_by_reviewer": false,
+  "remote_mutations_by_reviewer": false,
+  "verified_source_forward_bindings": {
+    ".github/workflows/track20-dapane-discount-receiving.yml": {
+      "prior": "0d5b90233efd551a8fa303c5873857bf0d73f4d4d7a2aea1fa028a2b65ca3903",
+      "current": "2e2057001ee27924fc4cd4d0e524f4b2464f3c3f6ebc9b9f90aaeabc0e269a33"
+    },
+    "tools/verify.py": {
+      "prior": "744765fbfb8e8fb2d23224b984389ca4d05170af24d138419ab6caf19b2d857f",
+      "current": "4b92dc125446e5d64f82d5056cf69d3aa4db0d2c8485ad902591dd357d7b5f3f"
+    },
+    "tests/test_workflow_contracts.py": {
+      "prior": "66d305ad732437010f60f43613def256e58d4764a78d5932a95300cd0e69a664",
+      "current": "d67f06d107d39d05df5155c42b10418ac1ebf12429eace9fc73e04c23505a509"
+    },
+    "tests/test_continuation_registry.py": {
+      "prior": "522829303e71392e38739faf976fee514179a252a4d868acb8d7060e2361b59e",
+      "current": "e81ccf54b5cfa20262ebc6d5b8406b44c6ba1afd563c130097b508df9249f97b"
+    },
+    "tests/test_track20_manski.py": {
+      "prior": null,
+      "current": "aa71724827df9508935135cbfeb5c65779696f1b3c50f628b27a733e16856adb"
+    },
+    "tests/verify_track20_manski.py": {
+      "prior": null,
+      "current": "bfc29a38097cf04498a2cbf9d84b5ccfa55ebf47990524fdc1d018e392f13741"
+    },
+    ".github/opengrep-reviewed-findings.json": {
+      "prior": "22a4e8bb61ab6cd0470793f128c7d26c9ea54894dd25c46528f0d62c2c51dd77",
+      "current": "3fcb1edd22b67fe783ddbc28615e315aa772a183941a1c0096b22568c45272b0"
+    }
+  },
+  "source_verification": {
+    "remote_changed_blobs": 8,
+    "source_bindings": 7,
+    "unchanged_verifier_functions": 19,
+    "original_controls_ast_preserved": true,
+    "production_manski_ast_unchanged": true
+  },
+  "reviewed_existing_execution": {
+    "estimator_revision": "5613803c4edf70bc3d54cf227fd7523d88fc4eff",
+    "estimator_checks_passed": 12,
+    "estimator_receipt_sha256": "37cd69deb5e7a5ef1e5178f96aa1e76afde25eec9e7b29341967ece6362410ac",
+    "estimator_artifacts_verified": 12,
+    "workflow_tests_passed_in_retained_log": 110,
+    "continuation_tests_passed_in_retained_log": 67,
+    "oracle_exchange_tests_passed_in_retained_log": 11,
+    "reviewer_reexecuted_full_profiles": false
+  },
+  "evidence_sha256": {
+    "evidence/manski-consumer/methods-remote-observation-8f5f885.json": "2cfe91713d67c8e09c83cfc270139ed3f8ad819ce0842d4d1852d2715ddc37a1",
+    "evidence/manski-consumer/methods-source-proof-8f5f885.json": "a07ec096568b3ba1def2916f652a92658bf29717d699c62af8bb7c2049ed76f9",
+    "evidence/manski-consumer/methods-probes-8f5f885.json": "707ac9248a78b966956a19b26739cf81ad0ff56e6fee48730854a7406d1e6dcb",
+    "evidence/manski-consumer/methods-scoped-tests-8f5f885.log": "f8cad63a650f7f2ea4d4a8f8b7449a1473e2a65d436f6a36ba139f8d81869df7",
+    "evidence/manski-consumer/methods-review-75d32a0.json": "7dc36ca144fdd6067af26fbb37d9c4ed7e5a41c09736f7e46ba0ea6c40ba1b01",
+    "evidence/manski-consumer/methods-review-9ce47a6-addendum.json": "cddd6eaa28c82df1c2f4ca70ebd9a76d646bbd423729bbf11b215ab13ce4a476",
+    "evidence/manski-consumer/methods-v2-underflow-success-probe.json": "1b2b68324172b89646beb4c167815cec94c03a86a0573130a14dbf91b089b59e",
+    "evidence/manski-consumer/provider-environment-preflight-v1.json": "020dcde13c7addef4e9a103cbdd6b738105d0e05bf440c562bda9e239d0f1f15",
+    "evidence/manski-consumer/integrated-workflow-attempt1.log": "3c0784e03a2142fb9acb0612f94822a2fbed0ea8c1a01b0a6ca1705c7506b401",
+    "evidence/manski-consumer/integrated-workflow-attempt2.log": "c9023523b75650b9eaee58470d3c7a3b269e796c0b987c7e43a021e381ba891b",
+    "evidence/manski-consumer/integrated-workflow-attempt3.log": "909f87cf98975e26ca7937f2f2d7982f7c2f1c20b96afe297f665fca5df7f891",
+    "evidence/manski-consumer/integrated-continuation-attempt1.log": "f63e39fef443f20ae94daaf8e6b657163e3f0327e96ca043c20f865ba192ac44",
+    "evidence/manski-consumer/integrated-continuation-attempt2.log": "6966b95c9c0eae93f9795f2ae16227af45a72f8a9224327d0e113dd60e20e9a0",
+    "evidence/manski-consumer/underflow-v3-tests.log": "e46cb966f838581d29222f0976f7c4786c1e2c6b6066158b9cef8204208c3818",
+    "evidence/manski-consumer/estimator-integrated-v1/verification-receipt.json": "37cd69deb5e7a5ef1e5178f96aa1e76afde25eec9e7b29341967ece6362410ac"
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "schema_version": "conductor.status.track20-receiving.v2",
+  "operation": "conductor-context-driven-development/status",
+  "observed_at_utc": "2026-12-30T17:00:23.070013+00:00",
+  "client_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "baseline_local_revision": "97240da24b76bdc90af9440264e8765504ef3137",
+  "received_digital_equity_main": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "working_changes_included": true,
+  "scope": "Twenty directly registered plan/index targets, including three archived continuation plans; not a claim that every physical archive plan is current active work. Checkbox totals are documented state, not substitute execution evidence.",
+  "core_files": {
+    "index.md": {
+      "sha256": "855efbc55a2e32d5c12a19890011067913c2cf5c1ffa1e96d818fe90366c3da0",
+      "bytes": 18239
+    },
+    "tracks.md": {
+      "sha256": "69304bb9ed3802fb846f8e336ae9b7949356fd59f163dcb887930aad3f1ba192",
+      "bytes": 12919
+    },
+    "product.md": {
+      "sha256": "99758979d69e67570e92c7a17d052932cdec3227bc70bf6253d91227abd5c822",
+      "bytes": 5596
+    },
+    "tech-stack.md": {
+      "sha256": "b8ee1a73e5ca75b2b26747dec857788e9c17ce41b0ad5580c545f3125f139244",
+      "bytes": 8481
+    },
+    "workflow.md": {
+      "sha256": "59f291d94776029e24ce0cee71aa811da1e0bafebd0e9921f48457ca6436d449",
+      "bytes": 10790
+    }
+  },
+  "registered_plans": 20,
+  "total_phases": 122,
+  "total_tasks": 661,
+  "status_counts": {
+    "x": 517,
+    "~": 28,
+    " ": 13,
+    "!": 103,
+    "-": 0
+  },
+  "registered_metadata_status_counts": {
+    "archived": 3,
+    "blocked": 5,
+    "in_progress": 7,
+    "completed": 5
+  },
+  "plans": [
+    {
+      "plan": "conductor/archive/track_06_source_extensions_20261216/plan.md",
+      "phases": 5,
+      "tasks": 8,
+      "counts": {
+        "x": 8,
+        "~": 0,
+        " ": 0,
+        "!": 0,
+        "-": 0
+      },
+      "sha256": "78a295af4b88727064a06753290f3eba9cb2d35b24d9892e00379bf227c0061b"
+    },
+    {
+      "plan": "conductor/archive/track_06_inventory_verification_20261216/plan.md",
+      "phases": 2,
+      "tasks": 14,
+      "counts": {
+        "x": 14,
+        "~": 0,
+        " ": 0,
+        "!": 0,
+        "-": 0
+      },
+      "sha256": "3463b69e0ebef44794192de61954c34871dcc1ffc35d5fda52136b83c74e1e24"
+    },
+    {
+      "plan": "conductor/archive/track_06_medicare_admission_20261216/plan.md",
+      "phases": 2,
+      "tasks": 14,
+      "counts": {
+        "x": 14,
+        "~": 0,
+        " ": 0,
+        "!": 0,
+        "-": 0
+      },
+      "sha256": "e74db59166ff9369422632d25442dc0f0596ac6ab0d93fb9b51e70de458641c0"
+    },
+    {
+      "plan": "conductor/tracks/track_07_national_sources_20261218/plan.md",
+      "phases": 11,
+      "tasks": 59,
+      "counts": {
+        "x": 49,
+        "~": 0,
+        " ": 0,
+        "!": 10,
+        "-": 0
+      },
+      "sha256": "00752c1a36dca716b82d7120b25165532c6d298b1ea01b9cafd7b1bbfd98e256"
+    },
+    {
+      "plan": "conductor/tracks/track_08_intervention_history_20261218/plan.md",
+      "phases": 11,
+      "tasks": 57,
+      "counts": {
+        "x": 41,
+        "~": 2,
+        " ": 0,
+        "!": 14,
+        "-": 0
+      },
+      "sha256": "ef42224c1e0b6dbeeb29df765289f0c4d83ba53816dcb6decc7ab4af38dedd3b"
+    },
+    {
+      "plan": "conductor/tracks/track_09_health_atlas_20261218/plan.md",
+      "phases": 8,
+      "tasks": 54,
+      "counts": {
+        "x": 39,
+        "~": 0,
+        " ": 0,
+        "!": 15,
+        "-": 0
+      },
+      "sha256": "ef17080c589db7882a1ccd1d84521cdc72be04e615b73ee027029f925eb594c8"
+    },
+    {
+      "plan": "conductor/tracks/track_11_causal_health_economics_20261218/plan.md",
+      "phases": 11,
+      "tasks": 51,
+      "counts": {
+        "x": 39,
+        "~": 0,
+        " ": 0,
+        "!": 12,
+        "-": 0
+      },
+      "sha256": "82c533748554bb92bf7eb0c13ed7d05f2f3157f3e9f926f8ca9cac4db0429368"
+    },
+    {
+      "plan": "conductor/tracks/track_12_disaster_resilience_20261218/plan.md",
+      "phases": 9,
+      "tasks": 49,
+      "counts": {
+        "x": 35,
+        "~": 0,
+        " ": 0,
+        "!": 14,
+        "-": 0
+      },
+      "sha256": "e162100f7e92ba338bedd484490cf975729104a435e6f193b27bcb267fbf860a"
+    },
+    {
+      "plan": "conductor/tracks/track_13_empirical_calibration_20261218/plan.md",
+      "phases": 9,
+      "tasks": 45,
+      "counts": {
+        "x": 33,
+        "~": 0,
+        " ": 0,
+        "!": 12,
+        "-": 0
+      },
+      "sha256": "0b07b78563dbd3c5528fab9f0a1d168d8d8bc780f0b4bbaf915021eb2ff2c784"
+    },
+    {
+      "plan": "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+      "phases": 19,
+      "tasks": 108,
+      "counts": {
+        "x": 93,
+        "~": 9,
+        " ": 1,
+        "!": 5,
+        "-": 0
+      },
+      "sha256": "9735d220a2c5395077be68f594c2cd69993e87d62470abb5a63a96b1592c9c99"
+    },
+    {
+      "plan": "conductor/tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md",
+      "phases": 3,
+      "tasks": 9,
+      "counts": {
+        "x": 9,
+        "~": 0,
+        " ": 0,
+        "!": 0,
+        "-": 0
+      },
+      "sha256": "9ce464f111855c2aadaaf6b649a49e5053098a8d76e757bea457e38dd098bb87"
+    },
+    {
+      "plan": "conductor/tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md",
+      "phases": 4,
+      "tasks": 11,
+      "counts": {
+        "x": 11,
+        "~": 0,
+        " ": 0,
+        "!": 0,
+        "-": 0
+      },
+      "sha256": "f0e9b4dfe055d59bc45f6a8e7435bfb25ff4d7638b78a20480168e0c81d960ed"
+    },
+    {
+      "plan": "conductor/tracks/track_18_visualisation_and_atlas_20261222/plan.md",
+      "phases": 2,
+      "tasks": 6,
+      "counts": {
+        "x": 6,
+        "~": 0,
+        " ": 0,
+        "!": 0,
+        "-": 0
+      },
+      "sha256": "67dcbcbb967c01ef38f80634cd0137c9e848658e788c2584da8228d75a4b685e"
+    },
+    {
+      "plan": "conductor/tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md",
+      "phases": 3,
+      "tasks": 6,
+      "counts": {
+        "x": 6,
+        "~": 0,
+        " ": 0,
+        "!": 0,
+        "-": 0
+      },
+      "sha256": "e647cb1c2a2ecb39f80c48547cef04e2da6acb86f88cf694b182e47dc20dce64"
+    },
+    {
+      "plan": "conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
+      "phases": 4,
+      "tasks": 58,
+      "counts": {
+        "x": 47,
+        "~": 8,
+        " ": 2,
+        "!": 1,
+        "-": 0
+      },
+      "sha256": "28811477b5ccb84e00e5bb74bd9ac492099f15c8ad244422a0f82a02d46260dc"
+    },
+    {
+      "plan": "conductor/tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
+      "phases": 4,
+      "tasks": 29,
+      "counts": {
+        "x": 18,
+        "~": 5,
+        " ": 3,
+        "!": 3,
+        "-": 0
+      },
+      "sha256": "84a1416346844ace155b5fbea448e747ceb9478a1bba1bbbcc55f66fcb4527c5"
+    },
+    {
+      "plan": "conductor/tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
+      "phases": 4,
+      "tasks": 41,
+      "counts": {
+        "x": 21,
+        "~": 4,
+        " ": 1,
+        "!": 15,
+        "-": 0
+      },
+      "sha256": "1001e58e87d889e1f4a2d0d86da78c03f06f56f33b2551423896d6f45eff08f5"
+    },
+    {
+      "plan": "conductor/tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
+      "phases": 4,
+      "tasks": 21,
+      "counts": {
+        "x": 17,
+        "~": 0,
+        " ": 3,
+        "!": 1,
+        "-": 0
+      },
+      "sha256": "7feea988627b9d8984b925d72255c3352bac853bffc140b48cae25885cdf2484"
+    },
+    {
+      "plan": "conductor/tracks/track_25_research_execution_and_manuscripts_20261223/plan.md",
+      "phases": 4,
+      "tasks": 15,
+      "counts": {
+        "x": 11,
+        "~": 0,
+        " ": 3,
+        "!": 1,
+        "-": 0
+      },
+      "sha256": "fd9d58d9da5bf655fd9413c1ba04266650f7ec6bd107e943f88b6861e6d4d2b4"
+    },
+    {
+      "plan": "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
+      "phases": 3,
+      "tasks": 6,
+      "counts": {
+        "x": 6,
+        "~": 0,
+        " ": 0,
+        "!": 0,
+        "-": 0
+      },
+      "sha256": "0d53aeb2bfa87b6df13efbe63b480354df93e856f2f431a58389f0bb7e8a5dd9"
+    }
+  ],
+  "track20": {
+    "plan": "conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
+    "phases": 4,
+    "tasks": 58,
+    "counts": {
+      "x": 47,
+      "~": 8,
+      " ": 2,
+      "!": 1,
+      "-": 0
+    },
+    "sha256": "28811477b5ccb84e00e5bb74bd9ac492099f15c8ad244422a0f82a02d46260dc"
+  },
+  "other_registered_plans_unchanged": true,
+  "current_phase": "TRACK-20-PR-3 and PR-4 StageA receiving; StageB remains held.",
+  "verification": {
+    "exact_prior_head_continuation": "e756d88 tested at clean mergec20cdfc;97/97 checks pass,96 indexed artifacts verified.",
+    "current_working_continuation": "Pending the final coherent successor verification.",
+    "full_track20_complete": false,
+    "prior_full_baseline_failures_preserved": true
+  },
+  "blockers": [
+    "Central producer must receive exact Track20 privacy identities and return an adopted immutable revision; latest consolidated candidate has no matching outstanding Track20 admission.",
+    "Kairos555 requires trusted coverage at received86c2 main, source-identical synchronization and successful current enforced checks.",
+    "MARS271 native qualification and panel pass, but requested protected receiving lacks an enforced-rule readback; owner/operational disposition pending.",
+    "Remaining production provisioning, application-boundary replay and rollback follow accepted StageA; distinct local fitting/interval/allocation policies remain."
+  ],
+  "uncommitted_changes": "Only owning Track20 records, explicitly assigned shared register entries and additive bounded verification receipts in this isolated receiving branch.",
+  "source_and_scientific_boundaries": {
+    "new_empirical_datasets": false,
+    "new_production_implementations_retired": [],
+    "scientific_acceptance": false,
+    "publication_authorised": false
+  },
+  "next_action": "Receive verified upstream changes through applicable gates; then complete current downstream protected receiving and the separately gated application migration."
+}

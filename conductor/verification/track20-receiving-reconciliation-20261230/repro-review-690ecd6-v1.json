@@ -1,0 +1,873 @@
+{
+  "schema_version": 1,
+  "review_id": "track20-kairos-independent-native-reproducibility-690ecd6-v1",
+  "reviewer": "/root/manski_repro_review",
+  "review_role": "Independent native execution, reproducibility and typed-value contract reviewer",
+  "independence": {
+    "candidate_author": false,
+    "source_files_written": false,
+    "shared_digital_equity_paths_written": false,
+    "remote_mutations": false,
+    "ci_dispatched": false,
+    "registry_or_admission_changes": false,
+    "new_agents_spawned": false
+  },
+  "user_facing_date": "2026-12-30",
+  "user_timezone": "Australia/Brisbane",
+  "review_disposition": "PASS_BOUNDED_NATIVE_REPRODUCIBILITY_WITH_EXACT_HEAD_RECEIVING_HELD",
+  "bounded_functional_review_passed": true,
+  "repository": {
+    "full_name": "edithatogo/kairos",
+    "repository_id": 1229600990,
+    "baseline_main": "a022f0be7380025b53a5f35933aa944ebfd11a76"
+  },
+  "frozen_prs": [
+    {
+      "number": 554,
+      "url": "https://github.com/edithatogo/kairos/pull/554",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+      "base_sha": "a022f0be7380025b53a5f35933aa944ebfd11a76",
+      "merge_commit_sha": "5dfe9b096f36b6b55c9eafab420e2ace8d540a32"
+    },
+    {
+      "number": 555,
+      "url": "https://github.com/edithatogo/kairos/pull/555",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+      "base_sha": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+      "merge_commit_sha": "eaf2238244a6ee46428820d3636246e60e12405e"
+    }
+  ],
+  "frozen_trees": {
+    "pr554": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+    "pr555": "d003b84e22dc78c447cdc7f94911921092a9eae0"
+  },
+  "scope": [
+    "Exact source and metadata-only successor proof for PR554 and PR555",
+    "Original actually executed native evidence and current declared-runtime artifact authentication",
+    "Authoritative native EventId versus opaque cancellation handle; no inferred event IDs",
+    "Copied Arrow event log logical values, physical schema distinction, snapshot lifetime and run-scoped identities",
+    "Bounded functional correctness only; no exploit reproduction or unrequested broad qualification replay"
+  ],
+  "policies_read": [
+    "AGENTS.md",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "docs/adr/0029-native-event-identity-and-python-log.md",
+    "conductor/tracks/108-scientific-ecosystem-alignment/handoff.md",
+    "conductor/tracks/108-scientific-ecosystem-alignment/plan.md"
+  ],
+  "source_forward": {
+    "pr554": {
+      "origin_revision": "f26c676686ee2154314856bbe148f7036af0543a",
+      "origin_tree": "b3c91e652552b572bf0fd94fa4655c74e7cabe7e",
+      "final_revision": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+      "final_tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+      "metadata_only_successor_paths": [
+        "CHANGELOG.md",
+        "conductor/tracks/108-scientific-ecosystem-alignment/digitalequity-stateful-scheduler-20261230-v2.json"
+      ],
+      "byte_identical_files": [
+        {
+          "path": "crates/kairo-ecs-des/tests/stateful_trajectory_contract.rs",
+          "sha256": "de6b58fcb8cb709b667c228d6da105571f74e08be838ed1c68c82d9b0a7ddd65",
+          "git_blob": "d2b111db915ae6e8a97f4e6bd3a7db3536df970d",
+          "bytes": 8993
+        },
+        {
+          "path": "bindings/python/native_tests/test_stateful_scheduler.py",
+          "sha256": "b97621971cc949bb69ca7ec74a3808c8ecbac44d1a6fbb912bea368d24a780b1",
+          "git_blob": "0692f48bab591cd6d5ea903d7469cde8605dbbc6",
+          "bytes": 6811
+        }
+      ]
+    },
+    "pr555": {
+      "origin_revision": "3bf9451875708eacf3dbbe9ad6171f0ea573fb09",
+      "origin_tree": "fc9ff62c91d48de5f776762e6b108999b399f033",
+      "final_revision": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+      "final_tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+      "metadata_only_successor_paths": [
+        "CHANGELOG.md",
+        "conductor/tracks/108-scientific-ecosystem-alignment/digitalequity-native-event-binding-20261230-v2.json",
+        "conductor/tracks/108-scientific-ecosystem-alignment/digitalequity-stateful-scheduler-20261230-v2.json",
+        "conductor/tracks/108-scientific-ecosystem-alignment/handoff.md"
+      ],
+      "byte_identical_files": [
+        {
+          "path": "crates/kairo-ecs-ffi/src/lib.rs",
+          "sha256": "c23f8093e3fef05864dc0e6013189f730eaa297b5ca16c227f5a2ca2ad8fd901",
+          "git_blob": "88228a5f4b26adecd5d309a20454939046245012",
+          "bytes": 63972
+        },
+        {
+          "path": "crates/kairo-ecs-ffi/tests/event_identity_v1.rs",
+          "sha256": "ab9b0415360f803a0876368a2672b7593ac5248296458e0203febc1069eea219",
+          "git_blob": "54593854f7e5e562d84c73ede9ae99bdd6426760",
+          "bytes": 5094
+        },
+        {
+          "path": "include/kairo_ecs.h",
+          "sha256": "04ccab20075a69445546f9b4cac6cf4af1ee38a4711568a97138a18ae12fb843",
+          "git_blob": "5078bea1f8083d2f3111c175c74ddefa435daeb5",
+          "bytes": 3768
+        },
+        {
+          "path": "bindings/python/kairo_ecs/_native.py",
+          "sha256": "d3dc41faebd083134584d3dd8c7b13012eafe39a9394d4e04623166dcb205438",
+          "git_blob": "3e65df33ec77c3ae1f375a9cf2460c0d3c366d0f",
+          "bytes": 15130
+        },
+        {
+          "path": "bindings/python/native_tests/test_event_log_identity.py",
+          "sha256": "bcfacc935c4c8c093fc21d89688736bb36d0155ab30180950ab3ec42c4b96b06",
+          "git_blob": "7c81cfa4081e09b3c3fe32fc7d12e51055fbeeb2",
+          "bytes": 7245
+        },
+        {
+          "path": "bindings/python/README.md",
+          "sha256": "4bf6d0a2ed21b0dae483c9eb2c4a7159272bd3e7a92bcaa32523db57a42f17df",
+          "git_blob": "72c7f689a75acb244a039aebed4d3fa3e75bf3f2",
+          "bytes": 6587
+        },
+        {
+          "path": "docs/adr/0029-native-event-identity-and-python-log.md",
+          "sha256": "71c13c11373ea14fbf6a32890cd07db97e4ee8e1a65fe6d6ba5d4256f212da9c",
+          "git_blob": "c0555796922f8715d41e1723a7872d9142d64190",
+          "bytes": 4587
+        }
+      ]
+    }
+  },
+  "source_forward_conclusion": "Remote-authenticated commit ancestry and source blob identities establish exact implementation equivalence across metadata-only successors. Original test identities remain historical and are not relabelled as current-head full-gate success.",
+  "original_pr554_native": {
+    "actual_checkout": "af5620f724420ec1198000545672c7c80c138aff",
+    "tree": "b3c91e652552b572bf0fd94fa4655c74e7cabe7e",
+    "rust_tests_passed": 1180,
+    "rust_tests_skipped": 9,
+    "new_stateful_rust_tests_verified": 4,
+    "python_tests_passed": 10,
+    "rust_log_sha256": "afaf41143cd5eef011cb7445afc0448f7dffcdf97faee00e70ed596df8f52842",
+    "native_library_sha256": "60431499bd3da19f28a672db907c81135799418bd2ebe3312ccb303832cb463b"
+  },
+  "current_pr554_native_python": {
+    "actual_checkout": "5dfe9b096f36b6b55c9eafab420e2ace8d540a32",
+    "tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+    "python_tests_passed": 10,
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "library_sha256": "60431499bd3da19f28a672db907c81135799418bd2ebe3312ccb303832cb463b",
+    "original_and_current_cargo_artifact_messages_equal_after_sorting_only": true,
+    "cargo_message_count": 40,
+    "original_cargo_log_sha256": "ed4bada7caca297f8e3af3b608be866c1be8ec92536f8f680a8f09bdedae868c",
+    "current_cargo_log_sha256": "1b637af12fdc751232ab5512fd904d332fb723a657e2ff3f522c0953a72ead1d",
+    "artifact_id": 18255286667,
+    "run_id": 52782226548,
+    "job_id": 163376194690
+  },
+  "current_pr555_native_python": {
+    "run_id": 52782634335,
+    "job_id": 163379837077,
+    "conclusion": "success",
+    "artifact_id": 18254244937,
+    "archive": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr555-python-native-690ecd6.zip",
+      "sha256": "492fbe96ef63caaed7ed99f8be8657d72a18f77ec249a9073de034d9113535bb",
+      "bytes": 3664
+    },
+    "actual_checkout": "eaf2238244a6ee46428820d3636246e60e12405e",
+    "tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "python": "3.15.2",
+    "native_library_sha256": "263d341f4cbad07aa030277d4ef9a32ac24cdd63a660459beb9431ab15b5b2b3",
+    "native_tests_passed": 13,
+    "identity_tests_passed": 3,
+    "stateful_tests_passed": 4,
+    "artifact_members": {
+      "ffi-artifact.json": {
+        "sha256": "11433bf6d9dc6d8dac61c1a942756b45bd975525391230f0c760b23c840ddca3",
+        "bytes": 530
+      },
+      "ffi-build.jsonl": {
+        "sha256": "ef1b79115261b0ad00cda230aed54a6cb6edc13dd49aff1312e23895351440f0",
+        "bytes": 26650
+      },
+      "python-native-tests.log": {
+        "sha256": "fd0df937db6b102c1009b08bd8764b19b899982d55a98184d35b096ca3851b06",
+        "bytes": 2252
+      }
+    },
+    "execution_log": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr555-python-job163379837077.log",
+      "sha256": "e601aa533c8a40d55b0c0b376a632fb91030a4a366759edd68e96f02a3722446",
+      "bytes": 53185
+    },
+    "receipt_evidence_kind": "build-only identity combined with separately verified actual passing native execution log"
+  },
+  "current_pr555_installed_linux": {
+    "run_id": 52782634403,
+    "job_id": 163375170673,
+    "artifact_id": 18254706031,
+    "conclusion": "success",
+    "archive": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr555-linux-native-beta-690ecd6.zip",
+      "sha256": "7f03647eff50d110339325b49cf1b95abc5a6a0ac878d7df02266a7717f704f0",
+      "bytes": 1104512
+    },
+    "actual_checkout": "eaf2238244a6ee46428820d3636246e60e12405e",
+    "tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+    "profile": "native-core-v1",
+    "rustc": "1.99.1",
+    "python": "3.15.2",
+    "library_sha256": "e24789377dd45b55c3211c40f7943b09c7ef9d1b72241cfe20a8350fb9e56267",
+    "wheel_sha256": "c52c4a78ac904fb89d000cb9bf93d538dd893cb8033d68de3ef16d3f3cc36c6f",
+    "wheel_python_source_files_verified": 8,
+    "sdk_rust_source_files_verified": 300,
+    "header_verified": true,
+    "archive_checksums_and_wheel_record_verified": true,
+    "limitation": "Installed-beta baseline receipt does not by itself establish execution of the three new identity tests; separate hosted binding and independent artifact execution establish them."
+  },
+  "distinct_runtime_identities": {
+    "original_pr555_author_diagnostic": "Direct Rust 1.99.0, CPython 3.15.2, PyArrow 27.0.0; retained diagnostics, not declared locked-Cargo qualification",
+    "current_hosted_python": "Rust 1.99.1 / Python 3.15.2, native library SHA256 263d341f4cbad07aa030277d4ef9a32ac24cdd63a660459beb9431ab15b5b2b3",
+    "current_hosted_installed_beta": "Rust 1.99.1 / Python 3.15.2, native library SHA256 e24789377dd45b55c3211c40f7943b09c7ef9d1b72241cfe20a8350fb9e56267",
+    "independent_artifact_execution": {
+      "executable": "/workspace/scratch/743d1e6bd057/kairos-event-identity/.venv/bin/python",
+      "prefix": "/workspace/scratch/743d1e6bd057/kairos-event-identity/.venv",
+      "python": "3.15.2",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "wheel": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-native-690ecd6-v2/kairo_ecs-0.1.0-py3-none-any.whl",
+      "wheel_sha256": "c52c4a78ac904fb89d000cb9bf93d538dd893cb8033d68de3ef16d3f3cc36c6f",
+      "wheel_import": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-native-690ecd6-v2/kairo_ecs-0.1.0-py3-none-any.whl/kairo_ecs/__init__.py",
+      "new_pip_install_performed": false,
+      "library": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-native-690ecd6-v2/libkairo_ecs_ffi.so",
+      "library_sha256": "e24789377dd45b55c3211c40f7943b09c7ef9d1b72241cfe20a8350fb9e56267",
+      "library_build_rustc": "1.99.1 (58cf8f9c3 2026-10-13), authenticated hosted receipt",
+      "readonly_dependency_site": "/workspace/scratch/743d1e6bd057/digitalequity/.venv/lib/python3.15/site-packages",
+      "pyarrow": {
+        "version": "27.0.0",
+        "path": "/workspace/scratch/743d1e6bd057/digitalequity/.venv/lib/python3.15/site-packages/pyarrow/__init__.py"
+      },
+      "polars": {
+        "version": "2.2.0",
+        "path": "/workspace/scratch/743d1e6bd057/digitalequity/.venv/lib/python3.15/site-packages/polars/__init__.py"
+      }
+    },
+    "cross_lane_binary_reproducibility_claimed": false,
+    "binary_limit": "Both current library identities are retained separately. Shared source-tree identity and functional agreement do not imply byte-identical builds across lanes."
+  },
+  "independent_native_probe": {
+    "receipt": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-native-probe-690ecd6-v1.json",
+      "sha256": "a5ddff5ff8b8d0abd347d6ac2bf8fcbc43c8a0f820b3531a68bba208f2555bb3",
+      "bytes": 5342
+    },
+    "script": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-native-probe-690ecd6-v1.py",
+      "sha256": "68383848772b151e00fc0e3e86e3057952fbc912a15a6a3bb86c36c94281dd70",
+      "bytes": 14308
+    },
+    "exit_code": 0,
+    "frozen_tests": {
+      "count": 3,
+      "passed": true,
+      "skipped": 0,
+      "path": "/workspace/scratch/743d1e6bd057/kairos-event-identity/bindings/python/native_tests/test_event_log_identity.py",
+      "sha256": "bcfacc935c4c8c093fc21d89688736bb36d0155ab30180950ab3ec42c4b96b06",
+      "log": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-native-identity-tests-690ecd6-v1.log",
+      "log_sha256": "d149f4f8853e5cf758e0371029854e6287e268ba8f57ae400f69e99ee9044331"
+    },
+    "abi": {
+      "version": 1,
+      "identified_layout": {
+        "size": 24,
+        "offsets": {
+          "event_handle": 0,
+          "event_id_index": 8,
+          "event_id_gen": 16,
+          "status": 20
+        }
+      },
+      "optional_symbol_executed": true
+    },
+    "fixture": {
+      "scheduled_before_reset": 5,
+      "dispatched": 4,
+      "cancelled": 1,
+      "submission_labels": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "native_record_labels": [
+        "c",
+        "b",
+        "e",
+        "a",
+        "d"
+      ],
+      "native_record_ticks": [
+        30,
+        4,
+        12,
+        12,
+        12
+      ],
+      "native_record_priorities": [
+        1,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "native_record_sequences": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "identity_join": "Only native returned EventId; caller-owned run namespace",
+      "zero_and_partial_budgets_verified": true,
+      "late_equal_time_priority_and_tie_order_verified": true,
+      "cancelled_and_dispatched_rows_distinct": true,
+      "snapshot_survives_continue_reset_close": true,
+      "reset_can_reuse_event_id_but_not_opaque_handle": true,
+      "old_handle_normal_cancel_returns_false_after_reset": true,
+      "caller_payload_deepcopy_and_missingness_protected_hold_retained": true,
+      "payload_metadata_transmitted_by_native_provider": false,
+      "payload_metadata_scope": "Caller-side synthetic metadata only, never inferred from native log"
+    },
+    "arrow": {
+      "native_strings": "LargeUtf8",
+      "dto_strings": "Utf8",
+      "distinct_physical_schemas_verified": true,
+      "logical_rows_equal": true,
+      "nullable_entities_and_payload_refs_preserved": true,
+      "c_data_ownership_transferred_normally": true,
+      "packets": [
+        {
+          "profile": "native-largeutf8",
+          "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-native-largeutf8-690ecd6-v1.arrow",
+          "sha256": "dd8528dacb90d8de4edd96713d4c7a9616ea6f6a09efce1f0c1967799b60ab2d",
+          "bytes": 2432,
+          "independent_decoder": "Polars 2.2.0",
+          "rows": 5,
+          "columns": 14,
+          "all_values_and_nulls_equal": true
+        },
+        {
+          "profile": "dto-utf8",
+          "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-dto-utf8-690ecd6-v1.arrow",
+          "sha256": "159def1fb7b51fc1d8acefda5f2fb9695e2dcdb25b05d494623d7ad8e31d6ad4",
+          "bytes": 2312,
+          "independent_decoder": "Polars 2.2.0",
+          "rows": 5,
+          "columns": 14,
+          "all_values_and_nulls_equal": true
+        }
+      ]
+    }
+  },
+  "semantic_findings": [
+    {
+      "id": "KAIROS-REPRO-SEM-001",
+      "result": "pass",
+      "subject": "Native identity",
+      "evidence": "The additive ABI1 function schedules through the existing checked native engine and reads the stored scheduler EventId under the engine registry lock. Python returns that ID separately from the opaque cancellation handle. Independent log joins used only returned IDs."
+    },
+    {
+      "id": "KAIROS-REPRO-SEM-002",
+      "result": "pass",
+      "subject": "Run namespace and payload policy",
+      "evidence": "Reset can reuse EventId index/generation while producing a different opaque handle. Caller-owned run namespace and pre-submission payload deepcopy remain required. The provider does not serialize protected status, scientific limitations, publication holds or arbitrary payloads."
+    },
+    {
+      "id": "KAIROS-REPRO-SEM-003",
+      "result": "pass",
+      "subject": "Stateful order and budgets",
+      "evidence": "Exact bounded fixtures preserve zero/per-call budgets, partial dispatch, later equal-time priority/tie order, pending counts and distinct cancellation rows. Log sequence records append order; cancelled future time can precede earlier dispatch time in the log."
+    },
+    {
+      "id": "KAIROS-REPRO-SEM-004",
+      "result": "pass",
+      "subject": "Physical versus logical Arrow schema",
+      "evidence": "Actual native C Data has five LargeUtf8 fields; existing DTO serializer has Utf8. Both exact 14-column schemas and identical values/nulls were verified. Two retained IPC packets were independently decoded by Polars. Different schemas and packet digests remain explicit."
+    },
+    {
+      "id": "KAIROS-REPRO-SEM-005",
+      "result": "pass",
+      "subject": "Snapshot lifetime",
+      "evidence": "Valid C Data ownership transfers to Arrow normally, and public EventLogBatch owns immutable Python values. Cancellation, partial and complete snapshots retained exact values across continuation, reset and close."
+    },
+    {
+      "id": "KAIROS-REPRO-SEM-006",
+      "result": "pass",
+      "subject": "Distinct scheduling and occupancy contracts",
+      "evidence": "Core Rust u128/backdated admission and checked Python u64 monotonic admission remain separate. Stateful Rust controls use actual sealed occupancy boundaries and half-open unpriced resource-unit ticks; they do not supply Digital Equity trigger, duration, valuation or weighted presentation policy."
+    },
+    {
+      "id": "KAIROS-REPRO-SEM-007",
+      "result": "pass",
+      "subject": "ABI compatibility",
+      "evidence": "ABI version remains1, existing methods/signatures remain, new identified struct is24 bytes with offsets0/8/16/20. Optional-symbol absence explicitly refuses identified submission. Retained original-library compatibility evidence is distinguished from current artifact execution."
+    }
+  ],
+  "receiving_findings": [
+    {
+      "id": "KAIROS-REPRO-OPS-001",
+      "severity": "blocking",
+      "status": "open",
+      "owner": "Existing operational automation workstream / receiving integrator",
+      "pr": 554,
+      "head": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+      "run_id": 52782226462,
+      "job_id": 163373766003,
+      "observed": "Installed native Linux job failed before native build/test during Rust1.99.1 toolchain recovery: clippy-preview conflict at bin/cargo-clippy, rollback, exit1.",
+      "evidence": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr554-linux-beta-job163373766003-failed.log",
+        "sha256": "d17a2c88a1fc13649654faf8246cedeeec6e18c5f8c08e773f6f21bf32e1db4a",
+        "bytes": 29223
+      },
+      "required": "Resolve through owning operational workflow and obtain ordinary passing exact reviewed revision evidence. This independent review neither waives the failed check nor edits the workflow."
+    },
+    {
+      "id": "KAIROS-REPRO-GATE-002",
+      "severity": "blocking",
+      "status": "pending_at_cutoff",
+      "observed": "Final Rust verification jobs163379036447(PR554) and163379218435(PR555) are in progress. PR555 Binding CI aggregate163386889615 was queued; all individual binding jobs passed.",
+      "required": "Terminal applicable normal gates, independent full panel, and protected receiving in order PR554 then retargeted/revalidated PR555. Retargeting or a new source revision requires exact-ref review reconciliation."
+    },
+    {
+      "id": "KAIROS-REPRO-CONSUMER-003",
+      "severity": "blocking_for_stage_b",
+      "status": "not_implemented_in_this_slice",
+      "observed": "No Digital Equity production binding or mirror retirement is part of these upstream PRs.",
+      "required": "After StageA, actual consumer dispatch using authoritative IDs, pre-submission payload snapshot/refusal atomicity, caller run namespace, versioned typed exchange metadata/holds, independent cascade and occupancy replay, acceptance and rollback evidence."
+    }
+  ],
+  "ci_cutoff": [
+    {
+      "label": "pr554-core",
+      "run_id": 52782226390,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226390",
+      "jobs": [
+        {
+          "id": 163376669490,
+          "name": "Classify Rust changes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379036394,
+          "name": "Rust 1.99.1 workspace checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379036435,
+          "name": "Rust 1.99.1 WebAssembly check",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379036447,
+          "name": "Rust 1.99.1 verification",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "label": "pr554-bindings",
+      "run_id": 52782226548,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226548",
+      "jobs": [
+        {
+          "id": 163373766601,
+          "name": "Classify binding changes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163376194432,
+          "name": "Go binding",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163376194435,
+          "name": "R binding",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163376194472,
+          "name": "Julia binding",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163376194493,
+          "name": "C# net11.0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163376194573,
+          "name": "Archive Python validation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163376194631,
+          "name": "TypeScript/Wasm binding",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163376194690,
+          "name": "Python 3.15.2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163376194739,
+          "name": "Gymnasium wrapper Python 3.15.2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163376194837,
+          "name": "C# net10.0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163380758689,
+          "name": "Binding CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "label": "pr554-beta",
+      "run_id": 52782226462,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782226462",
+      "jobs": [
+        {
+          "id": 163373766003,
+          "name": "Installed native beta (x86_64-unknown-linux-gnu)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 163373767126,
+          "name": "Installed native beta (aarch64-apple-darwin)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "label": "pr555-core",
+      "run_id": 52782634329,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782634329",
+      "jobs": [
+        {
+          "id": 163375170580,
+          "name": "Classify Rust changes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379218302,
+          "name": "Rust 1.99.1 WebAssembly check",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379218303,
+          "name": "Rust 1.99.1 workspace checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379218435,
+          "name": "Rust 1.99.1 verification",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "label": "pr555-beta",
+      "run_id": 52782634403,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782634403",
+      "jobs": [
+        {
+          "id": 163375170673,
+          "name": "Installed native beta (x86_64-unknown-linux-gnu)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163375171216,
+          "name": "Installed native beta (aarch64-apple-darwin)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "label": "pr555-arrow",
+      "run_id": 52782634212,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782634212",
+      "jobs": [
+        {
+          "id": 163375169638,
+          "name": "Arrow runtime (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163375170243,
+          "name": "Arrow runtime (windows-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163375170298,
+          "name": "Arrow runtime (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "label": "pr555-bindings",
+      "run_id": 52782634335,
+      "url": "https://github.com/edithatogo/kairos/actions/runs/52782634335",
+      "jobs": [
+        {
+          "id": 163375169696,
+          "name": "Classify binding changes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379837056,
+          "name": "TypeScript/Wasm binding",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379837077,
+          "name": "Python 3.15.2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379837159,
+          "name": "Archive Python validation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379837183,
+          "name": "Julia binding",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379837192,
+          "name": "R binding",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379837203,
+          "name": "Go binding",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379837285,
+          "name": "Gymnasium wrapper Python 3.15.2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379837573,
+          "name": "C# net10.0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163379839423,
+          "name": "C# net11.0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 163386889615,
+          "name": "Binding CI",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "ci_cutoff_scope": "Seven named relevant workflow runs observed; this is not a complete branch protection, security, coverage or organization policy inventory. Pending states are not success.",
+  "preserved_history": {
+    "binding-red-v1.log": {
+      "sha256": "037569b9525faa01be8859bbcb31f2aec8627c89d3eb9292518e009646394262",
+      "bytes": 10296
+    },
+    "binding-python-diagnostic-v1.json": {
+      "sha256": "715d969b5ff06640806ae8382ff5668a213dda4ce6ab7fb2e3a64d53d21f3732",
+      "bytes": 725
+    },
+    "binding-python-diagnostic-v1.log": {
+      "sha256": "e4330b923d058cfe9d19489d4467d2465081ca15dc99c4bc443a77e9999fcf59",
+      "bytes": 12100
+    },
+    "binding-python-diagnostic-v2.json": {
+      "sha256": "fa0202662be1a4ed5068715947993e93484942b46b5815908372e34d3533ae64",
+      "bytes": 670
+    },
+    "binding-python-diagnostic-v2.log": {
+      "sha256": "4f061f3f26f3995fdac1d976bd2cbd67d2fdb613678c1936dfe63e22f8397f30",
+      "bytes": 12100
+    },
+    "binding-python-diagnostic-v3.json": {
+      "sha256": "f9957467afd831d654d4393142ebb5ceece69f1d0d73f13fc27c6e3086b4a928",
+      "bytes": 670
+    },
+    "binding-python-diagnostic-v3.log": {
+      "sha256": "fef4100a225270277759a3d627a5c0881e1d7ab2024bf0c21cbf77c17c5ee589",
+      "bytes": 671
+    },
+    "binding-python-final-source-v1.log": {
+      "sha256": "8d883001753b4a79dea54e9e9d5d12517da8488b5b1779559c193aab84bec276",
+      "bytes": 671
+    },
+    "binding-combined-python-final-v1.log": {
+      "sha256": "8bef9ead863ae1c8391e5f6aa45ea933c1dca5d24c2e1612d6edceffc22a2838",
+      "bytes": 2252
+    },
+    "binding-schema-difference-v1.json": {
+      "sha256": "56e6da553a775c84f203f1093ad382874744a4a326ac8f25ea934c2cb1cc9796",
+      "bytes": 3375
+    },
+    "binding-rust-diagnostic-v1.json": {
+      "sha256": "6b2dbefe0f439886637aa5f89d158bc3b6c642e7665a8384d9bfcac941c46d15",
+      "bytes": 2025
+    },
+    "binding-legacy-compatibility-v1.log": {
+      "sha256": "81491f0269da28bfbe89bfa72bbfcf45474cb67e5b86b37182baa67a75de7a75",
+      "bytes": 137
+    },
+    "operational-dependency-handoff-v1.json": {
+      "sha256": "3a61868e8d6fc595ba4c0c3f60a06a7798bea535fb49ba4b09e11f0ec378b2b8",
+      "bytes": 9654
+    },
+    "operational-dependency-handoff-v2.json": {
+      "sha256": "e88b6149e1b50daaf59d2df944349a51619d04f959fad2a4f4839e1bbe3e4109",
+      "bytes": 1759
+    },
+    "repro-pr554-linux-beta-job163373766003-failed.log": {
+      "sha256": "d17a2c88a1fc13649654faf8246cedeeec6e18c5f8c08e773f6f21bf32e1db4a",
+      "bytes": 29223
+    }
+  },
+  "retained_failure_correction": {
+    "candidate_history": "Initial missing identity API failure and native LargeUtf8/DTO Utf8 mismatch failures remain intact. Final correction checks exact native LargeUtf8 schema and copies logical values; no tolerance or schema fingerprint equivalence is claimed.",
+    "reviewer_probe": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-source-artifact-proof-690ecd6-attempt1-failure.json",
+      "sha256": "8f3959d597795e4cb29744f7ab350ace23feb2bd1259b995282de4e52b9ab696",
+      "bytes": 1033
+    },
+    "reviewer_correction": "The first evidence probe incorrectly demanded raw Cargo JSON line ordering equality. V2 verified the exact40 messages as a multiset and retained both original raw log hashes; native library SHA was equal. No candidate source or admission rule changed."
+  },
+  "capability_statuses": [
+    {
+      "capability": "Stateful scheduler and occupancy upstream controls(PR554)",
+      "status": "Implemented but not qualified",
+      "scope": "Bounded source/native reviewer acceptance passes; exact final Linux beta failure and pending normal gates prevent full qualification/receipt."
+    },
+    {
+      "capability": "Native event identity and copied Arrow log binding(PR555)",
+      "status": "Implemented but not qualified",
+      "scope": "Current native binding, installed beta and independent exact artifact probe pass; final normal gates, prerequisite PR554 receipt, panel and protected receiving remain."
+    },
+    {
+      "capability": "Digital Equity production scheduler/cascade cutover",
+      "status": "Blocked",
+      "scope": "Requires received qualified upstream revision and genuine consumer integration evidence; no production implementation retired."
+    }
+  ],
+  "acceptance_and_rollback": {
+    "review_acceptance": "Only frozen source trees and enumerated bounded functional/artifact checks accepted by this reviewer.",
+    "historical_controls": "Existing603 schedule and3840 clock qualification not repeated or overwritten.",
+    "production_routing_changed": false,
+    "production_implementations_retired": [],
+    "rollback": "Existing production route and independent historical controls remain available; this read-only review creates no production rollback action. Eventual StageB rollback evidence belongs to the receiving integrator."
+  },
+  "protected_received": false,
+  "stage_a_complete": false,
+  "stage_b_allowed": false,
+  "publication_or_empirical_authority": false,
+  "limits": [
+    "No all-platform independent execution: Linux actual artifact was replayed; Mac and cross-platform Arrow statuses were observed only.",
+    "Repository Python3.15.2 used exact authenticated wheel ZIP import with explicit readonly PyArrow27/Polars2.2 dependency site; not a fresh local pip installation.",
+    "No numerical tolerance, IDs inferred from handles, host scheduler fallback or hidden status promotion was introduced.",
+    "Full pending Rust verification is not replaced by original1180/9 evidence or the new bounded replay.",
+    "Both candidate worktrees remained clean with exact reviewed heads/trees; only reviewer evidence outside Git was written."
+  ],
+  "evidence": {
+    "handoff-v1.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/handoff-v1.json",
+      "sha256": "25ffd1284dc56d74f5ffb113067c6fbd73a1c3e8b14c5cda779a35a4d64a24d8",
+      "bytes": 6650
+    },
+    "source-forward-proof-v1.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/source-forward-proof-v1.json",
+      "sha256": "a6782ed75269838bd2ec6f70bfe3673a37e2c68d00d1bd2414f0bbae5fbce7f9",
+      "bytes": 5048
+    },
+    "repro-remote-690ecd6-v1.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-remote-690ecd6-v1.json",
+      "sha256": "cdb235ab2c3731e88485f08444491f78b1f3b3743f85b8b4920bb68bbfa10d3c",
+      "bytes": 1470471
+    },
+    "repro-source-artifact-proof-690ecd6-v2.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-source-artifact-proof-690ecd6-v2.json",
+      "sha256": "3c46b8e613346cdb2ea4dea4603dc08d350ee9d140a90047d8c7c74cd60f7fde",
+      "bytes": 14561
+    },
+    "repro-source-artifact-proof-690ecd6-v2.py": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-source-artifact-proof-690ecd6-v2.py",
+      "sha256": "c79b4726483afd81f55f929614abea71a610d51df9f6b6940e28d16cd88f30fa",
+      "bytes": 12988
+    },
+    "repro-final-ci-cutoff-690ecd6-v1.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-final-ci-cutoff-690ecd6-v1.json",
+      "sha256": "1aa61276eab1bf9b1c32f24f771757eef27171211a4945893c478c873a89c055",
+      "bytes": 31735
+    },
+    "repro-pr555-linux-beta-job163375170673.log": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr555-linux-beta-job163375170673.log",
+      "sha256": "8a98a6bbea669774640a98f6c59af84ba9411325951d8afc7cc44ab51ef0ccb9",
+      "bytes": 52065
+    }
+  }
+}

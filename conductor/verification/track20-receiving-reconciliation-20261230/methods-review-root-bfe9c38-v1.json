@@ -1,0 +1,71 @@
+{
+  "schema_version": "track20.mars.methods-review.v1",
+  "reviewer": "/root",
+  "role": "independent numerical methods and public contract review",
+  "authored_candidate": false,
+  "repository": "edithatogo/mars",
+  "pull_request": 271,
+  "candidate_revision": "bfe9c388d8d73067e19bcba899926385c56f49c0",
+  "candidate_tree": "432188fa3ccfda65651631a42fb1467294a0d46b",
+  "base_revision": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+  "disposition": "PASS_FOR_BOUNDED_RAW_FIT_BOUNDARY",
+  "material_findings": [],
+  "source_bindings": {
+    ".github/workflows/bindings-ci.yml": "9a47e6f9d47686afb65c80a68a3edcfdc1bbb9b71c57e7748d7b4a03fbaccdc1",
+    "SESSION_LOGS.md": "b89d116a4df8ce130559a6919d547d35d1eef292e279eaef1e0893e3949741f8",
+    "conductor/tracks/rust_training_core_migration_after_bindings_20260428/native-fit-contract-20261230.json": "3290fbcbadf3aa0b8d6ecd9d33b45ab11b0eb91ba9a001e2fb1e0c1c28beb1be",
+    "conductor/tracks/rust_training_core_migration_after_bindings_20260428/plan.md": "5807324faf4f9e2a38081aa7b254f0a7b8f472a911a4b10b5f2bde8762c1b3ea",
+    "rust-runtime/src/training.rs": "0a47d611beded5fae55f44f1bc6d008f13eb02a43c8c208103f4bd17856a4340",
+    "rust-runtime/tests/training_contract_tests.rs": "c37565f8c7e6876852b67ca2bf4ec54324f9ff9aedc801af5a682b1ce1773217",
+    "tests/fixtures/training_native_contract_v1.json": "3d738a8a4810219789a9fe74268913d51d573a694794ed356d1354a6591bf8b6",
+    "tests/test_native_training_contract.py": "48240a5b189548495b8afa7f4b65abd91ff785ad85fbb6819bf1278326f96bad",
+    "pymars/earth.py": "485f94820f4db8b053ebc2974e3329477d203a09e2f4f4dcda9e1b08daa7450e",
+    "pymars/runtime.py": "d958fc5403d9d6d16b5a86d7a8aeb79e57c7a7c1cf7fe43d944fcf9b74521ecb",
+    "pymars_runtime/__init__.py": "26c1b6c4178c9ce465e774d621f82f37f49edaa8f513387275baba4d72b1afba",
+    "rust-runtime/src/python.rs": "aa48812d106ec6e27486aab5f65f1d95cdb64213e3f9dffb37687246c2719117",
+    "rust-runtime/Cargo.lock": "e51df0ffc5f3432c653ccfcb1954d08bbb37a9e3ffa258f76f5497e1859fc4dc",
+    "uv.lock": "4c6d1845107564c13414cf78b509cd499e414ba3acd42982c23ff4cbb9beeedc"
+  },
+  "assessment": [
+    "Fitted input dimensionality is a property of the training rows. Selected basis support cannot substitute for that width: a constant fit or an unused trailing feature still consumes the complete input row. The correction retains the width after selection and validates the emitted version1.0 ModelSpec.",
+    "Finite nonnegative weights are checked before least-squares numerical work, including intercept-only calls. The existing Python estimator already imposes the same individual-weight domain; existing all-zero and weight-shape refusal paths remain. No candidate-selection, pruning, GCV or coefficient formula is modified.",
+    "The new native controls contain genuine fit, validate and predict subprocess calls with retained return codes and output hashes. Analytic rational functions and an exact two-variable weighted regression solve provide independent numerical targets; disjoint holdout rows are explicitly counted.",
+    "The fixture tolerance1e-10 absolute/1e-12 relative is bounded floating solver evidence. It is not used to reconcile the much larger known differences between raw Rust and Digital Equity fitting methods.",
+    "The existing hosted Python binding job supplies the actual native CLI and now includes the new explicit test inventory and always-uploaded audit artifact. A successful unrelated test job or an absent native binary cannot establish native qualification.",
+    "The compiled Earth.fit support flag remains false. No Digital Equity consumer or provider pin changes, and no local fitter is retired."
+  ],
+  "independent_execution": {
+    "receipt_path": "root-methods-probe-v1/receipt.json",
+    "receipt_sha256": "ab91e87fb742ff61010f45849883f10435ec97396344b22e4be71cf9ea8295d5",
+    "provider_binary_sha256": "e91cca34e3307a1500a9c06066c40c208ad63481b601766d6cb89b5844fb9c43",
+    "driver_python": "3.15.1",
+    "public_native_calls": 9,
+    "successful_fit_calls": 2,
+    "refused_fit_calls": 2,
+    "successful_validate_calls": 2,
+    "successful_prediction_calls": 2,
+    "refused_prediction_calls": 1,
+    "independent_held_out_predictions": 5,
+    "max_absolute_error": 0.0,
+    "oracle": "Independent exact weighted centered moments and constant rational expectations, without importing author test helpers.",
+    "native_artifact_rebuilt_by_reviewer": false,
+    "hosted_profile_acceptance_claim": false
+  },
+  "legitimate_different_contracts": [
+    "Digital Equity uses quantile-based paired hinges and ridge regularization; raw Rust uses its current single-term/GCV candidate and pruning policy. Neither is a general substitute for the other.",
+    "Raw minspan/threshold are currently serialized without controlling selection/stopping, and allow_linear=false disables continuous hinge generation. These pre-existing limitations remain explicit and are outside the qualified finite numeric control domain.",
+    "Categorical and missing-data training, general statistical equivalence and empirical model validity remain unqualified."
+  ],
+  "remaining_receiving_evidence": [
+    "Independent reproducibility and governance reviews at this exact candidate.",
+    "Completed applicable hosted tests, including native fit call artifact and actual tested source/binary identity.",
+    "Ordinary upstream PR receiving and exact main revision; separate downstream application/provisioning and rollback evidence before any production replacement."
+  ],
+  "stage_a_complete": false,
+  "stage_b_complete": false,
+  "production_implementations_retired": [],
+  "new_empirical_data": false,
+  "scientific_admission": false,
+  "publication_authorized": false,
+  "source_modified_by_reviewer": false
+}

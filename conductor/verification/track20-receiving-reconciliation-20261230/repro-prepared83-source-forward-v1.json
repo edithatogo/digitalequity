@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "reviewer": "/root/manski_repro_review",
+  "scope": "Independent authentication of the unreferenced synchronization merge and complete source-tree equivalence",
+  "disposition": "PASS_PREPARED_SOURCE_IDENTICAL_MERGE__PUBLICATION_AND_EXACT_NATIVE_GATES_PENDING",
+  "repository": "edithatogo/kairos",
+  "pr": 555,
+  "prepared_remote_commit": "83cef034ca43ec69195c5ff351caa5dd13598c63",
+  "prepared_commit_signed": false,
+  "prepared_commit_signature_reason": "unsigned",
+  "ordered_parents": [
+    "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+    "86c2fe680c32aa85fa53e6a5de344519d3258ddc"
+  ],
+  "tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+  "exactly_equals_reviewed_child_tree": true,
+  "reviewed_prerequisite": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+  "received_prerequisite": "86c2fe680c32aa85fa53e6a5de344519d3258ddc",
+  "prerequisite_whole_tree_equality": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+  "reviewed_prerequisite_is_direct_parent_of_child": true,
+  "authenticated_compare": {
+    "child_ancestry_status": "ahead",
+    "child_ancestry_merge_base": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+    "prepared_merge_base": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+    "prepared_file_changes": []
+  },
+  "resolution_assessment": "The received prerequisite is an exact whole-tree copy of the child original prerequisite, which is already a direct parent of the child. Keeping the complete child tree while recording the actual received main parent cannot drop a differing upstream file, mode or blob. The authenticated prepared object does exactly that. No runtime, test, ABI, Arrow schema, dependency, workflow or coverage-admission policy bytes change.",
+  "root_proof": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/received-base-equivalence-86c2fe6-v1.json",
+    "sha256": "6786f5ef9952794c6e99ad93435fdff70a1fe0f22609ce491715bc36b6de4bd1",
+    "bytes": 1104
+  },
+  "independent_remote_snapshot": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-prepared83-remote-v1.json",
+    "sha256": "cf3c18192c211176f8038ec6b8aa55a071a9f2263105511d942140bb33207f08",
+    "bytes": 105693
+  },
+  "received_source_review": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-received-86c2fe6-v1.json",
+    "sha256": "deaab447cf8eadbd5808c0d70627cdf3732742c1f9471a81e54c8c2210ae6984",
+    "bytes": 2971
+  },
+  "prior_functional_native_review": {
+    "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-review-690ecd6-v1.json",
+    "sha256": "67d293a3b72a0a1723f28705bc04fa69e939f5b6a60f6e8365efd1be0b8c0668",
+    "bytes": 36072
+  },
+  "prior_native_evidence_reused_only_for_source_continuity": true,
+  "prior_native_artifacts_relabelled_as_new_build": false,
+  "pr_head_at_observation": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+  "pr_base_at_observation": "86c2fe680c32aa85fa53e6a5de344519d3258ddc",
+  "prepared_merge_published_to_pr_at_observation": false,
+  "trusted_main_coverage_at_observation": "pending run52795709278",
+  "remaining": [
+    "Complete the existing trusted exact-main coverage admission before publishing the synchronized PR head, as planned by the receiving integrator.",
+    "After publication, observe the new exact revision and actual build/source identities and required native/coverage/aggregate checks; old690 artifacts do not become83cef builds.",
+    "Retain prior missing-baseline/aggregate failures and four ancillary PR554 failures.",
+    "Normal protected receiving and separate downstream acceptance remain required."
+  ],
+  "new_numerical_execution": false,
+  "source_or_remote_modified_by_reviewer": false,
+  "release_qualified": false,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "production_implementations_retired": []
+}

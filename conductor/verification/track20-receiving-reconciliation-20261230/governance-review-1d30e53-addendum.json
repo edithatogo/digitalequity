@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "EVPI-GOV-V7-1d30e53",
+  "reviewer": {
+    "agent": "/root/provider_evidence_review",
+    "role": "independent governance and evidence reviewer",
+    "independence": "No candidate source, handoff, runtime, test, workflow, policy, registry or remote mutations authored by this reviewer; only own evidence and read-only probes."
+  },
+  "recorded_at_utc": "2026-12-30T16:30:56.332993+00:00",
+  "repository": {
+    "full_name": "edithatogo/voiage",
+    "id": 1012862812,
+    "pull_request": 1500
+  },
+  "candidate": {
+    "head": "1d30e5381ed7a812910cc4d9172525e5be8fa791",
+    "tree": "aca578e03d41cbdddef8ec5f72e90297dfa72ba5",
+    "parent": "cba43c9690eb8a9a7abc4ce89fd6e63a281b21b6",
+    "base": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+    "local_checkout": "/home/agent/track20-evpi-cli-v6",
+    "local_head_and_tree_match": true,
+    "working_tree_clean": true
+  },
+  "disposition": "PASS_BOUNDED_GOVERNANCE_CORRECTION_NATIVE_AND_RECEIVING_HELD",
+  "finding_resolution": {
+    "finding_id": "EVPI-GOV-007",
+    "prior_disposition": "REQUEST_CHANGES",
+    "prior_review": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/governance-review-cba43c9-v1.json",
+      "bytes": 12003,
+      "sha256": "9064f96f81ea58a6087293638b7b24e9d10a9a4b2eb0ae7b3b1144baccc818bf"
+    },
+    "source_correction": "RESOLVED",
+    "native_successor_closure": "PENDING exact-head Operational Assurance and final full tox",
+    "reason": "The tests normalize display text with the existing Click unstyle helper while preserving raw output and semantic assertions. A real forced-style branch requires actual ANSI bytes, and an isolated negative control detects removal of normalization."
+  },
+  "scope": {
+    "changed_paths": [
+      "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230-v7.json",
+      "conductor/tracks/scientific_ecosystem_alignment_20261029/evpi-common-offset-20261230.md",
+      "tests/test_standardized_ingestion_cli_limits.py"
+    ],
+    "source_continuity": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/governance-1d30e53-source-proof.json",
+      "bytes": 8210,
+      "sha256": "ceb2b362557fcf3fec6e4bcfdba685a1cf90d460c306c4684a657daf86971870"
+    },
+    "unchanged_bindings_verified": 14,
+    "tested_test_tree_reconstructed": "aef67a686f24333241468c63a1b3a60368f7f044",
+    "runtime_and_numerical_source_changed": false,
+    "dependency_lock_workflow_threshold_or_exclusion_changed": false,
+    "note_append_only": true,
+    "old_handoff_and_prior_review_failure_digest_preserved": true,
+    "no_new_numerical_comparison_or_dataset_claim": true
+  },
+  "tests_and_contract_review": {
+    "real_styling": "Forced cases clear inherited NO_COLOR, select a capable TERM, request FORCE_COLOR and color=True, and set the existing cached Typer FORCE_TERMINAL flag only through scoped pytest monkeypatch. Each case asserts ANSI exists in original output; no renderer/output mock or global colour suppression.",
+    "invalid_inputs": "All 42 forced-style invalid-input cases preserve exit 2, Invalid value text, exact option-name checks after display normalization, no ingested policy and no output.arrow.",
+    "help": "All three forced-style help cases preserve exit 0, both exact resource-limit option names after normalization and no ingestion access.",
+    "negative_control": "Independently byte-verified the evidence copy differs only by removal of both unstyle assignments. Retained executed Typer 0.30.1 result is 45 expected failures and 84 passes. This reviewer did not repeat that already-executed negative run.",
+    "dependency": "Click is an unchanged direct Voiage dependency; importing click.unstyle introduces no undeclared dependency. Both tested Typer versions remain bounded compatibility samples.",
+    "inherited_v6_callback_scope": "The unchanged helper still enforces the same six positive integer resource limits without changing defaults, numerical model, precision, missingness, governance status, resource policy or publication authority. V6 boundary/differential evidence remains distinct from installed acceptance.",
+    "full_range_claim": false
+  },
+  "independent_execution": {
+    "executed": true,
+    "profile": "Source CLI diagnostic under Python 3.15.2, Typer 0.33.0 and Click 8.5.1, with read-only reused Digital Equity dependencies; not installed Voiage/native acceptance.",
+    "scope": "Only the 45 forced-style cases in the exact candidate test file.",
+    "passed": 45,
+    "deselected": 84,
+    "exit_code": 0,
+    "log": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/governance-1d30e53-forced-style.log",
+      "bytes": 114,
+      "sha256": "2ce434043a108a618c564852aeaeb589fe882649680bb2ab3eea61e004a087b2"
+    },
+    "broad_numerical_or_full_tox_rerun": false
+  },
+  "reviewed_author_evidence": {
+    "qualification": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/cli-v7/qualification-v7.json",
+      "bytes": 7958,
+      "sha256": "9176515824ea97982e1f05d781fd0b69b6d13c3d7a0c28bd19600dcac2b89265"
+    },
+    "publication_record": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/cli-v7/publication-v7.json",
+      "bytes": 1974,
+      "sha256": "2545f0e357ebec5c6ab15131614fe8c01cf4dc08f1a31f4341d6dbdbd3c48676"
+    },
+    "artifact_hashes_independently_checked": 13,
+    "bounded_results": "157 tests under each of Typer 0.30.1 and 0.33.0 are author execution receipts; this reviewer executed only the separate 45 forced-style subset above.",
+    "retained_failed_attempts": "Original V6 hosted 45 failures; the initial GITHUB_ACTIONS-only probe which did not reproduce styling; the initial forced-style fixture ANSI-guard failures under both Typer versions; initial formatting failure; all prior numerical, coverage, full-tox, privacy and governance failures remain retained.",
+    "zero_byte_file": "The zero-byte diff-check log is a quiet successful git diff --check artifact, not a qualification receipt. All review and execution receipt files used here are nonempty."
+  },
+  "exact_head_native_observation": {
+    "snapshot": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/governance-1d30e53-remote-snapshot.json",
+      "bytes": 27670,
+      "sha256": "c27ff9be3a052c81e8c28e2774a2b17a16982c223a420ae16fba83b7baa4bd7e"
+    },
+    "check_counts": {
+      "success": 43,
+      "skipped": 4,
+      "in_progress": 16,
+      "queued": 5,
+      "failure": 1
+    },
+    "operational_assurance": {
+      "name": "compatibility-and-coverage",
+      "id": 163394717883,
+      "head_sha": "1d30e5381ed7a812910cc4d9172525e5be8fa791",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/edithatogo/voiage/actions/runs/52788321421/job/163394717883",
+      "started_at": "2026-12-30T16:23:59Z",
+      "completed_at": null
+    },
+    "lint_typecheck": {
+      "name": "Lint & Type Check",
+      "id": 163394915053,
+      "head_sha": "1d30e5381ed7a812910cc4d9172525e5be8fa791",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/voiage/actions/runs/52788321245/job/163394915053",
+      "started_at": "2026-12-30T16:27:22Z",
+      "completed_at": "2026-12-30T16:28:19Z"
+    },
+    "full_tox": {
+      "id": 52788926007,
+      "head_sha": "1d30e5381ed7a812910cc4d9172525e5be8fa791",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/edithatogo/voiage/actions/runs/52788926007",
+      "updated_at": "2026-12-30T16:27:46Z"
+    },
+    "privacy": {
+      "check": {
+        "name": "privacy-and-secrets",
+        "id": 163394715591,
+        "head_sha": "1d30e5381ed7a812910cc4d9172525e5be8fa791",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/voiage/actions/runs/52788321180/job/163394715591",
+        "started_at": "2026-12-30T16:23:33Z",
+        "completed_at": "2026-12-30T16:23:53Z"
+      },
+      "log": {
+        "path": "/workspace/scratch/743d1e6bd057/evidence/evpi/governance-1d30e53-privacy-job-163394715591.log",
+        "bytes": 48516,
+        "sha256": "a6d12ac12e6fb9667a3627df974987c8fb07394728d6caa85861d4f84fa868fe"
+      },
+      "native_summary": [
+        {
+          "advisory_findings": 1,
+          "blocking_findings": 16,
+          "coverage_complete": true,
+          "engine": "presidio",
+          "files_scanned": 29,
+          "files_selected": 29,
+          "findings_omitted": 0,
+          "limitations": [
+            "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+            "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+            "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+            "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+          ],
+          "profile": "repository",
+          "reviewed_nonidentifier_count": 0,
+          "schema_version": 1,
+          "scope": "changed",
+          "skipped": [],
+          "skipped_count": 0,
+          "skipped_counts_by_reason": {},
+          "skipped_omitted": 0,
+          "status": "blocking_findings",
+          "finding_class_counts": {
+            "EMAIL_ADDRESS": 1,
+            "PHONE_NUMBER": 16
+          }
+        }
+      ],
+      "admission_changed": false,
+      "scope_limit": "Changed-file scan with 29 of 29 selected files scanned. It is not a whole-repository privacy or disclosure authorization."
+    },
+    "snapshot_not_future_result": true
+  },
+  "governance_and_receiving": {
+    "current_pr_state": {
+      "url": "https://github.com/edithatogo/voiage/pull/1500",
+      "head": "1d30e5381ed7a812910cc4d9172525e5be8fa791",
+      "base": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+      "repository_id": 1012862812,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable_state": "blocked"
+    },
+    "status": "implemented_not_fully_qualified",
+    "privacy_required_gate": "FAILED: sixteen blocking PHONE_NUMBER findings in the unchanged synthetic fixture; central reviewed admission remains a separately owned dependency.",
+    "full_tox_required_gate": "IN_PROGRESS on exact candidate; cancelled V6 and failed V5 runs remain preserved and establish no final qualification.",
+    "operational_required_gate": "IN_PROGRESS at the observation cutoff.",
+    "other_required_checks": "Must complete on the exact candidate; no queued or running check is counted as passed.",
+    "protected_receiving": "Held. Existing main policy for signed linear history, resolved threads and required statuses remains in force; no bypass requested. PR-head signing alone is not a separate scientific or native qualification result.",
+    "upstream_received": false,
+    "stage_a_complete": false,
+    "stage_b_authorised": false,
+    "production_implementations_retired": [],
+    "public_promotion_hold": true,
+    "scientific_acceptance": false,
+    "publication_authorised": false,
+    "empirical_findings_claimed": false
+  },
+  "new_findings": [],
+  "remaining_evidence": [
+    "Exact-successor Operational Assurance with unchanged aggregate, critical, changed-line and branch coverage.",
+    "Completed passing exact-successor full tox with required native profile and unchanged resource reserve.",
+    "Central owning-workstream privacy admission and a passing actual receiving range; no policy changes made by this reviewer.",
+    "All remaining required checks and protected upstream receiving before downstream Stage A/B acceptance."
+  ],
+  "limitations": "This narrow governance addendum validates the frozen V7 test correction and source/evidence continuity. It does not repeat or supersede independent numerical review, native installed-package qualification, or future protected receiving results."
+}

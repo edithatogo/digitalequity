@@ -1,0 +1,39 @@
+{
+  "schema_version": "track20.hosted-continuation-receipt.v1",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 345,
+  "reviewed_head": "e756d88bce4d59f0cc4c7b32a56eaaf894150bfb",
+  "executed_revision": "c20cdfc1c64382a6e2fb360d6d30375763f75ef7",
+  "executed_tree": "1894d40b1bdd15e61927a132a832a200f96e9bc3",
+  "source_dirty": false,
+  "source_before_equals_after": true,
+  "run_id": 52788228518,
+  "artifact_id": 18256778492,
+  "artifact_bytes": 75702,
+  "artifact_sha256": "543fb7fa65041178ead38a9bd6820475f8e3c731df2b920df5735d84ea631d57",
+  "archive_entries": 97,
+  "indexed_files_verified": 96,
+  "index_mismatches": [],
+  "manifest_sha256": "78e6ccf2cb81c22a4ba8329b72dc214597fc10b49b4cee4fd7de7a871f029036",
+  "verification_receipt_sha256": "98823a86f93a84cd850abc48b9606fba1fad9f92398668bd1643b5db33b4be5e",
+  "profile": "continuation",
+  "checks": 97,
+  "result": "pass",
+  "generated_at": "2026-12-30T16:22:23.577762+00:00",
+  "runtime": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "python": "3.15.1 (main, Oct 21 2026, 14:53:25) [GCC 13.3.0]",
+    "system": "Linux"
+  },
+  "historical_failure": {
+    "run_id": 52784372280,
+    "artifact_id": 18256495272,
+    "result": "96 passed, 1 failed",
+    "root_cause": "The remaining_work list included a third non-slice instruction; unchanged policy was moved to acceptance_criteria. No test, inventory or production source changed."
+  },
+  "native_runtime_qualified": false,
+  "scientific_acceptance": false,
+  "protected_received": false,
+  "scope": "A hosted software-profile result at the exact prospective merge; does not supersede privacy/evidence failures or qualify a later documentation successor."
+}

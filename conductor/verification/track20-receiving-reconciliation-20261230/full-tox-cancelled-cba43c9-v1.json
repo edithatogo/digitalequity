@@ -1,0 +1,22 @@
+{
+  "schema_version": "track20.evpi.superseded-run.v1",
+  "repository": "edithatogo/voiage",
+  "pull_request": 1500,
+  "head_sha": "cba43c9690eb8a9a7abc4ce89fd6e63a281b21b6",
+  "workflow": ".github/workflows/linux-graph-qualification.yml",
+  "run_id": 52784251868,
+  "run_url": "https://github.com/edithatogo/voiage/actions/runs/52784251868",
+  "dispatch_scope": "full-tox",
+  "event": "workflow_dispatch",
+  "run_number": 560,
+  "run_attempt": 1,
+  "created_at_utc": "2026-12-30T15:46:54Z",
+  "updated_at_utc": "2026-12-30T15:57:09Z",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "reason": "The exact-head Operational Tests run 52783628248 failed 45 colour-sensitive CLI assertions (EVPI-GOV-007). A narrowly scoped test-portability successor is being prepared. The redundant unfinished full-tox run was explicitly cancelled; no pass or failure completion is inferred.",
+  "cancel_requested_by": "/root through authenticated GitHub workflow UI",
+  "cancellation_confirmed_by": "Authenticated GitHub Actions run response",
+  "qualification_pass": false,
+  "historical_runs_preserved": true
+}

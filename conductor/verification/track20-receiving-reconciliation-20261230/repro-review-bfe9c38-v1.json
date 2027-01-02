@@ -1,0 +1,210 @@
+{
+  "schema_version": "track20.ws3.mars-reproducibility-review.v1",
+  "reviewer": "/root/populate_parity",
+  "author": "publication_provider",
+  "independence": "Reviewer did not author PR271 or its tests and made no source changes or remote mutations.",
+  "scope": "Feature-width preservation and finite/nonnegative individual sample-weight admission in the existing raw native fitting API; bounded numerical and artifact reproduction.",
+  "repository": {
+    "id": 1015679105,
+    "full_name": "edithatogo/mars",
+    "owner_login": "edithatogo",
+    "owner_id": 15080672,
+    "main": "53c8a6aa0655a2a5410e9e343a621964efd5737a"
+  },
+  "pr": {
+    "number": 271,
+    "url": "https://github.com/edithatogo/mars/pull/271",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "bfe9c388d8d73067e19bcba899926385c56f49c0",
+    "base": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+    "merge_commit": "dac572ccab3d774d2aa4d385834149dc068f4b9c"
+  },
+  "head": "bfe9c388d8d73067e19bcba899926385c56f49c0",
+  "tree": "432188fa3ccfda65651631a42fb1467294a0d46b",
+  "base": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+  "implementation_revision": "f30e7f23dc264888b08e7d261a9f5724f169732b",
+  "handoff_sha256": "d5507b3143ecc9b2fa74ad5ebdb028c518ea5e854530791a10f37bb19ed13e3a",
+  "source_review": {
+    "decision": "PASS",
+    "material_findings": [],
+    "observations": [
+      "Weight validation occurs before either the ordinary least-squares or intercept-only path. Invalid individual values cannot be silently ignored by a later skipped-row or zero-weight rule.",
+      "Successful fit_model exports preserve the input-row width independently of retained basis terms and then pass the existing ModelSpec validator. Named and unnamed constant fits and unused trailing input columns remain replayable.",
+      "The complete runtime implementation and native build inputs are byte-identical between f30e7f2 and the frozen bfe9c38 candidate; their only subsequent delta is the owning plan.",
+      "Candidate generation, stopping, pruning, GCV, locks and compiled Python training-parity support are unchanged.",
+      "Bindings CI runs the new Rust contract tests on existing platforms and the actual CLI tests in the existing Python job. Its upload step retains evidence on failure; no test threshold or policy gate is weakened."
+    ],
+    "verified_source_hashes": 14,
+    "verified_native_build_inputs": 10,
+    "verified_linked_historical_and_author_receipts": 16,
+    "worktree_clean": true
+  },
+  "local_native_execution": {
+    "decision": "PASS_BOUNDED",
+    "cli_binary": "/home/agent/track20-mars-followup/native/candidate-e91cca34e3307a1500a9c06066c40c208ad63481b601766d6cb89b5844fb9c43.cli",
+    "cli_sha256": "e91cca34e3307a1500a9c06066c40c208ad63481b601766d6cb89b5844fb9c43",
+    "actual_native_fit_calls": 16,
+    "successful_fit_calls": 11,
+    "refused_fit_calls": 5,
+    "native_validate_calls": 11,
+    "native_predict_calls": 11,
+    "python_tests_passed": 16,
+    "python_tests_skipped": 0,
+    "Rust_tests_passed": 34,
+    "Rust_tests_failed": 0,
+    "native_runtime_versions": {
+      "rustc": {
+        "path": "/tmp/digitalequity-source-rust-264e2f9a878a/rustup/toolchains/1.101.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "exit_code": 0,
+        "output": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+      },
+      "linked_python": {
+        "path": "/home/agent/track20-mars-followup/python/cpython-3.14.10-linux-x86_64-gnu/bin/python3.14",
+        "exit_code": 0,
+        "output": "Python 3.14.10"
+      },
+      "driver": {
+        "path": "/workspace/scratch/0934df305bd5/neocam-code/.venv/bin/python",
+        "exit_code": 0,
+        "output": "Python 3.15.1"
+      }
+    },
+    "profile_limit": "The reviewer reran author-built native binaries with explicit linkage; this is independent execution, not an independently compiled or hosted artifact claim.",
+    "compiled_Earth_fit_calls": 0,
+    "compiled_Earth_fit_support": false,
+    "compiled_fit_flag_source": "rust-runtime/src/python.rs: module.add(\"_SUPPORTS_TRAINING_PARITY\", false)"
+  },
+  "independent_numerical_comparison": {
+    "decision": "PASS_BOUNDED",
+    "oracle": "Exact represented-input analytic functions plus centered weighted covariance using Fraction; no author or provider helper imports. Separate exact-rational ModelSpec decoding checks replay semantics.",
+    "predictions": 829,
+    "held_out_predictions": 434,
+    "holdouts_disjoint_from_training": true,
+    "exact_to_rounded_rational_oracle": 631,
+    "nonexact_binary64_predictions": 198,
+    "maximum_absolute_error": 1.7763568394002505e-15,
+    "tolerances_changed": false,
+    "all11_requests_rows_models_and_prediction_streams_match_author_archive_bytewise": true,
+    "exact_oracle_sha256": "03cb099bb2f29bd4249f8c7fa414a6863a5c364d637e99944e4f2101f79ad458",
+    "binary64_output_bits_sha256": "65342cdc3ae590628aae42019530afae11a86be5ffd1117302969bd9a52a4d62",
+    "null_term_scores_preserved": "Fitted native JSON includes absent term scores as null. The independent decoder does not replace them with zero."
+  },
+  "hosted_qualification": {
+    "decision": "HOLD_MISSING_EVIDENCE",
+    "observed_at_utc": "2026-12-30 16:19:20 UTC",
+    "bindings_run": 52787784444,
+    "jobs": [
+      {
+        "id": 163392851490,
+        "name": "typescript-training",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 163392851870,
+        "name": "rust-core-cross-platform (windows-latest)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 163392851907,
+        "name": "rust-core-cross-platform (macos-latest)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 163392852018,
+        "name": "rust-core-cross-platform (ubuntu-latest)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 163392852166,
+        "name": "rust-core",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "artifact_count": 0,
+    "current_PR_merge_commit": "dac572ccab3d774d2aa4d385834149dc068f4b9c",
+    "current_PR_merge_tree": "432188fa3ccfda65651631a42fb1467294a0d46b",
+    "current_PR_merge_tree_matches_candidate": true,
+    "actual_tested_checkout_identity": "Missing until native job execution and artifact evidence are available; the current proposed merge identity is not treated as an executed checkout.",
+    "required_followup": "Inspect the completed exact-head Bindings run, actual checkout/tree, CLI/source digests, native count records, rust tests and mars-native-training-contract artifact. No retry or bypass was requested."
+  },
+  "preserved_limits": [
+    "General raw fitting parity is false: the recorded linear-plus-hinge discrepancy1.3459383504384452 and contrasting DE-grid/off-grid hinge results remain unresolved distinct-method evidence.",
+    "Raw minspan/threshold semantics and allow_linear=false hinge behavior are unchanged and outside this bounded acceptance.",
+    "Compiled Earth.fit remains unsupported. The Python3.15.1 subprocess driver is not a Python3.15 estimator qualification.",
+    "Finite numeric synthetic fixtures do not qualify categorical or missing-data training, all finite input ranges, statistical model selection, empirical research findings or publication authorization.",
+    "Original15-fit four-failure evidence and initial link/loader/application-profile failures remain intact and hash-verified.",
+    "Protected receiving and full StageA acceptance are outstanding; no DE pin or production mirror may be replaced on this review alone."
+  ],
+  "overall_review_decision": "PASS_BOUNDED_REPRODUCTION_NO_SOURCE_CHANGES_REQUESTED",
+  "receiving_decision": "HOLD_PENDING_HOSTED_QUALIFICATION_AND_PROTECTED_RECEIVING",
+  "Stage_A_complete": false,
+  "Stage_B_complete": false,
+  "production_mirrors_retired": [],
+  "source_edits": false,
+  "remote_mutations": false,
+  "evidence": [
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/fixture_tests-96c83927bc97506f.log",
+      "sha256": "441d2085130ac06e928c01e3d388cf8df798e9e33b05135408aa9eee1f17177f"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/foreign_tests-904ce28f436bdaa6.log",
+      "sha256": "84deebc59d63f9e0fcf546fcc013d2b7cb2890650b75f9498c3701c0c04aee27"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/hosted-cutoff.json",
+      "sha256": "dbd8e13ffd91ca0ffefc6d7f324d5595b13b0966b0c2289c569bac5ddbb81281"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/independent-oracle.json",
+      "sha256": "559798b93436899b4f9a01b80b9fcd862faa5e2d48a0eca92a8129b37efc178f"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/independent_oracle.py",
+      "sha256": "52a3bf633766861bc54703569c392b6f58d28333f314a7428f827db400fc3611"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/mars_runtime_cli-286e0fbbc4f6c5d0.log",
+      "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/native-replay-execution.json",
+      "sha256": "71741f3ed4868bf3a33475f50a7be0871f9096006d48d98c507765619810cc63"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/native-replay.log",
+      "sha256": "82b57a32cf2a6790a70040cb9eb52b4e2571a7b283c95c69a982acd880870d84"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/pymars_runtime-c48172d022338c80.log",
+      "sha256": "2eb7fb55ff8feb0b6d8946a4b0cfe92aa8cf2cf26927e13a9665f060dabc1940"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/rust-execution.json",
+      "sha256": "efcb54e9bca3f7077b5d5952f6adfcafcf46aaea567994c46addde290ac3ed33"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/source-forward-proof.json",
+      "sha256": "261500cab611a8a6766ef112cfc22e771f2db64768cb25860eb65f01074de56a"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/training_contract_tests-a8e682d5740ba9a1.log",
+      "sha256": "a97260198e2224509c76d8d2b7475fc082aa476f32d1cd6de493597e3242769a"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/training_fixture_tests-bf4e2d7f109d596e.log",
+      "sha256": "f093c585d716029b3d12ae70235d97c549afa941ae05aee2c0c9db8b3c10c4df"
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/mars-followup/repro-review-v1/training_tests-b519c8d372273c66.log",
+      "sha256": "56004b871062fa0bba40c1763956f170a7476c9ec2a4ba04130b7f756bec6159"
+    }
+  ]
+}
