@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "/root/manski_repro_review",
+  "role": "Independent reproducibility and substantive synthetic-source review",
+  "authored_capture": false,
+  "authored_provider": false,
+  "repository": "edithatogo/voiage",
+  "pull_request": 1500,
+  "disposition": "PASS_CAPTURE_AND_SUBSTANTIVE_SYNTHETIC_SOURCE_PROOF_ONLY",
+  "reviewed_capture_sha256": "12b490276a4fa3107be2f2e78878882740d30a00f08adc51687c95f4fb99503e",
+  "producer_repository": "edithatogo/repository-standards",
+  "producer_revision": "dd3a6d89a89a59fd1fcb231382a0dddbb868d363",
+  "producer_tree": "c559b8ffce7e40c3eea26d06570bee2a19d106b3",
+  "fixture_revision": "c2f6aaa3f351bab16c3a57b09bdf0101f1cc8fd8",
+  "current_candidate_revision": "0ca5c81a69b134c3c9eebd086ab41351b9018759",
+  "current_candidate_tree": "64e7f1b7da4459a0356c63b68fbc960a4bbd8825",
+  "fixture_identical_at_both_revisions": true,
+  "fixture": {
+    "path": "tests/fixtures/evpi_common_offset/source_finite_family_v1.json",
+    "bytes": 99710,
+    "git_blob": "107dee57acc9396c81e350d37c9c75ee1cdee015",
+    "sha256": "a12ed055a6f191c8c0c49e5279998b06a4509cd07bdfc25e5d16ce5f62f6f933"
+  },
+  "native_execution": {
+    "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "native_recognizers": [
+      {
+        "class": "AuTfnRecognizer",
+        "entities": [
+          "AU_TFN"
+        ]
+      },
+      {
+        "class": "AuMedicareRecognizer",
+        "entities": [
+          "AU_MEDICARE"
+        ]
+      },
+      {
+        "class": "CreditCardRecognizer",
+        "entities": [
+          "CREDIT_CARD"
+        ]
+      },
+      {
+        "class": "IbanRecognizer",
+        "entities": [
+          "IBAN_CODE"
+        ]
+      },
+      {
+        "class": "OfflineEmailRecognizer",
+        "entities": [
+          "EMAIL_ADDRESS"
+        ]
+      },
+      {
+        "class": "PhoneRecognizer",
+        "entities": [
+          "PHONE_NUMBER"
+        ]
+      }
+    ],
+    "chunk_size": 65536,
+    "overlap": 256,
+    "baseline_and_hooked_native_analysis_executed": true,
+    "elapsed_seconds": 0.26349,
+    "final_findings_identical": true,
+    "blocking_findings": 16,
+    "reviewed_nonidentifier_count": 0,
+    "gate_equivalent_exit_code": 1,
+    "full_gate_cli_executed": false,
+    "full_repository_scan_executed": false
+  },
+  "observation_assessment": [
+    "The exact observe_severity function was extracted with AST and executed separately; the original capture script top level was not executed and its receipt was preserved.",
+    "The hook calls and returns the original severity. Chunking, overlap de-duplication, recognizers and final registry admission remain in the unchanged pinned helper.",
+    "The observation point precedes registry admission. Every captured identity is absent from the current reviewed registry, and final unhooked and hooked summaries are identical with sixteen blockers and zero reviewed findings.",
+    "This establishes identity capture for the authenticated fixture; it is not a detector admission exemption or a privacy gate pass."
+  ],
+  "installation_assessment": {
+    "installed_package_versions_equal_hash_locked_requirements": true,
+    "total_packages": 55,
+    "hash_locked_binary_dependency_versions": 52,
+    "source_built_wheels": {
+      "presidio_analyzer-2.2.366+python315.2-py3-none-any.whl": "9b444111015f8a1a071b57ea58d67078d13ebd9db134b9d69e1bdb794a601d56",
+      "presidio_anonymizer-2.2.366+python315.2-py3-none-any.whl": "3b4ccc222ab48f5939ca53f1161f2eae09673fa7518758ec446dd881f7897642",
+      "pyyaml-6.0.3-cp315-cp315-linux_x86_64.whl": "f16a489a953753307f8650201c6da64552dc6a92d9ffd615ecbb494e2cf9afdc"
+    },
+    "installed_presidio_python_files_identical_to_source_built_wheels": 212,
+    "installer_and_builder_exact_rs_blobs_verified": true,
+    "runtime_reinstalled_by_reviewer": false,
+    "source_archives_redownloaded_by_reviewer": false,
+    "local_uv": "0.13.15",
+    "hosted_uv": "0.13.8",
+    "distinction": "The evidence records fifty-two locked dependency versions and three source-built wheels; it does not claim all fifty-five packages were rebuilt."
+  },
+  "substantive_source_proof": {
+    "actual_native_spans_match_entire_json_numeric_tokens": 16,
+    "actual_native_spans_within_prior_proposed_spans": 16,
+    "json_parser_case_boundaries_independently_checked": true,
+    "affected_synthetic_cases_replayed": 8,
+    "fields_reproduced": 16,
+    "case_indices": [
+      144,
+      145,
+      146,
+      147,
+      184,
+      185,
+      186,
+      187
+    ],
+    "design": "Existing interaction law, n=1000, seeds 0 and 10, folds 5 and 10, original and shuffled order.",
+    "input_request_hashes_reproduced": 8,
+    "historical_source_outputs_exactly_equal_fixture": true,
+    "independent_exact_rational_evpi_matches": 8,
+    "source_revision": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d",
+    "source_sha256": "185745209fccf9701df73f109f2e14ffebd439b94da41594f7d817869d1956b1",
+    "source_git_blob": "7500ac44dba1dca545fd938a13bb311999ba4d81",
+    "remote_source_url": "https://api.github.com/repos/edithatogo/voiage/contents/voiage/methods/blocker_bounty.py?ref=e69341fa6e38c41a9f7fa4b8ea094c699041c24d",
+    "source_verified_against_remote_exact_revision": true,
+    "numeric_field_semantics": "The sixteen detector spans are synthetic EVPI and joint-EVPPI results generated by the frozen design, established by actual source execution and request digests, not numeric appearance alone."
+  },
+  "original_failures_preserved": [
+    "Original current c2 run 52764027691/job 163311734075 remains a historical privacy failure.",
+    "Current 0ca run 52767942626/job 163325013910 reports sixteen blocking Presidio findings, zero reviewed findings, one advisory finding and complete changed-blob coverage of twenty-four files.",
+    "The first reviewer probe stopped before scanner execution because a file URI escaped + as %2B; the failure receipt is retained and only the reviewer URI parser was corrected."
+  ],
+  "current_privacy_observation": {
+    "workflow_run": 52767942626,
+    "job_id": 163325013910,
+    "actual_checkout": "feec6d60d39f7cca206660a47a9bfe5bd786eb85",
+    "actual_tree": "64e7f1b7da4459a0356c63b68fbc960a4bbd8825",
+    "gitleaks_clean": true,
+    "presidio_blocking": 16,
+    "reviewed_nonidentifiers": 0,
+    "privacy_pass": false
+  },
+  "evidence_files": {
+    "privacy-capture-independent-check-v1.json": "3e6d77135cdc20feb42faa52dd8a01a9247457eb90c445af515e101fed290596",
+    "privacy-capture-independent-check-v1.py": "307ff67bdc4253cd47edf4fd413c16a092aa733eca54e293fd3a7b0909637d1a",
+    "privacy-capture-remote-review-v1.json": "635aba3e7deb83d376de6782f8f56acf9987f9c711e03e1b0723c7babd877441",
+    "privacy-accepted-source-remote-v1.py": "185745209fccf9701df73f109f2e14ffebd439b94da41594f7d817869d1956b1",
+    "privacy-capture-independent-attempt-1.json": "ac607c256d3b3592d7bad4a151bb9cf021cb7800f084a26f819ce02649c492ba",
+    "governance-current-0ca-privacy-job-163325013910.log": "4973a799995e9dd954fb8c98c68e00890eaa4af6470467e14cbfe60c534e7690"
+  },
+  "limits": [
+    "One authenticated fixture is replayed with all six unchanged pinned native recognizers; no full repository scan is claimed.",
+    "The hook observes pre-admission severity; equivalence is established here by identical final summaries and explicit registry nonmembership for all sixteen identities.",
+    "Version inventory and three source-built wheel hashes are verified against installed files and locks; source archives are not redownloaded and the environment is not reinstalled.",
+    "Local uv 0.13.15 differs from hosted uv 0.13.8; Python 3.15.2 and all fifty-five package versions are recorded.",
+    "Historical Python source replay is diagnostic, not installed provider or empirical qualification.",
+    "Only the Repository Standards owner may qualify and receive exact registry admission with positive controls."
+  ],
+  "required_owner_followup": "Existing RS805 owner independently qualifies exact tuple admission, positive controls and refusal controls, receives the trusted registry through its protected path, then reruns consumer privacy checks.",
+  "central_registry_modified": false,
+  "source_modified": false,
+  "admission_changed": false,
+  "privacy_pass": false,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "publication_authorised": false,
+  "scientific_acceptance": false
+}

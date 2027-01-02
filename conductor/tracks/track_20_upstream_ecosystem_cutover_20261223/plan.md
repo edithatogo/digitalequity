@@ -189,11 +189,15 @@ passing interop parity receipt verified).
     offline-cache failure. The native binding passed 1,034 comparisons
     and 14 refusals; an independent integer oracle reproduced its digest.
   - [x] Receive the [exact allocation exchange](../../../docs/exact-populate-allocation.md)
-    through linked Arrow manifests and independent Polars decoding.
-    [PR #341](https://github.com/edithatogo/digitalequity/pull/341) received the
-    reviewed provider at `9832498c4a1b7f4b6bca73b4e23f486be29e34b5`, with 267
-    controls, 534 native calls and 1,068 independent decodes. Preserve the
-    separate cohort/TRS pin and exact local fitting policy.
+    through linked Arrow manifests and independent Polars decoding in
+    [PR #341](https://github.com/edithatogo/digitalequity/pull/341), received at
+    `9832498c4a1b7f4b6bca73b4e23f486be29e34b5`. The 267 controls passed
+    534 native calls, 1,068 independent message decodes and six refusals.
+    All eleven required checks and the three-role panel passed. Preserve
+    the separate cohort/TRS pin and exact local fitting policy. This
+    bounded exchange does not narrow unbounded local inputs or retire
+    the production allocator; the [receiving receipt](../../verification/track20-receiving-reconciliation-20261230/protected-receiving-9832498.json)
+    keeps that Stage B decision open.
   - [x] Qualify explicit bounded Populate allocation through the existing
     population and cascade API and CLI. [PR #347](https://github.com/edithatogo/digitalequity/pull/347)
     received the reviewed candidate at
@@ -241,13 +245,14 @@ passing interop parity receipt verified).
     native Python matrix and all 16 binding jobs passed. Keep the recorded
     skips, expected failures and unrelated welcome-workflow startup failure.
   - [x] Qualify that merged MARS revision through the existing three consumer
-    exchanges. [PR #341](https://github.com/edithatogo/digitalequity/pull/341)
-    received the reviewed provider at
-    `9832498c4a1b7f4b6bca73b4e23f486be29e34b5`, including 88 native calls and
-    16,080 grouped predictions with maximum absolute error
-    `2.689046148265808e-13`. Null scores retain their identity; the original
-    grouped-fit control, historical receipts, empirical holds and distinct
-    fitting policies remain preserved. Compiled fitting was not exercised.
+    exchanges and receive it in PR #341. There are 88 total native calls
+    across the three exchanges. The grouped comparison covers 80 model
+    specifications and 16,080 predictions, with maximum absolute difference
+    `2.689046148265808e-13`. Null scores retain their
+    identity. Preserve the original grouped-fit control, historical
+    receipts, empirical holds and distinct fitting policies. Five Python
+    synthetic fits remain separate from compiled native fitting, for
+    which this receiving evidence records zero fits.
   - [~] Qualify the explicit received MARS prediction option through
     `grouped_hinges.export` and `outer_holdouts.compare`. Require whole-model
     matrix execution, exact provider/build identities, independent decoding,
@@ -301,8 +306,15 @@ passing interop parity receipt verified).
     and both review rounds.
     Recheck all four historical reference hashes, including the old
     Voiage dependency. Preserve the hold on all structural passes.
-  - [ ] Receive the upstream package, pin the reviewed revision and
-    repeat the comparison in the receiving environment.
+  - [~] Receive the canonical generic package under
+    `packages/epistemic-publication` in the existing Digital Equity repository.
+    [PR #339](https://github.com/edithatogo/digitalequity/pull/339) at
+    `f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29` has three passing independent
+    reviews and a verified native archive: 3,032 comparisons, 52 refusals,
+    ten independent IPC decodes and no missing indexed file. The
+    [panel receipt](../../verification/track20-receiving-reconciliation-20261230/publication-panel-f9c84ce.json)
+    retains the separate privacy/protected-receiving gate. Normal application
+    provisioning and Australian consumer delegation follow accepted Stage A.
 - [ ] **Stage B (gated on Stage A):** Consume the upstream crate and slim
   `frontier/epistemic_figures.py` and `frontier/australian_atlas.py` to
   AU-specific data bindings.
@@ -324,3 +336,98 @@ route exact nonsecret/synthetic finding evidence to the operational automation
 and Repository Standards owner. Trusted scanner admission remains their
 implementation responsibility. No privacy gate, scientific hold or production
 implementation is retired by this receiving correction.
+
+
+### Receiving reconciliation V4 — 30 December 2026
+
+[Receiving evidence](../../verification/track20-receiving-reconciliation-20261230/README.md)
+records protected PR341 delivery and completed-branch pruning. The original
+V3 failures and reviews above remain historical evidence. The current upstream
+and consumer revisions are recorded separately; no production mirror is
+retired by this reconciliation.
+
+- [~] Receive exact shared Manski bounds from Voiage PR1499 at
+  `5c85795843f36910cd7a085a8e252ad96174afa2`. Its declared fifteen-environment
+  full-tox gate passed. Digital Equity PR344 at
+  `8f5f8854435bbc0e4b3054a3615677e2d33dc136` passed 188 installed native
+  calls, 83 numerical cases and eleven refusals through Arrow/Polars.
+  The [native summary](../../verification/track20-receiving-reconciliation-20261230/manski-native-8f5f885-summary.json)
+  retains exact identities, output digests, true-zero versus reporting-underflow
+  behavior and all holds. The three independent consumer reviews now pass;
+  the [panel](../../verification/track20-receiving-reconciliation-20261230/manski-receiving-panel-8f5f885.json)
+  retains their bounded scopes. Receive the upstream provider before the
+  downstream candidate; do not infer Stage A from a passed job.
+- [~] Resolve the demonstrated Voiage common-offset EVPI regression through
+  upstream PR1500. Candidate `80689a1a4c14a815c6a02d373dbe957ad1eb10fd`
+  passed Operational Assurance with 6,598 tests and 100% changed-line/branch
+  coverage. The independent 1,257-control comparison retains 1,241 exact and
+  sixteen one-ULP results. Full-tox run 52776590285 failed only its typecheck
+  environment on six Typer 0.33.0 deprecation diagnostics; fourteen other
+  default environments passed. The scoped callback correction removed those
+  deprecated arguments; its V6 Operational run then exposed 45 coloured-output
+  assertion failures. V7 at `1d30e5381ed7a812910cc4d9172525e5be8fa791`
+  normalizes display text and exercises 45 actual ANSI cases. Independent
+  source-profile replays passed 157 tests on both Typer 0.30.1 and 0.33.0;
+  removing only normalization fails the expected 45 cases. The current
+  full-tox run 52788926007 passed all fifteen configured environments at
+  that exact clean revision. Installed coverage passed 6,727 tests, with
+  35 skips and one expected failure; Operational separately passed all
+  25 changed lines and six changed branches. Four bridge jobs and all
+  sixteen binding/conformance jobs passed. The three independent reviews
+  pass their bounded scopes; required privacy and upstream receiving remain
+  open. Preserve
+  the [failed run](../../verification/track20-receiving-reconciliation-20261230/evpi-full-tox-failure-80689a1-v1.json), distinct runtime
+  profiles and narrower Blocker-Bounty refusal domain. Do not repeat unrelated
+  accepted provider qualifications.
+- [~] Qualify the additional Kairos stateful scheduler and occupancy contract
+  above the received test-only prerequisite. PR554's reviewed candidate
+  `9eeb9d19518f17896b42c7e6e6a28270645a15db` was received through the five
+  enforced gates at `86c2fe680c32aa85fa53e6a5de344519d3258ddc`, with the exact
+  reviewed tree. Independent policy review confirms ordinary source receipt
+  under the existing owned-surface rule; release gates remain separate.
+  PR555 freezes additive binding `690ecd65f0785adb0681c030d94871a3bdb50ec8`.
+  Require the authoritative payload/dispatch identity and copied event-log
+  contract to pass native qualification and independent review before receiving
+  either successor or replacing the production scheduler.
+  The exact PR555 hosted Rust 1.99.1 library and wheel passed independent
+  identity/lifetime execution and a five-event fixture with two separately
+  decoded IPC packets across all 14 columns. The PR554 Linux installed-beta
+  setup failure and both candidates' npm/docs failures remain open in the
+  operational handoff. PR555's project-coverage failure precedes comparison:
+  its earlier unreceived base has no trusted main artifact. Obtain the actual
+  received-main coverage, synchronize the source-identical binding and pass
+  its current enforced aggregate before receiving it. No failed release gate
+  is waived by the narrower prerequisite receipt.
+  Preserve the accepted 603 schedules, 3,840 clock cases and occupancy controls.
+- [x] Compare the raw MARS fitting policy independently with known answers and
+  the retained Digital Equity policy. Three frozen controls show non-equivalence
+  in both directions; preserve the local quantile hinge-pair/ridge method and
+  its CV helpers as a distinct contract. Do not override the compiled `Earth.fit`
+  support flag or hide fitting-policy differences with a tolerance.
+- [~] Receive the bounded raw-fit boundary correction in
+  [MARS PR271](https://github.com/edithatogo/mars/pull/271), candidate
+  `bfe9c388d8d73067e19bcba899926385c56f49c0`. Independent reproduction passed
+  16 actual fit calls (11 successful, five refused), 829 predictions including
+  434 disjoint held-out points, and 34 preserved Rust tests. Constant fits and
+  unused trailing features retain their complete input shape; invalid weights
+  are refused. Hosted Rust 1.101.0/Python 3.14.11 qualification passed 43 tests,
+  zero skips, with all 44 native payload hashes matched independently.
+  All 37 applicable checks and three independent reviews pass. Upstream
+  protected receiving remains open because main reports protection disabled;
+  the exact operational/owner disposition is recorded separately. No consumer
+  pin or production fitter changes here.
+- [!] Receive the exact reviewed privacy classification through the existing
+  central writer, whose parent receiving package is now
+  [Repository Standards PR836](https://github.com/edithatogo/repository-standards/pull/836)
+  after historical PR805 and PR831. The [native V2 handoffs and independent
+  reviews](../../verification/track20-receiving-reconciliation-20261230/README.md#exact-privacy-handoffs-to-the-existing-central-writer)
+  contain publication's two checksum identities, Manski's four checksum
+  identities and EVPI's sixteen synthetic numeric spans. The failed gate is
+  preserved. A received producer, approved adoption handoff and fresh consumer
+  checks are required; this integrator does not write a competing registry.
+
+Generic publication ownership is within the existing repository; ModernDiD's
+actual owner is `jordandeklerk/moderndid`, not an `edithatogo` sibling. Its
+previously qualified bounded procedures remain distinct from conservative local
+intervals and the new shared Manski contract. Technical synthetic qualification
+supplies no empirical or publication authority.

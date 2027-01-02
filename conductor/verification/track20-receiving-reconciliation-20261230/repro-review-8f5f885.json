@@ -1,0 +1,456 @@
+{
+  "schema_version": "track20.manski.consumer.repro-review.v1",
+  "review_id": "TRACK20-MANSKI-CONSUMER-REPRO-8F5F885",
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "/root/manski_repro_review",
+  "role": "independent_reproducibility_and_integration",
+  "authored_candidate": false,
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 344,
+  "candidate_revision": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+  "candidate_tree": "7a1db6f118179781445d08f8fa540aadfe2eec59",
+  "local_same_tree_revision": "5613803c4edf70bc3d54cf227fd7523d88fc4eff",
+  "stacked_publication_revision": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+  "provider_repository": "edithatogo/voiage",
+  "provider_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+  "provider_tree": "2106adb7e408d008068310e39469facbeaf18fc0",
+  "disposition": "PASS",
+  "scope": "Exact-candidate source integration, retained installed native qualification and independent archive/typed/numerical provenance review. This pass does not grant upstream or downstream receiving or complete Stage A.",
+  "material_findings": [],
+  "qualification_status": "Candidate native and interoperability evidence independently verified; protected receiving held.",
+  "assessment": [
+    "GitHub confirms exact DE8f5f885/tree7a1, provider5c85795/tree2106, successful native run52775007343/job163349178526 and artifact18252725504. The retained ZIP exactly matches the independently obtained GitHub digest and size.",
+    "All25 archive entries are readable, unique and safe regular paths. All24 indexed files are present with matching SHA-256, byte counts and ZIP CRC; there are no missing or unindexed evidence files. The sole unindexed entry is the root artifact-index.json itself.",
+    "The exact eight-path integration adds two qualification files, existing estimator/workflow/test registrations and a versioned source-forward record. Every frontier and package file is unchanged from the stacked publication candidate. Every pre-existing workflow job is identical; the remaining workflow changes are exactly two explicit new test-path triggers.",
+    "The observed provider is installed non-editably in its own frozen Python3.15.2 environment with PyArrow26.0.1, Polars2.2.0, Rust1.99.1 and uv0.13.6. The separate consumer uses Python3.15.1/PyArrow27.0.0. The exact eight-wheel consumer requirements were regenerated without installation and match the archived manifest byte for byte.",
+    "All191 installed Python-source hashes match authenticated blobs at provider5c85795. Source and lock hashes match; embedded clean-source-state and length-prefixed build IDs were independently recomputed. The executed worker requires a compiled extension inside the provider environment and wraps the actual native entry only to count calls before invoking it.",
+    "A separate forward-stack decoder reconstructed all six retained packets. Three request packets were additionally decoded with the native Polars reader, and all94 parameter tables were independently reconstructed and decoded. Manifest versions, exact identities, strict column types, nullability, complete byte consumption, row counts, request linkage, payload digests and IPC digests agree.",
+    "The actual retained response records contain188 native invocations through Arrow and Polars:166 returned results for83 cases and22 refusals for11 cases. Both interfaces agree per case. Counts reconcile with all three worker replies and the exact source that executed; they are no longer merely planned counts.",
+    "Independent exact interval algebra agrees with all83 returned cases without tolerance. Feasible endpoint witnesses were verified for all78 nonempty tightened intervals; all five incompatible sets retain explicit status and null tightened bounds/widths. All166 returned result schemas and content digests agree, and the aggregate outputs digest reproduces.",
+    "True zero, exact positive underflow and incompatible assumptions remain distinct. Three direct local production calls independently confirm genuine zero success, the expected incompatibility refusal, and the documented binary64 output-underflow refusal for the exact interval[0,5e-325]. Decimal-tenth versus binary64-tenth precision, one-third input policy, extreme exact support, shifted supports and missingness are preserved.",
+    "Protected synthetic input is refused by both public interfaces, with no numerical result. Null input remains null and is refused. Units and canonical rational precision survive transmission; all returned supports, shares and missingness fractions match their requests. Caller hold=false propagates without granting publication or scientific acceptance, while the qualification receipt retains its overall promotion hold.",
+    "The original81 controls and versioned82-control extension reproduce their preserved digests. Earlier methods findings, failed injected probe, missing-provider preflight and failed workflow/continuation logs are retained with hashes. No old qualification is rewritten or treated as a pass.",
+    "Both required prerequisites remain open/unmerged at this review: VoiagePR1499 and publicationPR339. The complete native artifact correctly retains upstream_received=false, stage_a_complete=false, scientific_acceptance=false, publication_authorised=false, production_route_changed=false and an empty retirement list."
+  ],
+  "native_artifact": {
+    "id": 18252725504,
+    "name": "track20-manski-52775007343-1",
+    "run_id": 52775007343,
+    "job_id": 163349178526,
+    "head_revision": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+    "job_conclusion": "success",
+    "run_conclusion": "success",
+    "sha256": "c75342d684448e049bd413ad83942b859f00f7ccfa45242b96f9623e44ee2425",
+    "bytes": 177101,
+    "zip_entries": 25,
+    "indexed_files": 24,
+    "qualification_receipt_sha256": "c4cfb9f6584b1eeab01c7c32c21c1be1bc883c959e87c405d91135496a1d0941",
+    "missing_files": [],
+    "unindexed_evidence_files": [],
+    "duplicate_paths": []
+  },
+  "verified_counts": {
+    "native_calls": 188,
+    "api_calls": 188,
+    "returned_results_across_both_apis": 166,
+    "numerical_cases": 83,
+    "feasible_cases": 78,
+    "incompatible_assumption_cases": 5,
+    "refused_cases": 11,
+    "refusal_results_across_both_apis": 22,
+    "hosted_independent_boundary_decodes": 9,
+    "hosted_independent_parameter_decodes": 94,
+    "reviewer_retained_packet_decodes_pyarrow": 6,
+    "reviewer_additional_native_polars_request_decodes": 3,
+    "reviewer_reconstructed_parameter_decodes": 94,
+    "installed_python_source_files": 191,
+    "independent_result_schema_and_digest_comparisons": 166,
+    "direct_local_production_edge_checks": 3
+  },
+  "numerical_comparison": {
+    "method": "Independent exact interval algebra and feasible endpoint witnesses; no provider numerical function or qualification oracle imported.",
+    "tolerance_used": false,
+    "discrepancies": [],
+    "result_status_counts": {
+      "feasible": 78,
+      "incompatible_assumptions": 5
+    },
+    "assumption_counts": [
+      {
+        "mtr": null,
+        "mts": false,
+        "count": 14
+      },
+      {
+        "mtr": null,
+        "mts": true,
+        "count": 13
+      },
+      {
+        "mtr": "nonnegative",
+        "mts": false,
+        "count": 12
+      },
+      {
+        "mtr": "nonnegative",
+        "mts": true,
+        "count": 20
+      },
+      {
+        "mtr": "nonpositive",
+        "mts": false,
+        "count": 12
+      },
+      {
+        "mtr": "nonpositive",
+        "mts": true,
+        "count": 12
+      }
+    ],
+    "distinct_local_contract_outcomes": {
+      "equal_after_single_binary64_reporting_conversion": 74,
+      "local_raises_upstream_returns_null_incompatibility": 5,
+      "outside_local_shortest_decimal_input_policy": 3,
+      "local_refuses_binary64_output_underflow_exact_provider_retains_positive_width": 1,
+      "documented_native_input_refusal": 11
+    },
+    "preserved_v1_controls": {
+      "count": 81,
+      "sha256": "0903c8a8753a07e3bbdb1f26471d6091f58929356d4f04fb904f8c0024f66570"
+    },
+    "versioned_v2_controls": {
+      "count": 82,
+      "sha256": "25a3c90d4e7200568297c29fc7f6400890eab836609a2ccada5cbbb6114e1e11"
+    },
+    "outputs_sha256": "05bc49cf91cd429bb45d11f977679b4c5f4b5047ac9b95b8eb7169ac3e0ab20f",
+    "focused_local_checks": [
+      {
+        "case": "zero-singleton",
+        "status": "true_zero_returned",
+        "tightened_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "near-incompatible",
+        "status": "expected_refusal",
+        "message": "assumptions are mutually incompatible (lb > ub)"
+      },
+      {
+        "case": "binary64-output-underflow",
+        "status": "expected_refusal",
+        "message": "sensitivity result underflow"
+      }
+    ],
+    "reporting_underflow": {
+      "exact_tightened_interval": [
+        "0",
+        "5e-325"
+      ],
+      "exact_width_positive": true,
+      "binary64_width": 0.0,
+      "local_status": "expected ValueError: sensitivity result underflow",
+      "native_status": "feasible exact rational interval; positive width preserved"
+    },
+    "remaining_semantic_differences": [
+      "The exact upstream contract admits rational inputs outside the local shortest-decimal input policy; three controls intentionally preserve that distinction.",
+      "Five incompatible treatment-assumption cases return explicit null bounds upstream and raise the documented local error.",
+      "The local binary64 reporting contract refuses positive output underflow that the exact upstream contract can represent."
+    ]
+  },
+  "runtime_and_dependency_identities": {
+    "profiles": {
+      "consumer_python": "3.15.1",
+      "consumer_pyarrow": "27.0.0",
+      "provider_python": "3.15.2",
+      "provider_pyarrow": "26.0.1",
+      "polars": "2.2.0",
+      "provider_numpy_from_install_log": "2.5.5",
+      "rust": "1.99.1",
+      "uv": "0.13.6",
+      "provider_installation": "frozen, non-editable, focused-tests"
+    },
+    "consumer_wheels": [
+      {
+        "package": "polars",
+        "version": "2.2.0"
+      },
+      {
+        "package": "polars-runtime-32",
+        "version": "2.2.0"
+      },
+      {
+        "package": "pyarrow",
+        "version": "27.0.0"
+      },
+      {
+        "package": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "package": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "package": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "package": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "package": "rpds-py",
+        "version": "2026.9.1"
+      }
+    ],
+    "native_build_id": "11aed8140009c986cf66bd0575cedf36c6b9b6fe603e595f57f689faef7f8492",
+    "native_source_state_sha256": "92ed0053cd4e70e7974e514cca23733e445b5e04069776a6a73595abdf2910de",
+    "native_library_observed_sha256": "0005287857fe15643c683e3ac3f0a166efc1be7fbf7ed69c85799434c41926a8",
+    "source_state_and_build_id_recomputed": true,
+    "consumer_source_hashes": {
+      "tests/verify_track20_manski.py": {
+        "sha256": "bfc29a38097cf04498a2cbf9d84b5ccfa55ebf47990524fdc1d018e392f13741",
+        "git_blob": "e4dd4816cf544e0de34fbc70e91f7f44de0b622e",
+        "bytes": 31063
+      },
+      "tests/test_track20_manski.py": {
+        "sha256": "aa71724827df9508935135cbfeb5c65779696f1b3c50f628b27a733e16856adb",
+        "git_blob": "64c96429a83c8181508576efcbace9fa39d3b328",
+        "bytes": 11839
+      },
+      "frontier/provider_ipc.py": {
+        "sha256": "eac44f3a71623d13f6d64f746c39b03686560bcd62b46160cdd0dd2b1199285b",
+        "git_blob": "1530bfd68f57badff26d7b86111467410a03ac09",
+        "bytes": 4989
+      },
+      "frontier/quasi_experimental_frontier.py": {
+        "sha256": "d60f6ef4f9afba0f5f2b5d29d06ebd6d5471c21780e33f3460556a61f911355d",
+        "git_blob": "140fccef75f87b70b7adf838a4e66e372c1d76b9",
+        "bytes": 57735
+      },
+      "tests/interop/record_parity.sh": {
+        "sha256": "6abb27788cbb9d70c0ba776c2fd6373f6fae86810bc04c01084e26d8cb7482ef",
+        "git_blob": "fbbffba9b8bb112767c12cc81a5750c541ef2754",
+        "bytes": 829
+      },
+      "tests/verify_track20_innovate_consumer.py": {
+        "sha256": "480266f879f58de8cd821f38fe5d0c799e3ad4ba6ce6352aa601657c0ea2f646",
+        "git_blob": "1b34c9a366236ce8b2f8476348e5eeccb8af81c9",
+        "bytes": 9182
+      },
+      ".github/workflows/track20-dapane-discount-receiving.yml": {
+        "sha256": "2e2057001ee27924fc4cd4d0e524f4b2464f3c3f6ebc9b9f90aaeabc0e269a33",
+        "git_blob": "cfd7f65447b966e9d3ee89ab7bc792ca0196208b",
+        "bytes": 74231
+      }
+    },
+    "provider_source_hashes": {
+      "rust/Cargo.lock": {
+        "sha256": "fe5e16ea30d4f59d1b9c37a5914238825309b3c12e196c5c5a53a0ec9e1be7ab",
+        "git_blob": "17a47beda66b5f1a3d9d7456526dfbc31228989c",
+        "bytes": 39492
+      },
+      "specs/partial-identification/v1/manski.schema.json": {
+        "sha256": "de903dc642f40e2f18df6b333c9d88c56e655db16d608713a390b43ada0e62f6",
+        "git_blob": "e6c359c0ef3ce77cb3f728f973ccd5f9a0a5a3df",
+        "bytes": 7142
+      },
+      "uv.lock": {
+        "sha256": "a33e4573226a0808932fe2d2408571ae2409e0f73584bb2a0555d5197e40d8a6",
+        "git_blob": "d7d67dfe18f1c99c488a15daaa6aca583aaa9c6c",
+        "bytes": 408839
+      },
+      "voiage/_runtime.py": {
+        "sha256": "bf562cf9d37e57a2b4a47c4f46bcf16f50fc878d61b2696113608380b7a7500b",
+        "git_blob": "6f7a7cd860a2bc3bb84fabb4c2aa3a530b3a9fc4",
+        "bytes": 21558
+      },
+      "voiage/experimental/manski.py": {
+        "sha256": "98dff0cb235fddd9a96d432596ad07453225d9c554df6319bd1aa081f8096d89",
+        "git_blob": "f3b17f9468e5a089dce77e38b139e16afd0064d3",
+        "bytes": 3165
+      },
+      "voiage/experimental/paired_draws.py": {
+        "sha256": "f13e9ad82b3d6cced601d0c5fc2b454f03bbb27583fcd0555b1db23b4faddc7d",
+        "git_blob": "8122f666204a55f6dc0bb83165b33c45e3647527",
+        "bytes": 6534
+      }
+    },
+    "installed_python_inventory_sha256": "a1f5e039aca527c6543d450b55cdfe25bc3c0227f4cf1a3037c2b9f7ce283189"
+  },
+  "independence_and_limits": [
+    "No author worktree, production code, scanner, registry, workflow or remote state was modified. The archive was not downloaded again.",
+    "The reviewer inspected the actual hosted native execution and its retained packets. The provider binary was not rebuilt or reexecuted locally; the independent numerical and typed comparisons operated on the retained evidence.",
+    "This archive records the installed native-library SHA-256 rather than retaining the wheel or shared-library bytes. Source/build identity and observed execution are verified through authenticated source, the guarded exact worker, the hosted job and its archive; standalone binary replay from this ZIP alone is not claimed.",
+    "The94 parameter streams inside the hosted worker are transient. Their execution counts are substantiated by the exact guarded source and retained replies; the reviewer separately reconstructed and decoded all94 request tables.",
+    "Qualification is bounded to these synthetic inputs, six assumption sets and declared exact-rational method. It does not establish empirical treatment identification, disclosure safety, general model validation or publication rights.",
+    "Source equivalence is bounded to the eight-path Manski delta above publicationPR339. The separately reviewed publication implementation was not requalified here.",
+    "The complete native job pass is not a declaration that every downstream protection gate passes or that either upstream prerequisite has been received."
+  ],
+  "preserved_historical_evidence": {
+    "integrated-continuation-attempt1.log": {
+      "sha256": "f63e39fef443f20ae94daaf8e6b657163e3f0327e96ca043c20f865ba192ac44",
+      "bytes": 1380,
+      "tail": [
+        "Ran 67 tests in 7.263s",
+        "",
+        "FAILED (failures=1)"
+      ]
+    },
+    "integrated-continuation-attempt2.log": {
+      "sha256": "6966b95c9c0eae93f9795f2ae16227af45a72f8a9224327d0e113dd60e20e9a0",
+      "bytes": 166,
+      "tail": [
+        "Ran 67 tests in 9.276s",
+        "",
+        "OK"
+      ]
+    },
+    "integrated-workflow-attempt1.log": {
+      "sha256": "3c0784e03a2142fb9acb0612f94822a2fbed0ea8c1a01b0a6ca1705c7506b401",
+      "bytes": 935,
+      "tail": [
+        "Ran 110 tests in 6.303s",
+        "",
+        "FAILED (failures=1)"
+      ]
+    },
+    "integrated-workflow-attempt2.log": {
+      "sha256": "c9023523b75650b9eaee58470d3c7a3b269e796c0b987c7e43a021e381ba891b",
+      "bytes": 910,
+      "tail": [
+        "Ran 110 tests in 7.862s",
+        "",
+        "FAILED (errors=1)"
+      ]
+    },
+    "integrated-workflow-attempt3.log": {
+      "sha256": "909f87cf98975e26ca7937f2f2d7982f7c2f1c20b96afe297f665fca5df7f891",
+      "bytes": 210,
+      "tail": [
+        "Ran 110 tests in 6.910s",
+        "",
+        "OK"
+      ]
+    },
+    "provider-environment-preflight-v1.json": {
+      "sha256": "020dcde13c7addef4e9a103cbdd6b738105d0e05bf440c562bda9e239d0f1f15",
+      "bytes": 468
+    },
+    "methods-v2-underflow-success-probe.json": {
+      "sha256": "1b2b68324172b89646beb4c167815cec94c03a86a0573130a14dbf91b089b59e",
+      "bytes": 1185
+    },
+    "methods-review-75d32a0.json": {
+      "sha256": "7dc36ca144fdd6067af26fbb37d9c4ed7e5a41c09736f7e46ba0ea6c40ba1b01",
+      "bytes": 12134
+    },
+    "methods-review-9ce47a6-addendum.json": {
+      "sha256": "cddd6eaa28c82df1c2f4ca70ebd9a76d646bbd423729bbf11b215ab13ce4a476",
+      "bytes": 6269
+    },
+    "methods-review-8f5f885-addendum.json": {
+      "sha256": "7ba8098a6c29341a0eed28db2455b8e31d2aa272acbc84b2a68ca7946a32a0d0",
+      "bytes": 13046
+    }
+  },
+  "reviewer_source_probe_correction": {
+    "exit_code": 1,
+    "error": "AssertionError",
+    "incorrect_assumption": "Removing the added Manski job should leave the entire workflow identical.",
+    "observed_delta": "The two new test paths are also explicitly added to the pull-request path filter.",
+    "resolution": "The corrected reviewer assertion verifies exactly those two additions, then requires all remaining configuration and every pre-existing job to be identical.",
+    "candidate_source_changed": false,
+    "native_or_project_test_failure": false
+  },
+  "receiving_dependencies": [
+    {
+      "repository": "edithatogo/voiage",
+      "number": 1499,
+      "state": "open",
+      "merged": false,
+      "head_sha": "5c85795843f36910cd7a085a8e252ad96174afa2",
+      "base_sha": "cbe2af5bf092d0a2e03dba7b49dcdce0bb7d3c58",
+      "draft": false,
+      "merge_commit_sha": "a3fe44ad8e4b5d2e20ef7b67df72a19a0d78cd03",
+      "url": "https://github.com/edithatogo/voiage/pull/1499"
+    },
+    {
+      "repository": "edithatogo/digitalequity",
+      "number": 339,
+      "state": "open",
+      "merged": false,
+      "head_sha": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+      "base_sha": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+      "draft": false,
+      "merge_commit_sha": "cedf048e5e0539b4bfcc6ef74dd71856efdb886e",
+      "url": "https://github.com/edithatogo/digitalequity/pull/339"
+    }
+  ],
+  "remaining_receiving_requirements": [
+    "Complete VoiagePR1499 privacy resolution and protected upstream receiving, then bind the exact merged provider revision through an explicit reviewed qualification/provenance addendum.",
+    "Receive the publicationPR339 prerequisite before receiving this stacked consumer candidate; preserve its independent archive and governance qualifications.",
+    "Complete the complementary independent panel and current protected downstream checks on the exact revision to be received.",
+    "A later Stage B change requires separately reviewed full application routing, accepted-domain and rollback evidence. This candidate changes no production route and retires no local implementation."
+  ],
+  "upstream_received": false,
+  "stage_a_complete": false,
+  "stage_b_authorised": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "synthetic_only": true,
+  "production_route_changed": false,
+  "production_implementations_retired": [],
+  "source_modified_by_reviewer": false,
+  "remote_mutations_by_reviewer": false,
+  "artifacts": {
+    "manski-8f5f885-native.zip": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/manski-consumer/manski-8f5f885-native.zip",
+      "sha256": "c75342d684448e049bd413ad83942b859f00f7ccfa45242b96f9623e44ee2425",
+      "bytes": 177101
+    },
+    "repro-archive-probe-8f5f885.py": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/manski-consumer/repro-archive-probe-8f5f885.py",
+      "sha256": "f1d468d01793148357d31fc3a7ee66f1e83a20cbe3d9e01c0c2913a8caa7467c",
+      "bytes": 29391
+    },
+    "repro-archive-probe-8f5f885.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/manski-consumer/repro-archive-probe-8f5f885.json",
+      "sha256": "70f5770e9a34b9b346670797fd3695e1f58a0fe75e9091202297bf842829f967",
+      "bytes": 44260
+    },
+    "repro-source-integration-8f5f885.py": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/manski-consumer/repro-source-integration-8f5f885.py",
+      "sha256": "771db7ff99e86ab3a7dc6465f5e931db8471fd46a0a66a9007a135d26dce31dd",
+      "bytes": 4457
+    },
+    "repro-source-integration-8f5f885.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/manski-consumer/repro-source-integration-8f5f885.json",
+      "sha256": "fd63723ab281134db5dcc43ba99a04113f1aac47cd2318df109f9133ac667043",
+      "bytes": 5757
+    },
+    "repro-remote-8f5f885.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/manski-consumer/repro-remote-8f5f885.json",
+      "sha256": "3428701920153b2af68d2a0b74aaa424521a49146c787512156333ff64557826",
+      "bytes": 1365273
+    },
+    "repro-prerequisites-8f5f885.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/manski-consumer/repro-prerequisites-8f5f885.json",
+      "sha256": "16d4adb8b02ec8e896901446c2a1059422d00c823ad0ed5a9c173f3eb1fa432c",
+      "bytes": 906
+    },
+    "repro-native-job-163349178526.log": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/manski-consumer/repro-native-job-163349178526.log",
+      "sha256": "1f04ad660a61713c47a0180efceb3eb8f7fa5b788957ba426a69f691a45d6e6c",
+      "bytes": 70758
+    },
+    "methods-review-8f5f885-addendum.json": {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/manski-consumer/methods-review-8f5f885-addendum.json",
+      "sha256": "7ba8098a6c29341a0eed28db2455b8e31d2aa272acbc84b2a68ca7946a32a0d0",
+      "bytes": 13046
+    }
+  }
+}

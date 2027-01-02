@@ -3,17 +3,19 @@
 ## Objective
 
 Move reusable, domain-agnostic algorithms currently mirrored in
-`digitalequity/frontier/*.py` into their owning upstream `edithatogo` sibling
-repositories without losing any verified repository capability in the interim.
+`digitalequity/frontier/*.py` into their verified owning repositories or canonical shared package
+boundaries without losing any verified repository capability in the interim.
 
 ## Non-Destructive Two-Stage Cutover Rule
 
 Every slice in this track **must** execute in two strictly gated stages:
 
-- **Stage A (Upstream Confirmed & Parity-Verified):** The upstream sibling
-  repository PR is merged, its release/commit SHA is pinned in `digitalequity`,
-  and an interoperability parity receipt passes demonstrating numerical and
-  contract equivalence against the existing local `frontier/*.py` implementation.
+- **Stage A (Upstream Confirmed & Parity-Verified):** The owning provider
+  implementation PR is merged, its reviewed release/commit SHA is pinned in
+  `digitalequity`, and passing native and interoperability receipts establish
+  the supported numerical and semantic contract. Independent comparison,
+  acceptance and rollback evidence must be recorded. Legitimately different
+  local policies remain distinct and are not silently narrowed.
 - **Stage B (Gated Cutover & Mirror Retirement):** *Only after Stage A is
   confirmed and receipted*, rewire `digitalequity` to consume the upstream
   capability directly and retire the duplicated local mirror logic (retaining
@@ -73,8 +75,9 @@ be removed** before Stage A confirmation is recorded and verified.
 - **Stage A:** Land generic hazard-cascade DES/ABM and Arrow streaming sinks
   (`dapane`/`voiage`) in `kairos`, contract-first `populate.cohort.v1` in
   `populate`, `syspop-core` contracts in `Syspop`, MARS JSON model-spec export
-  in `mars-earth`, and HonestDiD/Manski MTR+MTS bounds in `moderndid` (or shared
-  econometrics crate). Pin upstream SHAs and record passing parity receipts.
+  in `edithatogo/mars`, bounded HonestDiD procedures in
+  `jordandeklerk/moderndid`, and exact shared Manski MTR+MTS bounds in
+  `edithatogo/voiage`. Pin upstream SHAs and record passing parity receipts.
 - **Stage B (gated on Stage A):** Consume upstream directly and retire
   duplicated mirror logic in `frontier/kairos_populate_fnq_twin.py` and
   `frontier/quasi_experimental_frontier.py`.
@@ -146,13 +149,17 @@ flowchart TD
   `activity_diary_v1` → `kairos` → `innovate`).
 - **Formal bounded verification** (`proptest` + optional `Kani` on small Rust kernels).
 
-### TRACK-20-PR-4 — Shared Epistemic Publication & Governance Crate Extraction
+### TRACK-20-PR-4 — Shared Epistemic Publication & Governance Package Extraction
 
 - **Stage A:** Extract reusable VSUP bivariate choropleth rendering,
   per-`(state, geography_type)` complementary suppression reconstructability
   auditing, PMTiles v3 bounds validation, and the four-gate
-  CARE/epistemic-class Platinum promotion checker into a shared `edithatogo`
-  crate/package with a pinned release and parity receipt.
-- **Stage B (gated on Stage A):** Consume the shared upstream crate and slim
+  CARE/epistemic-class Platinum promotion checker into the canonical generic
+  package `packages/epistemic-publication` within `edithatogo/digitalequity`.
+  Receive this provider boundary in its own PR, pin its reviewed revision and
+  qualify the installed package before migrating application callers. This
+  ownership resolves the previous unnamed destination; it does not create a
+  second Digital Equity-specific implementation or grant publication authority.
+- **Stage B (gated on Stage A):** Consume the received shared package and slim
   `frontier/epistemic_figures.py` and `frontier/australian_atlas.py` to
   AU-specific data bindings.

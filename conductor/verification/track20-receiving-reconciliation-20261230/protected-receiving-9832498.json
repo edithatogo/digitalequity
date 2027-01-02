@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 341,
+  "reviewed_head": "8a77657c667d40eb3ccef9c112d421fa281c5a86",
+  "merged_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "reviewed_and_merged_tree": "0fee628ee33ed456703e9681e847a330b3ca4b64",
+  "merge_method": "squash",
+  "protected_rule_id": 30015852,
+  "required_contexts": [
+    "contracts",
+    "continuation-contracts",
+    "estimator",
+    "source-contract",
+    "rust-advisory / advisory-audit",
+    "policy",
+    "lock-inventory",
+    "privacy",
+    "coverage",
+    "mutation",
+    "evidence"
+  ],
+  "all_required_contexts_passed": true,
+  "checks": [
+    {
+      "id": 163322737096,
+      "name": "evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163322737096"
+    },
+    {
+      "id": 163321948430,
+      "name": "codecov",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163321948430"
+    },
+    {
+      "id": 163318175157,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/runs/163318175157"
+    },
+    {
+      "id": 163315294301,
+      "name": "alint",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315294301"
+    },
+    {
+      "id": 163315294155,
+      "name": "community",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315294155"
+    },
+    {
+      "id": 163315294004,
+      "name": "dependency-policy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315294004"
+    },
+    {
+      "id": 163315293966,
+      "name": "conductor",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315293966"
+    },
+    {
+      "id": 163315293953,
+      "name": "zizmor",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315293953"
+    },
+    {
+      "id": 163315293859,
+      "name": "conflicts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315293859"
+    },
+    {
+      "id": 163315293754,
+      "name": "opengrep",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315293754"
+    },
+    {
+      "id": 163315293723,
+      "name": "universal-health",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315293723"
+    },
+    {
+      "id": 163315293380,
+      "name": "scorecard",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315293380"
+    },
+    {
+      "id": 163315293241,
+      "name": "intake",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315293241"
+    },
+    {
+      "id": 163315293194,
+      "name": "ci-observation",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062970/job/163315293194"
+    },
+    {
+      "id": 163315291738,
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315291738"
+    },
+    {
+      "id": 163315291732,
+      "name": "policy",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315291732"
+    },
+    {
+      "id": 163315291699,
+      "name": "privacy",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315291699"
+    },
+    {
+      "id": 163315291666,
+      "name": "mutation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315291666"
+    },
+    {
+      "id": 163315291661,
+      "name": "lock-inventory",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315291661"
+    },
+    {
+      "id": 163315291184,
+      "name": "coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765063159/job/163315291184"
+    },
+    {
+      "id": 163315290931,
+      "name": "continuation-contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062970/job/163315290931"
+    },
+    {
+      "id": 163315290930,
+      "name": "rust-advisory / advisory-audit",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062970/job/163315290930"
+    },
+    {
+      "id": 163315290336,
+      "name": "source-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062970/job/163315290336"
+    },
+    {
+      "id": 163315290205,
+      "name": "estimator",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062546/job/163315290205"
+    },
+    {
+      "id": 163315289253,
+      "name": "source-preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062514/job/163315289253"
+    },
+    {
+      "id": 163315289111,
+      "name": "bounds-parity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062443/job/163315289111"
+    },
+    {
+      "id": 163315289025,
+      "name": "paignia-parity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062443/job/163315289025"
+    },
+    {
+      "id": 163315289020,
+      "name": "innovate-parity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062443/job/163315289020"
+    },
+    {
+      "id": 163315289006,
+      "name": "discount-parity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062443/job/163315289006"
+    },
+    {
+      "id": 163315288946,
+      "name": "kairos-parity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062443/job/163315288946"
+    },
+    {
+      "id": 163315288895,
+      "name": "mars-parity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062443/job/163315288895"
+    },
+    {
+      "id": 163315288838,
+      "name": "synthetic-silver",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062411/job/163315288838"
+    },
+    {
+      "id": 163315288831,
+      "name": "exact-allocation-parity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062443/job/163315288831"
+    },
+    {
+      "id": 163315288414,
+      "name": "cohort-parity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062443/job/163315288414"
+    },
+    {
+      "id": 163315288361,
+      "name": "synthetic-atlas",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062411/job/163315288361"
+    },
+    {
+      "id": 163315288226,
+      "name": "contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062409/job/163315288226"
+    },
+    {
+      "id": 163315287677,
+      "name": "support-replay",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765062402/job/163315287677"
+    },
+    {
+      "id": 163315258697,
+      "name": "Analyze (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765052009/job/163315258697"
+    },
+    {
+      "id": 163315258224,
+      "name": "Analyze (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765052009/job/163315258224"
+    },
+    {
+      "id": 163315258216,
+      "name": "Analyze (javascript-typescript)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765052009/job/163315258216"
+    },
+    {
+      "id": 163315257974,
+      "name": "Analyze (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/52765052009/job/163315257974"
+    }
+  ],
+  "branch_pruned": true,
+  "branch_absence_observation": "GitHub REST exact refs/heads/track20-upstream-parity-20261230 returned404 after observed merge.",
+  "panel_review_id": 6561399290,
+  "upstream_pins": {
+    "exact_populate": "e79a947f7574182fce52cc702e6162c0dcd5cd16",
+    "mars": "53c8a6aa0655a2a5410e9e343a621964efd5737a"
+  },
+  "capability_status": "Qualified and received for exact allocation and bounded MARS transport/prediction comparisons.",
+  "full_track20_stage_a_complete": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "limits": [
+    "Exact rational and binary64 allocation policies remain distinct; the near-tie difference is preserved.",
+    "General MARS fitting and the full Slice3 StageA gate remain open.",
+    "Previously accepted bounded providers retain their existing source pins and acceptance scope."
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "schema_version": "track20.provider-revision-matrix.v1",
+  "client_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "receiving_integrator": "Track 20 chat, designated by repository owner",
+  "digital_equity_received_main": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "status_scope": "Per-capability bounded evidence. A reviewed candidate is not a received provider. Historical rows do not assert unchanged current upstream main or extend prior qualification domains.",
+  "capabilities": [
+    {
+      "capability": "Dapane accepted discount and AU payer routes",
+      "repository": "edithatogo/dapane",
+      "qualified_or_candidate_revision": "1be40cbb801e3ce589ea06f138e09b5736688f0b",
+      "status": "Qualified and received",
+      "evidence": [
+        "../track20-stage-b1/decision.json"
+      ],
+      "outstanding_evidence": [],
+      "scope": "Previously accepted bounded Stage B1 routes; no new qualification requested or claimed."
+    },
+    {
+      "capability": "Voiage accepted finite decision and distributional routes",
+      "repository": "edithatogo/voiage",
+      "qualified_or_candidate_revision": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d",
+      "status": "Qualified and received",
+      "evidence": [
+        "../track20-stage-b1/decision.json"
+      ],
+      "outstanding_evidence": [
+        "A separately demonstrated common-offset EVPI regression has an open correction below. Historical bounded acceptance does not establish correctness outside its controls."
+      ],
+      "scope": "Original Stage B1 evidence retained; unrelated methods not requalified."
+    },
+    {
+      "capability": "Innovate temporal holdout and diffusion routes",
+      "repository": "edithatogo/innovate",
+      "qualified_or_candidate_revision": "963a06e89cea9347a4623d1fc70dd31ddb6d2872",
+      "status": "Qualified and received",
+      "evidence": [
+        "../track20-stage-b2/decision.json"
+      ],
+      "outstanding_evidence": [],
+      "scope": "Three accepted synthetic scenarios; no empirical policy conclusion."
+    },
+    {
+      "capability": "Paignia exact credal games and typed exports",
+      "repository": "edithatogo/paignia",
+      "qualified_or_candidate_revision": "f3170c59563fcb92e44c4daa74601c6e100aa62b",
+      "status": "Qualified and received",
+      "evidence": [
+        "../track20-stage-b2/decision.json"
+      ],
+      "outstanding_evidence": [],
+      "scope": "Two accepted synthetic games and their exact certificates."
+    },
+    {
+      "capability": "UOGTO core identity and JSON-LD serialization",
+      "repository": "edithatogo/UOGTO",
+      "qualified_or_candidate_revision": "846d6c3fd31d4630a4da2a0295b9bcba8b345e49",
+      "status": "Qualified and received",
+      "evidence": [
+        "../track20-stage-b2/decision.json"
+      ],
+      "outstanding_evidence": [],
+      "scope": "Pinned v1.1.0 core; serialization is not ontology entailment."
+    },
+    {
+      "capability": "Kairos bounded dispatch, clocks, diaries and occupancy exchanges",
+      "repository": "edithatogo/kairos",
+      "qualified_or_candidate_revision": "9cae22be79cd1eb103263bc1796fd174d6974378",
+      "status": "Qualified and received",
+      "evidence": [
+        "../../../docs/kairos-schedules.md",
+        "../../../docs/kairos-risk-clocks.md",
+        "../../../docs/household-occupancy.md"
+      ],
+      "outstanding_evidence": [
+        "A broader stateful production scheduler replacement requires the new authoritative identity/event-log binding and application replay."
+      ],
+      "scope": "603 schedules, 3840 clock cases and recorded occupancy controls remain bounded accepted evidence."
+    },
+    {
+      "capability": "Populate cohort fitting and separate TRS integerization",
+      "repository": "edithatogo/populate",
+      "qualified_or_candidate_revision": "88024d12691a0284a912bd4aef2b55e8ba138593",
+      "status": "Qualified and received",
+      "evidence": [
+        "../../../docs/cohort-interop.md",
+        "../../../docs/cohort-draws.md"
+      ],
+      "outstanding_evidence": [],
+      "scope": "Cohort/TRS contract is distinct from exact Hamilton allocation and unbounded local rational IPF."
+    },
+    {
+      "capability": "Syspop bounded population and activity-diary exchanges",
+      "repository": "edithatogo/Syspop",
+      "qualified_or_candidate_revision": "f6d5b84ce48a2b61ef74b899ac029022748d0435",
+      "status": "Qualified and received",
+      "evidence": [
+        "../../../docs/cohort-interop.md",
+        "../track20-held-cohort/README.md"
+      ],
+      "outstanding_evidence": [],
+      "scope": "Previously received synthetic population/diary qualification with protected holds retained."
+    },
+    {
+      "capability": "Populate exact-rational largest-remainder typed exchange",
+      "repository": "edithatogo/populate",
+      "qualified_or_candidate_revision": "e79a947f7574182fce52cc702e6162c0dcd5cd16",
+      "status": "Qualified and received",
+      "evidence": [
+        "protected-receiving-9832498.json",
+        "../../../docs/exact-populate-allocation.md"
+      ],
+      "outstanding_evidence": [
+        "Production provisioning, accepted-domain application replay and rollback remain required before replacing the local allocator."
+      ],
+      "reviewed_upstream_revision": "006aba18177cbcd39894eab6048924c499e37242",
+      "upstream_pr": 24,
+      "consumer_received_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+      "consumer_pr": 341,
+      "numerical_comparison": {
+        "controls": 267,
+        "native_calls": 534,
+        "independent_decodes": 1068,
+        "refusals": 6,
+        "exact_near_tie": [
+          0,
+          1
+        ],
+        "binary64_near_tie": [
+          1,
+          0
+        ],
+        "tolerance_used": false
+      },
+      "scope": "Bounded u64/canonical rational API; no silent narrowing of unbounded local integers."
+    },
+    {
+      "capability": "MARS bounded model-spec prediction and null-score serialization",
+      "repository": "edithatogo/mars",
+      "qualified_or_candidate_revision": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+      "status": "Qualified and received",
+      "evidence": [
+        "protected-receiving-9832498.json",
+        "../../../docs/mars-prediction.md"
+      ],
+      "outstanding_evidence": [
+        "Production fit-policy equivalence, application provisioning and rollback are separate requirements."
+      ],
+      "reviewed_upstream_revision": "edac9147ad355fbdf37372b53bfbbeb327e977fb",
+      "upstream_pr": 270,
+      "consumer_received_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+      "consumer_pr": 341,
+      "numerical_comparison": {
+        "native_calls": 88,
+        "model_specs": 80,
+        "predictions": 16080,
+        "maximum_absolute_difference": 2.689046148265808e-13,
+        "python_fits": 5,
+        "compiled_fits": 0
+      },
+      "upstream_protection": "No enforced main protection was present at the ordinary upstream PR merge; no bypass was used."
+    },
+    {
+      "capability": "ModernDiD bounded identified-set and conditional procedures",
+      "repository": "jordandeklerk/moderndid",
+      "qualified_or_candidate_revision": "1c2b59220f6ccb8fbae15717136b0599396eacca",
+      "status": "Qualified and received",
+      "evidence": [
+        "../../../docs/moderndid-bounds.md",
+        "../../../docs/conditional-sensitivity.md"
+      ],
+      "outstanding_evidence": [
+        "General confidence-set equivalence and empirical treatment identification are not established."
+      ],
+      "scope": "External owner verified. Conditional/disconnected provider sets remain distinct from conservative local intervals; Python3.14.10 qualification is preserved."
+    },
+    {
+      "capability": "Shared exact Manski MTR/MTS bounds and installed typed consumer",
+      "repository": "edithatogo/voiage",
+      "qualified_or_candidate_revision": "5c85795843f36910cd7a085a8e252ad96174afa2",
+      "status": "Qualified but not received",
+      "evidence": [
+        "manski-receiving-panel-8f5f885.json",
+        "manski-native-8f5f885-summary.json",
+        "manski-privacy-native-v2.json",
+        "manski-privacy-review-v2.json"
+      ],
+      "outstanding_evidence": [
+        "Resolve four exact upstream privacy identities through the central writer and receive Voiage PR1499 under its protections.",
+        "Receive publication PR339; bind the actual merged provider revision through a reviewed addendum before receiving stacked DE PR344.",
+        "Pass current downstream privacy/evidence gates; full application routing and rollback remain Stage B requirements."
+      ],
+      "upstream_pr": 1499,
+      "consumer_pr": 344,
+      "consumer_candidate_revision": "8f5f8854435bbc0e4b3054a3615677e2d33dc136",
+      "numerical_comparison": {
+        "native_calls": 188,
+        "numerical_cases": 83,
+        "feasible": 78,
+        "incompatible_assumptions": 5,
+        "refusals": 11,
+        "independent_parameter_decodes": 94,
+        "independent_boundary_decodes": 9,
+        "exact_oracle_discrepancies": 0,
+        "tolerance_used": false
+      },
+      "scope": "Exact rational inputs, incompatible null results and local binary64 reporting refusal remain explicit distinct contracts; wheel/library bytes are not retained in the consumer archive."
+    },
+    {
+      "capability": "Generic epistemic publication and governance package",
+      "repository": "edithatogo/digitalequity",
+      "qualified_or_candidate_revision": "f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29",
+      "status": "Qualified but not received",
+      "evidence": [
+        "publication-panel-f9c84ce.json",
+        "publication-privacy-native-v2.json",
+        "publication-privacy-review-v2.json"
+      ],
+      "outstanding_evidence": [
+        "Central writer must review and receive the exact two public-checksum privacy identities and provide the adopted producer handoff.",
+        "Pass current privacy/evidence gates and receive PR339 before normal application provisioning and Stage B delegation."
+      ],
+      "package_path": "packages/epistemic-publication",
+      "provider_source_revision": "692f74b2c9e004e9c4febe53accd8135bf9908b2",
+      "pull_request": 339,
+      "numerical_comparison": {
+        "comparisons": 3032,
+        "refusals": 52,
+        "independent_ipc_streams": 10,
+        "indexed_files": 28,
+        "missing_indexed_files": 0
+      },
+      "scope": "VSUP/rendering, complementary suppression, PMTiles bounds and four structural gates; seven stricter PMTiles refusals remain distinct. Technical publication capability grants no research publication authority."
+    },
+    {
+      "capability": "EVPI common-offset numerical correction",
+      "repository": "edithatogo/voiage",
+      "qualified_or_candidate_revision": "80689a1a4c14a815c6a02d373dbe957ad1eb10fd",
+      "status": "Implemented but not qualified",
+      "evidence": [
+        "evpi-full-tox-failure-80689a1-v1.json",
+        "evpi-privacy-native-v2.json",
+        "evpi-privacy-review-v2.json"
+      ],
+      "outstanding_evidence": [
+        "Receive a reviewed scoped correction for the six Typer0.33 typecheck diagnostics, then pass the declared full qualification on that exact successor.",
+        "Receive the sixteen exact synthetic numeric privacy classifications through the central producer and pass current protected checks.",
+        "Review/pin the received correction downstream and qualify the affected production route before changing its provider revision."
+      ],
+      "pull_request": 1500,
+      "numerical_comparison": {
+        "independent_finite_controls": 1257,
+        "exact_results": 1241,
+        "one_ulp_differences": 16,
+        "operational_tests_passed": 6598,
+        "changed_line_coverage_percent": 100,
+        "changed_branch_coverage_percent": 100,
+        "full_tox_environments_passed": 14,
+        "full_tox_environments_total": 15
+      },
+      "scope": "Common-offset invariant restored in tested controls; no universal correctly-rounded theorem. Blocker-Bounty retains a narrower finite computation domain."
+    },
+    {
+      "capability": "Kairos stateful payload identity and event-log binding",
+      "repository": "edithatogo/kairos",
+      "qualified_or_candidate_revision": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+      "status": "Implemented but not qualified",
+      "evidence": [
+        "https://github.com/edithatogo/kairos/pull/554",
+        "https://github.com/edithatogo/kairos/pull/555"
+      ],
+      "outstanding_evidence": [
+        "Complete exact frozen-head declared native qualification and independent three-role review of PR554 and PR555.",
+        "Qualify its declared native runtime, copied Arrow event-log lifetime and semantic boundaries with an independent panel.",
+        "Receive upstream with all applicable protections, then perform independent Digital Equity stateful/occupancy application replay and rollback."
+      ],
+      "pull_request": 555,
+      "upstream_base_revision": "a022f0be7380025b53a5f35933aa944ebfd11a76",
+      "scope": "Additive identity/event-log binding is frozen in PR555 above PR554. Native LargeUtf8 and existing DTO Utf8 schemas remain explicit; no inferred event identity or zero-copy claim. Declared hosted qualification and independent review remain open.",
+      "prerequisite_revision": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+      "prerequisite_pr": 554,
+      "candidate_tree": "d003b84e22dc78c447cdc7f94911921092a9eae0"
+    },
+    {
+      "capability": "General MARS fitting replacement",
+      "repository": "edithatogo/mars",
+      "qualified_or_candidate_revision": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+      "status": "Blocked",
+      "evidence": [
+        "../../../docs/mars-prediction.md",
+        "https://github.com/edithatogo/mars/tree/53c8a6aa0655a2a5410e9e343a621964efd5737a"
+      ],
+      "outstanding_evidence": [
+        "Correct and qualify native constant/unused-feature model metadata round trips; complete the bounded raw-core fit comparison and document the observed linear-plus-hinge fitting discrepancy.",
+        "The provider does not advertise compiled Earth.fit parity; do not override its false/absent support flag.",
+        "Establish equivalent accepted fitting, selection and prediction semantics for any proposed replacement, or retain genuinely distinct local policies."
+      ],
+      "scope": "Existing evidence includes five Python fits and native prediction, not compiled training. Independent raw-fit follow-up is in progress."
+    },
+    {
+      "capability": "Remaining production mirror retirement",
+      "repository": "edithatogo/digitalequity",
+      "qualified_or_candidate_revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+      "status": "Blocked",
+      "evidence": [
+        "README.md",
+        "../../tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md"
+      ],
+      "outstanding_evidence": [
+        "Complete Stage A for each specific capability before implementing its Stage B replacement.",
+        "Verify normal provider provisioning, application-boundary synthetic replay, full accepted input/output domain and rollback.",
+        "Retain unbounded rational IPF/TRS, conservative/conditional intervals, application governance and historical controls where their policies differ."
+      ],
+      "scope": "No new production implementation was retired by PR341, PR339, PR344 or this reconciliation."
+    }
+  ],
+  "new_production_implementations_retired": [],
+  "new_empirical_datasets_acquired": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}

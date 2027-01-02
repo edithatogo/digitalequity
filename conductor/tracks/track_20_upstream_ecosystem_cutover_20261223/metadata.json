@@ -5,7 +5,7 @@
   "status": "in_progress",
   "created_at": "2026-12-23",
   "updated_at": "2026-12-31",
-  "description": "Two-stage upstream cutover from local frontier/*.py mirrors into sibling edithatogo repos (dapane, voiage, innovate, paignia, UOGTO, kairos, populate, mars, moderndid, and shared epistemic publication crate). Existing capabilities are retired only after upstream merge, pinned SHA, and passing parity receipt.",
+  "description": "Two-stage upstream cutover into owning repositories and shared packages, including external jordandeklerk/moderndid and the canonical generic publication package within Digital Equity. Existing capabilities are retired only after received exact revisions, native/typed parity and independent review.",
   "repositories": [
     "."
   ],
@@ -31,7 +31,8 @@
     "Every slice enforces a strict two-stage gate: Stage A (upstream PR merged, commit/tag SHA pinned, interop parity receipt passing) must pass before Stage B (mirror retirement) begins.",
     "No existing capability in frontier/*.py is removed or disabled before its Stage A upstream confirmation receipt is recorded.",
     "Standalone mchs remains deprecated; all costing and NWAU cutovers target dapane exclusively.",
-    "All Stage B thin AU bindings preserve modelled_scenario / epistemic tags, TRACK-11 empirical holds, and CARE ILOC/IARE promotion holds."
+    "All Stage B thin AU bindings preserve modelled_scenario / epistemic tags, TRACK-11 empirical holds, and CARE ILOC/IARE promotion holds.",
+    "Preserve separate unbounded rational IPF, TRS, conservative/conditional intervals, numerical refusal domains, historical failures and all scientific/publication holds."
   ],
   "active_slices": [
     "TRACK-20-PR-3",
@@ -43,7 +44,7 @@
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "TRACK-20-PR-3 Verify versioned exchanges, consumer pins and independent parity for each remaining provider, including tie behaviour in population allocation and the shared outcome bounds. Keep the local implementations until Stage A passes.",
-    "TRACK-20-PR-4 Receive a reviewed upstream publication package, pin the release and verify interoperability before migrating either Australian consumer."
+    "TRACK-20-PR-3 Exact Populate allocation and bounded MARS prediction/serialization are received in PR341. Receive the qualified Manski, EVPI, Kairos identity and bounded raw-MARS corrections at their exact reviewed revisions; preserve distinct fitting policies and complete separately reviewed application provisioning, replay and Stage B gates.",
+    "TRACK-20-PR-4 Native package qualification and three-role review passed for PR339; central privacy admission and protected receiving remain open. Application provisioning and Australian consumer migration follow accepted Stage A."
   ]
 }

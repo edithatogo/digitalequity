@@ -1,0 +1,41 @@
+{
+  "schema_version": "track20.kairos.methods-runtime-addendum.v1",
+  "reviewer": "/root",
+  "candidate_revision": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+  "candidate_tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+  "supersedes": null,
+  "prior_review": {
+    "path": "methods-review-root-690ecd6-v1.json",
+    "sha256": "e14428fae83d689c79d96960d088056d63ae0a9bc78916b4b9bfa4f9eea920bf"
+  },
+  "clarification": "The initial source-review receipt did not record the source-introspection interpreter. This addendum executes those structural checks under the declared repository Python; neither receipt claims provider-native execution by this reviewer.",
+  "runtime": {
+    "python": "3.15.2",
+    "executable": "/home/agent/.local/share/uv/python/cpython-3.15-linux-x86_64-gnu/bin/python3.15"
+  },
+  "checks": {
+    "source_files_verified": 9,
+    "preexisting_methods_unchanged": 23,
+    "new_methods": [
+      "_optional_symbol",
+      "event_log",
+      "schedule_at_identified"
+    ],
+    "ctypes_layout": {
+      "size": 24,
+      "alignment": 8,
+      "offsets": {
+        "event_handle": 0,
+        "event_id_index": 8,
+        "event_id_gen": 16,
+        "status": 20
+      }
+    },
+    "complete_embedded_header_matches": true,
+    "worktree_clean": true
+  },
+  "disposition": "PASS_FOR_SOURCE_STRUCTURE_ONLY",
+  "provider_native_execution": false,
+  "stage_a_complete": false,
+  "stage_b_complete": false
+}

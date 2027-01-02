@@ -1,0 +1,46 @@
+{
+  "schema_version": "track20.receiving.continuation-correction.v1",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 345,
+  "failed_head": "63b27eb8e6f063de89f22805ffce811c0487487c",
+  "failed_actual_merge": "8cb7345dad51e0d223d7163c2587de3e43e5d4f7",
+  "hosted_failure": {
+    "run_id": 52784372280,
+    "job_id": 163381172595,
+    "url": "https://github.com/edithatogo/digitalequity/actions/runs/52784372280/job/163381172595",
+    "artifact_id": 18256495272,
+    "archive_sha256": "2c873e49cfb76e3ed8de5ca67addad98a6fcaf954d3a5789f097273359218a00",
+    "archive_bytes": 75915,
+    "indexed_files_verified": 96,
+    "check_results": {
+      "pass": 96,
+      "fail": 1
+    },
+    "failed_check": "continuation/test_frontier_roadmap",
+    "failure_log_sha256": "0ba3a39325c9c5196aee0cab6e271b44fbd27498c3702b16118a7d0fde4c9436",
+    "message": "remaining_work has an extra action token 'Preserve'; its required inventory contains exactly the two open Track 20 slice IDs."
+  },
+  "root_cause": "A track-wide preservation rule was put in the per-open-slice action inventory. The preceding focused local suite did not include test_frontier_roadmap; the full hosted continuation inventory did.",
+  "correction": {
+    "path": "conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/metadata.json",
+    "change": "Move the unchanged preservation sentence from remaining_work to acceptance_criteria. Keep exactly one remaining_work entry for each open slice.",
+    "tests_modified": false,
+    "verification_inventory_modified": false,
+    "production_modified": false,
+    "other_track_records_modified": false
+  },
+  "local_verification": {
+    "python": "3.15.1",
+    "command": "make verify PYTHON=<repository Python 3.15.1> VERIFY_PROFILES=continuation VERIFY_OUTPUT=<fresh external directory>",
+    "result": "pass",
+    "check_results": {
+      "pass": 97
+    },
+    "receipt_sha256": "49070644c4e7b4eff03f8a6dd1ae1ce70f87d8c2a99fa14372dfa3dbde6a18b0",
+    "scope": "Complete existing continuation software profile, with only the metadata correction applied to local source tree695c87aa; no provider native rerun or receiving claim."
+  },
+  "historical_failure_preserved": true,
+  "protected_receiving_complete": false,
+  "stage_b_complete": false,
+  "production_implementations_retired": []
+}

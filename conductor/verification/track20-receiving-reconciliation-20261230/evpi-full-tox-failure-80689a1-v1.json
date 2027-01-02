@@ -1,0 +1,167 @@
+{
+  "schema_version": "track20.evpi.full-tox.failure.v1",
+  "client_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/voiage",
+  "pull_request": 1500,
+  "revision": "80689a1a4c14a815c6a02d373dbe957ad1eb10fd",
+  "tree": "d7f56453ecd27dd3cf293d77e30dcaee34093dde",
+  "run_id": 52776590285,
+  "job_id": 163354564920,
+  "conclusion": "failure",
+  "artifact_id": 18250914922,
+  "archive_bytes": 121343,
+  "archive_sha256": "21457a5f7612e096f2c44266f37efb07d0ecae5a4d78ad386a8f35de287cb9f2",
+  "tox_result_sha256": "189c8296a1ae8fd3e73eb7b6364712ff23870650a90ad8055e6678ab655c3452",
+  "log_sha256": "3a2472ef862f9d5bd54d5bfc3a92aecac274c6c24616cc198a563bff91fc349b",
+  "default_environment_count": 15,
+  "passed_environment_count": 14,
+  "failed_environments": [
+    "typecheck"
+  ],
+  "environment_results": {
+    "lint": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 8.275104431000045,
+      "skipped": false
+    },
+    "pandas-free": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 50.99939329,
+      "skipped": false
+    },
+    "producer-compatibility": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 40.855869256000005,
+      "skipped": false
+    },
+    "vale": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 3.7595048549999888,
+      "skipped": false
+    },
+    "joss": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 2.4363836239999728,
+      "skipped": false
+    },
+    "harness": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 3.059264014000007,
+      "skipped": false
+    },
+    "typecheck": {
+      "success": false,
+      "exit_code": 1,
+      "duration": 33.515883976,
+      "skipped": false
+    },
+    "docs": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 68.95248657100001,
+      "skipped": false
+    },
+    "ingestion-conformance": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 31.505378449000034,
+      "skipped": false
+    },
+    "frontier-contract": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 0.4150102840000045,
+      "skipped": false
+    },
+    "version-sync": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 1.2447464649999915,
+      "skipped": false
+    },
+    "py315": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 28.425932703999933,
+      "skipped": false
+    },
+    "min_versions": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 27.91177306100002,
+      "skipped": false
+    },
+    "max_versions": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 26.66014811299999,
+      "skipped": false
+    },
+    "coverage_report": {
+      "success": true,
+      "exit_code": 0,
+      "duration": 178.01532901400003,
+      "skipped": false
+    }
+  },
+  "cause": "The unconstrained supported Typer range resolves Typer 0.33.0 in full-tox typecheck. ty 0.0.115 treats six existing Option(min=1) overload deprecations as warnings, and this environment fails on warnings.",
+  "diagnostics": [
+    {
+      "path": "voiage/ingestion/cli.py",
+      "line": 413,
+      "rule": "deprecated",
+      "option": "min=1"
+    },
+    {
+      "path": "voiage/ingestion/cli.py",
+      "line": 419,
+      "rule": "deprecated",
+      "option": "min=1"
+    },
+    {
+      "path": "voiage/ingestion/cli.py",
+      "line": 506,
+      "rule": "deprecated",
+      "option": "min=1"
+    },
+    {
+      "path": "voiage/ingestion/cli.py",
+      "line": 509,
+      "rule": "deprecated",
+      "option": "min=1"
+    },
+    {
+      "path": "voiage/ingestion/cli.py",
+      "line": 586,
+      "rule": "deprecated",
+      "option": "min=1"
+    },
+    {
+      "path": "voiage/ingestion/cli.py",
+      "line": 589,
+      "rule": "deprecated",
+      "option": "min=1"
+    }
+  ],
+  "runtime_profile": {
+    "python": "3.15.2",
+    "typer": "0.33.0",
+    "ty": "0.0.115"
+  },
+  "numerical_source_change_required_by_failure": false,
+  "correction_status": "A scoped CLI callback compatibility correction is in progress on a separate branch; no correction pass is claimed by this receipt.",
+  "thresholds_or_warning_rules_changed": false,
+  "previous_native_and_operational_results_superseded": false,
+  "full_qualification_complete": false,
+  "protected_received": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}

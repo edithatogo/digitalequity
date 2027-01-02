@@ -1,0 +1,75 @@
+{
+  "schema_version": "track20.kairos.methods-review.v1",
+  "reviewer": "/root",
+  "role": "independent contract and methods review of agent-authored upstream source",
+  "authored_candidate": false,
+  "repository": "edithatogo/kairos",
+  "pull_requests": [
+    554,
+    555
+  ],
+  "candidate_revision": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+  "candidate_tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+  "prerequisite_revision": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+  "disposition": "PASS_FOR_REVIEWED_SOURCE_AND_BOUNDED_CONTRACT",
+  "material_findings": [],
+  "source_sha256": {
+    "crates/kairo-ecs-ffi/src/lib.rs": "c23f8093e3fef05864dc0e6013189f730eaa297b5ca16c227f5a2ca2ad8fd901",
+    "crates/kairo-ecs-ffi/tests/event_identity_v1.rs": "ab9b0415360f803a0876368a2672b7593ac5248296458e0203febc1069eea219",
+    "include/kairo_ecs.h": "04ccab20075a69445546f9b4cac6cf4af1ee38a4711568a97138a18ae12fb843",
+    "bindings/python/kairo_ecs/_native.py": "d3dc41faebd083134584d3dd8c7b13012eafe39a9394d4e04623166dcb205438",
+    "bindings/python/native_tests/test_event_log_identity.py": "bcfacc935c4c8c093fc21d89688736bb36d0155ab30180950ab3ec42c4b96b06",
+    "bindings/python/native_tests/test_stateful_scheduler.py": "b97621971cc949bb69ca7ec74a3808c8ecbac44d1a6fbb912bea368d24a780b1",
+    "crates/kairo-ecs-des/tests/stateful_trajectory_contract.rs": "de6b58fcb8cb709b667c228d6da105571f74e08be838ed1c68c82d9b0a7ddd65",
+    "docs/adr/0029-native-event-identity-and-python-log.md": "71c13c11373ea14fbf6a32890cd07db97e4ee8e1a65fe6d6ba5d4256f212da9c",
+    "bindings/python/README.md": "4bf6d0a2ed21b0dae483c9eb2c4a7159272bd3e7a92bcaa32523db57a42f17df"
+  },
+  "executed_review_checks": {
+    "ctypes_c_layout": {
+      "size": 24,
+      "alignment": 8,
+      "offsets": {
+        "event_handle": 0,
+        "event_id_index": 8,
+        "event_id_gen": 16,
+        "status": 20
+      }
+    },
+    "generated_header_definition_matches": true,
+    "preexisting_NativeEngine_method_ASTs_unchanged": 23,
+    "new_methods": [
+      "schedule_at_identified",
+      "event_log"
+    ],
+    "source_tree_clean": true
+  },
+  "assessment": [
+    "Identified scheduling calls the existing checked native scheduler and retrieves the authoritative index/generation under the same registry lock. The cancellation handle remains distinct; no event kind or guessed index substitutes for identity.",
+    "All previous NativeEngine method ASTs are identical. Optional symbols preserve old-library loading and explicit unavailable-operation refusal; ABI version and existing public structures/symbols are unchanged.",
+    "The native event-log import verifies all physical types, names, nullability and metadata against the existing native v2 schema, including LargeUtf8. The existing DTO then copies logical values columnwise and retains missing entity/payload values. Its separate Utf8 serialization does not claim physical-schema equality or zero-copy.",
+    "Returned DTO values do not retain the native engine or Arrow buffers. The bounded tests retain snapshots across later dispatch/reset/close and preserve cancelled versus dispatched records. EventId reuse after reset is explicitly run-scoped.",
+    "The known six-event trajectory preserves per-call budgets, pause semantics, priority order and stable insertion order among pending ties. Raw Rust u128/backdated scheduling stays separate from checked C/Python u64 and past-time refusal.",
+    "The independent occupancy arithmetic is two beds times three ticks = six unit-ticks, followed by two beds times two ticks = four unit-ticks; with ten ticks per day these are 0.6 and 0.4 bed-days. The tests keep quantity, tick scale, sealed endpoint and open versus released lease distinct; no price or economic finding is attached.",
+    "Application payload deepcopy precedes submission and remains consumer-owned. This binding does not itself dispatch the Digital Equity cascade or infer units, protected status, limitations or publication rights.",
+    "ADR0029 addresses the concrete compatibility objections: opaque-handle versus EventId confusion, u32 kind misuse, reset namespace reuse, native/DTO schema difference, copied-buffer lifetime and missing optional symbols. The public header, docs and meaningful native controls accompany the API change."
+  ],
+  "evidence_scope": {
+    "native_execution_by_this_reviewer": false,
+    "native_tests_reviewed_in_source": true,
+    "author_diagnostic_profile": "Rust1.99.0/Python3.15.2/PyArrow27.0.0; separate from declared hosted profile",
+    "final_hosted_evidence": "Independent reproducibility reviewer is inspecting exact-head Rust1.99.1 artifacts; this source review does not declare those gates complete.",
+    "historical603_schedules_rerun": false,
+    "historical3840_clocks_rerun": false
+  },
+  "remaining_requirements": [
+    "Complete the independent reproducibility and governance panel and all applicable final-head native/protected checks.",
+    "Receive PR554 first, retarget PR555 to main, and inspect the resulting exact revision before ordinary protected receiving.",
+    "Consumer typed manifests, run-scoped payload association, full cascade/occupancy application replay and rollback remain required before Stage B."
+  ],
+  "stage_a_complete": false,
+  "stage_b_complete": false,
+  "production_implementations_retired": [],
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "source_modified_by_reviewer": false
+}

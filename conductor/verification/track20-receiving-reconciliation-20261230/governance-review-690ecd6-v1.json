@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "review_id": "track20-kairos-independent-governance-690ecd6-v1",
+  "reviewer": "/root/manski_provider",
+  "review_role": "Independent governance, ABI compatibility and receiving-order reviewer",
+  "recorded_at_utc": "2026-12-30 16:34:59 UTC",
+  "user_facing_date": "2026-12-30",
+  "user_timezone": "Australia/Brisbane",
+  "independence": {
+    "candidate_author": false,
+    "source_mutations": false,
+    "workflow_mutations": false,
+    "remote_mutations": false,
+    "ci_dispatched": false,
+    "native_controls_repeated": false
+  },
+  "repository": {
+    "full_name": "edithatogo/kairos",
+    "repository_id": 1229600990,
+    "current_main": "a022f0be7380025b53a5f35933aa944ebfd11a76",
+    "current_main_tree": "c98d5bc16623395abc897c7235a35ae0d5eb4fe6"
+  },
+  "frozen_candidates": [
+    {
+      "pr": 554,
+      "head": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+      "tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+      "base": "a022f0be7380025b53a5f35933aa944ebfd11a76",
+      "changed_files": 6,
+      "implementation_scope": "Stateful scheduler and occupancy controls, changelog and versioned handoffs; runtime unchanged"
+    },
+    {
+      "pr": 555,
+      "head": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+      "tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+      "base": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+      "changed_files_against_stacked_base": 11,
+      "implementation_scope": "Additive authoritative event identity C ABI extension and Python copied native log, tests, ADR and handoffs"
+    }
+  ],
+  "disposition": "PASS_BOUNDED_SOURCE_GOVERNANCE_AND_COMPATIBILITY__RECEIVING_BLOCKED",
+  "source_or_test_regression_found": false,
+  "independent_source_review_passed": true,
+  "policies_read": [
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "SECURITY.md",
+    "conductor/workflow.md",
+    "conductor/subagents.md",
+    "conductor/track-map.md",
+    "conductor/contracts/ffi-contract.md",
+    "conductor/contracts/arrow-schema-contract.md",
+    "conductor/contracts/versioning-compatibility.md",
+    "conductor/tracks/108-scientific-ecosystem-alignment/agent-contract.md",
+    "conductor/tracks/108-scientific-ecosystem-alignment/spec.md",
+    "conductor/tracks/108-scientific-ecosystem-alignment/plan.md",
+    "conductor/tracks/108-scientific-ecosystem-alignment/test-matrix.md",
+    "conductor/tracks/108-scientific-ecosystem-alignment/handoff.md",
+    "docs/adr/0029-native-event-identity-and-python-log.md",
+    "bindings/python/README.md"
+  ],
+  "observations": [
+    {
+      "id": "KAIROS-GOV-ABI-001",
+      "disposition": "pass",
+      "subject": "Additive ABI and compatibility",
+      "evidence": "Existing ABI version, legacy signatures, handle/status contracts and core scheduling behavior remain unchanged. New schedule_at_identified returns handle, native index/generation and status by value. Optional symbol lookup refuses unsupported libraries before mutation; legacy methods remain available. ADR0029 explicitly identifies Track02 FFI, Track109 adapters and Track108 consumer evidence ownership."
+    },
+    {
+      "id": "KAIROS-GOV-ABI-002",
+      "disposition": "pass_bounded_x86_64_linux",
+      "subject": "Independent public-header and ctypes layout",
+      "evidence": "Compiled exact public C header with C11 -Wall -Wextra -Werror and compared size/alignment/every field offset to exact Python3.15.2 ctypes source: ScheduledIdentity24/8 offsets0,8,16,20; ArrowSchema72/8; ArrowArray80/8. Seven source files match remote Git blob identities. No provider execution or other-platform ABI qualification is claimed."
+    },
+    {
+      "id": "KAIROS-GOV-LIFETIME-001",
+      "disposition": "pass",
+      "subject": "Pointer ownership, release and snapshot lifetime",
+      "evidence": "C exports clone stored log records into owned boxed arrays/strings under registry lock. Descriptors follow Arrow C Data release ownership. Python supplies live aligned descriptors, checks statuses/schema, imports Arrow ownership, copies into immutable existing DTO values and releases only still-owned descriptors on failure. Returned values retain neither engine handles nor native pointers. Existing independent native receipt verifies reset/close snapshot stability."
+    },
+    {
+      "id": "KAIROS-GOV-IDENTITY-001",
+      "disposition": "pass_with_explicit_consumer_requirements",
+      "subject": "Authoritative identity and caller payload ownership",
+      "evidence": "Scheduling and stored native EventId lookup share the existing engine registry lock. Opaque cancellation handles are separate from IDs; EventId index0 is valid. EventIds can repeat across engines and resets; native run_id remains default_run. Caller must namespace payload maps and provenance by its own run identity and validate/deepcopy payloads before native submission. Native kind retains its u32 event-classification meaning."
+    },
+    {
+      "id": "KAIROS-GOV-PROPAGATION-001",
+      "disposition": "bounded_provider_limit_preserved",
+      "subject": "Units, protected status, missingness and publication holds",
+      "evidence": "The scheduler ABI carries ticks, event classification, native identities/statuses and nullable entity/payload references; it does not transport arbitrary payloads, protected flags, scientific limitations or publication authorisation. Synthetic caller-side metadata tests establish local payload retention only. Actual consumer typed manifests and exchange qualification must prove these properties before StageB. No economic unit conversion or cost-value policy is inferred from ticks."
+    },
+    {
+      "id": "KAIROS-GOV-ARROW-001",
+      "disposition": "pass_with_distinct_physical_profiles",
+      "subject": "Schema and digest meaning",
+      "evidence": "Existing native C Data v2 uses five LargeUtf8 fields. Existing DTO serialization uses Utf8. Exact native schema validation precedes value copying, nullable fields remain null, and separate physical schemas/digests are recorded. No casting-based zero-copy or fingerprint-equivalence claim. Log sequence is append/log-record order; a cancellation at future time may precede earlier dispatch rows."
+    },
+    {
+      "id": "KAIROS-GOV-PROVENANCE-001",
+      "disposition": "pass_bounded_evidence_only",
+      "subject": "Runtime, revision and evidence identities",
+      "evidence": "Source-forward handoffs preserve old revisions and constrain metadata-only successors. Hosted runs identify actual synthetic merge commits whose trees equal reviewed candidates; original Rust1.99.0 diagnostics remain distinct from Rust1.99.1 declared native receipts. Two hosted library digests differ and are recorded independently. ABI version1 or explicit library path alone is not provider revision identity."
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "KAIROS-GOV-RECEIVE-001",
+      "classification": "missing_trusted_exact_base_coverage_provenance",
+      "source_regression": false,
+      "test_failure": false,
+      "pr": 555,
+      "run": 52782634329,
+      "job": 163396177054,
+      "job_name": "Rust project coverage",
+      "base_sha": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+      "observed_error": "No completed trusted exact-base main coverage run",
+      "basis": "Existing unchanged selectBaselineRun requires exact head_sha, push event, main branch, completed ci-core workflow, matching repository identities; the current stacked base is still unreceived PR554. The job fails before a numeric base/candidate coverage decision. No coverage decrease is established or waived.",
+      "required_action": "Receive PR554 normally after its gates, obtain successful trusted main coverage at the actually received base SHA, then retarget/synchronize PR555 and qualify its exact resulting revision/tree and gates."
+    },
+    {
+      "id": "KAIROS-GOV-RECEIVE-002",
+      "classification": "required_aggregate_gate_failure",
+      "source_regression": false,
+      "test_failure": false,
+      "pr": 555,
+      "run": 52782634329,
+      "job": 163402125777,
+      "job_name": "Rust core quality",
+      "basis": "Aggregate correctly fails because PROJECT_COVERAGE_RESULT=failure. Classify Rust changes, Rust1.99.1 verification, workspace checks and WebAssembly checks all succeeded. Required Rust core quality must be successful before protected receiving."
+    },
+    {
+      "id": "KAIROS-GOV-OPS-001",
+      "classification": "existing_operational_dependencies",
+      "pr554_failures": [
+        {
+          "name": "npm-package",
+          "job": 163373767502
+        },
+        {
+          "name": "docs-quality",
+          "job": 163373766521
+        },
+        {
+          "name": "Installed native beta Linux",
+          "job": 163373766003
+        },
+        {
+          "name": "build-docs",
+          "job": 163373765649
+        }
+      ],
+      "pr555_other_failures": [
+        {
+          "name": "npm-package",
+          "job": 163375169917
+        },
+        {
+          "name": "build-docs",
+          "job": 163375169353
+        },
+        {
+          "name": "docs-quality",
+          "job": 163375169161
+        }
+      ],
+      "basis": "Previously preserved WS2 dependency-maintenance handoffs retain docs/npm failures; current554 Linux native setup reports clippy component conflict before build/tests. These are still failures and are not reclassified as source correctness or native qualification success.",
+      "coordination": "Operational ownership stays with workstream2; integrator reports issue90/comment8226550479. No workflow, dependency or gate repair by this reviewer."
+    }
+  ],
+  "current_ci_summary": {
+    "pr554": {
+      "total": 55,
+      "success": 47,
+      "skipped": 4,
+      "failure": 4
+    },
+    "pr555": {
+      "total": 49,
+      "success": 40,
+      "skipped": 4,
+      "failure": 5
+    },
+    "bounded_current_native_receipts": {
+      "pr554_python": "run52782226548/job163376194690:10 passed",
+      "pr555_python": "run52782634335/job163379837077:13 passed",
+      "pr555_installed_linux": "run52782634403/job163375170673:success"
+    },
+    "missing_evidence_is_not_success": true
+  },
+  "protection": {
+    "ruleset_id": 24119475,
+    "name": "main quality and security gates",
+    "active": true,
+    "required_contexts": [
+      "Rust core quality",
+      "Analyze (javascript-typescript)",
+      "gitleaks",
+      "Reject CI skip directives",
+      "code and repository health"
+    ],
+    "deletion_and_non_fast_forward_protected": true,
+    "classic_branch_protection_read": "403 unavailable to integration",
+    "waiver_or_bypass_requested": false
+  },
+  "receiving_sequence": [
+    "Resolve PR554 outstanding operational/native gates through owning workstream and preserve failed receipts.",
+    "Protected-receive reviewed PR554; record actual received commit and tree, including any reviewed source-equivalent successor.",
+    "Obtain trusted successful main ci-core coverage and native/aggregate jobs at that exact received base; an old branch run or convenient older main report is insufficient.",
+    "Retarget/synchronize PR555 to the received main and freeze the resulting commit/tree. Preserve 690ecd6 review as historical source evidence and independently review any delta.",
+    "Require current native/interoperability/coverage/required-gate evidence and protected-receive PR555.",
+    "Complete actual Digital Equity typed consumer qualification with revision/digest checks, units, missingness, payload/run identities, holds, independent comparison and acceptance/rollback receipts before any StageB production cutover."
+  ],
+  "stage_a_complete": false,
+  "stage_b_complete": false,
+  "production_mirrors_retired": [],
+  "scientific_or_publication_authorisation_granted": false,
+  "evidence_reuse": "Reviewed existing native/Arrow receipts and independently checked source/header identities; did not repeat accepted603 scheduler or3840 clock controls or new provider numerical runs.",
+  "limitations": [
+    "This governance review does not independently rebuild the provider or qualify every operating system/compiler ABI.",
+    "Current exact candidate full-gate success is absent; root/repro reviews do not override failing coverage or operational gates.",
+    "Sparse local materialization omitted some policy files despite tracked Git tree entries. Those files were read from the GitHub connector at immutable690ecd6; no deletion was inferred.",
+    "Direct check-run annotations endpoints were rejected by connector policy; raw actual job logs retain the error annotations."
+  ],
+  "source_mutation_count": 0,
+  "evidence_files": [
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/methods-review-root-690ecd6-v1.json",
+      "sha256": "e14428fae83d689c79d96960d088056d63ae0a9bc78916b4b9bfa4f9eea920bf",
+      "bytes": 5447
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/methods-review-root-690ecd6-runtime-v1.json",
+      "sha256": "1885031a24a6e7535d5d30596a36fcd32cab7d61f9fab0c7dd71b4fb3601bdbb",
+      "bytes": 1426
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-review-690ecd6-v1.json",
+      "sha256": "67d293a3b72a0a1723f28705bc04fa69e939f5b6a60f6e8365efd1be0b8c0668",
+      "bytes": 36072
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr555-python-native-690ecd6.zip",
+      "sha256": "492fbe96ef63caaed7ed99f8be8657d72a18f77ec249a9073de034d9113535bb",
+      "bytes": 3664
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-pr555-linux-native-beta-690ecd6.zip",
+      "sha256": "7f03647eff50d110339325b49cf1b95abc5a6a0ac878d7df02266a7717f704f0",
+      "bytes": 1104512
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-native-largeutf8-690ecd6-v1.arrow",
+      "sha256": "dd8528dacb90d8de4edd96713d4c7a9616ea6f6a09efce1f0c1967799b60ab2d",
+      "bytes": 2432
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/repro-dto-utf8-690ecd6-v1.arrow",
+      "sha256": "159def1fb7b51fc1d8acefda5f2fb9695e2dcdb25b05d494623d7ad8e31d6ad4",
+      "bytes": 2312
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/operational-dependency-handoff-v1.json",
+      "sha256": "3a61868e8d6fc595ba4c0c3f60a06a7798bea535fb49ba4b09e11f0ec378b2b8",
+      "bytes": 9654
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/operational-dependency-handoff-v2.json",
+      "sha256": "e88b6149e1b50daaf59d2df944349a51619d04f959fad2a4f4839e1bbe3e4109",
+      "bytes": 1759
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/governance-pr555-project-coverage-163396177054-failed.log",
+      "sha256": "38fcfc91a9541c310ed5b98bfbf468e7a1da002cd6c6220e561b01727e84204d",
+      "bytes": 20778
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/governance-pr555-rust-core-quality-163402125777-failed.log",
+      "sha256": "d41f38b98bc6163242517e60058dbeedfc5fbcc109281a8b0e686f7e803fa68a",
+      "bytes": 3739
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/governance-header-layout-690ecd6-v1.json",
+      "sha256": "cfd03c9b3b05e48b0aa59dd74c424cda643a6599e56d353c976374b4fdb636a5",
+      "bytes": 5156
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/governance-header-layout-690ecd6-v1.py",
+      "sha256": "f9e75c66ed2ebbcd92af887519c5dcb8f2a6dc9dd305f84c6dc5cc5c13326298",
+      "bytes": 4217
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/governance-header-layout-690ecd6-v1.c",
+      "sha256": "27b7835b37c0c883789da9b93e008981b65dcb4cd7c62df93ac7cfbe1ada94d3",
+      "bytes": 2349
+    },
+    {
+      "path": "/workspace/scratch/743d1e6bd057/evidence/kairos/governance-remote-state-690ecd6-v1.json",
+      "sha256": "51cbc49d6e5016bbd68f3d2698500742485f0590da52e4e7f1e8008628190567",
+      "bytes": 64016
+    }
+  ],
+  "final_local_identity_check": [
+    {
+      "worktree": "/workspace/scratch/743d1e6bd057/kairos-scheduler",
+      "head": "9eeb9d19518f17896b42c7e6e6a28270645a15db",
+      "tree": "4019133f2385bf6a97315ad6223acc5e4f92c3ba",
+      "status_porcelain": ""
+    },
+    {
+      "worktree": "/workspace/scratch/743d1e6bd057/kairos-event-identity",
+      "head": "690ecd65f0785adb0681c030d94871a3bdb50ec8",
+      "tree": "d003b84e22dc78c447cdc7f94911921092a9eae0",
+      "status_porcelain": ""
+    }
+  ]
+}

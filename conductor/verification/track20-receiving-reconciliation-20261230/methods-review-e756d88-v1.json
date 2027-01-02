@@ -1,0 +1,123 @@
+{
+  "schema_version": "track20.receiving345.methods-status-review.v1",
+  "reviewer": "/root/receiving_methods_review",
+  "role": "Independent methods and substantive status integrity",
+  "reviewed_at_utc": "2026-12-30 16:46:39 UTC",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 345,
+  "candidate_revision": "e756d88bce4d59f0cc4c7b32a56eaaf894150bfb",
+  "local_same_tree_revision": "97240da24b76bdc90af9440264e8765504ef3137",
+  "reviewed_tree": "1894d40b1bdd15e61927a132a832a200f96e9bc3",
+  "receiving_base": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+  "candidate_authored_by_reviewer": false,
+  "disposition": "CHANGES_REQUIRED_NARROW_MARS_SUMMARY_CLARIFICATION",
+  "scope": "Read-only methods/status review of immutable Conductor objects and primary retained numerical receipts. This preliminary record covers the initial candidate only. An exact-head successor disposition remains pending.",
+  "source_read_mode": "Immutable local Git object reads. Remote-to-local equal-tree mapping supplied by the integrator and supported by the existing independent reproducibility review; no fresh remote observation was performed by this reviewer.",
+  "finding": {
+    "id": "DE345-METHODS-001",
+    "severity": "minor",
+    "status": "integrator_accepted_correction_pending_frozen_successor_review",
+    "paths": [
+      "conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
+      "conductor/verification/track20-receiving-reconciliation-20261230/provider-revisions-v1.json"
+    ],
+    "description": "The summary combines 88 total native prediction calls with 80 model specifications, 16,080 predictions and a maximum error without consistently identifying the latter three as the grouped comparison. The primary receipt contains three base cases, five Python-fit cases and 80 grouped models.",
+    "requested_correction": "In current wording and a versioned successor matrix, identify 88 total native prediction calls across the three exchanges, 80 grouped specifications, 16,080 grouped predictions and maximum grouped absolute error 2.689046148265808e-13. Preserve the historical V1 receipt bytes.",
+    "numerical_disagreement_found": false
+  },
+  "other_material_findings": [],
+  "prior_peer_corrections_to_verify_on_successor": [
+    "Replace the obsolete remaining Manski panel wording with the remaining upstream/downstream receiving requirements.",
+    "Restore unrelated architecture-plan UTF-8 serialization while preserving Track20 semantic changes."
+  ],
+  "primary_numerical_evidence": {
+    "exact_allocation": {
+      "archive_path": "evidence/track20-exact-allocation-52755733229.zip",
+      "archive_sha256_verified": "6fe654b1984d47a2e8fde6d47d0204a7d5be64d666dd09340973432cd5c16ddc",
+      "receipt_read_directly": true,
+      "cases": 267,
+      "native_calls": 534,
+      "independent_message_decodes": 1068,
+      "native_refusals": 6,
+      "exact_near_tie": [0, 1],
+      "binary64_near_tie": [1, 0],
+      "assessment": "Separate represented-precision contracts are preserved. The u64/canonical-rational exchange does not justify narrowing unbounded local rational fitting or replacing TRS."
+    },
+    "mars_prediction": {
+      "archive_path": "evidence/de341/de341-mars-93011b0.zip",
+      "archive_sha256_verified": "159bd0d532933e3f9b89f64fa98eb1341d8cca86ed6af45936f051cb358b0694",
+      "receipt_read_directly": true,
+      "total_native_prediction_calls": 88,
+      "base_model_cases": 3,
+      "python_fits": 5,
+      "compiled_fits": 0,
+      "grouped_models": 80,
+      "grouped_predictions": 16080,
+      "max_grouped_absolute_error": 2.689046148265808e-13,
+      "general_training_parity": false,
+      "grouped_provider_trained": false,
+      "empirical_threshold_identified": false,
+      "assessment": "Native prediction and null-score serialization remain separate from fitting, candidate-grid selection, pruning and empirical thresholds. The later raw-fit handoff and production-contract map explicitly preserve differing local and provider fitting policies."
+    },
+    "manski": {
+      "archive_path": "evidence/manski-consumer/manski-8f5f885-native.zip",
+      "archive_sha256_verified": "c75342d684448e049bd413ad83942b859f00f7ccfa45242b96f9623e44ee2425",
+      "embedded_receipt_sha256_verified": "c4cfb9f6584b1eeab01c7c32c21c1be1bc883c959e87c405d91135496a1d0941",
+      "receipt_read_directly": true,
+      "retained_cases_counted": 94,
+      "outcomes_counted": 188,
+      "returned_results_counted": 166,
+      "refusals_counted": 22,
+      "feasible_results_across_two_apis": 156,
+      "incompatible_results_across_two_apis": 10,
+      "policy_cases_counted": {
+        "single_binary64_reporting_conversion": 74,
+        "local_exception_upstream_null_incompatibility": 5,
+        "outside_local_shortest_decimal_input_policy": 3,
+        "positive_exact_width_local_reporting_underflow": 1,
+        "documented_native_input_refusal": 11
+      },
+      "hold_protected_status_or_unit_mismatches": 0,
+      "scientific_or_publication_promotions": 0,
+      "suppressed_results_coerced_to_zero": 0,
+      "edges_inspected": [
+        "True zero singleton is feasible with exact zero bounds and width.",
+        "Positive exact interval [0, 5e-325] remains feasible; local binary64 reporting refusal is a distinct policy.",
+        "Incompatible assumptions retain null tightened bounds and width.",
+        "All-missing, empty-unit and protected-input requests are refused through Arrow and Polars."
+      ],
+      "assessment": "No numerical or status contradiction was found in the primary retained results. Counts were aggregated from the receipt; the provider and independent numerical oracle were not rerun."
+    }
+  },
+  "status_assessment": {
+    "received_pr341": "The protected receipt binds reviewed head 8a77657c667d40eb3ccef9c112d421fa281c5a86, received main 9832498c4a1b7f4b6bca73b4e23f486be29e34b5 and equal tree 0fee628ee33ed456703e9681e847a330b3ca4b64. This review read the retained receipt and did not independently refresh hosted state.",
+    "accepted_provider_identity": "Populate exact allocation e79a947f7574182fce52cc702e6162c0dcd5cd16 and MARS prediction 53c8a6aa0655a2a5410e9e343a621964efd5737a remain separate from the older cohort/TRS pin and proposed provider successors.",
+    "unreceived_candidates": "Manski 5c85795843f36910cd7a085a8e252ad96174afa2, consumer 8f5f8854435bbc0e4b3054a3615677e2d33dc136 and publication f9c84ce3fabb06e87c4cc44ccc0a87eb6ba37e29 are not promoted to received status in the V1 matrix.",
+    "evpi": "The retained 14-of-15 full-tox result is a failed qualification. Its cause and separate 1,257-control numerical evidence are not relabelled as complete qualification or universal correctly-rounded behaviour.",
+    "modern_did": "jordandeklerk/moderndid ownership, conditional/disconnected sets and the distinct local conservative procedure remain explicit.",
+    "historical_stage_b": "Slices 1 and 2 retain their bounded previously received decisions and pins. Slices 3 and 4 remain open; no new production implementation retirement is claimed.",
+    "rollback": "A protected restore of prior immutable pins/bindings is described. No rollback execution is asserted.",
+    "governance": "Central Repository Standards ownership and exact-identity handoffs are retained; a checksum classification is not privacy admission, disclosure approval or scientific acceptance."
+  },
+  "scope_checks": {
+    "delta_paths_against_receiving_base": 27,
+    "all_delta_paths_under_conductor": true,
+    "frontier_tests_src_or_workflow_delta": false,
+    "empirical_findings_inferred_from_synthetic_controls": false,
+    "production_code_changed_by_reviewer": false,
+    "central_registry_changed_by_reviewer": false,
+    "remote_mutations_by_reviewer": false,
+    "new_tests_or_provider_runs_by_reviewer": false,
+    "dirty_worktree_inspected_or_required_clean": false
+  },
+  "reviewed_initial_object_digests": {
+    "conductor/tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md": "886e3e8101e15a36a7e1a5bdcda3057358c2c0c49e6f0084caf2f24d071e627a",
+    "conductor/verification/track20-receiving-reconciliation-20261230/provider-revisions-v1.json": "6cbfe24e2a07f8821fe9d9d5ac267e0a677157d36742781f110da7afdecd89a0"
+  },
+  "successor_review_pending": true,
+  "protected_receiving_complete": false,
+  "stage_a_promoted_by_this_review": false,
+  "stage_b_authorised": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}
