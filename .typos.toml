@@ -49,6 +49,8 @@ extend-ignore-re = [
     '\{typ\}',
     'key, typ in',
     '" shs"',
+    # Australian Energy Regulator search query in data-recovery discovery.json.
+    'site\.aer\.gov\.au',
 ]
 
 [default.extend-identifiers]
@@ -76,6 +78,11 @@ synthetic_fitting_targets_16ths = "synthetic_fitting_targets_16ths"
 
 # Signed competing-clock change, PR 305.
 3ba9808746dd = "3ba9808746dd"
+
+# Author surname (Rebecca E Reay), Typst .typ extension, and statistical term.
+Reay = "Reay"
+typ = "typ"
+Nonsignificant = "Nonsignificant"
 
 [type.py.extend-identifiers]
 # Equally distributed equivalent in the synthetic equity comparisons.
